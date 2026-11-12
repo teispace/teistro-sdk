@@ -33,7 +33,7 @@ pub struct Region {
 ///
 /// assert!(REGIONS.iter().any(|region| region.key == "KATHMANDU_VALLEY" && region.alias.is_none()));
 /// ```
-pub const REGIONS: [Region; 15] = [
+pub const REGIONS: [Region; 16] = [
     region("HILLS", None),
     region("IN", None),
     region("IN-AP", None),
