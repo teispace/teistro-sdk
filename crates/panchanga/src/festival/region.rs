@@ -42,6 +42,7 @@ pub const REGIONS: [Region; 15] = [
     region("IN-KA", None),
     region("IN-KL", Some("KERALA")),
     region("IN-MH", Some("MAHARASHTRA")),
+    region("IN-OD", None),
     region("IN-TG", None),
     region("IN-TN", Some("TAMIL_NADU")),
     region("IN-UP", None),

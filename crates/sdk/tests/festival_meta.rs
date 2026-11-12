@@ -570,6 +570,53 @@ fn uttar_pradesh_keeps_its_restricted_days_optional() -> Result<(), teistro::Err
 }
 
 #[test]
+fn odisha_keeps_its_optional_days_optional() -> Result<(), teistro::Error> {
+    let asked = PackRequest::from_json(r#"{"pack": "INDIA_ODISHA"}"#)?;
+    let listed = asked.pack.listing();
+    let row =
+        |rows: &[teistro::PackRow], key: &str| rows.iter().find(|row| row.key == key).cloned();
+    for (key, form) in [
+        ("NUAKHAI", PackForm::Lunar),
+        ("KUMAR_PURNIMA", PackForm::Lunar),
+        ("DOLA_YATRA", PackForm::Lunar),
+        ("MESHA_SANKRANTI", PackForm::Dated),
+        ("PAHILI_RAJA", PackForm::Dated),
+        ("MITHUNA_SANKRANTI", PackForm::Dated),
+        ("HOLI", PackForm::Following),
+        ("BAHUDA_JATRA", PackForm::Following),
+        ("PANCHAYATI_RAJ_DIVAS", PackForm::Published),
+        ("SHAB_E_QADR", PackForm::Published),
+    ] {
+        assert_eq!(row(&listed.rules, key).unwrap().form, form, "{key}");
+    }
+    for (key, optional) in [
+        ("NUAKHAI", false),
+        ("MITHUNA_SANKRANTI", false),
+        ("BUDDHA_JAYANTI", false),
+        ("BAHUDA_JATRA", true),
+        ("ANLA_NAVAMI", true),
+        ("GURU_GOBIND_SINGH_JAYANTI", true),
+        ("BRAHMO_SAMAJ_FOUNDATION_DAY", true),
+        ("SHAB_E_QADR", true),
+    ] {
+        assert_eq!(
+            row(&listed.rules, key).unwrap().meta.optional,
+            optional,
+            "{key}"
+        );
+    }
+    let state = MetaFilter {
+        regions: vec!["IN-OD".to_owned()],
+        ..MetaFilter::default()
+    };
+    assert!(
+        listed.rules.iter().all(|row| state.admits(&row.meta)),
+        "every day of the state's list is kept in the state"
+    );
+    Ok(())
+}
+
+#[test]
 fn a_request_reads_its_filter_and_a_rule_keeps_its_values_on_the_wire() -> Result<(), teistro::Error>
 {
     let meta = FestivalMeta::nepal("GAI_JATRA");
@@ -785,6 +832,13 @@ fn a_region_is_kept_by_its_iso_code_and_names_its_pack() -> Result<(), teistro::
     for row in &uttar.listing().rules {
         assert_eq!(row.meta.regions, ["IN", "IN-UP"], "{}", row.key);
         assert!(!keeping("IN-BR").admits(&row.meta), "{}", row.key);
+    }
+    let odisha = FestivalPack::IndiaOdisha;
+    assert_eq!(odisha.region(), Some("IN-OD"));
+    assert_eq!(PackRequest::from_json(r#"{"pack": "IN-OD"}"#)?.pack, odisha);
+    for row in &odisha.listing().rules {
+        assert_eq!(row.meta.regions, ["IN", "IN-OD"], "{}", row.key);
+        assert!(!keeping("IN-WB").admits(&row.meta), "{}", row.key);
     }
     assert_eq!(
         PackRequest::from_json(r#"{"pack": "NP"}"#)?.pack,
