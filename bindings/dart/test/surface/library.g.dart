@@ -1264,6 +1264,7 @@ final List<Surface> requests = [
   Built<FestivalRulesIndiaTelangana>('FestivalRulesIndiaTelangana', FestivalRulesIndiaTelangana.new, const [], parent: 'FestivalRules', fields: (_) => const []),
   Built<FestivalRulesIndiaGujarat>('FestivalRulesIndiaGujarat', FestivalRulesIndiaGujarat.new, const [], parent: 'FestivalRules', fields: (_) => const []),
   Built<FestivalRulesIndiaAndhraPradesh>('FestivalRulesIndiaAndhraPradesh', FestivalRulesIndiaAndhraPradesh.new, const [], parent: 'FestivalRules', fields: (_) => const []),
+  Built<FestivalRulesIndiaUttarPradesh>('FestivalRulesIndiaUttarPradesh', FestivalRulesIndiaUttarPradesh.new, const [], parent: 'FestivalRules', fields: (_) => const []),
   Built<FestivalRulesValue>('FestivalRulesValue', FestivalRulesValue.new, [
     Param('value', ListOf(Named('FestivalRuleItem'), (items) => List<FestivalRuleItem>.from(items)), named: false),
   ], parent: 'FestivalRules', fields: (v) => [v.value]),
@@ -1613,6 +1614,7 @@ final List<Surface> requests = [
   Built<FestivalRuleItemIndiaTelangana>('FestivalRuleItemIndiaTelangana', FestivalRuleItemIndiaTelangana.new, const [], parent: 'FestivalRuleItem', fields: (_) => const []),
   Built<FestivalRuleItemIndiaGujarat>('FestivalRuleItemIndiaGujarat', FestivalRuleItemIndiaGujarat.new, const [], parent: 'FestivalRuleItem', fields: (_) => const []),
   Built<FestivalRuleItemIndiaAndhraPradesh>('FestivalRuleItemIndiaAndhraPradesh', FestivalRuleItemIndiaAndhraPradesh.new, const [], parent: 'FestivalRuleItem', fields: (_) => const []),
+  Built<FestivalRuleItemIndiaUttarPradesh>('FestivalRuleItemIndiaUttarPradesh', FestivalRuleItemIndiaUttarPradesh.new, const [], parent: 'FestivalRuleItem', fields: (_) => const []),
   Built<FestivalRuleItemSaitRule>('FestivalRuleItemSaitRule', FestivalRuleItemSaitRule.new, [
     Param('value', Named('SaitRule'), named: false),
   ], parent: 'FestivalRuleItem', fields: (v) => [v.value]),
