@@ -107,13 +107,12 @@ const CENTRAL_LEFT: [&str; 5] = [
 
 /// *Dharmasindhu*'s rules this list keeps, each with whether the list
 /// holds it restricted.
-const BY_TEXT: [(&str, bool); 7] = [
+const BY_TEXT: [(&str, bool); 6] = [
     ("HOLIKA", true),
     ("JANMASHTAMI", false),
     ("RAKSHABANDHAN", true),
     ("HARITALIKA", true),
     ("NAVARATRA_ARAMBHA", true),
-    ("MAHA_NAVAMI", false),
     ("YAMA_DWITIYA", false),
 ];
 
@@ -464,11 +463,11 @@ impl FestivalRule {
     /// central list's rules for Maha Shivaratri, Rama Navami, Mahavir
     /// Jayanti and Buddha Purnima; *Dharmasindhu*'s for the Holika fire,
     /// Janmashtami, Raksha Bandhan, Hartalika Teej, the Navaratra's first
-    /// day, Mahanavami, Bhai Dooj and, as Vijaya Dashami, the Devi's
+    /// day, Bhai Dooj and, as Vijaya Dashami, the Devi's
     /// visarjana; Nepal's printed panchanga's for Basant Panchami, Samrat
     /// Ashok's birthday, Kabir's birthday, the Durga Puja's Saptami and
     /// Ashtami, Jiutiya and Chhath; Uttar Pradesh's Ravidas Jayanti,
-    /// Telangana's Deepawali, the Jain pack's Anant Chaturdashi and
+    /// Telangana's Mahanavami and Deepawali, the Jain pack's Anant Chaturdashi and
     /// Odisha's Guru Gobind Singh's birthday; and the state's own Janaki
     /// Navami.
     ///
@@ -519,7 +518,20 @@ impl FestivalRule {
         rules.extend(kept_from(
             &FestivalRule::india_telangana(),
             Tradition::Hindu,
-            &measured("LAKSHMI_PUJA", "Deepawali, Ashvina's new moon (C1569)"),
+            &[
+                (
+                    "MAHA_NAVAMI",
+                    "MAHA_NAVAMI",
+                    false,
+                    "the Durga Puja's Navami, Ashvina's bright 9th, at midday; Dharmasindhu's rule meets as many notifications and breaks its fast after the Devi's visarjana, which this list keeps as Vijaya Dashami (C1562, C1567)",
+                ),
+                (
+                    "LAKSHMI_PUJA",
+                    "LAKSHMI_PUJA",
+                    false,
+                    "Deepawali, Ashvina's new moon (C1569)",
+                ),
+            ],
             "Telangana's list",
         ));
         rules.extend(kept_from(
