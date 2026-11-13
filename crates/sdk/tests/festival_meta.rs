@@ -846,6 +846,7 @@ fn a_region_is_kept_by_its_iso_code_and_names_its_pack() -> Result<(), teistro::
         (FestivalPack::IndiaUttarPradesh, "IN-UP", "IN-BR"),
         (FestivalPack::IndiaOdisha, "IN-OD", "IN-WB"),
         (FestivalPack::IndiaBihar, "IN-BR", "IN-UP"),
+        (FestivalPack::IndiaRajasthan, "IN-RJ", "IN-GJ"),
     ];
     for (pack, code, neighbour) in coded {
         assert_eq!(pack.region(), Some(code));

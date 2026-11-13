@@ -3973,6 +3973,58 @@
     "RAJENDRA_PRASAD_JAYANTI": {
       "name": "डॉ. राजेन्द्र प्रसाद जयंती",
       "prose": "डॉ. राजेन्द्र प्रसाद जयंती"
+    },
+    "DEVNARAYAN_JAYANTI": {
+      "name": "देवनारायण जयंती",
+      "prose": "देवनारायण जयंती"
+    },
+    "RAMDEV_JAYANTI": {
+      "name": "रामदेव जयंती एवं तेजा दशमी",
+      "prose": "रामदेव जयंती एवं तेजा दशमी"
+    },
+    "VISHWAKARMA_JAYANTI": {
+      "name": "विश्वकर्मा जयंती",
+      "prose": "विश्वकर्मा जयंती"
+    },
+    "RAMCHARAN_JAYANTI": {
+      "name": "स्वामी रामचरण जयंती",
+      "prose": "स्वामी रामचरण जयंती"
+    },
+    "DAYANAND_SARASWATI_JAYANTI": {
+      "name": "महर्षि दयानन्द सरस्वती जयंती",
+      "prose": "महर्षि दयानन्द सरस्वती जयंती"
+    },
+    "SAIN_JAYANTI": {
+      "name": "सैन जयंती",
+      "prose": "सैन जयंती"
+    },
+    "THADRI": {
+      "name": "थदड़ी",
+      "prose": "थदड़ी"
+    },
+    "PARSHVANATH_JAYANTI": {
+      "name": "श्री पार्श्वनाथ जयंती",
+      "prose": "श्री पार्श्वनाथ जयंती"
+    },
+    "PHULE_JAYANTI": {
+      "name": "महात्मा ज्योतिबा फुले जयंती",
+      "prose": "महात्मा ज्योतिबा फुले जयंती"
+    },
+    "VISHWA_ADIVASI_DIWAS": {
+      "name": "विश्व आदिवासी दिवस",
+      "prose": "विश्व आदिवासी दिवस"
+    },
+    "GADGE_MAHARAJ_JAYANTI": {
+      "name": "गाडगे महाराज जयंती",
+      "prose": "गाडगे महाराज जयंती"
+    },
+    "LOHRI": {
+      "name": "लोहड़ी पर्व",
+      "prose": "लोहड़ी पर्व"
+    },
+    "VAISAKHI": {
+      "name": "वैशाखी",
+      "prose": "वैशाखी"
     }
   },
   "era": {

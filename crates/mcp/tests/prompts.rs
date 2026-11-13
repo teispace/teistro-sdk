@@ -258,7 +258,8 @@ fn a_prompts_argument_completes_from_its_table() {
             "INDIA_ANDHRA_PRADESH",
             "INDIA_UTTAR_PRADESH",
             "INDIA_ODISHA",
-            "INDIA_BIHAR"
+            "INDIA_BIHAR",
+            "INDIA_RAJASTHAN"
         ])
     );
     let date = complete("birth-chart", "date", "1990");

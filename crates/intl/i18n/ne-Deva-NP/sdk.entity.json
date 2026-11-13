@@ -5466,6 +5466,58 @@
     "RAJENDRA_PRASAD_JAYANTI": {
       "name": "डा. राजेन्द्र प्रसाद जयन्ती",
       "prose": "डा. राजेन्द्र प्रसाद जयन्ती"
+    },
+    "DEVNARAYAN_JAYANTI": {
+      "name": "देवनारायण जयन्ती",
+      "prose": "देवनारायण जयन्ती"
+    },
+    "RAMDEV_JAYANTI": {
+      "name": "रामदेव जयन्ती र तेजा दशमी",
+      "prose": "रामदेव जयन्ती र तेजा दशमी"
+    },
+    "VISHWAKARMA_JAYANTI": {
+      "name": "विश्वकर्मा जयन्ती",
+      "prose": "विश्वकर्मा जयन्ती"
+    },
+    "RAMCHARAN_JAYANTI": {
+      "name": "स्वामी रामचरण जयन्ती",
+      "prose": "स्वामी रामचरण जयन्ती"
+    },
+    "DAYANAND_SARASWATI_JAYANTI": {
+      "name": "महर्षि दयानन्द सरस्वती जयन्ती",
+      "prose": "महर्षि दयानन्द सरस्वती जयन्ती"
+    },
+    "SAIN_JAYANTI": {
+      "name": "सैन जयन्ती",
+      "prose": "सैन जयन्ती"
+    },
+    "THADRI": {
+      "name": "थदडी",
+      "prose": "थदडी"
+    },
+    "PARSHVANATH_JAYANTI": {
+      "name": "श्री पार्श्वनाथ जयन्ती",
+      "prose": "श्री पार्श्वनाथ जयन्ती"
+    },
+    "PHULE_JAYANTI": {
+      "name": "महात्मा ज्योतिबा फुले जयन्ती",
+      "prose": "महात्मा ज्योतिबा फुले जयन्ती"
+    },
+    "VISHWA_ADIVASI_DIWAS": {
+      "name": "विश्व आदिवासी दिवस",
+      "prose": "विश्व आदिवासी दिवस"
+    },
+    "GADGE_MAHARAJ_JAYANTI": {
+      "name": "गाडगे महाराज जयन्ती",
+      "prose": "गाडगे महाराज जयन्ती"
+    },
+    "LOHRI": {
+      "name": "लोहडी पर्व",
+      "prose": "लोहडी पर्व"
+    },
+    "VAISAKHI": {
+      "name": "वैशाखी",
+      "prose": "वैशाखी"
     }
   },
   "agni_vasa": {

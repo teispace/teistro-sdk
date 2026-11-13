@@ -177,6 +177,14 @@ pub enum FestivalPack {
     /// the Durga Puja's days, Makar Sankranti by the Sun, and the days set by
     /// the moon as printed, marked subject to the sighting.
     IndiaBihar,
+    /// Rajasthan's public holidays (`03-design/rajasthan-holidays.md`,
+    /// [`FestivalRule::india_rajasthan`]): the General Administration
+    /// (Group-6) Department's yearly notification by rule, its optional
+    /// holidays marked optional, the state's own days (Devnarayan, Ramdev
+    /// and Sain Jayanti, Maharana Pratap's birthday) by the amanta month,
+    /// Vaisakhi by the Sun, and the days set by the moon as printed, marked
+    /// subject to the sighting.
+    IndiaRajasthan,
 }
 
 /// Puts each rule's sourced values on it, from `of` its key.
@@ -198,7 +206,7 @@ fn by_text(key: &str) -> FestivalMeta {
 
 impl FestivalPack {
     /// Every pack the SDK ships.
-    pub const ALL: [FestivalPack; 20] = [
+    pub const ALL: [FestivalPack; 21] = [
         FestivalPack::Dharmasindhu,
         FestivalPack::Nepal,
         FestivalPack::NepalPanchanga,
@@ -219,6 +227,7 @@ impl FestivalPack {
         FestivalPack::IndiaUttarPradesh,
         FestivalPack::IndiaOdisha,
         FestivalPack::IndiaBihar,
+        FestivalPack::IndiaRajasthan,
     ];
 
     /// Its key, as a request names it.
@@ -245,6 +254,7 @@ impl FestivalPack {
             FestivalPack::IndiaUttarPradesh => "INDIA_UTTAR_PRADESH",
             FestivalPack::IndiaOdisha => "INDIA_ODISHA",
             FestivalPack::IndiaBihar => "INDIA_BIHAR",
+            FestivalPack::IndiaRajasthan => "INDIA_RAJASTHAN",
         }
     }
 
@@ -276,6 +286,7 @@ impl FestivalPack {
             FestivalPack::IndiaUttarPradesh => Some("IN-UP"),
             FestivalPack::IndiaOdisha => Some("IN-OD"),
             FestivalPack::IndiaBihar => Some("IN-BR"),
+            FestivalPack::IndiaRajasthan => Some("IN-RJ"),
             FestivalPack::Dharmasindhu
             | FestivalPack::Nepal
             | FestivalPack::PitriPaksha
@@ -301,6 +312,7 @@ impl FestivalPack {
     /// assert_eq!(FestivalPack::for_region("IN-UP"), Some(FestivalPack::IndiaUttarPradesh));
     /// assert_eq!(FestivalPack::for_region("IN-OD"), Some(FestivalPack::IndiaOdisha));
     /// assert_eq!(FestivalPack::for_region("IN-BR"), Some(FestivalPack::IndiaBihar));
+    /// assert_eq!(FestivalPack::for_region("IN-RJ"), Some(FestivalPack::IndiaRajasthan));
     /// assert_eq!(FestivalPack::for_region("IN-HR"), Some(FestivalPack::IndiaCentral));
     /// assert_eq!(FestivalPack::for_region("NP-P3"), Some(FestivalPack::NepalPanchanga));
     /// assert_eq!(FestivalPack::for_region("US-CA"), None);
@@ -345,6 +357,7 @@ impl FestivalPack {
             FestivalPack::IndiaUttarPradesh => FestivalRule::india_uttar_pradesh(),
             FestivalPack::IndiaOdisha => FestivalRule::india_odisha(),
             FestivalPack::IndiaBihar => FestivalRule::india_bihar(),
+            FestivalPack::IndiaRajasthan => FestivalRule::india_rajasthan(),
         }
     }
 
@@ -371,7 +384,8 @@ impl FestivalPack {
             | FestivalPack::IndiaAndhraPradesh
             | FestivalPack::IndiaUttarPradesh
             | FestivalPack::IndiaOdisha
-            | FestivalPack::IndiaBihar => Vec::new(),
+            | FestivalPack::IndiaBihar
+            | FestivalPack::IndiaRajasthan => Vec::new(),
             FestivalPack::Gaudiya => stamped(vec![EkadashiRule::hari_bhakti_vilasa()], by_text),
         }
     }
@@ -402,6 +416,7 @@ impl FestivalPack {
             FestivalPack::IndiaUttarPradesh => DatedRule::india_uttar_pradesh(),
             FestivalPack::IndiaOdisha => DatedRule::india_odisha(),
             FestivalPack::IndiaBihar => DatedRule::india_bihar(),
+            FestivalPack::IndiaRajasthan => DatedRule::india_rajasthan(),
         }
     }
 
@@ -427,7 +442,8 @@ impl FestivalPack {
             | FestivalPack::IndiaAndhraPradesh
             | FestivalPack::IndiaUttarPradesh
             | FestivalPack::IndiaOdisha
-            | FestivalPack::IndiaBihar => Vec::new(),
+            | FestivalPack::IndiaBihar
+            | FestivalPack::IndiaRajasthan => Vec::new(),
             FestivalPack::Nepal => SaitRule::nepal(),
             FestivalPack::NepalPanchanga => {
                 let mut saits = SaitRule::nepal();
@@ -465,6 +481,7 @@ impl FestivalPack {
             FestivalPack::IndiaUttarPradesh => FollowingRule::india_uttar_pradesh(),
             FestivalPack::IndiaOdisha => FollowingRule::india_odisha(),
             FestivalPack::IndiaBihar => FollowingRule::india_bihar(),
+            FestivalPack::IndiaRajasthan => FollowingRule::india_rajasthan(),
         }
     }
 
@@ -485,6 +502,7 @@ impl FestivalPack {
             FestivalPack::IndiaUttarPradesh => vec![PublishedSet::india_uttar_pradesh()],
             FestivalPack::IndiaOdisha => vec![PublishedSet::india_odisha()],
             FestivalPack::IndiaBihar => vec![PublishedSet::india_bihar()],
+            FestivalPack::IndiaRajasthan => vec![PublishedSet::india_rajasthan()],
             _ => Vec::new(),
         }
     }

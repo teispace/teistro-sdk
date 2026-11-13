@@ -32,9 +32,10 @@
 //!   Pradesh's at Amaravati ([`andhra_pradesh`]), the
 //!   `INDIA_UTTAR_PRADESH` pack against the Government of Uttar
 //!   Pradesh's at Lucknow ([`uttar_pradesh`]), the `INDIA_ODISHA` pack
-//!   against the Government of Odisha's at Bhubaneswar ([`odisha`]), and
+//!   against the Government of Odisha's at Bhubaneswar ([`odisha`]),
 //!   the `INDIA_BIHAR` pack against the Government of Bihar's at Patna
-//!   ([`bihar`]).
+//!   ([`bihar`]), and the `INDIA_RAJASTHAN` pack against the Government
+//!   of Rajasthan's at Jaipur ([`rajasthan`]).
 //!
 //! Only the seasons the karmakala rules live in are founded, February to
 //! May and August to November, since a year of almanac is what the pass
@@ -68,6 +69,7 @@ mod nepal;
 mod odisha;
 mod panchanga;
 mod purnima;
+mod rajasthan;
 mod sait;
 mod tamil_nadu;
 mod telangana;
@@ -498,6 +500,7 @@ fn page() -> Result<String, String> {
     let uttar = uttar_pradesh::compare(&mut problems)?;
     let odisha = odisha::compare(&mut problems)?;
     let bihar = bihar::compare(&mut problems)?;
+    let rajasthan = rajasthan::compare(&mut problems)?;
     if !problems.is_empty() {
         return Err(problems.join("\n      "));
     }
@@ -521,6 +524,7 @@ fn page() -> Result<String, String> {
     uttar_pradesh::render(&mut out, &uttar);
     odisha::render(&mut out, &odisha);
     bihar::render(&mut out, &bihar);
+    rajasthan::render(&mut out, &rajasthan);
     Ok(out)
 }
 

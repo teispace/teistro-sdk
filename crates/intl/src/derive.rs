@@ -572,7 +572,7 @@ mod tests {
         // (SR-38).
         assert_eq!(derived.files.len(), 2 + DERIVED_MESSAGES.len());
         assert_eq!(
-            derived.entities, 1316,
+            derived.entities, 1329,
             "408 until the 18 dasha systems were named, 426 until the six ritus, \
              432 until the year's six offices, two texts and four rules, 444 until \
              every listed member was named (SR-12), 792 until the round and petalled \
@@ -582,7 +582,7 @@ mod tests {
              Karnataka's twelve, 1264 until Telangana's seven, 1271 until Gujarat's three, \
              1274 until Andhra Pradesh's one, \
              1275 until SR-01's nine, 1284 until Uttar Pradesh's ten, \
-             1294 until Odisha's thirteen, 1307 until Bihar's nine"
+             1294 until Odisha's thirteen, 1307 until Bihar's nine, 1316 until Rajasthan's thirteen"
         );
         assert!(derived.stale.is_empty(), "{:?}", derived.stale);
 

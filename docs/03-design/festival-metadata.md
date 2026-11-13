@@ -91,6 +91,7 @@ every key a shipped set names:
 | `IN-KL` | `KERALA` | `INDIA_KERALA` |
 | `IN-MH` | `MAHARASHTRA` | `INDIA_MAHARASHTRA` |
 | `IN-OD` | | `INDIA_ODISHA` |
+| `IN-RJ` | | `INDIA_RAJASTHAN` |
 | `IN-TG` | | `INDIA_TELANGANA` |
 | `IN-TN` | `TAMIL_NADU` | `INDIA_TAMIL_NADU` |
 | `IN-UP` | | `INDIA_UTTAR_PRADESH` |

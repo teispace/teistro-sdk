@@ -46,6 +46,7 @@ mod india_karnataka;
 mod india_kerala;
 mod india_maharashtra;
 mod india_odisha;
+mod india_rajasthan;
 mod india_tamil_nadu;
 mod india_telangana;
 mod india_uttar_pradesh;

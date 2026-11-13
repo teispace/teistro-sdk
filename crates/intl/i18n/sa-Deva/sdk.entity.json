@@ -4925,6 +4925,58 @@
     "RAJENDRA_PRASAD_JAYANTI": {
       "name": "राजेन्द्रप्रसादजयन्ती",
       "prose": "राजेन्द्रप्रसादजयन्ती"
+    },
+    "DEVNARAYAN_JAYANTI": {
+      "name": "देवनारायणजयन्ती",
+      "prose": "देवनारायणजयन्ती"
+    },
+    "RAMDEV_JAYANTI": {
+      "name": "रामदेवजयन्ती तेजादशमी च",
+      "prose": "रामदेवजयन्ती तेजादशमी च"
+    },
+    "VISHWAKARMA_JAYANTI": {
+      "name": "विश्वकर्मजयन्ती",
+      "prose": "विश्वकर्मजयन्ती"
+    },
+    "RAMCHARAN_JAYANTI": {
+      "name": "स्वामिरामचरणजयन्ती",
+      "prose": "स्वामिरामचरणजयन्ती"
+    },
+    "DAYANAND_SARASWATI_JAYANTI": {
+      "name": "महर्षिदयानन्दसरस्वतीजयन्ती",
+      "prose": "महर्षिदयानन्दसरस्वतीजयन्ती"
+    },
+    "SAIN_JAYANTI": {
+      "name": "सैनजयन्ती",
+      "prose": "सैनजयन्ती"
+    },
+    "THADRI": {
+      "name": "थदडी",
+      "prose": "थदडी"
+    },
+    "PARSHVANATH_JAYANTI": {
+      "name": "श्रीपार्श्वनाथजयन्ती",
+      "prose": "श्रीपार्श्वनाथजयन्ती"
+    },
+    "PHULE_JAYANTI": {
+      "name": "महात्मज्योतिबाफुलेजयन्ती",
+      "prose": "महात्मज्योतिबाफुलेजयन्ती"
+    },
+    "VISHWA_ADIVASI_DIWAS": {
+      "name": "विश्वादिवासिदिवसः",
+      "prose": "विश्वादिवासिदिवसः"
+    },
+    "GADGE_MAHARAJ_JAYANTI": {
+      "name": "गाडगेमहाराजजयन्ती",
+      "prose": "गाडगेमहाराजजयन्ती"
+    },
+    "LOHRI": {
+      "name": "लोहडीपर्व",
+      "prose": "लोहडीपर्व"
+    },
+    "VAISAKHI": {
+      "name": "वैशाखी",
+      "prose": "वैशाखी"
     }
   },
   "year_office": {
