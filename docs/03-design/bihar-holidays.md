@@ -114,7 +114,8 @@ At Patna, 341 of the 363 rows meet the print (`festival-measured.md` §22, and
 per year in `crates/sdk/tests/bihar.rs`). The rows are each year's reckoned days
 of the three schedules and the sixteen fixed days, which stand in every year.
 A row is a key's first day of the year; 2025's second Guru Gobind Singh
-Jayanti, 27 December, meets the print too:
+Jayanti, 27 December, meets the print too, and 2022's, 29 December, which no list
+holds, parts with 2023's (C1565):
 
 | year | met / printed |
 |---|---|

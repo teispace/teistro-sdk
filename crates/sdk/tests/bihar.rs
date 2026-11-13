@@ -284,13 +284,16 @@ const CIVIL: [(&str, (u8, u8)); 16] = [
 type Part = (i32, &'static str, &'static [(u8, u8)]);
 
 /// The keys that part from the print, with the days the rule gives
-/// (`festival-measured.md` §22, C1565 to C1571).
-const PARTS: [Part; 22] = [
+/// (`festival-measured.md` §22, C1561, C1565 to C1571). Guru Gobind Singh's
+/// birthday of 2022 meets on its first day, which the page's row holds, and
+/// parts on its second, 29 December, where the 2023 list prints 5 January.
+const PARTS: [Part; 23] = [
     (2019, "SAMRAT_ASHOK_ASHTAMI", &[(4, 13)]),
     (2019, "MAHA_NAVAMI", &[(10, 6)]),
     (2020, "MAHA_NAVAMI", &[(10, 24)]),
     (2021, "SITA_NAVAMI", &[(5, 21)]),
     (2022, "UTTARAYANA_PUNYAKALA", &[(1, 14)]),
+    (2022, "GURU_GOBIND_SINGH_JAYANTI", &[(1, 9), (12, 29)]),
     (2022, "RAKSHABANDHAN", &[(8, 11)]),
     (2022, "JANMASHTAMI", &[(8, 18)]),
     (2023, "GURU_GOBIND_SINGH_JAYANTI", &[]),
