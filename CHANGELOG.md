@@ -67,9 +67,9 @@ region `IN-BR` now reckons `INDIA_BIHAR`, where it kept `INDIA_CENTRAL`.
   as copied (C1560): Schedule-1's general holidays, Schedule-3's public holidays and Schedule-2's restricted
   holidays, the latter `optional`:
   - each lunar day by the shipped rule that meets the most notifications, measured at Patna (C1562):
-    *Dharmasindhu*'s Holika Dahan, Janmashtami, Raksha Bandhan, Mahanavami, Bhai Dooj and Vijaya Dashami, the
+    *Dharmasindhu*'s Holika Dahan, Janmashtami, Raksha Bandhan, Bhai Dooj and Vijaya Dashami, the
     print's Basant Panchami, Samrat Ashok Ashtami, the Durga Puja's Saptami and Ashtami and Chhath, Uttar
-    Pradesh's Ravidas Jayanti, Telangana's Deepawali, the Jain pack's Anant Chaturdashi and Odisha's Guru Gobind
+    Pradesh's Ravidas Jayanti, Telangana's Mahanavami and Deepawali, the Jain pack's Anant Chaturdashi and Odisha's Guru Gobind
     Singh Jayanti among them;
   - Janaki Navami on Vaishakha's bright 9th at sunrise, the one new rule (C1561);
   - Holi's second day, Kharna, Chhath's morning arghya and the Durga Puja's Ekadashi counted from their festival,

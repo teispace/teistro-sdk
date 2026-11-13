@@ -519,10 +519,7 @@ impl FestivalRule {
         rules.extend(kept_from(
             &FestivalRule::india_telangana(),
             Tradition::Hindu,
-            &measured(
-                "LAKSHMI_PUJA",
-                "Deepawali, Ashvina's new moon (C1569)",
-            ),
+            &measured("LAKSHMI_PUJA", "Deepawali, Ashvina's new moon (C1569)"),
             "Telangana's list",
         ));
         rules.extend(kept_from(
@@ -545,9 +542,7 @@ impl FestivalRule {
             ),
             "Odisha's list",
         ));
-        rules.extend(STATE.own(&BIHAR, |_, what| {
-            format!("{NOTICE}: {what}; {ALMANAC}")
-        }));
+        rules.extend(STATE.own(&BIHAR, |_, what| format!("{NOTICE}: {what}; {ALMANAC}")));
         rules
     }
 }

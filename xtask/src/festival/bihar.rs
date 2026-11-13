@@ -323,12 +323,12 @@ const PARTS: [(i32, &str, &str); 22] = [
     (
         2019,
         "MAHA_NAVAMI",
-        "the bright 9th runs from 10:55 on 6 October to 12:38 on the 7th; Dharmasindhu's rule takes the 6th, and the notification lists the 7th, whose sunrise it holds (C1567)",
+        "the bright 9th runs from 10:55 on 6 October to 12:38 on the 7th, holding both middays; Telangana's rule takes the 6th, and the notification lists the 7th, whose sunrise it holds (C1567)",
     ),
     (
         2020,
         "MAHA_NAVAMI",
-        "the bright 9th runs from 06:59 on 24 October to 07:42 on the 25th; Dharmasindhu's rule takes the 24th, the day it fills, and the notification lists the 25th, whose sunrise it holds (C1567)",
+        "the bright 9th runs from 06:59 on 24 October to 07:42 on the 25th; Telangana's rule takes the 24th, whose midday it holds, and the notification lists the 25th, whose sunrise it holds (C1567)",
     ),
     (
         2021,

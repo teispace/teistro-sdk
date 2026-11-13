@@ -62,11 +62,11 @@ Christmas Eve `CHRISTIAN`, Guru Gobind Singh's and Guru Nanak's birthdays
 |---|---|---|---|
 | Republic Day, Independence Day, Gandhi Jayanti, Christmas, Good Friday | as `INDIA_CENTRAL` | the central list's rule | the notification |
 | Maha Shivaratri, Holi, Ram Navami, Mahavir Jayanti, Buddha Purnima | `SHIVARATRI`, `HOLI`, `RAMA_NAVAMI`, `MAHAVIR_JAYANTI`, `BUDDHA_JAYANTI` | the central list's rule; Holi the day after `HOLIKA` | *Dharmasindhu* and a printed panchanga, as the central list cites them |
-| Holika Dahan, Raksha Bandhan, Hartalika Teej, Kalash Sthapana (restricted); Janmashtami, Durga Puja (Navami), Chitragupta Puja and Bhai Dooj | `HOLIKA`, `RAKSHABANDHAN`, `HARITALIKA`, `NAVARATRA_ARAMBHA`, `JANMASHTAMI`, `MAHA_NAVAMI`, `YAMA_DWITIYA` | `DHARMASINDHU`'s rule | *Dharmasindhu* (C1562) |
+| Holika Dahan, Raksha Bandhan, Hartalika Teej, Kalash Sthapana (restricted); Janmashtami, Chitragupta Puja and Bhai Dooj | `HOLIKA`, `RAKSHABANDHAN`, `HARITALIKA`, `NAVARATRA_ARAMBHA`, `JANMASHTAMI`, `YAMA_DWITIYA` | `DHARMASINDHU`'s rule | *Dharmasindhu* (C1562) |
 | Durga Puja (Vijaya Dashami) | `VIJAYA_DASHAMI` | `DHARMASINDHU`'s Devi visarjana | *Dharmasindhu* p. 70 (C1562) |
 | Basant Panchami and Saraswati Puja, Samrat Ashok Ashtami, Kabir Jayanti, Durga Puja (Saptami, Ashtami), Chhath; Jiutiya (restricted) | `BASANTA_PANCHAMI`, `SAMRAT_ASHOK_ASHTAMI`, `KABIR_JAYANTI`, `PHULPATI`, `MAHA_ASHTAMI`, `CHHATH`, `JITIYA` | `NEPAL_PANCHANGA`'s rule; Samrat Ashok Ashtami its Chaite Dashain | a printed panchanga (C1562) |
 | Sant Ravidas Jayanti | `RAVIDAS_JAYANTI` | Uttar Pradesh's rule, Magha's full moon at sunrise | Uttar Pradesh's list (C1521) |
-| Deepawali | `LAKSHMI_PUJA` | Telangana's rule | Telangana's list (C1562) |
+| Durga Puja (Navami), Deepawali | `MAHA_NAVAMI`, `LAKSHMI_PUJA` | Telangana's rule; the Navami at midday | Telangana's list (C1562) |
 | Anant Chaturdashi (restricted) | `ANANTA_CHATURDASHI` | the Jain pack's rule | Sangave (C1562) |
 | Guru Gobind Singh Jayanti | `GURU_GOBIND_SINGH_JAYANTI` | Odisha's rule, Pausha's bright 7th at sunrise | Odisha's list (C1565) |
 | Janaki Navami | `SITA_NAVAMI` | Vaishakha's bright 9th at sunrise | the notifications (C1561) |
@@ -134,7 +134,7 @@ years, and a tie keeps the text's (C1562).
 Twenty-two rows part, each named with its cause. No rule was fitted to them:
 
 - **The Durga Puja's days** (C1567):
-  - Mahanavami, 2019 and 2020. *Dharmasindhu*'s rule takes the earlier day,
+  - Mahanavami, 2019 and 2020. Telangana's midday rule takes the earlier day,
     and the notification the day whose sunrise holds the 9th.
   - Vijaya Dashami, 2024, and the day after it. The notification lists the
     12th, whose afternoon holds the 10th, where the visarjana keeps the 13th.
