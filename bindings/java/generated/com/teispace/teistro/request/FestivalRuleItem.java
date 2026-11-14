@@ -70,6 +70,9 @@ public sealed interface FestivalRuleItem extends RequestJson permits FestivalRul
     /** {@code INDIA_BIHAR}. */
     FestivalRuleItem INDIA_BIHAR = Key.INDIA_BIHAR;
 
+    /** {@code INDIA_RAJASTHAN}. */
+    FestivalRuleItem INDIA_RAJASTHAN = Key.INDIA_RAJASTHAN;
+
     /**
      * The value, as a {@code FestivalRuleItem}.
      *
@@ -250,7 +253,11 @@ public sealed interface FestivalRuleItem extends RequestJson permits FestivalRul
         /**
          * {@code INDIA_BIHAR}.
          */
-        INDIA_BIHAR("INDIA_BIHAR");
+        INDIA_BIHAR("INDIA_BIHAR"),
+        /**
+         * {@code INDIA_RAJASTHAN}.
+         */
+        INDIA_RAJASTHAN("INDIA_RAJASTHAN");
 
         private final String key;
 

@@ -1007,6 +1007,19 @@ class FestivalKey(enum.StrEnum):
     JAYAPRAKASH_NARAYAN_JAYANTI = "festival.JAYAPRAKASH_NARAYAN_JAYANTI"
     SHRI_KRISHNA_SINHA_JAYANTI = "festival.SHRI_KRISHNA_SINHA_JAYANTI"
     RAJENDRA_PRASAD_JAYANTI = "festival.RAJENDRA_PRASAD_JAYANTI"
+    DEVNARAYAN_JAYANTI = "festival.DEVNARAYAN_JAYANTI"
+    RAMDEV_JAYANTI = "festival.RAMDEV_JAYANTI"
+    VISHWAKARMA_JAYANTI = "festival.VISHWAKARMA_JAYANTI"
+    RAMCHARAN_JAYANTI = "festival.RAMCHARAN_JAYANTI"
+    DAYANAND_SARASWATI_JAYANTI = "festival.DAYANAND_SARASWATI_JAYANTI"
+    SAIN_JAYANTI = "festival.SAIN_JAYANTI"
+    THADRI = "festival.THADRI"
+    PARSHVANATH_JAYANTI = "festival.PARSHVANATH_JAYANTI"
+    PHULE_JAYANTI = "festival.PHULE_JAYANTI"
+    VISHWA_ADIVASI_DIWAS = "festival.VISHWA_ADIVASI_DIWAS"
+    GADGE_MAHARAJ_JAYANTI = "festival.GADGE_MAHARAJ_JAYANTI"
+    LOHRI = "festival.LOHRI"
+    VAISAKHI = "festival.VAISAKHI"
 
 
 class FestivalKindKey(enum.StrEnum):
@@ -7760,6 +7773,11 @@ class MessagesSdkEntityFestival:
         return self._r.entity("festival.DATTATREYA_JAYANTI")
 
     @property
+    def dayanand_saraswati_jayanti(self) -> EntityForms:
+        """The forms of `festival.DAYANAND_SARASWATI_JAYANTI` in the current locale."""
+        return self._r.entity("festival.DAYANAND_SARASWATI_JAYANTI")
+
+    @property
     def democracy_day(self) -> EntityForms:
         """The forms of `festival.DEMOCRACY_DAY` in the current locale."""
         return self._r.entity("festival.DEMOCRACY_DAY")
@@ -7788,6 +7806,11 @@ class MessagesSdkEntityFestival:
     def devi_visarjan(self) -> EntityForms:
         """The forms of `festival.DEVI_VISARJAN` in the current locale."""
         return self._r.entity("festival.DEVI_VISARJAN")
+
+    @property
+    def devnarayan_jayanti(self) -> EntityForms:
+        """The forms of `festival.DEVNARAYAN_JAYANTI` in the current locale."""
+        return self._r.entity("festival.DEVNARAYAN_JAYANTI")
 
     @property
     def dhanteras(self) -> EntityForms:
@@ -7943,6 +7966,11 @@ class MessagesSdkEntityFestival:
     def fulkharka_gangajamuna_mela(self) -> EntityForms:
         """The forms of `festival.FULKHARKA_GANGAJAMUNA_MELA` in the current locale."""
         return self._r.entity("festival.FULKHARKA_GANGAJAMUNA_MELA")
+
+    @property
+    def gadge_maharaj_jayanti(self) -> EntityForms:
+        """The forms of `festival.GADGE_MAHARAJ_JAYANTI` in the current locale."""
+        return self._r.entity("festival.GADGE_MAHARAJ_JAYANTI")
 
     @property
     def gaidu_puja(self) -> EntityForms:
@@ -8610,6 +8638,11 @@ class MessagesSdkEntityFestival:
         return self._r.entity("festival.LEKHNATH_PAUDYAL_JAYANTI")
 
     @property
+    def lohri(self) -> EntityForms:
+        """The forms of `festival.LOHRI` in the current locale."""
+        return self._r.entity("festival.LOHRI")
+
+    @property
     def loktantra_diwas(self) -> EntityForms:
         """The forms of `festival.LOKTANTRA_DIWAS` in the current locale."""
         return self._r.entity("festival.LOKTANTRA_DIWAS")
@@ -8980,6 +9013,11 @@ class MessagesSdkEntityFestival:
         return self._r.entity("festival.PARASHURAMA_JAYANTI")
 
     @property
+    def parshvanath_jayanti(self) -> EntityForms:
+        """The forms of `festival.PARSHVANATH_JAYANTI` in the current locale."""
+        return self._r.entity("festival.PARSHVANATH_JAYANTI")
+
+    @property
     def paryushana(self) -> EntityForms:
         """The forms of `festival.PARYUSHANA` in the current locale."""
         return self._r.entity("festival.PARYUSHANA")
@@ -9003,6 +9041,11 @@ class MessagesSdkEntityFestival:
     def pausha_putrada_ekadashi(self) -> EntityForms:
         """The forms of `festival.PAUSHA_PUTRADA_EKADASHI` in the current locale."""
         return self._r.entity("festival.PAUSHA_PUTRADA_EKADASHI")
+
+    @property
+    def phule_jayanti(self) -> EntityForms:
+        """The forms of `festival.PHULE_JAYANTI` in the current locale."""
+        return self._r.entity("festival.PHULE_JAYANTI")
 
     @property
     def phulpati(self) -> EntityForms:
@@ -9105,6 +9148,16 @@ class MessagesSdkEntityFestival:
         return self._r.entity("festival.RAMA_NAVAMI_VAISHNAVA")
 
     @property
+    def ramcharan_jayanti(self) -> EntityForms:
+        """The forms of `festival.RAMCHARAN_JAYANTI` in the current locale."""
+        return self._r.entity("festival.RAMCHARAN_JAYANTI")
+
+    @property
+    def ramdev_jayanti(self) -> EntityForms:
+        """The forms of `festival.RAMDEV_JAYANTI` in the current locale."""
+        return self._r.entity("festival.RAMDEV_JAYANTI")
+
+    @property
     def rameshwar_puja(self) -> EntityForms:
         """The forms of `festival.RAMESHWAR_PUJA` in the current locale."""
         return self._r.entity("festival.RAMESHWAR_PUJA")
@@ -9158,6 +9211,11 @@ class MessagesSdkEntityFestival:
     def safala_ekadashi(self) -> EntityForms:
         """The forms of `festival.SAFALA_EKADASHI` in the current locale."""
         return self._r.entity("festival.SAFALA_EKADASHI")
+
+    @property
+    def sain_jayanti(self) -> EntityForms:
+        """The forms of `festival.SAIN_JAYANTI` in the current locale."""
+        return self._r.entity("festival.SAIN_JAYANTI")
 
     @property
     def sakwo_changu_wone(self) -> EntityForms:
@@ -9430,6 +9488,11 @@ class MessagesSdkEntityFestival:
         return self._r.entity("festival.TAMU_LHOSAR")
 
     @property
+    def thadri(self) -> EntityForms:
+        """The forms of `festival.THADRI` in the current locale."""
+        return self._r.entity("festival.THADRI")
+
+    @property
     def thai_pongal(self) -> EntityForms:
         """The forms of `festival.THAI_PONGAL` in the current locale."""
         return self._r.entity("festival.THAI_PONGAL")
@@ -9580,6 +9643,11 @@ class MessagesSdkEntityFestival:
         return self._r.entity("festival.UZHAVAR_THIRUNAL")
 
     @property
+    def vaisakhi(self) -> EntityForms:
+        """The forms of `festival.VAISAKHI` in the current locale."""
+        return self._r.entity("festival.VAISAKHI")
+
+    @property
     def vaishakha_snana_arambha(self) -> EntityForms:
         """The forms of `festival.VAISHAKHA_SNANA_ARAMBHA` in the current locale."""
         return self._r.entity("festival.VAISHAKHA_SNANA_ARAMBHA")
@@ -9660,9 +9728,19 @@ class MessagesSdkEntityFestival:
         return self._r.entity("festival.VISHU")
 
     @property
+    def vishwakarma_jayanti(self) -> EntityForms:
+        """The forms of `festival.VISHWAKARMA_JAYANTI` in the current locale."""
+        return self._r.entity("festival.VISHWAKARMA_JAYANTI")
+
+    @property
     def vishwakarma_puja(self) -> EntityForms:
         """The forms of `festival.VISHWAKARMA_PUJA` in the current locale."""
         return self._r.entity("festival.VISHWAKARMA_PUJA")
+
+    @property
+    def vishwa_adivasi_diwas(self) -> EntityForms:
+        """The forms of `festival.VISHWA_ADIVASI_DIWAS` in the current locale."""
+        return self._r.entity("festival.VISHWA_ADIVASI_DIWAS")
 
     @property
     def vivah_panchami(self) -> EntityForms:

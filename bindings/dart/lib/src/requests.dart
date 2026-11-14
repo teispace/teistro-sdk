@@ -5982,6 +5982,17 @@ final class FestivalRulesIndiaBihar extends FestivalRules {
   List<Object?> get _fields => const [];
 }
 
+/// `INDIA_RAJASTHAN`.
+final class FestivalRulesIndiaRajasthan extends FestivalRules {
+  const FestivalRulesIndiaRajasthan();
+
+  @override
+  Object? get _wire => 'INDIA_RAJASTHAN';
+
+  @override
+  List<Object?> get _fields => const [];
+}
+
 /// The value itself.
 final class FestivalRulesValue extends FestivalRules {
   const FestivalRulesValue(this.value);
@@ -8553,6 +8564,17 @@ final class FestivalRuleItemIndiaBihar extends FestivalRuleItem {
 
   @override
   Object? get _wire => 'INDIA_BIHAR';
+
+  @override
+  List<Object?> get _fields => const [];
+}
+
+/// `INDIA_RAJASTHAN`.
+final class FestivalRuleItemIndiaRajasthan extends FestivalRuleItem {
+  const FestivalRuleItemIndiaRajasthan();
+
+  @override
+  Object? get _wire => 'INDIA_RAJASTHAN';
 
   @override
   List<Object?> get _fields => const [];

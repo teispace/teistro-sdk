@@ -4925,6 +4925,58 @@
     "RAJENDRA_PRASAD_JAYANTI": {
       "name": "Rājendraprasādajayantī",
       "prose": "Rājendraprasādajayantī"
+    },
+    "DEVNARAYAN_JAYANTI": {
+      "name": "Devanārāyaṇajayantī",
+      "prose": "Devanārāyaṇajayantī"
+    },
+    "RAMDEV_JAYANTI": {
+      "name": "Rāmadevajayantī Tejādaśamī Ca",
+      "prose": "Rāmadevajayantī Tejādaśamī Ca"
+    },
+    "VISHWAKARMA_JAYANTI": {
+      "name": "Viśvakarmajayantī",
+      "prose": "Viśvakarmajayantī"
+    },
+    "RAMCHARAN_JAYANTI": {
+      "name": "Svāmirāmacaraṇajayantī",
+      "prose": "Svāmirāmacaraṇajayantī"
+    },
+    "DAYANAND_SARASWATI_JAYANTI": {
+      "name": "Maharṣidayānandasarasvatījayantī",
+      "prose": "Maharṣidayānandasarasvatījayantī"
+    },
+    "SAIN_JAYANTI": {
+      "name": "Sainajayantī",
+      "prose": "Sainajayantī"
+    },
+    "THADRI": {
+      "name": "Thadaḍī",
+      "prose": "Thadaḍī"
+    },
+    "PARSHVANATH_JAYANTI": {
+      "name": "Śrīpārśvanāthajayantī",
+      "prose": "Śrīpārśvanāthajayantī"
+    },
+    "PHULE_JAYANTI": {
+      "name": "Mahātmajyotibāphulejayantī",
+      "prose": "Mahātmajyotibāphulejayantī"
+    },
+    "VISHWA_ADIVASI_DIWAS": {
+      "name": "Viśvādivāsidivasaḥ",
+      "prose": "Viśvādivāsidivasaḥ"
+    },
+    "GADGE_MAHARAJ_JAYANTI": {
+      "name": "Gāḍagemahārājajayantī",
+      "prose": "Gāḍagemahārājajayantī"
+    },
+    "LOHRI": {
+      "name": "Lohaḍīparva",
+      "prose": "Lohaḍīparva"
+    },
+    "VAISAKHI": {
+      "name": "Vaiśākhī",
+      "prose": "Vaiśākhī"
     }
   },
   "year_office": {

@@ -10345,6 +10345,15 @@ public final class Messages {
                 }
 
                 /**
+                 * The forms of `festival.DAYANAND_SARASWATI_JAYANTI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms dayanandSaraswatiJayanti() {
+                    return r.entity("festival.DAYANAND_SARASWATI_JAYANTI");
+                }
+
+                /**
                  * The forms of `festival.DEMOCRACY_DAY` in the current locale.
                  *
                  * @return the forms
@@ -10396,6 +10405,15 @@ public final class Messages {
                  */
                 public EntityForms deviVisarjan() {
                     return r.entity("festival.DEVI_VISARJAN");
+                }
+
+                /**
+                 * The forms of `festival.DEVNARAYAN_JAYANTI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms devnarayanJayanti() {
+                    return r.entity("festival.DEVNARAYAN_JAYANTI");
                 }
 
                 /**
@@ -10675,6 +10693,15 @@ public final class Messages {
                  */
                 public EntityForms fulkharkaGangajamunaMela() {
                     return r.entity("festival.FULKHARKA_GANGAJAMUNA_MELA");
+                }
+
+                /**
+                 * The forms of `festival.GADGE_MAHARAJ_JAYANTI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms gadgeMaharajJayanti() {
+                    return r.entity("festival.GADGE_MAHARAJ_JAYANTI");
                 }
 
                 /**
@@ -11875,6 +11902,15 @@ public final class Messages {
                 }
 
                 /**
+                 * The forms of `festival.LOHRI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms lohri() {
+                    return r.entity("festival.LOHRI");
+                }
+
+                /**
                  * The forms of `festival.LOKTANTRA_DIWAS` in the current locale.
                  *
                  * @return the forms
@@ -12541,6 +12577,15 @@ public final class Messages {
                 }
 
                 /**
+                 * The forms of `festival.PARSHVANATH_JAYANTI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms parshvanathJayanti() {
+                    return r.entity("festival.PARSHVANATH_JAYANTI");
+                }
+
+                /**
                  * The forms of `festival.PARYUSHANA` in the current locale.
                  *
                  * @return the forms
@@ -12583,6 +12628,15 @@ public final class Messages {
                  */
                 public EntityForms paushaPutradaEkadashi() {
                     return r.entity("festival.PAUSHA_PUTRADA_EKADASHI");
+                }
+
+                /**
+                 * The forms of `festival.PHULE_JAYANTI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms phuleJayanti() {
+                    return r.entity("festival.PHULE_JAYANTI");
                 }
 
                 /**
@@ -12766,6 +12820,24 @@ public final class Messages {
                 }
 
                 /**
+                 * The forms of `festival.RAMCHARAN_JAYANTI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms ramcharanJayanti() {
+                    return r.entity("festival.RAMCHARAN_JAYANTI");
+                }
+
+                /**
+                 * The forms of `festival.RAMDEV_JAYANTI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms ramdevJayanti() {
+                    return r.entity("festival.RAMDEV_JAYANTI");
+                }
+
+                /**
                  * The forms of `festival.RAMESHWAR_PUJA` in the current locale.
                  *
                  * @return the forms
@@ -12862,6 +12934,15 @@ public final class Messages {
                  */
                 public EntityForms safalaEkadashi() {
                     return r.entity("festival.SAFALA_EKADASHI");
+                }
+
+                /**
+                 * The forms of `festival.SAIN_JAYANTI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms sainJayanti() {
+                    return r.entity("festival.SAIN_JAYANTI");
                 }
 
                 /**
@@ -13351,6 +13432,15 @@ public final class Messages {
                 }
 
                 /**
+                 * The forms of `festival.THADRI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms thadri() {
+                    return r.entity("festival.THADRI");
+                }
+
+                /**
                  * The forms of `festival.THAI_PONGAL` in the current locale.
                  *
                  * @return the forms
@@ -13621,6 +13711,15 @@ public final class Messages {
                 }
 
                 /**
+                 * The forms of `festival.VAISAKHI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vaisakhi() {
+                    return r.entity("festival.VAISAKHI");
+                }
+
+                /**
                  * The forms of `festival.VAISHAKHA_SNANA_ARAMBHA` in the current locale.
                  *
                  * @return the forms
@@ -13765,12 +13864,30 @@ public final class Messages {
                 }
 
                 /**
+                 * The forms of `festival.VISHWAKARMA_JAYANTI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vishwakarmaJayanti() {
+                    return r.entity("festival.VISHWAKARMA_JAYANTI");
+                }
+
+                /**
                  * The forms of `festival.VISHWAKARMA_PUJA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms vishwakarmaPuja() {
                     return r.entity("festival.VISHWAKARMA_PUJA");
+                }
+
+                /**
+                 * The forms of `festival.VISHWA_ADIVASI_DIWAS` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vishwaAdivasiDiwas() {
+                    return r.entity("festival.VISHWA_ADIVASI_DIWAS");
                 }
 
                 /**

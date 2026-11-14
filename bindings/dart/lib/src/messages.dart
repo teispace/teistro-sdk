@@ -1064,7 +1064,20 @@ enum FestivalKey {
   anugrahNarayanSinhaJayanti('festival.ANUGRAH_NARAYAN_SINHA_JAYANTI'),
   jayaprakashNarayanJayanti('festival.JAYAPRAKASH_NARAYAN_JAYANTI'),
   shriKrishnaSinhaJayanti('festival.SHRI_KRISHNA_SINHA_JAYANTI'),
-  rajendraPrasadJayanti('festival.RAJENDRA_PRASAD_JAYANTI');
+  rajendraPrasadJayanti('festival.RAJENDRA_PRASAD_JAYANTI'),
+  devnarayanJayanti('festival.DEVNARAYAN_JAYANTI'),
+  ramdevJayanti('festival.RAMDEV_JAYANTI'),
+  vishwakarmaJayanti('festival.VISHWAKARMA_JAYANTI'),
+  ramcharanJayanti('festival.RAMCHARAN_JAYANTI'),
+  dayanandSaraswatiJayanti('festival.DAYANAND_SARASWATI_JAYANTI'),
+  sainJayanti('festival.SAIN_JAYANTI'),
+  thadri('festival.THADRI'),
+  parshvanathJayanti('festival.PARSHVANATH_JAYANTI'),
+  phuleJayanti('festival.PHULE_JAYANTI'),
+  vishwaAdivasiDiwas('festival.VISHWA_ADIVASI_DIWAS'),
+  gadgeMaharajJayanti('festival.GADGE_MAHARAJ_JAYANTI'),
+  lohri('festival.LOHRI'),
+  vaisakhi('festival.VAISAKHI');
 
   const FestivalKey(this.key);
 
@@ -3374,12 +3387,14 @@ final class MessagesSdkEntityFestival {
   EntityForms get dashaharaSnanaArambha => _r.entity('festival.DASHAHARA_SNANA_ARAMBHA');
   EntityForms get dashamiShraddha => _r.entity('festival.DASHAMI_SHRADDHA');
   EntityForms get dattatreyaJayanti => _r.entity('festival.DATTATREYA_JAYANTI');
+  EntityForms get dayanandSaraswatiJayanti => _r.entity('festival.DAYANAND_SARASWATI_JAYANTI');
   EntityForms get democracyDay => _r.entity('festival.DEMOCRACY_DAY');
   EntityForms get deopatanGangamaiRathJatra => _r.entity('festival.DEOPATAN_GANGAMAI_RATH_JATRA');
   EntityForms get deopatanTrishulJatra => _r.entity('festival.DEOPATAN_TRISHUL_JATRA');
   EntityForms get devaraDasimayyaJayanti => _r.entity('festival.DEVARA_DASIMAYYA_JAYANTI');
   EntityForms get devghatMakarSnan => _r.entity('festival.DEVGHAT_MAKAR_SNAN');
   EntityForms get deviVisarjan => _r.entity('festival.DEVI_VISARJAN');
+  EntityForms get devnarayanJayanti => _r.entity('festival.DEVNARAYAN_JAYANTI');
   EntityForms get dhanteras => _r.entity('festival.DHANTERAS');
   EntityForms get dhanuSankranti => _r.entity('festival.DHANU_SANKRANTI');
   EntityForms get dhanvantariJayanti => _r.entity('festival.DHANVANTARI_JAYANTI');
@@ -3411,6 +3426,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get firstOnam => _r.entity('festival.FIRST_ONAM');
   EntityForms get fourthOnam => _r.entity('festival.FOURTH_ONAM');
   EntityForms get fulkharkaGangajamunaMela => _r.entity('festival.FULKHARKA_GANGAJAMUNA_MELA');
+  EntityForms get gadgeMaharajJayanti => _r.entity('festival.GADGE_MAHARAJ_JAYANTI');
   EntityForms get gaiduPuja => _r.entity('festival.GAIDU_PUJA');
   EntityForms get gaiJatra => _r.entity('festival.GAI_JATRA');
   EntityForms get gandhiJayanti => _r.entity('festival.GANDHI_JAYANTI');
@@ -3544,6 +3560,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get lawDay => _r.entity('festival.LAW_DAY');
   EntityForms get laxmiPrasadDevkotaJayanti => _r.entity('festival.LAXMI_PRASAD_DEVKOTA_JAYANTI');
   EntityForms get lekhnathPaudyalJayanti => _r.entity('festival.LEKHNATH_PAUDYAL_JAYANTI');
+  EntityForms get lohri => _r.entity('festival.LOHRI');
   EntityForms get loktantraDiwas => _r.entity('festival.LOKTANTRA_DIWAS');
   EntityForms get madhabdevaJanmotsav => _r.entity('festival.MADHABDEVA_JANMOTSAV');
   EntityForms get madhabdevaTirobhav => _r.entity('festival.MADHABDEVA_TIROBHAV');
@@ -3618,11 +3635,13 @@ final class MessagesSdkEntityFestival {
   EntityForms get papmochaniEkadashi => _r.entity('festival.PAPMOCHANI_EKADASHI');
   EntityForms get paramaEkadashi => _r.entity('festival.PARAMA_EKADASHI');
   EntityForms get parashuramaJayanti => _r.entity('festival.PARASHURAMA_JAYANTI');
+  EntityForms get parshvanathJayanti => _r.entity('festival.PARSHVANATH_JAYANTI');
   EntityForms get paryushana => _r.entity('festival.PARYUSHANA');
   EntityForms get paryushanaTrayodashi => _r.entity('festival.PARYUSHANA_TRAYODASHI');
   EntityForms get pashupatinathDamanPushparpan => _r.entity('festival.PASHUPATINATH_DAMAN_PUSHPARPAN');
   EntityForms get pashupatiHalesiMela => _r.entity('festival.PASHUPATI_HALESI_MELA');
   EntityForms get paushaPutradaEkadashi => _r.entity('festival.PAUSHA_PUTRADA_EKADASHI');
+  EntityForms get phuleJayanti => _r.entity('festival.PHULE_JAYANTI');
   EntityForms get phulpati => _r.entity('festival.PHULPATI');
   EntityForms get pishachamochanaShraddha => _r.entity('festival.PISHACHAMOCHANA_SHRADDHA');
   EntityForms get pohelaBoishakh => _r.entity('festival.POHELA_BOISHAKH');
@@ -3643,6 +3662,8 @@ final class MessagesSdkEntityFestival {
   EntityForms get ramaEkadashi => _r.entity('festival.RAMA_EKADASHI');
   EntityForms get ramaNavami => _r.entity('festival.RAMA_NAVAMI');
   EntityForms get ramaNavamiVaishnava => _r.entity('festival.RAMA_NAVAMI_VAISHNAVA');
+  EntityForms get ramcharanJayanti => _r.entity('festival.RAMCHARAN_JAYANTI');
+  EntityForms get ramdevJayanti => _r.entity('festival.RAMDEV_JAYANTI');
   EntityForms get rameshwarPuja => _r.entity('festival.RAMESHWAR_PUJA');
   EntityForms get ramMohanRoyJayanti => _r.entity('festival.RAM_MOHAN_ROY_JAYANTI');
   EntityForms get ratoMachhindranathRatharohan => _r.entity('festival.RATO_MACHHINDRANATH_RATHAROHAN');
@@ -3654,6 +3675,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get ropaiJatra => _r.entity('festival.ROPAI_JATRA');
   EntityForms get saddulaBathukamma => _r.entity('festival.SADDULA_BATHUKAMMA');
   EntityForms get safalaEkadashi => _r.entity('festival.SAFALA_EKADASHI');
+  EntityForms get sainJayanti => _r.entity('festival.SAIN_JAYANTI');
   EntityForms get sakwoChanguWone => _r.entity('festival.SAKWO_CHANGU_WONE');
   EntityForms get samaChakevaArambha => _r.entity('festival.SAMA_CHAKEVA_ARAMBHA');
   EntityForms get samaChakevaVisarjana => _r.entity('festival.SAMA_CHAKEVA_VISARJANA');
@@ -3708,6 +3730,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get swontiCharhe => _r.entity('festival.SWONTI_CHARHE');
   EntityForms get syakwaTyakwa => _r.entity('festival.SYAKWA_TYAKWA');
   EntityForms get tamuLhosar => _r.entity('festival.TAMU_LHOSAR');
+  EntityForms get thadri => _r.entity('festival.THADRI');
   EntityForms get thaiPongal => _r.entity('festival.THAI_PONGAL');
   EntityForms get thaiPoosam => _r.entity('festival.THAI_POOSAM');
   EntityForms get thakurPanchananBarmaJayanti => _r.entity('festival.THAKUR_PANCHANAN_BARMA_JAYANTI');
@@ -3738,6 +3761,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get utpattikaEkadashi => _r.entity('festival.UTPATTIKA_EKADASHI');
   EntityForms get uttarayanaPunyakala => _r.entity('festival.UTTARAYANA_PUNYAKALA');
   EntityForms get uzhavarThirunal => _r.entity('festival.UZHAVAR_THIRUNAL');
+  EntityForms get vaisakhi => _r.entity('festival.VAISAKHI');
   EntityForms get vaishakhaSnanaArambha => _r.entity('festival.VAISHAKHA_SNANA_ARAMBHA');
   EntityForms get valmikiJayanti => _r.entity('festival.VALMIKI_JAYANTI');
   EntityForms get vamanaDwadashi => _r.entity('festival.VAMANA_DWADASHI');
@@ -3754,7 +3778,9 @@ final class MessagesSdkEntityFestival {
   EntityForms get vikramSamvatNewYear => _r.entity('festival.VIKRAM_SAMVAT_NEW_YEAR');
   EntityForms get viraNirvanaNewYear => _r.entity('festival.VIRA_NIRVANA_NEW_YEAR');
   EntityForms get vishu => _r.entity('festival.VISHU');
+  EntityForms get vishwakarmaJayanti => _r.entity('festival.VISHWAKARMA_JAYANTI');
   EntityForms get vishwakarmaPuja => _r.entity('festival.VISHWAKARMA_PUJA');
+  EntityForms get vishwaAdivasiDiwas => _r.entity('festival.VISHWA_ADIVASI_DIWAS');
   EntityForms get vivahPanchami => _r.entity('festival.VIVAH_PANCHAMI');
   EntityForms get vivekanandaJayanti => _r.entity('festival.VIVEKANANDA_JAYANTI');
   EntityForms get vrishabhaSankranti => _r.entity('festival.VRISHABHA_SANKRANTI');

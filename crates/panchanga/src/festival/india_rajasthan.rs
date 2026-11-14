@@ -485,9 +485,7 @@ impl FestivalRule {
         rules.extend(STATE.own(&BY_GAZETTE, |_, what| {
             format!("{NOTICE}: {what}; the tithi as {GAZETTE}")
         }));
-        rules.extend(STATE.own(&BY_LIST, |_, what| {
-            format!("{NOTICE}: {what}; {ALMANAC}")
-        }));
+        rules.extend(STATE.own(&BY_LIST, |_, what| format!("{NOTICE}: {what}; {ALMANAC}")));
         rules
     }
 }
