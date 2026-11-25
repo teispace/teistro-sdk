@@ -13,8 +13,8 @@ the previous release, not by nobody having looked.
 ## 1.0.0-rc.13
 
 The thirteenth release candidate of 1.0.0. Champa shashthi keeps the
-month the committee prints. It is released on GitHub only; no package goes
-to a registry.
+month the committee prints, and Gai puja the committee's own rule. It is
+released on GitHub only; no package goes to a registry.
 
 - **Champa shashthi in Margashirsha (C2425).** Nepal's pack kept Champa
   shashthi on Magha's bright sixth, a day the committee prints as Skanda
@@ -23,6 +23,17 @@ to a registry.
   sunrise. Numbers: `CHAMPA_SHASHTHI` moves from Magha's bright sixth to
   Margashirsha's, two lunar months earlier (15 December 2026 in VS 2083);
   no other key moves.
+
+- **Gai puja by the committee's rule (C2427).** Nepal's pack kept the
+  cows' worship by *Dharmasindhu*'s rule, on the later day when Kartika's
+  bright 1st holds 18 ghatis past its sunrise. The gazette's notice of
+  VS 2079 gives the new moon's day before it, and a committee member
+  states the rule the print keeps: the day the 1st begins on when it
+  begins before sunset, the next day otherwise. Numbers: `GAI_PUJA` moves
+  where the two rules part: a day earlier when the 1st begins in daylight
+  and lasts 18 ghatis into the next day (25 October 2022 among them), a
+  day later when it begins after sunset and ends within them; the print's
+  days of VS 2076, 2082 and 2083 are unchanged.
 
 ## 1.0.0-rc.12
 
