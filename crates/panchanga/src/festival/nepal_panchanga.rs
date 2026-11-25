@@ -680,6 +680,13 @@ const RULES: [(&str, Masa, Tithi, Fit, &str); 74] = [
         "Nepal's national panchanga, VS 2082 p. 17 and VS 2083 p. 19: गैडुपूजा",
     ),
     (
+        "CHAMPA_SHASHTHI",
+        Masa::Margashirsha,
+        Tithi::ShuklaShashthi,
+        Fit::Udaya,
+        "Nepal's national panchanga, VS 2083 p. 19: चम्पाषष्ठी on Margashirsha's bright sixth (VS 2082 p. 17 prints that day's चम्पादेवीमेला alone); Dharmasindhu's Margashirsha chapter keeps Champa shashthi, and the print's Magha sixth is Skanda shashthi (C612, C2425)",
+    ),
+    (
         "LAI_CHARHE",
         Masa::Pausha,
         Tithi::KrishnaChaturdashi,
@@ -706,13 +713,6 @@ const RULES: [(&str, Masa, Tithi, Fit, &str); 74] = [
         Tithi::ShuklaChaturthi,
         Fit::EarlierAlone(Window::Pradosha),
         "Nepal's national panchanga, VS 2082 p. 21 and VS 2083 p. 23: तिलकुन्द चौथी; a nakta fast at pradosha (Dharmasindhu pp. 6–7, 89; Nirnayasindhu p. 445) (rc.8 audit)",
-    ),
-    (
-        "CHAMPA_SHASHTHI",
-        Masa::Magha,
-        Tithi::ShuklaShashthi,
-        Fit::Udaya,
-        "kept in Nepal, though the national panchanga prints it in neither VS 2082 nor 2083 (C613); the print names this day Skanda shashthi (C612)",
     ),
     (
         "DVAPARA_YUGADI",
