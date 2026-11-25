@@ -194,11 +194,7 @@ const EXCEPTIONS: [(i32, &str, &str); 2] = [
 
 /// The festival days a notice's span is read with that the pack does not
 /// reckon, each with what the notice prints and why it is not the rule's.
-const READ_EXCEPTIONS: [(i32, &str, &str); 1] = [(
-    2079,
-    "GAI_PUJA",
-    "Kartik 8 (25 October 2022), the new moon's eclipse day, where the notice lists गाई तिहार between Lakshmi puja's day and Mha puja's; the pack gives Kartik 9, the bright 1st holding more than 18 ghatis past its sunrise, the later day Dharmasindhu p. 78 keeps the cows' play on (C2301); what moved the notice's day is open (C2427)",
-)];
+const READ_EXCEPTIONS: [(i32, &str, &str); 0] = [];
 
 #[test]
 fn every_printed_day_holds_the_day_the_pack_reckons_for_its_festivals() {
