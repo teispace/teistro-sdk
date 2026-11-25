@@ -198,8 +198,9 @@ The texts were written per pack from each day's rule, and each was checked
 against its cited sources (C2410). Twenty-seven subjects are held back
 because no source confirms them, or because the date rule they would
 describe looked wrong. They stay `unwritten` until the rule is checked:
-`CHAMPA_SHASHTHI` (the Khandoba day is Margashirsha's bright sixth, and
-the print's Magha day is Skanda Shashthi), `BHAKTAPUR_CHANDI_BHAGAWATI_JATRA`
+`CHAMPA_SHASHTHI` (its rule kept Magha, whose bright sixth the print
+calls Skanda Shashthi; it now keeps Margashirsha's, C2425, and the text
+waits on a check against that day), `BHAKTAPUR_CHANDI_BHAGAWATI_JATRA`
 (sources give Baishakh's full moon), and the local jatras whose only
 witness is the panchanga's own entry.
 

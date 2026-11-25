@@ -10,6 +10,20 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
+## 1.0.0-rc.13
+
+The thirteenth release candidate of 1.0.0. Champa shashthi keeps the
+month the committee prints. It is released on GitHub only; no package goes
+to a registry.
+
+- **Champa shashthi in Margashirsha (C2425).** Nepal's pack kept Champa
+  shashthi on Magha's bright sixth, a day the committee prints as Skanda
+  shashthi. Its VS 2083 print gives चम्पाषष्ठी on Margashirsha's bright
+  sixth, the month *Dharmasindhu* keeps it in, so the key moves there, at
+  sunrise. Numbers: `CHAMPA_SHASHTHI` moves from Magha's bright sixth to
+  Margashirsha's, two lunar months earlier (15 December 2026 in VS 2083);
+  no other key moves.
+
 ## 1.0.0-rc.12
 
 The twelfth release candidate of 1.0.0. Every festival is described, the
