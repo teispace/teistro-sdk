@@ -63,7 +63,10 @@ jobs:
         uses: EmbarkStudios/cargo-deny-action@v2
         with:
           command: check
+      # Installed whatever the policy check said, so a refused advisory does
+      # not also fail the vetting below for want of its tool.
       - uses: taiki-e/install-action@v2
+        if: ${{ !cancelled() }}
         with:
           tool: cargo-vet@0.10.3
       # Every dependency is audited, by an audit imported from a published
