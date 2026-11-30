@@ -594,15 +594,26 @@ impl<'de> Deserializer<'de> for Reader<'de, '_> {
         variants: &'static [&'static str],
         visitor: V,
     ) -> Result<V::Value, serde_json::Error> {
-        let Value::Object(entries) = self.value else {
-            // A unit variant by name, or a value no enum is.
-            return self.value.deserialize_enum(name, variants, visitor);
+        let entries = match self.value {
+            // A variant by its name alone, its body absent: one that needs a
+            // body is refused at the variant, as `serde_path_to_error` named it.
+            Value::String(variant) => {
+                return visitor.visit_enum(Variant {
+                    name: variant,
+                    value: None,
+                    step: self.step,
+                    track: self.track,
+                });
+            }
+            Value::Object(entries) => entries,
+            // A value no enum is.
+            other => return other.deserialize_enum(name, variants, visitor),
         };
         let mut iter = entries.iter();
         match (iter.next(), iter.next()) {
             (Some((variant, value)), None) => visitor.visit_enum(Variant {
                 name: variant,
-                value,
+                value: Some(value),
                 step: self.step,
                 track: self.track,
             }),
@@ -696,10 +707,11 @@ impl<'de> MapAccess<'de> for Entries<'de, '_> {
 }
 
 /// An enum written as an object of one key, its variant, read with the
-/// variant as the step to its body.
+/// variant as the step to its body; or written as the variant's name alone,
+/// with no body.
 struct Variant<'de, 'a> {
     name: &'de str,
-    value: &'de Value,
+    value: Option<&'de Value>,
     step: &'a Step<'a>,
     track: &'a Track,
 }
@@ -727,26 +739,35 @@ impl<'de, 'a> EnumAccess<'de> for Variant<'de, 'a> {
     }
 }
 
-/// A variant's body.
+/// A variant's body, absent when the variant was written by its name alone.
 struct Body<'de, 'a> {
     variant: &'de str,
-    value: &'de Value,
+    value: Option<&'de Value>,
     step: &'a Step<'a>,
     track: &'a Track,
 }
 
 impl<'de> Body<'de, '_> {
     /// Reads the body under the variant's step, recording a failure there.
+    /// A variant written by its name alone has no body for `kind` to read,
+    /// refused as `serde_json` refuses it.
     fn read<R>(
         self,
+        kind: &'static str,
         read: impl FnOnce(Reader<'de, '_>) -> Result<R, serde_json::Error>,
     ) -> Result<R, serde_json::Error> {
         let step = Step::Key(self.step, self.variant);
-        read(Reader {
-            value: self.value,
-            step: &step,
-            track: self.track,
-        })
+        match self.value {
+            Some(value) => read(Reader {
+                value,
+                step: &step,
+                track: self.track,
+            }),
+            None => Err(serde::de::Error::invalid_type(
+                Unexpected::UnitVariant,
+                &kind,
+            )),
+        }
         .map_err(|err| self.track.failed(&step, err))
     }
 }
@@ -755,14 +776,14 @@ impl<'de> VariantAccess<'de> for Body<'de, '_> {
     type Error = serde_json::Error;
 
     fn unit_variant(self) -> Result<(), serde_json::Error> {
-        <()>::deserialize(self.value)
+        self.value.map_or(Ok(()), <()>::deserialize)
     }
 
     fn newtype_variant_seed<S: DeserializeSeed<'de>>(
         self,
         seed: S,
     ) -> Result<S::Value, serde_json::Error> {
-        self.read(|body| seed.deserialize(body))
+        self.read("newtype variant", |body| seed.deserialize(body))
     }
 
     fn tuple_variant<V: Visitor<'de>>(
@@ -770,7 +791,7 @@ impl<'de> VariantAccess<'de> for Body<'de, '_> {
         _len: usize,
         visitor: V,
     ) -> Result<V::Value, serde_json::Error> {
-        self.read(|body| match body.value {
+        self.read("tuple variant", |body| match body.value {
             Value::Array(items) if items.is_empty() => visitor.visit_unit(),
             Value::Array(items) => body.items(items, visitor),
             other => Err(serde::de::Error::invalid_type(
@@ -785,7 +806,7 @@ impl<'de> VariantAccess<'de> for Body<'de, '_> {
         _fields: &'static [&'static str],
         visitor: V,
     ) -> Result<V::Value, serde_json::Error> {
-        self.read(|body| match body.value {
+        self.read("struct variant", |body| match body.value {
             Value::Object(entries) => body.entries(entries, visitor),
             other => Err(serde::de::Error::invalid_type(
                 unexpected(other),
@@ -1228,6 +1249,21 @@ mod tests {
         let inner = deserialize_str::<Figure>(r#"{"Box": {"width": 300}}"#, "shape").unwrap_err();
         assert_eq!(inner.field(), Some("shape.Box.width"));
         assert_eq!(deserialize_str::<Marker>("null", "marker").unwrap(), Marker);
+        // A variant that needs a body, written by its name alone, is refused
+        // at the variant, in serde_json's words; an unknown name at the enum.
+        for (name, kind) in [
+            ("Pair", "tuple variant"),
+            ("Box", "struct variant"),
+            ("Wrapped", "newtype variant"),
+        ] {
+            let bare = deserialize_str::<Figure>(&format!(r#""{name}""#), "shape").unwrap_err();
+            assert_eq!(bare.field(), Some(format!("shape.{name}").as_str()));
+            assert!(bare.to_string().contains("unit variant"), "{bare}");
+            assert!(bare.to_string().contains(kind), "{bare}");
+        }
+        let unknown = deserialize_str::<Figure>(r#""Ring""#, "shape").unwrap_err();
+        assert_eq!(unknown.field(), Some("shape"));
+        assert!(unknown.to_string().contains("unknown variant"), "{unknown}");
         // A refusal names what it was given, of every kind.
         for (given, named) in [
             ("null", "null"),

@@ -449,6 +449,7 @@ const Map<String, Type> _records = {
   'almanac.limbAngles': LimbAnglesRequest,
   'geo.list': PlaceListing,
   'geo.names': PlaceNamesRequest,
+  'geo.place': PlaceLookup,
   'geo.reverse': PlaceReverse,
   'geo.search': PlaceSearch,
   'intl.render': RenderRequest,
