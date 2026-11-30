@@ -983,7 +983,7 @@ const KEPT_INTERNATIONAL_DAYS: [(&str, Day, Day); 56] = [
 /// of VS 2083 its rule gives: the days a patro printed in Nepal verified for
 /// it over those years, through its own Bikram Sambat table, where it
 /// verified them (C1800 to C1805).
-const MORE_KEPT_DAYS: [(&str, Day, Day); 30] = [
+const MORE_KEPT_DAYS: [(&str, Day, Day); 31] = [
     ("BODE_JIBRO_CHHEDNE_JATRA", (2025, 4, 15), (2026, 4, 15)),
     ("SINDOOR_JATRA", (2025, 4, 15), (2026, 4, 15)),
     ("WORLD_HERITAGE_DAY", (2025, 4, 18), (2026, 4, 18)),
@@ -993,6 +993,7 @@ const MORE_KEPT_DAYS: [(&str, Day, Day); 30] = [
     ("WORLD_HYPERTENSION_DAY", (2025, 5, 17), (2026, 5, 17)),
     ("SAGARMATHA_DAY", (2025, 5, 29), (2026, 5, 29)),
     ("INTERNATIONAL_OLYMPIC_DAY", (2025, 6, 23), (2026, 6, 23)),
+    ("CHHONAM", (2025, 9, 7), (2026, 9, 7)),
     ("WORLD_FIRST_AID_DAY", (2025, 9, 13), (2026, 9, 12)),
     ("SOCIAL_SERVICE_DAY", (2025, 9, 22), (2026, 9, 22)),
     ("WORLD_PHARMACISTS_DAY", (2025, 9, 25), (2026, 9, 25)),

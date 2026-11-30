@@ -126,7 +126,7 @@ The key is the shipped rule's. `NEPAL_PANCHANGA` holds `NEPAL`, so every key bel
 | `CHATURTHI_SHRADDHA` | Chaturthi Shraddha | चतुर्थी श्राद्ध |  | NEPAL_PANCHANGA |
 | `CHHATH` | Chhath | छठ पर्व | Maithil and Bhojpuri | NEPAL_PANCHANGA |
 | `CHIR_SWAYEGU` | Chir Swayegu | चीर स्वायेगु | Newar | NEPAL_PANCHANGA |
-| `CHONAM_PARVA` | Chonam Parva | चोनाम पर्व |  | NEPAL_PANCHANGA |
+| `CHONAM_PARVA` | Chonam Parva | चोनाम पर्व | Chepang | NEPAL_PANCHANGA |
 | `DAKSHINAMURTI_PUJA` | Dakshinamurti Puja | दक्षिणामूर्ति पूजा |  | NEPAL_PANCHANGA |
 | `DAR_KHANE_DIN` | Dar Khane Din | दर खाने दिन |  | NEPAL_PANCHANGA |
 | `DASHAHARA_SNANA_ARAMBHA` | Dashahara Snan Begins | दशहरा स्नान आरम्भ |  | NEPAL_PANCHANGA |
@@ -476,6 +476,8 @@ Five are printed and still not shipped, because no one date holds:
 - Two customs no body keeps, on the press's report of them kept in Nepal (C1804): `VALENTINE_S_DAY` and `APRIL_FOOLS_DAY`.
 - Three on a weekday of a Gregorian month, as their organisers state it (C1805): `WORLD_FIRST_AID_DAY` (September's second Saturday), `WORLD_SMILE_DAY` (October's first Friday) and `WORLD_SIGHT_DAY` (October's second Thursday).
 
+One more ships in `MORE_KEPT_DAYS` beside them: `CHHONAM` on Bhadra 22, the day the Nepal Chepang Sangh has held its collective Chonam every year since VS 2063, and Bagmati Province's public holiday in Chitwan, Makwanpur and Dhading since its cabinet's decision of Chaitra 9, VS 2081 (Kantipur, rank 3, C2428). The committee's `CHONAM_PARVA` on Bhadra's full moon stays as the print has it; both are the Chepang's (`REGIONAL_ETHNIC`).
+
 17 more ship from SR-145's coverage read of Nepal's calendars (C2345; `LISTED_UN_DAYS`, `KEEPERS_DAYS` and `KEEPERS_WEEKDAYS` in `dated.rs`, each source read 2026-11-23, and `COVERAGE_DAYS` in `crates/sdk/tests/festival.rs`):
 - Thirteen of the UN's international days on its list's dates: `WORLD_DAY_FOR_SAFETY_AND_HEALTH_AT_WORK`, `INTERNATIONAL_DAY_OF_INNOCENT_CHILDREN_VICTIMS_OF_AGGRESSION`, `WORLD_ELDER_ABUSE_AWARENESS_DAY`, `INTERNATIONAL_DAY_FOR_THE_ELIMINATION_OF_SEXUAL_VIOLENCE_IN_CONFLICT`, `WORLD_YOUTH_SKILLS_DAY`, `WORLD_HEPATITIS_DAY`, `WORLD_DAY_AGAINST_TRAFFICKING_IN_PERSONS`, `WORLD_BREASTFEEDING_WEEK` (its first day), `INTERNATIONAL_DAY_AGAINST_NUCLEAR_TESTS`, `INTERNATIONAL_DAY_OF_THE_VICTIMS_OF_ENFORCED_DISAPPEARANCES`, `INTERNATIONAL_DAY_FOR_THE_PRESERVATION_OF_THE_OZONE_LAYER`, `INTERNATIONAL_DAY_FOR_UNIVERSAL_ACCESS_TO_INFORMATION` and `INTERNATIONAL_DAY_OF_NEUTRALITY`.
 - Two on their keepers' dates: `GLOBAL_TIGER_DAY` (29 July) and `WORLD_SUICIDE_PREVENTION_DAY` (10 September).
@@ -670,6 +672,7 @@ more than one class above; this table counts it once.
 | Buddhist | 2 |
 | Sikh | 2 |
 | Thakali | 2 |
+| Chepang | 1 |
 | Christian | 1 |
 | Gurung | 1 |
 | Jain | 1 |

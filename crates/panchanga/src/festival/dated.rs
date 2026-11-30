@@ -901,7 +901,7 @@ const ORGANISERS_DAYS: [(&str, u8, i8, &str); 16] = [
 /// press names, every source opened on 2026-11-14: key, month, day, and the
 /// source read (C1800, C1802). Each gives every day a patro printed in Nepal
 /// verified for it from VS 2070 to 2083.
-const MORE_KEPT_DAYS: [(&str, u8, i8, &str); 12] = [
+const MORE_KEPT_DAYS: [(&str, u8, i8, &str); 13] = [
     (
         "DURA_MHAIPRU_NAKUMA",
         9,
@@ -925,6 +925,12 @@ const MORE_KEPT_DAYS: [(&str, u8, i8, &str); 12] = [
         6,
         6,
         "Onlinekhabar, VS 2080 Asoj 4: the Social Welfare Council's staff mark the 44th सामाजिक सेवा दिवस, \"असोज ६ गते पर्ने सामाजिक सेवा दिवसको पूर्वसन्ध्यामा\" (rank 3, C1800)",
+    ),
+    (
+        "CHHONAM",
+        5,
+        22,
+        "Kantipur, VS 2081 Bhadra 21, \"‘छोनाम’ जाग्दै गाउँगाउँमा\": the Nepal Chepang Sangh, \"भदौ २२ मा छोनाम पर्व पर्ने भन्दै\", has held a collective Chonam \"विस २०६३ भदौ २२ यता हरेक वर्ष\"; Kantipur, VS 2082 Bhadra 19: Bagmati Province's cabinet decided on Chaitra 9, VS 2081, a public holiday \"प्रत्येक वर्ष भदौ २२ गते\" in Chitwan, Makwanpur and Dhading (rank 3, C2428)",
     ),
     (
         "NATIONAL_BHAKKA_DAY",

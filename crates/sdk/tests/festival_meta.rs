@@ -40,6 +40,7 @@ fn keys_of(column: &str) -> Option<(Vec<&'static str>, Option<Tradition>)> {
         "Gurung" => (vec!["GURUNG"], None),
         "Sherpa" => (vec!["SHERPA"], None),
         "Tamang" => (vec!["TAMANG"], None),
+        "Chepang" => (vec!["CHEPANG"], None),
         "Maithil and Bhojpuri" => (vec!["MAITHIL", "BHOJPURI"], None),
         "Tharu and Maithil" => (vec!["THARU", "MAITHIL"], None),
         "Buddhist" => (Vec::new(), Some(Tradition::Buddhist)),
@@ -76,7 +77,7 @@ fn every_rule_of_nepals_pack_holds_the_classifications_community() {
             assert_eq!(row.meta.tradition, tradition, "{}", row.key);
         }
     }
-    assert_eq!(held, 95, "rows the page names a community or a faith for");
+    assert_eq!(held, 96, "rows the page names a community or a faith for");
 }
 
 #[test]
