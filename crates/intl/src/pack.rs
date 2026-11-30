@@ -167,6 +167,17 @@ pub fn build(locale: &LocaleSource, namespace: &str) -> Result<Vec<u8>, PackErro
 /// `03-design/wasm-profiles.md`, "Text switches"). A bundle keeps the text
 /// only when the switch is on and the family, if it names one, is too:
 /// words a build cannot say are bytes it carries for nothing.
+///
+/// ```
+/// use teistro_intl::pack::TEXT_SWITCHES;
+///
+/// // A festival's description is said by every build that keeps it.
+/// let about = TEXT_SWITCHES[0];
+/// assert_eq!((about.feature, about.family), ("festival-about", None));
+/// assert!(about.keys.contains(&"sdk.voice.festival."));
+/// // A rashifal's reading only by a build with the rashifal family.
+/// assert_eq!(TEXT_SWITCHES[2].family, Some("rashifal"));
+/// ```
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct TextSwitch {
     /// The façade's feature, which every crate above it forwards by the
