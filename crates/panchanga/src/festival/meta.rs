@@ -1841,7 +1841,7 @@ const NEPAL_GROUPS: [Group; 26] = [
 
 /// Every key `NEPAL` and `NEPAL_PANCHANGA` ship, sorted for the binary
 /// search, with its group in [`NEPAL_GROUPS`].
-const NEPAL_KEYS: [(&str, u8); 578] = [
+const NEPAL_KEYS: [(&str, u8); 579] = [
     ("AANPKO_MUJURA_KHANE_DIN", 15),
     ("ACHALA_SAPTAMI", 15),
     ("ADUKHA_NAVAMI", 17),
@@ -1875,6 +1875,7 @@ const NEPAL_KEYS: [(&str, u8); 578] = [
     ("BASANTA_PANCHAMI", 2),
     ("BHAKTAPUR_BRAHMAYANI_JATRA", 17),
     ("BHAKTAPUR_CHANDI_BHAGAWATI_JATRA", 17),
+    ("BHAKTAPUR_CHASUKHEL_CHANDESHWARI_JATRA", 17),
     ("BHAKTAPUR_CHHUMA_GANESH_JATRA", 17),
     ("BHAKTAPUR_MAHAKALI_MAHALAXMI_JATRA", 17),
     ("BHAKTAPUR_SIDDHA_POKHARI_MELA", 15),

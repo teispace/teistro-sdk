@@ -2239,11 +2239,16 @@ const ON_A_STAR: [(&str, Masa, Occurs, Fit, &str); 2] = [
 
 /// The days printed on another rule's day: key, the rule it keeps the
 /// day of, and where.
-const SAME_DAY: [(&str, &str, &str); 34] = [
+const SAME_DAY: [(&str, &str, &str); 35] = [
     (
         "BANEPA_CHANDESHWARI_JATRA",
         "BUDDHA_JAYANTI",
         "Nepal's national panchanga, VS 2082 p. 3, after Ⓑ, and VS 2083 p. 3, after Ⓓ and Ⓔ: वन्दिकापुरमा चण्डेश्वरी रथयात्रा in Vaishakha's full-moon row; Nepal's calendars, all 6 days they print it over VS 2076 to 2083: the day of BUDDHA_JAYANTI (C2348)",
+    ),
+    (
+        "BHAKTAPUR_CHASUKHEL_CHANDESHWARI_JATRA",
+        "BUDDHA_JAYANTI",
+        "Kantipur, VS 2083 Baisakh 18, \"भक्तपुरको चासुखेलमा मनाइयो चण्डेश्वरी जात्रा\": kept \"प्रत्येक वर्ष बैशाख शुक्ल पूर्णिमाको दिन\" before the Chandeshwari temple of Chasukhel, Tibukchhen, the eve its first of two days (\"बैशाख शुक्ल पूर्णिमा र त्यसको अघिल्लो दिन गरी २ दिन\"): the day of BUDDHA_JAYANTI, the full moon's (rank 3, C2429)",
     ),
     (
         "GURHI_PARVA",
