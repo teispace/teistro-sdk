@@ -13,7 +13,8 @@ the previous release, not by nobody having looked.
 ## 1.0.0-rc.13
 
 The thirteenth release candidate of 1.0.0. Champa shashthi keeps the
-month the committee prints, and Gai puja the committee's own rule. It is
+month the committee prints, Gai puja the committee's own rule, and
+Chonam gains the Chepang Sangh's own day. It is
 released on GitHub only; no package goes to a registry.
 
 - **Champa shashthi in Margashirsha (C2425).** Nepal's pack kept Champa
@@ -34,6 +35,15 @@ released on GitHub only; no package goes to a registry.
   and lasts 18 ghatis into the next day (25 October 2022 among them), a
   day later when it begins after sunset and ends within them; the print's
   days of VS 2076, 2082 and 2083 are unchanged.
+
+- **Chonam on the Chepang Sangh's day (C2428).** Nepal's pack gains
+  `CHHONAM` on Bhadra 22, the day the Nepal Chepang Sangh has kept its
+  collective Chonam since VS 2063 and Bagmati Province gives a holiday in
+  Chitwan, Makwanpur and Dhading. `CHONAM_PARVA` stays on Bhadra's full
+  moon, as the committee prints it; both now carry the community
+  `CHEPANG` and the kind `REGIONAL_ETHNIC`. Numbers: no day moves; one key
+  is added (7 September in 2025 and 2026), and `CHONAM_PARVA`'s
+  description says VS 2063, not 2068.
 
 ## 1.0.0-rc.12
 

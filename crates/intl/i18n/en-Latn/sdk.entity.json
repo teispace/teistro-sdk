@@ -4417,6 +4417,10 @@
       "name": "Chonam Parva",
       "prose": "Chonam Parva"
     },
+    "CHHONAM": {
+      "name": "Chhonam",
+      "prose": "Chhonam"
+    },
     "INDRADAHA_SNAN": {
       "name": "Indradaha Snan",
       "prose": "Indradaha Snan"
@@ -9849,6 +9853,10 @@
     "DURA": {
       "name": "Dura",
       "prose": "Dura"
+    },
+    "CHEPANG": {
+      "name": "Chepang",
+      "prose": "Chepang"
     },
     "MAITHIL": {
       "name": "Maithil",
