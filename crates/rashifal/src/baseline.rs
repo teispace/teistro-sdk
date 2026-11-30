@@ -238,6 +238,21 @@ impl BaselineScore {
     }
 
     /// The period it was weighed for.
+    ///
+    /// ```
+    /// # use teistro_core::catalogue::{Rashi, Tithi, Yoga};
+    /// # use teistro_gochar::Transit;
+    /// # let transits = [Transit::new(Rashi::Aries, 5.0); 9];
+    /// # use teistro_rashifal::{RashifalRules, rashifal};
+    /// # let read = rashifal(&transits, &[], &RashifalRules::default());
+    /// # use teistro_rashifal::baseline::Panchanga;
+    /// # let panchanga = Panchanga { tithi: Tithi::ShuklaPratipada, yoga: Yoga::Priti, muhurta_yogas: 1 };
+    /// use teistro_rashifal::Period;
+    /// use teistro_rashifal::baseline::{ScoreBands, baseline_score};
+    ///
+    /// let score = baseline_score(&read[0], &[], &[false; 9], panchanga, Period::Weekly, ScoreBands::DEFAULT);
+    /// assert_eq!(score.period(), Period::Weekly);
+    /// ```
     #[must_use]
     pub const fn period(&self) -> Period {
         self.period
