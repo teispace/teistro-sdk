@@ -14,7 +14,8 @@ the previous release, not by nobody having looked.
 
 The thirteenth release candidate of 1.0.0. Champa shashthi keeps the
 month the committee prints, Gai puja the committee's own rule, and
-Chonam gains the Chepang Sangh's own day. It is
+Chonam gains the Chepang Sangh's own day, and Chasukhel's Chandeshwari
+jatra ships beside Banepa's. It is
 released on GitHub only; no package goes to a registry.
 
 - **Champa shashthi in Margashirsha (C2425).** Nepal's pack kept Champa
@@ -44,6 +45,12 @@ released on GitHub only; no package goes to a registry.
   `CHEPANG` and the kind `REGIONAL_ETHNIC`. Numbers: no day moves; one key
   is added (7 September in 2025 and 2026), and `CHONAM_PARVA`'s
   description says VS 2063, not 2068.
+
+- **Chasukhel's Chandeshwari jatra (C2429).** Nepal's pack gains
+  `BHAKTAPUR_CHASUKHEL_CHANDESHWARI_JATRA` on Baishakh's full moon, the
+  day of `BUDDHA_JAYANTI`, as Kantipur reports Bhaktapur keeping it before
+  Chasukhel's Chandeshwari temple. Numbers: no day moves; one key is added
+  (1 May 2026).
 
 ## 1.0.0-rc.12
 

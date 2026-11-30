@@ -382,7 +382,8 @@ fn the_days_printed_on_a_festival_s_day_keep_it() {
     // Gurhi on Nag panchami, which Kantipur reports for 29 July 2025;
     // Banepa's chariot on Buddha jayanti and Nimbarka's jayanti on
     // Kartika's full moon, in those rows of the national panchanga
-    // (C2348, C2349, C2352).
+    // (C2348, C2349, C2352); Chasukhel's Chandeshwari on Buddha jayanti,
+    // which Kantipur reports for 1 May 2026 (C2429).
     assert_eq!(
         kept("GURHI_PARVA", (2025, 7, 20), (2025, 8, 5)),
         [(2025, 7, 29)]
@@ -394,6 +395,12 @@ fn the_days_printed_on_a_festival_s_day_keep_it() {
             "BUDDHA_JAYANTI",
             (2025, 5, 5),
             (2025, 5, 20),
+        ),
+        (
+            "BHAKTAPUR_CHASUKHEL_CHANDESHWARI_JATRA",
+            "BUDDHA_JAYANTI",
+            (2026, 4, 25),
+            (2026, 5, 10),
         ),
         (
             "NIMBARKACHARYA_JAYANTI",
