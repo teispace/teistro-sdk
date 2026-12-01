@@ -39,7 +39,7 @@ check it rather than assume it.
 | and on the direction the light came from | 0.360454″ | 0.085770″ | c055-kathmandu-2024-04-09 MOON |
 | and carrying the body over the light time the station saves | 0.079939″ | 0.083939″ | c055-kathmandu-2024-04-09 MOON |
 | the light time without taking the Earth's aberration off first | 0.264918″ | 0.253683″ | c050-kathmandu-2015-03-01 MOON |
-| the settled reading referred to the mean obliquity | 0.059664″ | 0.083180″ | c052-kathmandu-2020-04-13 MOON |
+| the settled reading referred to the mean obliquity | 0.059664″ | 0.083181″ | c052-kathmandu-2020-04-13 MOON |
 | the settled reading with the station where the light left it | 0.338995″ | 0.183533″ | c055-kathmandu-2024-04-09 MOON |
 | the settled reading on a sphere of the equatorial radius | 3.879496″ | 8.964201″ | c055-kathmandu-2024-04-09 MOON |
 | the settled reading at sea level rather than the place's height | 0.749155″ | 1.266974″ | c041-la-paz-2010-07-10 MOON |
@@ -175,7 +175,7 @@ refinement; it is a setting that changes what the chart says.
 | and on the direction the light came from | falsified | worst 0.360454″ in longitude, 0.085770″ in latitude |
 | and carrying the body over the light time the station saves | falsified | worst 0.079939″ in longitude, 0.083939″ in latitude |
 | the light time without taking the Earth's aberration off first | falsified | worst 0.264918″ in longitude, 0.253683″ in latitude |
-| the settled reading referred to the mean obliquity | falsified | worst 0.059664″ in longitude, 0.083180″ in latitude |
+| the settled reading referred to the mean obliquity | falsified | worst 0.059664″ in longitude, 0.083181″ in latitude |
 | the settled reading with the station where the light left it | falsified | worst 0.338995″ in longitude, 0.183533″ in latitude |
 | the settled reading on a sphere of the equatorial radius | falsified | worst 3.879496″ in longitude, 8.964201″ in latitude |
 | the settled reading at sea level rather than the place's height | falsified | worst 0.749155″ in longitude, 1.266974″ in latitude |

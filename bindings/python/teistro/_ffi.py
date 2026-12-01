@@ -4798,6 +4798,13 @@ class TeistroLibrary:
             ctypes.POINTER(_BlobStruct),
         ]
         self.ts_positions.restype = ctypes.c_int32
+        self.ts_frame_positions: Any = library.ts_frame_positions
+        self.ts_frame_positions.argtypes = [
+            ctypes.POINTER(_Context),
+            ctypes.c_char_p,
+            ctypes.POINTER(_StringStruct),
+        ]
+        self.ts_frame_positions.restype = ctypes.c_int32
         self.ts_panchanga_days: Any = library.ts_panchanga_days
         self.ts_panchanga_days.argtypes = [
             ctypes.POINTER(_Context),
@@ -6639,6 +6646,37 @@ class TeistroContext:
             owned.clear()
             blob = _take_blob(self._lib, _out_blob)
             return blob
+
+    def frame_positions(self, request_json: str) -> str:
+        """Positions in any frame as JSON (SR-111 step 4,
+        `03-design/frame-knobs.md` §4): the record twin of `ts_positions`
+        for a caller that speaks JSON, answered with `{value, provenance}` as
+        canonical JSON, `value` the completed columns and the steps applied.
+
+        `request_json` is `{"instants", "scale", "bodies", "frame",
+        "latitudeDeg", "longitudeDeg", "altitudeM", "speeds"}`: Julian days on
+        `scale` (`UT1` when left out, or `TT`), body keys each named once, the
+        frame's `centre`, `equinox`, `coordinates`, `zodiac` and `corrections`
+        (each the profile's when left out, the zodiac tropical), the place a
+        topocentric centre reads, and whether speeds are wanted (yes when left
+        out). A record it cannot read is `INVALID_ARG`, named under
+        `positions`; a context without an ephemeris is `CAPABILITY`.
+        """
+        with self._lock:
+            owned: list[Any] = []
+            _request_json = request_json.encode("utf-8")
+            owned.append(_request_json)
+            _out_json = _StringStruct()
+            status = Status(self._lib.ts_frame_positions(
+                self._raw,
+                _request_json,
+                ctypes.byref(_out_json),
+            ))
+            if status != Status.OK:
+                self._raise(status)
+            owned.clear()
+            json = _take_string(self._lib, _out_json)
+            return json
 
     def panchanga_days(self, request: PanchangaRequest) -> bytes:
         """Founds the almanac of every day in a range at one place and answers

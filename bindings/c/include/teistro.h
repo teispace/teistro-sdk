@@ -11331,6 +11331,25 @@ ts_status ts_intl_render(const ts_context * context, const char * key, const cha
 ts_status ts_positions(const ts_context * context, const ts_position_request * request, ts_blob * out_blob);
 
 /**
+ * Positions in any frame as JSON (SR-111 step 4,
+ * `03-design/frame-knobs.md` §4): the record twin of `ts_positions`
+ * for a caller that speaks JSON, answered with `{value, provenance}` as
+ * canonical JSON, `value` the completed columns and the steps applied.
+ *
+ * `request_json` is `{"instants", "scale", "bodies", "frame",
+ * "latitudeDeg", "longitudeDeg", "altitudeM", "speeds"}`: Julian days on
+ * `scale` (`UT1` when left out, or `TT`), body keys each named once, the
+ * frame's `centre`, `equinox`, `coordinates`, `zodiac` and `corrections`
+ * (each the profile's when left out, the zodiac tropical), the place a
+ * topocentric centre reads, and whether speeds are wanted (yes when left
+ * out). A record it cannot read is `INVALID_ARG`, named under
+ * `positions`; a context without an ephemeris is `CAPABILITY`.
+ * Safety: `context` must be a live handle; `request_json` NUL-terminated;
+ * `out_json` valid for a write.
+ */
+ts_status ts_frame_positions(const ts_context * context, const char * request_json, ts_string * out_json);
+
+/**
  * Founds the almanac of every day in a range at one place and answers
  * with its blob: the four moving limbs, the periods, the lunar month,
  * what the Moon and the Sun did, and what each day is said to be.

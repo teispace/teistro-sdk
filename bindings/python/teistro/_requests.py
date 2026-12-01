@@ -58,6 +58,7 @@ __all__ = [
     "MundaneRequest",
     "BatchAsked",
     "RelocationRequest",
+    "PositionsRequest",
     "PlaceListing",
     "PlaceNamesRequest",
     "PlaceLookup",
@@ -161,6 +162,7 @@ __all__ = [
     "BaselinePeriod",
     "PeriodAsked",
     "RelocationPlace",
+    "FrameAsked",
     "PlaceKind",
     "SearchFocus",
     "CalendarDay",
@@ -323,6 +325,10 @@ __all__ = [
     "Snapshot",
     "SnapshotSunrise",
     "SnapshotClock",
+    "Corrections",
+    "Zodiac",
+    "ZodiacTropical",
+    "ZodiacSidereal",
     "EraNumber",
     "WordsRounding",
     "WordsAmountValue",
@@ -1893,6 +1899,34 @@ class RelocationRequest(TypedDict, total=False):
 
     places: Required[Sequence[RelocationPlace]]
     """The places, one to 256."""
+
+
+class PositionsRequest(TypedDict, total=False):
+    """The request as a binding writes it."""
+
+    altitudeM: Optional[float]
+    """The observer's height above sea level in metres, 0 when left out."""
+
+    bodies: Required[Sequence[Union[_catalogue.Body, Literal['SUN', 'MOON', 'MERCURY', 'VENUS', 'MARS', 'JUPITER', 'SATURN', 'URANUS', 'NEPTUNE', 'PLUTO', 'MEAN_NODE', 'TRUE_NODE', 'MEAN_APOGEE', 'OSCULATING_APOGEE']]]]
+    """The bodies, each once: `SUN`, `MOON`, `MERCURY` to `PLUTO`, `MEAN_NODE`, `TRUE_NODE`, `MEAN_APOGEE`, `OSCULATING_APOGEE`."""
+
+    frame: FrameAsked
+    """The frame's parts, each the profile's when left out."""
+
+    instants: Required[Sequence[float]]
+    """The instants, Julian days on `scale`: one to 4096."""
+
+    latitudeDeg: Optional[float]
+    """The observer's latitude, degrees north positive; with the longitude, for a topocentric centre."""
+
+    longitudeDeg: Optional[float]
+    """The observer's longitude, degrees east positive."""
+
+    scale: Union[_catalogue.TimeScale, Literal['UT1', 'TT']]
+    """`UT1` (when left out) or `TT`."""
+
+    speeds: bool
+    """Whether speeds are wanted, yes when left out."""
 
 
 class PlaceListing(TypedDict, total=False):
@@ -3569,6 +3603,25 @@ class RelocationPlace(TypedDict, total=False):
 
     longitudeDeg: Required[float]
     """Longitude, degrees, east positive."""
+
+
+class FrameAsked(TypedDict, total=False):
+    """The parts of a frame a request may name, each the profile's when left out."""
+
+    centre: Optional[Union[_catalogue.Centre, Literal['GEOCENTRIC', 'TOPOCENTRIC', 'HELIOCENTRIC', 'BARYCENTRIC']]]
+    """Where the bodies are seen from: `GEOCENTRIC`, `TOPOCENTRIC` (with the place), `HELIOCENTRIC` or `BARYCENTRIC`."""
+
+    coordinates: Optional[Union[_catalogue.Coordinates, Literal['ECLIPTIC', 'EQUATORIAL']]]
+    """`ECLIPTIC` longitude and latitude, or `EQUATORIAL` right ascension and declination."""
+
+    corrections: Optional[Corrections]
+    """Which of `light_time`, `aberration`, `deflection` and `nutation` apply, each a boolean. When left out, the profile's, less nutation under `J2000` and geometric from the Sun or the barycentre."""
+
+    equinox: Optional[Union[_catalogue.Equinox, Literal['OF_DATE', 'J2000']]]
+    """The equinox: `OF_DATE` or `J2000`."""
+
+    zodiac: Optional[Zodiac]
+    """`{"kind": "TROPICAL"}`, or `{"kind": "SIDEREAL", "ayanamsha": …}` by a catalogued ayanamsha. Tropical when left out, whatever the profile's chart zodiac: the frame is the astronomy's, and a sign is a chart's reading of it."""
 
 
 PlaceKind: TypeAlias = Literal['COUNTRY', 'ADMIN', 'SETTLEMENT', 'LOCALITY', 'NATURAL', 'POSTAL_AREA']
@@ -5563,6 +5616,41 @@ class SnapshotClock(TypedDict, total=False):
 
     minute: Required[int]
     """The minute, 0 to 59."""
+
+
+class Corrections(TypedDict, total=False):
+    """Which corrections a position includes."""
+
+    aberration: Required[bool]
+    """Annual aberration applied."""
+
+    deflection: Required[bool]
+    """Gravitational deflection applied."""
+
+    light_time: Required[bool]
+    """Light-time correction applied."""
+
+    nutation: Required[bool]
+    """Nutation applied (the true equinox rather than the mean)."""
+
+
+Zodiac: TypeAlias = "Union[ZodiacTropical, ZodiacSidereal]"
+"""Which zodiac longitudes are measured in."""
+
+
+class ZodiacTropical(TypedDict, total=False):
+    """From the equinox."""
+
+    kind: Required[Literal['TROPICAL']]
+
+
+class ZodiacSidereal(TypedDict, total=False):
+    """From the equinox less a catalogued ayanamsha (the mean value, without the nutation in longitude)."""
+
+    kind: Required[Literal['SIDEREAL']]
+
+    ayanamsha: Required[Union[_catalogue.Ayanamsha, str]]
+    """The ayanamsha."""
 
 
 class EraNumber(TypedDict, total=False):
@@ -11185,7 +11273,7 @@ Tara: TypeAlias = Literal['JANMA', 'SAMPAT', 'VIPAT', 'KSHEMA', 'PRATYAK', 'SADH
 """
 
 
-RecordName: TypeAlias = Literal['almanac.aayadi', 'almanac.anniversaries', 'almanac.ashauch', 'almanac.ashauchKin', 'almanac.ashauchRite', 'almanac.blackouts', 'almanac.cells', 'almanac.changes', 'almanac.days', 'almanac.deathTime', 'almanac.digest', 'almanac.disagreements', 'almanac.elect', 'almanac.festivalPack', 'almanac.festival_calendar', 'almanac.firstYear', 'almanac.household', 'almanac.limbAngles', 'almanac.navatara', 'almanac.next', 'almanac.observance', 'almanac.occurrences', 'almanac.pakshi', 'almanac.people', 'almanac.publishedReasons', 'almanac.sankalpa', 'almanac.sankalpaWords', 'almanac.sentences', 'almanac.skyPose', 'almanac.skyView', 'calendar.add', 'calendar.between', 'calendar.convert', 'calendar.in_era', 'chart.astrocartography', 'chart.disagreements', 'chart.found', 'chart.mundane', 'chart.rashifal', 'chart.relocated', 'geo.list', 'geo.names', 'geo.place', 'geo.resolve', 'geo.reverse', 'geo.search', 'intl.date', 'intl.dates', 'intl.inWords', 'intl.lexicon', 'intl.lookup', 'intl.render', 'intl.time', 'matching.band', 'matching.naam', 'naming.check', 'naming.of', 'naming.read', 'naming.suggest', 'naming.syllables', 'numerology.profile', 'research.study', 'settings.diff', 'settings.explain', 'time.civil', 'time.convert', 'time.resolve', 'verify.claims', 'verify.issue', 'verify.receipt']
+RecordName: TypeAlias = Literal['almanac.aayadi', 'almanac.anniversaries', 'almanac.ashauch', 'almanac.ashauchKin', 'almanac.ashauchRite', 'almanac.blackouts', 'almanac.cells', 'almanac.changes', 'almanac.days', 'almanac.deathTime', 'almanac.digest', 'almanac.disagreements', 'almanac.elect', 'almanac.festivalPack', 'almanac.festival_calendar', 'almanac.firstYear', 'almanac.household', 'almanac.limbAngles', 'almanac.navatara', 'almanac.next', 'almanac.observance', 'almanac.occurrences', 'almanac.pakshi', 'almanac.people', 'almanac.publishedReasons', 'almanac.sankalpa', 'almanac.sankalpaWords', 'almanac.sentences', 'almanac.skyPose', 'almanac.skyView', 'calendar.add', 'calendar.between', 'calendar.convert', 'calendar.in_era', 'chart.astrocartography', 'chart.disagreements', 'chart.found', 'chart.mundane', 'chart.rashifal', 'chart.relocated', 'frame.positions', 'geo.list', 'geo.names', 'geo.place', 'geo.resolve', 'geo.reverse', 'geo.search', 'intl.date', 'intl.dates', 'intl.inWords', 'intl.lexicon', 'intl.lookup', 'intl.render', 'intl.time', 'matching.band', 'matching.naam', 'naming.check', 'naming.of', 'naming.read', 'naming.suggest', 'naming.syllables', 'numerology.profile', 'research.study', 'settings.diff', 'settings.explain', 'time.civil', 'time.convert', 'time.resolve', 'verify.claims', 'verify.issue', 'verify.receipt']
 """A record entry point's name, `area.operation`, whose request is typed."""
 
 
@@ -11311,6 +11399,9 @@ class RecordCalls:
 
     @overload
     def record(self, name: Literal['chart.relocated'], request: RelocationRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
+
+    @overload
+    def record(self, name: Literal['frame.positions'], request: PositionsRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
 
     @overload
     def record(self, name: Literal['geo.list'], request: PlaceListing, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...

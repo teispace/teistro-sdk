@@ -5,13 +5,16 @@
       "ayanamsha": "Pratyekaṃ nirayaṇabhogāṃśaṃ dvayoḥ ayanāṃśayoḥ antareṇa samaṃ cālayati: lāhiḍīkṛṣṇamūrtyoḥ antaraṃ prāyaḥ 6′",
       "ayanamshaBasis": "Pratyekaṃ nirayaṇabhogāṃśaṃ bhogāṃśanuṭeśanena, adhikatamaṃ 19″, cālayati",
       "node": "Madhyamaspaṣṭapātayoḥ madhye rāhuketū adhikatamaṃ prāyaḥ 2° cālayati",
-      "centre": "Candraṃ prāyaḥ ekam aṃśaṃ yāvat grahān vikalābhiḥ ca cālayati: tithyantaṃ horādvayaṃ yāvat",
+      "centre": "Candraṃ prāyaḥ ekam aṃśaṃ yāvat grahān vikalābhiḥ ca cālayati: tithyantaṃ horādvayaṃ yāvat; sūryakendraṃ gurutvakendraṃ ca sthitibhyaḥ eva, lagnabhāvau vinā",
       "positions": "Dṛśyavāstavasthānayoḥ madhye sūryaṃ prāyaḥ 21″ budhaṃ ca adhikatamaṃ prāyaḥ 1′ cālayati",
       "siddhanta": "Ākāśam eva parivartayati: granthasya grahāḥ ādhunikebhyaḥ aṃśaiḥ dūre, aṅgāntaṃ ca horābhiḥ calati",
       "nakshatraScheme": "Nakṣatrāṇi saptaviṃśateḥ samabhāgebhyaḥ abhijitsahiteṣu aṣṭāviṃśatiṣu parivartayati",
       "precession": "Yugāntareṣu nītāṃ pratyekaṃ sthitiṃ yuge nirdiṣṭaṃ pratyekam ayanāṃśaṃ ca pratirūpayoḥ antareṇa cālayati: adyatanāt katipayaśatābdīṣu vikalātaḥ nyūnam, prācīnakāle adhikam",
       "nutation": "Pratyekaṃ dṛśyasthitiṃ śreṇyoḥ antareṇa cālayati: IAU 2000B IAU 2000A ityanayoḥ madhye vikalāsahasrāṃśāt nyūnam",
-      "frameBias": "Pratyekaṃ sthitiṃ vicalanayoḥ antareṇa cālayati, adhikatamaṃ vicalanamātraṃ, prāyaḥ 0.02″"
+      "frameBias": "Pratyekaṃ sthitiṃ vicalanayoḥ antareṇa cālayati, adhikatamaṃ vicalanamātraṃ, prāyaḥ 0.02″",
+      "equinox": "Tātkālikaṃ madhyamaviṣuvaṃ nuṭeśanaṃ niṣkāsayati, adhikatamaṃ prāyaḥ 19″; J2000 pratyekaṃ bhogāṃśaṃ 2000 varṣāt ayanacalanena cālayati, prativarṣaṃ prāyaḥ 50″. rāśayaḥ nakṣatrāṇi pañcāṅgaṃ ca J2000 na svīkurvanti",
+      "coordinates": "Viṣuvadvṛttīyāḥ bhogāṃśaśarayoḥ sthāne viṣuvāṃśakrāntī dadati; rāśayaḥ nakṣatrāṇi pañcāṅgaṃ ca tān na svīkurvanti",
+      "planets": "Madhyamagrahāḥ madhyamagatyā sthāpite sthāne bhavanti, spaṣṭasūryāt adhikatamaṃ prāyaḥ 2° spaṣṭagrahāt ca daśaśaḥ aṃśān: keṣucit grantheṣu paṭhitāḥ madhyamagrahāḥ"
     },
     "houses": {
       "placementSystem": "Pratyekaḥ grahaḥ kasmin bhāve tiṣṭhati, bhāvasandhayaḥ ca, iti parivartayati",
@@ -201,7 +204,10 @@
       "nakshatraScheme": "Nakṣatrapaddhatiḥ",
       "precession": "Purassaraṇapratirūpam",
       "nutation": "Nuṭeśanapratirūpam",
-      "frameBias": "Phremabāyasaḥ"
+      "frameBias": "Phremabāyasaḥ",
+      "equinox": "Viṣuvam",
+      "coordinates": "Nirdeśāṅkāḥ",
+      "planets": "Grahāḥ"
     },
     "houses": {
       "placementSystem": "Bhāvapaddhatiḥ",
@@ -372,11 +378,16 @@
     },
     "centre": {
       "GEOCENTRIC": "Bhūkendram",
-      "TOPOCENTRIC": "Sthānam"
+      "TOPOCENTRIC": "Sthānam",
+      "HELIOCENTRIC": "Sūryakendram",
+      "BARYCENTRIC": "Sauramaṇḍalagurutvakendram"
     },
     "positions": {
       "APPARENT": "Dṛśyāḥ",
-      "TRUE": "Jyāmitīyāḥ"
+      "TRUE": "Jyāmitīyāḥ",
+      "ASTROMETRIC": "Khagolamitīyāḥ",
+      "NO_DEFLECTION": "Prakāśavicalanarahitāḥ",
+      "NO_ABERRATION": "Vipathanarahitāḥ"
     },
     "nakshatraScheme": {
       "TWENTY_SEVEN": "Saptaviṃśatiḥ",
@@ -875,6 +886,19 @@
       "STANDARD": "Mānakaḥ",
       "FULL": "Pūrṇaḥ",
       "REFERENCE": "Sandarbhabhūtaḥ"
+    },
+    "equinox": {
+      "TRUE_OF_DATE": "Tātkālikaṃ spaṣṭaviṣuvam",
+      "MEAN_OF_DATE": "Tātkālikaṃ madhyamaviṣuvam",
+      "J2000": "J2000"
+    },
+    "coordinates": {
+      "ECLIPTIC": "Krāntivṛttīyāḥ",
+      "EQUATORIAL": "Viṣuvadvṛttīyāḥ"
+    },
+    "planets": {
+      "TRUE": "Spaṣṭasthānāni",
+      "MEAN": "Madhyamasthānāni"
     }
   }
 }

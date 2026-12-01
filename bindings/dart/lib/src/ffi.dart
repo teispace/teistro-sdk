@@ -2205,6 +2205,8 @@ typedef TsIntlRenderNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointe
 typedef TsIntlRenderDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>, ffi.Pointer<BlobStruct>);
 typedef TsPositionsNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<PositionRequestStruct>, ffi.Pointer<BlobStruct>);
 typedef TsPositionsDart = int Function(ffi.Pointer<Context>, ffi.Pointer<PositionRequestStruct>, ffi.Pointer<BlobStruct>);
+typedef TsFramePositionsNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
+typedef TsFramePositionsDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsPanchangaDaysNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<PanchangaRequestStruct>, ffi.Pointer<BlobStruct>);
 typedef TsPanchangaDaysDart = int Function(ffi.Pointer<Context>, ffi.Pointer<PanchangaRequestStruct>, ffi.Pointer<BlobStruct>);
 typedef TsAlmanacDisagreementsNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
@@ -2389,6 +2391,7 @@ final class TeistroLibrary {
         ts_intl_entity = library.lookupFunction<TsIntlEntityNative, TsIntlEntityDart>('ts_intl_entity'),
         ts_intl_render = library.lookupFunction<TsIntlRenderNative, TsIntlRenderDart>('ts_intl_render'),
         ts_positions = library.lookupFunction<TsPositionsNative, TsPositionsDart>('ts_positions'),
+        ts_frame_positions = library.lookupFunction<TsFramePositionsNative, TsFramePositionsDart>('ts_frame_positions'),
         ts_panchanga_days = library.lookupFunction<TsPanchangaDaysNative, TsPanchangaDaysDart>('ts_panchanga_days'),
         ts_almanac_disagreements = library.lookupFunction<TsAlmanacDisagreementsNative, TsAlmanacDisagreementsDart>('ts_almanac_disagreements'),
         ts_almanac_published_reasons = library.lookupFunction<TsAlmanacPublishedReasonsNative, TsAlmanacPublishedReasonsDart>('ts_almanac_published_reasons'),
@@ -3042,6 +3045,21 @@ final class TeistroLibrary {
   /// context without an ephemeris is `CAPABILITY`; a provider failure is
   /// `PROVIDER` with the provider's own code in the last error.
   final TsPositionsDart ts_positions;
+
+  /// Positions in any frame as JSON (SR-111 step 4,
+  /// `03-design/frame-knobs.md` §4): the record twin of `ts_positions`
+  /// for a caller that speaks JSON, answered with `{value, provenance}` as
+  /// canonical JSON, `value` the completed columns and the steps applied.
+  ///
+  /// `request_json` is `{"instants", "scale", "bodies", "frame",
+  /// "latitudeDeg", "longitudeDeg", "altitudeM", "speeds"}`: Julian days on
+  /// `scale` (`UT1` when left out, or `TT`), body keys each named once, the
+  /// frame's `centre`, `equinox`, `coordinates`, `zodiac` and `corrections`
+  /// (each the profile's when left out, the zodiac tropical), the place a
+  /// topocentric centre reads, and whether speeds are wanted (yes when left
+  /// out). A record it cannot read is `INVALID_ARG`, named under
+  /// `positions`; a context without an ephemeris is `CAPABILITY`.
+  final TsFramePositionsDart ts_frame_positions;
 
   /// Founds the almanac of every day in a range at one place and answers
   /// with its blob: the four moving limbs, the periods, the lunar month,
@@ -8149,6 +8167,30 @@ final class TeistroContext implements ffi.Finalizable {
         final status = _lib.ts_positions(_handle, rawrequest, outBlob);
         if (status != 0) _fail(status);
         return _takeBlob(_lib, outBlob);
+    });
+  }
+
+  /// Positions in any frame as JSON (SR-111 step 4,
+  /// `03-design/frame-knobs.md` §4): the record twin of `ts_positions`
+  /// for a caller that speaks JSON, answered with `{value, provenance}` as
+  /// canonical JSON, `value` the completed columns and the steps applied.
+  ///
+  /// `request_json` is `{"instants", "scale", "bodies", "frame",
+  /// "latitudeDeg", "longitudeDeg", "altitudeM", "speeds"}`: Julian days on
+  /// `scale` (`UT1` when left out, or `TT`), body keys each named once, the
+  /// frame's `centre`, `equinox`, `coordinates`, `zodiac` and `corrections`
+  /// (each the profile's when left out, the zodiac tropical), the place a
+  /// topocentric centre reads, and whether speeds are wanted (yes when left
+  /// out). A record it cannot read is `INVALID_ARG`, named under
+  /// `positions`; a context without an ephemeris is `CAPABILITY`.
+  String framePositions(String requestJson) {
+    _alive();
+    return pkg_ffi.using((arena) {
+        final rawrequestJson = requestJson.toNativeUtf8(allocator: arena).cast<ffi.Char>();
+        final outJson = arena<StringStruct>();
+        final status = _lib.ts_frame_positions(_handle, rawrequestJson, outJson);
+        if (status != 0) _fail(status);
+        return _takeString(_lib, outJson);
     });
   }
 

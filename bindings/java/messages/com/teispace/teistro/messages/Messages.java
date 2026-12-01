@@ -29538,6 +29538,24 @@ public final class Messages {
                     }
 
                     /**
+                     * `sdk.settings.effect.frame.coordinates`
+                     *
+                     * @return the text
+                     */
+                    public String coordinates() {
+                        return r.render("sdk.settings.effect.frame.coordinates", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.effect.frame.equinox`
+                     *
+                     * @return the text
+                     */
+                    public String equinox() {
+                        return r.render("sdk.settings.effect.frame.equinox", Map.of());
+                    }
+
+                    /**
                      * `sdk.settings.effect.frame.frameBias`
                      *
                      * @return the text
@@ -29571,6 +29589,15 @@ public final class Messages {
                      */
                     public String nutation() {
                         return r.render("sdk.settings.effect.frame.nutation", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.effect.frame.planets`
+                     *
+                     * @return the text
+                     */
+                    public String planets() {
+                        return r.render("sdk.settings.effect.frame.planets", Map.of());
                     }
 
                     /**
@@ -31069,6 +31096,24 @@ public final class Messages {
                     }
 
                     /**
+                     * `sdk.settings.label.frame.coordinates`
+                     *
+                     * @return the text
+                     */
+                    public String coordinates() {
+                        return r.render("sdk.settings.label.frame.coordinates", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.frame.equinox`
+                     *
+                     * @return the text
+                     */
+                    public String equinox() {
+                        return r.render("sdk.settings.label.frame.equinox", Map.of());
+                    }
+
+                    /**
                      * `sdk.settings.label.frame.frameBias`
                      *
                      * @return the text
@@ -31102,6 +31147,15 @@ public final class Messages {
                      */
                     public String nutation() {
                         return r.render("sdk.settings.label.frame.nutation", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.frame.planets`
+                     *
+                     * @return the text
+                     */
+                    public String planets() {
+                        return r.render("sdk.settings.label.frame.planets", Map.of());
                     }
 
                     /**
@@ -32950,12 +33004,30 @@ public final class Messages {
                     }
 
                     /**
+                     * `sdk.settings.value.centre.BARYCENTRIC`
+                     *
+                     * @return the text
+                     */
+                    public String barycentric() {
+                        return r.render("sdk.settings.value.centre.BARYCENTRIC", Map.of());
+                    }
+
+                    /**
                      * `sdk.settings.value.centre.GEOCENTRIC`
                      *
                      * @return the text
                      */
                     public String geocentric() {
                         return r.render("sdk.settings.value.centre.GEOCENTRIC", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.value.centre.HELIOCENTRIC`
+                     *
+                     * @return the text
+                     */
+                    public String heliocentric() {
+                        return r.render("sdk.settings.value.centre.HELIOCENTRIC", Map.of());
                     }
 
                     /**
@@ -33048,6 +33120,43 @@ public final class Messages {
                      */
                     public String sripati() {
                         return r.render("sdk.settings.value.cheshta.SRIPATI", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `coordinates`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsValueCoordinates coordinates() {
+                    return new SdkSettingsValueCoordinates(r);
+                }
+
+                /** The messages under `SdkSettingsValueCoordinates`, each rendered by its own key. */
+                public static final class SdkSettingsValueCoordinates {
+                    private final Renderer r;
+
+                    SdkSettingsValueCoordinates(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.value.coordinates.ECLIPTIC`
+                     *
+                     * @return the text
+                     */
+                    public String ecliptic() {
+                        return r.render("sdk.settings.value.coordinates.ECLIPTIC", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.value.coordinates.EQUATORIAL`
+                     *
+                     * @return the text
+                     */
+                    public String equatorial() {
+                        return r.render("sdk.settings.value.coordinates.EQUATORIAL", Map.of());
                     }
                 }
 
@@ -33804,6 +33913,52 @@ public final class Messages {
                      */
                     public String emptyToZero() {
                         return r.render("sdk.settings.value.ekadhipatya.EMPTY_TO_ZERO", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `equinox`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsValueEquinox equinox() {
+                    return new SdkSettingsValueEquinox(r);
+                }
+
+                /** The messages under `SdkSettingsValueEquinox`, each rendered by its own key. */
+                public static final class SdkSettingsValueEquinox {
+                    private final Renderer r;
+
+                    SdkSettingsValueEquinox(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.value.equinox.J2000`
+                     *
+                     * @return the text
+                     */
+                    public String j2000() {
+                        return r.render("sdk.settings.value.equinox.J2000", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.value.equinox.MEAN_OF_DATE`
+                     *
+                     * @return the text
+                     */
+                    public String meanOfDate() {
+                        return r.render("sdk.settings.value.equinox.MEAN_OF_DATE", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.value.equinox.TRUE_OF_DATE`
+                     *
+                     * @return the text
+                     */
+                    public String trueOfDate() {
+                        return r.render("sdk.settings.value.equinox.TRUE_OF_DATE", Map.of());
                     }
                 }
 
@@ -35230,6 +35385,43 @@ public final class Messages {
 
 
                 /**
+                 * The messages under `planets`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsValuePlanets planets() {
+                    return new SdkSettingsValuePlanets(r);
+                }
+
+                /** The messages under `SdkSettingsValuePlanets`, each rendered by its own key. */
+                public static final class SdkSettingsValuePlanets {
+                    private final Renderer r;
+
+                    SdkSettingsValuePlanets(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.value.planets.MEAN`
+                     *
+                     * @return the text
+                     */
+                    public String mean() {
+                        return r.render("sdk.settings.value.planets.MEAN", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.value.planets.TRUE`
+                     *
+                     * @return the text
+                     */
+                    public String true_() {
+                        return r.render("sdk.settings.value.planets.TRUE", Map.of());
+                    }
+                }
+
+
+                /**
                  * The messages under `polarDayPolicy`.
                  *
                  * @return the group
@@ -35354,6 +35546,33 @@ public final class Messages {
                      */
                     public String apparent() {
                         return r.render("sdk.settings.value.positions.APPARENT", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.value.positions.ASTROMETRIC`
+                     *
+                     * @return the text
+                     */
+                    public String astrometric() {
+                        return r.render("sdk.settings.value.positions.ASTROMETRIC", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.value.positions.NO_ABERRATION`
+                     *
+                     * @return the text
+                     */
+                    public String noAberration() {
+                        return r.render("sdk.settings.value.positions.NO_ABERRATION", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.value.positions.NO_DEFLECTION`
+                     *
+                     * @return the text
+                     */
+                    public String noDeflection() {
+                        return r.render("sdk.settings.value.positions.NO_DEFLECTION", Map.of());
                     }
 
                     /**

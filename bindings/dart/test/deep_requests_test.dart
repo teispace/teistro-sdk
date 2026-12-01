@@ -16,7 +16,7 @@
 /// from both sides; where it is required, the generated records below it
 /// are held instead.
 ///
-/// The cases compare 691 of the examples' 706 members.
+/// The cases compare 692 of the examples' 707 members.
 library;
 
 import 'dart:convert';
@@ -5176,6 +5176,36 @@ void main() {
         places: [
           RelocationPlace(altitudeM: 1.5, latitudeDeg: 1.5, longitudeDeg: 1.5),
         ],
+      ).toJson(),
+    );
+  });
+
+  test('frame.positions: PositionsRequest', () {
+    _holds(
+      'frame.positions',
+      path: [],
+      dropping: [],
+      members: 1,
+      written: PositionsRequest(
+        altitudeM: 1.5,
+        bodies: [Body.moon],
+        frame: FrameAsked(
+          centre: Centre.topocentric,
+          coordinates: Coordinates.equatorial,
+          corrections: Corrections(
+            aberration: true,
+            deflection: true,
+            lightTime: true,
+            nutation: true,
+          ),
+          equinox: Equinox.j2000,
+          zodiac: ZodiacSidereal(ayanamsha: Ayanamsha.lahiri),
+        ),
+        instants: [1.5],
+        latitudeDeg: 1.5,
+        longitudeDeg: 1.5,
+        scale: TimeScale.tt,
+        speeds: true,
       ).toJson(),
     );
   });

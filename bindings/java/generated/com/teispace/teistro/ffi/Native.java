@@ -4450,6 +4450,7 @@ public final class Native {
         "ts_intl_entity",
         "ts_intl_render",
         "ts_positions",
+        "ts_frame_positions",
         "ts_panchanga_days",
         "ts_almanac_disagreements",
         "ts_almanac_published_reasons",
@@ -5237,6 +5238,23 @@ public final class Native {
      * `PROVIDER` with the provider's own code in the last error.
      */
     public final MethodHandle ts_positions;
+
+    /**
+     * Positions in any frame as JSON (SR-111 step 4,
+     * `03-design/frame-knobs.md` §4): the record twin of `ts_positions`
+     * for a caller that speaks JSON, answered with `{value, provenance}` as
+     * canonical JSON, `value` the completed columns and the steps applied.
+     *
+     * `request_json` is `{"instants", "scale", "bodies", "frame",
+     * "latitudeDeg", "longitudeDeg", "altitudeM", "speeds"}`: Julian days on
+     * `scale` (`UT1` when left out, or `TT`), body keys each named once, the
+     * frame's `centre`, `equinox`, `coordinates`, `zodiac` and `corrections`
+     * (each the profile's when left out, the zodiac tropical), the place a
+     * topocentric centre reads, and whether speeds are wanted (yes when left
+     * out). A record it cannot read is `INVALID_ARG`, named under
+     * `positions`; a context without an ephemeris is `CAPABILITY`.
+     */
+    public final MethodHandle ts_frame_positions;
 
     /**
      * Founds the almanac of every day in a range at one place and answers
@@ -6467,6 +6485,7 @@ public final class Native {
         ts_intl_entity = linker.downcallHandle(symbols.find("ts_intl_entity").orElseThrow(() -> missing("ts_intl_entity")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         ts_intl_render = linker.downcallHandle(symbols.find("ts_intl_render").orElseThrow(() -> missing("ts_intl_render")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS, ADDRESS));
         ts_positions = linker.downcallHandle(symbols.find("ts_positions").orElseThrow(() -> missing("ts_positions")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
+        ts_frame_positions = linker.downcallHandle(symbols.find("ts_frame_positions").orElseThrow(() -> missing("ts_frame_positions")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         ts_panchanga_days = linker.downcallHandle(symbols.find("ts_panchanga_days").orElseThrow(() -> missing("ts_panchanga_days")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         ts_almanac_disagreements = linker.downcallHandle(symbols.find("ts_almanac_disagreements").orElseThrow(() -> missing("ts_almanac_disagreements")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS, ADDRESS));
         ts_almanac_published_reasons = linker.downcallHandle(symbols.find("ts_almanac_published_reasons").orElseThrow(() -> missing("ts_almanac_published_reasons")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS, ADDRESS));
