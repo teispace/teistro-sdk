@@ -16,8 +16,12 @@
 //! multiplications each.
 //!
 //! The Earth is fitted because the Sun is the Earth reversed and every
-//! planet is its own place less the Earth's. The other planets are not:
-//! a chart asks for each once, where a fit would cost nine.
+//! planet is its own place less the Earth's. The other planets are
+//! fitted only for a request that sweeps (`PositionRequest::sweep`): a
+//! chart asks for each once, where a fit would cost nine, and a search
+//! asks for each thousands of times inside one segment
+//! (`03-design/planet-fits.md`). Each planet's segment is as long as its
+//! fit stays at the instant's own resolution ([`PLANET_SEGMENT_DAYS`]).
 //!
 //! # How close
 //!
@@ -84,11 +88,53 @@ const NODES: usize = DEGREE + 1;
 /// A thread's fitted segments of one body.
 type Store = RefCell<Segments<NODES, 3>>;
 
+/// Each planet's segment length, days: the longest power of two at which
+/// its fit stays within the instant's resolution of its sum, seen from
+/// the Earth at its closest, at every tier (`tests/planet_fits.rs`). The
+/// full tier's short-period terms set Mars, Jupiter and Saturn at 16
+/// days where the standard tier would allow 32 and 64; Neptune's own
+/// set it at 8.
+///
+/// ```
+/// use teistro_ephemeris_builtin::fitted::PLANET_SEGMENT_DAYS;
+///
+/// assert!(PLANET_SEGMENT_DAYS.iter().all(|(_, days)| days.log2().fract() == 0.0), "powers of two");
+/// assert_eq!(PLANET_SEGMENT_DAYS[0], ("Mercury", 4.0));
+/// ```
+pub const PLANET_SEGMENT_DAYS: [(&str, f64); 7] = [
+    ("Mercury", 4.0),
+    ("Venus", 16.0),
+    ("Mars", 16.0),
+    ("Jupiter", 16.0),
+    ("Saturn", 16.0),
+    ("Uranus", 16.0),
+    ("Neptune", 8.0),
+];
+
+/// A planet's store, at its segment length.
+const fn planet_store(days: f64) -> Store {
+    RefCell::new(Segments::new(J2000, days))
+}
+
 thread_local! {
     /// The Moon's segments this thread has fitted, from J2000.
     static MOON: Store = const { RefCell::new(Segments::new(J2000, SEGMENT_DAYS)) };
     /// The Earth's segments this thread has fitted, from J2000.
     static EARTH: Store = const { RefCell::new(Segments::new(J2000, SEGMENT_DAYS)) };
+    /// Each planet's segments this thread has fitted, in the order of
+    /// [`PLANET_SEGMENT_DAYS`].
+    static PLANETS: [Store; 7] = const {
+        let [(_, a), (_, b), (_, c), (_, d), (_, e), (_, f), (_, g)] = PLANET_SEGMENT_DAYS;
+        [
+            planet_store(a),
+            planet_store(b),
+            planet_store(c),
+            planet_store(d),
+            planet_store(e),
+            planet_store(f),
+            planet_store(g),
+        ]
+    };
 }
 
 /// A body's position and rate at `jd` from a thread's store, fitted from
@@ -158,6 +204,41 @@ pub fn moon(jd: f64) -> ([f64; 3], [f64; 3]) {
 #[must_use]
 pub fn earth(jd: f64, theory: impl FnMut(f64) -> [f64; 3]) -> Option<([f64; 3], [f64; 3])> {
     from(&EARTH, jd, theory)
+}
+
+/// A planet's heliocentric position and rate at a Julian day in
+/// dynamical time, astronomical units and astronomical units a day,
+/// fitted from `theory` on the planet's own segments
+/// ([`PLANET_SEGMENT_DAYS`]).
+///
+/// `None` for a name that is not one of the seven, or an instant that is
+/// not finite; the caller answers either from the theory itself.
+///
+/// ```
+/// use teistro_ephemeris_builtin::fitted;
+/// use teistro_ephemeris_builtin::series::{millennia, sum};
+/// use teistro_ephemeris_builtin::tables::PLANETS;
+///
+/// // Mars's VSOP87A position, as the provider sums it.
+/// let theory = |jd: f64| PLANETS[3].1.map(|terms| sum(terms, millennia(jd)));
+/// let jd = 2_460_000.3;
+/// let (fit, _) = fitted::planet("Mars", jd, theory).ok_or("a finite instant")?;
+/// for (fit, series) in fit.iter().zip(theory(jd)) {
+///     assert!((fit - series).abs() < 1e-11, "under two metres");
+/// }
+/// assert!(fitted::planet("Earth", jd, theory).is_none(), "the Earth has its own store");
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+#[must_use]
+pub fn planet(
+    name: &str,
+    jd: f64,
+    theory: impl FnMut(f64) -> [f64; 3],
+) -> Option<([f64; 3], [f64; 3])> {
+    let index = PLANET_SEGMENT_DAYS
+        .iter()
+        .position(|(planet, _)| *planet == name)?;
+    PLANETS.with(|stores| stores.get(index)?.borrow_mut().at(jd, theory))
 }
 
 #[cfg(test)]

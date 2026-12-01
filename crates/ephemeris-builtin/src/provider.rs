@@ -344,6 +344,36 @@ impl Builtin {
         fitted::earth(jd, position).or_else(|| Builtin::heliocentric("Earth", jd))
     }
 
+    /// A body's heliocentric position and rate, whether it comes from a
+    /// truncated series, a fit of one, or a fitted table.
+    ///
+    /// One function rather than two call sites, so the subtraction of the
+    /// Earth that turns a heliocentric vector into a geocentric one is
+    /// written once and Pluto cannot drift from the planets it sits
+    /// beside. A planet is fitted for a request that sweeps
+    /// ([`fitted::planet`]), unless the theory was asked for at every
+    /// instant.
+    fn heliocentric_of(self, body: Body, jd: f64, sweep: bool) -> Option<([f64; 3], [f64; 3])> {
+        if body == Body::Pluto {
+            // Refuses past a day beyond its fit rather than extrapolating:
+            // a Chebyshev table does not degrade far past its span, it
+            // diverges. The day is measured (`PLUTO_REACH_DAYS`).
+            return crate::pluto::PLUTO.at_within(jd, PLUTO_REACH_DAYS);
+        }
+        let name = series_name(body)?;
+        if sweep && self.fitted {
+            let (_, coordinates) = tables::PLANETS.iter().find(|(planet, _)| *planet == name)?;
+            let position = |at: f64| {
+                let t = millennia(at);
+                coordinates.each_ref().map(|terms| series::sum(terms, t))
+            };
+            if let Some(fitted) = fitted::planet(name, jd, position) {
+                return Some(fitted);
+            }
+        }
+        Builtin::heliocentric(name, jd)
+    }
+
     /// A body's heliocentric position and rate, in astronomical units and
     /// astronomical units per day.
     fn heliocentric(name: &str, jd: f64) -> Option<([f64; 3], [f64; 3])> {
@@ -639,22 +669,6 @@ fn native_frame() -> Frame {
 }
 
 /// The VSOP87 name for a body the port names.
-/// A body's heliocentric position and rate, whether it comes from a
-/// truncated series or from a fitted table.
-///
-/// One function rather than two call sites, so the subtraction of the
-/// Earth that turns a heliocentric vector into a geocentric one is
-/// written once and Pluto cannot drift from the planets it sits beside.
-fn heliocentric_of(body: Body, jd: f64) -> Option<([f64; 3], [f64; 3])> {
-    if body == Body::Pluto {
-        // Refuses past a day beyond its fit rather than extrapolating: a
-        // Chebyshev table does not degrade far past its span, it
-        // diverges. The day is measured (`PLUTO_REACH_DAYS`).
-        return crate::pluto::PLUTO.at_within(jd, PLUTO_REACH_DAYS);
-    }
-    Builtin::heliocentric(series_name(body)?, jd)
-}
-
 fn series_name(body: Body) -> Option<&'static str> {
     match body {
         Body::Mercury => Some("Mercury"),
@@ -785,7 +799,7 @@ impl EphemerisProvider for Builtin {
                         self.osculating_apogee_cell(dynamical, source)
                     }
                     (Some((earth_position, earth_rate)), other) => {
-                        { heliocentric_of(*other, dynamical) }.map_or(
+                        { self.heliocentric_of(*other, dynamical, request.sweep) }.map_or(
                             Cell::failed(CellStatus::UnsupportedBody),
                             |(p, r)| {
                                 let mut position = [0.0; 3];
