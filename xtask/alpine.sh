@@ -40,8 +40,15 @@ cargo install --quiet --locked "cargo-auditable@$(cat xtask/cargo-auditable.vers
 # The checkout belongs to the runner's user, not the container's root.
 git config --global --add safe.directory "$PWD"
 
-# Each argument is one task with its own arguments, split on spaces.
+# Each argument is one task with its own arguments, split on spaces. A
+# failed task does not stop the next, so one run names every failure; the
+# script fails at the end if any did.
+failed=""
 for task in "$@"; do
   # shellcheck disable=SC2086
-  cargo xtask $task
+  cargo xtask $task || failed="$failed [$task]"
 done
+if [ -n "$failed" ]; then
+  echo "failed:$failed" >&2
+  exit 1
+fi

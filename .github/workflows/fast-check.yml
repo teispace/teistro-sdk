@@ -564,6 +564,67 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: cargo xtask check-shadbala
 
+  # verify.yml's linux-x64 bindings row, cut to the checks that found
+  # most of a batch's verify failures (a binding's own tests, the runners
+  # value by value), on a batch or release pull request beside the jobs
+  # above. Verify runs ~30 jobs only when dispatched; a binding failure
+  # found there cost a dispatch of two to seven hours each, five of them
+  # for rc.12. It is not among the gate's `needs`, so a lane's pull
+  # request is not held by it; a batch is dispatched to verify only once
+  # it is green. Every step runs when one before it failed, so one run
+  # names every failure.
+  bindings:
+    name: bindings (linux-x64, early)
+    env:
+      TEISTRO_STRICT: "1"
+    if: >-
+      github.event_name == 'pull_request' &&
+      (startsWith(github.head_ref, 'batch/') || startsWith(github.head_ref, 'release/'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: dart-lang/setup-dart@v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: The linker that holds a Linux build to its glibc floor
+        run: pip install -r xtask/zigbuild-requirements.txt
+      - id: auditable
+        name: The pinned cargo-auditable
+        shell: bash
+        run: echo "version=$(cat xtask/cargo-auditable.version)" >> "$GITHUB_OUTPUT"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-auditable@${{ steps.auditable.outputs.version }}
+      - name: The C binding against the generated header
+        run: cargo xtask check-c
+      - name: The Node binding, its decoders and a strict consumer
+        if: ${{ !cancelled() }}
+        run: cargo xtask check-node
+      - name: The Dart binding against the real library
+        if: ${{ !cancelled() }}
+        run: cargo xtask check-dart
+      - name: The Python binding, its sizes and a strict type check
+        if: ${{ !cancelled() }}
+        run: cargo xtask check-python
+      - name: The Java binding at its floor's release, against the real library
+        if: ${{ !cancelled() }}
+        run: cargo xtask check-java
+      - name: The bindings against each other, value by value
+        if: ${{ !cancelled() }}
+        run: cargo xtask check-parity
+
   # The one check branch protection requires: it passes when every job
   # above passed, so the jobs can run in parallel and the rule still names
   # a single gate.
