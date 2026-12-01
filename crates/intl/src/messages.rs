@@ -12472,6 +12472,3332 @@ pub mod sdk {
 
         }
 
+        /// The `label` group.
+        pub mod label {
+            /// The `aspect` group.
+            pub mod aspect {
+                /// The message `sdk.settings.label.aspect.drishtiTable`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::aspect::DrishtiTable;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = DrishtiTable;
+                /// assert_eq!(DrishtiTable::KEY, "sdk.settings.label.aspect.drishtiTable");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct DrishtiTable;
+
+                impl crate::TypedMessage for DrishtiTable {
+                    const KEY: &'static str = "sdk.settings.label.aspect.drishtiTable";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.aspect.nodeAspects`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::aspect::NodeAspects;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = NodeAspects;
+                /// assert_eq!(NodeAspects::KEY, "sdk.settings.label.aspect.nodeAspects");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct NodeAspects;
+
+                impl crate::TypedMessage for NodeAspects {
+                    const KEY: &'static str = "sdk.settings.label.aspect.nodeAspects";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `calendars` group.
+            pub mod calendars {
+                /// The message `sdk.settings.label.calendars.civilCalendar`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::calendars::CivilCalendar;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = CivilCalendar;
+                /// assert_eq!(CivilCalendar::KEY, "sdk.settings.label.calendars.civilCalendar");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct CivilCalendar;
+
+                impl crate::TypedMessage for CivilCalendar {
+                    const KEY: &'static str = "sdk.settings.label.calendars.civilCalendar";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.calendars.eras`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::calendars::Eras;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Eras;
+                /// assert_eq!(Eras::KEY, "sdk.settings.label.calendars.eras");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Eras;
+
+                impl crate::TypedMessage for Eras {
+                    const KEY: &'static str = "sdk.settings.label.calendars.eras";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.calendars.hijriCriterion`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::calendars::HijriCriterion;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = HijriCriterion;
+                /// assert_eq!(HijriCriterion::KEY, "sdk.settings.label.calendars.hijriCriterion");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct HijriCriterion;
+
+                impl crate::TypedMessage for HijriCriterion {
+                    const KEY: &'static str = "sdk.settings.label.calendars.hijriCriterion";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.calendars.hijriZone`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::calendars::HijriZone;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = HijriZone;
+                /// assert_eq!(HijriZone::KEY, "sdk.settings.label.calendars.hijriZone");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct HijriZone;
+
+                impl crate::TypedMessage for HijriZone {
+                    const KEY: &'static str = "sdk.settings.label.calendars.hijriZone";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.calendars.kiratYele`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::calendars::KiratYele;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = KiratYele;
+                /// assert_eq!(KiratYele::KEY, "sdk.settings.label.calendars.kiratYele");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct KiratYele;
+
+                impl crate::TypedMessage for KiratYele {
+                    const KEY: &'static str = "sdk.settings.label.calendars.kiratYele";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.calendars.lunarMonth`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::calendars::LunarMonth;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = LunarMonth;
+                /// assert_eq!(LunarMonth::KEY, "sdk.settings.label.calendars.lunarMonth");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct LunarMonth;
+
+                impl crate::TypedMessage for LunarMonth {
+                    const KEY: &'static str = "sdk.settings.label.calendars.lunarMonth";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.calendars.marginalMonthMinutes`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::calendars::MarginalMonthMinutes;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = MarginalMonthMinutes;
+                /// assert_eq!(MarginalMonthMinutes::KEY, "sdk.settings.label.calendars.marginalMonthMinutes");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct MarginalMonthMinutes;
+
+                impl crate::TypedMessage for MarginalMonthMinutes {
+                    const KEY: &'static str = "sdk.settings.label.calendars.marginalMonthMinutes";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.calendars.samvatsara`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::calendars::Samvatsara;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Samvatsara;
+                /// assert_eq!(Samvatsara::KEY, "sdk.settings.label.calendars.samvatsara");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Samvatsara;
+
+                impl crate::TypedMessage for Samvatsara {
+                    const KEY: &'static str = "sdk.settings.label.calendars.samvatsara";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `dasha` group.
+            pub mod dasha {
+                /// The message `sdk.settings.label.dasha.afterCycle`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::AfterCycle;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = AfterCycle;
+                /// assert_eq!(AfterCycle::KEY, "sdk.settings.label.dasha.afterCycle");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct AfterCycle;
+
+                impl crate::TypedMessage for AfterCycle {
+                    const KEY: &'static str = "sdk.settings.label.dasha.afterCycle";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.ashtottariGrouping`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::AshtottariGrouping;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = AshtottariGrouping;
+                /// assert_eq!(AshtottariGrouping::KEY, "sdk.settings.label.dasha.ashtottariGrouping");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct AshtottariGrouping;
+
+                impl crate::TypedMessage for AshtottariGrouping {
+                    const KEY: &'static str = "sdk.settings.label.dasha.ashtottariGrouping";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.ayurdayaPlace`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::AyurdayaPlace;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = AyurdayaPlace;
+                /// assert_eq!(AyurdayaPlace::KEY, "sdk.settings.label.dasha.ayurdayaPlace");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct AyurdayaPlace;
+
+                impl crate::TypedMessage for AyurdayaPlace {
+                    const KEY: &'static str = "sdk.settings.label.dasha.ayurdayaPlace";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.ayurdayaReadings`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::AyurdayaReadings;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = AyurdayaReadings;
+                /// assert_eq!(AyurdayaReadings::KEY, "sdk.settings.label.dasha.ayurdayaReadings");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct AyurdayaReadings;
+
+                impl crate::TypedMessage for AyurdayaReadings {
+                    const KEY: &'static str = "sdk.settings.label.dasha.ayurdayaReadings";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.ayurdayaSpan`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::AyurdayaSpan;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = AyurdayaSpan;
+                /// assert_eq!(AyurdayaSpan::KEY, "sdk.settings.label.dasha.ayurdayaSpan");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct AyurdayaSpan;
+
+                impl crate::TypedMessage for AyurdayaSpan {
+                    const KEY: &'static str = "sdk.settings.label.dasha.ayurdayaSpan";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.balance`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::Balance;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Balance;
+                /// assert_eq!(Balance::KEY, "sdk.settings.label.dasha.balance");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Balance;
+
+                impl crate::TypedMessage for Balance {
+                    const KEY: &'static str = "sdk.settings.label.dasha.balance";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.birthPeriod`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::BirthPeriod;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = BirthPeriod;
+                /// assert_eq!(BirthPeriod::KEY, "sdk.settings.label.dasha.birthPeriod");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct BirthPeriod;
+
+                impl crate::TypedMessage for BirthPeriod {
+                    const KEY: &'static str = "sdk.settings.label.dasha.birthPeriod";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.decennialDivision`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::DecennialDivision;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = DecennialDivision;
+                /// assert_eq!(DecennialDivision::KEY, "sdk.settings.label.dasha.decennialDivision");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct DecennialDivision;
+
+                impl crate::TypedMessage for DecennialDivision {
+                    const KEY: &'static str = "sdk.settings.label.dasha.decennialDivision";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.depth`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::Depth;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Depth;
+                /// assert_eq!(Depth::KEY, "sdk.settings.label.dasha.depth");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Depth;
+
+                impl crate::TypedMessage for Depth {
+                    const KEY: &'static str = "sdk.settings.label.dasha.depth";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.dualLord`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::DualLord;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = DualLord;
+                /// assert_eq!(DualLord::KEY, "sdk.settings.label.dasha.dualLord");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct DualLord;
+
+                impl crate::TypedMessage for DualLord {
+                    const KEY: &'static str = "sdk.settings.label.dasha.dualLord";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.firdariaNodes`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::FirdariaNodes;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = FirdariaNodes;
+                /// assert_eq!(FirdariaNodes::KEY, "sdk.settings.label.dasha.firdariaNodes");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct FirdariaNodes;
+
+                impl crate::TypedMessage for FirdariaNodes {
+                    const KEY: &'static str = "sdk.settings.label.dasha.firdariaNodes";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.kalachakraAfterNinth`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::KalachakraAfterNinth;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = KalachakraAfterNinth;
+                /// assert_eq!(KalachakraAfterNinth::KEY, "sdk.settings.label.dasha.kalachakraAfterNinth");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct KalachakraAfterNinth;
+
+                impl crate::TypedMessage for KalachakraAfterNinth {
+                    const KEY: &'static str = "sdk.settings.label.dasha.kalachakraAfterNinth";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.kalachakraBalance`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::KalachakraBalance;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = KalachakraBalance;
+                /// assert_eq!(KalachakraBalance::KEY, "sdk.settings.label.dasha.kalachakraBalance");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct KalachakraBalance;
+
+                impl crate::TypedMessage for KalachakraBalance {
+                    const KEY: &'static str = "sdk.settings.label.dasha.kalachakraBalance";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.kalachakraMembership`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::KalachakraMembership;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = KalachakraMembership;
+                /// assert_eq!(KalachakraMembership::KEY, "sdk.settings.label.dasha.kalachakraMembership");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct KalachakraMembership;
+
+                impl crate::TypedMessage for KalachakraMembership {
+                    const KEY: &'static str = "sdk.settings.label.dasha.kalachakraMembership";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.karakaDivision`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::KarakaDivision;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = KarakaDivision;
+                /// assert_eq!(KarakaDivision::KEY, "sdk.settings.label.dasha.karakaDivision");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct KarakaDivision;
+
+                impl crate::TypedMessage for KarakaDivision {
+                    const KEY: &'static str = "sdk.settings.label.dasha.karakaDivision";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.naisargikaDivision`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::NaisargikaDivision;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = NaisargikaDivision;
+                /// assert_eq!(NaisargikaDivision::KEY, "sdk.settings.label.dasha.naisargikaDivision");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct NaisargikaDivision;
+
+                impl crate::TypedMessage for NaisargikaDivision {
+                    const KEY: &'static str = "sdk.settings.label.dasha.naisargikaDivision";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.rashiStart`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::RashiStart;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = RashiStart;
+                /// assert_eq!(RashiStart::KEY, "sdk.settings.label.dasha.rashiStart");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct RashiStart;
+
+                impl crate::TypedMessage for RashiStart {
+                    const KEY: &'static str = "sdk.settings.label.dasha.rashiStart";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.releasingSharedSign`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::ReleasingSharedSign;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = ReleasingSharedSign;
+                /// assert_eq!(ReleasingSharedSign::KEY, "sdk.settings.label.dasha.releasingSharedSign");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct ReleasingSharedSign;
+
+                impl crate::TypedMessage for ReleasingSharedSign {
+                    const KEY: &'static str = "sdk.settings.label.dasha.releasingSharedSign";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.seedOverflow`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::SeedOverflow;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = SeedOverflow;
+                /// assert_eq!(SeedOverflow::KEY, "sdk.settings.label.dasha.seedOverflow");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct SeedOverflow;
+
+                impl crate::TypedMessage for SeedOverflow {
+                    const KEY: &'static str = "sdk.settings.label.dasha.seedOverflow";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.shantaSign`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::ShantaSign;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = ShantaSign;
+                /// assert_eq!(ShantaSign::KEY, "sdk.settings.label.dasha.shantaSign");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct ShantaSign;
+
+                impl crate::TypedMessage for ShantaSign {
+                    const KEY: &'static str = "sdk.settings.label.dasha.shantaSign";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.strongestGraha`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::StrongestGraha;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = StrongestGraha;
+                /// assert_eq!(StrongestGraha::KEY, "sdk.settings.label.dasha.strongestGraha");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct StrongestGraha;
+
+                impl crate::TypedMessage for StrongestGraha {
+                    const KEY: &'static str = "sdk.settings.label.dasha.strongestGraha";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.dasha.yearLength`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::dasha::YearLength;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = YearLength;
+                /// assert_eq!(YearLength::KEY, "sdk.settings.label.dasha.yearLength");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct YearLength;
+
+                impl crate::TypedMessage for YearLength {
+                    const KEY: &'static str = "sdk.settings.label.dasha.yearLength";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `day` group.
+            pub mod day {
+                /// The message `sdk.settings.label.day.dayBoundary`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::day::DayBoundary;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = DayBoundary;
+                /// assert_eq!(DayBoundary::KEY, "sdk.settings.label.day.dayBoundary");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct DayBoundary;
+
+                impl crate::TypedMessage for DayBoundary {
+                    const KEY: &'static str = "sdk.settings.label.day.dayBoundary";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.day.ghatiReckoning`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::day::GhatiReckoning;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = GhatiReckoning;
+                /// assert_eq!(GhatiReckoning::KEY, "sdk.settings.label.day.ghatiReckoning");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct GhatiReckoning;
+
+                impl crate::TypedMessage for GhatiReckoning {
+                    const KEY: &'static str = "sdk.settings.label.day.ghatiReckoning";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.day.horaReckoning`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::day::HoraReckoning;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = HoraReckoning;
+                /// assert_eq!(HoraReckoning::KEY, "sdk.settings.label.day.horaReckoning");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct HoraReckoning;
+
+                impl crate::TypedMessage for HoraReckoning {
+                    const KEY: &'static str = "sdk.settings.label.day.horaReckoning";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.day.horizon`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::day::Horizon;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Horizon;
+                /// assert_eq!(Horizon::KEY, "sdk.settings.label.day.horizon");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Horizon;
+
+                impl crate::TypedMessage for Horizon {
+                    const KEY: &'static str = "sdk.settings.label.day.horizon";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.day.moonrise`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::day::Moonrise;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Moonrise;
+                /// assert_eq!(Moonrise::KEY, "sdk.settings.label.day.moonrise");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Moonrise;
+
+                impl crate::TypedMessage for Moonrise {
+                    const KEY: &'static str = "sdk.settings.label.day.moonrise";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.day.polarDayPolicy`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::day::PolarDayPolicy;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = PolarDayPolicy;
+                /// assert_eq!(PolarDayPolicy::KEY, "sdk.settings.label.day.polarDayPolicy");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct PolarDayPolicy;
+
+                impl crate::TypedMessage for PolarDayPolicy {
+                    const KEY: &'static str = "sdk.settings.label.day.polarDayPolicy";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.day.sunrise`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::day::Sunrise;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Sunrise;
+                /// assert_eq!(Sunrise::KEY, "sdk.settings.label.day.sunrise");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Sunrise;
+
+                impl crate::TypedMessage for Sunrise {
+                    const KEY: &'static str = "sdk.settings.label.day.sunrise";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `festivals` group.
+            pub mod festivals {
+                /// The message `sdk.settings.label.festivals.observer`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::festivals::Observer;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Observer;
+                /// assert_eq!(Observer::KEY, "sdk.settings.label.festivals.observer");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Observer;
+
+                impl crate::TypedMessage for Observer {
+                    const KEY: &'static str = "sdk.settings.label.festivals.observer";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `frame` group.
+            pub mod frame {
+                /// The message `sdk.settings.label.frame.ayanamsha`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::Ayanamsha;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Ayanamsha;
+                /// assert_eq!(Ayanamsha::KEY, "sdk.settings.label.frame.ayanamsha");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Ayanamsha;
+
+                impl crate::TypedMessage for Ayanamsha {
+                    const KEY: &'static str = "sdk.settings.label.frame.ayanamsha";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.frame.ayanamshaBasis`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::AyanamshaBasis;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = AyanamshaBasis;
+                /// assert_eq!(AyanamshaBasis::KEY, "sdk.settings.label.frame.ayanamshaBasis");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct AyanamshaBasis;
+
+                impl crate::TypedMessage for AyanamshaBasis {
+                    const KEY: &'static str = "sdk.settings.label.frame.ayanamshaBasis";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.frame.centre`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::Centre;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Centre;
+                /// assert_eq!(Centre::KEY, "sdk.settings.label.frame.centre");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Centre;
+
+                impl crate::TypedMessage for Centre {
+                    const KEY: &'static str = "sdk.settings.label.frame.centre";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.frame.frameBias`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::FrameBias;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = FrameBias;
+                /// assert_eq!(FrameBias::KEY, "sdk.settings.label.frame.frameBias");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct FrameBias;
+
+                impl crate::TypedMessage for FrameBias {
+                    const KEY: &'static str = "sdk.settings.label.frame.frameBias";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.frame.nakshatraScheme`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::NakshatraScheme;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = NakshatraScheme;
+                /// assert_eq!(NakshatraScheme::KEY, "sdk.settings.label.frame.nakshatraScheme");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct NakshatraScheme;
+
+                impl crate::TypedMessage for NakshatraScheme {
+                    const KEY: &'static str = "sdk.settings.label.frame.nakshatraScheme";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.frame.node`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::Node;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Node;
+                /// assert_eq!(Node::KEY, "sdk.settings.label.frame.node");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Node;
+
+                impl crate::TypedMessage for Node {
+                    const KEY: &'static str = "sdk.settings.label.frame.node";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.frame.nutation`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::Nutation;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Nutation;
+                /// assert_eq!(Nutation::KEY, "sdk.settings.label.frame.nutation");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Nutation;
+
+                impl crate::TypedMessage for Nutation {
+                    const KEY: &'static str = "sdk.settings.label.frame.nutation";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.frame.positions`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::Positions;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Positions;
+                /// assert_eq!(Positions::KEY, "sdk.settings.label.frame.positions");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Positions;
+
+                impl crate::TypedMessage for Positions {
+                    const KEY: &'static str = "sdk.settings.label.frame.positions";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.frame.precession`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::Precession;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Precession;
+                /// assert_eq!(Precession::KEY, "sdk.settings.label.frame.precession");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Precession;
+
+                impl crate::TypedMessage for Precession {
+                    const KEY: &'static str = "sdk.settings.label.frame.precession";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.frame.siddhanta`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::Siddhanta;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Siddhanta;
+                /// assert_eq!(Siddhanta::KEY, "sdk.settings.label.frame.siddhanta");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Siddhanta;
+
+                impl crate::TypedMessage for Siddhanta {
+                    const KEY: &'static str = "sdk.settings.label.frame.siddhanta";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.frame.zodiac`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::Zodiac;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Zodiac;
+                /// assert_eq!(Zodiac::KEY, "sdk.settings.label.frame.zodiac");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Zodiac;
+
+                impl crate::TypedMessage for Zodiac {
+                    const KEY: &'static str = "sdk.settings.label.frame.zodiac";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `gochar` group.
+            pub mod gochar {
+                /// The message `sdk.settings.label.gochar.ashtakavargaGoodFrom`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::gochar::AshtakavargaGoodFrom;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = AshtakavargaGoodFrom;
+                /// assert_eq!(AshtakavargaGoodFrom::KEY, "sdk.settings.label.gochar.ashtakavargaGoodFrom");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct AshtakavargaGoodFrom;
+
+                impl crate::TypedMessage for AshtakavargaGoodFrom {
+                    const KEY: &'static str = "sdk.settings.label.gochar.ashtakavargaGoodFrom";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.gochar.nodeObstruction`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::gochar::NodeObstruction;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = NodeObstruction;
+                /// assert_eq!(NodeObstruction::KEY, "sdk.settings.label.gochar.nodeObstruction");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct NodeObstruction;
+
+                impl crate::TypedMessage for NodeObstruction {
+                    const KEY: &'static str = "sdk.settings.label.gochar.nodeObstruction";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.gochar.nodeVedha`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::gochar::NodeVedha;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = NodeVedha;
+                /// assert_eq!(NodeVedha::KEY, "sdk.settings.label.gochar.nodeVedha");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct NodeVedha;
+
+                impl crate::TypedMessage for NodeVedha {
+                    const KEY: &'static str = "sdk.settings.label.gochar.nodeVedha";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.gochar.transitCentre`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::gochar::TransitCentre;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = TransitCentre;
+                /// assert_eq!(TransitCentre::KEY, "sdk.settings.label.gochar.transitCentre");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct TransitCentre;
+
+                impl crate::TypedMessage for TransitCentre {
+                    const KEY: &'static str = "sdk.settings.label.gochar.transitCentre";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `houses` group.
+            pub mod houses {
+                /// The message `sdk.settings.label.houses.chalitSystem`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::houses::ChalitSystem;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = ChalitSystem;
+                /// assert_eq!(ChalitSystem::KEY, "sdk.settings.label.houses.chalitSystem");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct ChalitSystem;
+
+                impl crate::TypedMessage for ChalitSystem {
+                    const KEY: &'static str = "sdk.settings.label.houses.chalitSystem";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.houses.moduleOverrides`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::houses::ModuleOverrides;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = ModuleOverrides;
+                /// assert_eq!(ModuleOverrides::KEY, "sdk.settings.label.houses.moduleOverrides");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct ModuleOverrides;
+
+                impl crate::TypedMessage for ModuleOverrides {
+                    const KEY: &'static str = "sdk.settings.label.houses.moduleOverrides";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.houses.placementSystem`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::houses::PlacementSystem;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = PlacementSystem;
+                /// assert_eq!(PlacementSystem::KEY, "sdk.settings.label.houses.placementSystem");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct PlacementSystem;
+
+                impl crate::TypedMessage for PlacementSystem {
+                    const KEY: &'static str = "sdk.settings.label.houses.placementSystem";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.houses.polarPolicy`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::houses::PolarPolicy;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = PolarPolicy;
+                /// assert_eq!(PolarPolicy::KEY, "sdk.settings.label.houses.polarPolicy");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct PolarPolicy;
+
+                impl crate::TypedMessage for PolarPolicy {
+                    const KEY: &'static str = "sdk.settings.label.houses.polarPolicy";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `jaimini` group.
+            pub mod jaimini {
+                /// The message `sdk.settings.label.jaimini.brahma`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::jaimini::Brahma;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Brahma;
+                /// assert_eq!(Brahma::KEY, "sdk.settings.label.jaimini.brahma");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Brahma;
+
+                impl crate::TypedMessage for Brahma {
+                    const KEY: &'static str = "sdk.settings.label.jaimini.brahma";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.jaimini.charaKarakas`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::jaimini::CharaKarakas;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = CharaKarakas;
+                /// assert_eq!(CharaKarakas::KEY, "sdk.settings.label.jaimini.charaKarakas");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct CharaKarakas;
+
+                impl crate::TypedMessage for CharaKarakas {
+                    const KEY: &'static str = "sdk.settings.label.jaimini.charaKarakas";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.jaimini.eightKarakaOrder`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::jaimini::EightKarakaOrder;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = EightKarakaOrder;
+                /// assert_eq!(EightKarakaOrder::KEY, "sdk.settings.label.jaimini.eightKarakaOrder");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct EightKarakaOrder;
+
+                impl crate::TypedMessage for EightKarakaOrder {
+                    const KEY: &'static str = "sdk.settings.label.jaimini.eightKarakaOrder";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.jaimini.grahaArudhaException`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::jaimini::GrahaArudhaException;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = GrahaArudhaException;
+                /// assert_eq!(GrahaArudhaException::KEY, "sdk.settings.label.jaimini.grahaArudhaException");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct GrahaArudhaException;
+
+                impl crate::TypedMessage for GrahaArudhaException {
+                    const KEY: &'static str = "sdk.settings.label.jaimini.grahaArudhaException";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.jaimini.nodeCoLordship`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::jaimini::NodeCoLordship;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = NodeCoLordship;
+                /// assert_eq!(NodeCoLordship::KEY, "sdk.settings.label.jaimini.nodeCoLordship");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct NodeCoLordship;
+
+                impl crate::TypedMessage for NodeCoLordship {
+                    const KEY: &'static str = "sdk.settings.label.jaimini.nodeCoLordship";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.jaimini.sevenKarakaOrder`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::jaimini::SevenKarakaOrder;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = SevenKarakaOrder;
+                /// assert_eq!(SevenKarakaOrder::KEY, "sdk.settings.label.jaimini.sevenKarakaOrder");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct SevenKarakaOrder;
+
+                impl crate::TypedMessage for SevenKarakaOrder {
+                    const KEY: &'static str = "sdk.settings.label.jaimini.sevenKarakaOrder";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `kp` group.
+            pub mod kp {
+                /// The message `sdk.settings.label.kp.dayLordDay`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::kp::DayLordDay;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = DayLordDay;
+                /// assert_eq!(DayLordDay::KEY, "sdk.settings.label.kp.dayLordDay");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct DayLordDay;
+
+                impl crate::TypedMessage for DayLordDay {
+                    const KEY: &'static str = "sdk.settings.label.kp.dayLordDay";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.kp.nodeRulers`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::kp::NodeRulers;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = NodeRulers;
+                /// assert_eq!(NodeRulers::KEY, "sdk.settings.label.kp.nodeRulers");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct NodeRulers;
+
+                impl crate::TypedMessage for NodeRulers {
+                    const KEY: &'static str = "sdk.settings.label.kp.nodeRulers";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.kp.retrogradeRejection`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::kp::RetrogradeRejection;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = RetrogradeRejection;
+                /// assert_eq!(RetrogradeRejection::KEY, "sdk.settings.label.kp.retrogradeRejection");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct RetrogradeRejection;
+
+                impl crate::TypedMessage for RetrogradeRejection {
+                    const KEY: &'static str = "sdk.settings.label.kp.retrogradeRejection";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.kp.rulingCount`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::kp::RulingCount;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = RulingCount;
+                /// assert_eq!(RulingCount::KEY, "sdk.settings.label.kp.rulingCount");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct RulingCount;
+
+                impl crate::TypedMessage for RulingCount {
+                    const KEY: &'static str = "sdk.settings.label.kp.rulingCount";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `output` group.
+            pub mod output {
+                /// The message `sdk.settings.label.output.precision`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::output::Precision;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Precision;
+                /// assert_eq!(Precision::KEY, "sdk.settings.label.output.precision");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Precision;
+
+                impl crate::TypedMessage for Precision {
+                    const KEY: &'static str = "sdk.settings.label.output.precision";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `panchanga` group.
+            pub mod panchanga {
+                /// The message `sdk.settings.label.panchanga.amritKalam`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::AmritKalam;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = AmritKalam;
+                /// assert_eq!(AmritKalam::KEY, "sdk.settings.label.panchanga.amritKalam");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct AmritKalam;
+
+                impl crate::TypedMessage for AmritKalam {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.amritKalam";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.centre`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::Centre;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Centre;
+                /// assert_eq!(Centre::KEY, "sdk.settings.label.panchanga.centre");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Centre;
+
+                impl crate::TypedMessage for Centre {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.centre";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.durmuhurta`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::Durmuhurta;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Durmuhurta;
+                /// assert_eq!(Durmuhurta::KEY, "sdk.settings.label.panchanga.durmuhurta");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Durmuhurta;
+
+                impl crate::TypedMessage for Durmuhurta {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.durmuhurta";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.eclipseHorizon`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::EclipseHorizon;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = EclipseHorizon;
+                /// assert_eq!(EclipseHorizon::KEY, "sdk.settings.label.panchanga.eclipseHorizon");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct EclipseHorizon;
+
+                impl crate::TypedMessage for EclipseHorizon {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.eclipseHorizon";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.eclipseShadow`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::EclipseShadow;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = EclipseShadow;
+                /// assert_eq!(EclipseShadow::KEY, "sdk.settings.label.panchanga.eclipseShadow");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct EclipseShadow;
+
+                impl crate::TypedMessage for EclipseShadow {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.eclipseShadow";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.eclipseVedha`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::EclipseVedha;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = EclipseVedha;
+                /// assert_eq!(EclipseVedha::KEY, "sdk.settings.label.panchanga.eclipseVedha");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct EclipseVedha;
+
+                impl crate::TypedMessage for EclipseVedha {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.eclipseVedha";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.lagnaTable`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::LagnaTable;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = LagnaTable;
+                /// assert_eq!(LagnaTable::KEY, "sdk.settings.label.panchanga.lagnaTable");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct LagnaTable;
+
+                impl crate::TypedMessage for LagnaTable {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.lagnaTable";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.moonEvents`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::MoonEvents;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = MoonEvents;
+                /// assert_eq!(MoonEvents::KEY, "sdk.settings.label.panchanga.moonEvents");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct MoonEvents;
+
+                impl crate::TypedMessage for MoonEvents {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.moonEvents";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.muhurtaTables`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::MuhurtaTables;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = MuhurtaTables;
+                /// assert_eq!(MuhurtaTables::KEY, "sdk.settings.label.panchanga.muhurtaTables");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct MuhurtaTables;
+
+                impl crate::TypedMessage for MuhurtaTables {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.muhurtaTables";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.panchakaName`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::PanchakaName;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = PanchakaName;
+                /// assert_eq!(PanchakaName::KEY, "sdk.settings.label.panchanga.panchakaName");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct PanchakaName;
+
+                impl crate::TypedMessage for PanchakaName {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.panchakaName";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.panchakaStart`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::PanchakaStart;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = PanchakaStart;
+                /// assert_eq!(PanchakaStart::KEY, "sdk.settings.label.panchanga.panchakaStart");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct PanchakaStart;
+
+                impl crate::TypedMessage for PanchakaStart {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.panchakaStart";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.punyaKala`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::PunyaKala;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = PunyaKala;
+                /// assert_eq!(PunyaKala::KEY, "sdk.settings.label.panchanga.punyaKala");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct PunyaKala;
+
+                impl crate::TypedMessage for PunyaKala {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.punyaKala";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.ritu`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::Ritu;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Ritu;
+                /// assert_eq!(Ritu::KEY, "sdk.settings.label.panchanga.ritu");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Ritu;
+
+                impl crate::TypedMessage for Ritu {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.ritu";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.shivaVasa`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::ShivaVasa;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = ShivaVasa;
+                /// assert_eq!(ShivaVasa::KEY, "sdk.settings.label.panchanga.shivaVasa");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct ShivaVasa;
+
+                impl crate::TypedMessage for ShivaVasa {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.shivaVasa";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.solarMonthStart`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::SolarMonthStart;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = SolarMonthStart;
+                /// assert_eq!(SolarMonthStart::KEY, "sdk.settings.label.panchanga.solarMonthStart");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct SolarMonthStart;
+
+                impl crate::TypedMessage for SolarMonthStart {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.solarMonthStart";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.varjyam`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::Varjyam;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Varjyam;
+                /// assert_eq!(Varjyam::KEY, "sdk.settings.label.panchanga.varjyam");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Varjyam;
+
+                impl crate::TypedMessage for Varjyam {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.varjyam";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `provider` group.
+            pub mod provider {
+                /// The message `sdk.settings.label.provider.cacheCells`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::provider::CacheCells;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = CacheCells;
+                /// assert_eq!(CacheCells::KEY, "sdk.settings.label.provider.cacheCells");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct CacheCells;
+
+                impl crate::TypedMessage for CacheCells {
+                    const KEY: &'static str = "sdk.settings.label.provider.cacheCells";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.provider.overrides`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::provider::Overrides;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Overrides;
+                /// assert_eq!(Overrides::KEY, "sdk.settings.label.provider.overrides");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Overrides;
+
+                impl crate::TypedMessage for Overrides {
+                    const KEY: &'static str = "sdk.settings.label.provider.overrides";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.provider.tier`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::provider::Tier;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Tier;
+                /// assert_eq!(Tier::KEY, "sdk.settings.label.provider.tier");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Tier;
+
+                impl crate::TypedMessage for Tier {
+                    const KEY: &'static str = "sdk.settings.label.provider.tier";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `rashifal` group.
+            pub mod rashifal {
+                /// The message `sdk.settings.label.rashifal.scoreBands`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::rashifal::ScoreBands;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = ScoreBands;
+                /// assert_eq!(ScoreBands::KEY, "sdk.settings.label.rashifal.scoreBands");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct ScoreBands;
+
+                impl crate::TypedMessage for ScoreBands {
+                    const KEY: &'static str = "sdk.settings.label.rashifal.scoreBands";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `state` group.
+            pub mod state {
+                /// The message `sdk.settings.label.state.combustionOrbs`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::state::CombustionOrbs;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = CombustionOrbs;
+                /// assert_eq!(CombustionOrbs::KEY, "sdk.settings.label.state.combustionOrbs");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct CombustionOrbs;
+
+                impl crate::TypedMessage for CombustionOrbs {
+                    const KEY: &'static str = "sdk.settings.label.state.combustionOrbs";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.state.maranaSaturn`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::state::MaranaSaturn;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = MaranaSaturn;
+                /// assert_eq!(MaranaSaturn::KEY, "sdk.settings.label.state.maranaSaturn");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct MaranaSaturn;
+
+                impl crate::TypedMessage for MaranaSaturn {
+                    const KEY: &'static str = "sdk.settings.label.state.maranaSaturn";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.state.maranaVenus`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::state::MaranaVenus;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = MaranaVenus;
+                /// assert_eq!(MaranaVenus::KEY, "sdk.settings.label.state.maranaVenus");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct MaranaVenus;
+
+                impl crate::TypedMessage for MaranaVenus {
+                    const KEY: &'static str = "sdk.settings.label.state.maranaVenus";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.state.pushkaraBhaga`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::state::PushkaraBhaga;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = PushkaraBhaga;
+                /// assert_eq!(PushkaraBhaga::KEY, "sdk.settings.label.state.pushkaraBhaga");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct PushkaraBhaga;
+
+                impl crate::TypedMessage for PushkaraBhaga {
+                    const KEY: &'static str = "sdk.settings.label.state.pushkaraBhaga";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.state.sayanadiGhatis`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::state::SayanadiGhatis;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = SayanadiGhatis;
+                /// assert_eq!(SayanadiGhatis::KEY, "sdk.settings.label.state.sayanadiGhatis");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct SayanadiGhatis;
+
+                impl crate::TypedMessage for SayanadiGhatis {
+                    const KEY: &'static str = "sdk.settings.label.state.sayanadiGhatis";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.state.sayanadiNodes`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::state::SayanadiNodes;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = SayanadiNodes;
+                /// assert_eq!(SayanadiNodes::KEY, "sdk.settings.label.state.sayanadiNodes");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct SayanadiNodes;
+
+                impl crate::TypedMessage for SayanadiNodes {
+                    const KEY: &'static str = "sdk.settings.label.state.sayanadiNodes";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `strength` group.
+            pub mod strength {
+                /// The message `sdk.settings.label.strength.balaScheme`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::BalaScheme;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = BalaScheme;
+                /// assert_eq!(BalaScheme::KEY, "sdk.settings.label.strength.balaScheme");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct BalaScheme;
+
+                impl crate::TypedMessage for BalaScheme {
+                    const KEY: &'static str = "sdk.settings.label.strength.balaScheme";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.benefics`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::Benefics;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Benefics;
+                /// assert_eq!(Benefics::KEY, "sdk.settings.label.strength.benefics");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Benefics;
+
+                impl crate::TypedMessage for Benefics {
+                    const KEY: &'static str = "sdk.settings.label.strength.benefics";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.bhavaDig`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::BhavaDig;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = BhavaDig;
+                /// assert_eq!(BhavaDig::KEY, "sdk.settings.label.strength.bhavaDig");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct BhavaDig;
+
+                impl crate::TypedMessage for BhavaDig {
+                    const KEY: &'static str = "sdk.settings.label.strength.bhavaDig";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.bhavaDivision`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::BhavaDivision;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = BhavaDivision;
+                /// assert_eq!(BhavaDivision::KEY, "sdk.settings.label.strength.bhavaDivision");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct BhavaDivision;
+
+                impl crate::TypedMessage for BhavaDivision {
+                    const KEY: &'static str = "sdk.settings.label.strength.bhavaDivision";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.bhavaDrishti`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::BhavaDrishti;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = BhavaDrishti;
+                /// assert_eq!(BhavaDrishti::KEY, "sdk.settings.label.strength.bhavaDrishti");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct BhavaDrishti;
+
+                impl crate::TypedMessage for BhavaDrishti {
+                    const KEY: &'static str = "sdk.settings.label.strength.bhavaDrishti";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.bhavaSpecialRules`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::BhavaSpecialRules;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = BhavaSpecialRules;
+                /// assert_eq!(BhavaSpecialRules::KEY, "sdk.settings.label.strength.bhavaSpecialRules");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct BhavaSpecialRules;
+
+                impl crate::TypedMessage for BhavaSpecialRules {
+                    const KEY: &'static str = "sdk.settings.label.strength.bhavaSpecialRules";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.cheshta`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::Cheshta;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Cheshta;
+                /// assert_eq!(Cheshta::KEY, "sdk.settings.label.strength.cheshta");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Cheshta;
+
+                impl crate::TypedMessage for Cheshta {
+                    const KEY: &'static str = "sdk.settings.label.strength.cheshta";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.dig`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::Dig;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Dig;
+                /// assert_eq!(Dig::KEY, "sdk.settings.label.strength.dig");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Dig;
+
+                impl crate::TypedMessage for Dig {
+                    const KEY: &'static str = "sdk.settings.label.strength.dig";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.drekkana`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::Drekkana;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Drekkana;
+                /// assert_eq!(Drekkana::KEY, "sdk.settings.label.strength.drekkana");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Drekkana;
+
+                impl crate::TypedMessage for Drekkana {
+                    const KEY: &'static str = "sdk.settings.label.strength.drekkana";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.drik`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::Drik;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Drik;
+                /// assert_eq!(Drik::KEY, "sdk.settings.label.strength.drik");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Drik;
+
+                impl crate::TypedMessage for Drik {
+                    const KEY: &'static str = "sdk.settings.label.strength.drik";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.ekadhipatya`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::Ekadhipatya;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Ekadhipatya;
+                /// assert_eq!(Ekadhipatya::KEY, "sdk.settings.label.strength.ekadhipatya");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Ekadhipatya;
+
+                impl crate::TypedMessage for Ekadhipatya {
+                    const KEY: &'static str = "sdk.settings.label.strength.ekadhipatya";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.ishtaKashta`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::IshtaKashta;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = IshtaKashta;
+                /// assert_eq!(IshtaKashta::KEY, "sdk.settings.label.strength.ishtaKashta");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct IshtaKashta;
+
+                impl crate::TypedMessage for IshtaKashta {
+                    const KEY: &'static str = "sdk.settings.label.strength.ishtaKashta";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.kaalaLords`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::KaalaLords;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = KaalaLords;
+                /// assert_eq!(KaalaLords::KEY, "sdk.settings.label.strength.kaalaLords");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct KaalaLords;
+
+                impl crate::TypedMessage for KaalaLords {
+                    const KEY: &'static str = "sdk.settings.label.strength.kaalaLords";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.kranti`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::Kranti;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Kranti;
+                /// assert_eq!(Kranti::KEY, "sdk.settings.label.strength.kranti");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Kranti;
+
+                impl crate::TypedMessage for Kranti {
+                    const KEY: &'static str = "sdk.settings.label.strength.kranti";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.luminaryCheshta`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::LuminaryCheshta;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = LuminaryCheshta;
+                /// assert_eq!(LuminaryCheshta::KEY, "sdk.settings.label.strength.luminaryCheshta");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct LuminaryCheshta;
+
+                impl crate::TypedMessage for LuminaryCheshta {
+                    const KEY: &'static str = "sdk.settings.label.strength.luminaryCheshta";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.moonBinduFromJupiter`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::MoonBinduFromJupiter;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = MoonBinduFromJupiter;
+                /// assert_eq!(MoonBinduFromJupiter::KEY, "sdk.settings.label.strength.moonBinduFromJupiter");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct MoonBinduFromJupiter;
+
+                impl crate::TypedMessage for MoonBinduFromJupiter {
+                    const KEY: &'static str = "sdk.settings.label.strength.moonBinduFromJupiter";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.moonPaksha`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::MoonPaksha;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = MoonPaksha;
+                /// assert_eq!(MoonPaksha::KEY, "sdk.settings.label.strength.moonPaksha");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct MoonPaksha;
+
+                impl crate::TypedMessage for MoonPaksha {
+                    const KEY: &'static str = "sdk.settings.label.strength.moonPaksha";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.naisargika`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::Naisargika;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Naisargika;
+                /// assert_eq!(Naisargika::KEY, "sdk.settings.label.strength.naisargika");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Naisargika;
+
+                impl crate::TypedMessage for Naisargika {
+                    const KEY: &'static str = "sdk.settings.label.strength.naisargika";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.nathonnatha`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::Nathonnatha;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Nathonnatha;
+                /// assert_eq!(Nathonnatha::KEY, "sdk.settings.label.strength.nathonnatha");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Nathonnatha;
+
+                impl crate::TypedMessage for Nathonnatha {
+                    const KEY: &'static str = "sdk.settings.label.strength.nathonnatha";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.preDawnNight`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::PreDawnNight;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = PreDawnNight;
+                /// assert_eq!(PreDawnNight::KEY, "sdk.settings.label.strength.preDawnNight");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct PreDawnNight;
+
+                impl crate::TypedMessage for PreDawnNight {
+                    const KEY: &'static str = "sdk.settings.label.strength.preDawnNight";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.requiredRupas`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::RequiredRupas;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = RequiredRupas;
+                /// assert_eq!(RequiredRupas::KEY, "sdk.settings.label.strength.requiredRupas");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct RequiredRupas;
+
+                impl crate::TypedMessage for RequiredRupas {
+                    const KEY: &'static str = "sdk.settings.label.strength.requiredRupas";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.saptavargaja`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::Saptavargaja;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Saptavargaja;
+                /// assert_eq!(Saptavargaja::KEY, "sdk.settings.label.strength.saptavargaja");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Saptavargaja;
+
+                impl crate::TypedMessage for Saptavargaja {
+                    const KEY: &'static str = "sdk.settings.label.strength.saptavargaja";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.shodhana`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::Shodhana;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Shodhana;
+                /// assert_eq!(Shodhana::KEY, "sdk.settings.label.strength.shodhana");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Shodhana;
+
+                impl crate::TypedMessage for Shodhana {
+                    const KEY: &'static str = "sdk.settings.label.strength.shodhana";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.sunAyana`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::SunAyana;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = SunAyana;
+                /// assert_eq!(SunAyana::KEY, "sdk.settings.label.strength.sunAyana");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct SunAyana;
+
+                impl crate::TypedMessage for SunAyana {
+                    const KEY: &'static str = "sdk.settings.label.strength.sunAyana";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.vimshopaka`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::Vimshopaka;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Vimshopaka;
+                /// assert_eq!(Vimshopaka::KEY, "sdk.settings.label.strength.vimshopaka");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Vimshopaka;
+
+                impl crate::TypedMessage for Vimshopaka {
+                    const KEY: &'static str = "sdk.settings.label.strength.vimshopaka";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.strength.yuddha`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::strength::Yuddha;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Yuddha;
+                /// assert_eq!(Yuddha::KEY, "sdk.settings.label.strength.yuddha");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Yuddha;
+
+                impl crate::TypedMessage for Yuddha {
+                    const KEY: &'static str = "sdk.settings.label.strength.yuddha";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `time` group.
+            pub mod time {
+                /// The message `sdk.settings.label.time.deltaT`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::time::DeltaT;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = DeltaT;
+                /// assert_eq!(DeltaT::KEY, "sdk.settings.label.time.deltaT");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct DeltaT;
+
+                impl crate::TypedMessage for DeltaT {
+                    const KEY: &'static str = "sdk.settings.label.time.deltaT";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.time.dstGap`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::time::DstGap;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = DstGap;
+                /// assert_eq!(DstGap::KEY, "sdk.settings.label.time.dstGap");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct DstGap;
+
+                impl crate::TypedMessage for DstGap {
+                    const KEY: &'static str = "sdk.settings.label.time.dstGap";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.time.dstOverlap`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::time::DstOverlap;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = DstOverlap;
+                /// assert_eq!(DstOverlap::KEY, "sdk.settings.label.time.dstOverlap");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct DstOverlap;
+
+                impl crate::TypedMessage for DstOverlap {
+                    const KEY: &'static str = "sdk.settings.label.time.dstOverlap";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.time.dut1`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::time::Dut1;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Dut1;
+                /// assert_eq!(Dut1::KEY, "sdk.settings.label.time.dut1");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Dut1;
+
+                impl crate::TypedMessage for Dut1 {
+                    const KEY: &'static str = "sdk.settings.label.time.dut1";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.time.siderealTime`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::time::SiderealTime;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = SiderealTime;
+                /// assert_eq!(SiderealTime::KEY, "sdk.settings.label.time.siderealTime");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct SiderealTime;
+
+                impl crate::TypedMessage for SiderealTime {
+                    const KEY: &'static str = "sdk.settings.label.time.siderealTime";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.time.unknownTime`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::time::UnknownTime;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = UnknownTime;
+                /// assert_eq!(UnknownTime::KEY, "sdk.settings.label.time.unknownTime");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct UnknownTime;
+
+                impl crate::TypedMessage for UnknownTime {
+                    const KEY: &'static str = "sdk.settings.label.time.unknownTime";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `vargas` group.
+            pub mod vargas {
+                /// The message `sdk.settings.label.vargas.schemes`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::vargas::Schemes;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Schemes;
+                /// assert_eq!(Schemes::KEY, "sdk.settings.label.vargas.schemes");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Schemes;
+
+                impl crate::TypedMessage for Schemes {
+                    const KEY: &'static str = "sdk.settings.label.vargas.schemes";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.vargas.unattestedDn`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::vargas::UnattestedDn;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = UnattestedDn;
+                /// assert_eq!(UnattestedDn::KEY, "sdk.settings.label.vargas.unattestedDn");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct UnattestedDn;
+
+                impl crate::TypedMessage for UnattestedDn {
+                    const KEY: &'static str = "sdk.settings.label.vargas.unattestedDn";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+        }
+
         /// The `reason` group.
         pub mod reason {
             /// The `limbAtSunrise` group.

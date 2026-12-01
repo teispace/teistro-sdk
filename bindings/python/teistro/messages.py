@@ -680,6 +680,7 @@ class FestivalKey(enum.StrEnum):
     LUTO_FALNE_DIN = "festival.LUTO_FALNE_DIN"
     RASHTRIYA_EKATA_DIWAS = "festival.RASHTRIYA_EKATA_DIWAS"
     BUBAKO_MUKH_HERNE_DIN = "festival.BUBAKO_MUKH_HERNE_DIN"
+    AAMAKO_MUKH_HERNE_DIN = "festival.AAMAKO_MUKH_HERNE_DIN"
     UDHAULI_PARVA = "festival.UDHAULI_PARVA"
     GHYA_CHAKU_SALHU = "festival.GHYA_CHAKU_SALHU"
     BISKA_JATRA = "festival.BISKA_JATRA"
@@ -888,6 +889,7 @@ class FestivalKey(enum.StrEnum):
     NARASIMHA_JAYANTI = "festival.NARASIMHA_JAYANTI"
     PADMINI_EKADASHI = "festival.PADMINI_EKADASHI"
     PARAMA_EKADASHI = "festival.PARAMA_EKADASHI"
+    ADHIKA_MASA_ARAMBHA = "festival.ADHIKA_MASA_ARAMBHA"
     TOKHA_SAPAN_TIRTHA_SNAN = "festival.TOKHA_SAPAN_TIRTHA_SNAN"
     YOSIN_PATAN = "festival.YOSIN_PATAN"
     YOSIN_UTTHAN = "festival.YOSIN_UTTHAN"
@@ -1223,6 +1225,7 @@ class FestivalKey(enum.StrEnum):
     SIRUWA_PAVANI = "festival.SIRUWA_PAVANI"
     BHOTO_JATRA = "festival.BHOTO_JATRA"
     GAI_PUJA = "festival.GAI_PUJA"
+    GAI_TIHAR = "festival.GAI_TIHAR"
     GORU_PUJA = "festival.GORU_PUJA"
     PRAUSHTHAPADI_SHRADDHA = "festival.PRAUSHTHAPADI_SHRADDHA"
     KALARATRI = "festival.KALARATRI"
@@ -1283,6 +1286,7 @@ class FestivalKey(enum.StrEnum):
     INTERSEX_AWARENESS_DAY = "festival.INTERSEX_AWARENESS_DAY"
     WORLD_SCIENCE_DAY_FOR_PEACE_AND_DEVELOPMENT = "festival.WORLD_SCIENCE_DAY_FOR_PEACE_AND_DEVELOPMENT"
     WORLD_PNEUMONIA_DAY = "festival.WORLD_PNEUMONIA_DAY"
+    WORLD_PHOTOGRAPHY_DAY = "festival.WORLD_PHOTOGRAPHY_DAY"
     WORLD_PHILOSOPHY_DAY = "festival.WORLD_PHILOSOPHY_DAY"
     WORLD_MEDITATION_DAY = "festival.WORLD_MEDITATION_DAY"
     PASHUPATINATH_CHHAYA_DARSHAN = "festival.PASHUPATINATH_CHHAYA_DARSHAN"
@@ -4456,6 +4460,11 @@ class MessagesSdkSettings:
         return MessagesSdkSettingsEffect(self._r)
 
     @property
+    def label(self) -> MessagesSdkSettingsLabel:
+        """The messages under `label`."""
+        return MessagesSdkSettingsLabel(self._r)
+
+    @property
     def reason(self) -> MessagesSdkSettingsReason:
         """The messages under `reason`."""
         return MessagesSdkSettingsReason(self._r)
@@ -4572,6 +4581,768 @@ class MessagesSdkSettingsReasonLimbAtSunrise:
     def note(self) -> str:
         """`sdk.settings.reason.limbAtSunrise.note`"""
         return self._r.render("sdk.settings.reason.limbAtSunrise.note")
+
+
+class MessagesSdkSettingsLabel:
+    """The messages under `MessagesSdkSettingsLabel`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    @property
+    def aspect(self) -> MessagesSdkSettingsLabelAspect:
+        """The messages under `aspect`."""
+        return MessagesSdkSettingsLabelAspect(self._r)
+
+    @property
+    def calendars(self) -> MessagesSdkSettingsLabelCalendars:
+        """The messages under `calendars`."""
+        return MessagesSdkSettingsLabelCalendars(self._r)
+
+    @property
+    def dasha(self) -> MessagesSdkSettingsLabelDasha:
+        """The messages under `dasha`."""
+        return MessagesSdkSettingsLabelDasha(self._r)
+
+    @property
+    def day(self) -> MessagesSdkSettingsLabelDay:
+        """The messages under `day`."""
+        return MessagesSdkSettingsLabelDay(self._r)
+
+    @property
+    def festivals(self) -> MessagesSdkSettingsLabelFestivals:
+        """The messages under `festivals`."""
+        return MessagesSdkSettingsLabelFestivals(self._r)
+
+    @property
+    def frame(self) -> MessagesSdkSettingsLabelFrame:
+        """The messages under `frame`."""
+        return MessagesSdkSettingsLabelFrame(self._r)
+
+    @property
+    def gochar(self) -> MessagesSdkSettingsLabelGochar:
+        """The messages under `gochar`."""
+        return MessagesSdkSettingsLabelGochar(self._r)
+
+    @property
+    def houses(self) -> MessagesSdkSettingsLabelHouses:
+        """The messages under `houses`."""
+        return MessagesSdkSettingsLabelHouses(self._r)
+
+    @property
+    def jaimini(self) -> MessagesSdkSettingsLabelJaimini:
+        """The messages under `jaimini`."""
+        return MessagesSdkSettingsLabelJaimini(self._r)
+
+    @property
+    def kp(self) -> MessagesSdkSettingsLabelKp:
+        """The messages under `kp`."""
+        return MessagesSdkSettingsLabelKp(self._r)
+
+    @property
+    def output(self) -> MessagesSdkSettingsLabelOutput:
+        """The messages under `output`."""
+        return MessagesSdkSettingsLabelOutput(self._r)
+
+    @property
+    def panchanga(self) -> MessagesSdkSettingsLabelPanchanga:
+        """The messages under `panchanga`."""
+        return MessagesSdkSettingsLabelPanchanga(self._r)
+
+    @property
+    def provider(self) -> MessagesSdkSettingsLabelProvider:
+        """The messages under `provider`."""
+        return MessagesSdkSettingsLabelProvider(self._r)
+
+    @property
+    def rashifal(self) -> MessagesSdkSettingsLabelRashifal:
+        """The messages under `rashifal`."""
+        return MessagesSdkSettingsLabelRashifal(self._r)
+
+    @property
+    def state(self) -> MessagesSdkSettingsLabelState:
+        """The messages under `state`."""
+        return MessagesSdkSettingsLabelState(self._r)
+
+    @property
+    def strength(self) -> MessagesSdkSettingsLabelStrength:
+        """The messages under `strength`."""
+        return MessagesSdkSettingsLabelStrength(self._r)
+
+    @property
+    def time(self) -> MessagesSdkSettingsLabelTime:
+        """The messages under `time`."""
+        return MessagesSdkSettingsLabelTime(self._r)
+
+    @property
+    def vargas(self) -> MessagesSdkSettingsLabelVargas:
+        """The messages under `vargas`."""
+        return MessagesSdkSettingsLabelVargas(self._r)
+
+
+class MessagesSdkSettingsLabelVargas:
+    """The messages under `MessagesSdkSettingsLabelVargas`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def schemes(self) -> str:
+        """`sdk.settings.label.vargas.schemes`"""
+        return self._r.render("sdk.settings.label.vargas.schemes")
+
+    def unattested_dn(self) -> str:
+        """`sdk.settings.label.vargas.unattestedDn`"""
+        return self._r.render("sdk.settings.label.vargas.unattestedDn")
+
+
+class MessagesSdkSettingsLabelTime:
+    """The messages under `MessagesSdkSettingsLabelTime`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def delta_t(self) -> str:
+        """`sdk.settings.label.time.deltaT`"""
+        return self._r.render("sdk.settings.label.time.deltaT")
+
+    def dst_gap(self) -> str:
+        """`sdk.settings.label.time.dstGap`"""
+        return self._r.render("sdk.settings.label.time.dstGap")
+
+    def dst_overlap(self) -> str:
+        """`sdk.settings.label.time.dstOverlap`"""
+        return self._r.render("sdk.settings.label.time.dstOverlap")
+
+    def dut1(self) -> str:
+        """`sdk.settings.label.time.dut1`"""
+        return self._r.render("sdk.settings.label.time.dut1")
+
+    def sidereal_time(self) -> str:
+        """`sdk.settings.label.time.siderealTime`"""
+        return self._r.render("sdk.settings.label.time.siderealTime")
+
+    def unknown_time(self) -> str:
+        """`sdk.settings.label.time.unknownTime`"""
+        return self._r.render("sdk.settings.label.time.unknownTime")
+
+
+class MessagesSdkSettingsLabelStrength:
+    """The messages under `MessagesSdkSettingsLabelStrength`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def bala_scheme(self) -> str:
+        """`sdk.settings.label.strength.balaScheme`"""
+        return self._r.render("sdk.settings.label.strength.balaScheme")
+
+    def benefics(self) -> str:
+        """`sdk.settings.label.strength.benefics`"""
+        return self._r.render("sdk.settings.label.strength.benefics")
+
+    def bhava_dig(self) -> str:
+        """`sdk.settings.label.strength.bhavaDig`"""
+        return self._r.render("sdk.settings.label.strength.bhavaDig")
+
+    def bhava_division(self) -> str:
+        """`sdk.settings.label.strength.bhavaDivision`"""
+        return self._r.render("sdk.settings.label.strength.bhavaDivision")
+
+    def bhava_drishti(self) -> str:
+        """`sdk.settings.label.strength.bhavaDrishti`"""
+        return self._r.render("sdk.settings.label.strength.bhavaDrishti")
+
+    def bhava_special_rules(self) -> str:
+        """`sdk.settings.label.strength.bhavaSpecialRules`"""
+        return self._r.render("sdk.settings.label.strength.bhavaSpecialRules")
+
+    def cheshta(self) -> str:
+        """`sdk.settings.label.strength.cheshta`"""
+        return self._r.render("sdk.settings.label.strength.cheshta")
+
+    def dig(self) -> str:
+        """`sdk.settings.label.strength.dig`"""
+        return self._r.render("sdk.settings.label.strength.dig")
+
+    def drekkana(self) -> str:
+        """`sdk.settings.label.strength.drekkana`"""
+        return self._r.render("sdk.settings.label.strength.drekkana")
+
+    def drik(self) -> str:
+        """`sdk.settings.label.strength.drik`"""
+        return self._r.render("sdk.settings.label.strength.drik")
+
+    def ekadhipatya(self) -> str:
+        """`sdk.settings.label.strength.ekadhipatya`"""
+        return self._r.render("sdk.settings.label.strength.ekadhipatya")
+
+    def ishta_kashta(self) -> str:
+        """`sdk.settings.label.strength.ishtaKashta`"""
+        return self._r.render("sdk.settings.label.strength.ishtaKashta")
+
+    def kaala_lords(self) -> str:
+        """`sdk.settings.label.strength.kaalaLords`"""
+        return self._r.render("sdk.settings.label.strength.kaalaLords")
+
+    def kranti(self) -> str:
+        """`sdk.settings.label.strength.kranti`"""
+        return self._r.render("sdk.settings.label.strength.kranti")
+
+    def luminary_cheshta(self) -> str:
+        """`sdk.settings.label.strength.luminaryCheshta`"""
+        return self._r.render("sdk.settings.label.strength.luminaryCheshta")
+
+    def moon_bindu_from_jupiter(self) -> str:
+        """`sdk.settings.label.strength.moonBinduFromJupiter`"""
+        return self._r.render("sdk.settings.label.strength.moonBinduFromJupiter")
+
+    def moon_paksha(self) -> str:
+        """`sdk.settings.label.strength.moonPaksha`"""
+        return self._r.render("sdk.settings.label.strength.moonPaksha")
+
+    def naisargika(self) -> str:
+        """`sdk.settings.label.strength.naisargika`"""
+        return self._r.render("sdk.settings.label.strength.naisargika")
+
+    def nathonnatha(self) -> str:
+        """`sdk.settings.label.strength.nathonnatha`"""
+        return self._r.render("sdk.settings.label.strength.nathonnatha")
+
+    def pre_dawn_night(self) -> str:
+        """`sdk.settings.label.strength.preDawnNight`"""
+        return self._r.render("sdk.settings.label.strength.preDawnNight")
+
+    def required_rupas(self) -> str:
+        """`sdk.settings.label.strength.requiredRupas`"""
+        return self._r.render("sdk.settings.label.strength.requiredRupas")
+
+    def saptavargaja(self) -> str:
+        """`sdk.settings.label.strength.saptavargaja`"""
+        return self._r.render("sdk.settings.label.strength.saptavargaja")
+
+    def shodhana(self) -> str:
+        """`sdk.settings.label.strength.shodhana`"""
+        return self._r.render("sdk.settings.label.strength.shodhana")
+
+    def sun_ayana(self) -> str:
+        """`sdk.settings.label.strength.sunAyana`"""
+        return self._r.render("sdk.settings.label.strength.sunAyana")
+
+    def vimshopaka(self) -> str:
+        """`sdk.settings.label.strength.vimshopaka`"""
+        return self._r.render("sdk.settings.label.strength.vimshopaka")
+
+    def yuddha(self) -> str:
+        """`sdk.settings.label.strength.yuddha`"""
+        return self._r.render("sdk.settings.label.strength.yuddha")
+
+
+class MessagesSdkSettingsLabelState:
+    """The messages under `MessagesSdkSettingsLabelState`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def combustion_orbs(self) -> str:
+        """`sdk.settings.label.state.combustionOrbs`"""
+        return self._r.render("sdk.settings.label.state.combustionOrbs")
+
+    def marana_saturn(self) -> str:
+        """`sdk.settings.label.state.maranaSaturn`"""
+        return self._r.render("sdk.settings.label.state.maranaSaturn")
+
+    def marana_venus(self) -> str:
+        """`sdk.settings.label.state.maranaVenus`"""
+        return self._r.render("sdk.settings.label.state.maranaVenus")
+
+    def pushkara_bhaga(self) -> str:
+        """`sdk.settings.label.state.pushkaraBhaga`"""
+        return self._r.render("sdk.settings.label.state.pushkaraBhaga")
+
+    def sayanadi_ghatis(self) -> str:
+        """`sdk.settings.label.state.sayanadiGhatis`"""
+        return self._r.render("sdk.settings.label.state.sayanadiGhatis")
+
+    def sayanadi_nodes(self) -> str:
+        """`sdk.settings.label.state.sayanadiNodes`"""
+        return self._r.render("sdk.settings.label.state.sayanadiNodes")
+
+
+class MessagesSdkSettingsLabelRashifal:
+    """The messages under `MessagesSdkSettingsLabelRashifal`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def score_bands(self) -> str:
+        """`sdk.settings.label.rashifal.scoreBands`"""
+        return self._r.render("sdk.settings.label.rashifal.scoreBands")
+
+
+class MessagesSdkSettingsLabelProvider:
+    """The messages under `MessagesSdkSettingsLabelProvider`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def cache_cells(self) -> str:
+        """`sdk.settings.label.provider.cacheCells`"""
+        return self._r.render("sdk.settings.label.provider.cacheCells")
+
+    def overrides(self) -> str:
+        """`sdk.settings.label.provider.overrides`"""
+        return self._r.render("sdk.settings.label.provider.overrides")
+
+    def tier(self) -> str:
+        """`sdk.settings.label.provider.tier`"""
+        return self._r.render("sdk.settings.label.provider.tier")
+
+
+class MessagesSdkSettingsLabelPanchanga:
+    """The messages under `MessagesSdkSettingsLabelPanchanga`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def amrit_kalam(self) -> str:
+        """`sdk.settings.label.panchanga.amritKalam`"""
+        return self._r.render("sdk.settings.label.panchanga.amritKalam")
+
+    def centre(self) -> str:
+        """`sdk.settings.label.panchanga.centre`"""
+        return self._r.render("sdk.settings.label.panchanga.centre")
+
+    def durmuhurta(self) -> str:
+        """`sdk.settings.label.panchanga.durmuhurta`"""
+        return self._r.render("sdk.settings.label.panchanga.durmuhurta")
+
+    def eclipse_horizon(self) -> str:
+        """`sdk.settings.label.panchanga.eclipseHorizon`"""
+        return self._r.render("sdk.settings.label.panchanga.eclipseHorizon")
+
+    def eclipse_shadow(self) -> str:
+        """`sdk.settings.label.panchanga.eclipseShadow`"""
+        return self._r.render("sdk.settings.label.panchanga.eclipseShadow")
+
+    def eclipse_vedha(self) -> str:
+        """`sdk.settings.label.panchanga.eclipseVedha`"""
+        return self._r.render("sdk.settings.label.panchanga.eclipseVedha")
+
+    def lagna_table(self) -> str:
+        """`sdk.settings.label.panchanga.lagnaTable`"""
+        return self._r.render("sdk.settings.label.panchanga.lagnaTable")
+
+    def moon_events(self) -> str:
+        """`sdk.settings.label.panchanga.moonEvents`"""
+        return self._r.render("sdk.settings.label.panchanga.moonEvents")
+
+    def muhurta_tables(self) -> str:
+        """`sdk.settings.label.panchanga.muhurtaTables`"""
+        return self._r.render("sdk.settings.label.panchanga.muhurtaTables")
+
+    def panchaka_name(self) -> str:
+        """`sdk.settings.label.panchanga.panchakaName`"""
+        return self._r.render("sdk.settings.label.panchanga.panchakaName")
+
+    def panchaka_start(self) -> str:
+        """`sdk.settings.label.panchanga.panchakaStart`"""
+        return self._r.render("sdk.settings.label.panchanga.panchakaStart")
+
+    def punya_kala(self) -> str:
+        """`sdk.settings.label.panchanga.punyaKala`"""
+        return self._r.render("sdk.settings.label.panchanga.punyaKala")
+
+    def ritu(self) -> str:
+        """`sdk.settings.label.panchanga.ritu`"""
+        return self._r.render("sdk.settings.label.panchanga.ritu")
+
+    def shiva_vasa(self) -> str:
+        """`sdk.settings.label.panchanga.shivaVasa`"""
+        return self._r.render("sdk.settings.label.panchanga.shivaVasa")
+
+    def solar_month_start(self) -> str:
+        """`sdk.settings.label.panchanga.solarMonthStart`"""
+        return self._r.render("sdk.settings.label.panchanga.solarMonthStart")
+
+    def varjyam(self) -> str:
+        """`sdk.settings.label.panchanga.varjyam`"""
+        return self._r.render("sdk.settings.label.panchanga.varjyam")
+
+
+class MessagesSdkSettingsLabelOutput:
+    """The messages under `MessagesSdkSettingsLabelOutput`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def precision(self) -> str:
+        """`sdk.settings.label.output.precision`"""
+        return self._r.render("sdk.settings.label.output.precision")
+
+
+class MessagesSdkSettingsLabelKp:
+    """The messages under `MessagesSdkSettingsLabelKp`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def day_lord_day(self) -> str:
+        """`sdk.settings.label.kp.dayLordDay`"""
+        return self._r.render("sdk.settings.label.kp.dayLordDay")
+
+    def node_rulers(self) -> str:
+        """`sdk.settings.label.kp.nodeRulers`"""
+        return self._r.render("sdk.settings.label.kp.nodeRulers")
+
+    def retrograde_rejection(self) -> str:
+        """`sdk.settings.label.kp.retrogradeRejection`"""
+        return self._r.render("sdk.settings.label.kp.retrogradeRejection")
+
+    def ruling_count(self) -> str:
+        """`sdk.settings.label.kp.rulingCount`"""
+        return self._r.render("sdk.settings.label.kp.rulingCount")
+
+
+class MessagesSdkSettingsLabelJaimini:
+    """The messages under `MessagesSdkSettingsLabelJaimini`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def brahma(self) -> str:
+        """`sdk.settings.label.jaimini.brahma`"""
+        return self._r.render("sdk.settings.label.jaimini.brahma")
+
+    def chara_karakas(self) -> str:
+        """`sdk.settings.label.jaimini.charaKarakas`"""
+        return self._r.render("sdk.settings.label.jaimini.charaKarakas")
+
+    def eight_karaka_order(self) -> str:
+        """`sdk.settings.label.jaimini.eightKarakaOrder`"""
+        return self._r.render("sdk.settings.label.jaimini.eightKarakaOrder")
+
+    def graha_arudha_exception(self) -> str:
+        """`sdk.settings.label.jaimini.grahaArudhaException`"""
+        return self._r.render("sdk.settings.label.jaimini.grahaArudhaException")
+
+    def node_co_lordship(self) -> str:
+        """`sdk.settings.label.jaimini.nodeCoLordship`"""
+        return self._r.render("sdk.settings.label.jaimini.nodeCoLordship")
+
+    def seven_karaka_order(self) -> str:
+        """`sdk.settings.label.jaimini.sevenKarakaOrder`"""
+        return self._r.render("sdk.settings.label.jaimini.sevenKarakaOrder")
+
+
+class MessagesSdkSettingsLabelHouses:
+    """The messages under `MessagesSdkSettingsLabelHouses`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def chalit_system(self) -> str:
+        """`sdk.settings.label.houses.chalitSystem`"""
+        return self._r.render("sdk.settings.label.houses.chalitSystem")
+
+    def module_overrides(self) -> str:
+        """`sdk.settings.label.houses.moduleOverrides`"""
+        return self._r.render("sdk.settings.label.houses.moduleOverrides")
+
+    def placement_system(self) -> str:
+        """`sdk.settings.label.houses.placementSystem`"""
+        return self._r.render("sdk.settings.label.houses.placementSystem")
+
+    def polar_policy(self) -> str:
+        """`sdk.settings.label.houses.polarPolicy`"""
+        return self._r.render("sdk.settings.label.houses.polarPolicy")
+
+
+class MessagesSdkSettingsLabelGochar:
+    """The messages under `MessagesSdkSettingsLabelGochar`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def ashtakavarga_good_from(self) -> str:
+        """`sdk.settings.label.gochar.ashtakavargaGoodFrom`"""
+        return self._r.render("sdk.settings.label.gochar.ashtakavargaGoodFrom")
+
+    def node_obstruction(self) -> str:
+        """`sdk.settings.label.gochar.nodeObstruction`"""
+        return self._r.render("sdk.settings.label.gochar.nodeObstruction")
+
+    def node_vedha(self) -> str:
+        """`sdk.settings.label.gochar.nodeVedha`"""
+        return self._r.render("sdk.settings.label.gochar.nodeVedha")
+
+    def transit_centre(self) -> str:
+        """`sdk.settings.label.gochar.transitCentre`"""
+        return self._r.render("sdk.settings.label.gochar.transitCentre")
+
+
+class MessagesSdkSettingsLabelFrame:
+    """The messages under `MessagesSdkSettingsLabelFrame`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def ayanamsha(self) -> str:
+        """`sdk.settings.label.frame.ayanamsha`"""
+        return self._r.render("sdk.settings.label.frame.ayanamsha")
+
+    def ayanamsha_basis(self) -> str:
+        """`sdk.settings.label.frame.ayanamshaBasis`"""
+        return self._r.render("sdk.settings.label.frame.ayanamshaBasis")
+
+    def centre(self) -> str:
+        """`sdk.settings.label.frame.centre`"""
+        return self._r.render("sdk.settings.label.frame.centre")
+
+    def frame_bias(self) -> str:
+        """`sdk.settings.label.frame.frameBias`"""
+        return self._r.render("sdk.settings.label.frame.frameBias")
+
+    def nakshatra_scheme(self) -> str:
+        """`sdk.settings.label.frame.nakshatraScheme`"""
+        return self._r.render("sdk.settings.label.frame.nakshatraScheme")
+
+    def node(self) -> str:
+        """`sdk.settings.label.frame.node`"""
+        return self._r.render("sdk.settings.label.frame.node")
+
+    def nutation(self) -> str:
+        """`sdk.settings.label.frame.nutation`"""
+        return self._r.render("sdk.settings.label.frame.nutation")
+
+    def positions(self) -> str:
+        """`sdk.settings.label.frame.positions`"""
+        return self._r.render("sdk.settings.label.frame.positions")
+
+    def precession(self) -> str:
+        """`sdk.settings.label.frame.precession`"""
+        return self._r.render("sdk.settings.label.frame.precession")
+
+    def siddhanta(self) -> str:
+        """`sdk.settings.label.frame.siddhanta`"""
+        return self._r.render("sdk.settings.label.frame.siddhanta")
+
+    def zodiac(self) -> str:
+        """`sdk.settings.label.frame.zodiac`"""
+        return self._r.render("sdk.settings.label.frame.zodiac")
+
+
+class MessagesSdkSettingsLabelFestivals:
+    """The messages under `MessagesSdkSettingsLabelFestivals`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def observer(self) -> str:
+        """`sdk.settings.label.festivals.observer`"""
+        return self._r.render("sdk.settings.label.festivals.observer")
+
+
+class MessagesSdkSettingsLabelDay:
+    """The messages under `MessagesSdkSettingsLabelDay`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def day_boundary(self) -> str:
+        """`sdk.settings.label.day.dayBoundary`"""
+        return self._r.render("sdk.settings.label.day.dayBoundary")
+
+    def ghati_reckoning(self) -> str:
+        """`sdk.settings.label.day.ghatiReckoning`"""
+        return self._r.render("sdk.settings.label.day.ghatiReckoning")
+
+    def hora_reckoning(self) -> str:
+        """`sdk.settings.label.day.horaReckoning`"""
+        return self._r.render("sdk.settings.label.day.horaReckoning")
+
+    def horizon(self) -> str:
+        """`sdk.settings.label.day.horizon`"""
+        return self._r.render("sdk.settings.label.day.horizon")
+
+    def moonrise(self) -> str:
+        """`sdk.settings.label.day.moonrise`"""
+        return self._r.render("sdk.settings.label.day.moonrise")
+
+    def polar_day_policy(self) -> str:
+        """`sdk.settings.label.day.polarDayPolicy`"""
+        return self._r.render("sdk.settings.label.day.polarDayPolicy")
+
+    def sunrise(self) -> str:
+        """`sdk.settings.label.day.sunrise`"""
+        return self._r.render("sdk.settings.label.day.sunrise")
+
+
+class MessagesSdkSettingsLabelDasha:
+    """The messages under `MessagesSdkSettingsLabelDasha`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def after_cycle(self) -> str:
+        """`sdk.settings.label.dasha.afterCycle`"""
+        return self._r.render("sdk.settings.label.dasha.afterCycle")
+
+    def ashtottari_grouping(self) -> str:
+        """`sdk.settings.label.dasha.ashtottariGrouping`"""
+        return self._r.render("sdk.settings.label.dasha.ashtottariGrouping")
+
+    def ayurdaya_place(self) -> str:
+        """`sdk.settings.label.dasha.ayurdayaPlace`"""
+        return self._r.render("sdk.settings.label.dasha.ayurdayaPlace")
+
+    def ayurdaya_readings(self) -> str:
+        """`sdk.settings.label.dasha.ayurdayaReadings`"""
+        return self._r.render("sdk.settings.label.dasha.ayurdayaReadings")
+
+    def ayurdaya_span(self) -> str:
+        """`sdk.settings.label.dasha.ayurdayaSpan`"""
+        return self._r.render("sdk.settings.label.dasha.ayurdayaSpan")
+
+    def balance(self) -> str:
+        """`sdk.settings.label.dasha.balance`"""
+        return self._r.render("sdk.settings.label.dasha.balance")
+
+    def birth_period(self) -> str:
+        """`sdk.settings.label.dasha.birthPeriod`"""
+        return self._r.render("sdk.settings.label.dasha.birthPeriod")
+
+    def decennial_division(self) -> str:
+        """`sdk.settings.label.dasha.decennialDivision`"""
+        return self._r.render("sdk.settings.label.dasha.decennialDivision")
+
+    def depth(self) -> str:
+        """`sdk.settings.label.dasha.depth`"""
+        return self._r.render("sdk.settings.label.dasha.depth")
+
+    def dual_lord(self) -> str:
+        """`sdk.settings.label.dasha.dualLord`"""
+        return self._r.render("sdk.settings.label.dasha.dualLord")
+
+    def firdaria_nodes(self) -> str:
+        """`sdk.settings.label.dasha.firdariaNodes`"""
+        return self._r.render("sdk.settings.label.dasha.firdariaNodes")
+
+    def kalachakra_after_ninth(self) -> str:
+        """`sdk.settings.label.dasha.kalachakraAfterNinth`"""
+        return self._r.render("sdk.settings.label.dasha.kalachakraAfterNinth")
+
+    def kalachakra_balance(self) -> str:
+        """`sdk.settings.label.dasha.kalachakraBalance`"""
+        return self._r.render("sdk.settings.label.dasha.kalachakraBalance")
+
+    def kalachakra_membership(self) -> str:
+        """`sdk.settings.label.dasha.kalachakraMembership`"""
+        return self._r.render("sdk.settings.label.dasha.kalachakraMembership")
+
+    def karaka_division(self) -> str:
+        """`sdk.settings.label.dasha.karakaDivision`"""
+        return self._r.render("sdk.settings.label.dasha.karakaDivision")
+
+    def naisargika_division(self) -> str:
+        """`sdk.settings.label.dasha.naisargikaDivision`"""
+        return self._r.render("sdk.settings.label.dasha.naisargikaDivision")
+
+    def rashi_start(self) -> str:
+        """`sdk.settings.label.dasha.rashiStart`"""
+        return self._r.render("sdk.settings.label.dasha.rashiStart")
+
+    def releasing_shared_sign(self) -> str:
+        """`sdk.settings.label.dasha.releasingSharedSign`"""
+        return self._r.render("sdk.settings.label.dasha.releasingSharedSign")
+
+    def seed_overflow(self) -> str:
+        """`sdk.settings.label.dasha.seedOverflow`"""
+        return self._r.render("sdk.settings.label.dasha.seedOverflow")
+
+    def shanta_sign(self) -> str:
+        """`sdk.settings.label.dasha.shantaSign`"""
+        return self._r.render("sdk.settings.label.dasha.shantaSign")
+
+    def strongest_graha(self) -> str:
+        """`sdk.settings.label.dasha.strongestGraha`"""
+        return self._r.render("sdk.settings.label.dasha.strongestGraha")
+
+    def year_length(self) -> str:
+        """`sdk.settings.label.dasha.yearLength`"""
+        return self._r.render("sdk.settings.label.dasha.yearLength")
+
+
+class MessagesSdkSettingsLabelCalendars:
+    """The messages under `MessagesSdkSettingsLabelCalendars`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def civil_calendar(self) -> str:
+        """`sdk.settings.label.calendars.civilCalendar`"""
+        return self._r.render("sdk.settings.label.calendars.civilCalendar")
+
+    def eras(self) -> str:
+        """`sdk.settings.label.calendars.eras`"""
+        return self._r.render("sdk.settings.label.calendars.eras")
+
+    def hijri_criterion(self) -> str:
+        """`sdk.settings.label.calendars.hijriCriterion`"""
+        return self._r.render("sdk.settings.label.calendars.hijriCriterion")
+
+    def hijri_zone(self) -> str:
+        """`sdk.settings.label.calendars.hijriZone`"""
+        return self._r.render("sdk.settings.label.calendars.hijriZone")
+
+    def kirat_yele(self) -> str:
+        """`sdk.settings.label.calendars.kiratYele`"""
+        return self._r.render("sdk.settings.label.calendars.kiratYele")
+
+    def lunar_month(self) -> str:
+        """`sdk.settings.label.calendars.lunarMonth`"""
+        return self._r.render("sdk.settings.label.calendars.lunarMonth")
+
+    def marginal_month_minutes(self) -> str:
+        """`sdk.settings.label.calendars.marginalMonthMinutes`"""
+        return self._r.render("sdk.settings.label.calendars.marginalMonthMinutes")
+
+    def samvatsara(self) -> str:
+        """`sdk.settings.label.calendars.samvatsara`"""
+        return self._r.render("sdk.settings.label.calendars.samvatsara")
+
+
+class MessagesSdkSettingsLabelAspect:
+    """The messages under `MessagesSdkSettingsLabelAspect`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def drishti_table(self) -> str:
+        """`sdk.settings.label.aspect.drishtiTable`"""
+        return self._r.render("sdk.settings.label.aspect.drishtiTable")
+
+    def node_aspects(self) -> str:
+        """`sdk.settings.label.aspect.nodeAspects`"""
+        return self._r.render("sdk.settings.label.aspect.nodeAspects")
 
 
 class MessagesSdkSettingsEffect:
@@ -12345,6 +13116,11 @@ class MessagesSdkEntityFestival:
 
 
     @property
+    def aamako_mukh_herne_din(self) -> EntityForms:
+        """The forms of `festival.AAMAKO_MUKH_HERNE_DIN` in the current locale."""
+        return self._r.entity("festival.AAMAKO_MUKH_HERNE_DIN")
+
+    @property
     def aanpko_mujura_khane_din(self) -> EntityForms:
         """The forms of `festival.AANPKO_MUJURA_KHANE_DIN` in the current locale."""
         return self._r.entity("festival.AANPKO_MUJURA_KHANE_DIN")
@@ -12353,6 +13129,11 @@ class MessagesSdkEntityFestival:
     def achala_saptami(self) -> EntityForms:
         """The forms of `festival.ACHALA_SAPTAMI` in the current locale."""
         return self._r.entity("festival.ACHALA_SAPTAMI")
+
+    @property
+    def adhika_masa_arambha(self) -> EntityForms:
+        """The forms of `festival.ADHIKA_MASA_ARAMBHA` in the current locale."""
+        return self._r.entity("festival.ADHIKA_MASA_ARAMBHA")
 
     @property
     def adukha_navami(self) -> EntityForms:
@@ -13288,6 +14069,11 @@ class MessagesSdkEntityFestival:
     def gai_puja(self) -> EntityForms:
         """The forms of `festival.GAI_PUJA` in the current locale."""
         return self._r.entity("festival.GAI_PUJA")
+
+    @property
+    def gai_tihar(self) -> EntityForms:
+        """The forms of `festival.GAI_TIHAR` in the current locale."""
+        return self._r.entity("festival.GAI_TIHAR")
 
     @property
     def gandhi_jayanti(self) -> EntityForms:
@@ -16048,6 +16834,11 @@ class MessagesSdkEntityFestival:
     def world_philosophy_day(self) -> EntityForms:
         """The forms of `festival.WORLD_PHILOSOPHY_DAY` in the current locale."""
         return self._r.entity("festival.WORLD_PHILOSOPHY_DAY")
+
+    @property
+    def world_photography_day(self) -> EntityForms:
+        """The forms of `festival.WORLD_PHOTOGRAPHY_DAY` in the current locale."""
+        return self._r.entity("festival.WORLD_PHOTOGRAPHY_DAY")
 
     @property
     def world_physiotherapy_day(self) -> EntityForms:

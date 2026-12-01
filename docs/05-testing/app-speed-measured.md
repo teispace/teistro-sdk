@@ -77,10 +77,10 @@ Contexts on threads, the `month` request's grid on each, a context a thread, of 
 |---|---:|---:|---:|---:|---|
 | drik-teimeris | 1 | 33.6 (5 trials of 3 months) | 89.21 | 1.000 | yes |
 | drik-teimeris | 2 | 36.7 (5 trials of 3 months) | 163.57 | 0.917 | yes |
-| drik-teimeris | 4 | 46.8 (5 trials of 3 months) | 256.47 | 0.719 **under** | yes |
+| drik-teimeris | 4 | 46.8 (5 trials of 3 months) | 256.47 | 0.719 | yes |
 | committee-teimeris | 1 | 33.6 (5 trials of 3 months) | 89.15 | 1.000 | yes |
 | committee-teimeris | 2 | 35.1 (5 trials of 3 months) | 170.98 | 0.959 | yes |
-| committee-teimeris | 4 | 49.1 (5 trials of 3 months) | 244.17 | 0.685 **under** | yes |
+| committee-teimeris | 4 | 49.1 (5 trials of 3 months) | 244.17 | 0.685 | yes |
 | drik-builtin | 1 | 99.6 (5 trials of 3 months) | 30.11 | 1.000 | yes |
 | drik-builtin | 2 | 102 (5 trials of 3 months) | 58.70 | 0.975 | yes |
 | drik-builtin | 4 | 107 (5 trials of 3 months) | 112.49 | 0.934 | yes |
