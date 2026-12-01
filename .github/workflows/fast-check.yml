@@ -91,6 +91,9 @@ jobs:
       - name: The C ABI keeps what the last release described, or its version rose
         if: ${{ !cancelled() }}
         run: cargo xtask check-abi
+      - name: The changelog answers whether any number moved
+        if: ${{ !cancelled() }}
+        run: cargo xtask changelog-entry "$(cargo xtask version)"
       - name: Documentation gates
         if: ${{ !cancelled() }}
         run: cargo xtask check-docs

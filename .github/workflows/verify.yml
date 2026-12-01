@@ -183,6 +183,35 @@ jobs:
         if: ${{ !cancelled() && matrix.platform == 'linux-x64' }}
         run: cargo xtask check-site
 
+  # The release gate's API check, run before a tag rather than after it:
+  # the published Rust crates against the last `v*` tag, the version's
+  # bump deciding what may break. rc.12's ABI break was seen only by the
+  # release's gate, after its tag (2026-12-01).
+  semver:
+    name: crate API against the last release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-semver-checks
+      - name: The C ABI keeps what the last release described, or its version rose
+        run: cargo xtask check-abi
+      - name: The Rust crates keep their API against the last release
+        if: ${{ !cancelled() }}
+        run: |
+          base="$(git describe --tags --abbrev=0 --match 'v*' HEAD^ 2>/dev/null || true)"
+          if [ -z "$base" ]; then
+            echo "no v* tag: nothing has been released, so the crates have no API to keep"
+            exit 0
+          fi
+          cargo semver-checks --workspace --baseline-rev "$base"
+
   # The musl rows, in Alpine on the Linux runner of each architecture
   # (`xtask/alpine.sh`): every binding a musl host can run, and the
   # packages installed. Dart has no musl build, and the parity check
