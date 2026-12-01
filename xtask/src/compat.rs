@@ -307,6 +307,38 @@ fn surface_faults(root: &Path, rows: &[Surface], titles: &[(String, String)]) ->
 /// The faults of the settings refusals: each crux a row names is in the
 /// register.
 fn crux_faults(cruxes: &str) -> Vec<String> {
+    let mut found = duplicate_cruxes(cruxes);
+    found.extend(refusal_anchors(cruxes));
+    found
+}
+
+/// Every crux key the page gives more than one row: a key is cited from
+/// code and pages, so two rows under it make every citation ambiguous.
+fn duplicate_cruxes(cruxes: &str) -> Vec<String> {
+    let mut seen = std::collections::BTreeMap::<&str, usize>::new();
+    for line in cruxes.lines() {
+        let Some(key) = line
+            .strip_prefix("| ")
+            .and_then(|rest| rest.split_once(" |"))
+            .map(|(key, _)| key)
+            .filter(|key| {
+                key.strip_prefix('C').is_some_and(|digits| {
+                    !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit())
+                })
+            })
+        else {
+            continue;
+        };
+        *seen.entry(key).or_default() += 1;
+    }
+    seen.into_iter()
+        .filter(|(_, rows)| *rows > 1)
+        .map(|(key, rows)| format!("{CRUXES} gives `{key}` {rows} rows; a crux key is one row"))
+        .collect()
+}
+
+/// Every refusal anchor the shim's rows name that the page has no row for.
+fn refusal_anchors(cruxes: &str) -> Vec<String> {
     ROWS.iter()
         .filter_map(|row| match row.becomes {
             Becomes::Refused { anchor, .. } => Some((row.field, anchor)),
@@ -669,5 +701,18 @@ mod tests {
     fn a_refusal_names_a_crux_the_register_has() {
         assert_eq!(crux_faults("| C777 |\n| C60 |\n"), Vec::<String>::new());
         assert_eq!(crux_faults("").len(), 3);
+    }
+
+    #[test]
+    fn a_crux_key_given_two_rows_is_named() {
+        let page = "| C1 | a |\n| C2 | b |\n| C1 | a |\n| Cx | not a key |\n";
+        assert_eq!(
+            duplicate_cruxes(page),
+            vec![format!("{CRUXES} gives `C1` 2 rows; a crux key is one row")]
+        );
+        assert_eq!(
+            duplicate_cruxes("| C1 | a |\n| C2 | b |\n"),
+            Vec::<String>::new()
+        );
     }
 }
