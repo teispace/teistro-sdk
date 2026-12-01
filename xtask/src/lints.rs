@@ -3554,7 +3554,11 @@ const READ_THROUGH: [&str; 6] = [
 /// The JSON readers no tool reads, each with why: what the third gate
 /// allows, so that a reader nobody reaches is a decision written down
 /// and not an omission.
-const NOT_A_TOOL: [(&str, &str); 5] = [
+const NOT_A_TOOL: [(&str, &str); 6] = [
+    (
+        "ConsumerProfile",
+        "one consumer profile document, which `settings.checkProfile` reads whole by `ConsumerProfiles::check` and the server's `--profiles` files load; an agent never sends one alone (`settings-and-profiles.md` §3.2)",
+    ),
     (
         "Dataset",
         "a research dataset, read once to make a study's `research.study` request (`receipts-and-datasets.md` §2); an agent sends that request to the `research.study` tool",
