@@ -12,8 +12,8 @@ use teistro_core::envelope::{Envelope, Hash, PackStamp, Provenance, Version, con
 use teistro_core::error::{Error, Status};
 use teistro_core::quantity::{JulianDay, Ut1};
 use teistro_core::settings::{
-    DEFAULT_PROFILE, Diagnostic, Profile, Resolved, Settings, SettingsDiff, SettingsExplained,
-    SettingsPatch, SettingsQuery, Severity, Siddhanta,
+    ConsumerProfiles, DEFAULT_PROFILE, Diagnostic, Profile, ProfileDocument, Resolved, Settings,
+    SettingsDiff, SettingsExplained, SettingsPatch, SettingsQuery, Severity, Siddhanta,
 };
 #[cfg(feature = "chart")]
 use teistro_dasha::{DashaDefinition, DashaSystems};
@@ -108,6 +108,9 @@ type Books = std::collections::HashMap<BookId, Arc<NameBook>>;
 /// read through an `Arc`, which costs a pointer and no atomic operation.
 struct Core {
     settings: Resolved,
+    /// The consumer's own profiles the builder was given, checked
+    /// together; what [`Context::consumer_profiles`] answers.
+    profiles: Arc<ConsumerProfiles>,
     /// Behind the context's cache, so its forks share what it remembers;
     /// shared too with a context derived under other settings
     /// ([`Context::with_settings`]).
@@ -349,6 +352,15 @@ impl Context {
         if resolved.settings == own.settings && resolved.profile == own.profile {
             resolved.origins = own.origins.clone();
         }
+        // Under a consumer profile, a document handed back is held to its
+        // locks as a patch is, and keeps the document it came from.
+        if resolved.profile == own.profile && own.document.is_some() {
+            own.locks
+                .kept(&own.settings, &resolved.settings)
+                .map_err(|e| e.under("settings"))?;
+            resolved.locks = own.locks.clone();
+            resolved.document.clone_from(&own.document);
+        }
         self.with_resolved(resolved, locale)
     }
 
@@ -455,6 +467,7 @@ impl Context {
         astronomy_coherence(&mut settings, provider)?;
         let core = Core {
             settings,
+            profiles: Arc::clone(&self.core.profiles),
             provider: self.core.provider.clone(),
             delta_t,
             layouts: self.core.layouts.clone(),
@@ -523,6 +536,35 @@ impl Context {
     #[must_use]
     pub fn profile(&self) -> &str {
         self.core.settings.profile.as_str()
+    }
+
+    /// The consumer profile's document the settings were resolved from,
+    /// its id, version and hash; `None` under a shipped profile. Every
+    /// answer's provenance carries it as the `profile.document`
+    /// convention.
+    ///
+    /// ```
+    /// use teistro::Context;
+    ///
+    /// let ours = Context::builder()
+    ///     .profiles_json(r#"[{"schema": 1, "id": "house", "version": 4,
+    ///         "extends": "nepali-drik", "mark": "VERIFIED", "locks": ["frame"]}]"#)
+    ///     .profile("house")
+    ///     .build()?;
+    /// assert_eq!(ours.profile(), "house");
+    /// assert_eq!(ours.profile_document().map(|d| d.version), Some(4));
+    /// assert!(Context::builder().build()?.profile_document().is_none());
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    #[must_use]
+    pub fn profile_document(&self) -> Option<&ProfileDocument> {
+        self.core.settings.document.as_ref()
+    }
+
+    /// The consumer's own profiles this context was built with, by id.
+    #[must_use]
+    pub fn consumer_profiles(&self) -> &ConsumerProfiles {
+        &self.core.profiles
     }
 
     /// The canonical settings document: the JSON the hash is taken of,
@@ -1012,6 +1054,8 @@ pub const NEPAL_OFFICIAL_PROFILE: &str = "nepali-committee";
 #[derive(Default)]
 pub struct ContextBuilder {
     profile: Option<String>,
+    profiles: Option<ConsumerProfiles>,
+    profiles_json: Option<String>,
     settings_json: Option<String>,
     locale: Option<String>,
     chain: Option<Vec<Ephemeris>>,
@@ -1138,10 +1182,43 @@ impl ContextBuilder {
         self
     }
 
-    /// The shipped profile to resolve the settings from.
+    /// The profile to resolve the settings from: a shipped one, by id or
+    /// alias, or one of [`ContextBuilder::profiles`] by its id.
     #[must_use]
     pub fn profile(mut self, id: impl Into<String>) -> ContextBuilder {
         self.profile = Some(id.into());
+        self
+    }
+
+    /// **The consumer's own profiles** (design §3.5): documents laid over
+    /// a shipped profile, each with its version, citations, mark and
+    /// locks, that [`ContextBuilder::profile`] names by id as it names a
+    /// shipped one. Checked together, and against the coherence rules,
+    /// when the context is built.
+    #[must_use]
+    pub fn profiles(mut self, profiles: ConsumerProfiles) -> ContextBuilder {
+        self.profiles = Some(profiles);
+        self
+    }
+
+    /// [`ContextBuilder::profiles`] as a JSON array of documents, as a
+    /// binding passes them: refused down to the field,
+    /// `profiles[0].patch.frame.nod`.
+    ///
+    /// ```
+    /// use teistro::Context;
+    ///
+    /// let refused = Context::builder()
+    ///     .profiles_json(r#"[{"schema": 1, "id": "house", "version": 1,
+    ///         "extends": "nepali-drik", "mark": "VERIFIED", "patch": {"frame": {"nod": "TRUE"}}}]"#)
+    ///     .build()
+    ///     .unwrap_err();
+    /// assert_eq!(refused.field(), Some("profiles[0].patch.frame.nod"));
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    #[must_use]
+    pub fn profiles_json(mut self, json: impl Into<String>) -> ContextBuilder {
+        self.profiles_json = Some(json.into());
         self
     }
 
@@ -1240,7 +1317,17 @@ impl ContextBuilder {
     /// nothing opened.
     pub fn build(self) -> Result<Context, Error> {
         let id = self.profile.as_deref().unwrap_or(DEFAULT_PROFILE);
-        let profile = Profile::named(id)?;
+        let profiles = match (self.profiles, self.profiles_json.as_deref()) {
+            (Some(_), Some(_)) => {
+                return Err(Error::invalid_arg(
+                    "the consumer profiles are given twice, as values and as JSON; give them once",
+                )
+                .with_field("profiles"));
+            }
+            (Some(profiles), None) => profiles,
+            (None, Some(json)) => ConsumerProfiles::from_json(json)?,
+            (None, None) => ConsumerProfiles::default(),
+        };
         let patch = match self.settings_json.as_deref() {
             // Named down to the knob, `settings.houses.chalit_system`, and
             // not only the patch — `settings` being what every binding
@@ -1248,7 +1335,11 @@ impl ContextBuilder {
             Some(json) => SettingsPatch::from_json(json)?,
             None => SettingsPatch::default(),
         };
-        let settings = profile.resolve(&patch)?;
+        let settings = if profiles.get(id).is_some() {
+            profiles.resolve(id, &patch)?
+        } else {
+            Profile::named(id)?.resolve(&patch)?
+        };
 
         let mut intl = Intl::over(embedded_locales()?)
             .map_err(|e| Error::internal(format!("the locale engine did not start: {e}")))?;
@@ -1299,6 +1390,7 @@ impl ContextBuilder {
         };
         let core = Core {
             settings,
+            profiles: Arc::new(profiles),
             provider,
             delta_t,
             layouts,

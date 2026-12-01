@@ -54,6 +54,7 @@ mod compose;
 mod composites;
 #[cfg(feature = "builtin-ephemeris")]
 mod consumer_dasha;
+mod consumer_profiles;
 #[cfg(feature = "builtin-ephemeris")]
 mod coverage_edges;
 #[cfg(feature = "builtin-ephemeris")]

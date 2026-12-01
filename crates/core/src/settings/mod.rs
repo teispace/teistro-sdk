@@ -18,6 +18,7 @@
 //! assert!(resolved.warnings.is_empty(), "{:?}", resolved.warnings);
 //! ```
 
+mod consumer;
 mod explain;
 pub mod knobs;
 mod profiles;
@@ -36,6 +37,10 @@ use crate::envelope::{CALCULATION_VERSION, Hash, Provenance, Version};
 use crate::error::{Error, Status};
 use crate::quantity::Depth;
 pub use crate::varga_rows::VargaChoice;
+pub use consumer::{
+    CONSUMER_PROFILE_SCHEMA, ConsumerProfile, ConsumerProfiles, Locks, MOST_CONSUMER_LEVELS,
+    PROFILE_DOCUMENT_CONVENTION, ProfileDocument,
+};
 pub use explain::{
     EffectSize, EffectUnit, KNOB_EFFECTS, KNOB_EFFECTS_MEASURED, Knob, KnobChoice, KnobDifference,
     KnobEffect, KnobExplained, KnobShape, KnobSource, KnobTier, KnobValue, KnobValues, Layer,
@@ -2135,6 +2140,8 @@ impl Settings {
             warnings: diagnostics,
             profile,
             origins,
+            locks: Locks::default(),
+            document: None,
         })
     }
 }
@@ -2405,6 +2412,12 @@ pub struct Resolved {
     /// Where each knob came from: the layer that set it and its citation
     /// ([`Resolved::explained`]).
     pub origins: Origins,
+    /// The knobs its consumer profiles lock against every later patch
+    /// (SR-109); none under a shipped profile.
+    pub locks: Locks,
+    /// The consumer profile's document it was resolved from, where one
+    /// was: its id, version and hash.
+    pub document: Option<ProfileDocument>,
 }
 
 impl Resolved {
@@ -2452,6 +2465,20 @@ impl Resolved {
                     (String::from("fields"), warning.fields.join(",")),
                 ],
             );
+        }
+        // Which consumer document, beside the hash of what it resolved to:
+        // the settings hash names values only (design §3.2).
+        if let Some(document) = &self.document {
+            provenance
+                .applied_conventions
+                .push(crate::envelope::Convention {
+                    knob: String::from(PROFILE_DOCUMENT_CONVENTION),
+                    value: format!(
+                        "{}@{} sha256:{}",
+                        document.id, document.version, document.hash
+                    ),
+                    reason: String::from("the consumer profile the settings were resolved from"),
+                });
         }
         provenance
     }
