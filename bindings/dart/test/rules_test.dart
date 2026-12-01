@@ -393,6 +393,7 @@ const Map<String, Type> _records = {
   'almanac.cells': CellsRequest,
   'almanac.days': AlmanacDaysRequest,
   'almanac.digest': DigestRequest,
+  'almanac.disagreements': DisagreementRequest,
   'almanac.festival_calendar': FestivalCalendarRequest,
   'almanac.festivalPack': PackRequest,
   'almanac.firstYear': FirstYearQuery,

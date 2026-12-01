@@ -4,6 +4,7 @@ import java.lang.foreign.StructLayout;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import com.teispace.teistro.blob.BlobFormatException;
 import com.teispace.teistro.blob.IntlRender;
@@ -3217,6 +3218,17 @@ public final class BindingTest {
                         .filter(f -> f.tithi() == Tithi.SHUKLA_EKADASHI).findFirst().orElseThrow();
                 same(List.of(1, 2), List.of(haribodhini.official().day().day(), haribodhini.other().day().day()),
                         "Haribodhini Ekadashi moves a day");
+                // Every row says why, from the closed set, and the minutes it
+                // turned on; the fast's reason is the 1st's tithi row's.
+                check(tithi.reason() == DisagreementReason.LIMB_AT_SUNRISE
+                        || tithi.reason() == DisagreementReason.SUNRISE, "a reason an instant names");
+                same(tithi.reason(), haribodhini.reason(), "the fast's reason is its day's");
+                same(tithi.marginMinutes(), haribodhini.marginMinutes(), "and its margin");
+                check(days.months().isEmpty(), "BS 2082 decides no month apart");
+                same(Optional.of(DisagreementReason.RULE), DisagreementReason.byKey("RULE"), "a reason by its key");
+                same(Optional.empty(), DisagreementReason.byKey("WEATHER"), "and no other");
+                String label = official.intl().render("sdk.settings.reason.limbAtSunrise.label", Map.of()).text();
+                check(!label.isEmpty() && !label.contains("sdk."), "a reason's label: " + label);
 
                 Disagreements lean = official.almanac().disagreements(modern, first, last, kathmandu, 20_700,
                         false, nepal);

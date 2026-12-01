@@ -1346,6 +1346,13 @@ class AnEngine(WithLibrary):
             haribodhini = next(f for f in festivals.ekadashis if f.tithi == Tithi.SHUKLA_EKADASHI)
             assert haribodhini.official is not None and haribodhini.other is not None
             self.assertEqual((haribodhini.official.day.day, haribodhini.other.day.day), (1, 2))
+            # Every row says why, from the closed set, and the minutes it
+            # turned on; the fast's reason is the 1st's tithi row's.
+            self.assertIn(first.reason, ("LIMB_AT_SUNRISE", "SUNRISE"))
+            self.assertEqual((haribodhini.reason, haribodhini.margin_minutes), (first.reason, first.margin_minutes))
+            self.assertEqual(days.months, (), "BS 2082 decides no month apart")
+            label = official.intl.render("sdk.settings.reason.limbAtSunrise.label")
+            self.assertTrue(label.text and "sdk." not in label.text, label.text)
 
             lean = official.almanac.disagreements(modern, **month, days=False, festivals={"rules": "NEPAL"})
             self.assertIsNone(lean.days)

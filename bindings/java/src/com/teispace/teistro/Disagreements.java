@@ -43,8 +43,35 @@ public record Disagreements(Days days, Festivals festivals) {
      * @param <T> the limb's members
      * @param official as this context reckons it: the day the app shows
      * @param other as the context compared with reckons it
+     * @param reason why: {@code LIMB_AT_SUNRISE}, {@code SUNRISE}, {@code MODEL} for members that do not
+     *     follow each other, or {@code RULE} under one sky
+     * @param marginMinutes the minutes it turned on, signed as {@link Change#minutesFromSunrise}: the
+     *     nearer side's change, or with none the nearer span edge
      */
-    public record Limb<T>(Side<T> official, Side<T> other) {}
+    public record Limb<T>(Side<T> official, Side<T> other, DisagreementReason reason, double marginMinutes) {}
+
+    /**
+     * One lunar month as one reckoning decides it.
+     *
+     * @param amanta its amanta name
+     * @param kind whether it is ordinary, adhika or kshaya
+     * @param margin how near its decision came to another kind (SR-92)
+     */
+    public record ReckonedMonth(Masa amanta, MonthKind kind, MonthMargin margin) {}
+
+    /**
+     * A lunation the two reckonings name or decide apart, over the run of compared days it holds.
+     *
+     * @param first the first compared day of the lunation
+     * @param last the last, inclusive
+     * @param official as this context decides it
+     * @param other as the context compared with decides it
+     * @param reason always {@code MONTH_DECISION}
+     * @param marginMinutes of the four new moons, the one nearest its sankranti, minutes, negative when
+     *     the sankranti came after it
+     */
+    public record Lunation(CalendarDate first, CalendarDate last, ReckonedMonth official, ReckonedMonth other,
+            DisagreementReason reason, double marginMinutes) {}
 
     /**
      * A day on which some limb's member at sunrise differs; a limb both name alike is null.
@@ -65,13 +92,15 @@ public record Disagreements(Days days, Festivals festivals) {
      * @param otherSettingsHash the other context's settings hash, so a stored comparison is known stale
      *     when either side's settings change
      * @param compared how many days were compared
+     * @param months the lunations named or decided apart, in order
      * @param days the days that differ, in order
      * @param provenance this context's, which sealed the record
      */
-    public record Days(String otherProfile, String otherSettingsHash, int compared, List<Day> days,
-            Provenance provenance) {
-        /** Keeps the list unmodifiable. */
+    public record Days(String otherProfile, String otherSettingsHash, int compared, List<Lunation> months,
+            List<Day> days, Provenance provenance) {
+        /** Keeps the lists unmodifiable. */
         public Days {
+            months = List.copyOf(months);
             days = List.copyOf(days);
         }
     }
@@ -85,9 +114,12 @@ public record Disagreements(Days days, Festivals festivals) {
      * @param official this context's observance, with each day's extent of the rite's window, which is
      *     the reason; null when it gives none
      * @param other the other's
+     * @param reason why: {@code RULE} under one sky; {@code MONTH_DECISION} in a month row; else the tithi
+     *     row's between the two days; else {@code MODEL}
+     * @param marginMinutes the minutes it turned on: that row's, or the lesser side's margin in minutes
      */
     public record Festival(String rule, Masa month, boolean adhika, FestivalObservance official,
-            FestivalObservance other) {}
+            FestivalObservance other, DisagreementReason reason, double marginMinutes) {}
 
     /**
      * One Ekadashi the two reckonings fast on differently, or one alone fasts.
@@ -98,9 +130,11 @@ public record Disagreements(Days days, Festivals festivals) {
      * @param adhika whether that month is adhika
      * @param official this context's fast, with the vedha and excess that decided; null when it gives none
      * @param other the other's
+     * @param reason why, as a festival row's
+     * @param marginMinutes the minutes it turned on, as a festival row's
      */
     public record Ekadashi(String rule, Tithi tithi, Masa month, boolean adhika, EkadashiFast official,
-            EkadashiFast other) {}
+            EkadashiFast other, DisagreementReason reason, double marginMinutes) {}
 
     /**
      * The festivals two reckonings disagree on.

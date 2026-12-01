@@ -20717,9 +20717,42 @@ final class ReckonedLimb<T> extends _Value {
   List<Object?> get _fields => [member, span.from, span.to, sunrise, change];
 }
 
+/// Why two reckonings disagree on a row, from a closed set
+/// (`03-design/setup-disagreements.md` §7). Each has a label and a note in
+/// the settings messages, `sdk.settings.reason.<reason>.label` and `.note`.
+enum DisagreementReason implements _Keyed {
+  /// The two decide a lunar month otherwise: one keeps an adhika or a
+  /// kshaya month the other does not.
+  monthDecision('MONTH_DECISION'),
+
+  /// A limb's end moved across the sunrise both share.
+  limbAtSunrise('LIMB_AT_SUNRISE'),
+
+  /// The sunrise moved across a limb's end.
+  sunrise('SUNRISE'),
+
+  /// The two skies differ in a way no single instant at sunrise names: a
+  /// member one sky skips, or a festival's own window the sky moved.
+  model('MODEL'),
+
+  /// The same sky and sunrise, read by another rule.
+  rule('RULE');
+
+  const DisagreementReason(this.key);
+
+  /// The code the record spells it with.
+  @override
+  final String key;
+}
+
 /// One limb both reckonings name differently at sunrise.
 final class LimbDisagreement<T> extends _Value {
-  const LimbDisagreement({required this.official, required this.other});
+  const LimbDisagreement({
+    required this.official,
+    required this.other,
+    required this.reason,
+    required this.marginMinutes,
+  });
 
   /// As this context reckons it: the day the app shows.
   final ReckonedLimb<T> official;
@@ -20727,8 +20760,86 @@ final class LimbDisagreement<T> extends _Value {
   /// As the context compared with reckons it.
   final ReckonedLimb<T> other;
 
+  /// Why: [DisagreementReason.limbAtSunrise], [DisagreementReason.sunrise],
+  /// [DisagreementReason.model] for members that do not follow each other,
+  /// or [DisagreementReason.rule] under one sky.
+  final DisagreementReason reason;
+
+  /// The minutes it turned on, signed as [LimbChange.minutesFromSunrise]:
+  /// the nearer side's change, or with none the nearer span edge.
+  final double marginMinutes;
+
   @override
-  List<Object?> get _fields => [official, other];
+  List<Object?> get _fields => [official, other, reason, marginMinutes];
+}
+
+/// One lunar month as one reckoning decides it.
+final class ReckonedMonth extends _Value {
+  const ReckonedMonth({
+    required this.amanta,
+    required this.kind,
+    required this.margin,
+  });
+
+  /// Its amanta name.
+  final Masa amanta;
+
+  /// Whether it is ordinary, adhika or kshaya.
+  final MonthKind kind;
+
+  /// How near its decision came to another kind (SR-92).
+  final MonthMargin margin;
+
+  @override
+  List<Object?> get _fields => [
+    amanta,
+    kind,
+    margin.opening.newMoon,
+    margin.opening.minutes,
+    margin.closing.newMoon,
+    margin.closing.minutes,
+    margin.marginal,
+  ];
+}
+
+/// A lunation the two reckonings name or decide apart, over the run of
+/// compared days it holds.
+final class MonthDisagreement extends _Value {
+  const MonthDisagreement({
+    required this.first,
+    required this.last,
+    required this.official,
+    required this.other,
+    required this.reason,
+    required this.marginMinutes,
+  });
+
+  /// The first compared day of the lunation, and the last.
+  final CalendarDate first;
+  final CalendarDate last;
+
+  /// As this context decides it.
+  final ReckonedMonth official;
+
+  /// As the context compared with decides it.
+  final ReckonedMonth other;
+
+  /// Always [DisagreementReason.monthDecision].
+  final DisagreementReason reason;
+
+  /// Of the four new moons, the one nearest its sankranti, minutes,
+  /// negative when the sankranti came after it.
+  final double marginMinutes;
+
+  @override
+  List<Object?> get _fields => [
+    ..._dateFields(first),
+    ..._dateFields(last),
+    official,
+    other,
+    reason,
+    marginMinutes,
+  ];
 }
 
 /// A day on which some limb's member at sunrise differs; a limb both name
@@ -20764,6 +20875,7 @@ final class DayDisagreements {
     required this.otherProfile,
     required this.otherSettingsHash,
     required this.compared,
+    required this.months,
     required this.days,
     required this.provenance,
   });
@@ -20777,6 +20889,9 @@ final class DayDisagreements {
 
   /// How many days were compared.
   final int compared;
+
+  /// The lunations named or decided apart, in order.
+  final List<MonthDisagreement> months;
 
   /// The days that differ, in order.
   final List<DayDisagreement> days;
@@ -20794,6 +20909,8 @@ final class FestivalDisagreement extends _Value {
     required this.adhika,
     required this.official,
     required this.other,
+    required this.reason,
+    required this.marginMinutes,
   });
 
   /// The rule's key.
@@ -20811,8 +20928,25 @@ final class FestivalDisagreement extends _Value {
   /// The other's.
   final FestivalObservance? other;
 
+  /// Why: [DisagreementReason.rule] under one sky;
+  /// [DisagreementReason.monthDecision] in a month row; else the tithi
+  /// row's between the two days; else [DisagreementReason.model].
+  final DisagreementReason reason;
+
+  /// The minutes it turned on: that row's, or the lesser side's
+  /// `marginSeconds` in minutes.
+  final double marginMinutes;
+
   @override
-  List<Object?> get _fields => [rule, month, adhika, official, other];
+  List<Object?> get _fields => [
+    rule,
+    month,
+    adhika,
+    official,
+    other,
+    reason,
+    marginMinutes,
+  ];
 }
 
 /// One Ekadashi the two reckonings fast on differently, or one alone fasts.
@@ -20824,6 +20958,8 @@ final class EkadashiDisagreement extends _Value {
     required this.adhika,
     required this.official,
     required this.other,
+    required this.reason,
+    required this.marginMinutes,
   });
 
   final String rule;
@@ -20835,8 +20971,23 @@ final class EkadashiDisagreement extends _Value {
   final EkadashiFast? official;
   final EkadashiFast? other;
 
+  /// Why, as a festival row's.
+  final DisagreementReason reason;
+
+  /// The minutes it turned on, as a festival row's.
+  final double marginMinutes;
+
   @override
-  List<Object?> get _fields => [rule, tithi, month, adhika, official, other];
+  List<Object?> get _fields => [
+    rule,
+    tithi,
+    month,
+    adhika,
+    official,
+    other,
+    reason,
+    marginMinutes,
+  ];
 }
 
 /// The festivals two reckonings disagree on.
@@ -21228,12 +21379,40 @@ Disagreements _disagreements(String json) {
     );
   }
 
+  DisagreementReason reason(Object? raw) =>
+      _keyedIn(DisagreementReason.values, raw);
+  double minutes(Object? raw) => (raw! as num).toDouble();
+
   LimbDisagreement<T>? limb<T>(Object? raw, T Function(Object?) member) {
     if (raw == null) return null;
     final both = raw as Map<String, Object?>;
     return LimbDisagreement(
       official: side(_festivalAt(both['official']), member),
       other: side(_festivalAt(both['other']), member),
+      reason: reason(both['reason']),
+      marginMinutes: minutes(both['marginMinutes']),
+    );
+  }
+
+  ReckonedMonth reckoned(Map<String, Object?> raw) {
+    final margin = _festivalAt(raw['margin']);
+    NewMoonMargin at(String which) {
+      final moon = _festivalAt(margin[which]);
+      return NewMoonMargin(
+        newMoon: minutes(moon['new_moon']),
+        degrees: minutes(moon['degrees']),
+        minutes: minutes(moon['minutes']),
+      );
+    }
+
+    return ReckonedMonth(
+      amanta: _key(raw['amanta'], Masa.byKey, Masa.unknown),
+      kind: _must(raw['kind'], MonthKind.byKey, 'MonthKind'),
+      margin: MonthMargin(
+        opening: at('opening'),
+        closing: at('closing'),
+        marginal: margin['marginal']! as bool,
+      ),
     );
   }
 
@@ -21253,6 +21432,17 @@ Disagreements _disagreements(String json) {
               otherProfile: dayValue['otherProfile']! as String,
               otherSettingsHash: dayValue['otherSettingsHash']! as String,
               compared: dayValue['compared']! as int,
+              months: List.unmodifiable([
+                for (final raw in _festivalEach(dayValue['months']))
+                  MonthDisagreement(
+                    first: _serdeDate(_festivalAt(raw['first'])),
+                    last: _serdeDate(_festivalAt(raw['last'])),
+                    official: reckoned(_festivalAt(raw['official'])),
+                    other: reckoned(_festivalAt(raw['other'])),
+                    reason: reason(raw['reason']),
+                    marginMinutes: minutes(raw['marginMinutes']),
+                  ),
+              ]),
               days: List.unmodifiable([
                 for (final raw in _festivalEach(dayValue['days']))
                   DayDisagreement(
@@ -21292,6 +21482,8 @@ Disagreements _disagreements(String json) {
                     adhika: raw['adhika']! as bool,
                     official: maybe(raw['official'], _festivalObservance),
                     other: maybe(raw['other'], _festivalObservance),
+                    reason: reason(raw['reason']),
+                    marginMinutes: minutes(raw['marginMinutes']),
                   ),
               ]),
               ekadashis: List.unmodifiable([
@@ -21303,6 +21495,8 @@ Disagreements _disagreements(String json) {
                     adhika: raw['adhika']! as bool,
                     official: maybe(raw['official'], _ekadashiFast),
                     other: maybe(raw['other'], _ekadashiFast),
+                    reason: reason(raw['reason']),
+                    marginMinutes: minutes(raw['marginMinutes']),
                   ),
               ]),
               provenance: Provenance.fromJson(

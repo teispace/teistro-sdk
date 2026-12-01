@@ -278,8 +278,10 @@ import type {
   TibetanYear,
   Disagreements,
   DayDisagreement,
+  DisagreementReason,
   LimbChange,
   EkadashiDisagreement,
+  MonthDisagreement,
   PakshiRelation,
   PakshiRequest,
   PakshiSpan,
@@ -333,6 +335,7 @@ import type {
   Gana,
   Graha,
   Masa,
+  MonthKind,
   Paksha,
   Rashi,
   Saham,
@@ -1474,9 +1477,14 @@ function theDisagreements(official: Context, modern: Context): string {
   const fast: EkadashiDisagreement | undefined = found.festivals?.ekadashis[0];
   const moved = fast?.official?.day.day;
   const hash: string | undefined = found.days?.provenance.inputHash ?? found.festivals?.otherSettingsHash;
+  const why: DisagreementReason | undefined = day?.tithi?.reason ?? fast?.reason;
+  const month: MonthDisagreement | undefined = found.days?.months[0];
+  const decided: MonthKind | undefined = month?.official.kind;
+  // @ts-expect-error a reason is one of the five codes
+  const nonsense: DisagreementReason = 'WEATHER';
   // @ts-expect-error the context compared with is a Context, not its options
   official.almanac.disagreements({ profile: 'nepali-drik' }, asked);
-  return `${tithi} ${change?.minutesFromSunrise} ${moved} ${hash} ${day?.karana?.other.span.to}`;
+  return `${tithi} ${change?.minutesFromSunrise} ${moved} ${hash} ${day?.karana?.other.span.to} ${why} ${decided} ${month?.marginMinutes} ${month?.other.margin.opening.newMoon} ${nonsense}`;
 }
 void theDisagreements;
 

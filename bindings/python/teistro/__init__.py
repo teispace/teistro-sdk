@@ -432,6 +432,7 @@ from ._requests import (
     DignityRequest as DignityRequest,
     DignityRules as DignityRules,
     DirectionAsked as DirectionAsked,
+    DisagreementRequest as DisagreementRequest,
     Divisor as Divisor,
     DossierRequest as DossierRequest,
     DossierPreset as DossierPreset,
@@ -1687,9 +1688,12 @@ __all__ = [
     "EkadashiDisagreement",
     "FestivalDisagreement",
     "FestivalDisagreements",
+    "DisagreementReason",
     "LimbChange",
     "LimbDisagreement",
+    "MonthDisagreement",
     "ReckonedLimb",
+    "ReckonedMonth",
     "FestivalObservance",
     "FestivalExtent",
     "FestivalDecided",
@@ -12063,6 +12067,15 @@ class ReckonedLimb:
     not neighbours."""
 
 
+DisagreementReason = Literal["MONTH_DECISION", "LIMB_AT_SUNRISE", "SUNRISE", "MODEL", "RULE"]
+"""Why two reckonings disagree on a row, from a closed set
+(`03-design/setup-disagreements.md` §7): a month decided otherwise, a
+limb's end moved across one sunrise, the sunrise moved across one end,
+the skies differing in a way no instant names, or one sky read by
+another rule. Each has a label and a note in the settings messages,
+`sdk.settings.reason.<reason>.label` and `.note`."""
+
+
 @dataclass(frozen=True)
 class LimbDisagreement:
     """One limb both reckonings name differently at sunrise."""
@@ -12072,6 +12085,49 @@ class LimbDisagreement:
 
     other: ReckonedLimb
     """As the context compared with reckons it."""
+
+    reason: DisagreementReason
+    """Why: `LIMB_AT_SUNRISE`, `SUNRISE`, `MODEL` for members that do not
+    follow each other, or `RULE` under one sky."""
+
+    margin_minutes: float
+    """The minutes it turned on, signed as `minutes_from_sunrise`: the
+    nearer side's change, or with none the nearer span edge."""
+
+
+@dataclass(frozen=True)
+class ReckonedMonth:
+    """One lunar month as one reckoning decides it."""
+
+    amanta: Masa
+    """Its amanta name."""
+
+    kind: MonthKind
+    """Whether it is ordinary, adhika or kshaya."""
+
+    margin: "MonthMargin"
+    """How near its decision came to another kind (SR-92)."""
+
+
+@dataclass(frozen=True)
+class MonthDisagreement:
+    """A lunation the two reckonings name or decide apart, over the run of
+    compared days it holds."""
+
+    first: CalendarDate
+    last: CalendarDate
+    official: ReckonedMonth
+    """As this context decides it."""
+
+    other: ReckonedMonth
+    """As the context compared with decides it."""
+
+    reason: DisagreementReason
+    """Always `MONTH_DECISION`."""
+
+    margin_minutes: float
+    """Of the four new moons, the one nearest its sankranti, minutes,
+    negative when the sankranti came after it."""
 
 
 @dataclass(frozen=True)
@@ -12104,6 +12160,9 @@ class DayDisagreements:
     compared: int
     """How many days were compared."""
 
+    months: Tuple[MonthDisagreement, ...]
+    """The lunations named or decided apart, in order."""
+
     days: Tuple[DayDisagreement, ...]
     """The days that differ, in order."""
 
@@ -12133,6 +12192,14 @@ class FestivalDisagreement:
     other: Optional[FestivalObservance]
     """The other's."""
 
+    reason: DisagreementReason
+    """Why: `RULE` under one sky; `MONTH_DECISION` in a month row; else the
+    tithi row's between the two days; else `MODEL`."""
+
+    margin_minutes: float
+    """The minutes it turned on: that row's, or the lesser side's
+    `margin_seconds` in minutes."""
+
 
 @dataclass(frozen=True)
 class EkadashiDisagreement:
@@ -12147,6 +12214,11 @@ class EkadashiDisagreement:
     """This context's fast, with the vedha and excess that decided."""
 
     other: Optional[EkadashiFast]
+    reason: DisagreementReason
+    """Why, as a festival row's."""
+
+    margin_minutes: float
+    """The minutes it turned on, as a festival row's."""
 
 
 @dataclass(frozen=True)
@@ -19765,6 +19837,18 @@ def _published_reasons_answer(text: str) -> PublishedReasons:
     )
 
 
+_DISAGREEMENT_REASONS: Tuple[DisagreementReason, ...] = ("MONTH_DECISION", "LIMB_AT_SUNRISE", "SUNRISE", "MODEL", "RULE")
+
+
+def _disagreement_reason(raw: str) -> DisagreementReason:
+    """A row's reason as the record spells it, refused when it is not one
+    of the five this binding knows."""
+    for reason in _DISAGREEMENT_REASONS:
+        if raw == reason:
+            return reason
+    raise ValueError(f"a disagreement reason this build does not know: {raw}")
+
+
 def _disagreements_answer(text: str) -> "Disagreements":
     """`ts_almanac_disagreements`'s answer: each comparison asked as
     frozen records, members as this binding's enums and dates in its own
@@ -19784,7 +19868,36 @@ def _disagreements_answer(text: str) -> "Disagreements":
         )
 
     def limb(raw: Optional[Mapping[str, Any]], kind: Any) -> Optional[LimbDisagreement]:
-        return None if raw is None else LimbDisagreement(official=side(raw["official"], kind), other=side(raw["other"], kind))
+        if raw is None:
+            return None
+        return LimbDisagreement(
+            official=side(raw["official"], kind),
+            other=side(raw["other"], kind),
+            reason=_disagreement_reason(raw["reason"]),
+            margin_minutes=float(raw["marginMinutes"]),
+        )
+
+    def reckoned(raw: Mapping[str, Any]) -> ReckonedMonth:
+        margin = raw["margin"]
+        return ReckonedMonth(
+            amanta=_member(Masa, raw["amanta"]),
+            kind=_member(MonthKind, raw["kind"]),
+            margin=MonthMargin(
+                opening=_new_moon_margin(margin["opening"]),
+                closing=_new_moon_margin(margin["closing"]),
+                marginal=margin["marginal"],
+            ),
+        )
+
+    def month(raw: Mapping[str, Any]) -> MonthDisagreement:
+        return MonthDisagreement(
+            first=_serde_date(raw["first"]),
+            last=_serde_date(raw["last"]),
+            official=reckoned(raw["official"]),
+            other=reckoned(raw["other"]),
+            reason=_disagreement_reason(raw["reason"]),
+            margin_minutes=float(raw["marginMinutes"]),
+        )
 
     def day(raw: Mapping[str, Any]) -> DayDisagreement:
         found = {name: limb(raw[name], kind) for name, kind in limbs}
@@ -19800,6 +19913,7 @@ def _disagreements_answer(text: str) -> "Disagreements":
             other_profile=value["otherProfile"],
             other_settings_hash=value["otherSettingsHash"],
             compared=value["compared"],
+            months=tuple(month(one) for one in value["months"]),
             days=tuple(day(one) for one in value["days"]),
             provenance=decode_provenance(answer["days"]["provenance"]),
         )
@@ -19817,6 +19931,8 @@ def _disagreements_answer(text: str) -> "Disagreements":
                     adhika=one["adhika"],
                     official=maybe(one["official"], _festival_observance),
                     other=maybe(one["other"], _festival_observance),
+                    reason=_disagreement_reason(one["reason"]),
+                    margin_minutes=float(one["marginMinutes"]),
                 )
                 for one in value["observances"]
             ),
@@ -19828,6 +19944,8 @@ def _disagreements_answer(text: str) -> "Disagreements":
                     adhika=one["adhika"],
                     official=maybe(one["official"], _ekadashi_fast),
                     other=maybe(one["other"], _ekadashi_fast),
+                    reason=_disagreement_reason(one["reason"]),
+                    margin_minutes=float(one["marginMinutes"]),
                 )
                 for one in value["ekadashis"]
             ),
