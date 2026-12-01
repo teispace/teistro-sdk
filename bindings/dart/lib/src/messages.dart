@@ -373,6 +373,7 @@ enum CommunityKey {
   magar('community.MAGAR'),
   chhantyal('community.CHHANTYAL'),
   dura('community.DURA'),
+  chepang('community.CHEPANG'),
   maithil('community.MAITHIL'),
   bhojpuri('community.BHOJPURI'),
   muslim('community.MUSLIM'),
@@ -834,6 +835,7 @@ enum FestivalKey {
   indraJatra('festival.INDRA_JATRA'),
   bhaktapurSiddhaPokhariMela('festival.BHAKTAPUR_SIDDHA_POKHARI_MELA'),
   chonamParva('festival.CHONAM_PARVA'),
+  chhonam('festival.CHHONAM'),
   indradahaSnan('festival.INDRADAHA_SNAN'),
   punchaliBhuja('festival.PUNCHALI_BHUJA'),
   gatila('festival.GATILA'),
@@ -1347,6 +1349,7 @@ enum FestivalKey {
   worldMeditationDay('festival.WORLD_MEDITATION_DAY'),
   pashupatinathChhayaDarshan('festival.PASHUPATINATH_CHHAYA_DARSHAN'),
   banepaChandeshwariJatra('festival.BANEPA_CHANDESHWARI_JATRA'),
+  bhaktapurChasukhelChandeshwariJatra('festival.BHAKTAPUR_CHASUKHEL_CHANDESHWARI_JATRA'),
   guriyaParva('festival.GURIYA_PARVA'),
   gurhiParva('festival.GURHI_PARVA'),
   radhaJanmotsav('festival.RADHA_JANMOTSAV'),
@@ -3871,6 +3874,7 @@ final class MessagesSdkEntityCommunity {
   EntityForms get banks => _r.entity('community.BANKS');
   EntityForms get bhojpuri => _r.entity('community.BHOJPURI');
   EntityForms get brahmin => _r.entity('community.BRAHMIN');
+  EntityForms get chepang => _r.entity('community.CHEPANG');
   EntityForms get chhantyal => _r.entity('community.CHHANTYAL');
   EntityForms get christian => _r.entity('community.CHRISTIAN');
   EntityForms get digambara => _r.entity('community.DIGAMBARA');
@@ -4156,6 +4160,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get bhaiTika => _r.entity('festival.BHAI_TIKA');
   EntityForms get bhaktapurBrahmayaniJatra => _r.entity('festival.BHAKTAPUR_BRAHMAYANI_JATRA');
   EntityForms get bhaktapurChandiBhagawatiJatra => _r.entity('festival.BHAKTAPUR_CHANDI_BHAGAWATI_JATRA');
+  EntityForms get bhaktapurChasukhelChandeshwariJatra => _r.entity('festival.BHAKTAPUR_CHASUKHEL_CHANDESHWARI_JATRA');
   EntityForms get bhaktapurChhumaGaneshJatra => _r.entity('festival.BHAKTAPUR_CHHUMA_GANESH_JATRA');
   EntityForms get bhaktapurMahakaliMahalaxmiJatra => _r.entity('festival.BHAKTAPUR_MAHAKALI_MAHALAXMI_JATRA');
   EntityForms get bhaktapurSiddhaPokhariMela => _r.entity('festival.BHAKTAPUR_SIDDHA_POKHARI_MELA');
@@ -4221,6 +4226,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get chhathSamapan => _r.entity('festival.CHHATH_SAMAPAN');
   EntityForms get chhathSecondDay => _r.entity('festival.CHHATH_SECOND_DAY');
   EntityForms get chhatrapatiShivajiJayanti => _r.entity('festival.CHHATRAPATI_SHIVAJI_JAYANTI');
+  EntityForms get chhonam => _r.entity('festival.CHHONAM');
   EntityForms get chirSwayegu => _r.entity('festival.CHIR_SWAYEGU');
   EntityForms get chittadharHridayaJayanti => _r.entity('festival.CHITTADHAR_HRIDAYA_JAYANTI');
   EntityForms get chonamParva => _r.entity('festival.CHONAM_PARVA');

@@ -331,6 +331,7 @@ class CommunityKey(enum.StrEnum):
     MAGAR = "community.MAGAR"
     CHHANTYAL = "community.CHHANTYAL"
     DURA = "community.DURA"
+    CHEPANG = "community.CHEPANG"
     MAITHIL = "community.MAITHIL"
     BHOJPURI = "community.BHOJPURI"
     MUSLIM = "community.MUSLIM"
@@ -772,6 +773,7 @@ class FestivalKey(enum.StrEnum):
     INDRA_JATRA = "festival.INDRA_JATRA"
     BHAKTAPUR_SIDDHA_POKHARI_MELA = "festival.BHAKTAPUR_SIDDHA_POKHARI_MELA"
     CHONAM_PARVA = "festival.CHONAM_PARVA"
+    CHHONAM = "festival.CHHONAM"
     INDRADAHA_SNAN = "festival.INDRADAHA_SNAN"
     PUNCHALI_BHUJA = "festival.PUNCHALI_BHUJA"
     GATILA = "festival.GATILA"
@@ -1285,6 +1287,7 @@ class FestivalKey(enum.StrEnum):
     WORLD_MEDITATION_DAY = "festival.WORLD_MEDITATION_DAY"
     PASHUPATINATH_CHHAYA_DARSHAN = "festival.PASHUPATINATH_CHHAYA_DARSHAN"
     BANEPA_CHANDESHWARI_JATRA = "festival.BANEPA_CHANDESHWARI_JATRA"
+    BHAKTAPUR_CHASUKHEL_CHANDESHWARI_JATRA = "festival.BHAKTAPUR_CHASUKHEL_CHANDESHWARI_JATRA"
     GURIYA_PARVA = "festival.GURIYA_PARVA"
     GURHI_PARVA = "festival.GURHI_PARVA"
     RADHA_JANMOTSAV = "festival.RADHA_JANMOTSAV"
@@ -12494,6 +12497,11 @@ class MessagesSdkEntityFestival:
         return self._r.entity("festival.BHAKTAPUR_CHANDI_BHAGAWATI_JATRA")
 
     @property
+    def bhaktapur_chasukhel_chandeshwari_jatra(self) -> EntityForms:
+        """The forms of `festival.BHAKTAPUR_CHASUKHEL_CHANDESHWARI_JATRA` in the current locale."""
+        return self._r.entity("festival.BHAKTAPUR_CHASUKHEL_CHANDESHWARI_JATRA")
+
+    @property
     def bhaktapur_chhuma_ganesh_jatra(self) -> EntityForms:
         """The forms of `festival.BHAKTAPUR_CHHUMA_GANESH_JATRA` in the current locale."""
         return self._r.entity("festival.BHAKTAPUR_CHHUMA_GANESH_JATRA")
@@ -12817,6 +12825,11 @@ class MessagesSdkEntityFestival:
     def chhatrapati_shivaji_jayanti(self) -> EntityForms:
         """The forms of `festival.CHHATRAPATI_SHIVAJI_JAYANTI` in the current locale."""
         return self._r.entity("festival.CHHATRAPATI_SHIVAJI_JAYANTI")
+
+    @property
+    def chhonam(self) -> EntityForms:
+        """The forms of `festival.CHHONAM` in the current locale."""
+        return self._r.entity("festival.CHHONAM")
 
     @property
     def chir_swayegu(self) -> EntityForms:
@@ -16897,6 +16910,11 @@ class MessagesSdkEntityCommunity:
     def brahmin(self) -> EntityForms:
         """The forms of `community.BRAHMIN` in the current locale."""
         return self._r.entity("community.BRAHMIN")
+
+    @property
+    def chepang(self) -> EntityForms:
+        """The forms of `community.CHEPANG` in the current locale."""
+        return self._r.entity("community.CHEPANG")
 
     @property
     def chhantyal(self) -> EntityForms:

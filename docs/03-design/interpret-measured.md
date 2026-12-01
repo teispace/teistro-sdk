@@ -436,10 +436,10 @@ repository by hand.
 
 | locale | units | left to translate |
 |---|---:|---:|
-| `hi-Deva-IN` | 5956 | 155 |
-| `ne-Deva-NP` | 5956 | 8 |
-| `sa-Deva` | 5956 | 199 |
-| `sa-Latn` | 5956 | 294 |
+| `hi-Deva-IN` | 5962 | 155 |
+| `ne-Deva-NP` | 5962 | 8 |
+| `sa-Deva` | 5962 | 199 |
+| `sa-Latn` | 5962 | 294 |
 
 ```console
 $ teistro-intl export xliff --locale hi-Deva-IN --out hi-Deva-IN.xlf
