@@ -661,7 +661,7 @@ final List<Surface> requests = [
     Param('instant', Scalar('double')),
     Param('places', ListOf(Named('RelocationPlace'), (items) => List<RelocationPlace>.from(items))),
   ], fields: (v) => [v.houseSystem, v.instant, v.places]),
-  Built<PositionsRequest>('PositionsRequest', PositionsRequest.new, [
+  Built<FramePositionsRequest>('FramePositionsRequest', FramePositionsRequest.new, [
     Param('altitudeM', Scalar('double')),
     Param('bodies', ListOf(Named('Body'), (items) => List<Body>.from(items))),
     Param('frame', Named('FrameAsked')),

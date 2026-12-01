@@ -58,7 +58,7 @@ __all__ = [
     "MundaneRequest",
     "BatchAsked",
     "RelocationRequest",
-    "PositionsRequest",
+    "FramePositionsRequest",
     "PlaceListing",
     "PlaceNamesRequest",
     "PlaceLookup",
@@ -1901,7 +1901,7 @@ class RelocationRequest(TypedDict, total=False):
     """The places, one to 256."""
 
 
-class PositionsRequest(TypedDict, total=False):
+class FramePositionsRequest(TypedDict, total=False):
     """The request as a binding writes it."""
 
     altitudeM: Optional[float]
@@ -11401,7 +11401,7 @@ class RecordCalls:
     def record(self, name: Literal['chart.relocated'], request: RelocationRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
 
     @overload
-    def record(self, name: Literal['frame.positions'], request: PositionsRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
+    def record(self, name: Literal['frame.positions'], request: FramePositionsRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
 
     @overload
     def record(self, name: Literal['geo.list'], request: PlaceListing, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...

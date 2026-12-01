@@ -5180,13 +5180,13 @@ void main() {
     );
   });
 
-  test('frame.positions: PositionsRequest', () {
+  test('frame.positions: FramePositionsRequest', () {
     _holds(
       'frame.positions',
       path: [],
       dropping: [],
       members: 1,
-      written: PositionsRequest(
+      written: FramePositionsRequest(
         altitudeM: 1.5,
         bodies: [Body.moon],
         frame: FrameAsked(
