@@ -231,7 +231,7 @@ is scheduled in the roadmap (`07-roadmap/00-roadmap.md`, "SR-145").
 | SR-108 | P2 | done | rc.6, PR #494 | Observer height and the horizon, documented. |
 | SR-109 | P1 | open | rc.8 | Consumer profiles as documents. |
 | SR-110 | P1 | done | rc.6, PR #494 | `settings.explain` and `settings.diff`, priced on CI. |
-| SR-111 | P2 | open | rc.8 | Mean planets and the rest of the frame. |
+| SR-111 | P2 | done | rc.15 | `frame.centre` gains heliocentric (computed from any provider's geometric sky) and barycentric (refused); `frame.positions` gains astrometric and the single-correction states; new `frame.equinox` (true or mean of date, J2000 both ways) and `frame.coordinates` (ecliptic, equatorial); `frame.planets` puts a chart's grahas at their mean longitudes (IERS 2003, Simon et al. 1994) or, under the Surya Siddhanta, the text's own madhyama. The `frame.positions` record reaches every frame from every binding and the MCP. A DE440 frame oracle follows (`03-design/frame-knobs.md`). |
 | SR-112 | P1 | done | rc.6, batch B | Custom ayanamshas beyond linear, through `ayanamsha_coherence`. |
 | SR-113 | P1 | done | rc.6, PR #492 | Every part of the horizon a knob. |
 | SR-114 | P1 | done | rc.6, PR #494 | Varga schemes selectable. |
@@ -240,7 +240,7 @@ is scheduled in the roadmap (`07-roadmap/00-roadmap.md`, "SR-145").
 | SR-117 | P1 | open | rc.8 | Effect sizes and tiers in `settings.describe`. |
 | SR-118 | P1 | done | rc.6, on main | More coherence rules, the basis's among them. |
 | SR-119 | P1 | open | rc.9 | Change-point packs. |
-| SR-120 | P1 | open | rc.9 | Nutation on a grid, a wasm speed harness, a low-end Android gate. |
+| SR-120 | P1 | in part | rc.15 | Nutation on a 12-hour grid, within 0.01 mas of IAU 2000B from 1800 to 2400; the panchanga scenario runs on half the instructions (`03-design/nutation-grid.md`). The wasm speed harness and the low-end Android gate are still open. |
 | SR-121 | P2 | open | rc.9 | Sunrise packs for Nepal's local levels and the world's cities. |
 | SR-122 | P2 | open | rc.9 | The anniversary batch and thread efficiency. |
 
