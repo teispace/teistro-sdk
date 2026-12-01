@@ -37,9 +37,9 @@ use teistro_ffi::chart::{
     TsVarsheshaChosen, TsYearYoga, ts_chart_found, ts_chart_layout_row,
 };
 use teistro_ffi::context::{
-    TsContext, TsContextOptions, TsEphemeris, TsError, ts_context_free, ts_context_last_error,
-    ts_context_new, ts_context_profile, ts_context_settings_hash, ts_context_settings_json,
-    ts_error_free,
+    TsContext, TsContextOptions, TsEphemeris, TsError, ts_context_check_profile, ts_context_free,
+    ts_context_last_error, ts_context_new, ts_context_profile, ts_context_settings_hash,
+    ts_context_settings_json, ts_error_free,
 };
 use teistro_ffi::ephemeris::{ts_ephemeris_call, ts_ephemeris_manifest};
 use teistro_ffi::intl::{ts_intl_has, ts_intl_locale, ts_intl_render, ts_intl_set_locale};
@@ -212,6 +212,94 @@ fn a_context_with_every_default_reports_its_settings() {
         (status, message.as_str(), field, hint, detail),
         (Status::Ok, "", None, None, None)
     );
+}
+
+/// A context built over consumer profiles: one of them is its profile,
+/// a document is checked against them through the boundary, and a list
+/// that does not read is refused at `options.profiles_json`.
+#[test]
+fn a_context_over_consumer_profiles_checks_a_document_against_them() {
+    let ours = CString::new(
+        r#"[{"schema": 1, "id": "house", "version": 1, "extends": "nepali-drik", "mark": "VERIFIED", "patch": {"frame": {"node": "TRUE"}}}]"#,
+    )
+    .unwrap();
+    let profile = CString::new("house").unwrap();
+    let options = |profiles: &CString| TsContextOptions {
+        struct_size: size_of::<TsContextOptions>() as u32,
+        flags: 0,
+        profile: profile.as_ptr(),
+        settings_json: ptr::null(),
+        locale: ptr::null(),
+        layouts_json: ptr::null(),
+        dashas_json: ptr::null(),
+        profiles_json: profiles.as_ptr(),
+        ephemeris: 0,
+    };
+    let mut handle = ptr::null_mut();
+    let mut error = blank_error();
+    let asked = options(&ours);
+    // SAFETY: valid options and slots.
+    let status = unsafe {
+        ts_context_new(
+            &raw const asked,
+            ptr::null(),
+            ptr::null_mut(),
+            &raw mut handle,
+            &raw mut error,
+        )
+    };
+    assert_eq!(status, Status::Ok);
+    let ctx = Ctx { handle };
+
+    let document = CString::new(
+        r#"{"schema": 1, "id": "house.son", "version": 2, "extends": "house", "mark": "VERIFIED"}"#,
+    )
+    .unwrap();
+    let mut out = TsString::empty();
+    // SAFETY: a live handle, a NUL-terminated document and a valid slot.
+    let checked = unsafe { ts_context_check_profile(ctx.handle, document.as_ptr(), &raw mut out) };
+    assert_eq!(checked, Status::Ok);
+    let checked: serde_json::Value = serde_json::from_str(&owned(out)).unwrap();
+    assert_eq!(
+        (&checked["id"], &checked["version"]),
+        (&"house.son".into(), &2.into())
+    );
+
+    let unknown = CString::new(
+        r#"{"schema": 1, "id": "other", "version": 1, "extends": "nowhere", "mark": "VERIFIED"}"#,
+    )
+    .unwrap();
+    let mut out = TsString::empty();
+    // SAFETY: as above.
+    let refused = unsafe { ts_context_check_profile(ctx.handle, unknown.as_ptr(), &raw mut out) };
+    assert_ne!(refused, Status::Ok);
+    let (_, _, field, _, _) = ctx.last_error();
+    assert!(field.is_some_and(|f| f.starts_with("profile")));
+
+    let broken = CString::new(r#"[{"schema": 1, "id": "house"}]"#).unwrap();
+    let asked = options(&broken);
+    let mut handle = ptr::null_mut();
+    let mut error = blank_error();
+    // SAFETY: as above.
+    let status = unsafe {
+        ts_context_new(
+            &raw const asked,
+            ptr::null(),
+            ptr::null_mut(),
+            &raw mut handle,
+            &raw mut error,
+        )
+    };
+    assert_ne!(status, Status::Ok);
+    let (_, _, field, _, _) = read_record(&error);
+    assert!(
+        field
+            .as_deref()
+            .is_some_and(|f| f.starts_with("options.profiles_json")),
+        "{field:?}"
+    );
+    // SAFETY: the record the call wrote.
+    unsafe { ts_error_free(&raw mut error) };
 }
 
 #[test]
