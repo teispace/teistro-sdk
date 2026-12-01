@@ -139,10 +139,18 @@ fn a_consumer_profile_is_named_explained_locked_and_checked() {
         (&knob["layer"], &knob["profile"]),
         (&json!("CONSUMER"), &json!("house"))
     );
-    let stamped = explained["structuredContent"]["provenance"]["applied_conventions"]
+    // An answer sealed under the profile names the document it was read
+    // under; the explanation itself is not sealed.
+    let sealed = call(
+        &mut server,
+        "almanac.limbAngles",
+        &json!({"request": {"instants": [2_461_345.25], "latitudeDeg": 27.7, "longitudeDeg": 85.3}, "detail": "full", "profile": "house"}),
+    );
+    assert_eq!(sealed["isError"], false, "{sealed}");
+    let stamped = sealed["structuredContent"]["provenance"]["applied_conventions"]
         .as_array()
         .map(|all| all.iter().any(|c| c["knob"] == "profile.document"));
-    assert_eq!(stamped, Some(true), "{explained}");
+    assert_eq!(stamped, Some(true), "{sealed}");
 
     let moved = call(
         &mut server,
