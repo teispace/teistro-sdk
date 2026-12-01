@@ -15,9 +15,12 @@ use teistro_core::error::Error;
 use teistro_idl::blob::{ColumnData, Writer};
 use teistro_port_ephemeris::{DecodedRequest, PositionRequestC, ProviderError};
 
+use core::ffi::c_char;
+
 use crate::blob::TsBlob;
 use crate::context::TsContext;
 use crate::schemas;
+use crate::string::TsString;
 use crate::support::{with_context, write_plain};
 
 /// Positions over a grid of instants and bodies in the requested frame:
@@ -105,6 +108,71 @@ pub unsafe extern "C" fn ts_positions(
         let encoded = encode(&decoded, &completed, &provenance)?;
         // SAFETY: the entry point's contract.
         unsafe { write_plain(out_blob, "out_blob", TsBlob::from_vec(encoded)) }
+    })
+}
+
+/// Positions in any frame as JSON (SR-111 step 4,
+/// `03-design/frame-knobs.md` §4): the record twin of [`ts_positions`]
+/// for a caller that speaks JSON, answered with `{value, provenance}` as
+/// canonical JSON, `value` the completed columns and the steps applied.
+///
+/// `request_json` is `{"instants", "scale", "bodies", "frame",
+/// "latitudeDeg", "longitudeDeg", "altitudeM", "speeds"}`: Julian days on
+/// `scale` (`UT1` when left out, or `TT`), body keys each named once, the
+/// frame's `centre`, `equinox`, `coordinates`, `zodiac` and `corrections`
+/// (each the profile's when left out, the zodiac tropical), the place a
+/// topocentric centre reads, and whether speeds are wanted (yes when left
+/// out). A record it cannot read is `INVALID_ARG`, named under
+/// `positions`; a context without an ephemeris is `CAPABILITY`.
+///
+/// ```
+/// # #[cfg(feature = "builtin-ephemeris")] {
+/// # use teistro_ffi::context::{OptionTexts, TsContext};
+/// #
+/// # let ctx = TsContext::build(&OptionTexts::default(), teistro::Ephemeris::Builtin)?;
+/// # fn owned(mut out: teistro_ffi::string::TsString) -> String {
+/// #     // SAFETY: the library wrote `len` bytes of UTF-8 at `data`.
+/// #     let text = String::from_utf8_lossy(unsafe { core::slice::from_raw_parts(out.data, out.len) }).into_owned();
+/// #     // SAFETY: a descriptor the library wrote, freed once.
+/// #     unsafe { teistro_ffi::string::ts_string_free(&raw mut out) };
+/// #     text
+/// # }
+/// use teistro_core::Status;
+/// use teistro_ffi::positions::ts_frame_positions;
+/// use teistro_ffi::string::TsString;
+///
+/// // The Sun at J2000.0 in right ascension, on the mean equator of J2000.
+/// let request = c"{\"instants\": [2451545.0], \"scale\": \"TT\", \"bodies\": [\"SUN\"], \"frame\": {\"equinox\": \"J2000\", \"coordinates\": \"EQUATORIAL\"}}";
+/// let mut out = TsString::empty();
+/// // SAFETY: a live context, a NUL-terminated request and a writable slot.
+/// let status = unsafe { ts_frame_positions(&raw const ctx, request.as_ptr(), &raw mut out) };
+/// assert_eq!(status, Status::Ok);
+/// let answer: serde_json::Value = serde_json::from_str(&owned(out))?;
+/// let ra = answer["value"]["columns"]["lon"][0].as_f64().ok_or("a right ascension")?;
+/// assert!((281.0..282.0).contains(&ra), "{ra}");
+/// # }
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+///
+/// # Safety
+///
+/// `context` must be a live handle; `request_json` NUL-terminated;
+/// `out_json` valid for a write.
+#[cfg_attr(not(test), unsafe(no_mangle))]
+pub unsafe extern "C" fn ts_frame_positions(
+    context: *const TsContext,
+    request_json: *const c_char,
+    out_json: *mut TsString,
+) -> Status {
+    with_context(context, |ctx| {
+        // SAFETY: the entry point's contract.
+        let asked = teistro::PositionsRequest::from_json(unsafe {
+            crate::support::text(request_json, "request_json")
+        }?)?;
+        let answer = ctx.sdk().frame().positions(&asked)?;
+        let json = TsString::from_string(canonical_json(&answer));
+        // SAFETY: the entry point's contract.
+        unsafe { write_plain(out_json, "out_json", json) }
     })
 }
 

@@ -1799,9 +1799,10 @@ fn sky_pose_record() -> Record {
 }
 
 /// What reaches past the muhurta family (`03-design/panchanga-reach.md`):
-/// the panchanga's own longitudes at instants, and the season's
-/// blackouts over a range.
-fn reach_records() -> [Record; 2] {
+/// the panchanga's own longitudes at instants, the season's blackouts
+/// over a range, and positions in any frame (`03-design/frame-knobs.md`
+/// §4), the JSON twin of `ts_positions`.
+fn reach_records() -> [Record; 3] {
     [
         Record {
             name: "almanac.limbAngles",
@@ -1828,6 +1829,19 @@ fn reach_records() -> [Record; 2] {
             compares: None,
             brief: Brief::Whole,
             schemas: schemas!(crate::blackouts_request::BlackoutsAsked => Vec<crate::Blackout>),
+        },
+        Record {
+            name: "frame.positions",
+            boundary: "ts_frame_positions",
+            title: "Positions of bodies at instants in any frame: geocentric, topocentric, heliocentric or barycentric; of date or J2000; ecliptic or equatorial; tropical or sidereal; apparent, true or between",
+            reads: None,
+            run: |context, json| {
+                let asked = crate::PositionsRequest::from_json(json)?;
+                Answered::sealed(context.frame().positions(&asked)?)
+            },
+            compares: None,
+            brief: Brief::Whole,
+            schemas: schemas!(crate::positions_request::PositionsAsked => crate::Completed),
         },
     ]
 }

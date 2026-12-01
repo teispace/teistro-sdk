@@ -1390,6 +1390,14 @@
     }
   },
   {
+    "record": "frame.positions",
+    "request": {
+      "instants": [2461345.25, 2461345.5],
+      "bodies": ["VENUS", "MARS", "JUPITER"],
+      "frame": {"centre": "HELIOCENTRIC", "equinox": "J2000"}
+    }
+  },
+  {
     "record": "almanac.blackouts",
     "request": {
       "first": {
