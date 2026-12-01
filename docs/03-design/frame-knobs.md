@@ -104,13 +104,21 @@ one (memory: a one-sided branch has a twin).
 
 ### 3.3 The built-in
 
-- `HELIOCENTRIC` natively: it holds VSOP87A heliocentric vectors. The
-  Earth becomes a body (`Body::Earth`), the geocentric Sun + 180° to the
-  last bit, and replaces the Sun in a heliocentric chart.
+- `HELIOCENTRIC` by the completion, for every provider: a geometric
+  place less the geometric geocentric Sun, in whatever frame the columns
+  hold (SR-111b). Apparent heliocentric places are refused: light time,
+  aberration and deflection are about the light reaching the Earth. The
+  Sun and the lunar points have no heliocentric place. The Earth as a body
+  (Swiss's `SE_EARTH`, 14) is open: `rules` indexes placements by
+  `Body::ALL` and reads each as a graha, so a fifteenth body is its own
+  change.
 - `BARYCENTRIC` refused by capability: VSOP87E would cost wasm size for a
   centre no reading uses (memory: measure what ships).
-- `J2000` natively; the of-date-to-J2000 completion step is the inverse
-  rotation of the existing precession step.
+- `J2000`: geometric J2000 is the built-in's own frame; a corrected or
+  topocentric J2000 request goes by the mean equinox of date and comes
+  back by the inverse rotation, since the corrections' Earth and the
+  station are of date (SR-111b). True-of-date columns are refused J2000:
+  the precession alone would leave the nutation in.
 - `EQUATORIAL` already completes.
 
 ### 3.4 The hash
@@ -124,8 +132,12 @@ profile but the root sets them (the `calendars.hijri_*` precedent).
 ## 4. Mean planets (C2434, C2435)
 
 A modern madhyama graha is the planet's **mean longitude** on the mean
-ecliptic and equinox of date, Simon et al. 1994 (A&A 282, 663), Table 6:
-a polynomial in time, no equation of centre, no perturbation.
+equinox of date: Simon et al. 1994 (A&A 282, 663) as the IERS Conventions
+2003 (ch. 5, the planetary arguments of the nutation) state it, the
+J2000 mean longitude `L` linear in time plus the general precession
+`p_A` (`eraFame03` to `eraFane03`, `eraFapa03`; the SDK ports
+`fave03`, `fae03` and `fapa03` already). No equation of centre, no
+perturbation.
 
 - The Sun is the Earth's mean longitude + 180°.
 - The Moon is the Delaunay `L = F + Ω` (IERS Conventions 2010, Simon's
@@ -137,9 +149,10 @@ a polynomial in time, no equation of centre, no perturbation.
 - The nodes keep `frame.node`; `planets-mean-node` warns when `MEAN`
   planets meet `TRUE` nodes.
 
-There is no DE440 or Swiss counterpart. The acceptance check is Simon's
-own printed values at J2000 and at ±10 centuries, recorded in C2434.
-Teimeris gains `tm_mean_longitude` with the same polynomial, and the kit
+There is no DE440 or Swiss counterpart. The acceptance check is ERFA's
+own test values at 0.8 centuries for each argument (to 1e-12 rad), and
+the mean Sun against the true one within the equation of centre's 1.92°.
+Teimeris gains `tm_mean_longitude` with the same arguments, and the kit
 holds the two to 1e-9°.
 
 ## 5. Order
