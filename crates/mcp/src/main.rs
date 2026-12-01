@@ -23,7 +23,7 @@ usage: teistro-mcp [--ephemeris NAME] [--plugin PATH [--plugin-config JSON]]
                    [--max-days N] [--max-years N] [--task-after MS]
                    [--pack PATH]... [--zones PATH] [--geo PATH]
                    [--layouts PATH]...
-                   [--dashas PATH]...
+                   [--dashas PATH]... [--profiles PATH]...
                    [--http ADDRESS [--http-workers N] [--http-rate N]
                                    [--allow-origin ORIGIN]...]
 
@@ -51,6 +51,10 @@ usage: teistro-mcp [--ephemeris NAME] [--plugin PATH [--plugin-config JSON]]
   --dashas PATH          a JSON array of dasha system definitions of the
                          operator's own, each computed when a request names
                          its key; checked at start; repeatable
+  --profiles PATH        a JSON array of consumer profiles of the operator's own,
+                         each a call's `profile` may name; all the files'
+                         profiles are checked together at start, so one may
+                         extend another's; repeatable
   --schemas DETAIL       how much schema the tool list states: lean (the
                          default; the records a request carries by name are
                          answered by `schema.describe`, and no answer schema
@@ -115,6 +119,9 @@ struct Added {
     geo: Option<Arc<teistro::GeoTable>>,
     layouts: Vec<(String, Vec<teistro::Layout>)>,
     dashas: Vec<(String, Vec<teistro::DashaDefinition>)>,
+    /// Every file's documents, read as JSON and checked together once all
+    /// are read.
+    profiles: Vec<(String, Vec<serde_json::Value>)>,
 }
 
 impl Added {
@@ -137,6 +144,11 @@ impl Added {
         if option == "--geo" {
             let table = teistro::GeoTable::from_json(&text).map_err(|e| why(&e))?;
             self.geo = Some(Arc::new(table));
+            return Ok(());
+        }
+        if option == "--profiles" {
+            let read: Vec<serde_json::Value> = serde_json::from_str(&text).map_err(|e| why(&e))?;
+            self.profiles.push((path, read));
             return Ok(());
         }
         if option == "--layouts" {
@@ -355,6 +367,27 @@ fn server(options: &Options) -> Result<Server, teistro::Error> {
                 .map_err(from("--layouts", path))?;
         }
     }
+    if !options.added.profiles.is_empty() {
+        let paths: Vec<&str> = options
+            .added
+            .profiles
+            .iter()
+            .map(|(path, _)| path.as_str())
+            .collect();
+        let every: Vec<&serde_json::Value> = options
+            .added
+            .profiles
+            .iter()
+            .flat_map(|(_, read)| read)
+            .collect();
+        let profiles = teistro::settings::ConsumerProfiles::from_json(
+            &serde_json::to_string(&every).unwrap_or_default(),
+        )
+        .map_err(from("--profiles", &paths.join(", ")))?;
+        server = server
+            .with_profiles(profiles)
+            .map_err(from("--profiles", &paths.join(", ")))?;
+    }
     for (path, dashas) in &options.added.dashas {
         for definition in dashas {
             server = server
@@ -433,7 +466,7 @@ fn options(mut args: impl Iterator<Item = String>) -> Result<Option<Options>, St
                         .ok_or_else(|| format!("`--http-workers` takes a count, not `{count}`"))?,
                 );
             }
-            "--pack" | "--zones" | "--geo" | "--layouts" | "--dashas" => {
+            "--pack" | "--zones" | "--geo" | "--layouts" | "--dashas" | "--profiles" => {
                 added.read(&arg, args.next())?;
             }
             "--http-rate" => rate = Some(bound::<u32>(&arg, args.next())?),

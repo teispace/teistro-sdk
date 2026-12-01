@@ -198,6 +198,51 @@ calendar wants `nepali-committee`, and no alias changes that. `PROFILE_ALIASES` 
 `core/src/settings/profiles.rs` holds the list; `SHIPPED_PROFILES` lists ids only, so an alias is
 not a profile and adds no row here. `settings.describe` lists each profile's aliases.
 
+**Consumer profiles** (SR-109, C2432, C2433). A consumer ships its own
+profile as a document rather than as code, and a context built with it
+names it by id as it names a shipped one:
+
+```json
+{"schema": 1, "id": "house.daily", "version": 3, "extends": "nepali-drik",
+ "mark": "VERIFIED",
+ "patch": {"frame": {"node": "TRUE"}},
+ "citations": {"frame.node": {"text": "our editors", "reference": "style guide §2"}},
+ "locks": ["frame"]}
+```
+
+- **The id** is the consumer's own: lower-case letters, digits, `.` and
+  `-`, a letter or digit first, at most 64 bytes, and no shipped
+  profile's id or alias, so a consumer profile never shadows one (C2433).
+- **`extends`** names a shipped profile, by id or alias, or another
+  consumer profile given with it. A chain stands on at most three
+  consumer profiles (`MOST_CONSUMER_LEVELS`); a fourth, a cycle and a
+  base that is neither are refused at `profiles[i].extends`.
+- **Resolution** lays root, the shipped base's own chain, each consumer
+  profile from the outermost in (the `CONSUMER` layer, its citations as
+  each knob's source), the context's patch, then a request's, and
+  validates once with the coherence rules every profile passes.
+- **Locks** name groups (`frame`) or knobs (`day.sunrise`) no later
+  layer may change: a consumer profile over it, the context's patch, a
+  request's patch, or a whole snapshot handed back (`with_settings`). The
+  refusal is `INVALID_ARG` at the knob (`settings.frame.node`) naming
+  the profile that locked it. A patch that writes a locked knob's own
+  value moves nothing and is laid, so a client that round-trips every
+  knob is not refused (C2432).
+- **Hashes.** The settings hash stays the hash of the resolved values:
+  a consumer profile and the shipped profile with the same patch hash
+  alike. The document's own hash, the SHA-256 of its canonical JSON, is
+  stamped beside it in every answer's provenance as the convention
+  `profile.document`, `<id>@<version> sha256:<hash>`, so a stored answer
+  says which document it was computed under.
+- **Checking.** `Context::check_profile` (`ts_context_check_profile`)
+  checks one document over a context's profiles without building, and
+  answers its hash, its canonical text and the settings hash it resolves
+  to. A document with the id of one of the context's replaces it, so a
+  new version is checked against the rest.
+
+An uncited knob is the consumer's own choice, as a patch's is: explain
+shows its citation as null.
+
 Spike 1's thirteen fixture profiles are patches over
 `conformance-baseline`, checked in beside the fixtures, and the harness
 asserts that each resolves to the settings hash the fixture carries.
@@ -267,12 +312,12 @@ every knob.
 |---|---|
 | `ROOT` | `root()`, cited knob by knob (`ROOT_SOURCES`, one entry per knob) |
 | `PROFILE` | the shipped profile, or the base it extends; `profile` names which |
+| `CONSUMER` | a consumer profile (§3.2), or one it extends; `profile` names which and `citation` is its own |
 | `CONTEXT` | the patch the context was built with (`options.settings`; an MCP call's `settings`) |
 | `REQUEST` | a per-call patch laid over a context (`withSettings`, `ts_context_derive`) |
 | `DOCUMENT` | settings read whole, from a snapshot or a recorded document |
 
-A consumer profile (SR-109) will be a layer between `PROFILE` and
-`CONTEXT` when it lands. The MCP server resolves a call's scope as a
+The MCP server resolves a call's scope as a
 build resolves it, the profile and then the patch, so an MCP call's
 `settings` is the `CONTEXT` layer and an explanation through a tool is
 the one a context built with the same profile and patch gives.
@@ -388,7 +433,10 @@ bindings' typed builders serialise to it. A null profile selects
 `DEFAULT_PROFILE` (`parashari-classical`), which `ts_default_profile`
 names. Bindings expose the resolved value as a readonly typed object and
 the patch builder; a request takes an optional patch, never a profile
-id, so the context's profile is the one source of defaults.
+id, so the context's profile is the one source of defaults. A consumer's
+own profiles travel as a JSON array in `options.profiles_json`
+(`ContextBuilder::profiles_json`), and `options.profile` then names one
+(§3.2).
 
 ### Per call
 
@@ -426,7 +474,11 @@ ago (`mcp-server.md`).
 
 ## 6. Errors and degenerate states
 
-Unknown profile: `UNSUPPORTED` with the shipped ids. A knob value that
+Unknown profile: `UNSUPPORTED` with the shipped ids. A consumer
+profile's document refused: `INVALID_ARG` at its field under
+`profiles[i]` (`options.profiles_json[i]` at the C boundary,
+`profile` for `check_profile`). A knob a lock holds moved:
+`INVALID_ARG` at the knob under `settings`. A knob value that
 is not a catalogue member: `UNSUPPORTED` with the key. A registered but
 unsourced variant: `UNSUPPORTED (UNSOURCED)`. Coherence errors:
 `INVALID_ARG` with the rule id and the fields. A settings document from

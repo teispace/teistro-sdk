@@ -105,3 +105,70 @@ fn a_diff_names_the_scope_it_is_compared_with() {
         "{refused}"
     );
 }
+
+/// The operator's consumer profiles (SR-109): a call names one by id,
+/// explains it under the `CONSUMER` layer, its locks hold a call's
+/// patch, `settings.describe` lists them with their hashes and
+/// `settings.checkProfile` checks a document over them.
+#[test]
+fn a_consumer_profile_is_named_explained_locked_and_checked() {
+    let ours = teistro::settings::ConsumerProfiles::from_json(
+        r#"[{"schema": 1, "id": "house", "version": 2, "extends": "nepali-drik", "mark": "VERIFIED",
+             "patch": {"frame": {"node": "TRUE"}}, "locks": ["frame.node"]}]"#,
+    )
+    .unwrap();
+    let hash = ours.get("house").unwrap().hash().to_string();
+    let mut server = Server::new(Engine::Builtin).with_profiles(ours).unwrap();
+
+    let described = call(&mut server, "settings.describe", &json!({}));
+    let listed = &described["structuredContent"]["consumerProfiles"][0];
+    assert_eq!(
+        (&listed["id"], &listed["version"]),
+        (&json!("house"), &json!(2))
+    );
+    assert_eq!(listed["hash"], hash);
+
+    let explained = call(
+        &mut server,
+        "settings.explain",
+        &json!({"request": {"knobs": ["frame.node"]}, "profile": "house"}),
+    );
+    assert_eq!(explained["isError"], false, "{explained}");
+    let knob = &explained["structuredContent"]["value"]["knobs"][0];
+    assert_eq!(
+        (&knob["layer"], &knob["profile"]),
+        (&json!("CONSUMER"), &json!("house"))
+    );
+    let stamped = explained["structuredContent"]["provenance"]["applied_conventions"]
+        .as_array()
+        .map(|all| all.iter().any(|c| c["knob"] == "profile.document"));
+    assert_eq!(stamped, Some(true), "{explained}");
+
+    let moved = call(
+        &mut server,
+        "settings.explain",
+        &json!({"request": {}, "profile": "house", "settings": {"frame": {"node": "MEAN"}}}),
+    );
+    assert_eq!(moved["isError"], true);
+    assert_eq!(moved["structuredContent"]["field"], "settings.frame.node");
+
+    let checked = call(
+        &mut server,
+        "settings.checkProfile",
+        &json!({"profile": {"schema": 1, "id": "house.daily", "version": 1, "extends": "house",
+                            "mark": "VERIFIED"}}),
+    );
+    assert_eq!(checked["isError"], false, "{checked}");
+    assert_eq!(checked["structuredContent"]["id"], "house.daily");
+    let breaks = call(
+        &mut server,
+        "settings.checkProfile",
+        &json!({"profile": {"schema": 1, "id": "house.daily", "version": 1, "extends": "house",
+                            "mark": "VERIFIED", "patch": {"frame": {"node": "MEAN"}}}}),
+    );
+    assert_eq!(breaks["isError"], true);
+    assert_eq!(
+        breaks["structuredContent"]["field"],
+        "profile.patch.frame.node"
+    );
+}
