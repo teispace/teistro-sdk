@@ -171,6 +171,24 @@ pub struct Knob {
 }
 
 impl Knob {
+    /// The ids of the coherence rules naming this knob, in table order.
+    ///
+    /// ```
+    /// use teistro_core::settings::Settings;
+    ///
+    /// let centre = Settings::knobs().into_iter().find(|knob| knob.path() == "frame.centre").unwrap();
+    /// assert_eq!(centre.incompatible(), ["siddhanta-topocentric"]);
+    /// ```
+    #[must_use]
+    pub fn incompatible(&self) -> Vec<String> {
+        let path = self.path();
+        super::COHERENCE_RULES
+            .iter()
+            .filter(|rule| rule.knobs.contains(&path.as_str()))
+            .map(|rule| rule.id.to_owned())
+            .collect()
+    }
+
     /// `group.knob`, as a refusal and a citation name it.
     #[must_use]
     pub fn path(&self) -> String {
@@ -470,6 +488,70 @@ pub struct KnobExplained {
     /// What it changes, in one line: the `sdk.settings.effect.<group>.<knob>`
     /// message in the context's locale.
     pub effect: String,
+    /// Where a settings screen shows it (SR-117).
+    pub tier: KnobTier,
+    /// What values it takes (SR-117).
+    pub values: KnobValues,
+    /// The coherence rules it takes part in, by id: the combinations
+    /// the settings refuse or warn of (`COHERENCE_RULES`, SR-117).
+    pub incompatible: Vec<String>,
+}
+
+/// What values a knob takes, as a record writes [`KnobShape`].
+///
+/// ```
+/// use teistro_core::settings::{KnobShape, KnobValues};
+///
+/// let values = KnobValues::from(KnobShape::Closed { keys: &["TROPICAL", "SIDEREAL"] });
+/// assert_eq!(serde_json::to_value(&values).unwrap(), serde_json::json!({"kind": "CLOSED", "keys": ["TROPICAL", "SIDEREAL"]}));
+/// ```
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(tag = "kind", rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum KnobValues {
+    /// One of these keys.
+    Closed {
+        /// The keys, in declaration order.
+        keys: Vec<String>,
+    },
+    /// One member of a catalogue kind.
+    Catalogue {
+        /// The kind's name (`house_system`).
+        catalogue: String,
+    },
+    /// A set of members of a catalogue kind.
+    Set {
+        /// The kind's name (`era`).
+        catalogue: String,
+    },
+    /// A map, as the patch schema gives it.
+    Map,
+    /// A value with fields, as the patch schema gives it.
+    Structured,
+    /// A number.
+    Number,
+    /// A free text.
+    Text,
+}
+
+impl From<KnobShape> for KnobValues {
+    fn from(shape: KnobShape) -> KnobValues {
+        match shape {
+            KnobShape::Closed { keys } => KnobValues::Closed {
+                keys: keys.iter().map(|key| (*key).to_owned()).collect(),
+            },
+            KnobShape::Catalogue { kind } => KnobValues::Catalogue {
+                catalogue: kind.name().to_owned(),
+            },
+            KnobShape::Set { kind } => KnobValues::Set {
+                catalogue: kind.name().to_owned(),
+            },
+            KnobShape::Map => KnobValues::Map,
+            KnobShape::Structured => KnobValues::Structured,
+            KnobShape::Number => KnobValues::Number,
+            KnobShape::Text => KnobValues::Text,
+        }
+    }
 }
 
 /// Every knob asked of a resolved value, each with the layer that set it,
@@ -575,6 +657,9 @@ impl Resolved {
                     citation: origin.source.map(KnobSource::from),
                     moves: knob.moves,
                     effect: effect(&knob.effect_key()),
+                    tier: knob.tier,
+                    values: knob.shape.into(),
+                    incompatible: knob.incompatible(),
                 })
             })
             .collect::<Result<Vec<_>, Error>>()?;
