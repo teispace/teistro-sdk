@@ -36,6 +36,21 @@ fn commit(root: &Path) -> Option<(String, bool)> {
     Some((head, dirty))
 }
 
+/// `TS_ABI_VERSION` as `src/lib.rs` declares it, read from the source so
+/// the build's identity cannot keep a number the constant has left (rc.13
+/// raised the constant to 4 while this script still wrote 3).
+fn abi_version() -> u32 {
+    let lib = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/lib.rs");
+    println!("cargo:rerun-if-changed={}", lib.display());
+    let source = std::fs::read_to_string(&lib).unwrap_or_else(|e| panic!("{}: {e}", lib.display()));
+    source
+        .lines()
+        .find_map(|line| line.strip_prefix("pub const TS_ABI_VERSION: u32 = "))
+        .and_then(|rest| rest.strip_suffix(';'))
+        .and_then(|number| number.parse().ok())
+        .unwrap_or_else(|| panic!("{}: no `pub const TS_ABI_VERSION: u32 = N;`", lib.display()))
+}
+
 /// The build's identity as the JSON `ts_build_info` hands out. Written
 /// here rather than assembled at run time, so it costs nothing and cannot
 /// disagree with the library it is compiled into.
@@ -63,8 +78,7 @@ fn build_info(out: &Path, identity: Option<(String, bool)>) {
     let json = format!(
         "{{\"sdk\":\"{sdk}\",\"abi\":{abi},\"catalogue\":{catalogue},\"commit\":\"{commit}\",\"dirty\":{dirty},\"profile\":\"{profile}\",\"target\":\"{target}\",\"debug_assertions\":{debug},\"optimised\":{optimised},\"sanitizer\":\"{sanitizer}\",\"rustc\":\"{rustc}\"}}",
         sdk = std::env::var("CARGO_PKG_VERSION").unwrap_or_else(|_| String::from("0.0.0")),
-        // `TS_ABI_VERSION` in `src/lib.rs`, which `the_build_describes_itself` holds this to.
-        abi = 3,
+        abi = abi_version(),
         catalogue = 1,
     );
     let path = out.join("buildinfo.json");
