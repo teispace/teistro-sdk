@@ -47,16 +47,29 @@ fn place() -> Place {
 }
 
 fn resolved() -> Resolved {
+    resolved_with(&SettingsPatch::default())
+}
+
+fn resolved_with(patch: &SettingsPatch) -> Resolved {
     Profile::shipped(teistro_core::settings::DEFAULT_PROFILE)
         .unwrap_or_else(|| panic!("the default profile"))
-        .resolve(&SettingsPatch::default())
+        .resolve(patch)
         .unwrap_or_else(|e| panic!("{e}"))
 }
 
 /// Founds a chart at an instant, with everything the founder needs.
 fn found(instant: f64) -> ChartFoundation {
+    found_with(instant, &SettingsPatch::default()).unwrap_or_else(|e| panic!("{e}"))
+}
+
+/// Founds a chart at an instant under the default profile moved by
+/// `patch`, or the founder's refusal.
+fn found_with(
+    instant: f64,
+    patch: &SettingsPatch,
+) -> Result<ChartFoundation, teistro_core::error::Error> {
     let provider = TestProvider;
-    let resolved = resolved();
+    let resolved = resolved_with(patch);
     let model = DrikSun::new(
         &provider,
         Ayanamsha::Lahiri,
@@ -80,8 +93,7 @@ fn found(instant: f64) -> ChartFoundation {
             &place(),
             ChartKind::Natal,
         )
-        .unwrap_or_else(|e| panic!("{e}"))
-        .value
+        .map(|found| found.value)
 }
 
 /// A spread of instants across a day and across the centuries, so the
@@ -524,4 +536,65 @@ fn every_shipped_profile_founds_a_chart_from_a_place() {
         made >= 3 && from_a_place >= 2,
         "{made} profiles founded, {from_a_place} of them from a place"
     );
+}
+
+/// Under `frame.planets: MEAN` and the drik siddhanta every planet takes
+/// its mean longitude on the ecliptic (`03-design/frame-knobs.md` §3.4):
+/// Mercury and Venus the mean Sun's (C2434), every latitude zero, every
+/// speed the mean motion. The nodes keep `frame.node`.
+#[test]
+fn mean_planets_stand_at_their_mean_places() {
+    let mean = SettingsPatch::from_json(r#"{"frame": {"planets": "MEAN"}}"#).unwrap();
+    for instant in INSTANTS {
+        let (chart, truly) = (found_with(instant, &mean).unwrap(), found(instant));
+        let at = |chart: &ChartFoundation, graha| {
+            *chart.grahas.iter().find(|g| g.graha == graha).unwrap()
+        };
+        let sun = at(&chart, Graha::Sun);
+        for graha in [
+            Graha::Sun,
+            Graha::Moon,
+            Graha::Mars,
+            Graha::Mercury,
+            Graha::Jupiter,
+            Graha::Venus,
+            Graha::Saturn,
+        ] {
+            let place = at(&chart, graha);
+            assert_eq!(place.latitude_deg, 0.0, "{graha:?} at {instant}");
+            assert_eq!(
+                place.distance_au,
+                at(&truly, graha).distance_au,
+                "{graha:?} keeps its true distance"
+            );
+        }
+        for inner in [Graha::Mercury, Graha::Venus] {
+            let place = at(&chart, inner);
+            assert_eq!(
+                (place.tropical_deg, place.speed_deg_per_day),
+                (sun.tropical_deg, sun.speed_deg_per_day),
+                "{inner:?} at {instant}"
+            );
+        }
+        assert!(
+            (sun.speed_deg_per_day - 0.985_6).abs() < 1e-3,
+            "the mean Sun's motion"
+        );
+        assert_eq!(
+            at(&chart, Graha::Rahu),
+            at(&truly, Graha::Rahu),
+            "the node keeps frame.node"
+        );
+    }
+}
+
+/// Under a classical siddhanta the mean places are the text's own, and a
+/// provider that does not give them is refused at the knob that asked.
+#[test]
+fn a_texts_mean_planets_are_refused_by_a_provider_without_them() {
+    let patch = SettingsPatch::from_json(r#"{"frame": {"planets": "MEAN", "siddhanta": {"kind": "SURYA", "bija": {"kind": "NEPAL_COMMITTEE"}, "sunrise": "MODERN", "planets": {"kind": "TEXT"}}}}"#)
+        .unwrap();
+    let refused = found_with(INSTANTS[0], &patch).unwrap_err();
+    assert_eq!(refused.field(), Some("settings.frame.planets"), "{refused}");
+    assert!(refused.to_string().contains("madhyama"), "{refused}");
 }
