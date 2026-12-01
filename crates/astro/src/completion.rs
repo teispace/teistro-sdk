@@ -1595,7 +1595,7 @@ impl<'p, P: EphemerisProvider + ?Sized> Completion<'p, P> {
                 obliquity.nutation_lon_deg
             } else {
                 let (date1, date2) = tt.split();
-                iau::nut00b(date1, date2).dpsi.to_degrees()
+                iau::nutation(date1, date2).dpsi.to_degrees()
             };
             for (body_index, body) in request.bodies.iter().enumerate() {
                 let Some(cell) = columns.at(jd_index, body_index) else {

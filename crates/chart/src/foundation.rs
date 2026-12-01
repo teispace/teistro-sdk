@@ -2241,7 +2241,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
             let (tt, _) = tt_of(JulianDay::<Ut1>::literal(*jd), self.delta_t)?;
             let nutation_deg = if request.frame.corrections.nutation {
                 let (date1, date2) = tt.split();
-                teistro_astro::iau::nut00b(date1, date2).dpsi.to_degrees()
+                teistro_astro::iau::nutation(date1, date2).dpsi.to_degrees()
             } else {
                 0.0
             };

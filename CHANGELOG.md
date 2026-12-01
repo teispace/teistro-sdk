@@ -51,6 +51,12 @@ the previous release, not by nobody having looked.
   `coordinates`, `zodiac`, `corrections`), the rest the profile's
   (`sdk.frame().profile()`), completed and stamped as `ts_positions`
   answers.
+- **Nutation on a grid (SR-120).** The SDK's sky reads IAU 2000B through
+  `iau::nutation`: the series summed at 12-hour nodes, once a thread, and
+  a cubic Hermite between them on the series' own rates, within 0.01 mas
+  of the series from 1800 to 2400 (`03-design/nutation-grid.md`).
+  `nut00b` stays the exact ERFA port. **Numbers:** every apparent and
+  true-basis value moves by under 0.01 mas; no settings hash moves.
 - **Every value of a closed knob named, in four locales (SR-117).**
   `settings.explain` gives a closed knob's values as `choices`, each a
   `key` and its `label` in the context's locale (`MEAN`, "Mean node"),

@@ -1121,7 +1121,7 @@ fn check_ayanamsha_basis<P: EphemerisProvider + ?Sized>(
         let expected = if capabilities.astronomy == Astronomy::Classical {
             0.0
         } else {
-            teistro_astro::iau::nut00b(jd, 0.0).dpsi.to_degrees()
+            teistro_astro::iau::nutation(jd, 0.0).dpsi.to_degrees()
         };
         worst = worst.max(((nutated - mean - expected) * 3600.0).abs());
     }

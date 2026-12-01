@@ -469,7 +469,8 @@ pub fn nut00b_and_rate(date1: f64, date2: f64) -> (Nutation, f64) {
             return (nutation, rate);
         }
     }
-    let (nutation, rate) = nut00b_summed(date1, date2);
+    let (nutation, rates) = nut00b_summed(date1, date2);
+    let rate = rates.dpsi;
     KEPT.with_borrow_mut(|kept| {
         if let Some(entry) = kept.get_mut(slot) {
             *entry = Some((key.0, key.1, nutation, rate));
@@ -477,6 +478,122 @@ pub fn nut00b_and_rate(date1: f64, date2: f64) -> (Nutation, f64) {
     });
     (nutation, rate)
 }
+
+/// **The nutation the SDK's sky is read with**: IAU 2000B ([`nut00b()`])
+/// interpolated on a twelve-hour grid of the series' own values and rates
+/// (a cubic Hermite between the two nodes either side), within 0.01 mas of
+/// the series it is read from (SR-120, `03-design/nutation-grid.md`).
+///
+/// The series is 77 sines and cosines and the sky asks it at every
+/// instant a search tries; a node is summed once a thread and every
+/// instant between two nodes is a few multiplications. The bound is the
+/// Hermite remainder, h⁴/384 times the fourth derivative: the fortnightly
+/// term (0.23″ over 13.66 days) gives 0.002 mas at h = ½ day and every
+/// shorter term less, which the test sweep over 1800 to 2400 holds.
+///
+/// ```
+/// use teistro_astro::iau::{nut00b, nutation};
+///
+/// // ERFA's test date, MJD 53736: within 0.01 mas (4.85e-11 rad) of the series.
+/// let (grid, series) = (nutation(2_400_000.5, 53_736.0), nut00b(2_400_000.5, 53_736.0));
+/// assert!((grid.dpsi - series.dpsi).abs() < 4.85e-11 && (grid.deps - series.deps).abs() < 4.85e-11);
+/// // On a node it is the series' own sum.
+/// assert_eq!(nutation(2_451_545.0, 0.5), nut00b(2_451_545.0, 0.5));
+/// ```
+#[must_use]
+pub fn nutation(date1: f64, date2: f64) -> Nutation {
+    nutation_and_rate(date1, date2).0
+}
+
+/// [`nutation()`] and the rate of its nutation in longitude, radians a
+/// day: the interpolating cubic's own slope, within 2e-10 rad a day of the
+/// series' term-by-term derivative (two parts in ten thousand of the
+/// fortnightly term's rate).
+///
+/// ```
+/// use teistro_astro::iau::{nut00b_and_rate, nutation_and_rate};
+///
+/// let (date1, date2) = (2_451_545.0, 8_937.3);
+/// let ((grid, rate), (series, exact)) = (nutation_and_rate(date1, date2), nut00b_and_rate(date1, date2));
+/// assert!((grid.dpsi - series.dpsi).abs() < 4.85e-11);
+/// assert!((rate - exact).abs() < 2e-10, "{rate} against {exact}");
+/// ```
+#[must_use]
+pub fn nutation_and_rate(date1: f64, date2: f64) -> (Nutation, f64) {
+    // Days from J2000.0 in the grid's unit, and the node at or before.
+    let steps = ((date1 - DJ00) + date2) / NUTATION_STEP_DAYS;
+    let node = steps.floor();
+    let x = steps - node;
+    let (n0, r0) = nutation_node(node);
+    if x == 0.0 {
+        return (n0, r0.dpsi);
+    }
+    let (n1, r1) = nutation_node(node + 1.0);
+    let h = NUTATION_STEP_DAYS;
+    // The cubic Hermite basis on [0, 1] and its derivative.
+    let x2 = x * x;
+    let x3 = x2 * x;
+    let h00 = 2.0 * x3 - 3.0 * x2 + 1.0;
+    let h10 = x3 - 2.0 * x2 + x;
+    let h01 = -2.0 * x3 + 3.0 * x2;
+    let h11 = x3 - x2;
+    let d00 = 6.0 * x2 - 6.0 * x;
+    let d10 = 3.0 * x2 - 4.0 * x + 1.0;
+    let d01 = -d00;
+    let d11 = 3.0 * x2 - 2.0 * x;
+    let at = |y0: f64, m0: f64, y1: f64, m1: f64| h00 * y0 + h10 * h * m0 + h01 * y1 + h11 * h * m1;
+    let slope = (d00 * n0.dpsi + d10 * h * r0.dpsi + d01 * n1.dpsi + d11 * h * r1.dpsi) / h;
+    (
+        Nutation {
+            dpsi: at(n0.dpsi, r0.dpsi, n1.dpsi, r1.dpsi),
+            deps: at(n0.deps, r0.deps, n1.deps, r1.deps),
+        },
+        slope,
+    )
+}
+
+/// The grid's spacing, days.
+const NUTATION_STEP_DAYS: f64 = 0.5;
+
+/// The series and its rates at a grid node (a whole number of steps from
+/// J2000.0), summed once a thread: kept direct-mapped by the node, so a
+/// month's sweeps, which revisit the same sixty nodes thousands of times,
+/// sum each once.
+fn nutation_node(node: f64) -> (Nutation, Rates) {
+    type Kept = [Option<(u64, Nutation, Rates)>; NUTATION_NODES];
+    thread_local! {
+        static KEPT: core::cell::RefCell<Kept> =
+            const { core::cell::RefCell::new([None; NUTATION_NODES]) };
+    }
+    let key = node.to_bits();
+    // Consecutive nodes take consecutive slots, so a span of up to
+    // `NUTATION_NODES` nodes (256 days) is held whole.
+    #[allow(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "a whole number of steps, wrapped into the slots"
+    )]
+    let slot = node.rem_euclid(NUTATION_NODES_F64) as usize;
+    let kept = KEPT.with_borrow(|kept| kept.get(slot).copied().flatten());
+    if let Some((bits, nutation, rates)) = kept {
+        if bits == key {
+            return (nutation, rates);
+        }
+    }
+    let found = nut00b_summed(DJ00, node * NUTATION_STEP_DAYS);
+    KEPT.with_borrow_mut(|kept| {
+        if let Some(entry) = kept.get_mut(slot) {
+            *entry = Some((key, found.0, found.1));
+        }
+    });
+    found
+}
+
+/// How many grid nodes a thread keeps: 512 nodes, 256 days, about 24 KiB.
+const NUTATION_NODES: usize = 512;
+
+/// [`NUTATION_NODES`] as the node arithmetic reads it.
+const NUTATION_NODES_F64: f64 = 512.0;
 
 /// How many instants' nutations a thread keeps, direct-mapped by the
 /// instant's bits. A year's almanac reads the sky at thousands of
@@ -493,9 +610,9 @@ fn nutation_slot((one, two): (u64, u64)) -> usize {
     usize::try_from(mixed >> 54).unwrap_or(0)
 }
 
-/// [`nut00b()`]'s series, summed, and the rate of its nutation in
-/// longitude, radians a day.
-fn nut00b_summed(date1: f64, date2: f64) -> (Nutation, f64) {
+/// [`nut00b()`]'s series, summed, and the rates of its two nutations,
+/// radians a day, differentiated term by term.
+fn nut00b_summed(date1: f64, date2: f64) -> (Nutation, Rates) {
     // The fundamental arguments' rates, arcseconds a century.
     const EL_RATE: f64 = 1_717_915_923.217_8;
     const ELP_RATE: f64 = 129_596_581.048_1;
@@ -527,8 +644,9 @@ fn nut00b_summed(date1: f64, date2: f64) -> (Nutation, f64) {
     // Summation of luni-solar nutation series (smallest terms first).
     let mut dp = 0.0;
     let mut de = 0.0;
-    // The longitude's derivative, the same units a century.
-    let mut dp_rate = 0.0;
+    // The derivatives, the same units a century.
+    let mut lon_rate = 0.0;
+    let mut obl_rate = 0.0;
     for term in nut00b::TERMS.iter().rev() {
         // Argument and functions.
         let arg = math::rem(
@@ -549,7 +667,8 @@ fn nut00b_summed(date1: f64, date2: f64) -> (Nutation, f64) {
             + f64::from(term.nd) * D_RATE
             + f64::from(term.nom) * OM_RATE)
             * DAS2R;
-        dp_rate += term.pst * sarg + ((term.ps + term.pst * t) * carg - term.pc * sarg) * arg_rate;
+        lon_rate += term.pst * sarg + ((term.ps + term.pst * t) * carg - term.pc * sarg) * arg_rate;
+        obl_rate += term.ect * carg + (term.es * carg - (term.ec + term.ect * t) * sarg) * arg_rate;
     }
     // Convert from 0.1 microarcsec units to radians.
     let dpsils = dp * U2R;
@@ -560,8 +679,18 @@ fn nut00b_summed(date1: f64, date2: f64) -> (Nutation, f64) {
             dpsi: dpsils + DPPLAN,
             deps: depsls + DEPLAN,
         },
-        dp_rate * U2R / DJC,
+        Rates {
+            dpsi: lon_rate * U2R / DJC,
+            deps: obl_rate * U2R / DJC,
+        },
     )
+}
+
+/// The rates of a [`Nutation`], radians a day.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct Rates {
+    dpsi: f64,
+    deps: f64,
 }
 
 /// Mean anomaly of the Moon (IERS Conventions 2003), radians, at `t`
@@ -979,7 +1108,7 @@ pub fn gst00b(uta: f64, utb: f64) -> f64 {
 #[must_use]
 pub fn ee06b(date1: f64, date2: f64) -> f64 {
     let epsa = obl06(date1, date2);
-    let nutation = nut00b(date1, date2);
+    let nutation = nutation(date1, date2);
     ee00(date1, date2, epsa, nutation.dpsi)
 }
 
@@ -1086,6 +1215,41 @@ mod tests {
     )]
 
     use super::*;
+
+    /// The grid holds the series to 0.01 mas over the whole data range,
+    /// 1800 to 2400, at instants that fall anywhere between two nodes, and
+    /// its slope to the series' own derivative within 2e-10 rad a day
+    /// (SR-120).
+    #[test]
+    fn the_nutation_grid_holds_the_series_from_1800_to_2400() {
+        // 0.01 mas in radians.
+        let bound = 0.01 * DMAS2R;
+        let (mut worst_lon, mut worst_obl, mut worst_rate): (f64, f64, f64) = (0.0, 0.0, 0.0);
+        let first = 2_378_496.5;
+        let mut days = 0.0;
+        while first + days < 2_597_641.5 {
+            let (grid, rate) = nutation_and_rate(first, days);
+            let (series, rates) = nut00b_summed(first, days);
+            worst_lon = worst_lon.max((grid.dpsi - series.dpsi).abs());
+            worst_obl = worst_obl.max((grid.deps - series.deps).abs());
+            worst_rate = worst_rate.max((rate - rates.dpsi).abs());
+            // A step that walks across every fraction of a node.
+            days += 1.137_9;
+        }
+        assert!(
+            worst_lon < bound,
+            "longitude {:.3e} mas",
+            worst_lon / DMAS2R
+        );
+        assert!(
+            worst_obl < bound,
+            "obliquity {:.3e} mas",
+            worst_obl / DMAS2R
+        );
+        assert!(worst_rate < 2e-10, "rate {worst_rate:.3e} rad/day");
+        // And it is not the series itself: the grid is an interpolation.
+        assert!(worst_lon > 0.0);
+    }
 
     /// The reference program's check: `|value - expected| <= tolerance`.
     fn vvd(value: f64, expected: f64, tolerance: f64, name: &str) {

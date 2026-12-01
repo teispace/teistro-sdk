@@ -56,7 +56,7 @@ pub fn obliquity(tt: JulianDay<Tt>) -> Obliquity {
 pub(crate) fn obliquity_parts(tt: JulianDay<Tt>) -> (Obliquity, f64, f64) {
     let (date1, date2) = tt.split();
     let mean = iau::obl06(date1, date2);
-    let nutation = iau::nut00b(date1, date2);
+    let nutation = iau::nutation(date1, date2);
     let record = Obliquity {
         mean_deg: mean * RAD2DEG,
         true_deg: (mean + nutation.deps) * RAD2DEG,
@@ -308,6 +308,9 @@ pub struct EarthAt {
 pub fn earth_at(tt: JulianDay<Tt>) -> EarthAt {
     let (date1, date2) = tt.split();
     let state = iau::epv00::epv00(date1, date2);
+    // The series itself, not the grid: this state is fitted by its own
+    // Chebyshev segments ([`earth_at_fitted`]), which the grid's seams
+    // every twelve hours would cost their 1e-11.
     let nutation = iau::nut00b(date1, date2);
     let to_of_date = iau::vector::rxr(
         &iau::apparent::numat(iau::obl06(date1, date2), nutation.dpsi, nutation.deps),

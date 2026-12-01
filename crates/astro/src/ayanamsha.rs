@@ -47,7 +47,7 @@ use teistro_core::settings::AyanamshaChoice;
 
 use crate::delta_t::{DeltaTModel, delta_t};
 use crate::iau::vector::{Matrix3, c2s, ir, rx, rxp};
-use crate::iau::{DEG2RAD, DJ00, DJY, RAD2DEG, nut00b};
+use crate::iau::{DEG2RAD, DJ00, DJY, RAD2DEG, nutation};
 use crate::precession::{self, PrecessionModel};
 use crate::scale::tt_from_ut1;
 use crate::stars;
@@ -672,7 +672,7 @@ fn nutation_in_longitude_deg(basis: Basis, at: JulianDay<Tt>) -> f64 {
     match basis {
         Basis::True => {
             let (date1, date2) = at.split();
-            nut00b(date1, date2).dpsi * RAD2DEG
+            nutation(date1, date2).dpsi * RAD2DEG
         }
         // The mean value, and a basis core adds before this crate learns it.
         _ => 0.0,

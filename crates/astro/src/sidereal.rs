@@ -147,7 +147,7 @@ impl<'a, S: Longitudes + ?Sized> Sidereal<'a, S> {
         let mean_rate = (mean_at(step)? - mean_at(-step)?) / (2.0 * step);
         let rate = if self.basis == Basis::True {
             let (date1, date2) = tt.split();
-            mean_rate + crate::iau::nut00b_and_rate(date1, date2).1 * crate::iau::RAD2DEG
+            mean_rate + crate::iau::nutation_and_rate(date1, date2).1 * crate::iau::RAD2DEG
         } else {
             mean_rate
         };
