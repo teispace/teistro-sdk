@@ -7028,12 +7028,70 @@ final class MessagesSdkSettingsEffect {
   MessagesSdkSettingsEffectVargas get vargas => MessagesSdkSettingsEffectVargas(_r);
 }
 
+final class MessagesSdkSettingsReasonLimbAtSunrise {
+  const MessagesSdkSettingsReasonLimbAtSunrise(this._r);
+
+  final Renderer _r;
+
+  String label() => _r.render('sdk.settings.reason.limbAtSunrise.label');
+  String note() => _r.render('sdk.settings.reason.limbAtSunrise.note');
+}
+
+final class MessagesSdkSettingsReasonModel {
+  const MessagesSdkSettingsReasonModel(this._r);
+
+  final Renderer _r;
+
+  String label() => _r.render('sdk.settings.reason.model.label');
+  String note() => _r.render('sdk.settings.reason.model.note');
+}
+
+final class MessagesSdkSettingsReasonMonthDecision {
+  const MessagesSdkSettingsReasonMonthDecision(this._r);
+
+  final Renderer _r;
+
+  String label() => _r.render('sdk.settings.reason.monthDecision.label');
+  String note() => _r.render('sdk.settings.reason.monthDecision.note');
+}
+
+final class MessagesSdkSettingsReasonRule {
+  const MessagesSdkSettingsReasonRule(this._r);
+
+  final Renderer _r;
+
+  String label() => _r.render('sdk.settings.reason.rule.label');
+  String note() => _r.render('sdk.settings.reason.rule.note');
+}
+
+final class MessagesSdkSettingsReasonSunrise {
+  const MessagesSdkSettingsReasonSunrise(this._r);
+
+  final Renderer _r;
+
+  String label() => _r.render('sdk.settings.reason.sunrise.label');
+  String note() => _r.render('sdk.settings.reason.sunrise.note');
+}
+
+final class MessagesSdkSettingsReason {
+  const MessagesSdkSettingsReason(this._r);
+
+  final Renderer _r;
+
+  MessagesSdkSettingsReasonLimbAtSunrise get limbAtSunrise => MessagesSdkSettingsReasonLimbAtSunrise(_r);
+  MessagesSdkSettingsReasonModel get model => MessagesSdkSettingsReasonModel(_r);
+  MessagesSdkSettingsReasonMonthDecision get monthDecision => MessagesSdkSettingsReasonMonthDecision(_r);
+  MessagesSdkSettingsReasonRule get rule => MessagesSdkSettingsReasonRule(_r);
+  MessagesSdkSettingsReasonSunrise get sunrise => MessagesSdkSettingsReasonSunrise(_r);
+}
+
 final class MessagesSdkSettings {
   const MessagesSdkSettings(this._r);
 
   final Renderer _r;
 
   MessagesSdkSettingsEffect get effect => MessagesSdkSettingsEffect(_r);
+  MessagesSdkSettingsReason get reason => MessagesSdkSettingsReason(_r);
 }
 
 final class MessagesSdkVoiceFestival {

@@ -2878,6 +2878,28 @@ export function messages(r) {
             unattestedDn: () => r.render('sdk.settings.effect.vargas.unattestedDn'),
           },
         },
+        reason: {
+          limbAtSunrise: {
+            label: () => r.render('sdk.settings.reason.limbAtSunrise.label'),
+            note: () => r.render('sdk.settings.reason.limbAtSunrise.note'),
+          },
+          model: {
+            label: () => r.render('sdk.settings.reason.model.label'),
+            note: () => r.render('sdk.settings.reason.model.note'),
+          },
+          monthDecision: {
+            label: () => r.render('sdk.settings.reason.monthDecision.label'),
+            note: () => r.render('sdk.settings.reason.monthDecision.note'),
+          },
+          rule: {
+            label: () => r.render('sdk.settings.reason.rule.label'),
+            note: () => r.render('sdk.settings.reason.rule.note'),
+          },
+          sunrise: {
+            label: () => r.render('sdk.settings.reason.sunrise.label'),
+            note: () => r.render('sdk.settings.reason.sunrise.note'),
+          },
+        },
       },
       voice: {
         festival: {

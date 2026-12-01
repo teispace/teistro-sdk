@@ -122,9 +122,12 @@ pub use digest::{
     DIGEST_FORMAT_MINOR, DIGEST_MAX_DAYS, DIGEST_NO_NAME, DIGEST_NO_TIME, DIGEST_SCHEMA,
     DigestRequest, DigestSpan, digest_schema,
 };
+#[cfg(feature = "schema")]
+pub(crate) use disagreement::DisagreementAsked;
 pub use disagreement::{
-    DayDisagreement, DayDisagreements, DisagreementRequest, Disagreements, EkadashiDisagreement,
-    FestivalDisagreement, FestivalDisagreements, LimbChange, LimbDisagreement, ReckonedLimb,
+    DayDisagreement, DayDisagreements, DisagreementReason, DisagreementRequest, Disagreements,
+    EkadashiDisagreement, FestivalDisagreement, FestivalDisagreements, LimbChange,
+    LimbDisagreement, MonthDisagreement, ReckonedLimb, ReckonedMonth,
 };
 #[cfg(feature = "schema")]
 pub(crate) use feed::FestivalCalendarAsked;
