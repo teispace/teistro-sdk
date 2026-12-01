@@ -13,7 +13,8 @@
       "nutation": "Moves every apparent position by the series' difference: under a milliarcsecond between IAU 2000B and IAU 2000A",
       "frameBias": "Moves every position by the biases' difference, at most the bias itself, about 0.02″",
       "equinox": "Mean of date takes the nutation away, up to about 19″; J2000 moves every longitude by the precession since 2000, about 50″ a year. Signs, nakshatras and the panchanga refuse J2000",
-      "coordinates": "Equatorial answers right ascension and declination for longitude and latitude; signs, nakshatras and the panchanga refuse it"
+      "coordinates": "Equatorial answers right ascension and declination for longitude and latitude; signs, nakshatras and the panchanga refuse it",
+      "planets": "Mean planets stand where their mean motion puts them, up to about 2° from the true Sun and tens of degrees from a true planet: the madhyama grahas some texts read"
     },
     "houses": {
       "placementSystem": "Changes which house each graha stands in, and the cusps",
@@ -205,7 +206,8 @@
       "nutation": "Nutation model",
       "frameBias": "Frame bias",
       "equinox": "Equinox",
-      "coordinates": "Coordinates"
+      "coordinates": "Coordinates",
+      "planets": "Planets"
     },
     "houses": {
       "placementSystem": "House system",
@@ -893,6 +895,10 @@
     "coordinates": {
       "ECLIPTIC": "Ecliptic",
       "EQUATORIAL": "Equatorial"
+    },
+    "planets": {
+      "TRUE": "True places",
+      "MEAN": "Mean places"
     }
   }
 }

@@ -21,13 +21,13 @@ use super::knobs::{
     KiratYeleEpoch, Kranti, LuminaryCheshta, LunarMonth, MaranaSaturn, MaranaVenus,
     MoonBinduFromJupiter, MoonEvents, MoonPaksha, Naisargika, NaisargikaDivision, NakshatraScheme,
     Nathonnatha, Node, NodeAspects, NodeCoLordship, NodeObstruction, NodeRulers, NodeVedha,
-    Nutation, OverridePolicy, PanchakaName, PanchakaStart, PolarDayPolicy, PolarPolicy, Positions,
-    PreDawnNight, Precession, PunyaKalaTable, PushkaraBhaga, RashiStart, ReleasingSharedSign,
-    RequiredRupas, RetrogradeRejection, RituReckoning, RulingCount, SamvatsaraCount, Saptavargaja,
-    SayanadiGhatis, SayanadiNodes, SeedOverflow, SevenKarakaOrder, ShantaSign, ShivaVasaReading,
-    Shodhana, SiderealTime, SolarMonthStart, StrongestGraha, SunAyana, Sunrise, SuryaSunrise,
-    SuryaTrig, Tier, TransitCentre, UnattestedDn, UnknownTime, Varjyam, Vimshopaka, YearLength,
-    Yuddha, Zodiac,
+    Nutation, OverridePolicy, PanchakaName, PanchakaStart, Planets, PolarDayPolicy, PolarPolicy,
+    Positions, PreDawnNight, Precession, PunyaKalaTable, PushkaraBhaga, RashiStart,
+    ReleasingSharedSign, RequiredRupas, RetrogradeRejection, RituReckoning, RulingCount,
+    SamvatsaraCount, Saptavargaja, SayanadiGhatis, SayanadiNodes, SeedOverflow, SevenKarakaOrder,
+    ShantaSign, ShivaVasaReading, Shodhana, SiderealTime, SolarMonthStart, StrongestGraha,
+    SunAyana, Sunrise, SuryaSunrise, SuryaTrig, Tier, TransitCentre, UnattestedDn, UnknownTime,
+    Varjyam, Vimshopaka, YearLength, Yuddha, Zodiac,
 };
 use super::{
     Aspect, AyanamshaChoice, Calendars, Citation, Dasha, Day, Diagnostics, Dut1, Festivals, Frame,
@@ -961,6 +961,13 @@ pub(crate) const ROOT_SOURCES: &[Citation] = &[
         ),
     ),
     Citation::new(
+        "frame.planets",
+        Source::new(
+            SURYA,
+            "ch. II: the true place (sphuta) is the mean place corrected by the equations, and the chart reads the sphuta; docs/03-design/frame-knobs.md §4",
+        ),
+    ),
+    Citation::new(
         "frame.frame_bias",
         Source::new(
             "IERS Conventions (2010)",
@@ -1215,6 +1222,7 @@ pub fn root() -> Settings {
             // nakshatra and a panchanga limb are defined.
             equinox: Equinox::TrueOfDate,
             coordinates: Coordinates::Ecliptic,
+            planets: Planets::True,
             siddhanta: Siddhanta::Drik,
             nakshatra_scheme: NakshatraScheme::TwentySeven,
             // Vondrák et al. (2011): valid at every catalogued epoch (C1752).
