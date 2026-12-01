@@ -44,8 +44,10 @@ every shipped profile. The v1 inventory:
 | frame | `ayanamsha` | `AyanamshaKey` or `Custom { epoch_jd_tt, value_deg, rate_deg_per_year }` | the 47 catalogued, or custom |
 | frame | `ayanamsha_basis` | enum | `TRUE` (with nutation; the root's since SR-100, the IAE's nirayana longitude: the apparent longitude less the true ayanamsha, C1750), `MEAN` (selectable; a modern sidereal zodiac on it warns, `ayanamsha-mean-basis`) |
 | frame | `node` | enum | `MEAN`, `TRUE` |
-| frame | `centre` | enum | `GEOCENTRIC`, `TOPOCENTRIC` |
-| frame | `positions` | enum | `APPARENT`, `TRUE` (no light time, aberration or deflection) |
+| frame | `centre` | enum | `GEOCENTRIC`, `TOPOCENTRIC`, `HELIOCENTRIC`, `BARYCENTRIC` (positions and signs only: a lagna or a house refuses them, `frame-knobs.md` §3.2, C2436) |
+| frame | `positions` | enum | `APPARENT`, `TRUE` (no light time, aberration or deflection), `ASTROMETRIC` (light time alone), `NO_DEFLECTION`, `NO_ABERRATION` |
+| frame | `equinox` | enum | `TRUE_OF_DATE` (the root's), `MEAN_OF_DATE` (no nutation; a sidereal zodiac on it wants `ayanamsha_basis: MEAN`, `equinox-true-basis`), `J2000` (positions only; a sidereal zodiac on it is refused, `equinox-sidereal`) |
+| frame | `coordinates` | enum | `ECLIPTIC` (the root's), `EQUATORIAL` (positions only; tropical only, `coordinates-sidereal`) |
 | frame | `siddhanta` | enum | `DRIK`, `SURYA { bija, sunrise }`: `bija` is `NONE`, `NEPAL_COMMITTEE` or `CUSTOM { revolutions }` (C28); `sunrise` is `TEXT` (the default, the text's own) or `MODERN` (a modern ephemeris's under `day.sunrise`, from the chain's next modern entry or the built-in one; C39) |
 | frame | `nakshatra_scheme` | enum | `TWENTY_SEVEN`, `TWENTY_EIGHT` |
 | houses | `placement_system` | `HouseSystemKey` | any registered system |

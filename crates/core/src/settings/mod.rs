@@ -51,21 +51,21 @@ pub use knobs::{
     AfterCycle, AmritKalam, AntardashaPlace, AshtakavargaGoodFrom, AshtottariGrouping,
     AyanamshaBasis, AyurdayaReadings, AyurdayaSpan, Balance, Benefics, BhavaBalaDivision, BhavaDig,
     BhavaDrishti, BhavaSpecialRules, BirthPeriod, BrahmaRule, Centre, CharaKarakas, Cheshta,
-    CrescentCriterion, CrescentZone, DayBoundary, DayLordDay, DecennialDivision, DeltaT,
-    DigKendras, Dip, Drekkana, Drik, DstGap, DstOverlap, DualLord, DurmuhurtaTable, EclipseShadow,
-    EclipseVedha, EightKarakaOrder, Ekadhipatya, FestivalObserver, FirdariaNodes, FrameBias,
-    GhatiReckoning, GrahaArudhaException, GrahaDivision, HoraReckoning, IshtaKashta, KaalaLords,
-    KalachakraAfterNinth, KalachakraBalance, KalachakraMembership, KiratYeleEpoch, Kranti,
-    LuminaryCheshta, LunarMonth, MaranaSaturn, MaranaVenus, MoonBinduFromJupiter, MoonEvents,
-    MoonPaksha, Naisargika, NaisargikaDivision, NakshatraScheme, Nathonnatha, Node, NodeAspects,
-    NodeCoLordship, NodeObstruction, NodeRulers, NodeVedha, Nutation, OverridePolicy, PanchakaName,
-    PanchakaStart, PolarDayPolicy, PolarPolicy, Positions, PreDawnNight, Precession,
-    PunyaKalaTable, PushkaraBhaga, RashiStart, RefractionFormula, ReleasingSharedSign,
-    RequiredRupas, RetrogradeRejection, RisingLatitude, RituReckoning, RulingCount,
-    SamvatsaraCount, Saptavargaja, SayanadiGhatis, SayanadiNodes, SeedOverflow, SevenKarakaOrder,
-    ShantaSign, ShivaVasaReading, Shodhana, SiderealTime, SolarMonthStart, StrongestGraha,
-    SunAyana, Sunrise, SuryaSunrise, SuryaTrig, Tier, TransitCentre, UnattestedDn, UnknownTime,
-    VargaVariant, Varjyam, Vimshopaka, YearLength, Yuddha, Zodiac,
+    Coordinates, CrescentCriterion, CrescentZone, DayBoundary, DayLordDay, DecennialDivision,
+    DeltaT, DigKendras, Dip, Drekkana, Drik, DstGap, DstOverlap, DualLord, DurmuhurtaTable,
+    EclipseShadow, EclipseVedha, EightKarakaOrder, Ekadhipatya, Equinox, FestivalObserver,
+    FirdariaNodes, FrameBias, GhatiReckoning, GrahaArudhaException, GrahaDivision, HoraReckoning,
+    IshtaKashta, KaalaLords, KalachakraAfterNinth, KalachakraBalance, KalachakraMembership,
+    KiratYeleEpoch, Kranti, LuminaryCheshta, LunarMonth, MaranaSaturn, MaranaVenus,
+    MoonBinduFromJupiter, MoonEvents, MoonPaksha, Naisargika, NaisargikaDivision, NakshatraScheme,
+    Nathonnatha, Node, NodeAspects, NodeCoLordship, NodeObstruction, NodeRulers, NodeVedha,
+    Nutation, OverridePolicy, PanchakaName, PanchakaStart, PolarDayPolicy, PolarPolicy, Positions,
+    PreDawnNight, Precession, PunyaKalaTable, PushkaraBhaga, RashiStart, RefractionFormula,
+    ReleasingSharedSign, RequiredRupas, RetrogradeRejection, RisingLatitude, RituReckoning,
+    RulingCount, SamvatsaraCount, Saptavargaja, SayanadiGhatis, SayanadiNodes, SeedOverflow,
+    SevenKarakaOrder, ShantaSign, ShivaVasaReading, Shodhana, SiderealTime, SolarMonthStart,
+    StrongestGraha, SunAyana, Sunrise, SuryaSunrise, SuryaTrig, Tier, TransitCentre, UnattestedDn,
+    UnknownTime, VargaVariant, Varjyam, Vimshopaka, YearLength, Yuddha, Zodiac,
 };
 pub use profiles::{DEFAULT_PROFILE, PROFILE_ALIASES, Profile, ProfileId, SHIPPED_PROFILES, root};
 pub use snapshot::SettingsSnapshot;
@@ -1192,10 +1192,16 @@ group!(
         ayanamsha_basis: AyanamshaBasis => Sky, Expert,
         /// Which node.
         node: Node => Sky, Basic,
-        /// Geocentric or topocentric.
+        /// Where positions are seen from: the Earth's centre, the place,
+        /// the Sun or the barycentre.
         centre: Centre => Sky, Basic,
-        /// Apparent or true.
+        /// Which corrections a position carries.
         positions: Positions => Sky, Expert,
+        /// The equinox positions are referred to: true or mean of date,
+        /// or J2000.
+        equinox: Equinox => Sky, Expert,
+        /// Ecliptic or equatorial coordinates.
+        coordinates: Coordinates => Sky, Expert,
         /// Modern or classical astronomy: which the chart asks for. The
         /// context holds it to the provider it opens, refusing a modern
         /// engine under the Surya Siddhanta, since only the text defines
@@ -2268,9 +2274,19 @@ pub const COHERENCE_RULES: &[CoherenceRule] = &[
         "nakshatra-scheme-dasha",
         &["frame.nakshatra_scheme", "dasha.depth"],
     ),
+    CoherenceRule::error("panchanga-centre", &["panchanga.centre"]),
+    CoherenceRule::error("equinox-sidereal", &["frame.zodiac", "frame.equinox"]),
+    CoherenceRule::error(
+        "coordinates-sidereal",
+        &["frame.zodiac", "frame.coordinates"],
+    ),
     CoherenceRule::warning(
         "ayanamsha-mean-basis",
         &["frame.ayanamsha_basis", "frame.positions"],
+    ),
+    CoherenceRule::warning(
+        "equinox-true-basis",
+        &["frame.ayanamsha_basis", "frame.equinox"],
     ),
     CoherenceRule::warning(
         "siddhanta-text-sunrise-convention",
@@ -2634,12 +2650,58 @@ fn basis_coherence(s: &Settings, out: &mut Vec<Diagnostic>) {
     // its basis is moot. A profile that wants it anyway cites why.
     if s.frame.zodiac == Zodiac::Sidereal
         && s.frame.siddhanta == Siddhanta::Drik
+        && s.frame.equinox == Equinox::TrueOfDate
         && s.frame.ayanamsha_basis == AyanamshaBasis::Mean
     {
         out.push(Diagnostic::warning(
             AYANAMSHA_MEAN_BASIS,
             "positions are referred to the true equinox of date, nutation applied; less the mean ayanamsha every sidereal longitude keeps the nutation in longitude, up to 17.2 arcseconds (set frame.ayanamsha_basis to TRUE, the IAE's nirayana longitude)",
             &["frame.ayanamsha_basis", "frame.positions"],
+        ));
+    }
+    // Its twin: on the mean equinox of date the positions carry no
+    // nutation, so the true ayanamsha takes it away a second time
+    // (`03-design/frame-knobs.md` §3.2).
+    if s.frame.zodiac == Zodiac::Sidereal
+        && s.frame.siddhanta == Siddhanta::Drik
+        && s.frame.equinox == Equinox::MeanOfDate
+        && s.frame.ayanamsha_basis == AyanamshaBasis::True
+    {
+        out.push(Diagnostic::warning(
+            "equinox-true-basis",
+            "positions on the mean equinox of date carry no nutation; less the true ayanamsha every sidereal longitude loses the nutation in longitude, up to 17.2 arcseconds (set frame.ayanamsha_basis to MEAN)",
+            &["frame.ayanamsha_basis", "frame.equinox"],
+        ));
+    }
+}
+
+/// What the settings refuse in the frame: a panchanga seen from off the
+/// Earth, and a sidereal zodiac on a fixed equinox or in equatorial
+/// coordinates, where no ayanamsha is defined (`03-design/frame-knobs.md`
+/// §3.2).
+fn frame_coherence(s: &Settings, out: &mut Vec<Diagnostic>) {
+    if !matches!(s.panchanga.centre, Centre::Geocentric | Centre::Topocentric) {
+        out.push(Diagnostic::error(
+            "panchanga-centre",
+            "a tithi, a nakshatra and a sunrise are the Earth's: the panchanga is read from the Earth's centre or the place (set panchanga.centre to GEOCENTRIC or TOPOCENTRIC)",
+            &["panchanga.centre"],
+        ));
+    }
+    if s.frame.zodiac != Zodiac::Sidereal {
+        return;
+    }
+    if s.frame.equinox == Equinox::J2000 {
+        out.push(Diagnostic::error(
+            "equinox-sidereal",
+            "an ayanamsha is measured from the equinox of date; on J2000 no sidereal zodiac is defined (set frame.zodiac to TROPICAL)",
+            &["frame.zodiac", "frame.equinox"],
+        ));
+    }
+    if s.frame.coordinates == Coordinates::Equatorial {
+        out.push(Diagnostic::error(
+            "coordinates-sidereal",
+            "an ayanamsha is an ecliptic longitude; right ascension has no sidereal form (set frame.zodiac to TROPICAL)",
+            &["frame.zodiac", "frame.coordinates"],
         ));
     }
 }
@@ -2790,6 +2852,7 @@ fn coherence(s: &Settings) -> Vec<Diagnostic> {
         ));
     }
     basis_coherence(s, &mut out);
+    frame_coherence(s, &mut out);
     scheme_coherence(s, &mut out);
     text_horizon_coherence(s, &mut out);
     let root = profiles::root();
@@ -3112,6 +3175,66 @@ mod tests {
         assert_eq!(
             (refused.status, refused.field()),
             (Status::InvalidArg, Some("day.sunrise"))
+        );
+    }
+
+    #[test]
+    fn a_sidereal_zodiac_is_defined_on_the_ecliptic_of_date_alone() {
+        // SR-111: an ayanamsha is an ecliptic longitude from the equinox of
+        // date; a tropical frame takes J2000 and equatorial coordinates.
+        let root = shipped(DEFAULT_PROFILE);
+        let errors = |patch: &SettingsPatch| -> Vec<&'static str> {
+            root.resolve(patch)
+                .err()
+                .map(|d| d.errors().map(|e| e.rule).collect())
+                .unwrap_or_default()
+        };
+        let mut patch = SettingsPatch::default();
+        patch.frame.equinox = Some(Equinox::J2000);
+        patch.frame.coordinates = Some(Coordinates::Equatorial);
+        assert_eq!(errors(&patch), ["equinox-sidereal", "coordinates-sidereal"]);
+        patch.frame.zodiac = Some(Zodiac::Tropical);
+        assert_eq!(errors(&patch), Vec::<&str>::new());
+        // A heliocentric chart resolves; a heliocentric panchanga does not.
+        let mut patch = SettingsPatch::default();
+        patch.frame.centre = Some(Centre::Heliocentric);
+        assert_eq!(errors(&patch), Vec::<&str>::new());
+        patch.panchanga.centre = Some(Centre::Barycentric);
+        assert_eq!(errors(&patch), ["panchanga-centre"]);
+    }
+
+    #[test]
+    fn the_ayanamsha_basis_follows_the_equinox() {
+        // The two twins: a mean ayanamsha on the true equinox keeps the
+        // nutation, a true one on the mean equinox takes it twice.
+        let root = shipped(DEFAULT_PROFILE);
+        let warned = |equinox: Equinox, basis: AyanamshaBasis| -> Vec<&'static str> {
+            let mut patch = SettingsPatch::default();
+            patch.frame.equinox = Some(equinox);
+            patch.frame.ayanamsha_basis = Some(basis);
+            root.resolve(&patch)
+                .expect("a warning, not an error")
+                .warnings
+                .iter()
+                .map(|w| w.rule)
+                .filter(|rule| rule.contains("basis"))
+                .collect()
+        };
+        assert_eq!(
+            warned(Equinox::TrueOfDate, AyanamshaBasis::True),
+            Vec::<&str>::new()
+        );
+        assert_eq!(
+            warned(Equinox::TrueOfDate, AyanamshaBasis::Mean),
+            ["ayanamsha-mean-basis"]
+        );
+        assert_eq!(
+            warned(Equinox::MeanOfDate, AyanamshaBasis::Mean),
+            Vec::<&str>::new()
+        );
+        assert_eq!(
+            warned(Equinox::MeanOfDate, AyanamshaBasis::True),
+            ["equinox-true-basis"]
         );
     }
 
@@ -3834,9 +3957,9 @@ mod tests {
     }
 
     /// The pinned hashes of the two profiles (T6).
-    const KETAKI_HASH: &str = "c136dcf40194c05b2a3d8275673c2a6147cd4eaa6bebc402470ea407d62c3d8f";
+    const KETAKI_HASH: &str = "9428eb7f8f3bd1b4a02f06de81af3f0c6fc8dcede6be80af87f01da2541f9e45";
     const TILAK_REVATI_HASH: &str =
-        "22547aafde5a6c8cd34de55decd26102f047747e66ccc587b964c40fff691c58";
+        "07ea0259258910ca0362071ed031c2f0b169506f15fba2bf12fd3f96221f0f00";
 
     #[test]
     fn profiles_inherit_and_are_listed() {
