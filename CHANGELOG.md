@@ -10,6 +10,19 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
+## Unreleased
+
+- **Gai Tihar and Aamako Mukh Herne Din (C2440, C2441).** Nepal's names
+  gain two other names for days the pack already keeps: `GAI_TIHAR` on
+  `GAI_PUJA`, the name the Ministry of Home Affairs' notice of VS 2079 and
+  all three calendars published in Nepal print, which C2311 had left out
+  because the committee's book prints गाईपूजा; and `AAMAKO_MUKH_HERNE_DIN`
+  on `MATA_TIRTHA_AUNSI`, the mothers' twin of Kushe Aunsi's
+  `BUBAKO_MUKH_HERNE_DIN`. Spellings of a name the day already has
+  (सोह्रश्राद्ध प्रारम्भ, चौथी श्राद्ध, पहाडमा होली and the like) are not
+  added (C2442). Numbers: no day moves and no key is added; two names are
+  added, each named in four locales (sa-Latn follows by derivation).
+
 ## 1.0.0-rc.13
 
 The thirteenth release candidate of 1.0.0. 1.0.0-rc.12 was tagged, but its

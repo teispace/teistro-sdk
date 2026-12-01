@@ -3995,6 +3995,11 @@
       "prose": "बुबाको मुख हेर्ने दिन",
       "iast": "Bubāko mukh herne din"
     },
+    "AAMAKO_MUKH_HERNE_DIN": {
+      "name": "आमाको मुख हेर्ने दिन",
+      "prose": "आमाको मुख हेर्ने दिन",
+      "iast": "Āmāko mukh herne din"
+    },
     "UDHAULI_PARVA": {
       "name": "उधौली पर्व",
       "prose": "उधौली पर्व",
@@ -6247,6 +6252,10 @@
       "name": "गाई पूजा",
       "prose": "गाई पूजा",
       "iast": "Gopūjā"
+    },
+    "GAI_TIHAR": {
+      "name": "गाई तिहार",
+      "prose": "गाई तिहार"
     },
     "GORU_PUJA": {
       "name": "गोरु पूजा",
