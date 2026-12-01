@@ -2728,6 +2728,20 @@ void _engineTests() {
       (fast) => fast.tithi == Tithi.shuklaEkadashi,
     );
     expect((haribodhini.official!.day.day, haribodhini.other!.day.day), (1, 2));
+    // Every row says why, from the closed set, and the minutes it turned
+    // on; the fast's reason is the 1st's tithi row's.
+    expect(
+      first.reason,
+      isIn([DisagreementReason.limbAtSunrise, DisagreementReason.sunrise]),
+    );
+    expect(
+      (haribodhini.reason, haribodhini.marginMinutes),
+      (first.reason, first.marginMinutes),
+    );
+    expect(days.months, isEmpty, reason: 'BS 2082 decides no month apart');
+    final label =
+        official.intl.render('sdk.settings.reason.limbAtSunrise.label').text;
+    expect(label, allOf(isNotEmpty, isNot(contains('sdk.'))));
 
     final lean = official.almanac.disagreements(
       modern,

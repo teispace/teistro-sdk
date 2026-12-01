@@ -6431,8 +6431,17 @@ test('two reckonings say where they disagree and why', () => {
     assert.ok(first.tithi.official.change.minutesFromSunrise < 0, 'the text ran ahead');
     assert.ok(first.tithi.other.change.minutesFromSunrise > 0, 'the modern sky follows');
     assert.equal(typeof days.provenance.inputHash, 'string');
+    // Every row says why, from the closed set, and the minutes it turned on.
+    const reasons = ['MONTH_DECISION', 'LIMB_AT_SUNRISE', 'SUNRISE', 'MODEL', 'RULE'];
+    assert.ok(reasons.includes(first.tithi.reason), first.tithi.reason);
+    assert.ok(Number.isFinite(first.tithi.marginMinutes));
+    assert.deepEqual(days.months, [], 'BS 2082 decides no month apart');
     const haribodhini = festivals.ekadashis.find((fast) => fast.tithi === 'tithi.SHUKLA_EKADASHI');
     assert.deepEqual([haribodhini.official.day.day, haribodhini.other.day.day], [1, 2]);
+    assert.equal(haribodhini.reason, first.tithi.reason, "the 1st's tithi row is the fast's reason");
+    assert.equal(haribodhini.marginMinutes, first.tithi.marginMinutes);
+    const label = official.intl.render('sdk.settings.reason.limbAtSunrise.label', {}).text;
+    assert.ok(label.length > 0 && !label.includes('sdk.'), label);
     assert.ok(Object.isFrozen(haribodhini.official), 'frozen to its leaves');
 
     const lean = official.almanac.disagreements(modern, { ...month, days: false });

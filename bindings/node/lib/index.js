@@ -9747,8 +9747,31 @@ function comparedBirth(side, what) {
 function dayDisagreementsFrom({ value, provenance }) {
   return {
     ...value,
+    months: value.months.map((one) => ({
+      ...one,
+      first: dateFrom(one.first),
+      last: dateFrom(one.last),
+      official: reckonedMonthFrom(one.official),
+      other: reckonedMonthFrom(one.other),
+    })),
     days: value.days.map((one) => ({ ...one, date: dateFrom(one.date) })),
     provenance: decodeProvenance(provenance),
+  };
+}
+
+/**
+ * One side of a month row of `ts_almanac_disagreements`'s answer, its
+ * margin's new moons spelt as every other margin here is.
+ *
+ * @param {{ amanta: string, kind: string, margin: object }} month
+ * @returns {object}
+ */
+function reckonedMonthFrom({ amanta, kind, margin }) {
+  const newMoon = ({ new_moon: at, degrees, minutes }) => ({ newMoon: at, degrees, minutes });
+  return {
+    amanta,
+    kind,
+    margin: { opening: newMoon(margin.opening), closing: newMoon(margin.closing), marginal: margin.marginal },
   };
 }
 

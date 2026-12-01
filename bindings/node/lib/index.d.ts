@@ -10107,12 +10107,50 @@ export interface ReckonedLimb<T> {
   readonly change: LimbChange | null;
 }
 
+/**
+ * Why two reckonings disagree on a row, from a closed set
+ * (`03-design/setup-disagreements.md` §7): a month decided otherwise, a
+ * limb's end moved across one sunrise, the sunrise moved across one end,
+ * the skies differing in a way no instant names, or one sky read by
+ * another rule. Each has a label and a note in the settings messages,
+ * `sdk.settings.reason.<reason>.label` and `.note`.
+ */
+export type DisagreementReason = 'MONTH_DECISION' | 'LIMB_AT_SUNRISE' | 'SUNRISE' | 'MODEL' | 'RULE';
+
 /** One limb both reckonings name differently at sunrise. */
 export interface LimbDisagreement<T> {
   /** As this context reckons it: the day the app shows. */
   readonly official: ReckonedLimb<T>;
   /** As the context compared with reckons it. */
   readonly other: ReckonedLimb<T>;
+  /** Why: `LIMB_AT_SUNRISE`, `SUNRISE`, `MODEL` for members that do not follow each other, or `RULE` under one sky. */
+  readonly reason: DisagreementReason;
+  /** The minutes it turned on, signed as `minutesFromSunrise`: the nearer side's change, or with none the nearer span edge. */
+  readonly marginMinutes: number;
+}
+
+/** One lunar month as one reckoning decides it. */
+export interface ReckonedMonth {
+  /** Its amanta name. */
+  readonly amanta: Masa;
+  /** Whether it is ordinary, adhika or kshaya. */
+  readonly kind: MonthKind;
+  /** How near its decision came to another kind (SR-92). */
+  readonly margin: MonthMargin;
+}
+
+/** A lunation the two reckonings name or decide apart, over the run of compared days it holds. */
+export interface MonthDisagreement {
+  readonly first: CalendarDate;
+  readonly last: CalendarDate;
+  /** As this context decides it. */
+  readonly official: ReckonedMonth;
+  /** As the context compared with decides it. */
+  readonly other: ReckonedMonth;
+  /** Always `MONTH_DECISION`. */
+  readonly reason: DisagreementReason;
+  /** Of the four new moons, the one nearest its sankranti, minutes, negative when the sankranti came after it. */
+  readonly marginMinutes: number;
 }
 
 /** A day on which some limb's member at sunrise differs; a limb both name alike is `null`. */
@@ -10136,6 +10174,10 @@ export interface FestivalDisagreement {
   readonly official: FestivalObservance | null;
   /** The other's. */
   readonly other: FestivalObservance | null;
+  /** Why: `RULE` under one sky; `MONTH_DECISION` in a month row; else the tithi row's between the two days; else `MODEL`. */
+  readonly reason: DisagreementReason;
+  /** The minutes it turned on: that row's, or the lesser side's `marginSeconds` in minutes. */
+  readonly marginMinutes: number;
 }
 
 /** One Ekadashi the two reckonings fast on differently, or one alone fasts. */
@@ -10147,6 +10189,10 @@ export interface EkadashiDisagreement {
   /** This context's fast, with the vedha and excess that decided. */
   readonly official: EkadashiFast | null;
   readonly other: EkadashiFast | null;
+  /** Why, as a festival row's. */
+  readonly reason: DisagreementReason;
+  /** The minutes it turned on, as a festival row's. */
+  readonly marginMinutes: number;
 }
 
 /** What `almanac.disagreements` answers, frozen to its leaves. */
@@ -10159,6 +10205,8 @@ export interface Disagreements {
     readonly otherSettingsHash: string;
     /** How many days were compared. */
     readonly compared: number;
+    /** The lunations named or decided apart, in order. */
+    readonly months: readonly MonthDisagreement[];
     /** The days that differ, in order. */
     readonly days: readonly DayDisagreement[];
     /** This context's, which sealed the record. */

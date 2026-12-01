@@ -249,6 +249,12 @@ final class AlmanacReads {
         Map<?, ?> value = Reads.object(envelope, "value");
         return new Disagreements.Days(Reads.string(value, "otherProfile"), Reads.string(value, "otherSettingsHash"),
                 Reads.integer(value, "compared"),
+                Reads.each(value, "months", raw -> {
+                    Map<?, ?> m = Reads.object(raw);
+                    return new Disagreements.Lunation(Reads.serdeDate(Reads.field(m, "first")),
+                            Reads.serdeDate(Reads.field(m, "last")), reckonedMonth(Reads.object(m, "official")),
+                            reckonedMonth(Reads.object(m, "other")), reason(m), Reads.number(m, "marginMinutes"));
+                }),
                 Reads.each(value, "days", raw -> {
                     Map<?, ?> d = Reads.object(raw);
                     return new Disagreements.Day(Reads.serdeDate(Reads.field(d, "date")),
@@ -268,7 +274,27 @@ final class AlmanacReads {
         }
         Map<?, ?> both = Reads.object(raw);
         return new Disagreements.Limb<>(side(Reads.object(both, "official"), kind, byKey),
-                side(Reads.object(both, "other"), kind, byKey));
+                side(Reads.object(both, "other"), kind, byKey), reason(both), Reads.number(both, "marginMinutes"));
+    }
+
+    /** A row's {@code reason}, refused when it is not one this build knows. */
+    private static DisagreementReason reason(Map<?, ?> row) {
+        String key = Reads.string(row, "reason");
+        return DisagreementReason.byKey(key).orElseThrow(
+                () -> Reads.internal("the library gave a disagreement reason this build does not know: " + key));
+    }
+
+    /** One side of a month row: its name, its kind and its decision's margin. */
+    private static Disagreements.ReckonedMonth reckonedMonth(Map<?, ?> raw) {
+        Map<?, ?> margin = Reads.object(raw, "margin");
+        java.util.function.Function<String, NewMoonMargin> moon = which -> {
+            Map<?, ?> at = Reads.object(margin, which);
+            return new NewMoonMargin(Reads.number(at, "new_moon"), Reads.number(at, "degrees"),
+                    Reads.number(at, "minutes"));
+        };
+        return new Disagreements.ReckonedMonth(member(raw, "amanta", "Masa", Masa::byKey),
+                member(raw, "kind", "MonthKind", MonthKind::byKey),
+                new MonthMargin(moon.apply("opening"), moon.apply("closing"), Reads.flag(margin, "marginal")));
     }
 
     private static <E extends Member> Disagreements.Side<E> side(Map<?, ?> raw, String kind,
@@ -293,7 +319,7 @@ final class AlmanacReads {
                     Object other = Reads.field(o, "other");
                     return new Disagreements.Festival(Reads.string(o, "rule"), member(o, "month", "Masa", Masa::byKey),
                             Reads.flag(o, "adhika"), official == null ? null : observance(official),
-                            other == null ? null : observance(other));
+                            other == null ? null : observance(other), reason(o), Reads.number(o, "marginMinutes"));
                 }),
                 Reads.each(value, "ekadashis", raw -> {
                     Map<?, ?> f = Reads.object(raw);
@@ -301,7 +327,8 @@ final class AlmanacReads {
                     Object other = Reads.field(f, "other");
                     return new Disagreements.Ekadashi(Reads.string(f, "rule"), member(f, "tithi", "Tithi", Tithi::byKey),
                             member(f, "month", "Masa", Masa::byKey), Reads.flag(f, "adhika"),
-                            official == null ? null : fast(official), other == null ? null : fast(other));
+                            official == null ? null : fast(official), other == null ? null : fast(other), reason(f),
+                            Reads.number(f, "marginMinutes"));
                 }),
                 provenance(envelope));
     }
