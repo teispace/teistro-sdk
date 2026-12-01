@@ -29,6 +29,19 @@ the previous release, not by nobody having looked.
   read before. Every settings hash moves, the settings gaining
   `frame.equinox` and `frame.coordinates`; no profile version moves, since
   no profile but the root sets them.
+- **Heliocentric places, J2000 both ways, and mean planets (SR-111b, c).**
+  The completion answers a heliocentric place from any provider's
+  geometric sky (the place less the geocentric Sun); apparent heliocentric
+  places, the Sun's own and the lunar points' are refused, and the
+  barycentre stays refused. A J2000 request that is corrected or seen from
+  a place goes by the mean equinox of date and back, and mean-of-date
+  columns are carried to J2000. `frame.planets` (`TRUE`, `MEAN`) puts a
+  chart's grahas at their mean longitudes on the equinox of date: the
+  IERS Conventions 2003 statement of Simon et al. 1994, the Moon `F + Ω`,
+  Mercury and Venus the mean Sun (C2434, C2435); `planets-mean-node` warns
+  beside the true node, and a classical siddhanta's own madhyama is not
+  asked yet. **Numbers:** none under the root; every settings hash moves
+  once more, the settings gaining `frame.planets`.
 - **Every value of a closed knob named, in four locales (SR-117).**
   `settings.explain` gives a closed knob's values as `choices`, each a
   `key` and its `label` in the context's locale (`MEAN`, "Mean node"),

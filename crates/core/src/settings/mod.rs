@@ -59,13 +59,14 @@ pub use knobs::{
     KiratYeleEpoch, Kranti, LuminaryCheshta, LunarMonth, MaranaSaturn, MaranaVenus,
     MoonBinduFromJupiter, MoonEvents, MoonPaksha, Naisargika, NaisargikaDivision, NakshatraScheme,
     Nathonnatha, Node, NodeAspects, NodeCoLordship, NodeObstruction, NodeRulers, NodeVedha,
-    Nutation, OverridePolicy, PanchakaName, PanchakaStart, PolarDayPolicy, PolarPolicy, Positions,
-    PreDawnNight, Precession, PunyaKalaTable, PushkaraBhaga, RashiStart, RefractionFormula,
-    ReleasingSharedSign, RequiredRupas, RetrogradeRejection, RisingLatitude, RituReckoning,
-    RulingCount, SamvatsaraCount, Saptavargaja, SayanadiGhatis, SayanadiNodes, SeedOverflow,
-    SevenKarakaOrder, ShantaSign, ShivaVasaReading, Shodhana, SiderealTime, SolarMonthStart,
-    StrongestGraha, SunAyana, Sunrise, SuryaSunrise, SuryaTrig, Tier, TransitCentre, UnattestedDn,
-    UnknownTime, VargaVariant, Varjyam, Vimshopaka, YearLength, Yuddha, Zodiac,
+    Nutation, OverridePolicy, PanchakaName, PanchakaStart, Planets, PolarDayPolicy, PolarPolicy,
+    Positions, PreDawnNight, Precession, PunyaKalaTable, PushkaraBhaga, RashiStart,
+    RefractionFormula, ReleasingSharedSign, RequiredRupas, RetrogradeRejection, RisingLatitude,
+    RituReckoning, RulingCount, SamvatsaraCount, Saptavargaja, SayanadiGhatis, SayanadiNodes,
+    SeedOverflow, SevenKarakaOrder, ShantaSign, ShivaVasaReading, Shodhana, SiderealTime,
+    SolarMonthStart, StrongestGraha, SunAyana, Sunrise, SuryaSunrise, SuryaTrig, Tier,
+    TransitCentre, UnattestedDn, UnknownTime, VargaVariant, Varjyam, Vimshopaka, YearLength,
+    Yuddha, Zodiac,
 };
 pub use profiles::{DEFAULT_PROFILE, PROFILE_ALIASES, Profile, ProfileId, SHIPPED_PROFILES, root};
 pub use snapshot::SettingsSnapshot;
@@ -1202,6 +1203,9 @@ group!(
         equinox: Equinox => Sky, Expert,
         /// Ecliptic or equatorial coordinates.
         coordinates: Coordinates => Sky, Expert,
+        /// True or mean planets: a chart's grahas at their true places,
+        /// or at their mean longitudes (madhyama).
+        planets: Planets => Sky, Advanced,
         /// Modern or classical astronomy: which the chart asks for. The
         /// context holds it to the provider it opens, refusing a modern
         /// engine under the Surya Siddhanta, since only the text defines
@@ -2284,6 +2288,7 @@ pub const COHERENCE_RULES: &[CoherenceRule] = &[
         "ayanamsha-mean-basis",
         &["frame.ayanamsha_basis", "frame.positions"],
     ),
+    CoherenceRule::warning("planets-mean-node", &["frame.planets", "frame.node"]),
     CoherenceRule::warning(
         "equinox-true-basis",
         &["frame.ayanamsha_basis", "frame.equinox"],
@@ -2675,6 +2680,19 @@ fn basis_coherence(s: &Settings, out: &mut Vec<Diagnostic>) {
     }
 }
 
+/// What the settings warn of in mean planets: a true node beside them
+/// mixes a mean sky with an osculating point (`03-design/frame-knobs.md`
+/// §4).
+fn planets_coherence(s: &Settings, out: &mut Vec<Diagnostic>) {
+    if s.frame.planets == Planets::Mean && s.frame.node == Node::True {
+        out.push(Diagnostic::warning(
+            "planets-mean-node",
+            "mean planets beside the true node mix a mean sky with an osculating point (set frame.node to MEAN, as the texts that read madhyama grahas do)",
+            &["frame.planets", "frame.node"],
+        ));
+    }
+}
+
 /// What the settings refuse in the frame: a panchanga seen from off the
 /// Earth, and a sidereal zodiac on a fixed equinox or in equatorial
 /// coordinates, where no ayanamsha is defined (`03-design/frame-knobs.md`
@@ -2853,6 +2871,7 @@ fn coherence(s: &Settings) -> Vec<Diagnostic> {
     }
     basis_coherence(s, &mut out);
     frame_coherence(s, &mut out);
+    planets_coherence(s, &mut out);
     scheme_coherence(s, &mut out);
     text_horizon_coherence(s, &mut out);
     let root = profiles::root();
@@ -3957,9 +3976,9 @@ mod tests {
     }
 
     /// The pinned hashes of the two profiles (T6).
-    const KETAKI_HASH: &str = "9428eb7f8f3bd1b4a02f06de81af3f0c6fc8dcede6be80af87f01da2541f9e45";
+    const KETAKI_HASH: &str = "990d7c38a3f71f41e70ea0125a13fdfe289a091d8dc29092f3f1caed6fdbcc4b";
     const TILAK_REVATI_HASH: &str =
-        "07ea0259258910ca0362071ed031c2f0b169506f15fba2bf12fd3f96221f0f00";
+        "32803fd4c3d7590aafc332e9fd4154218aeff8cc9abd61556719ba5316a8c740";
 
     #[test]
     fn profiles_inherit_and_are_listed() {

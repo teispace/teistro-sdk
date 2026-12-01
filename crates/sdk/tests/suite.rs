@@ -104,6 +104,8 @@ mod first_year;
 #[cfg(feature = "builtin-ephemeris")]
 mod fixed_points;
 #[cfg(feature = "builtin-ephemeris")]
+mod frames;
+#[cfg(feature = "builtin-ephemeris")]
 mod gaudiya;
 #[cfg(feature = "builtin-ephemeris")]
 mod geo;

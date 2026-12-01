@@ -34,8 +34,8 @@ use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Place, Tt, Ut1, Utc};
 use teistro_core::settings::{
-    GhatiReckoning, HoraReckoning, LagnaTable, Node, OverridePolicy, PolarPolicy, Resolved,
-    Settings, Zodiac,
+    GhatiReckoning, HoraReckoning, LagnaTable, Node, OverridePolicy, Planets, PolarPolicy,
+    Resolved, Settings, Siddhanta, Zodiac,
 };
 use teistro_core::time::{ClockReading, LocalClock, ZoneSource};
 use teistro_port_ephemeris::columns::{Cell, CellStatus};
@@ -1307,7 +1307,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
         if first.needs_observer() {
             request.observer = Some(*place);
         }
-        let completed: Completed = completion.positions(&request)?;
+        let completed: Completed = self.madhyama(completion.positions(&request)?, &request)?;
         let mut rows = Vec::with_capacity(zodiacs.len());
         for (row, zodiac) in zodiacs.iter().enumerate() {
             let mut places = [0.0; 9];
@@ -1399,7 +1399,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
         if zodiac.needs_observer() {
             request.observer = Some(*place);
         }
-        let completed: Completed = completion.positions(&request)?;
+        let completed: Completed = self.madhyama(completion.positions(&request)?, &request)?;
         asked
             .iter()
             .enumerate()
@@ -1474,7 +1474,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
         if zodiac.needs_observer() {
             request.observer = Some(*place);
         }
-        let completed: Completed = self.placing().positions(&request)?;
+        let completed: Completed = self.madhyama(self.placing().positions(&request)?, &request)?;
         obliquities
             .iter()
             .enumerate()
@@ -2216,6 +2216,63 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
         self.model
     }
 
+    /// A graha grid's places made mean under `frame.planets: MEAN`
+    /// (SR-111c): each graha with a mean place takes its mean longitude
+    /// on the equinox the grid is asked on (the nutation in longitude
+    /// added on the true equinox of date), no latitude, and its mean rate;
+    /// the nodes and the apogees keep their own. Under true planets the
+    /// grid is returned as it came.
+    ///
+    /// The text's own madhyama, under a classical siddhanta, is refused
+    /// here: it is the text's model, reached through its provider, and the
+    /// port does not ask it yet (`03-design/frame-knobs.md` §4).
+    fn madhyama(
+        &self,
+        mut completed: Completed,
+        request: &PositionRequest<'_>,
+    ) -> Result<Completed, Error> {
+        let frame = &self.settings().frame;
+        if frame.planets != Planets::Mean {
+            return Ok(completed);
+        }
+        if frame.siddhanta != Siddhanta::Drik {
+            return Err(Error::unsupported(
+                "mean planets are the modern mean longitudes; a text's own madhyama is not asked of its provider yet (set frame.planets to TRUE under a classical siddhanta)",
+            )
+            .with_field("settings.frame.planets"));
+        }
+        for (row, jd) in request.jds.iter().enumerate() {
+            let (tt, _) = tt_of(JulianDay::<Ut1>::literal(*jd), self.delta_t)?;
+            let nutation_deg = if request.frame.corrections.nutation {
+                let (date1, date2) = tt.split();
+                teistro_astro::iau::nut00b(date1, date2).dpsi.to_degrees()
+            } else {
+                0.0
+            };
+            for (index, body) in request.bodies.iter().enumerate() {
+                let Some((mean_deg, rate)) = teistro_astro::mean_planets::mean_longitude(*body, tt)
+                else {
+                    continue;
+                };
+                let Some(cell) = completed.columns.at(row, index).filter(Cell::is_ok) else {
+                    continue;
+                };
+                completed.columns.set_at(
+                    row,
+                    index,
+                    Cell {
+                        lon: teistro_core::angle::normalise_deg(mean_deg + nutation_deg),
+                        lat: 0.0,
+                        lon_speed: rate,
+                        lat_speed: 0.0,
+                        ..cell
+                    },
+                );
+            }
+        }
+        Ok(completed)
+    }
+
     /// The ascendant at an instant, in the chart's zodiac.
     fn lagna(
         &self,
@@ -2390,7 +2447,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
         if zodiac.needs_observer() {
             request.observer = Some(*place);
         }
-        let completed: Completed = completion.positions(&request)?;
+        let completed: Completed = self.madhyama(completion.positions(&request)?, &request)?;
 
         let mut grahas = Vec::with_capacity(graha_cells + 1);
         let mut placed_outer = Vec::new();

@@ -693,6 +693,96 @@ pub fn fae03(t: f64) -> f64 {
     math::rem(1.753_470_314 + 628.307_584_999_1 * t, D2PI)
 }
 
+/// Mean longitude of Mercury (IERS Conventions 2003), radians, referred
+/// to the equinox of J2000. Port of `eraFame03`.
+///
+/// ```
+/// use teistro_astro::iau::fame03;
+/// # let near = |a: f64, b: f64| (a - b).abs() <= 1e-12;
+///
+/// // ERFA's test value at 0.8 Julian centuries after J2000.0.
+/// assert!(near(fame03(0.80), 5.417_338_184_297_289));
+/// ```
+#[must_use]
+pub fn fame03(t: f64) -> f64 {
+    math::rem(4.402_608_842 + 2_608.790_314_157_4 * t, D2PI)
+}
+
+/// Mean longitude of Mars (IERS Conventions 2003), radians, referred
+/// to the equinox of J2000. Port of `eraFama03`.
+///
+/// ```
+/// use teistro_astro::iau::fama03;
+/// # let near = |a: f64, b: f64| (a - b).abs() <= 1e-12;
+///
+/// // ERFA's test value at 0.8 Julian centuries after J2000.0.
+/// assert!(near(fama03(0.80), 3.275_506_840_277_781));
+/// ```
+#[must_use]
+pub fn fama03(t: f64) -> f64 {
+    math::rem(6.203_480_913 + 334.061_242_670_0 * t, D2PI)
+}
+
+/// Mean longitude of Jupiter (IERS Conventions 2003), radians, referred
+/// to the equinox of J2000. Port of `eraFaju03`.
+///
+/// ```
+/// use teistro_astro::iau::faju03;
+/// # let near = |a: f64, b: f64| (a - b).abs() <= 1e-12;
+///
+/// // ERFA's test value at 0.8 Julian centuries after J2000.0.
+/// assert!(near(faju03(0.80), 5.275_711_665_202_481));
+/// ```
+#[must_use]
+pub fn faju03(t: f64) -> f64 {
+    math::rem(0.599_546_497 + 52.969_096_264_1 * t, D2PI)
+}
+
+/// Mean longitude of Saturn (IERS Conventions 2003), radians, referred
+/// to the equinox of J2000. Port of `eraFasa03`.
+///
+/// ```
+/// use teistro_astro::iau::fasa03;
+/// # let near = |a: f64, b: f64| (a - b).abs() <= 1e-12;
+///
+/// // ERFA's test value at 0.8 Julian centuries after J2000.0.
+/// assert!(near(fasa03(0.80), 5.371_574_539_440_827));
+/// ```
+#[must_use]
+pub fn fasa03(t: f64) -> f64 {
+    math::rem(0.874_016_757 + 21.329_910_496_0 * t, D2PI)
+}
+
+/// Mean longitude of Uranus (IERS Conventions 2003), radians, referred
+/// to the equinox of J2000. Port of `eraFaur03`.
+///
+/// ```
+/// use teistro_astro::iau::faur03;
+/// # let near = |a: f64, b: f64| (a - b).abs() <= 1e-12;
+///
+/// // ERFA's test value at 0.8 Julian centuries after J2000.0.
+/// assert!(near(faur03(0.80), 5.180_636_450_180_414));
+/// ```
+#[must_use]
+pub fn faur03(t: f64) -> f64 {
+    math::rem(5.481_293_872 + 7.478_159_856_7 * t, D2PI)
+}
+
+/// Mean longitude of Neptune (IERS Conventions 2003), radians, referred
+/// to the equinox of J2000. Port of `eraFane03`.
+///
+/// ```
+/// use teistro_astro::iau::fane03;
+/// # let near = |a: f64, b: f64| (a - b).abs() <= 1e-12;
+///
+/// // ERFA's test value at 0.8 Julian centuries after J2000.0.
+/// assert!(near(fane03(0.80), 2.079_343_830_860_413));
+/// ```
+#[must_use]
+pub fn fane03(t: f64) -> f64 {
+    math::rem(5.311_886_287 + 3.813_303_563_8 * t, D2PI)
+}
+
 /// General accumulated precession in longitude (IERS Conventions 2003).
 /// Port of `eraFapa03`.
 ///

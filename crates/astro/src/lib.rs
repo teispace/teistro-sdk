@@ -62,6 +62,7 @@ pub mod events;
 pub mod houses;
 pub mod iau;
 pub mod lockstep;
+pub mod mean_planets;
 pub mod phenomena;
 pub mod precession;
 pub mod rise_set;
