@@ -347,6 +347,34 @@ export interface DigestRequest {
 /**
  * The request as a binding writes it.
  */
+export interface DisagreementRequest {
+  readonly altitudeM?: number;
+  readonly calendar?: Member<catalogue.Calendar> | null;
+  /**
+   * Whether the days are compared; true when left out.
+   */
+  readonly days?: boolean;
+  /**
+   * The festivals to compare, as a festival request; none when left out.
+   */
+  readonly festivals?: FestivalRequest | null;
+  readonly first: DayAsked;
+  readonly last?: DayAsked | null;
+  readonly latitudeDeg: number;
+  readonly longitudeDeg: number;
+  /**
+   * The offset from UTC the civil days run at, in seconds, east positive; or `zone`, not both.
+   */
+  readonly utcOffsetSeconds?: number | null;
+  /**
+   * The zone each instant is read on, at its offset then; or `utcOffsetSeconds`, not both.
+   */
+  readonly zone?: ZoneSpec | null;
+}
+
+/**
+ * The request as a binding writes it.
+ */
 export interface ElectRequest {
   /**
    * The place's height above sea level in metres, 0 when left out.
@@ -11249,6 +11277,7 @@ export interface RecordRequests {
   readonly 'almanac.days': AlmanacDaysRequest;
   readonly 'almanac.deathTime': DeathTimeQuery;
   readonly 'almanac.digest': DigestRequest;
+  readonly 'almanac.disagreements': DisagreementRequest;
   readonly 'almanac.elect': ElectRequest;
   readonly 'almanac.festivalPack': PackRequest;
   readonly 'almanac.festival_calendar': FestivalCalendarRequest;

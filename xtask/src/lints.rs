@@ -1026,6 +1026,10 @@ const NODE_FACADES: &[(&str, &str)] = &[
         "a union of its four dates, each excluding the others, where the generated record has each optional and says so only in its documentation",
     ),
     (
+        "DisagreementRequest",
+        "the layer takes `from`, `to` and a `place` and writes the wire's `first`, `last`, `latitudeDeg`, `longitudeDeg` and `altitudeM`",
+    ),
+    (
         "FestivalRequest",
         "its rules list takes the layer's `FestivalRule` and `DatedRule`, which say which fields go together",
     ),
@@ -3534,14 +3538,10 @@ const READ_THROUGH: [&str; 6] = [
 /// The JSON readers no tool reads, each with why: what the third gate
 /// allows, so that a reader nobody reaches is a decision written down
 /// and not an omission.
-const NOT_A_TOOL: [(&str, &str); 6] = [
+const NOT_A_TOOL: [(&str, &str); 5] = [
     (
         "Dataset",
         "a research dataset, read once to make a study's `research.study` request (`receipts-and-datasets.md` §2); an agent sends that request to the `research.study` tool",
-    ),
-    (
-        "DisagreementRequest",
-        "compares two contexts, and the agent server computes every context over the one engine its command line chose (`mcp-server.md` D6), so a tool cannot name the second setup's ephemeris; an agent compares by calling `almanac.days` under each profile",
     ),
     (
         "NamingLoadRequest",

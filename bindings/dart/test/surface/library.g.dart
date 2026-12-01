@@ -336,6 +336,18 @@ final List<Surface> requests = [
     Param('utcOffsetSeconds', Scalar('int')),
     Param('zone', Scalar('Object')),
   ], fields: (v) => [v.altitudeM, v.calendar, v.days, v.festivals, v.first, v.latitudeDeg, v.longitudeDeg, v.utcOffsetSeconds, v.zone]),
+  Built<DisagreementRequest>('DisagreementRequest', DisagreementRequest.new, [
+    Param('altitudeM', Scalar('double')),
+    Param('calendar', Named('Calendar')),
+    Param('days', Scalar('bool')),
+    Param('festivals', Named('FestivalRequest')),
+    Param('first', Named('DayAsked')),
+    Param('last', Named('DayAsked')),
+    Param('latitudeDeg', Scalar('double')),
+    Param('longitudeDeg', Scalar('double')),
+    Param('utcOffsetSeconds', Scalar('int')),
+    Param('zone', Scalar('Object')),
+  ], fields: (v) => [v.altitudeM, v.calendar, v.days, v.festivals, v.first, v.last, v.latitudeDeg, v.longitudeDeg, v.utcOffsetSeconds, v.zone]),
   Built<ElectRequest>('ElectRequest', ElectRequest.new, [
     Param('altitudeM', Scalar('double')),
     Param('calendar', Named('Calendar')),

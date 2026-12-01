@@ -1622,9 +1622,9 @@ fn almanac_lookup_records() -> [Record; 4] {
     ]
 }
 
-/// The rest of the almanac's records: the day in sentences, and why a
-/// published day differs.
-fn almanac_words_records() -> [Record; 2] {
+/// The rest of the almanac's records: the day in sentences, why a
+/// published day differs, and where two reckonings disagree.
+fn almanac_words_records() -> [Record; 3] {
     [
         Record {
             name: "almanac.sentences",
@@ -1655,7 +1655,56 @@ fn almanac_words_records() -> [Record; 2] {
             brief: Brief::Whole,
             schemas: schemas!(crate::area::ReasonsAsked => crate::PublishedReasons, parts: ["festivals"]),
         },
+        Record {
+            name: "almanac.disagreements",
+            boundary: "ts_almanac_disagreements",
+            title: "Where two reckonings of a range disagree: each month, day and festival that differs, both answers, the reason and the margin",
+            reads: None,
+            run: |context, json| almanac_disagreements(context, context, json),
+            compares: Some(almanac_disagreements),
+            brief: Brief::Keeps(&[
+                "days.value.otherProfile",
+                "days.value.compared",
+                "days.value.months.first",
+                "days.value.months.last",
+                "days.value.months.official.amanta",
+                "days.value.months.official.kind",
+                "days.value.months.other.amanta",
+                "days.value.months.other.kind",
+                "days.value.months.reason",
+                "days.value.months.marginMinutes",
+                "days.value.days.date",
+                "days.value.days.tithi.official.member",
+                "days.value.days.tithi.other.member",
+                "days.value.days.tithi.reason",
+                "days.value.days.tithi.marginMinutes",
+                "festivals.value.otherProfile",
+                "festivals.value.compared",
+                "festivals.value.observances.rule",
+                "festivals.value.observances.official.day",
+                "festivals.value.observances.other.day",
+                "festivals.value.observances.reason",
+                "festivals.value.observances.marginMinutes",
+                "festivals.value.ekadashis.rule",
+                "festivals.value.ekadashis.official.day",
+                "festivals.value.ekadashis.other.day",
+                "festivals.value.ekadashis.reason",
+                "festivals.value.ekadashis.marginMinutes",
+            ]),
+            schemas: schemas!(crate::area::DisagreementAsked => crate::Disagreements, parts: ["festivals"]),
+        },
     ]
+}
+
+/// `almanac.disagreements`: one range reckoned under two contexts, the
+/// first the call's (`03-design/setup-disagreements.md`).
+fn almanac_disagreements(
+    context: &Context,
+    other: &Context,
+    json: &str,
+) -> Result<Answered, Error> {
+    let asked = crate::DisagreementRequest::from_json(json)?;
+    Answered::plain(&context.almanac().disagreements_request(other, &asked)?)
 }
 
 /// A sankalpa's records (`03-design/sankalpa.md`): the time it recites,

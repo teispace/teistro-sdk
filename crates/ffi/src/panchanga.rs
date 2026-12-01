@@ -1403,19 +1403,25 @@ pub unsafe extern "C" fn ts_panchanga_days(
 /// of one comparison asked, sealed by this context's provenance, and null
 /// when not asked.
 ///
-/// `days` is `{otherProfile, otherSettingsHash, compared, days}`: only the
-/// days on which some limb's member at sunrise differs, each `{date,
-/// tithi, nakshatra, yoga, karana}` with a limb null where both name one
-/// member, and otherwise `{official, other}`, each side `{member, span,
+/// `days` is `{otherProfile, otherSettingsHash, compared, months, days}`:
+/// `months` the lunations the two name or decide apart, each `{first,
+/// last, official, other, reason, marginMinutes}` with each side `{amanta,
+/// kind, margin}`; `days` only the days on which some limb's member at
+/// sunrise differs, each `{date, tithi, nakshatra, yoga, karana}` with a
+/// limb null where both name one member, and otherwise `{official, other,
+/// reason, marginMinutes}`, each side `{member, span,
 /// sunrise, change}`: the member it names at its sunrise, that member's
 /// span under its sky, its sunrise, and `change`, `{at,
 /// minutesFromSunrise}`, the instant the two members meet under that sky,
 /// null when the two members are not neighbours. `festivals` is
 /// `{otherProfile, otherSettingsHash, compared, observances, ekadashis}`:
 /// each occurrence whose day or month differs, or which only one side
-/// gives, as `{rule, month, adhika, official, other}` (an Ekadashi with
-/// its `tithi` too), each side the observance or fast that side's
-/// festival answer gives, or null.
+/// gives, as `{rule, month, adhika, official, other, reason,
+/// marginMinutes}` (an Ekadashi with its `tithi` too), each side the
+/// observance or fast that side's festival answer gives, or null. Every
+/// row's `reason` is one of `MONTH_DECISION`, `LIMB_AT_SUNRISE`,
+/// `SUNRISE`, `MODEL` or `RULE`, and its `marginMinutes` the minutes the
+/// difference turned on.
 ///
 /// `request_json` is `{"calendar", "first", "last", "latitudeDeg",
 /// "longitudeDeg", "altitudeM", "utcOffsetSeconds" or "zone", "days",
@@ -1456,6 +1462,9 @@ pub unsafe extern "C" fn ts_panchanga_days(
 /// // The tithi differs on several of the month's days.
 /// let days = answer["days"]["value"]["days"].as_array().ok_or("days")?;
 /// assert!(!days.is_empty());
+/// // Each says why: the two skies differ, so never by rule alone.
+/// let tithis = days.iter().filter_map(|day| day["tithi"]["reason"].as_str());
+/// assert!(tithis.into_iter().all(|reason| ["LIMB_AT_SUNRISE", "SUNRISE", "MODEL"].contains(&reason)));
 /// # }
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
