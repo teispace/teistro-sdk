@@ -188,5 +188,173 @@
       "label": "Rule",
       "note": "The same sky and sunrise, read by another rule"
     }
+  },
+  "label": {
+    "frame": {
+      "zodiac": "Zodiac",
+      "ayanamsha": "Ayanamsha",
+      "ayanamshaBasis": "Ayanamsha basis",
+      "node": "Lunar node",
+      "centre": "Centre of the sky",
+      "positions": "Positions",
+      "siddhanta": "Siddhanta",
+      "nakshatraScheme": "Nakshatra scheme",
+      "precession": "Precession model",
+      "nutation": "Nutation model",
+      "frameBias": "Frame bias"
+    },
+    "houses": {
+      "placementSystem": "House system",
+      "chalitSystem": "Bhava chalit system",
+      "moduleOverrides": "House system by module",
+      "polarPolicy": "Houses near the poles"
+    },
+    "day": {
+      "sunrise": "Sunrise convention",
+      "moonrise": "Moonrise convention",
+      "dayBoundary": "Start of the day",
+      "polarDayPolicy": "Days without a sunrise",
+      "ghatiReckoning": "Ghati reckoning",
+      "horaReckoning": "Hora reckoning",
+      "horizon": "Horizon model"
+    },
+    "panchanga": {
+      "centre": "Panchanga centre",
+      "moonEvents": "Moon events",
+      "muhurtaTables": "Muhurta tables",
+      "panchakaStart": "Start of panchaka",
+      "panchakaName": "Panchaka name",
+      "shivaVasa": "Shiva vasa reading",
+      "varjyam": "Varjyam",
+      "amritKalam": "Amrit kalam",
+      "lagnaTable": "Lagna table",
+      "durmuhurta": "Durmuhurta table",
+      "punyaKala": "Punya kala table",
+      "ritu": "Ritu reckoning",
+      "solarMonthStart": "Start of the solar month",
+      "eclipseShadow": "Eclipse shadow",
+      "eclipseHorizon": "Eclipse horizon",
+      "eclipseVedha": "Eclipse vedha"
+    },
+    "time": {
+      "dstGap": "Clock time skipped by DST",
+      "dstOverlap": "Clock time repeated by DST",
+      "unknownTime": "Unknown birth time",
+      "deltaT": "ΔT model",
+      "dut1": "UT1 less UTC",
+      "siderealTime": "Sidereal time model"
+    },
+    "dasha": {
+      "balance": "Dasha balance",
+      "yearLength": "Dasha year length",
+      "depth": "Dasha depth",
+      "seedOverflow": "Seed past the cycle",
+      "ashtottariGrouping": "Ashtottari grouping",
+      "birthPeriod": "Period at birth",
+      "afterCycle": "After the cycle",
+      "kalachakraMembership": "Kalachakra membership",
+      "kalachakraBalance": "Kalachakra balance",
+      "kalachakraAfterNinth": "Kalachakra after the ninth",
+      "shantaSign": "Shanta sign",
+      "dualLord": "Dual lord",
+      "rashiStart": "Rashi dasha start",
+      "releasingSharedSign": "Releasing from a shared sign",
+      "firdariaNodes": "Nodes in firdaria",
+      "decennialDivision": "Decennial division",
+      "karakaDivision": "Karaka division",
+      "strongestGraha": "Strongest graha",
+      "ayurdayaPlace": "Ayurdaya place",
+      "naisargikaDivision": "Naisargika division",
+      "ayurdayaSpan": "Ayurdaya span",
+      "ayurdayaReadings": "Ayurdaya readings"
+    },
+    "jaimini": {
+      "charaKarakas": "Chara karakas",
+      "eightKarakaOrder": "Order of eight karakas",
+      "nodeCoLordship": "Node as co-lord",
+      "brahma": "Brahma rule",
+      "grahaArudhaException": "Graha arudha exception",
+      "sevenKarakaOrder": "Order of seven karakas"
+    },
+    "gochar": {
+      "nodeVedha": "Vedha of the nodes",
+      "nodeObstruction": "Obstruction by the nodes",
+      "ashtakavargaGoodFrom": "Good ashtakavarga from",
+      "transitCentre": "Transit centre"
+    },
+    "rashifal": {
+      "scoreBands": "Score bands"
+    },
+    "kp": {
+      "rulingCount": "Ruling planets counted",
+      "dayLordDay": "Day lord's day",
+      "nodeRulers": "Rulers of the nodes",
+      "retrogradeRejection": "Rejecting retrograde rulers"
+    },
+    "aspect": {
+      "nodeAspects": "Aspects of the nodes",
+      "drishtiTable": "Drishti table"
+    },
+    "state": {
+      "combustionOrbs": "Combustion orbs",
+      "sayanadiGhatis": "Sayanadi ghatis",
+      "sayanadiNodes": "Sayanadi for the nodes",
+      "pushkaraBhaga": "Pushkara bhaga",
+      "maranaSaturn": "Marana place of Saturn",
+      "maranaVenus": "Marana place of Venus"
+    },
+    "strength": {
+      "balaScheme": "Bala scheme",
+      "ekadhipatya": "Ekadhipatya reduction",
+      "shodhana": "Shodhana",
+      "moonBinduFromJupiter": "Moon's bindu from Jupiter",
+      "vimshopaka": "Vimshopaka",
+      "saptavargaja": "Saptavargaja bala",
+      "nathonnatha": "Nathonnatha bala",
+      "preDawnNight": "Night before dawn",
+      "sunAyana": "Sun's ayana bala",
+      "moonPaksha": "Moon's paksha bala",
+      "luminaryCheshta": "Cheshta of the luminaries",
+      "kranti": "Kranti",
+      "kaalaLords": "Kaala lords",
+      "dig": "Dig bala",
+      "drik": "Drik bala",
+      "naisargika": "Naisargika bala",
+      "requiredRupas": "Required rupas",
+      "drekkana": "Drekkana bala",
+      "benefics": "Benefics",
+      "cheshta": "Cheshta bala",
+      "yuddha": "Graha yuddha",
+      "ishtaKashta": "Ishta and kashta",
+      "bhavaDivision": "Bhava bala division",
+      "bhavaDig": "Bhava dig bala",
+      "bhavaDrishti": "Bhava drishti bala",
+      "bhavaSpecialRules": "Bhava bala special rules"
+    },
+    "vargas": {
+      "unattestedDn": "Unattested divisions",
+      "schemes": "Varga schemes"
+    },
+    "calendars": {
+      "civilCalendar": "Civil calendar",
+      "lunarMonth": "Lunar month",
+      "samvatsara": "Samvatsara count",
+      "eras": "Eras",
+      "marginalMonthMinutes": "Marginal month minutes",
+      "kiratYele": "Kirat Yele epoch",
+      "hijriCriterion": "Hijri crescent criterion",
+      "hijriZone": "Hijri sighting zone"
+    },
+    "festivals": {
+      "observer": "Festival observer"
+    },
+    "provider": {
+      "overrides": "Provider overrides",
+      "tier": "Provider tier",
+      "cacheCells": "Cached cells"
+    },
+    "output": {
+      "precision": "Output precision"
+    }
   }
 }

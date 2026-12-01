@@ -188,5 +188,173 @@
       "label": "नियम",
       "note": "वही आकाश और सूर्योदय, दूसरे नियम से पढ़ा गया"
     }
+  },
+  "label": {
+    "frame": {
+      "zodiac": "राशिचक्र",
+      "ayanamsha": "अयनांश",
+      "ayanamshaBasis": "अयनांश का आधार",
+      "node": "पात",
+      "centre": "आकाश का केंद्र",
+      "positions": "स्थिति",
+      "siddhanta": "सिद्धांत",
+      "nakshatraScheme": "नक्षत्र पद्धति",
+      "precession": "पुरस्सरण प्रतिरूप",
+      "nutation": "नुटेशन प्रतिरूप",
+      "frameBias": "फ्रेम बायस"
+    },
+    "houses": {
+      "placementSystem": "भाव पद्धति",
+      "chalitSystem": "भाव चलित पद्धति",
+      "moduleOverrides": "मॉड्यूल के अनुसार भाव पद्धति",
+      "polarPolicy": "ध्रुवों के पास भाव"
+    },
+    "day": {
+      "sunrise": "सूर्योदय की परिपाटी",
+      "moonrise": "चंद्रोदय की परिपाटी",
+      "dayBoundary": "दिन का आरंभ",
+      "polarDayPolicy": "सूर्योदय रहित दिन",
+      "ghatiReckoning": "घटी की गणना",
+      "horaReckoning": "होरा की गणना",
+      "horizon": "क्षितिज प्रतिरूप"
+    },
+    "panchanga": {
+      "centre": "पंचांग का केंद्र",
+      "moonEvents": "चंद्र घटनाएँ",
+      "muhurtaTables": "मुहूर्त तालिकाएँ",
+      "panchakaStart": "पंचक का आरंभ",
+      "panchakaName": "पंचक का नाम",
+      "shivaVasa": "शिववास का पाठ",
+      "varjyam": "वर्ज्य",
+      "amritKalam": "अमृत काल",
+      "lagnaTable": "लग्न तालिका",
+      "durmuhurta": "दुर्मुहूर्त तालिका",
+      "punyaKala": "पुण्यकाल तालिका",
+      "ritu": "ऋतु की गणना",
+      "solarMonthStart": "सौर मास का आरंभ",
+      "eclipseShadow": "ग्रहण की छाया",
+      "eclipseHorizon": "ग्रहण का क्षितिज",
+      "eclipseVedha": "ग्रहण का वेध"
+    },
+    "time": {
+      "dstGap": "डीएसटी से छूटा समय",
+      "dstOverlap": "डीएसटी से दोहराया समय",
+      "unknownTime": "अज्ञात जन्म समय",
+      "deltaT": "ΔT प्रतिरूप",
+      "dut1": "UT1 घटा UTC",
+      "siderealTime": "नाक्षत्र समय प्रतिरूप"
+    },
+    "dasha": {
+      "balance": "दशा शेष",
+      "yearLength": "दशा वर्ष की लंबाई",
+      "depth": "दशा की गहराई",
+      "seedOverflow": "चक्र से आगे बीज",
+      "ashtottariGrouping": "अष्टोत्तरी समूह",
+      "birthPeriod": "जन्म की दशा",
+      "afterCycle": "चक्र के बाद",
+      "kalachakraMembership": "कालचक्र सदस्यता",
+      "kalachakraBalance": "कालचक्र शेष",
+      "kalachakraAfterNinth": "नौवें के बाद कालचक्र",
+      "shantaSign": "शांत राशि",
+      "dualLord": "द्वि स्वामी",
+      "rashiStart": "राशि दशा का आरंभ",
+      "releasingSharedSign": "साझा राशि से मुक्ति",
+      "firdariaNodes": "फिरदारिया में पात",
+      "decennialDivision": "दशवर्षीय विभाजन",
+      "karakaDivision": "कारक विभाजन",
+      "strongestGraha": "सबसे बलवान ग्रह",
+      "ayurdayaPlace": "आयुर्दाय का स्थान",
+      "naisargikaDivision": "नैसर्गिक विभाजन",
+      "ayurdayaSpan": "आयुर्दाय की अवधि",
+      "ayurdayaReadings": "आयुर्दाय के पाठ"
+    },
+    "jaimini": {
+      "charaKarakas": "चर कारक",
+      "eightKarakaOrder": "आठ कारकों का क्रम",
+      "nodeCoLordship": "सह स्वामी पात",
+      "brahma": "ब्रह्मा का नियम",
+      "grahaArudhaException": "ग्रह आरूढ का अपवाद",
+      "sevenKarakaOrder": "सात कारकों का क्रम"
+    },
+    "gochar": {
+      "nodeVedha": "पात का वेध",
+      "nodeObstruction": "पात का अवरोध",
+      "ashtakavargaGoodFrom": "शुभ अष्टकवर्ग से",
+      "transitCentre": "गोचर का केंद्र"
+    },
+    "rashifal": {
+      "scoreBands": "अंक श्रेणियाँ"
+    },
+    "kp": {
+      "rulingCount": "गिने जाने वाले शासक ग्रह",
+      "dayLordDay": "दिनपति का दिन",
+      "nodeRulers": "पात के स्वामी",
+      "retrogradeRejection": "वक्री शासक का त्याग"
+    },
+    "aspect": {
+      "nodeAspects": "पात की दृष्टि",
+      "drishtiTable": "दृष्टि तालिका"
+    },
+    "state": {
+      "combustionOrbs": "अस्त की सीमा",
+      "sayanadiGhatis": "शयनादि घटी",
+      "sayanadiNodes": "पात के शयनादि",
+      "pushkaraBhaga": "पुष्कर भाग",
+      "maranaSaturn": "शनि का मरण स्थान",
+      "maranaVenus": "शुक्र का मरण स्थान"
+    },
+    "strength": {
+      "balaScheme": "बल पद्धति",
+      "ekadhipatya": "एकाधिपत्य शोधन",
+      "shodhana": "शोधन",
+      "moonBinduFromJupiter": "बृहस्पति से चंद्र का बिंदु",
+      "vimshopaka": "विंशोपक",
+      "saptavargaja": "सप्तवर्गज बल",
+      "nathonnatha": "नतोन्नत बल",
+      "preDawnNight": "भोर से पहले की रात",
+      "sunAyana": "सूर्य का अयन बल",
+      "moonPaksha": "चंद्र का पक्ष बल",
+      "luminaryCheshta": "सूर्य-चंद्र की चेष्टा",
+      "kranti": "क्रांति",
+      "kaalaLords": "काल के स्वामी",
+      "dig": "दिग् बल",
+      "drik": "दृग् बल",
+      "naisargika": "नैसर्गिक बल",
+      "requiredRupas": "आवश्यक रूप",
+      "drekkana": "द्रेष्काण बल",
+      "benefics": "शुभ ग्रह",
+      "cheshta": "चेष्टा बल",
+      "yuddha": "ग्रह युद्ध",
+      "ishtaKashta": "इष्ट और कष्ट",
+      "bhavaDivision": "भाव बल विभाजन",
+      "bhavaDig": "भाव दिग् बल",
+      "bhavaDrishti": "भाव दृष्टि बल",
+      "bhavaSpecialRules": "भाव बल के विशेष नियम"
+    },
+    "vargas": {
+      "unattestedDn": "अप्रमाणित वर्ग",
+      "schemes": "वर्ग पद्धतियाँ"
+    },
+    "calendars": {
+      "civilCalendar": "नागरिक कैलेंडर",
+      "lunarMonth": "चांद्र मास",
+      "samvatsara": "संवत्सर की गणना",
+      "eras": "संवत्",
+      "marginalMonthMinutes": "सीमांत मास के मिनट",
+      "kiratYele": "किरात येले संवत् का आरंभ",
+      "hijriCriterion": "हिजरी चंद्रकला की कसौटी",
+      "hijriZone": "हिजरी दर्शन क्षेत्र"
+    },
+    "festivals": {
+      "observer": "त्योहार का दर्शक"
+    },
+    "provider": {
+      "overrides": "प्रदाता के ओवरराइड",
+      "tier": "प्रदाता का स्तर",
+      "cacheCells": "कैश किए गए खाने"
+    },
+    "output": {
+      "precision": "परिणाम की परिशुद्धता"
+    }
   }
 }

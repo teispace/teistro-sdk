@@ -200,7 +200,25 @@ impl Knob {
     /// pack's keys are (`frame.ayanamshaBasis`).
     #[must_use]
     pub fn effect_key(&self) -> String {
-        let mut key = format!("sdk.settings.effect.{}.", self.group);
+        self.message_key("effect")
+    }
+
+    /// The key of its label in the locale packs:
+    /// `sdk.settings.label.<group>.<knob>` (SR-117).
+    ///
+    /// ```
+    /// use teistro_core::settings::Settings;
+    ///
+    /// assert_eq!(Settings::knobs()[0].label_key(), "sdk.settings.label.frame.zodiac");
+    /// ```
+    #[must_use]
+    pub fn label_key(&self) -> String {
+        self.message_key("label")
+    }
+
+    /// `sdk.settings.<section>.<group>.<knob>`, the knob in camelCase.
+    fn message_key(&self, section: &str) -> String {
+        let mut key = format!("sdk.settings.{section}.{}.", self.group);
         let mut upper = false;
         for c in self.name.chars() {
             if c == '_' {
@@ -488,6 +506,9 @@ pub struct KnobExplained {
     /// What it changes, in one line: the `sdk.settings.effect.<group>.<knob>`
     /// message in the context's locale.
     pub effect: String,
+    /// Its name on a settings screen: the `sdk.settings.label.<group>.<knob>`
+    /// message in the context's locale (SR-117).
+    pub label: String,
     /// Where a settings screen shows it (SR-117).
     pub tier: KnobTier,
     /// What values it takes (SR-117).
@@ -657,6 +678,7 @@ impl Resolved {
                     citation: origin.source.map(KnobSource::from),
                     moves: knob.moves,
                     effect: effect(&knob.effect_key()),
+                    label: effect(&knob.label_key()),
                     tier: knob.tier,
                     values: knob.shape.into(),
                     incompatible: knob.incompatible(),

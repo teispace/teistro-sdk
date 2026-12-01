@@ -19,11 +19,13 @@ use teistro::settings::{Layer, Settings, SettingsQuery};
 const LOCALES: [&str; 5] = ["en-Latn", "ne-Deva-NP", "hi-Deva-IN", "sa-Deva", "sa-Latn"];
 
 #[test]
-fn every_knob_has_an_effect_note_in_every_shipped_locale() {
+fn every_knob_has_an_effect_note_and_a_label_in_every_shipped_locale() {
     let sdk = Context::builder().build().unwrap();
     let intl = sdk.locale_engine();
-    for knob in Settings::knobs() {
-        let key = knob.effect_key();
+    for (knob, key) in Settings::knobs()
+        .into_iter()
+        .flat_map(|knob| [(knob, knob.effect_key()), (knob, knob.label_key())])
+    {
         for locale in LOCALES {
             let note = intl.render_in(locale, &key, &teistro::Params::new());
             assert_eq!(
