@@ -259,7 +259,10 @@ package goes to a registry.
   text's words in its bundles (about 49 kB of `en-Latn`'s sources for the
   three) and refuses a request for it as `UNSUPPORTED` naming the
   feature. A build that names `full`, the default, is unchanged.
-  No number moves.
+  **A consumer with `default-features = false` must name the switches it
+  shows:** `rashifal_answers` asked for readings refuses without
+  `rashifal-reading`, as muhurta reasons do without `muhurta-reasons` and a
+  festival's about text without `festival-about`. No number moves.
 
 - **A rashifal area's name, and its note as a line of its own.** The
   reading voice gains `sdk.voice.rashifal.areaName` (`$area`: WORK, MONEY,
