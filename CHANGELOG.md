@@ -41,6 +41,15 @@ the previous release, not by nobody having looked.
   is added (18 September 2020, 18 July 2023, 17 May 2026). Eclipses are
   left to a design (C2446).
 
+- **A month cell's date goes back in unchanged (JavaScript).** Month cells
+  handed back a date whose `calendar` and `era` carried serde's spelling
+  (`BIKRAM_SAMBAT`, `VIKRAMA`), so `calendar.convert` refused the date it
+  had been given. Every date the layer hands back now carries the
+  catalogue's members (`Calendar.BikramSambat`, `era.VIKRAMA`), whichever
+  spelling the record held. Python, Dart and Java decode to typed members
+  and were not affected. Numbers: none; code comparing a cell's calendar
+  to `'BIKRAM_SAMBAT'` compares to `Calendar.BikramSambat`.
+
 ## 1.0.0-rc.13
 
 The thirteenth release candidate of 1.0.0. 1.0.0-rc.12 was tagged, but its
