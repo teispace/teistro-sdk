@@ -7374,6 +7374,1209 @@ final class MessagesSdkSettingsReason {
   MessagesSdkSettingsReasonSunrise get sunrise => MessagesSdkSettingsReasonSunrise(_r);
 }
 
+final class MessagesSdkSettingsValueAfterCycle {
+  const MessagesSdkSettingsValueAfterCycle(this._r);
+
+  final Renderer _r;
+
+  String end() => _r.render('sdk.settings.value.afterCycle.END');
+  String repeat() => _r.render('sdk.settings.value.afterCycle.REPEAT');
+}
+
+final class MessagesSdkSettingsValueAmritKalam {
+  const MessagesSdkSettingsValueAmritKalam(this._r);
+
+  final Renderer _r;
+
+  String none() => _r.render('sdk.settings.value.amritKalam.NONE');
+  String prasnaMarga() => _r.render('sdk.settings.value.amritKalam.PRASNA_MARGA');
+  String raman() => _r.render('sdk.settings.value.amritKalam.RAMAN');
+}
+
+final class MessagesSdkSettingsValueAntardashaPlace {
+  const MessagesSdkSettingsValueAntardashaPlace(this._r);
+
+  final Renderer _r;
+
+  String house() => _r.render('sdk.settings.value.antardashaPlace.HOUSE');
+  String share() => _r.render('sdk.settings.value.antardashaPlace.SHARE');
+}
+
+final class MessagesSdkSettingsValueAshtakavargaGoodFrom {
+  const MessagesSdkSettingsValueAshtakavargaGoodFrom(this._r);
+
+  final Renderer _r;
+
+  String five() => _r.render('sdk.settings.value.ashtakavargaGoodFrom.FIVE');
+  String four() => _r.render('sdk.settings.value.ashtakavargaGoodFrom.FOUR');
+}
+
+final class MessagesSdkSettingsValueAshtottariGrouping {
+  const MessagesSdkSettingsValueAshtottariGrouping(this._r);
+
+  final Renderer _r;
+
+  String fourAndThree() => _r.render('sdk.settings.value.ashtottariGrouping.FOUR_AND_THREE');
+  String threeEach() => _r.render('sdk.settings.value.ashtottariGrouping.THREE_EACH');
+}
+
+final class MessagesSdkSettingsValueAyanamshaBasis {
+  const MessagesSdkSettingsValueAyanamshaBasis(this._r);
+
+  final Renderer _r;
+
+  String mean() => _r.render('sdk.settings.value.ayanamshaBasis.MEAN');
+  String true$() => _r.render('sdk.settings.value.ayanamshaBasis.TRUE');
+}
+
+final class MessagesSdkSettingsValueAyurdayaReadings {
+  const MessagesSdkSettingsValueAyurdayaReadings(this._r);
+
+  final Renderer _r;
+
+  String bphs() => _r.render('sdk.settings.value.ayurdayaReadings.BPHS');
+  String jatakaParijata() => _r.render('sdk.settings.value.ayurdayaReadings.JATAKA_PARIJATA');
+}
+
+final class MessagesSdkSettingsValueAyurdayaSpan {
+  const MessagesSdkSettingsValueAyurdayaSpan(this._r);
+
+  final Renderer _r;
+
+  String amsayu() => _r.render('sdk.settings.value.ayurdayaSpan.AMSAYU');
+  String nisargayu() => _r.render('sdk.settings.value.ayurdayaSpan.NISARGAYU');
+  String pindayu() => _r.render('sdk.settings.value.ayurdayaSpan.PINDAYU');
+  String strongest() => _r.render('sdk.settings.value.ayurdayaSpan.STRONGEST');
+}
+
+final class MessagesSdkSettingsValueBalance {
+  const MessagesSdkSettingsValueBalance(this._r);
+
+  final Renderer _r;
+
+  String spatial() => _r.render('sdk.settings.value.balance.SPATIAL');
+  String temporal() => _r.render('sdk.settings.value.balance.TEMPORAL');
+}
+
+final class MessagesSdkSettingsValueBenefics {
+  const MessagesSdkSettingsValueBenefics(this._r);
+
+  final Renderer _r;
+
+  String conditional() => _r.render('sdk.settings.value.benefics.CONDITIONAL');
+  String fixed() => _r.render('sdk.settings.value.benefics.FIXED');
+}
+
+final class MessagesSdkSettingsValueBhavaBalaDivision {
+  const MessagesSdkSettingsValueBhavaBalaDivision(this._r);
+
+  final Renderer _r;
+
+  String chalit() => _r.render('sdk.settings.value.bhavaBalaDivision.CHALIT');
+  String placement() => _r.render('sdk.settings.value.bhavaBalaDivision.PLACEMENT');
+}
+
+final class MessagesSdkSettingsValueBhavaDig {
+  const MessagesSdkSettingsValueBhavaDig(this._r);
+
+  final Renderer _r;
+
+  String bphs() => _r.render('sdk.settings.value.bhavaDig.BPHS');
+  String sripati() => _r.render('sdk.settings.value.bhavaDig.SRIPATI');
+  String wholeSign() => _r.render('sdk.settings.value.bhavaDig.WHOLE_SIGN');
+}
+
+final class MessagesSdkSettingsValueBhavaDrishti {
+  const MessagesSdkSettingsValueBhavaDrishti(this._r);
+
+  final Renderer _r;
+
+  String quarterOfDig() => _r.render('sdk.settings.value.bhavaDrishti.QUARTER_OF_DIG');
+  String sphuta() => _r.render('sdk.settings.value.bhavaDrishti.SPHUTA');
+}
+
+final class MessagesSdkSettingsValueBhavaSpecialRules {
+  const MessagesSdkSettingsValueBhavaSpecialRules(this._r);
+
+  final Renderer _r;
+
+  String bphs() => _r.render('sdk.settings.value.bhavaSpecialRules.BPHS');
+  String none() => _r.render('sdk.settings.value.bhavaSpecialRules.NONE');
+}
+
+final class MessagesSdkSettingsValueBirthPeriod {
+  const MessagesSdkSettingsValueBirthPeriod(this._r);
+
+  final Renderer _r;
+
+  String compressed() => _r.render('sdk.settings.value.birthPeriod.COMPRESSED');
+  String elapsed() => _r.render('sdk.settings.value.birthPeriod.ELAPSED');
+}
+
+final class MessagesSdkSettingsValueBrahmaRule {
+  const MessagesSdkSettingsValueBrahmaRule(this._r);
+
+  final Renderer _r;
+
+  String translatorsNote() => _r.render('sdk.settings.value.brahmaRule.TRANSLATORS_NOTE');
+  String verses() => _r.render('sdk.settings.value.brahmaRule.VERSES');
+}
+
+final class MessagesSdkSettingsValueCentre {
+  const MessagesSdkSettingsValueCentre(this._r);
+
+  final Renderer _r;
+
+  String geocentric() => _r.render('sdk.settings.value.centre.GEOCENTRIC');
+  String topocentric() => _r.render('sdk.settings.value.centre.TOPOCENTRIC');
+}
+
+final class MessagesSdkSettingsValueCharaKarakas {
+  const MessagesSdkSettingsValueCharaKarakas(this._r);
+
+  final Renderer _r;
+
+  String eight() => _r.render('sdk.settings.value.charaKarakas.EIGHT');
+  String eightOnATie() => _r.render('sdk.settings.value.charaKarakas.EIGHT_ON_A_TIE');
+  String seven() => _r.render('sdk.settings.value.charaKarakas.SEVEN');
+}
+
+final class MessagesSdkSettingsValueCheshta {
+  const MessagesSdkSettingsValueCheshta(this._r);
+
+  final Renderer _r;
+
+  String recordingEngine() => _r.render('sdk.settings.value.cheshta.RECORDING_ENGINE');
+  String sripati() => _r.render('sdk.settings.value.cheshta.SRIPATI');
+}
+
+final class MessagesSdkSettingsValueCrescentCriterion {
+  const MessagesSdkSettingsValueCrescentCriterion(this._r);
+
+  final Renderer _r;
+
+  String odeh2006() => _r.render('sdk.settings.value.crescentCriterion.ODEH_2006');
+  String yallop1997() => _r.render('sdk.settings.value.crescentCriterion.YALLOP_1997');
+}
+
+final class MessagesSdkSettingsValueCrescentZone {
+  const MessagesSdkSettingsValueCrescentZone(this._r);
+
+  final Renderer _r;
+
+  String a() => _r.render('sdk.settings.value.crescentZone.A');
+  String b() => _r.render('sdk.settings.value.crescentZone.B');
+  String c() => _r.render('sdk.settings.value.crescentZone.C');
+  String d() => _r.render('sdk.settings.value.crescentZone.D');
+}
+
+final class MessagesSdkSettingsValueDayBoundary {
+  const MessagesSdkSettingsValueDayBoundary(this._r);
+
+  final Renderer _r;
+
+  String midnight() => _r.render('sdk.settings.value.dayBoundary.MIDNIGHT');
+  String noon() => _r.render('sdk.settings.value.dayBoundary.NOON');
+  String sunrise() => _r.render('sdk.settings.value.dayBoundary.SUNRISE');
+  String sunset() => _r.render('sdk.settings.value.dayBoundary.SUNSET');
+}
+
+final class MessagesSdkSettingsValueDayLordDay {
+  const MessagesSdkSettingsValueDayLordDay(this._r);
+
+  final Renderer _r;
+
+  String civil() => _r.render('sdk.settings.value.dayLordDay.CIVIL');
+  String sunrise() => _r.render('sdk.settings.value.dayLordDay.SUNRISE');
+}
+
+final class MessagesSdkSettingsValueDecennialDivision {
+  const MessagesSdkSettingsValueDecennialDivision(this._r);
+
+  final Renderer _r;
+
+  String cycles() => _r.render('sdk.settings.value.decennialDivision.CYCLES');
+  String proportional() => _r.render('sdk.settings.value.decennialDivision.PROPORTIONAL');
+}
+
+final class MessagesSdkSettingsValueDeltaT {
+  const MessagesSdkSettingsValueDeltaT(this._r);
+
+  final Renderer _r;
+
+  String espenakMeeus2006() => _r.render('sdk.settings.value.deltaT.ESPENAK_MEEUS_2006');
+  String provider() => _r.render('sdk.settings.value.deltaT.PROVIDER');
+  String stephensonMorrisonHohenkerk2016() => _r.render('sdk.settings.value.deltaT.STEPHENSON_MORRISON_HOHENKERK_2016');
+  String tableThenModel() => _r.render('sdk.settings.value.deltaT.TABLE_THEN_MODEL');
+}
+
+final class MessagesSdkSettingsValueDigKendras {
+  const MessagesSdkSettingsValueDigKendras(this._r);
+
+  final Renderer _r;
+
+  String angles() => _r.render('sdk.settings.value.digKendras.ANGLES');
+  String lagnaProjection() => _r.render('sdk.settings.value.digKendras.LAGNA_PROJECTION');
+}
+
+final class MessagesSdkSettingsValueDip {
+  const MessagesSdkSettingsValueDip(this._r);
+
+  final Renderer _r;
+
+  String geometric() => _r.render('sdk.settings.value.dip.GEOMETRIC');
+  String none() => _r.render('sdk.settings.value.dip.NONE');
+  String refracted() => _r.render('sdk.settings.value.dip.REFRACTED');
+}
+
+final class MessagesSdkSettingsValueDrekkana {
+  const MessagesSdkSettingsValueDrekkana(this._r);
+
+  final Renderer _r;
+
+  String maleFemaleNeuter() => _r.render('sdk.settings.value.drekkana.MALE_FEMALE_NEUTER');
+  String maleNeuterFemale() => _r.render('sdk.settings.value.drekkana.MALE_NEUTER_FEMALE');
+}
+
+final class MessagesSdkSettingsValueDrik {
+  const MessagesSdkSettingsValueDrik(this._r);
+
+  final Renderer _r;
+
+  String full() => _r.render('sdk.settings.value.drik.FULL');
+  String quarter() => _r.render('sdk.settings.value.drik.QUARTER');
+  String quarterWithJupiterMercury() => _r.render('sdk.settings.value.drik.QUARTER_WITH_JUPITER_MERCURY');
+}
+
+final class MessagesSdkSettingsValueDstGap {
+  const MessagesSdkSettingsValueDstGap(this._r);
+
+  final Renderer _r;
+
+  String error() => _r.render('sdk.settings.value.dstGap.ERROR');
+  String shiftForward() => _r.render('sdk.settings.value.dstGap.SHIFT_FORWARD');
+}
+
+final class MessagesSdkSettingsValueDstOverlap {
+  const MessagesSdkSettingsValueDstOverlap(this._r);
+
+  final Renderer _r;
+
+  String earlier() => _r.render('sdk.settings.value.dstOverlap.EARLIER');
+  String error() => _r.render('sdk.settings.value.dstOverlap.ERROR');
+  String later() => _r.render('sdk.settings.value.dstOverlap.LATER');
+}
+
+final class MessagesSdkSettingsValueDualLord {
+  const MessagesSdkSettingsValueDualLord(this._r);
+
+  final Renderer _r;
+
+  String bphs() => _r.render('sdk.settings.value.dualLord.BPHS');
+  String kendra() => _r.render('sdk.settings.value.dualLord.KENDRA');
+}
+
+final class MessagesSdkSettingsValueDurmuhurtaTable {
+  const MessagesSdkSettingsValueDurmuhurtaTable(this._r);
+
+  final Renderer _r;
+
+  String muhurtaChintamani() => _r.render('sdk.settings.value.durmuhurtaTable.MUHURTA_CHINTAMANI');
+  String raman() => _r.render('sdk.settings.value.durmuhurtaTable.RAMAN');
+}
+
+final class MessagesSdkSettingsValueEclipseShadow {
+  const MessagesSdkSettingsValueEclipseShadow(this._r);
+
+  final Renderer _r;
+
+  String chauvenet() => _r.render('sdk.settings.value.eclipseShadow.CHAUVENET');
+  String danjon() => _r.render('sdk.settings.value.eclipseShadow.DANJON');
+}
+
+final class MessagesSdkSettingsValueEclipseVedha {
+  const MessagesSdkSettingsValueEclipseVedha(this._r);
+
+  final Renderer _r;
+
+  String dharmasindhu() => _r.render('sdk.settings.value.eclipseVedha.DHARMASINDHU');
+  String fixedHours() => _r.render('sdk.settings.value.eclipseVedha.FIXED_HOURS');
+  String fullLunarFour() => _r.render('sdk.settings.value.eclipseVedha.FULL_LUNAR_FOUR');
+}
+
+final class MessagesSdkSettingsValueEightKarakaOrder {
+  const MessagesSdkSettingsValueEightKarakaOrder(this._r);
+
+  final Renderer _r;
+
+  String parashara() => _r.render('sdk.settings.value.eightKarakaOrder.PARASHARA');
+  String pitrikarakaLast() => _r.render('sdk.settings.value.eightKarakaOrder.PITRIKARAKA_LAST');
+}
+
+final class MessagesSdkSettingsValueEkadhipatya {
+  const MessagesSdkSettingsValueEkadhipatya(this._r);
+
+  final Renderer _r;
+
+  String bphs() => _r.render('sdk.settings.value.ekadhipatya.BPHS');
+  String emptyToZero() => _r.render('sdk.settings.value.ekadhipatya.EMPTY_TO_ZERO');
+}
+
+final class MessagesSdkSettingsValueFestivalObserver {
+  const MessagesSdkSettingsValueFestivalObserver(this._r);
+
+  final Renderer _r;
+
+  String every() => _r.render('sdk.settings.value.festivalObserver.EVERY');
+  String gaudiya() => _r.render('sdk.settings.value.festivalObserver.GAUDIYA');
+  String smarta() => _r.render('sdk.settings.value.festivalObserver.SMARTA');
+  String smartaRenunciant() => _r.render('sdk.settings.value.festivalObserver.SMARTA_RENUNCIANT');
+  String vaishnava() => _r.render('sdk.settings.value.festivalObserver.VAISHNAVA');
+}
+
+final class MessagesSdkSettingsValueFirdariaNodes {
+  const MessagesSdkSettingsValueFirdariaNodes(this._r);
+
+  final Renderer _r;
+
+  String afterMars() => _r.render('sdk.settings.value.firdariaNodes.AFTER_MARS');
+  String end() => _r.render('sdk.settings.value.firdariaNodes.END');
+}
+
+final class MessagesSdkSettingsValueFrameBias {
+  const MessagesSdkSettingsValueFrameBias(this._r);
+
+  final Renderer _r;
+
+  String iau2000() => _r.render('sdk.settings.value.frameBias.IAU_2000');
+  String iau2006() => _r.render('sdk.settings.value.frameBias.IAU_2006');
+  String none() => _r.render('sdk.settings.value.frameBias.NONE');
+}
+
+final class MessagesSdkSettingsValueGhatiReckoning {
+  const MessagesSdkSettingsValueGhatiReckoning(this._r);
+
+  final Renderer _r;
+
+  String civil() => _r.render('sdk.settings.value.ghatiReckoning.CIVIL');
+  String proportional() => _r.render('sdk.settings.value.ghatiReckoning.PROPORTIONAL');
+}
+
+final class MessagesSdkSettingsValueGrahaArudhaException {
+  const MessagesSdkSettingsValueGrahaArudhaException(this._r);
+
+  final Renderer _r;
+
+  String asBhavas() => _r.render('sdk.settings.value.grahaArudhaException.AS_BHAVAS');
+  String none() => _r.render('sdk.settings.value.grahaArudhaException.NONE');
+}
+
+final class MessagesSdkSettingsValueGrahaDivision {
+  const MessagesSdkSettingsValueGrahaDivision(this._r);
+
+  final Renderer _r;
+
+  String equal() => _r.render('sdk.settings.value.grahaDivision.EQUAL');
+  String proportional() => _r.render('sdk.settings.value.grahaDivision.PROPORTIONAL');
+}
+
+final class MessagesSdkSettingsValueHoraReckoning {
+  const MessagesSdkSettingsValueHoraReckoning(this._r);
+
+  final Renderer _r;
+
+  String equal() => _r.render('sdk.settings.value.horaReckoning.EQUAL');
+  String proportional() => _r.render('sdk.settings.value.horaReckoning.PROPORTIONAL');
+}
+
+final class MessagesSdkSettingsValueIshtaKashta {
+  const MessagesSdkSettingsValueIshtaKashta(this._r);
+
+  final Renderer _r;
+
+  String rays() => _r.render('sdk.settings.value.ishtaKashta.RAYS');
+  String shadbalaCheshta() => _r.render('sdk.settings.value.ishtaKashta.SHADBALA_CHESHTA');
+  String squareRoots() => _r.render('sdk.settings.value.ishtaKashta.SQUARE_ROOTS');
+}
+
+final class MessagesSdkSettingsValueKaalaLords {
+  const MessagesSdkSettingsValueKaalaLords(this._r);
+
+  final Renderer _r;
+
+  String ahargana() => _r.render('sdk.settings.value.kaalaLords.AHARGANA');
+  String sankranti() => _r.render('sdk.settings.value.kaalaLords.SANKRANTI');
+}
+
+final class MessagesSdkSettingsValueKalachakraAfterNinth {
+  const MessagesSdkSettingsValueKalachakraAfterNinth(this._r);
+
+  final Renderer _r;
+
+  String repeat() => _r.render('sdk.settings.value.kalachakraAfterNinth.REPEAT');
+  String reverse() => _r.render('sdk.settings.value.kalachakraAfterNinth.REVERSE');
+}
+
+final class MessagesSdkSettingsValueKalachakraBalance {
+  const MessagesSdkSettingsValueKalachakraBalance(this._r);
+
+  final Renderer _r;
+
+  String firstSign() => _r.render('sdk.settings.value.kalachakraBalance.FIRST_SIGN');
+  String wholePada() => _r.render('sdk.settings.value.kalachakraBalance.WHOLE_PADA');
+}
+
+final class MessagesSdkSettingsValueKalachakraMembership {
+  const MessagesSdkSettingsValueKalachakraMembership(this._r);
+
+  final Renderer _r;
+
+  String listed() => _r.render('sdk.settings.value.kalachakraMembership.LISTED');
+  String triad() => _r.render('sdk.settings.value.kalachakraMembership.TRIAD');
+}
+
+final class MessagesSdkSettingsValueKiratYeleEpoch {
+  const MessagesSdkSettingsValueKiratYeleEpoch(this._r);
+
+  final Renderer _r;
+
+  String kirati() => _r.render('sdk.settings.value.kiratYeleEpoch.KIRATI');
+  String yalambar() => _r.render('sdk.settings.value.kiratYeleEpoch.YALAMBAR');
+}
+
+final class MessagesSdkSettingsValueKranti {
+  const MessagesSdkSettingsValueKranti(this._r);
+
+  final Renderer _r;
+
+  String ecliptic() => _r.render('sdk.settings.value.kranti.ECLIPTIC');
+  String hinduTable() => _r.render('sdk.settings.value.kranti.HINDU_TABLE');
+  String khanda() => _r.render('sdk.settings.value.kranti.KHANDA');
+  String true$() => _r.render('sdk.settings.value.kranti.TRUE');
+}
+
+final class MessagesSdkSettingsValueLuminaryCheshta {
+  const MessagesSdkSettingsValueLuminaryCheshta(this._r);
+
+  final Renderer _r;
+
+  String ayanaAndElongation() => _r.render('sdk.settings.value.luminaryCheshta.AYANA_AND_ELONGATION');
+  String ayanaAndPaksha() => _r.render('sdk.settings.value.luminaryCheshta.AYANA_AND_PAKSHA');
+  String none() => _r.render('sdk.settings.value.luminaryCheshta.NONE');
+}
+
+final class MessagesSdkSettingsValueLunarMonth {
+  const MessagesSdkSettingsValueLunarMonth(this._r);
+
+  final Renderer _r;
+
+  String amanta() => _r.render('sdk.settings.value.lunarMonth.AMANTA');
+  String purnimanta() => _r.render('sdk.settings.value.lunarMonth.PURNIMANTA');
+}
+
+final class MessagesSdkSettingsValueMaranaSaturn {
+  const MessagesSdkSettingsValueMaranaSaturn(this._r);
+
+  final Renderer _r;
+
+  String birthStar() => _r.render('sdk.settings.value.maranaSaturn.BIRTH_STAR');
+  String first() => _r.render('sdk.settings.value.maranaSaturn.FIRST');
+}
+
+final class MessagesSdkSettingsValueMaranaVenus {
+  const MessagesSdkSettingsValueMaranaVenus(this._r);
+
+  final Renderer _r;
+
+  String enemySign() => _r.render('sdk.settings.value.maranaVenus.ENEMY_SIGN');
+  String sixth() => _r.render('sdk.settings.value.maranaVenus.SIXTH');
+}
+
+final class MessagesSdkSettingsValueMoonBinduFromJupiter {
+  const MessagesSdkSettingsValueMoonBinduFromJupiter(this._r);
+
+  final Renderer _r;
+
+  String second() => _r.render('sdk.settings.value.moonBinduFromJupiter.SECOND');
+  String twelfth() => _r.render('sdk.settings.value.moonBinduFromJupiter.TWELFTH');
+}
+
+final class MessagesSdkSettingsValueMoonEvents {
+  const MessagesSdkSettingsValueMoonEvents(this._r);
+
+  final Renderer _r;
+
+  String civilDay() => _r.render('sdk.settings.value.moonEvents.CIVIL_DAY');
+  String window() => _r.render('sdk.settings.value.moonEvents.WINDOW');
+}
+
+final class MessagesSdkSettingsValueMoonPaksha {
+  const MessagesSdkSettingsValueMoonPaksha(this._r);
+
+  final Renderer _r;
+
+  String doubled() => _r.render('sdk.settings.value.moonPaksha.DOUBLED');
+  String once() => _r.render('sdk.settings.value.moonPaksha.ONCE');
+}
+
+final class MessagesSdkSettingsValueNaisargika {
+  const MessagesSdkSettingsValueNaisargika(this._r);
+
+  final Renderer _r;
+
+  String exact() => _r.render('sdk.settings.value.naisargika.EXACT');
+  String hundredths() => _r.render('sdk.settings.value.naisargika.HUNDREDTHS');
+}
+
+final class MessagesSdkSettingsValueNaisargikaDivision {
+  const MessagesSdkSettingsValueNaisargikaDivision(this._r);
+
+  final Renderer _r;
+
+  String equal() => _r.render('sdk.settings.value.naisargikaDivision.EQUAL');
+  String proportional() => _r.render('sdk.settings.value.naisargikaDivision.PROPORTIONAL');
+  String shares() => _r.render('sdk.settings.value.naisargikaDivision.SHARES');
+}
+
+final class MessagesSdkSettingsValueNakshatraScheme {
+  const MessagesSdkSettingsValueNakshatraScheme(this._r);
+
+  final Renderer _r;
+
+  String twentyEight() => _r.render('sdk.settings.value.nakshatraScheme.TWENTY_EIGHT');
+  String twentySeven() => _r.render('sdk.settings.value.nakshatraScheme.TWENTY_SEVEN');
+}
+
+final class MessagesSdkSettingsValueNathonnatha {
+  const MessagesSdkSettingsValueNathonnatha(this._r);
+
+  final Renderer _r;
+
+  String arc() => _r.render('sdk.settings.value.nathonnatha.ARC');
+  String midnight() => _r.render('sdk.settings.value.nathonnatha.MIDNIGHT');
+}
+
+final class MessagesSdkSettingsValueNode {
+  const MessagesSdkSettingsValueNode(this._r);
+
+  final Renderer _r;
+
+  String mean() => _r.render('sdk.settings.value.node.MEAN');
+  String true$() => _r.render('sdk.settings.value.node.TRUE');
+}
+
+final class MessagesSdkSettingsValueNodeAspects {
+  const MessagesSdkSettingsValueNodeAspects(this._r);
+
+  final Renderer _r;
+
+  String fiveSevenNine() => _r.render('sdk.settings.value.nodeAspects.FIVE_SEVEN_NINE');
+  String none() => _r.render('sdk.settings.value.nodeAspects.NONE');
+  String threeSevenEleven() => _r.render('sdk.settings.value.nodeAspects.THREE_SEVEN_ELEVEN');
+}
+
+final class MessagesSdkSettingsValueNodeCoLordship {
+  const MessagesSdkSettingsValueNodeCoLordship(this._r);
+
+  final Renderer _r;
+
+  String both() => _r.render('sdk.settings.value.nodeCoLordship.BOTH');
+  String none() => _r.render('sdk.settings.value.nodeCoLordship.NONE');
+  String strongerLord() => _r.render('sdk.settings.value.nodeCoLordship.STRONGER_LORD');
+}
+
+final class MessagesSdkSettingsValueNodeObstruction {
+  const MessagesSdkSettingsValueNodeObstruction(this._r);
+
+  final Renderer _r;
+
+  String eachOtherToo() => _r.render('sdk.settings.value.nodeObstruction.EACH_OTHER_TOO');
+  String none() => _r.render('sdk.settings.value.nodeObstruction.NONE');
+  String notEachOther() => _r.render('sdk.settings.value.nodeObstruction.NOT_EACH_OTHER');
+}
+
+final class MessagesSdkSettingsValueNodeRulers {
+  const MessagesSdkSettingsValueNodeRulers(this._r);
+
+  final Renderer _r;
+
+  String sign() => _r.render('sdk.settings.value.nodeRulers.SIGN');
+  String signOrConjoined() => _r.render('sdk.settings.value.nodeRulers.SIGN_OR_CONJOINED');
+}
+
+final class MessagesSdkSettingsValueNodeVedha {
+  const MessagesSdkSettingsValueNodeVedha(this._r);
+
+  final Renderer _r;
+
+  String likeTheSun() => _r.render('sdk.settings.value.nodeVedha.LIKE_THE_SUN');
+  String none() => _r.render('sdk.settings.value.nodeVedha.NONE');
+}
+
+final class MessagesSdkSettingsValueNutation {
+  const MessagesSdkSettingsValueNutation(this._r);
+
+  final Renderer _r;
+
+  String iau1980() => _r.render('sdk.settings.value.nutation.IAU_1980');
+  String iau2000a() => _r.render('sdk.settings.value.nutation.IAU_2000A');
+  String iau2000b() => _r.render('sdk.settings.value.nutation.IAU_2000B');
+}
+
+final class MessagesSdkSettingsValueOverridePolicy {
+  const MessagesSdkSettingsValueOverridePolicy(this._r);
+
+  final Renderer _r;
+
+  String nativeOnly() => _r.render('sdk.settings.value.overridePolicy.NATIVE_ONLY');
+  String preferNative() => _r.render('sdk.settings.value.overridePolicy.PREFER_NATIVE');
+  String sdkOnly() => _r.render('sdk.settings.value.overridePolicy.SDK_ONLY');
+}
+
+final class MessagesSdkSettingsValuePanchakaName {
+  const MessagesSdkSettingsValuePanchakaName(this._r);
+
+  final Renderer _r;
+
+  String none() => _r.render('sdk.settings.value.panchakaName.NONE');
+  String weekday() => _r.render('sdk.settings.value.panchakaName.WEEKDAY');
+}
+
+final class MessagesSdkSettingsValuePanchakaStart {
+  const MessagesSdkSettingsValuePanchakaStart(this._r);
+
+  final Renderer _r;
+
+  String aquarius() => _r.render('sdk.settings.value.panchakaStart.AQUARIUS');
+  String dhanishtha() => _r.render('sdk.settings.value.panchakaStart.DHANISHTHA');
+}
+
+final class MessagesSdkSettingsValuePolarDayPolicy {
+  const MessagesSdkSettingsValuePolarDayPolicy(this._r);
+
+  final Renderer _r;
+
+  String civilMidnight() => _r.render('sdk.settings.value.polarDayPolicy.CIVIL_MIDNIGHT');
+  String nearestEvent() => _r.render('sdk.settings.value.polarDayPolicy.NEAREST_EVENT');
+  String undefined() => _r.render('sdk.settings.value.polarDayPolicy.UNDEFINED');
+}
+
+final class MessagesSdkSettingsValuePolarPolicy {
+  const MessagesSdkSettingsValuePolarPolicy(this._r);
+
+  final Renderer _r;
+
+  String clamp() => _r.render('sdk.settings.value.polarPolicy.CLAMP');
+  String error() => _r.render('sdk.settings.value.polarPolicy.ERROR');
+  String fallbackPorphyry() => _r.render('sdk.settings.value.polarPolicy.FALLBACK_PORPHYRY');
+  String fallbackWholeSign() => _r.render('sdk.settings.value.polarPolicy.FALLBACK_WHOLE_SIGN');
+}
+
+final class MessagesSdkSettingsValuePositions {
+  const MessagesSdkSettingsValuePositions(this._r);
+
+  final Renderer _r;
+
+  String apparent() => _r.render('sdk.settings.value.positions.APPARENT');
+  String true$() => _r.render('sdk.settings.value.positions.TRUE');
+}
+
+final class MessagesSdkSettingsValuePreDawnNight {
+  const MessagesSdkSettingsValuePreDawnNight(this._r);
+
+  final Renderer _r;
+
+  String previousEvening() => _r.render('sdk.settings.value.preDawnNight.PREVIOUS_EVENING');
+  String sameEvening() => _r.render('sdk.settings.value.preDawnNight.SAME_EVENING');
+}
+
+final class MessagesSdkSettingsValuePrecession {
+  const MessagesSdkSettingsValuePrecession(this._r);
+
+  final Renderer _r;
+
+  String iau1976() => _r.render('sdk.settings.value.precession.IAU_1976');
+  String iau2006() => _r.render('sdk.settings.value.precession.IAU_2006');
+  String newcomb() => _r.render('sdk.settings.value.precession.NEWCOMB');
+  String vondrak2011() => _r.render('sdk.settings.value.precession.VONDRAK_2011');
+}
+
+final class MessagesSdkSettingsValuePunyaKalaTable {
+  const MessagesSdkSettingsValuePunyaKalaTable(this._r);
+
+  final Renderer _r;
+
+  String dharmasindhu() => _r.render('sdk.settings.value.punyaKalaTable.DHARMASINDHU');
+  String hemadri() => _r.render('sdk.settings.value.punyaKalaTable.HEMADRI');
+  String madhava() => _r.render('sdk.settings.value.punyaKalaTable.MADHAVA');
+}
+
+final class MessagesSdkSettingsValuePushkaraBhaga {
+  const MessagesSdkSettingsValuePushkaraBhaga(this._r);
+
+  final Renderer _r;
+
+  String jatakaParijata() => _r.render('sdk.settings.value.pushkaraBhaga.JATAKA_PARIJATA');
+  String vidyamadhaviya() => _r.render('sdk.settings.value.pushkaraBhaga.VIDYAMADHAVIYA');
+}
+
+final class MessagesSdkSettingsValueRashiStart {
+  const MessagesSdkSettingsValueRashiStart(this._r);
+
+  final Renderer _r;
+
+  String lagna() => _r.render('sdk.settings.value.rashiStart.LAGNA');
+  String stronger() => _r.render('sdk.settings.value.rashiStart.STRONGER');
+}
+
+final class MessagesSdkSettingsValueRefractionFormula {
+  const MessagesSdkSettingsValueRefractionFormula(this._r);
+
+  final Renderer _r;
+
+  String bennett() => _r.render('sdk.settings.value.refractionFormula.BENNETT');
+  String saemundsson() => _r.render('sdk.settings.value.refractionFormula.SAEMUNDSSON');
+  String sinclair() => _r.render('sdk.settings.value.refractionFormula.SINCLAIR');
+}
+
+final class MessagesSdkSettingsValueReleasingSharedSign {
+  const MessagesSdkSettingsValueReleasingSharedSign(this._r);
+
+  final Renderer _r;
+
+  String next() => _r.render('sdk.settings.value.releasingSharedSign.NEXT');
+  String same() => _r.render('sdk.settings.value.releasingSharedSign.SAME');
+}
+
+final class MessagesSdkSettingsValueRequiredRupas {
+  const MessagesSdkSettingsValueRequiredRupas(this._r);
+
+  final Renderer _r;
+
+  String bphs() => _r.render('sdk.settings.value.requiredRupas.BPHS');
+  String sripati() => _r.render('sdk.settings.value.requiredRupas.SRIPATI');
+}
+
+final class MessagesSdkSettingsValueRetrogradeRejection {
+  const MessagesSdkSettingsValueRetrogradeRejection(this._r);
+
+  final Renderer _r;
+
+  String star() => _r.render('sdk.settings.value.retrogradeRejection.STAR');
+  String starOrSub() => _r.render('sdk.settings.value.retrogradeRejection.STAR_OR_SUB');
+}
+
+final class MessagesSdkSettingsValueRisingLatitude {
+  const MessagesSdkSettingsValueRisingLatitude(this._r);
+
+  final Renderer _r;
+
+  String body() => _r.render('sdk.settings.value.risingLatitude.BODY');
+  String zero() => _r.render('sdk.settings.value.risingLatitude.ZERO');
+}
+
+final class MessagesSdkSettingsValueRituReckoning {
+  const MessagesSdkSettingsValueRituReckoning(this._r);
+
+  final Renderer _r;
+
+  String lunar() => _r.render('sdk.settings.value.rituReckoning.LUNAR');
+  String solar() => _r.render('sdk.settings.value.rituReckoning.SOLAR');
+  String tropical() => _r.render('sdk.settings.value.rituReckoning.TROPICAL');
+}
+
+final class MessagesSdkSettingsValueRulingCount {
+  const MessagesSdkSettingsValueRulingCount(this._r);
+
+  final Renderer _r;
+
+  String five() => _r.render('sdk.settings.value.rulingCount.FIVE');
+  String withSubs() => _r.render('sdk.settings.value.rulingCount.WITH_SUBS');
+}
+
+final class MessagesSdkSettingsValueSamvatsaraCount {
+  const MessagesSdkSettingsValueSamvatsaraCount(this._r);
+
+  final Renderer _r;
+
+  String barhaspatya() => _r.render('sdk.settings.value.samvatsaraCount.BARHASPATYA');
+  String barhaspatyaRunning() => _r.render('sdk.settings.value.samvatsaraCount.BARHASPATYA_RUNNING');
+  String chandramana() => _r.render('sdk.settings.value.samvatsaraCount.CHANDRAMANA');
+}
+
+final class MessagesSdkSettingsValueSaptavargaja {
+  const MessagesSdkSettingsValueSaptavargaja(this._r);
+
+  final Renderer _r;
+
+  String compound() => _r.render('sdk.settings.value.saptavargaja.COMPOUND');
+  String natural() => _r.render('sdk.settings.value.saptavargaja.NATURAL');
+  String text() => _r.render('sdk.settings.value.saptavargaja.TEXT');
+}
+
+final class MessagesSdkSettingsValueSayanadiGhatis {
+  const MessagesSdkSettingsValueSayanadiGhatis(this._r);
+
+  final Renderer _r;
+
+  String elapsed() => _r.render('sdk.settings.value.sayanadiGhatis.ELAPSED');
+  String running() => _r.render('sdk.settings.value.sayanadiGhatis.RUNNING');
+}
+
+final class MessagesSdkSettingsValueSayanadiNodes {
+  const MessagesSdkSettingsValueSayanadiNodes(this._r);
+
+  final Renderer _r;
+
+  String nineGrahaOrder() => _r.render('sdk.settings.value.sayanadiNodes.NINE_GRAHA_ORDER');
+  String sharedWithRahu() => _r.render('sdk.settings.value.sayanadiNodes.SHARED_WITH_RAHU');
+}
+
+final class MessagesSdkSettingsValueSeedOverflow {
+  const MessagesSdkSettingsValueSeedOverflow(this._r);
+
+  final Renderer _r;
+
+  String reject() => _r.render('sdk.settings.value.seedOverflow.REJECT');
+  String wrapToStart() => _r.render('sdk.settings.value.seedOverflow.WRAP_TO_START');
+}
+
+final class MessagesSdkSettingsValueSevenKarakaOrder {
+  const MessagesSdkSettingsValueSevenKarakaOrder(this._r);
+
+  final Renderer _r;
+
+  String jaimini() => _r.render('sdk.settings.value.sevenKarakaOrder.JAIMINI');
+  String matriIsPutra() => _r.render('sdk.settings.value.sevenKarakaOrder.MATRI_IS_PUTRA');
+}
+
+final class MessagesSdkSettingsValueShantaSign {
+  const MessagesSdkSettingsValueShantaSign(this._r);
+
+  final Renderer _r;
+
+  String friend() => _r.render('sdk.settings.value.shantaSign.FRIEND');
+  String friendly() => _r.render('sdk.settings.value.shantaSign.FRIENDLY');
+}
+
+final class MessagesSdkSettingsValueShivaVasaReading {
+  const MessagesSdkSettingsValueShivaVasaReading(this._r);
+
+  final Renderer _r;
+
+  String none() => _r.render('sdk.settings.value.shivaVasaReading.NONE');
+  String printed() => _r.render('sdk.settings.value.shivaVasaReading.PRINTED');
+}
+
+final class MessagesSdkSettingsValueShodhana {
+  const MessagesSdkSettingsValueShodhana(this._r);
+
+  final Renderer _r;
+
+  String eachGraha() => _r.render('sdk.settings.value.shodhana.EACH_GRAHA');
+  String sarva() => _r.render('sdk.settings.value.shodhana.SARVA');
+}
+
+final class MessagesSdkSettingsValueSiderealTime {
+  const MessagesSdkSettingsValueSiderealTime(this._r);
+
+  final Renderer _r;
+
+  String iau1976() => _r.render('sdk.settings.value.siderealTime.IAU_1976');
+  String iau2006() => _r.render('sdk.settings.value.siderealTime.IAU_2006');
+  String iers2010() => _r.render('sdk.settings.value.siderealTime.IERS_2010');
+  String longTerm() => _r.render('sdk.settings.value.siderealTime.LONG_TERM');
+}
+
+final class MessagesSdkSettingsValueSolarMonthStart {
+  const MessagesSdkSettingsValueSolarMonthStart(this._r);
+
+  final Renderer _r;
+
+  String beforeAparahna() => _r.render('sdk.settings.value.solarMonthStart.BEFORE_APARAHNA');
+  String beforeSunset() => _r.render('sdk.settings.value.solarMonthStart.BEFORE_SUNSET');
+  String bikramSambat() => _r.render('sdk.settings.value.solarMonthStart.BIKRAM_SAMBAT');
+  String followingDay() => _r.render('sdk.settings.value.solarMonthStart.FOLLOWING_DAY');
+  String punyakala() => _r.render('sdk.settings.value.solarMonthStart.PUNYAKALA');
+  String sankrantiDay() => _r.render('sdk.settings.value.solarMonthStart.SANKRANTI_DAY');
+  String sunriseToSunrise() => _r.render('sdk.settings.value.solarMonthStart.SUNRISE_TO_SUNRISE');
+}
+
+final class MessagesSdkSettingsValueStrongestGraha {
+  const MessagesSdkSettingsValueStrongestGraha(this._r);
+
+  final Renderer _r;
+
+  String shadbalaRatio() => _r.render('sdk.settings.value.strongestGraha.SHADBALA_RATIO');
+  String shadbalaTotal() => _r.render('sdk.settings.value.strongestGraha.SHADBALA_TOTAL');
+}
+
+final class MessagesSdkSettingsValueSunAyana {
+  const MessagesSdkSettingsValueSunAyana(this._r);
+
+  final Renderer _r;
+
+  String doubled() => _r.render('sdk.settings.value.sunAyana.DOUBLED');
+  String notInKaala() => _r.render('sdk.settings.value.sunAyana.NOT_IN_KAALA');
+  String once() => _r.render('sdk.settings.value.sunAyana.ONCE');
+}
+
+final class MessagesSdkSettingsValueSunrise {
+  const MessagesSdkSettingsValueSunrise(this._r);
+
+  final Renderer _r;
+
+  String centreNoRefraction() => _r.render('sdk.settings.value.sunrise.CENTRE_NO_REFRACTION');
+  String centreRefraction() => _r.render('sdk.settings.value.sunrise.CENTRE_REFRACTION');
+  String lowerLimbNoRefraction() => _r.render('sdk.settings.value.sunrise.LOWER_LIMB_NO_REFRACTION');
+  String lowerLimbRefraction() => _r.render('sdk.settings.value.sunrise.LOWER_LIMB_REFRACTION');
+  String upperLimbNoRefraction() => _r.render('sdk.settings.value.sunrise.UPPER_LIMB_NO_REFRACTION');
+  String upperLimbRefraction() => _r.render('sdk.settings.value.sunrise.UPPER_LIMB_REFRACTION');
+}
+
+final class MessagesSdkSettingsValueSuryaSunrise {
+  const MessagesSdkSettingsValueSuryaSunrise(this._r);
+
+  final Renderer _r;
+
+  String bhujantara() => _r.render('sdk.settings.value.suryaSunrise.BHUJANTARA');
+  String modern() => _r.render('sdk.settings.value.suryaSunrise.MODERN');
+  String text() => _r.render('sdk.settings.value.suryaSunrise.TEXT');
+}
+
+final class MessagesSdkSettingsValueSuryaTrig {
+  const MessagesSdkSettingsValueSuryaTrig(this._r);
+
+  final Renderer _r;
+
+  String exact() => _r.render('sdk.settings.value.suryaTrig.EXACT');
+  String table() => _r.render('sdk.settings.value.suryaTrig.TABLE');
+}
+
+final class MessagesSdkSettingsValueTier {
+  const MessagesSdkSettingsValueTier(this._r);
+
+  final Renderer _r;
+
+  String compact() => _r.render('sdk.settings.value.tier.COMPACT');
+  String full() => _r.render('sdk.settings.value.tier.FULL');
+  String reference() => _r.render('sdk.settings.value.tier.REFERENCE');
+  String standard() => _r.render('sdk.settings.value.tier.STANDARD');
+}
+
+final class MessagesSdkSettingsValueTransitCentre {
+  const MessagesSdkSettingsValueTransitCentre(this._r);
+
+  final Renderer _r;
+
+  String asChart() => _r.render('sdk.settings.value.transitCentre.AS_CHART');
+  String geocentric() => _r.render('sdk.settings.value.transitCentre.GEOCENTRIC');
+  String topocentric() => _r.render('sdk.settings.value.transitCentre.TOPOCENTRIC');
+}
+
+final class MessagesSdkSettingsValueUnattestedDn {
+  const MessagesSdkSettingsValueUnattestedDn(this._r);
+
+  final Renderer _r;
+
+  String cyclic() => _r.render('sdk.settings.value.unattestedDn.CYCLIC');
+}
+
+final class MessagesSdkSettingsValueUnknownTime {
+  const MessagesSdkSettingsValueUnknownTime(this._r);
+
+  final Renderer _r;
+
+  String midnight() => _r.render('sdk.settings.value.unknownTime.MIDNIGHT');
+  String noon() => _r.render('sdk.settings.value.unknownTime.NOON');
+  String refuse() => _r.render('sdk.settings.value.unknownTime.REFUSE');
+  String sunrise() => _r.render('sdk.settings.value.unknownTime.SUNRISE');
+}
+
+final class MessagesSdkSettingsValueVargaVariant {
+  const MessagesSdkSettingsValueVargaVariant(this._r);
+
+  final Renderer _r;
+
+  String custom() => _r.render('sdk.settings.value.vargaVariant.CUSTOM');
+  String kashinatha() => _r.render('sdk.settings.value.vargaVariant.KASHINATHA');
+  String krishnaMishra() => _r.render('sdk.settings.value.vargaVariant.KRISHNA_MISHRA');
+  String parashara() => _r.render('sdk.settings.value.vargaVariant.PARASHARA');
+  String parivritti() => _r.render('sdk.settings.value.vargaVariant.PARIVRITTI');
+  String somanatha() => _r.render('sdk.settings.value.vargaVariant.SOMANATHA');
+  String umaShambhu() => _r.render('sdk.settings.value.vargaVariant.UMA_SHAMBHU');
+}
+
+final class MessagesSdkSettingsValueVarjyam {
+  const MessagesSdkSettingsValueVarjyam(this._r);
+
+  final Renderer _r;
+
+  String muhurtaChintamani() => _r.render('sdk.settings.value.varjyam.MUHURTA_CHINTAMANI');
+  String none() => _r.render('sdk.settings.value.varjyam.NONE');
+  String raman() => _r.render('sdk.settings.value.varjyam.RAMAN');
+}
+
+final class MessagesSdkSettingsValueVimshopaka {
+  const MessagesSdkSettingsValueVimshopaka(this._r);
+
+  final Renderer _r;
+
+  String bphs() => _r.render('sdk.settings.value.vimshopaka.BPHS');
+  String saptavargajaVirupas() => _r.render('sdk.settings.value.vimshopaka.SAPTAVARGAJA_VIRUPAS');
+}
+
+final class MessagesSdkSettingsValueYearLength {
+  const MessagesSdkSettingsValueYearLength(this._r);
+
+  final Renderer _r;
+
+  String julian36525() => _r.render('sdk.settings.value.yearLength.JULIAN_365_25');
+  String lunar() => _r.render('sdk.settings.value.yearLength.LUNAR');
+  String nakshatra324() => _r.render('sdk.settings.value.yearLength.NAKSHATRA_324');
+  String savana360() => _r.render('sdk.settings.value.yearLength.SAVANA_360');
+  String sidereal() => _r.render('sdk.settings.value.yearLength.SIDEREAL');
+  String tropical() => _r.render('sdk.settings.value.yearLength.TROPICAL');
+}
+
+final class MessagesSdkSettingsValueYuddha {
+  const MessagesSdkSettingsValueYuddha(this._r);
+
+  final Renderer _r;
+
+  String none() => _r.render('sdk.settings.value.yuddha.NONE');
+  String sripati() => _r.render('sdk.settings.value.yuddha.SRIPATI');
+}
+
+final class MessagesSdkSettingsValueZodiac {
+  const MessagesSdkSettingsValueZodiac(this._r);
+
+  final Renderer _r;
+
+  String sidereal() => _r.render('sdk.settings.value.zodiac.SIDEREAL');
+  String tropical() => _r.render('sdk.settings.value.zodiac.TROPICAL');
+}
+
+final class MessagesSdkSettingsValue {
+  const MessagesSdkSettingsValue(this._r);
+
+  final Renderer _r;
+
+  MessagesSdkSettingsValueAfterCycle get afterCycle => MessagesSdkSettingsValueAfterCycle(_r);
+  MessagesSdkSettingsValueAmritKalam get amritKalam => MessagesSdkSettingsValueAmritKalam(_r);
+  MessagesSdkSettingsValueAntardashaPlace get antardashaPlace => MessagesSdkSettingsValueAntardashaPlace(_r);
+  MessagesSdkSettingsValueAshtakavargaGoodFrom get ashtakavargaGoodFrom => MessagesSdkSettingsValueAshtakavargaGoodFrom(_r);
+  MessagesSdkSettingsValueAshtottariGrouping get ashtottariGrouping => MessagesSdkSettingsValueAshtottariGrouping(_r);
+  MessagesSdkSettingsValueAyanamshaBasis get ayanamshaBasis => MessagesSdkSettingsValueAyanamshaBasis(_r);
+  MessagesSdkSettingsValueAyurdayaReadings get ayurdayaReadings => MessagesSdkSettingsValueAyurdayaReadings(_r);
+  MessagesSdkSettingsValueAyurdayaSpan get ayurdayaSpan => MessagesSdkSettingsValueAyurdayaSpan(_r);
+  MessagesSdkSettingsValueBalance get balance => MessagesSdkSettingsValueBalance(_r);
+  MessagesSdkSettingsValueBenefics get benefics => MessagesSdkSettingsValueBenefics(_r);
+  MessagesSdkSettingsValueBhavaBalaDivision get bhavaBalaDivision => MessagesSdkSettingsValueBhavaBalaDivision(_r);
+  MessagesSdkSettingsValueBhavaDig get bhavaDig => MessagesSdkSettingsValueBhavaDig(_r);
+  MessagesSdkSettingsValueBhavaDrishti get bhavaDrishti => MessagesSdkSettingsValueBhavaDrishti(_r);
+  MessagesSdkSettingsValueBhavaSpecialRules get bhavaSpecialRules => MessagesSdkSettingsValueBhavaSpecialRules(_r);
+  MessagesSdkSettingsValueBirthPeriod get birthPeriod => MessagesSdkSettingsValueBirthPeriod(_r);
+  MessagesSdkSettingsValueBrahmaRule get brahmaRule => MessagesSdkSettingsValueBrahmaRule(_r);
+  MessagesSdkSettingsValueCentre get centre => MessagesSdkSettingsValueCentre(_r);
+  MessagesSdkSettingsValueCharaKarakas get charaKarakas => MessagesSdkSettingsValueCharaKarakas(_r);
+  MessagesSdkSettingsValueCheshta get cheshta => MessagesSdkSettingsValueCheshta(_r);
+  MessagesSdkSettingsValueCrescentCriterion get crescentCriterion => MessagesSdkSettingsValueCrescentCriterion(_r);
+  MessagesSdkSettingsValueCrescentZone get crescentZone => MessagesSdkSettingsValueCrescentZone(_r);
+  MessagesSdkSettingsValueDayBoundary get dayBoundary => MessagesSdkSettingsValueDayBoundary(_r);
+  MessagesSdkSettingsValueDayLordDay get dayLordDay => MessagesSdkSettingsValueDayLordDay(_r);
+  MessagesSdkSettingsValueDecennialDivision get decennialDivision => MessagesSdkSettingsValueDecennialDivision(_r);
+  MessagesSdkSettingsValueDeltaT get deltaT => MessagesSdkSettingsValueDeltaT(_r);
+  MessagesSdkSettingsValueDigKendras get digKendras => MessagesSdkSettingsValueDigKendras(_r);
+  MessagesSdkSettingsValueDip get dip => MessagesSdkSettingsValueDip(_r);
+  MessagesSdkSettingsValueDrekkana get drekkana => MessagesSdkSettingsValueDrekkana(_r);
+  MessagesSdkSettingsValueDrik get drik => MessagesSdkSettingsValueDrik(_r);
+  MessagesSdkSettingsValueDstGap get dstGap => MessagesSdkSettingsValueDstGap(_r);
+  MessagesSdkSettingsValueDstOverlap get dstOverlap => MessagesSdkSettingsValueDstOverlap(_r);
+  MessagesSdkSettingsValueDualLord get dualLord => MessagesSdkSettingsValueDualLord(_r);
+  MessagesSdkSettingsValueDurmuhurtaTable get durmuhurtaTable => MessagesSdkSettingsValueDurmuhurtaTable(_r);
+  MessagesSdkSettingsValueEclipseShadow get eclipseShadow => MessagesSdkSettingsValueEclipseShadow(_r);
+  MessagesSdkSettingsValueEclipseVedha get eclipseVedha => MessagesSdkSettingsValueEclipseVedha(_r);
+  MessagesSdkSettingsValueEightKarakaOrder get eightKarakaOrder => MessagesSdkSettingsValueEightKarakaOrder(_r);
+  MessagesSdkSettingsValueEkadhipatya get ekadhipatya => MessagesSdkSettingsValueEkadhipatya(_r);
+  MessagesSdkSettingsValueFestivalObserver get festivalObserver => MessagesSdkSettingsValueFestivalObserver(_r);
+  MessagesSdkSettingsValueFirdariaNodes get firdariaNodes => MessagesSdkSettingsValueFirdariaNodes(_r);
+  MessagesSdkSettingsValueFrameBias get frameBias => MessagesSdkSettingsValueFrameBias(_r);
+  MessagesSdkSettingsValueGhatiReckoning get ghatiReckoning => MessagesSdkSettingsValueGhatiReckoning(_r);
+  MessagesSdkSettingsValueGrahaArudhaException get grahaArudhaException => MessagesSdkSettingsValueGrahaArudhaException(_r);
+  MessagesSdkSettingsValueGrahaDivision get grahaDivision => MessagesSdkSettingsValueGrahaDivision(_r);
+  MessagesSdkSettingsValueHoraReckoning get horaReckoning => MessagesSdkSettingsValueHoraReckoning(_r);
+  MessagesSdkSettingsValueIshtaKashta get ishtaKashta => MessagesSdkSettingsValueIshtaKashta(_r);
+  MessagesSdkSettingsValueKaalaLords get kaalaLords => MessagesSdkSettingsValueKaalaLords(_r);
+  MessagesSdkSettingsValueKalachakraAfterNinth get kalachakraAfterNinth => MessagesSdkSettingsValueKalachakraAfterNinth(_r);
+  MessagesSdkSettingsValueKalachakraBalance get kalachakraBalance => MessagesSdkSettingsValueKalachakraBalance(_r);
+  MessagesSdkSettingsValueKalachakraMembership get kalachakraMembership => MessagesSdkSettingsValueKalachakraMembership(_r);
+  MessagesSdkSettingsValueKiratYeleEpoch get kiratYeleEpoch => MessagesSdkSettingsValueKiratYeleEpoch(_r);
+  MessagesSdkSettingsValueKranti get kranti => MessagesSdkSettingsValueKranti(_r);
+  MessagesSdkSettingsValueLuminaryCheshta get luminaryCheshta => MessagesSdkSettingsValueLuminaryCheshta(_r);
+  MessagesSdkSettingsValueLunarMonth get lunarMonth => MessagesSdkSettingsValueLunarMonth(_r);
+  MessagesSdkSettingsValueMaranaSaturn get maranaSaturn => MessagesSdkSettingsValueMaranaSaturn(_r);
+  MessagesSdkSettingsValueMaranaVenus get maranaVenus => MessagesSdkSettingsValueMaranaVenus(_r);
+  MessagesSdkSettingsValueMoonBinduFromJupiter get moonBinduFromJupiter => MessagesSdkSettingsValueMoonBinduFromJupiter(_r);
+  MessagesSdkSettingsValueMoonEvents get moonEvents => MessagesSdkSettingsValueMoonEvents(_r);
+  MessagesSdkSettingsValueMoonPaksha get moonPaksha => MessagesSdkSettingsValueMoonPaksha(_r);
+  MessagesSdkSettingsValueNaisargika get naisargika => MessagesSdkSettingsValueNaisargika(_r);
+  MessagesSdkSettingsValueNaisargikaDivision get naisargikaDivision => MessagesSdkSettingsValueNaisargikaDivision(_r);
+  MessagesSdkSettingsValueNakshatraScheme get nakshatraScheme => MessagesSdkSettingsValueNakshatraScheme(_r);
+  MessagesSdkSettingsValueNathonnatha get nathonnatha => MessagesSdkSettingsValueNathonnatha(_r);
+  MessagesSdkSettingsValueNode get node => MessagesSdkSettingsValueNode(_r);
+  MessagesSdkSettingsValueNodeAspects get nodeAspects => MessagesSdkSettingsValueNodeAspects(_r);
+  MessagesSdkSettingsValueNodeCoLordship get nodeCoLordship => MessagesSdkSettingsValueNodeCoLordship(_r);
+  MessagesSdkSettingsValueNodeObstruction get nodeObstruction => MessagesSdkSettingsValueNodeObstruction(_r);
+  MessagesSdkSettingsValueNodeRulers get nodeRulers => MessagesSdkSettingsValueNodeRulers(_r);
+  MessagesSdkSettingsValueNodeVedha get nodeVedha => MessagesSdkSettingsValueNodeVedha(_r);
+  MessagesSdkSettingsValueNutation get nutation => MessagesSdkSettingsValueNutation(_r);
+  MessagesSdkSettingsValueOverridePolicy get overridePolicy => MessagesSdkSettingsValueOverridePolicy(_r);
+  MessagesSdkSettingsValuePanchakaName get panchakaName => MessagesSdkSettingsValuePanchakaName(_r);
+  MessagesSdkSettingsValuePanchakaStart get panchakaStart => MessagesSdkSettingsValuePanchakaStart(_r);
+  MessagesSdkSettingsValuePolarDayPolicy get polarDayPolicy => MessagesSdkSettingsValuePolarDayPolicy(_r);
+  MessagesSdkSettingsValuePolarPolicy get polarPolicy => MessagesSdkSettingsValuePolarPolicy(_r);
+  MessagesSdkSettingsValuePositions get positions => MessagesSdkSettingsValuePositions(_r);
+  MessagesSdkSettingsValuePreDawnNight get preDawnNight => MessagesSdkSettingsValuePreDawnNight(_r);
+  MessagesSdkSettingsValuePrecession get precession => MessagesSdkSettingsValuePrecession(_r);
+  MessagesSdkSettingsValuePunyaKalaTable get punyaKalaTable => MessagesSdkSettingsValuePunyaKalaTable(_r);
+  MessagesSdkSettingsValuePushkaraBhaga get pushkaraBhaga => MessagesSdkSettingsValuePushkaraBhaga(_r);
+  MessagesSdkSettingsValueRashiStart get rashiStart => MessagesSdkSettingsValueRashiStart(_r);
+  MessagesSdkSettingsValueRefractionFormula get refractionFormula => MessagesSdkSettingsValueRefractionFormula(_r);
+  MessagesSdkSettingsValueReleasingSharedSign get releasingSharedSign => MessagesSdkSettingsValueReleasingSharedSign(_r);
+  MessagesSdkSettingsValueRequiredRupas get requiredRupas => MessagesSdkSettingsValueRequiredRupas(_r);
+  MessagesSdkSettingsValueRetrogradeRejection get retrogradeRejection => MessagesSdkSettingsValueRetrogradeRejection(_r);
+  MessagesSdkSettingsValueRisingLatitude get risingLatitude => MessagesSdkSettingsValueRisingLatitude(_r);
+  MessagesSdkSettingsValueRituReckoning get rituReckoning => MessagesSdkSettingsValueRituReckoning(_r);
+  MessagesSdkSettingsValueRulingCount get rulingCount => MessagesSdkSettingsValueRulingCount(_r);
+  MessagesSdkSettingsValueSamvatsaraCount get samvatsaraCount => MessagesSdkSettingsValueSamvatsaraCount(_r);
+  MessagesSdkSettingsValueSaptavargaja get saptavargaja => MessagesSdkSettingsValueSaptavargaja(_r);
+  MessagesSdkSettingsValueSayanadiGhatis get sayanadiGhatis => MessagesSdkSettingsValueSayanadiGhatis(_r);
+  MessagesSdkSettingsValueSayanadiNodes get sayanadiNodes => MessagesSdkSettingsValueSayanadiNodes(_r);
+  MessagesSdkSettingsValueSeedOverflow get seedOverflow => MessagesSdkSettingsValueSeedOverflow(_r);
+  MessagesSdkSettingsValueSevenKarakaOrder get sevenKarakaOrder => MessagesSdkSettingsValueSevenKarakaOrder(_r);
+  MessagesSdkSettingsValueShantaSign get shantaSign => MessagesSdkSettingsValueShantaSign(_r);
+  MessagesSdkSettingsValueShivaVasaReading get shivaVasaReading => MessagesSdkSettingsValueShivaVasaReading(_r);
+  MessagesSdkSettingsValueShodhana get shodhana => MessagesSdkSettingsValueShodhana(_r);
+  MessagesSdkSettingsValueSiderealTime get siderealTime => MessagesSdkSettingsValueSiderealTime(_r);
+  MessagesSdkSettingsValueSolarMonthStart get solarMonthStart => MessagesSdkSettingsValueSolarMonthStart(_r);
+  MessagesSdkSettingsValueStrongestGraha get strongestGraha => MessagesSdkSettingsValueStrongestGraha(_r);
+  MessagesSdkSettingsValueSunAyana get sunAyana => MessagesSdkSettingsValueSunAyana(_r);
+  MessagesSdkSettingsValueSunrise get sunrise => MessagesSdkSettingsValueSunrise(_r);
+  MessagesSdkSettingsValueSuryaSunrise get suryaSunrise => MessagesSdkSettingsValueSuryaSunrise(_r);
+  MessagesSdkSettingsValueSuryaTrig get suryaTrig => MessagesSdkSettingsValueSuryaTrig(_r);
+  MessagesSdkSettingsValueTier get tier => MessagesSdkSettingsValueTier(_r);
+  MessagesSdkSettingsValueTransitCentre get transitCentre => MessagesSdkSettingsValueTransitCentre(_r);
+  MessagesSdkSettingsValueUnattestedDn get unattestedDn => MessagesSdkSettingsValueUnattestedDn(_r);
+  MessagesSdkSettingsValueUnknownTime get unknownTime => MessagesSdkSettingsValueUnknownTime(_r);
+  MessagesSdkSettingsValueVargaVariant get vargaVariant => MessagesSdkSettingsValueVargaVariant(_r);
+  MessagesSdkSettingsValueVarjyam get varjyam => MessagesSdkSettingsValueVarjyam(_r);
+  MessagesSdkSettingsValueVimshopaka get vimshopaka => MessagesSdkSettingsValueVimshopaka(_r);
+  MessagesSdkSettingsValueYearLength get yearLength => MessagesSdkSettingsValueYearLength(_r);
+  MessagesSdkSettingsValueYuddha get yuddha => MessagesSdkSettingsValueYuddha(_r);
+  MessagesSdkSettingsValueZodiac get zodiac => MessagesSdkSettingsValueZodiac(_r);
+}
+
 final class MessagesSdkSettings {
   const MessagesSdkSettings(this._r);
 
@@ -7382,6 +8585,7 @@ final class MessagesSdkSettings {
   MessagesSdkSettingsEffect get effect => MessagesSdkSettingsEffect(_r);
   MessagesSdkSettingsLabel get label => MessagesSdkSettingsLabel(_r);
   MessagesSdkSettingsReason get reason => MessagesSdkSettingsReason(_r);
+  MessagesSdkSettingsValue get value => MessagesSdkSettingsValue(_r);
 }
 
 final class MessagesSdkVoiceFestival {

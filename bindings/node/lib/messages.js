@@ -3072,6 +3072,526 @@ export function messages(r) {
             note: () => r.render('sdk.settings.reason.sunrise.note'),
           },
         },
+        value: {
+          afterCycle: {
+            end: () => r.render('sdk.settings.value.afterCycle.END'),
+            repeat: () => r.render('sdk.settings.value.afterCycle.REPEAT'),
+          },
+          amritKalam: {
+            none: () => r.render('sdk.settings.value.amritKalam.NONE'),
+            prasnaMarga: () => r.render('sdk.settings.value.amritKalam.PRASNA_MARGA'),
+            raman: () => r.render('sdk.settings.value.amritKalam.RAMAN'),
+          },
+          antardashaPlace: {
+            house: () => r.render('sdk.settings.value.antardashaPlace.HOUSE'),
+            share: () => r.render('sdk.settings.value.antardashaPlace.SHARE'),
+          },
+          ashtakavargaGoodFrom: {
+            five: () => r.render('sdk.settings.value.ashtakavargaGoodFrom.FIVE'),
+            four: () => r.render('sdk.settings.value.ashtakavargaGoodFrom.FOUR'),
+          },
+          ashtottariGrouping: {
+            fourAndThree: () => r.render('sdk.settings.value.ashtottariGrouping.FOUR_AND_THREE'),
+            threeEach: () => r.render('sdk.settings.value.ashtottariGrouping.THREE_EACH'),
+          },
+          ayanamshaBasis: {
+            mean: () => r.render('sdk.settings.value.ayanamshaBasis.MEAN'),
+            true: () => r.render('sdk.settings.value.ayanamshaBasis.TRUE'),
+          },
+          ayurdayaReadings: {
+            bphs: () => r.render('sdk.settings.value.ayurdayaReadings.BPHS'),
+            jatakaParijata: () => r.render('sdk.settings.value.ayurdayaReadings.JATAKA_PARIJATA'),
+          },
+          ayurdayaSpan: {
+            amsayu: () => r.render('sdk.settings.value.ayurdayaSpan.AMSAYU'),
+            nisargayu: () => r.render('sdk.settings.value.ayurdayaSpan.NISARGAYU'),
+            pindayu: () => r.render('sdk.settings.value.ayurdayaSpan.PINDAYU'),
+            strongest: () => r.render('sdk.settings.value.ayurdayaSpan.STRONGEST'),
+          },
+          balance: {
+            spatial: () => r.render('sdk.settings.value.balance.SPATIAL'),
+            temporal: () => r.render('sdk.settings.value.balance.TEMPORAL'),
+          },
+          benefics: {
+            conditional: () => r.render('sdk.settings.value.benefics.CONDITIONAL'),
+            fixed: () => r.render('sdk.settings.value.benefics.FIXED'),
+          },
+          bhavaBalaDivision: {
+            chalit: () => r.render('sdk.settings.value.bhavaBalaDivision.CHALIT'),
+            placement: () => r.render('sdk.settings.value.bhavaBalaDivision.PLACEMENT'),
+          },
+          bhavaDig: {
+            bphs: () => r.render('sdk.settings.value.bhavaDig.BPHS'),
+            sripati: () => r.render('sdk.settings.value.bhavaDig.SRIPATI'),
+            wholeSign: () => r.render('sdk.settings.value.bhavaDig.WHOLE_SIGN'),
+          },
+          bhavaDrishti: {
+            quarterOfDig: () => r.render('sdk.settings.value.bhavaDrishti.QUARTER_OF_DIG'),
+            sphuta: () => r.render('sdk.settings.value.bhavaDrishti.SPHUTA'),
+          },
+          bhavaSpecialRules: {
+            bphs: () => r.render('sdk.settings.value.bhavaSpecialRules.BPHS'),
+            none: () => r.render('sdk.settings.value.bhavaSpecialRules.NONE'),
+          },
+          birthPeriod: {
+            compressed: () => r.render('sdk.settings.value.birthPeriod.COMPRESSED'),
+            elapsed: () => r.render('sdk.settings.value.birthPeriod.ELAPSED'),
+          },
+          brahmaRule: {
+            translatorsNote: () => r.render('sdk.settings.value.brahmaRule.TRANSLATORS_NOTE'),
+            verses: () => r.render('sdk.settings.value.brahmaRule.VERSES'),
+          },
+          centre: {
+            geocentric: () => r.render('sdk.settings.value.centre.GEOCENTRIC'),
+            topocentric: () => r.render('sdk.settings.value.centre.TOPOCENTRIC'),
+          },
+          charaKarakas: {
+            eight: () => r.render('sdk.settings.value.charaKarakas.EIGHT'),
+            eightOnATie: () => r.render('sdk.settings.value.charaKarakas.EIGHT_ON_A_TIE'),
+            seven: () => r.render('sdk.settings.value.charaKarakas.SEVEN'),
+          },
+          cheshta: {
+            recordingEngine: () => r.render('sdk.settings.value.cheshta.RECORDING_ENGINE'),
+            sripati: () => r.render('sdk.settings.value.cheshta.SRIPATI'),
+          },
+          crescentCriterion: {
+            odeh2006: () => r.render('sdk.settings.value.crescentCriterion.ODEH_2006'),
+            yallop1997: () => r.render('sdk.settings.value.crescentCriterion.YALLOP_1997'),
+          },
+          crescentZone: {
+            a: () => r.render('sdk.settings.value.crescentZone.A'),
+            b: () => r.render('sdk.settings.value.crescentZone.B'),
+            c: () => r.render('sdk.settings.value.crescentZone.C'),
+            d: () => r.render('sdk.settings.value.crescentZone.D'),
+          },
+          dayBoundary: {
+            midnight: () => r.render('sdk.settings.value.dayBoundary.MIDNIGHT'),
+            noon: () => r.render('sdk.settings.value.dayBoundary.NOON'),
+            sunrise: () => r.render('sdk.settings.value.dayBoundary.SUNRISE'),
+            sunset: () => r.render('sdk.settings.value.dayBoundary.SUNSET'),
+          },
+          dayLordDay: {
+            civil: () => r.render('sdk.settings.value.dayLordDay.CIVIL'),
+            sunrise: () => r.render('sdk.settings.value.dayLordDay.SUNRISE'),
+          },
+          decennialDivision: {
+            cycles: () => r.render('sdk.settings.value.decennialDivision.CYCLES'),
+            proportional: () => r.render('sdk.settings.value.decennialDivision.PROPORTIONAL'),
+          },
+          deltaT: {
+            espenakMeeus2006: () => r.render('sdk.settings.value.deltaT.ESPENAK_MEEUS_2006'),
+            provider: () => r.render('sdk.settings.value.deltaT.PROVIDER'),
+            stephensonMorrisonHohenkerk2016: () => r.render('sdk.settings.value.deltaT.STEPHENSON_MORRISON_HOHENKERK_2016'),
+            tableThenModel: () => r.render('sdk.settings.value.deltaT.TABLE_THEN_MODEL'),
+          },
+          digKendras: {
+            angles: () => r.render('sdk.settings.value.digKendras.ANGLES'),
+            lagnaProjection: () => r.render('sdk.settings.value.digKendras.LAGNA_PROJECTION'),
+          },
+          dip: {
+            geometric: () => r.render('sdk.settings.value.dip.GEOMETRIC'),
+            none: () => r.render('sdk.settings.value.dip.NONE'),
+            refracted: () => r.render('sdk.settings.value.dip.REFRACTED'),
+          },
+          drekkana: {
+            maleFemaleNeuter: () => r.render('sdk.settings.value.drekkana.MALE_FEMALE_NEUTER'),
+            maleNeuterFemale: () => r.render('sdk.settings.value.drekkana.MALE_NEUTER_FEMALE'),
+          },
+          drik: {
+            full: () => r.render('sdk.settings.value.drik.FULL'),
+            quarter: () => r.render('sdk.settings.value.drik.QUARTER'),
+            quarterWithJupiterMercury: () => r.render('sdk.settings.value.drik.QUARTER_WITH_JUPITER_MERCURY'),
+          },
+          dstGap: {
+            error: () => r.render('sdk.settings.value.dstGap.ERROR'),
+            shiftForward: () => r.render('sdk.settings.value.dstGap.SHIFT_FORWARD'),
+          },
+          dstOverlap: {
+            earlier: () => r.render('sdk.settings.value.dstOverlap.EARLIER'),
+            error: () => r.render('sdk.settings.value.dstOverlap.ERROR'),
+            later: () => r.render('sdk.settings.value.dstOverlap.LATER'),
+          },
+          dualLord: {
+            bphs: () => r.render('sdk.settings.value.dualLord.BPHS'),
+            kendra: () => r.render('sdk.settings.value.dualLord.KENDRA'),
+          },
+          durmuhurtaTable: {
+            muhurtaChintamani: () => r.render('sdk.settings.value.durmuhurtaTable.MUHURTA_CHINTAMANI'),
+            raman: () => r.render('sdk.settings.value.durmuhurtaTable.RAMAN'),
+          },
+          eclipseShadow: {
+            chauvenet: () => r.render('sdk.settings.value.eclipseShadow.CHAUVENET'),
+            danjon: () => r.render('sdk.settings.value.eclipseShadow.DANJON'),
+          },
+          eclipseVedha: {
+            dharmasindhu: () => r.render('sdk.settings.value.eclipseVedha.DHARMASINDHU'),
+            fixedHours: () => r.render('sdk.settings.value.eclipseVedha.FIXED_HOURS'),
+            fullLunarFour: () => r.render('sdk.settings.value.eclipseVedha.FULL_LUNAR_FOUR'),
+          },
+          eightKarakaOrder: {
+            parashara: () => r.render('sdk.settings.value.eightKarakaOrder.PARASHARA'),
+            pitrikarakaLast: () => r.render('sdk.settings.value.eightKarakaOrder.PITRIKARAKA_LAST'),
+          },
+          ekadhipatya: {
+            bphs: () => r.render('sdk.settings.value.ekadhipatya.BPHS'),
+            emptyToZero: () => r.render('sdk.settings.value.ekadhipatya.EMPTY_TO_ZERO'),
+          },
+          festivalObserver: {
+            every: () => r.render('sdk.settings.value.festivalObserver.EVERY'),
+            gaudiya: () => r.render('sdk.settings.value.festivalObserver.GAUDIYA'),
+            smarta: () => r.render('sdk.settings.value.festivalObserver.SMARTA'),
+            smartaRenunciant: () => r.render('sdk.settings.value.festivalObserver.SMARTA_RENUNCIANT'),
+            vaishnava: () => r.render('sdk.settings.value.festivalObserver.VAISHNAVA'),
+          },
+          firdariaNodes: {
+            afterMars: () => r.render('sdk.settings.value.firdariaNodes.AFTER_MARS'),
+            end: () => r.render('sdk.settings.value.firdariaNodes.END'),
+          },
+          frameBias: {
+            iau2000: () => r.render('sdk.settings.value.frameBias.IAU_2000'),
+            iau2006: () => r.render('sdk.settings.value.frameBias.IAU_2006'),
+            none: () => r.render('sdk.settings.value.frameBias.NONE'),
+          },
+          ghatiReckoning: {
+            civil: () => r.render('sdk.settings.value.ghatiReckoning.CIVIL'),
+            proportional: () => r.render('sdk.settings.value.ghatiReckoning.PROPORTIONAL'),
+          },
+          grahaArudhaException: {
+            asBhavas: () => r.render('sdk.settings.value.grahaArudhaException.AS_BHAVAS'),
+            none: () => r.render('sdk.settings.value.grahaArudhaException.NONE'),
+          },
+          grahaDivision: {
+            equal: () => r.render('sdk.settings.value.grahaDivision.EQUAL'),
+            proportional: () => r.render('sdk.settings.value.grahaDivision.PROPORTIONAL'),
+          },
+          horaReckoning: {
+            equal: () => r.render('sdk.settings.value.horaReckoning.EQUAL'),
+            proportional: () => r.render('sdk.settings.value.horaReckoning.PROPORTIONAL'),
+          },
+          ishtaKashta: {
+            rays: () => r.render('sdk.settings.value.ishtaKashta.RAYS'),
+            shadbalaCheshta: () => r.render('sdk.settings.value.ishtaKashta.SHADBALA_CHESHTA'),
+            squareRoots: () => r.render('sdk.settings.value.ishtaKashta.SQUARE_ROOTS'),
+          },
+          kaalaLords: {
+            ahargana: () => r.render('sdk.settings.value.kaalaLords.AHARGANA'),
+            sankranti: () => r.render('sdk.settings.value.kaalaLords.SANKRANTI'),
+          },
+          kalachakraAfterNinth: {
+            repeat: () => r.render('sdk.settings.value.kalachakraAfterNinth.REPEAT'),
+            reverse: () => r.render('sdk.settings.value.kalachakraAfterNinth.REVERSE'),
+          },
+          kalachakraBalance: {
+            firstSign: () => r.render('sdk.settings.value.kalachakraBalance.FIRST_SIGN'),
+            wholePada: () => r.render('sdk.settings.value.kalachakraBalance.WHOLE_PADA'),
+          },
+          kalachakraMembership: {
+            listed: () => r.render('sdk.settings.value.kalachakraMembership.LISTED'),
+            triad: () => r.render('sdk.settings.value.kalachakraMembership.TRIAD'),
+          },
+          kiratYeleEpoch: {
+            kirati: () => r.render('sdk.settings.value.kiratYeleEpoch.KIRATI'),
+            yalambar: () => r.render('sdk.settings.value.kiratYeleEpoch.YALAMBAR'),
+          },
+          kranti: {
+            ecliptic: () => r.render('sdk.settings.value.kranti.ECLIPTIC'),
+            hinduTable: () => r.render('sdk.settings.value.kranti.HINDU_TABLE'),
+            khanda: () => r.render('sdk.settings.value.kranti.KHANDA'),
+            true: () => r.render('sdk.settings.value.kranti.TRUE'),
+          },
+          luminaryCheshta: {
+            ayanaAndElongation: () => r.render('sdk.settings.value.luminaryCheshta.AYANA_AND_ELONGATION'),
+            ayanaAndPaksha: () => r.render('sdk.settings.value.luminaryCheshta.AYANA_AND_PAKSHA'),
+            none: () => r.render('sdk.settings.value.luminaryCheshta.NONE'),
+          },
+          lunarMonth: {
+            amanta: () => r.render('sdk.settings.value.lunarMonth.AMANTA'),
+            purnimanta: () => r.render('sdk.settings.value.lunarMonth.PURNIMANTA'),
+          },
+          maranaSaturn: {
+            birthStar: () => r.render('sdk.settings.value.maranaSaturn.BIRTH_STAR'),
+            first: () => r.render('sdk.settings.value.maranaSaturn.FIRST'),
+          },
+          maranaVenus: {
+            enemySign: () => r.render('sdk.settings.value.maranaVenus.ENEMY_SIGN'),
+            sixth: () => r.render('sdk.settings.value.maranaVenus.SIXTH'),
+          },
+          moonBinduFromJupiter: {
+            second: () => r.render('sdk.settings.value.moonBinduFromJupiter.SECOND'),
+            twelfth: () => r.render('sdk.settings.value.moonBinduFromJupiter.TWELFTH'),
+          },
+          moonEvents: {
+            civilDay: () => r.render('sdk.settings.value.moonEvents.CIVIL_DAY'),
+            window: () => r.render('sdk.settings.value.moonEvents.WINDOW'),
+          },
+          moonPaksha: {
+            doubled: () => r.render('sdk.settings.value.moonPaksha.DOUBLED'),
+            once: () => r.render('sdk.settings.value.moonPaksha.ONCE'),
+          },
+          naisargika: {
+            exact: () => r.render('sdk.settings.value.naisargika.EXACT'),
+            hundredths: () => r.render('sdk.settings.value.naisargika.HUNDREDTHS'),
+          },
+          naisargikaDivision: {
+            equal: () => r.render('sdk.settings.value.naisargikaDivision.EQUAL'),
+            proportional: () => r.render('sdk.settings.value.naisargikaDivision.PROPORTIONAL'),
+            shares: () => r.render('sdk.settings.value.naisargikaDivision.SHARES'),
+          },
+          nakshatraScheme: {
+            twentyEight: () => r.render('sdk.settings.value.nakshatraScheme.TWENTY_EIGHT'),
+            twentySeven: () => r.render('sdk.settings.value.nakshatraScheme.TWENTY_SEVEN'),
+          },
+          nathonnatha: {
+            arc: () => r.render('sdk.settings.value.nathonnatha.ARC'),
+            midnight: () => r.render('sdk.settings.value.nathonnatha.MIDNIGHT'),
+          },
+          node: {
+            mean: () => r.render('sdk.settings.value.node.MEAN'),
+            true: () => r.render('sdk.settings.value.node.TRUE'),
+          },
+          nodeAspects: {
+            fiveSevenNine: () => r.render('sdk.settings.value.nodeAspects.FIVE_SEVEN_NINE'),
+            none: () => r.render('sdk.settings.value.nodeAspects.NONE'),
+            threeSevenEleven: () => r.render('sdk.settings.value.nodeAspects.THREE_SEVEN_ELEVEN'),
+          },
+          nodeCoLordship: {
+            both: () => r.render('sdk.settings.value.nodeCoLordship.BOTH'),
+            none: () => r.render('sdk.settings.value.nodeCoLordship.NONE'),
+            strongerLord: () => r.render('sdk.settings.value.nodeCoLordship.STRONGER_LORD'),
+          },
+          nodeObstruction: {
+            eachOtherToo: () => r.render('sdk.settings.value.nodeObstruction.EACH_OTHER_TOO'),
+            none: () => r.render('sdk.settings.value.nodeObstruction.NONE'),
+            notEachOther: () => r.render('sdk.settings.value.nodeObstruction.NOT_EACH_OTHER'),
+          },
+          nodeRulers: {
+            sign: () => r.render('sdk.settings.value.nodeRulers.SIGN'),
+            signOrConjoined: () => r.render('sdk.settings.value.nodeRulers.SIGN_OR_CONJOINED'),
+          },
+          nodeVedha: {
+            likeTheSun: () => r.render('sdk.settings.value.nodeVedha.LIKE_THE_SUN'),
+            none: () => r.render('sdk.settings.value.nodeVedha.NONE'),
+          },
+          nutation: {
+            iau1980: () => r.render('sdk.settings.value.nutation.IAU_1980'),
+            iau2000A: () => r.render('sdk.settings.value.nutation.IAU_2000A'),
+            iau2000B: () => r.render('sdk.settings.value.nutation.IAU_2000B'),
+          },
+          overridePolicy: {
+            nativeOnly: () => r.render('sdk.settings.value.overridePolicy.NATIVE_ONLY'),
+            preferNative: () => r.render('sdk.settings.value.overridePolicy.PREFER_NATIVE'),
+            sdkOnly: () => r.render('sdk.settings.value.overridePolicy.SDK_ONLY'),
+          },
+          panchakaName: {
+            none: () => r.render('sdk.settings.value.panchakaName.NONE'),
+            weekday: () => r.render('sdk.settings.value.panchakaName.WEEKDAY'),
+          },
+          panchakaStart: {
+            aquarius: () => r.render('sdk.settings.value.panchakaStart.AQUARIUS'),
+            dhanishtha: () => r.render('sdk.settings.value.panchakaStart.DHANISHTHA'),
+          },
+          polarDayPolicy: {
+            civilMidnight: () => r.render('sdk.settings.value.polarDayPolicy.CIVIL_MIDNIGHT'),
+            nearestEvent: () => r.render('sdk.settings.value.polarDayPolicy.NEAREST_EVENT'),
+            undefined: () => r.render('sdk.settings.value.polarDayPolicy.UNDEFINED'),
+          },
+          polarPolicy: {
+            clamp: () => r.render('sdk.settings.value.polarPolicy.CLAMP'),
+            error: () => r.render('sdk.settings.value.polarPolicy.ERROR'),
+            fallbackPorphyry: () => r.render('sdk.settings.value.polarPolicy.FALLBACK_PORPHYRY'),
+            fallbackWholeSign: () => r.render('sdk.settings.value.polarPolicy.FALLBACK_WHOLE_SIGN'),
+          },
+          positions: {
+            apparent: () => r.render('sdk.settings.value.positions.APPARENT'),
+            true: () => r.render('sdk.settings.value.positions.TRUE'),
+          },
+          preDawnNight: {
+            previousEvening: () => r.render('sdk.settings.value.preDawnNight.PREVIOUS_EVENING'),
+            sameEvening: () => r.render('sdk.settings.value.preDawnNight.SAME_EVENING'),
+          },
+          precession: {
+            iau1976: () => r.render('sdk.settings.value.precession.IAU_1976'),
+            iau2006: () => r.render('sdk.settings.value.precession.IAU_2006'),
+            newcomb: () => r.render('sdk.settings.value.precession.NEWCOMB'),
+            vondrak2011: () => r.render('sdk.settings.value.precession.VONDRAK_2011'),
+          },
+          punyaKalaTable: {
+            dharmasindhu: () => r.render('sdk.settings.value.punyaKalaTable.DHARMASINDHU'),
+            hemadri: () => r.render('sdk.settings.value.punyaKalaTable.HEMADRI'),
+            madhava: () => r.render('sdk.settings.value.punyaKalaTable.MADHAVA'),
+          },
+          pushkaraBhaga: {
+            jatakaParijata: () => r.render('sdk.settings.value.pushkaraBhaga.JATAKA_PARIJATA'),
+            vidyamadhaviya: () => r.render('sdk.settings.value.pushkaraBhaga.VIDYAMADHAVIYA'),
+          },
+          rashiStart: {
+            lagna: () => r.render('sdk.settings.value.rashiStart.LAGNA'),
+            stronger: () => r.render('sdk.settings.value.rashiStart.STRONGER'),
+          },
+          refractionFormula: {
+            bennett: () => r.render('sdk.settings.value.refractionFormula.BENNETT'),
+            saemundsson: () => r.render('sdk.settings.value.refractionFormula.SAEMUNDSSON'),
+            sinclair: () => r.render('sdk.settings.value.refractionFormula.SINCLAIR'),
+          },
+          releasingSharedSign: {
+            next: () => r.render('sdk.settings.value.releasingSharedSign.NEXT'),
+            same: () => r.render('sdk.settings.value.releasingSharedSign.SAME'),
+          },
+          requiredRupas: {
+            bphs: () => r.render('sdk.settings.value.requiredRupas.BPHS'),
+            sripati: () => r.render('sdk.settings.value.requiredRupas.SRIPATI'),
+          },
+          retrogradeRejection: {
+            star: () => r.render('sdk.settings.value.retrogradeRejection.STAR'),
+            starOrSub: () => r.render('sdk.settings.value.retrogradeRejection.STAR_OR_SUB'),
+          },
+          risingLatitude: {
+            body: () => r.render('sdk.settings.value.risingLatitude.BODY'),
+            zero: () => r.render('sdk.settings.value.risingLatitude.ZERO'),
+          },
+          rituReckoning: {
+            lunar: () => r.render('sdk.settings.value.rituReckoning.LUNAR'),
+            solar: () => r.render('sdk.settings.value.rituReckoning.SOLAR'),
+            tropical: () => r.render('sdk.settings.value.rituReckoning.TROPICAL'),
+          },
+          rulingCount: {
+            five: () => r.render('sdk.settings.value.rulingCount.FIVE'),
+            withSubs: () => r.render('sdk.settings.value.rulingCount.WITH_SUBS'),
+          },
+          samvatsaraCount: {
+            barhaspatya: () => r.render('sdk.settings.value.samvatsaraCount.BARHASPATYA'),
+            barhaspatyaRunning: () => r.render('sdk.settings.value.samvatsaraCount.BARHASPATYA_RUNNING'),
+            chandramana: () => r.render('sdk.settings.value.samvatsaraCount.CHANDRAMANA'),
+          },
+          saptavargaja: {
+            compound: () => r.render('sdk.settings.value.saptavargaja.COMPOUND'),
+            natural: () => r.render('sdk.settings.value.saptavargaja.NATURAL'),
+            text: () => r.render('sdk.settings.value.saptavargaja.TEXT'),
+          },
+          sayanadiGhatis: {
+            elapsed: () => r.render('sdk.settings.value.sayanadiGhatis.ELAPSED'),
+            running: () => r.render('sdk.settings.value.sayanadiGhatis.RUNNING'),
+          },
+          sayanadiNodes: {
+            nineGrahaOrder: () => r.render('sdk.settings.value.sayanadiNodes.NINE_GRAHA_ORDER'),
+            sharedWithRahu: () => r.render('sdk.settings.value.sayanadiNodes.SHARED_WITH_RAHU'),
+          },
+          seedOverflow: {
+            reject: () => r.render('sdk.settings.value.seedOverflow.REJECT'),
+            wrapToStart: () => r.render('sdk.settings.value.seedOverflow.WRAP_TO_START'),
+          },
+          sevenKarakaOrder: {
+            jaimini: () => r.render('sdk.settings.value.sevenKarakaOrder.JAIMINI'),
+            matriIsPutra: () => r.render('sdk.settings.value.sevenKarakaOrder.MATRI_IS_PUTRA'),
+          },
+          shantaSign: {
+            friend: () => r.render('sdk.settings.value.shantaSign.FRIEND'),
+            friendly: () => r.render('sdk.settings.value.shantaSign.FRIENDLY'),
+          },
+          shivaVasaReading: {
+            none: () => r.render('sdk.settings.value.shivaVasaReading.NONE'),
+            printed: () => r.render('sdk.settings.value.shivaVasaReading.PRINTED'),
+          },
+          shodhana: {
+            eachGraha: () => r.render('sdk.settings.value.shodhana.EACH_GRAHA'),
+            sarva: () => r.render('sdk.settings.value.shodhana.SARVA'),
+          },
+          siderealTime: {
+            iau1976: () => r.render('sdk.settings.value.siderealTime.IAU_1976'),
+            iau2006: () => r.render('sdk.settings.value.siderealTime.IAU_2006'),
+            iers2010: () => r.render('sdk.settings.value.siderealTime.IERS_2010'),
+            longTerm: () => r.render('sdk.settings.value.siderealTime.LONG_TERM'),
+          },
+          solarMonthStart: {
+            beforeAparahna: () => r.render('sdk.settings.value.solarMonthStart.BEFORE_APARAHNA'),
+            beforeSunset: () => r.render('sdk.settings.value.solarMonthStart.BEFORE_SUNSET'),
+            bikramSambat: () => r.render('sdk.settings.value.solarMonthStart.BIKRAM_SAMBAT'),
+            followingDay: () => r.render('sdk.settings.value.solarMonthStart.FOLLOWING_DAY'),
+            punyakala: () => r.render('sdk.settings.value.solarMonthStart.PUNYAKALA'),
+            sankrantiDay: () => r.render('sdk.settings.value.solarMonthStart.SANKRANTI_DAY'),
+            sunriseToSunrise: () => r.render('sdk.settings.value.solarMonthStart.SUNRISE_TO_SUNRISE'),
+          },
+          strongestGraha: {
+            shadbalaRatio: () => r.render('sdk.settings.value.strongestGraha.SHADBALA_RATIO'),
+            shadbalaTotal: () => r.render('sdk.settings.value.strongestGraha.SHADBALA_TOTAL'),
+          },
+          sunAyana: {
+            doubled: () => r.render('sdk.settings.value.sunAyana.DOUBLED'),
+            notInKaala: () => r.render('sdk.settings.value.sunAyana.NOT_IN_KAALA'),
+            once: () => r.render('sdk.settings.value.sunAyana.ONCE'),
+          },
+          sunrise: {
+            centreNoRefraction: () => r.render('sdk.settings.value.sunrise.CENTRE_NO_REFRACTION'),
+            centreRefraction: () => r.render('sdk.settings.value.sunrise.CENTRE_REFRACTION'),
+            lowerLimbNoRefraction: () => r.render('sdk.settings.value.sunrise.LOWER_LIMB_NO_REFRACTION'),
+            lowerLimbRefraction: () => r.render('sdk.settings.value.sunrise.LOWER_LIMB_REFRACTION'),
+            upperLimbNoRefraction: () => r.render('sdk.settings.value.sunrise.UPPER_LIMB_NO_REFRACTION'),
+            upperLimbRefraction: () => r.render('sdk.settings.value.sunrise.UPPER_LIMB_REFRACTION'),
+          },
+          suryaSunrise: {
+            bhujantara: () => r.render('sdk.settings.value.suryaSunrise.BHUJANTARA'),
+            modern: () => r.render('sdk.settings.value.suryaSunrise.MODERN'),
+            text: () => r.render('sdk.settings.value.suryaSunrise.TEXT'),
+          },
+          suryaTrig: {
+            exact: () => r.render('sdk.settings.value.suryaTrig.EXACT'),
+            table: () => r.render('sdk.settings.value.suryaTrig.TABLE'),
+          },
+          tier: {
+            compact: () => r.render('sdk.settings.value.tier.COMPACT'),
+            full: () => r.render('sdk.settings.value.tier.FULL'),
+            reference: () => r.render('sdk.settings.value.tier.REFERENCE'),
+            standard: () => r.render('sdk.settings.value.tier.STANDARD'),
+          },
+          transitCentre: {
+            asChart: () => r.render('sdk.settings.value.transitCentre.AS_CHART'),
+            geocentric: () => r.render('sdk.settings.value.transitCentre.GEOCENTRIC'),
+            topocentric: () => r.render('sdk.settings.value.transitCentre.TOPOCENTRIC'),
+          },
+          unattestedDn: {
+            cyclic: () => r.render('sdk.settings.value.unattestedDn.CYCLIC'),
+          },
+          unknownTime: {
+            midnight: () => r.render('sdk.settings.value.unknownTime.MIDNIGHT'),
+            noon: () => r.render('sdk.settings.value.unknownTime.NOON'),
+            refuse: () => r.render('sdk.settings.value.unknownTime.REFUSE'),
+            sunrise: () => r.render('sdk.settings.value.unknownTime.SUNRISE'),
+          },
+          vargaVariant: {
+            custom: () => r.render('sdk.settings.value.vargaVariant.CUSTOM'),
+            kashinatha: () => r.render('sdk.settings.value.vargaVariant.KASHINATHA'),
+            krishnaMishra: () => r.render('sdk.settings.value.vargaVariant.KRISHNA_MISHRA'),
+            parashara: () => r.render('sdk.settings.value.vargaVariant.PARASHARA'),
+            parivritti: () => r.render('sdk.settings.value.vargaVariant.PARIVRITTI'),
+            somanatha: () => r.render('sdk.settings.value.vargaVariant.SOMANATHA'),
+            umaShambhu: () => r.render('sdk.settings.value.vargaVariant.UMA_SHAMBHU'),
+          },
+          varjyam: {
+            muhurtaChintamani: () => r.render('sdk.settings.value.varjyam.MUHURTA_CHINTAMANI'),
+            none: () => r.render('sdk.settings.value.varjyam.NONE'),
+            raman: () => r.render('sdk.settings.value.varjyam.RAMAN'),
+          },
+          vimshopaka: {
+            bphs: () => r.render('sdk.settings.value.vimshopaka.BPHS'),
+            saptavargajaVirupas: () => r.render('sdk.settings.value.vimshopaka.SAPTAVARGAJA_VIRUPAS'),
+          },
+          yearLength: {
+            julian36525: () => r.render('sdk.settings.value.yearLength.JULIAN_365_25'),
+            lunar: () => r.render('sdk.settings.value.yearLength.LUNAR'),
+            nakshatra324: () => r.render('sdk.settings.value.yearLength.NAKSHATRA_324'),
+            savana360: () => r.render('sdk.settings.value.yearLength.SAVANA_360'),
+            sidereal: () => r.render('sdk.settings.value.yearLength.SIDEREAL'),
+            tropical: () => r.render('sdk.settings.value.yearLength.TROPICAL'),
+          },
+          yuddha: {
+            none: () => r.render('sdk.settings.value.yuddha.NONE'),
+            sripati: () => r.render('sdk.settings.value.yuddha.SRIPATI'),
+          },
+          zodiac: {
+            sidereal: () => r.render('sdk.settings.value.zodiac.SIDEREAL'),
+            tropical: () => r.render('sdk.settings.value.zodiac.TROPICAL'),
+          },
+        },
       },
       voice: {
         festival: {

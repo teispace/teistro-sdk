@@ -388,7 +388,7 @@ is what someone has to read. The parser decides which, so a message
 rewritten from one into the other moves this list by itself. `en-Latn`
 is left out: it is the base and its words are the source.
 
-**`ne-Deva-NP`** — 617 messages to read, 76 that render a value and
+**`ne-Deva-NP`** — 909 messages to read, 76 that render a value and
 need no reading.
 
 | namespace | messages with words of their own |
@@ -406,7 +406,7 @@ need no reading.
 | `sdk.reason` | 37 |
 | `sdk.rite` | 13 |
 | `sdk.sankalpa` | 5 |
-| `sdk.settings` | 270 |
+| `sdk.settings` | 562 |
 | `sdk.voice` | 161 |
 
 `hi-Deva-IN`, `sa-Deva`, `sa-Latn` carry no `sdk.*` message at all —
@@ -436,10 +436,10 @@ repository by hand.
 
 | locale | units | left to translate |
 |---|---:|---:|
-| `hi-Deva-IN` | 6111 | 155 |
-| `ne-Deva-NP` | 6111 | 8 |
-| `sa-Deva` | 6111 | 199 |
-| `sa-Latn` | 6111 | 294 |
+| `hi-Deva-IN` | 6403 | 155 |
+| `ne-Deva-NP` | 6403 | 8 |
+| `sa-Deva` | 6403 | 199 |
+| `sa-Latn` | 6403 | 294 |
 
 ```console
 $ teistro-intl export xliff --locale hi-Deva-IN --out hi-Deva-IN.xlf

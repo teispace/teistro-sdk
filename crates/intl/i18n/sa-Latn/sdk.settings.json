@@ -3,7 +3,7 @@
     "frame": {
       "zodiac": "Pratyekaṃ bhogāṃśam ayanāṃśena, adya prāyaḥ 24° mitena, cālayati, tena saha pratyekaṃ rāśiṃ nakṣatraṃ bhāvaṃ ca",
       "ayanamsha": "Pratyekaṃ nirayaṇabhogāṃśaṃ dvayoḥ ayanāṃśayoḥ antareṇa samaṃ cālayati: lāhiḍīkṛṣṇamūrtyoḥ antaraṃ prāyaḥ 6′",
-      "ayanamshaBasis": "Pratyekaṃ nirayaṇabhogāṃśaṃ bhogāṃśanuṭeśanena, adhikatamaṃ 17.2″, cālayati",
+      "ayanamshaBasis": "Pratyekaṃ nirayaṇabhogāṃśaṃ bhogāṃśanuṭeśanena, adhikatamaṃ 19″, cālayati",
       "node": "Madhyamaspaṣṭapātayoḥ madhye rāhuketū adhikatamaṃ prāyaḥ 2° cālayati",
       "centre": "Candraṃ prāyaḥ ekam aṃśaṃ yāvat grahān vikalābhiḥ ca cālayati: tithyantaṃ horādvayaṃ yāvat",
       "positions": "Dṛśyavāstavasthānayoḥ madhye sūryaṃ prāyaḥ 21″ budhaṃ ca adhikatamaṃ prāyaḥ 1′ cālayati",
@@ -355,6 +355,526 @@
     },
     "output": {
       "precision": "Phalapariśuddhatā"
+    }
+  },
+  "value": {
+    "zodiac": {
+      "TROPICAL": "Sāyanam",
+      "SIDEREAL": "Nirayaṇam"
+    },
+    "ayanamshaBasis": {
+      "MEAN": "Madhyamaḥ",
+      "TRUE": "Spaṣṭaḥ, nuṭeśanasahitaḥ"
+    },
+    "node": {
+      "MEAN": "Madhyamapātaḥ",
+      "TRUE": "Spaṣṭapātaḥ"
+    },
+    "centre": {
+      "GEOCENTRIC": "Bhūkendram",
+      "TOPOCENTRIC": "Sthānam"
+    },
+    "positions": {
+      "APPARENT": "Dṛśyāḥ",
+      "TRUE": "Jyāmitīyāḥ"
+    },
+    "nakshatraScheme": {
+      "TWENTY_SEVEN": "Saptaviṃśatiḥ",
+      "TWENTY_EIGHT": "Aṣṭāviṃśatiḥ, abhijitsahitā"
+    },
+    "polarPolicy": {
+      "ERROR": "Kuṇḍalīniṣedhaḥ",
+      "FALLBACK_WHOLE_SIGN": "Pūrṇarāśibhāvāḥ",
+      "FALLBACK_PORPHYRY": "Porphirībhāvāḥ",
+      "CLAMP": "Samīpatamaḥ siddhākṣāṃśaḥ"
+    },
+    "sunrise": {
+      "CENTRE_NO_REFRACTION": "Bimbamadhyam, vakrībhavanaṃ vinā",
+      "UPPER_LIMB_REFRACTION": "Bimbordhvaprāntaḥ, vakrībhavanasahitaḥ",
+      "LOWER_LIMB_REFRACTION": "Bimbādhaḥprāntaḥ, vakrībhavanasahitaḥ",
+      "CENTRE_REFRACTION": "Bimbamadhyam, vakrībhavanasahitam",
+      "UPPER_LIMB_NO_REFRACTION": "Bimbordhvaprāntaḥ, vakrībhavanaṃ vinā",
+      "LOWER_LIMB_NO_REFRACTION": "Bimbādhaḥprāntaḥ, vakrībhavanaṃ vinā"
+    },
+    "dayBoundary": {
+      "MIDNIGHT": "Ardharātraḥ",
+      "SUNRISE": "Sūryodayaḥ",
+      "SUNSET": "Sūryāstaḥ",
+      "NOON": "Sthānīyamadhyāhnaḥ"
+    },
+    "polarDayPolicy": {
+      "UNDEFINED": "Anirdiṣṭam",
+      "NEAREST_EVENT": "Samīpatamaḥ vāstavikasūryodayaḥ",
+      "CIVIL_MIDNIGHT": "Nāgarikārdharātraḥ"
+    },
+    "ghatiReckoning": {
+      "CIVIL": "Pratyekaṃ 24 nimeṣāḥ",
+      "PROPORTIONAL": "Ahorātrānupātena"
+    },
+    "dualLord": {
+      "BPHS": "Bṛhatpārāśarahorāśāstram",
+      "KENDRA": "Kendrasthaḥ svāmī"
+    },
+    "rashiStart": {
+      "STRONGER": "Balavattararāśitaḥ (bṛhatpārāśarahorāśāstram)",
+      "LAGNA": "Lagnāt"
+    },
+    "releasingSharedSign": {
+      "NEXT": "Agrimarāśiḥ (velensaḥ)",
+      "SAME": "Samānarāśiḥ"
+    },
+    "firdariaNodes": {
+      "END": "Saptānām anantaram (albīrūnī)",
+      "AFTER_MARS": "Kujānantaram (bonāṭṭī)"
+    },
+    "decennialDivision": {
+      "PROPORTIONAL": "Anupātena (velensasya sāraṇyaḥ)",
+      "CYCLES": "Samacakrāṇi (velensasya jātakam)"
+    },
+    "grahaDivision": {
+      "PROPORTIONAL": "Anupātena",
+      "EQUAL": "Samabhāgāḥ"
+    },
+    "strongestGraha": {
+      "SHADBALA_TOTAL": "Adhikatamaṃ ṣaḍbalam",
+      "SHADBALA_RATIO": "Āvaśyakarūpāpekṣayā adhikatamaṃ ṣaḍbalam"
+    },
+    "antardashaPlace": {
+      "SHARE": "Bhāgānusāram",
+      "HOUSE": "Bhāvānusāram"
+    },
+    "naisargikaDivision": {
+      "SHARES": "Ślokoktabhāgaiḥ",
+      "PROPORTIONAL": "Anupātena",
+      "EQUAL": "Samasaptamāṃśāḥ"
+    },
+    "ayurdayaSpan": {
+      "STRONGEST": "Baliṣṭhasya āyuḥ",
+      "PINDAYU": "Piṇḍāyuḥ",
+      "AMSAYU": "Aṃśāyuḥ",
+      "NISARGAYU": "Nisargāyuḥ"
+    },
+    "ayurdayaReadings": {
+      "BPHS": "Bṛhatpārāśarahorāśāstram",
+      "JATAKA_PARIJATA": "Jātakapārijātaḥ"
+    },
+    "shantaSign": {
+      "FRIENDLY": "Mitrādhimitrarāśiḥ",
+      "FRIEND": "Kevalaṃ mitrarāśiḥ"
+    },
+    "sayanadiGhatis": {
+      "ELAPSED": "Gataghaṭyaḥ",
+      "RUNNING": "Vartamānaghaṭī"
+    },
+    "sayanadiNodes": {
+      "NINE_GRAHA_ORDER": "Rāhuḥ 8, ketuḥ 9",
+      "SHARED_WITH_RAHU": "Ubhau 8"
+    },
+    "pushkaraBhaga": {
+      "VIDYAMADHAVIYA": "Vidyāmādhavīyam",
+      "JATAKA_PARIJATA": "Jātakapārijātaḥ"
+    },
+    "maranaSaturn": {
+      "FIRST": "Prathamabhāvaḥ",
+      "BIRTH_STAR": "Janmanakṣatram"
+    },
+    "maranaVenus": {
+      "SIXTH": "Ṣaṣṭhabhāvaḥ",
+      "ENEMY_SIGN": "Śatrurāśiḥ"
+    },
+    "moonEvents": {
+      "WINDOW": "Pañcāṅgadināntaḥ",
+      "CIVIL_DAY": "Nāgarikārdharātrāt"
+    },
+    "panchakaStart": {
+      "AQUARIUS": "Kumbhāt",
+      "DHANISHTHA": "Dhaniṣṭhātaḥ"
+    },
+    "varjyam": {
+      "MUHURTA_CHINTAMANI": "Muhūrtacintāmaṇiḥ",
+      "RAMAN": "Ramaṇaḥ",
+      "NONE": "Nāsti"
+    },
+    "amritKalam": {
+      "RAMAN": "Ramaṇaḥ",
+      "PRASNA_MARGA": "Praśnamārgavyākhyā",
+      "NONE": "Nāsti"
+    },
+    "durmuhurtaTable": {
+      "MUHURTA_CHINTAMANI": "Muhūrtacintāmaṇiḥ",
+      "RAMAN": "Ramaṇaḥ"
+    },
+    "panchakaName": {
+      "WEEKDAY": "Vāsarānusāram",
+      "NONE": "Nāmarahitam"
+    },
+    "shivaVasaReading": {
+      "PRINTED": "Pañcāṅgeṣu mudritavat",
+      "NONE": "Nāsti"
+    },
+    "punyaKalaTable": {
+      "DHARMASINDHU": "Dharmasindhuḥ",
+      "HEMADRI": "Hemādriḥ",
+      "MADHAVA": "Mādhavaḥ"
+    },
+    "rituReckoning": {
+      "SOLAR": "Sauramāsāḥ",
+      "LUNAR": "Cāndramāsāḥ",
+      "TROPICAL": "Sāyanarāśayaḥ"
+    },
+    "eclipseShadow": {
+      "DANJON": "Danjon",
+      "CHAUVENET": "Chauvenet"
+    },
+    "eclipseVedha": {
+      "DHARMASINDHU": "Dharmasindhuḥ",
+      "FULL_LUNAR_FOUR": "Dharmasindhuḥ, khagrāsacandragrahaṇe catvāraḥ praharāḥ",
+      "FIXED_HOURS": "Niścitahorāḥ (nepālaḥ)"
+    },
+    "solarMonthStart": {
+      "PUNYAKALA": "Puṇyakālānusāram",
+      "SANKRANTI_DAY": "Saṅkrāntidinam",
+      "FOLLOWING_DAY": "Paradinam (vaṅgaḥ)",
+      "SUNRISE_TO_SUNRISE": "Sūryodayāt sūryodayaparyantam (utkalaḥ)",
+      "BEFORE_SUNSET": "Sūryāstāt pūrvam (tamiḷanāḍuḥ)",
+      "BEFORE_APARAHNA": "Aparāhṇāt pūrvam (malabāraḥ)",
+      "BIKRAM_SAMBAT": "Vikramasaṃvat"
+    },
+    "horaReckoning": {
+      "PROPORTIONAL": "Ahorātrānupātena",
+      "EQUAL": "Sūryodayāt samahorāḥ"
+    },
+    "dstGap": {
+      "ERROR": "Niṣedhaḥ",
+      "SHIFT_FORWARD": "Agre cālanam"
+    },
+    "dstOverlap": {
+      "EARLIER": "Pūrvasamayāntaram",
+      "LATER": "Uttarasamayāntaram",
+      "ERROR": "Niṣedhaḥ"
+    },
+    "unknownTime": {
+      "REFUSE": "Niṣedhaḥ",
+      "NOON": "Madhyāhnaḥ",
+      "SUNRISE": "Sūryodayaḥ",
+      "MIDNIGHT": "Ardharātraḥ"
+    },
+    "deltaT": {
+      "TABLE_THEN_MODEL": "Māpitasāraṇī, tataḥ pratirūpam",
+      "ESPENAK_MEEUS_2006": "Espenak–Meeus 2006",
+      "STEPHENSON_MORRISON_HOHENKERK_2016": "Stephenson–Morrison–Hohenkerk 2016",
+      "PROVIDER": "Pradātuḥ svam"
+    },
+    "precession": {
+      "VONDRAK_2011": "Vondrák 2011",
+      "IAU_2006": "IAU 2006",
+      "IAU_1976": "IAU 1976",
+      "NEWCOMB": "Newcomb"
+    },
+    "nutation": {
+      "IAU_2000B": "IAU 2000B",
+      "IAU_2000A": "IAU 2000A",
+      "IAU_1980": "IAU 1980"
+    },
+    "frameBias": {
+      "IAU_2006": "IAU 2006",
+      "IAU_2000": "IAU 2000",
+      "NONE": "Nāsti"
+    },
+    "siderealTime": {
+      "IERS_2010": "IERS 2010",
+      "IAU_2006": "IAU 2006",
+      "IAU_1976": "IAU 1982",
+      "LONG_TERM": "Dīrghakālikam"
+    },
+    "refractionFormula": {
+      "BENNETT": "Bennett",
+      "SAEMUNDSSON": "Saemundsson",
+      "SINCLAIR": "Sinclair"
+    },
+    "risingLatitude": {
+      "BODY": "Grahasya vikṣepaḥ",
+      "ZERO": "Śūnyavikṣepaḥ"
+    },
+    "dip": {
+      "NONE": "Natyabhāvaḥ",
+      "GEOMETRIC": "Jyāmitīyanatiḥ",
+      "REFRACTED": "Vakrībhūtanatiḥ"
+    },
+    "balance": {
+      "SPATIAL": "Cāpānusāram",
+      "TEMPORAL": "Kālānusāram"
+    },
+    "yearLength": {
+      "JULIAN_365_25": "365.25 dināni",
+      "SAVANA_360": "360 dināni (sāvanam)",
+      "SIDEREAL": "Nākṣatravarṣam",
+      "TROPICAL": "Sāyanavarṣam",
+      "LUNAR": "Dvādaśa cāndramāsāḥ",
+      "NAKSHATRA_324": "324 dināni (nākṣatram)"
+    },
+    "birthPeriod": {
+      "COMPRESSED": "Śeṣe saṅkucitāḥ",
+      "ELAPSED": "Gatabhāgāḥ tyaktāḥ"
+    },
+    "afterCycle": {
+      "END": "Samāptiḥ",
+      "REPEAT": "Punarāvṛttiḥ"
+    },
+    "kalachakraMembership": {
+      "LISTED": "Sūcyanusāram",
+      "TRIAD": "Trikānusāram"
+    },
+    "kalachakraBalance": {
+      "FIRST_SIGN": "Prathamarāśeḥ",
+      "WHOLE_PADA": "Sampūrṇapādasya"
+    },
+    "kalachakraAfterNinth": {
+      "REVERSE": "Viparītam",
+      "REPEAT": "Punarāvṛttam"
+    },
+    "ashtottariGrouping": {
+      "THREE_EACH": "Pratyekaṃ trīṇi",
+      "FOUR_AND_THREE": "Catvāri trīṇi ca (bṛhatpārāśarahorāśāstram)"
+    },
+    "seedOverflow": {
+      "WRAP_TO_START": "Ārambhe punarāvartanam",
+      "REJECT": "Niṣedhaḥ"
+    },
+    "charaKarakas": {
+      "SEVEN": "Sapta",
+      "EIGHT": "Aṣṭa, rāhusahitāḥ",
+      "EIGHT_ON_A_TIE": "Sāmye aṣṭa"
+    },
+    "sevenKarakaOrder": {
+      "JAIMINI": "Jaiminisūtrāṇi",
+      "MATRI_IS_PUTRA": "Mātṛkārakaḥ eva putrakārakaḥ"
+    },
+    "eightKarakaOrder": {
+      "PARASHARA": "Parāśaraḥ",
+      "PITRIKARAKA_LAST": "Pitṛkārakaḥ ante"
+    },
+    "brahmaRule": {
+      "VERSES": "Ślokāḥ",
+      "TRANSLATORS_NOTE": "Anuvādakasya ṭippaṇī"
+    },
+    "nodeVedha": {
+      "LIKE_THE_SUN": "Sūryavat",
+      "NONE": "Nāsti"
+    },
+    "nodeObstruction": {
+      "NOT_EACH_OTHER": "Parasparaṃ na",
+      "EACH_OTHER_TOO": "Parasparam api",
+      "NONE": "Nāsti"
+    },
+    "ashtakavargaGoodFrom": {
+      "FIVE": "Pañca bindavaḥ",
+      "FOUR": "Catvāraḥ bindavaḥ"
+    },
+    "transitCentre": {
+      "AS_CHART": "Kuṇḍalīvat",
+      "GEOCENTRIC": "Bhūkendram",
+      "TOPOCENTRIC": "Janmasthānam"
+    },
+    "grahaArudhaException": {
+      "NONE": "Nāsti",
+      "AS_BHAVAS": "Bhāvārūḍhavat"
+    },
+    "nodeCoLordship": {
+      "NONE": "Nāsti",
+      "STRONGER_LORD": "Balavattaraḥ svāmī",
+      "BOTH": "Ubhau"
+    },
+    "nodeAspects": {
+      "NONE": "Kevalaṃ saptamī",
+      "FIVE_SEVEN_NINE": "Pañcamī saptamī navamī ca",
+      "THREE_SEVEN_ELEVEN": "Tṛtīyā saptamī ekādaśī ca"
+    },
+    "ekadhipatya": {
+      "BPHS": "Bṛhatpārāśarahorāśāstram",
+      "EMPTY_TO_ZERO": "Riktarāśiḥ śūnyam"
+    },
+    "vimshopaka": {
+      "BPHS": "Bṛhatpārāśarahorāśāstram",
+      "SAPTAVARGAJA_VIRUPAS": "Saptavargajavirūpāḥ"
+    },
+    "saptavargaja": {
+      "COMPOUND": "Pañcadhāmaitrī (ramaṇaḥ)",
+      "NATURAL": "Naisargikamaitrī",
+      "TEXT": "Saṃskṛtapāṭhaḥ"
+    },
+    "nathonnatha": {
+      "MIDNIGHT": "Ardharātrāt (bṛhatpārāśarahorāśāstram)",
+      "ARC": "Cāpānusāram"
+    },
+    "preDawnNight": {
+      "PREVIOUS_EVENING": "Pūrvasūryāstāt",
+      "SAME_EVENING": "Taddināṅkasya sūryāstāt"
+    },
+    "sunAyana": {
+      "DOUBLED": "Dviguṇam",
+      "NOT_IN_KAALA": "Kālabale na",
+      "ONCE": "Sakṛt"
+    },
+    "moonPaksha": {
+      "DOUBLED": "Dviguṇam",
+      "ONCE": "Sakṛt"
+    },
+    "bhavaBalaDivision": {
+      "CHALIT": "Calitam",
+      "PLACEMENT": "Sthāpanavibhāgaḥ"
+    },
+    "luminaryCheshta": {
+      "AYANA_AND_PAKSHA": "Ayanapakṣau",
+      "AYANA_AND_ELONGATION": "Ayanaṃ candrāntaraṃ ca",
+      "NONE": "Nāsti"
+    },
+    "kranti": {
+      "TRUE": "Spaṣṭakrāntiḥ",
+      "ECLIPTIC": "Krāntivṛttabhogāṃśaḥ",
+      "HINDU_TABLE": "Hindusāraṇī",
+      "KHANDA": "Khaṇḍāḥ"
+    },
+    "kaalaLords": {
+      "AHARGANA": "Ahargaṇaḥ",
+      "SANKRANTI": "Saṅkrāntiḥ"
+    },
+    "digKendras": {
+      "ANGLES": "Kendrāṇi",
+      "LAGNA_PROJECTION": "Lagnāt"
+    },
+    "drik": {
+      "QUARTER_WITH_JUPITER_MERCURY": "Caturthāṃśaḥ, gurubudhau pūrṇau",
+      "QUARTER": "Caturthāṃśaḥ",
+      "FULL": "Pūrṇam"
+    },
+    "naisargika": {
+      "EXACT": "Yathārthasaptamāṃśāḥ",
+      "HUNDREDTHS": "Śatatamāṃśeṣu vartulitam"
+    },
+    "requiredRupas": {
+      "BPHS": "Bṛhatpārāśarahorāśāstram",
+      "SRIPATI": "Śrīpatiḥ"
+    },
+    "drekkana": {
+      "MALE_FEMALE_NEUTER": "Puruṣaḥ, strī, napuṃsakam",
+      "MALE_NEUTER_FEMALE": "Puruṣaḥ, napuṃsakam, strī"
+    },
+    "benefics": {
+      "CONDITIONAL": "Sopādhikāḥ",
+      "FIXED": "Niyatāḥ"
+    },
+    "cheshta": {
+      "SRIPATI": "Śrīpatiḥ",
+      "RECORDING_ENGINE": "J2000 kakṣātattvāni"
+    },
+    "yuddha": {
+      "SRIPATI": "Śrīpatiḥ",
+      "NONE": "Nāsti"
+    },
+    "ishtaKashta": {
+      "RAYS": "Raśmayaḥ (bṛhatpārāśarahorāśāstram)",
+      "SQUARE_ROOTS": "Vargamūlāni",
+      "SHADBALA_CHESHTA": "Ṣaḍbalāṃśānāṃ vargamūlāni"
+    },
+    "bhavaDig": {
+      "BPHS": "Bṛhatpārāśarahorāśāstram",
+      "SRIPATI": "Śrīpatiḥ",
+      "WHOLE_SIGN": "Pūrṇarāśyanusāram"
+    },
+    "bhavaDrishti": {
+      "QUARTER_OF_DIG": "Digbalasya caturthāṃśaḥ",
+      "SPHUTA": "Sphuṭadṛṣṭiḥ"
+    },
+    "bhavaSpecialRules": {
+      "BPHS": "Bṛhatpārāśarahorāśāstram",
+      "NONE": "Nāsti"
+    },
+    "shodhana": {
+      "EACH_GRAHA": "Pratyekagrahasya",
+      "SARVA": "Sarvāṣṭakavarge"
+    },
+    "moonBinduFromJupiter": {
+      "TWELFTH": "Dvādaśaḥ",
+      "SECOND": "Dvitīyaḥ"
+    },
+    "rulingCount": {
+      "FIVE": "Pañca",
+      "WITH_SUBS": "Sapta, upasvāmisahitāḥ"
+    },
+    "dayLordDay": {
+      "SUNRISE": "Sūryodayāt sūryodayaparyantam",
+      "CIVIL": "Nāgarikadināṅkaḥ"
+    },
+    "nodeRulers": {
+      "SIGN_OR_CONJOINED": "Rāśiḥ yutiḥ vā",
+      "SIGN": "Kevalaṃ rāśiḥ"
+    },
+    "retrogradeRejection": {
+      "STAR": "Nakṣatram",
+      "STAR_OR_SUB": "Nakṣatram upasvāmī vā"
+    },
+    "vargaVariant": {
+      "PARASHARA": "Parāśaraḥ",
+      "PARIVRITTI": "Parivṛttiḥ",
+      "KASHINATHA": "Kāśīnāthaḥ",
+      "UMA_SHAMBHU": "Umāśambhuḥ",
+      "SOMANATHA": "Somanāthaḥ",
+      "KRISHNA_MISHRA": "Kṛṣṇamiśraḥ",
+      "CUSTOM": "Svanirmitam"
+    },
+    "unattestedDn": {
+      "CYCLIC": "Cakrīyam"
+    },
+    "lunarMonth": {
+      "AMANTA": "Amāntaḥ",
+      "PURNIMANTA": "Pūrṇimāntaḥ"
+    },
+    "samvatsaraCount": {
+      "BARHASPATYA": "Bārhaspatyam",
+      "BARHASPATYA_RUNNING": "Bārhaspatyam, pracalitam",
+      "CHANDRAMANA": "Cāndramānam"
+    },
+    "kiratYeleEpoch": {
+      "KIRATI": "Kirātīyaḥ",
+      "YALAMBAR": "Yalambaraḥ (regmī)"
+    },
+    "crescentCriterion": {
+      "ODEH_2006": "Odeh 2006",
+      "YALLOP_1997": "Yallop 1997"
+    },
+    "crescentZone": {
+      "A": "A: sukhena dṛśyaḥ",
+      "B": "B: ādarśasthitau dṛśyaḥ",
+      "C": "C: prakāśikasādhanaṃ syāt apekṣitam",
+      "D": "D: kevalaṃ prakāśikasādhanena"
+    },
+    "suryaSunrise": {
+      "TEXT": "Granthasya",
+      "MODERN": "Ādhunikam",
+      "BHUJANTARA": "Granthasya, bhujāntarasahitam"
+    },
+    "suryaTrig": {
+      "TABLE": "Granthasya jyāsāraṇī",
+      "EXACT": "Yathārthajyā"
+    },
+    "festivalObserver": {
+      "EVERY": "Pratyekaḥ pāṭhaḥ",
+      "SMARTA": "Smārtagṛhasthaḥ",
+      "SMARTA_RENUNCIANT": "Smārtasannyāsī",
+      "VAISHNAVA": "Vaiṣṇavaḥ",
+      "GAUDIYA": "Gauḍīyavaiṣṇavaḥ"
+    },
+    "overridePolicy": {
+      "PREFER_NATIVE": "Yantrakāryānvayanaṃ varam",
+      "SDK_ONLY": "Kevalam esaḍīke",
+      "NATIVE_ONLY": "Kevalaṃ yantrakāryānvayanam"
+    },
+    "tier": {
+      "COMPACT": "Saṅkṣiptaḥ",
+      "STANDARD": "Mānakaḥ",
+      "FULL": "Pūrṇaḥ",
+      "REFERENCE": "Sandarbhabhūtaḥ"
     }
   }
 }
