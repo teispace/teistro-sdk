@@ -107,6 +107,7 @@ the protocol's own failures.
 | `numerology.profile` | `NumerologyRequest` | step 1, built |
 | `matching.naam` | `NaamRequest` | step 1, built |
 | `settings.describe` | none: the knobs and the profiles | step 1, built |
+| `settings.checkProfile` | `{profile}`: a consumer profile's document, checked over the server's own | built (SR-109, `settings-and-profiles.md` §3.2) |
 | `settings.explain`, `settings.diff` | `SettingsQuery`: groups or knobs; each knob's layer, citation, what it moves and its effect note, and the knobs on which the scope and `other` part | built since (`settings-and-profiles.md` §3.5) |
 | `chart.found` | `FoundRequest`: when, where, the sections and each family's record | step 2, built |
 | `almanac.days` | `DaysRequest`: a range of days, the place and clock, and what is asked beside them | step 2, built |
@@ -625,6 +626,19 @@ request bounds hold for its arguments, a refusal its handler gives is
 the tool's result with `isError`, and a handler that panics is the
 tool's `INTERNAL` refusal while the server answers the next call.
 Gated in `tests/packs.rs` and `tests/extend.rs`.
+
+*Built: consumer profiles* (SR-109). `Server::with_profiles` (and
+`--profiles PATH`, a JSON array as `options.profiles_json` takes it,
+repeatable, every file's documents checked together so one may extend
+another's) gives every context the server builds the operator's own
+profiles, operator-trusted as packs are. A call's `profile` names one by
+id; its locks hold the call's `settings`, refused at
+`settings.<group>.<knob>`; `settings.describe` lists them under
+`consumerProfiles` with each document's hash; and `settings.checkProfile`
+checks a document a model was handed over them without computing,
+answering its hash and canonical text or the refusal a context would
+give under `profile`. The scope cache's key (profile, patch hash,
+locale) already separates them. Gated in `tests/settings.rs`.
 
 *Built: registered keys.* `Server::with_layout` and
 `Server::with_dasha_system` (and `--layouts PATH` and `--dashas PATH`,

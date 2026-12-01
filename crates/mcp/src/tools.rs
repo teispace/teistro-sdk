@@ -18,6 +18,9 @@ include!(concat!(env!("OUT_DIR"), "/boundary_docs.rs"));
 /// The tool answering the profiles and the settings patch's schema.
 pub(crate) const DESCRIBE: &str = "settings.describe";
 
+/// The tool checking a consumer profile's document (SR-109).
+pub(crate) const CHECK_PROFILE: &str = "settings.checkProfile";
+
 /// The tool answering what a context answers over (SR-136, C2250).
 pub(crate) const COVERAGE: &str = "coverage.describe";
 
@@ -55,6 +58,7 @@ pub(crate) fn list(
         .collect();
     tools.push((DESCRIBE.to_owned(), describe_tool()));
     tools.push((COVERAGE.to_owned(), coverage_tool()));
+    tools.push((CHECK_PROFILE.to_owned(), check_profile_tool()));
     tools.push((schemas::DESCRIBE.to_owned(), schemas::describe_tool()));
     tools.extend(operations.iter().map(|operation| {
         let tool = engine_tool(operation);
@@ -266,6 +270,50 @@ fn describe_tool() -> Value {
     })
 }
 
+fn check_profile_tool() -> Value {
+    let title = "Check a consumer profile";
+    json!({
+        "name": CHECK_PROFILE,
+        "title": title,
+        "description": "Checks a consumer profile's document without computing anything: \
+                        `{schema: 1, id, version, extends, mark, patch?, citations?, locks?}`, \
+                        extending a shipped profile or one of the server's own consumer \
+                        profiles (`settings.describe`'s `consumerProfiles`). Answers `{id, \
+                        version, hash, canonical, settingsHash, warnings}`, or the refusal a \
+                        context would give, named under `profile` (`profile.patch.frame.nod`).",
+        "inputSchema": {
+            "type": "object",
+            "properties": { "profile": { "type": "object" } },
+            "required": ["profile"],
+            "additionalProperties": false,
+        },
+        "annotations": annotations(title),
+    })
+}
+
+/// `settings.checkProfile`'s answer: `arguments.profile` checked over
+/// the server's own consumer profiles.
+pub(crate) fn check_profile(
+    arguments: &Map<String, Value>,
+    profiles: &teistro::settings::ConsumerProfiles,
+) -> Result<Value, Error> {
+    if let Some(key) = arguments.keys().find(|key| *key != "profile") {
+        return Err(
+            Error::invalid_arg(format!("`{CHECK_PROFILE}` reads only `profile`"))
+                .with_field(format!("arguments.{key}")),
+        );
+    }
+    let document = arguments.get("profile").ok_or_else(|| {
+        Error::invalid_arg(format!(
+            "`{CHECK_PROFILE}` checks the document in `profile`"
+        ))
+        .with_field("arguments.profile")
+    })?;
+    let checked = profiles.check(&document.to_string())?;
+    serde_json::to_value(&checked)
+        .map_err(|e| Error::internal(format!("serde cannot write the check: {e}")))
+}
+
 fn coverage_tool() -> Value {
     let title = "The dates every call answers";
     json!({
@@ -312,6 +360,7 @@ pub(crate) struct Added<'a> {
     pub(crate) packs: Vec<&'a Loaded>,
     pub(crate) layouts: Vec<&'a str>,
     pub(crate) dashas: Vec<&'a str>,
+    pub(crate) profiles: &'a teistro::settings::ConsumerProfiles,
 }
 
 pub(crate) fn describe(arguments: &Map<String, Value>, added: &Added<'_>) -> Result<Value, Error> {
@@ -339,9 +388,26 @@ pub(crate) fn describe(arguments: &Map<String, Value>, added: &Added<'_>) -> Res
             })
         })
         .collect();
+    // The operator's own profiles, each with the hash an answer under it
+    // is stamped with.
+    let consumer: Vec<Value> = added
+        .profiles
+        .iter()
+        .map(|profile| {
+            json!({
+                "id": profile.id,
+                "version": profile.version,
+                "extends": profile.extends,
+                "mark": profile.mark,
+                "locks": profile.locks,
+                "hash": profile.hash().to_string(),
+            })
+        })
+        .collect();
     Ok(json!({
         "defaultProfile": DEFAULT_PROFILE,
         "profiles": profiles,
+        "consumerProfiles": consumer,
         "settings": settings_schema()?,
         "packs": packs,
         // The members a request may name beside the catalogue's.

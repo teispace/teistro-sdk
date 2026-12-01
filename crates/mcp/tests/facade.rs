@@ -93,6 +93,13 @@ fn examples() -> Vec<(&'static str, Value)> {
         .collect()
 }
 
+/// The server's own tools, which answer about the server or check a
+/// document rather than answer a record: every `*.describe`, and
+/// `settings.checkProfile`.
+fn not_a_record(name: &str) -> bool {
+    name.ends_with(".describe") || name == "settings.checkProfile"
+}
+
 fn call(server: &mut Server, name: &str, arguments: &Value) -> Value {
     let reply = server
         .handle(
@@ -402,7 +409,7 @@ fn every_record_tool_is_described_by_its_boundary_function() {
         let description = tool["description"].as_str().unwrap();
         assert_eq!(tool["annotations"]["readOnlyHint"], true);
         assert_eq!(tool["inputSchema"]["type"], "object");
-        if !tool["name"].as_str().unwrap().ends_with(".describe") {
+        if !not_a_record(tool["name"].as_str().unwrap()) {
             assert!(
                 description.contains("`request` is"),
                 "{}: {description}",
@@ -850,7 +857,7 @@ fn every_tool_states_its_schemas_and_the_unstated_parts_are_exactly_these() {
     let mut unstated: Vec<String> = Vec::new();
     for tool in &tools {
         let name = tool["name"].as_str().unwrap();
-        if name.ends_with(".describe") {
+        if not_a_record(name) {
             continue;
         }
         assert!(
@@ -1112,7 +1119,7 @@ fn schema_describe_answers_the_full_schemas_and_refuses_by_field() {
     let full = listed(&mut Server::new(Engine::Builtin).with_detail(Detail::Full));
     for tool in full
         .iter()
-        .filter(|tool| !tool["name"].as_str().unwrap().ends_with(".describe"))
+        .filter(|tool| !not_a_record(tool["name"].as_str().unwrap()))
     {
         let name = &tool["name"];
         let described = call(&mut server, "schema.describe", &json!({"tool": name}));

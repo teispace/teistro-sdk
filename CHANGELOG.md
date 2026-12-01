@@ -32,6 +32,22 @@ the previous release, not by nobody having looked.
   now have `label`, `tier`, `values`, `incompatible` and `size`, with
   `KnobChoice`, `KnobValues` and `EffectSize` beside them; rc.14 sent
   them in the JSON but the typed models dropped them.
+- **A consumer's own profiles, as documents (SR-109).** A context takes
+  profiles of the consumer's own (`ContextBuilder::profiles_json`,
+  `options.profiles_json`): each a document with an id, a version, the
+  profile it extends (a shipped one, or another of these, at most three
+  deep), a patch, citations by knob, a mark and locks. `profile` names one
+  by id as it names a shipped one; `settings.explain` reports what it sets
+  under the new `CONSUMER` layer with its citations; and every answer under
+  it carries the document as the provenance convention `profile.document`
+  (`<id>@<version> sha256:<hash>`), while the settings hash stays the hash
+  of the values. A lock holds a group or a knob against every later layer:
+  a profile over it, the context's patch, a request's and a snapshot handed
+  back; writing a locked knob's own value is laid. `Context::check_profile`
+  (`ts_context_check_profile`) checks a document without building (C2432,
+  C2433). **Breaking for the C ABI:** `ts_context_options` gains
+  `profiles_json`, so `TS_ABI_VERSION` is 5 and a caller rebuilds against
+  the new header.
 - **A consumer with `default-features = false`** names the text switches
   it shows; see rc.12's entry below.
 

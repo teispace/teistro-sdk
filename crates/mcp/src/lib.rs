@@ -413,6 +413,7 @@ struct Pack {
 struct Own {
     layouts: Vec<teistro::Layout>,
     dashas: Vec<teistro::DashaDefinition>,
+    profiles: teistro::settings::ConsumerProfiles,
     packs: Vec<Pack>,
     zones: Option<Arc<teistro::ZonePack>>,
     geo: Option<Arc<dyn teistro::GeoProvider>>,
@@ -429,6 +430,11 @@ impl Own {
         let builder = self.dashas.iter().fold(builder, |builder, definition| {
             builder.dasha_system(definition.clone())
         });
+        let builder = if self.profiles.is_empty() {
+            builder
+        } else {
+            builder.profiles(self.profiles.clone())
+        };
         let builder = match &self.zones {
             Some(zones) => builder.zones(Arc::clone(zones)),
             None => builder,
@@ -458,6 +464,7 @@ impl Own {
                 .iter()
                 .map(teistro::DashaDefinition::key)
                 .collect(),
+            profiles: &self.profiles,
         }
     }
 }
@@ -793,6 +800,35 @@ impl Server {
     /// refuse, or a key the SDK ships or was given before.
     pub fn with_layout(mut self, layout: teistro::Layout) -> Result<Server, Error> {
         self.own.layouts.push(layout);
+        self.registered()
+    }
+
+    /// The same server, every context it builds knowing the operator's
+    /// own consumer profiles ([`teistro::ContextBuilder::profiles`]): a
+    /// call's `profile` may name one by its id, `settings.describe` lists
+    /// them with their hashes, and `settings.checkProfile` checks a
+    /// document over them. Operator-trusted, as `--packs` is.
+    ///
+    /// ```
+    /// use teistro::settings::ConsumerProfiles;
+    /// use teistro_mcp::{Engine, Server};
+    ///
+    /// let ours = ConsumerProfiles::from_json(
+    ///     r#"[{"schema": 1, "id": "house", "version": 1, "extends": "nepali-drik", "mark": "VERIFIED"}]"#,
+    /// )?;
+    /// let server = Server::new(Engine::None).with_profiles(ours)?;
+    /// # let _ = server;
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// What the context's builder refuses of them.
+    pub fn with_profiles(
+        mut self,
+        profiles: teistro::settings::ConsumerProfiles,
+    ) -> Result<Server, Error> {
+        self.own.profiles = profiles;
         self.registered()
     }
 
@@ -1417,6 +1453,8 @@ impl Server {
         };
         let outcome = if name == tools::DESCRIBE {
             tools::describe(arguments, &self.own.described())
+        } else if name == tools::CHECK_PROFILE {
+            tools::check_profile(arguments, &self.own.profiles)
         } else if name == schemas::DESCRIBE {
             schemas::describe(arguments)
         } else if name == tools::COVERAGE {
@@ -1594,17 +1632,15 @@ impl Server {
                 .get(&key)
                 .ok_or_else(|| Error::internal("a context the server kept is gone"));
         }
-        let profile = teistro::settings::Profile::named(&key.0)?;
         let patch = match asked.settings.as_deref() {
             Some(json) => teistro::settings::SettingsPatch::from_json(json)?,
             None => teistro::settings::SettingsPatch::default(),
         };
         // The call's patch is the context's layer, as a build's patch is,
         // so `settings.explain` under a scope names the same layers as
-        // under a context built with that profile and patch.
-        let resolved = profile
-            .resolve(&patch)
-            .map_err(|diagnostics| Error::from(diagnostics).under("settings"))?;
+        // under a context built with that profile and patch; a consumer
+        // profile's locks hold it.
+        let resolved = self.own.profiles.resolve(&key.0, &patch)?;
         let locale = asked.locale.as_deref();
         let base = self.base()?;
         let context = if base.derives(&resolved.settings) {
