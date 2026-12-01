@@ -100,6 +100,10 @@ function once(sdk, call) {
 const ms = (value) => Math.round(value * 1000) / 1000;
 
 function measure(side, sdk, request, call) {
+  // One run untimed: the first call of a kind pays the engine's compile of
+  // its code and the layer's first decode, which an app pays once, and
+  // which held the first record's ranges open past either side's median.
+  once(sdk, call);
   const runs = [];
   let spent = 0;
   while (runs.length < MIN_RUNS || (runs.length < MAX_RUNS && spent < SPEND_MS)) {

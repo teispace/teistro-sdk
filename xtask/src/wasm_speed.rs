@@ -218,7 +218,7 @@ fn page(records: &[(String, Record)]) -> String {
         "The harness asks the app-speed page's requests (`05-testing/app-speed-measured.md`) \
          over the built-in ephemeris, the only one a module carries, under the \
          `parashari-classical` profile in `ne-Deva-NP`, at Kathmandu on UTC+05:45. Every run \
-         opens a fresh context, so the call memo starts empty, and each request is timed on \
+         opens a fresh context, so the call memo starts empty, after one untimed run that pays the first call's compile and decode, and each request is timed on \
          both sides before the next, so the two share the machine's state. Both sides are the \
          same Rust behind the same JavaScript layer, so **wasm ÷ addon** is what compiling to \
          wasm costs, whatever the machine. The gate fails a module median past {CEILING}× the \
