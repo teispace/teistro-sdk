@@ -12,6 +12,23 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **Two reckonings compared, with the reason on every row (SR-94).**
+  `almanac.disagreements` now answers the lunations two reckonings name or
+  decide apart beside the days and festivals: each month row has both
+  sides' amanta name, kind and decision margin (SR-92). Every month, limb
+  and festival row carries a reason from a closed set, `MONTH_DECISION`,
+  `LIMB_AT_SUNRISE`, `SUNRISE`, `MODEL` or `RULE`, and the minutes it
+  turned on (C2430), read from instants already computed and the settings
+  that differ; nothing is reckoned twice when the days and festivals are
+  asked together. Each reason has a label and a note in the settings
+  messages of en-Latn, ne-Deva-NP, hi-Deva-IN and sa-Deva
+  (`sdk.settings.reason.*`). The call keeps its name in Rust, C and every
+  binding (the brief's `almanac.compare`), and is now an MCP tool that
+  compares the server's context with the one `other` names. Numbers: no
+  computed value or settings hash moves; the disagreements record grows a
+  `months` list and a `reason` and `marginMinutes` on each row, and each
+  locale's bundle grows by its ten new messages.
+
 - **Gai Tihar and Aamako Mukh Herne Din (C2440, C2441).** Nepal's names
   gain two other names for days the pack already keeps: `GAI_TIHAR` on
   `GAI_PUJA`, the name the Ministry of Home Affairs' notice of VS 2079 and

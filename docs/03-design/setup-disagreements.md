@@ -1,8 +1,9 @@
 # Where the official and the modern reckoning disagree
 
-Status: `built`, 2026-10-20. Design for the consumer brief's P1-10 (its
-addendum 1, item 6), written before the code and corrected by it. §4 is
-measured through the built comparison (`crates/sdk/tests/disagreements.rs`).
+Status: `built`, 2026-10-20; §7, the reasons and the month rows, built
+2026-12-01 (SR-94). Design for the consumer brief's P1-10 (its addendum 1,
+item 6), written before the code and corrected by it. §4 is measured
+through the built comparison (`crates/sdk/tests/disagreements.rs`).
 
 An app in Nepal shows two reckonings of one day. The **official** one is
 the Nepali committee's: `nepali-committee` over the Surya Siddhanta, with
@@ -152,7 +153,9 @@ for the modern), and the built-in ephemeris at some 25 times that.
 ## 5. Open
 
 1. ~~**Bindings.**~~ Built 2026-10-20 (§6).
-2. **A moved festival linked to its days' limb disagreements** (§3).
+2. ~~**A moved festival linked to its days' limb disagreements** (§3).~~
+   Built 2026-12-01: a festival row's reason is read from the tithi row
+   between its two days (§7).
 3. A reckoning on **a different engine** (the built-in against Teimeris)
    moves the sunrise as well as the limb; the record already carries each
    side's boundary, and the sentence names whichever moved.
@@ -186,5 +189,107 @@ call with both contexts' provider guards, and Dart checks it is alive
 as it checks the receiver. Java holds both contexts' locks, taken in
 one order by a creation ordinal, so two threads comparing a pair either
 way round cannot deadlock.
+
+## 7. Reasons and month rows
+
+Built 2026-12-01 for the consumer's SR-94 (addendum 8): "given two
+profiles, a place and a range of up to a year, list every day, month and
+festival on which they differ", each row with both answers, a reason from
+a closed set and the margin, localised, in the MCP and every binding.
+
+**One call, grown** (C2430). The brief names the call `almanac.compare`;
+it is `almanac.disagreements` grown, under its own name. The days and
+festivals half was built here already, and a second name over one engine
+would be two calls a reader must choose between, two C entries, two
+records in every binding and two MCP tools. So the records gained their
+fields and the request is unchanged: a binding that read the old record
+reads the new one, with more in it.
+
+**Month rows.** `DayDisagreements.months` holds each lunation the two
+reckonings name or decide apart (`MonthDisagreement`): the first and last
+compared day it holds, each side's `ReckonedMonth` (amanta name, kind and
+SR-92's `MonthMargin`), the reason, always `MONTH_DECISION`, and the
+margin. They are read from the month every reckoned day already carries;
+nothing is reckoned again. Two subtleties:
+
+- A day whose sunrise falls between the two skies' new moons stands in
+  another lunation under each, and names another month for a few hours.
+  That is a tithi's difference, a day row, not a month's: a pair of
+  months counts only when their opening new moons are less than 14 days
+  apart, which one lunation's are (hours) and two neighbours' are not (a
+  month).
+- A month whose new moons the ephemeris's coverage cut off carries no
+  margin (SR-136) and is not compared.
+
+The margin is the decision's: of the four new moons (two a side), the
+one nearest its sankranti, the new moon less the sankranti in minutes,
+so negative when the sankranti came after it.
+
+**The reason on a limb** (C2430). Every row of the old record compared
+instants already computed, and the reason is arithmetic on them. Let the
+two sides' changes fall at `e₁`, `e₂` and their sunrises at `s₁`, `s₂`;
+two instants within a second are one (two contexts over one engine share
+a sunrise to the bit, and two engines' sunrises differ by 0.03 to 3 s,
+which must not read as a moved sunrise).
+
+| when | reason |
+|---|---|
+| the two skies and sunrises are one: no knob that moves the sky or the sunrise differs (`Moves::Sky`, `Moves::Sunrise`, SR-110) and one engine answers both | `RULE` |
+| the members are not neighbours (no change on either side) | `MODEL` |
+| one sunrise, two ends | `LIMB_AT_SUNRISE` |
+| one end, two sunrises | `SUNRISE` |
+| both moved: `e₁` against `s₂` falls on the other side of it than against `s₁` | `SUNRISE` |
+| both moved, and it does not | `LIMB_AT_SUNRISE` |
+
+The margin is the nearer of the two sides' `minutesFromSunrise`, its sign
+kept; with no change, the nearer edge of either side's span to its own
+sunrise, which is how far that sunrise would have to move.
+
+**The reason on a festival row**, in order:
+
+1. `RULE` when the skies and sunrises are one, as for a limb.
+2. `MONTH_DECISION` when a month row holds either side's day.
+3. The reason and margin of the first tithi row between the two sides'
+   days.
+4. Otherwise `MODEL`: the festival's own window (aparahna, pradosha,
+   nishitha) moved under the sky, or a tithi one sky skips. The margin is
+   the lesser of the two sides' `marginSeconds`, in minutes.
+
+The day rows a festival reads are the comparison's own when the request
+asked for the days (they cover the whole range); otherwise the days are
+compared over the span the moved festivals take inside the range, once.
+A test holds the two answers equal. A rule kept on a nakshatra reads the
+tithi rows too, and falls to `MODEL` when none lies between its days.
+
+**Localised.** Each reason has a label and a one-line note in the
+settings messages, `sdk.settings.reason.<reason>.label` and `.note`
+(`monthDecision`, `limbAtSunrise`, `sunrise`, `model`, `rule`), in
+en-Latn, ne-Deva-NP, hi-Deva-IN and sa-Deva, with sa-Latn derived; a
+reader renders the key `DisagreementReason::label_key` names. The record
+carries the code, not the words, as §1 asks.
+
+**Reach.** Rust (`DisagreementReason`, `MonthDisagreement`,
+`ReckonedMonth`), C (`ts_almanac_disagreements`, unchanged), Node and
+wasm (`DisagreementReason` union, `MonthDisagreement`), Python
+(`DisagreementReason` literal, dataclasses), Dart (`DisagreementReason`
+enum), Java (`DisagreementReason` enum, `Disagreements.Lunation`), and
+the MCP: `almanac.disagreements` is now a record, so the tool compares
+the server's context with the one `other` names, as `chart.disagreements`
+does.
+
+**Measured** (`crates/sdk/tests/disagreements.rs`, built-in ephemeris,
+Kathmandu, the official reckoning against `nepali-drik`): November 2025
+has no month row, and every limb row is `LIMB_AT_SUNRISE` or `SUNRISE`;
+October 2028 to January 2029 has month rows from the text's adhika
+Kartika, each within two hours of its sankranti, a kshaya month among
+them, and every festival row whose two sides name different months is
+`MONTH_DECISION`. Under one sky, a sunrise twelve degrees down alone gives
+only `SUNRISE` rows (November and December 2025), and the day read from
+midnight alone gives only `RULE` rows. The nakshatras counted as
+twenty-eight move no day row over all of 2025: the limb comparison reads
+the twenty-seven, so that knob is not a test of `RULE`. The
+consumer's acceptance figures (81 festivals from August 2028 to April
+2029, 59 of 730 sunrise tithis in 2025 to 2026) are Teimeris figures and
+are not reproduced on the built-in sky (C2431).
 
 [`ContextBuilder::nepal_official`]: ../../crates/sdk/src/context.rs
