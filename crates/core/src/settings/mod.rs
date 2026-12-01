@@ -37,8 +37,8 @@ use crate::error::{Error, Status};
 use crate::quantity::Depth;
 pub use crate::varga_rows::VargaChoice;
 pub use explain::{
-    Knob, KnobDifference, KnobExplained, KnobSource, Layer, Moves, Origin, Origins, SettingsDiff,
-    SettingsDiffQuery, SettingsExplained, SettingsQuery, Tier,
+    Knob, KnobDifference, KnobExplained, KnobSource, KnobTier, Layer, Moves, Origin, Origins,
+    SettingsDiff, SettingsDiffQuery, SettingsExplained, SettingsQuery,
 };
 pub use knobs::{
     AfterCycle, AmritKalam, AntardashaPlace, AshtakavargaGoodFrom, AshtottariGrouping,
@@ -1153,7 +1153,7 @@ macro_rules! group {
 
             /// Where a settings screen shows each knob, in the order of
             /// [`Self::KNOBS`], declared beside each knob (SR-117, C2437).
-            pub const TIERS: &'static [Tier] = &[ Tier::$ftier, $( Tier::$tier ),* ];
+            pub const TIERS: &'static [KnobTier] = &[ KnobTier::$ftier, $( KnobTier::$tier ),* ];
         }
 
         impl $patch {
@@ -1775,7 +1775,7 @@ struct Group {
     name: &'static str,
     knobs: &'static [&'static str],
     moves: &'static [Moves],
-    tiers: &'static [Tier],
+    tiers: &'static [KnobTier],
 }
 
 const fn groups() -> [Group; 18] {
@@ -2143,12 +2143,11 @@ impl Settings {
             })?;
         if settings.schema != SCHEMA {
             return Err(Diagnostics {
-                items: vec![Diagnostic {
-                    severity: Severity::Error,
-                    rule: "schema",
-                    message: format!("settings schema {} is not {SCHEMA}", settings.schema),
-                    fields: vec!["schema"],
-                }],
+                items: vec![Diagnostic::error(
+                    "schema",
+                    format!("settings schema {} is not {SCHEMA}", settings.schema),
+                    &["schema"],
+                )],
             });
         }
         settings.validated(ProfileId::new("document"))
@@ -2234,12 +2233,120 @@ pub struct Diagnostic {
     pub fields: Vec<&'static str>,
 }
 
+/// One coherence rule the settings hold, declared (SR-117): its id, how
+/// hard it holds, and every knob a finding of it may name. What
+/// `settings.describe` lists as a knob's incompatible combinations, and
+/// what every finding is held to: a debug build panics on a finding whose
+/// rule is not here, whose severity differs, or which names a knob the rule
+/// does not declare.
+///
+/// ```
+/// use teistro_core::settings::{COHERENCE_RULES, Severity};
+///
+/// let rule = COHERENCE_RULES.iter().find(|rule| rule.id == "siddhanta-topocentric").unwrap();
+/// assert_eq!((rule.severity, rule.knobs), (Severity::Warning, ["frame.siddhanta", "frame.centre"].as_slice()));
+/// ```
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct CoherenceRule {
+    /// The rule's id, as a finding names it.
+    pub id: &'static str,
+    /// Error or warning.
+    pub severity: Severity,
+    /// Every knob a finding of the rule may name, `group.knob`.
+    pub knobs: &'static [&'static str],
+}
+
+impl CoherenceRule {
+    const fn error(id: &'static str, knobs: &'static [&'static str]) -> CoherenceRule {
+        CoherenceRule {
+            id,
+            severity: Severity::Error,
+            knobs,
+        }
+    }
+
+    const fn warning(id: &'static str, knobs: &'static [&'static str]) -> CoherenceRule {
+        CoherenceRule {
+            id,
+            severity: Severity::Warning,
+            knobs,
+        }
+    }
+
+    /// Whether a finding of `rule` at `severity` naming `fields` is one
+    /// this table declares; a field's index (`rashifal.score_bands[0]`)
+    /// names its knob.
+    fn declares(rule: &str, severity: Severity, fields: &[&str]) -> bool {
+        COHERENCE_RULES.iter().any(|declared| {
+            declared.id == rule
+                && declared.severity == severity
+                && fields.iter().all(|field| {
+                    let knob = field.split_once('[').map_or(*field, |(knob, _)| knob);
+                    declared.knobs.contains(&knob)
+                })
+        })
+    }
+}
+
+/// Every coherence rule of the settings, in the order `coherence` checks
+/// them. The capability rules a context adds over its provider are the
+/// SDK's (`astronomy_coherence`).
+pub const COHERENCE_RULES: &[CoherenceRule] = &[
+    CoherenceRule::error("json", &[]),
+    CoherenceRule::error("schema", &["schema"]),
+    CoherenceRule::error(
+        "custom-ayanamsha-finite",
+        &["frame.ayanamsha", "panchanga.lagna_table"],
+    ),
+    CoherenceRule::error("sunrise-altitude", &HORIZON_KNOBS),
+    CoherenceRule::error("sunrise-air-refracts", &HORIZON_KNOBS),
+    CoherenceRule::error("sunrise-air", &HORIZON_KNOBS),
+    CoherenceRule::error("horizon-semidiameter", &["day.horizon"]),
+    CoherenceRule::error("horizon-radii", &["day.horizon"]),
+    CoherenceRule::error("horizon-altitude", &["day.horizon"]),
+    CoherenceRule::error("dut1-bound", &["time.dut1"]),
+    CoherenceRule::error("score-band-range", &["rashifal.score_bands"]),
+    CoherenceRule::error("score-bands-descending", &["rashifal.score_bands"]),
+    CoherenceRule::error("varga-scheme", &["vargas.schemes"]),
+    CoherenceRule::error(
+        "nakshatra-scheme-dasha",
+        &["frame.nakshatra_scheme", "dasha.depth"],
+    ),
+    CoherenceRule::warning(
+        "ayanamsha-mean-basis",
+        &["frame.ayanamsha_basis", "frame.positions"],
+    ),
+    CoherenceRule::warning(
+        "siddhanta-text-sunrise-convention",
+        &["frame.siddhanta", "day.sunrise"],
+    ),
+    CoherenceRule::warning(
+        "siddhanta-text-moonrise-convention",
+        &["frame.siddhanta", "day.moonrise"],
+    ),
+    CoherenceRule::warning(
+        "polar-policy-unused",
+        &["houses.polar_policy", "houses.placement_system"],
+    ),
+    CoherenceRule::warning(
+        "siddhanta-topocentric",
+        &["frame.siddhanta", "frame.centre"],
+    ),
+    CoherenceRule::warning("year-length-convention", &["dasha.year_length"]),
+    CoherenceRule::warning("ayanamsha-ignored", &["frame.zodiac", "frame.ayanamsha"]),
+];
+
 impl Diagnostic {
     fn error(
         rule: &'static str,
         message: impl Into<String>,
         fields: &[&'static str],
     ) -> Diagnostic {
+        debug_assert!(
+            CoherenceRule::declares(rule, Severity::Error, fields),
+            "{rule} {fields:?} is not in COHERENCE_RULES"
+        );
         Diagnostic {
             severity: Severity::Error,
             rule,
@@ -2253,6 +2360,10 @@ impl Diagnostic {
         message: impl Into<String>,
         fields: &[&'static str],
     ) -> Diagnostic {
+        debug_assert!(
+            CoherenceRule::declares(rule, Severity::Warning, fields),
+            "{rule} {fields:?} is not in COHERENCE_RULES"
+        );
         Diagnostic {
             severity: Severity::Warning,
             rule,
@@ -3381,6 +3492,24 @@ mod tests {
                 .score_bands,
             Some(ScoreBands([80, 60, 40]))
         );
+    }
+
+    #[test]
+    fn every_coherence_rule_is_declared_once_over_real_knobs() {
+        let paths: Vec<String> = Settings::knobs().iter().map(Knob::path).collect();
+        let mut ids: Vec<&str> = COHERENCE_RULES.iter().map(|rule| rule.id).collect();
+        ids.sort_unstable();
+        ids.dedup();
+        assert_eq!(ids.len(), COHERENCE_RULES.len(), "a rule id declared twice");
+        for rule in COHERENCE_RULES {
+            for knob in rule.knobs {
+                assert!(
+                    *knob == "schema" || paths.iter().any(|path| path == knob),
+                    "{}: {knob}",
+                    rule.id
+                );
+            }
+        }
     }
 
     #[test]
