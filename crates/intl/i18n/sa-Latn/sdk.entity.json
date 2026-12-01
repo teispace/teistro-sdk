@@ -3923,6 +3923,10 @@
       "name": "Conāma Parva",
       "prose": "Conāma Parva"
     },
+    "CHHONAM": {
+      "name": "Chonāmaparva",
+      "prose": "Chonāmaparva"
+    },
     "INDRADAHA_SNAN": {
       "name": "Indradahasnāna",
       "prose": "Indradahasnāna"
@@ -6034,6 +6038,10 @@
     "BANEPA_CHANDESHWARI_JATRA": {
       "name": "Banepā Caṇḍeśvarīrathayātrā",
       "prose": "Banepā Caṇḍeśvarīrathayātrā"
+    },
+    "BHAKTAPUR_CHASUKHEL_CHANDESHWARI_JATRA": {
+      "name": "Bhaktapura Cāsukhela Caṇḍeśvarīyātrā",
+      "prose": "Bhaktapura Cāsukhela Caṇḍeśvarīyātrā"
     },
     "GURIYA_PARVA": {
       "name": "Guriyāparva",
@@ -8556,6 +8564,10 @@
     "DURA": {
       "name": "Durājanāḥ",
       "prose": "Durājanāḥ"
+    },
+    "CHEPANG": {
+      "name": "Cepāṅjanāḥ",
+      "prose": "Cepāṅjanāḥ"
     },
     "MAITHIL": {
       "name": "Maithilāḥ",

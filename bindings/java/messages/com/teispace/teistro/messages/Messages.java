@@ -8406,6 +8406,15 @@ public final class Messages {
                 }
 
                 /**
+                 * The forms of `community.CHEPANG` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms chepang() {
+                    return r.entity("community.CHEPANG");
+                }
+
+                /**
                  * The forms of `community.CHHANTYAL` in the current locale.
                  *
                  * @return the forms
@@ -10531,6 +10540,15 @@ public final class Messages {
                 }
 
                 /**
+                 * The forms of `festival.BHAKTAPUR_CHASUKHEL_CHANDESHWARI_JATRA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms bhaktapurChasukhelChandeshwariJatra() {
+                    return r.entity("festival.BHAKTAPUR_CHASUKHEL_CHANDESHWARI_JATRA");
+                }
+
+                /**
                  * The forms of `festival.BHAKTAPUR_CHHUMA_GANESH_JATRA` in the current locale.
                  *
                  * @return the forms
@@ -11113,6 +11131,15 @@ public final class Messages {
                  */
                 public EntityForms chhatrapatiShivajiJayanti() {
                     return r.entity("festival.CHHATRAPATI_SHIVAJI_JAYANTI");
+                }
+
+                /**
+                 * The forms of `festival.CHHONAM` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms chhonam() {
+                    return r.entity("festival.CHHONAM");
                 }
 
                 /**
