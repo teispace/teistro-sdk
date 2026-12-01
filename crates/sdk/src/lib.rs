@@ -70,10 +70,11 @@ pub use area::ResearchArea;
 pub use area::VerifyArea;
 pub use area::{
     AlmanacAnswer, AlmanacArea, AlmanacRequest, AlmanacSections, CalendarArea, DayDisagreement,
-    DayDisagreements, DisagreementRequest, Disagreements, EkadashiDisagreement, EngineArea,
-    FeedForm, FeedHint, FeedOptions, FeedSelector, FestivalCalendarRequest, FestivalDays,
-    FestivalDisagreement, FestivalDisagreements, FrameArea, IntlArea, KeysArea, LimbChange,
-    LimbDisagreement, ReckonedLimb, SuppliedEvent, TimeArea, ZoneDatabase, ZoneDatabaseSource,
+    DayDisagreements, DisagreementReason, DisagreementRequest, Disagreements, EkadashiDisagreement,
+    EngineArea, FeedForm, FeedHint, FeedOptions, FeedSelector, FestivalCalendarRequest,
+    FestivalDays, FestivalDisagreement, FestivalDisagreements, FrameArea, IntlArea, KeysArea,
+    LimbChange, LimbDisagreement, MonthDisagreement, ReckonedLimb, ReckonedMonth, SuppliedEvent,
+    TimeArea, ZoneDatabase, ZoneDatabaseSource,
 };
 pub use area::{
     AnniversariesRequest, CellsRequest, ChangesRequest, DayCells, DayClock, MOST_ANNIVERSARIES,

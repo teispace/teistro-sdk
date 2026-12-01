@@ -4455,6 +4455,124 @@ class MessagesSdkSettings:
         """The messages under `effect`."""
         return MessagesSdkSettingsEffect(self._r)
 
+    @property
+    def reason(self) -> MessagesSdkSettingsReason:
+        """The messages under `reason`."""
+        return MessagesSdkSettingsReason(self._r)
+
+
+class MessagesSdkSettingsReason:
+    """The messages under `MessagesSdkSettingsReason`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    @property
+    def limb_at_sunrise(self) -> MessagesSdkSettingsReasonLimbAtSunrise:
+        """The messages under `limbAtSunrise`."""
+        return MessagesSdkSettingsReasonLimbAtSunrise(self._r)
+
+    @property
+    def model(self) -> MessagesSdkSettingsReasonModel:
+        """The messages under `model`."""
+        return MessagesSdkSettingsReasonModel(self._r)
+
+    @property
+    def month_decision(self) -> MessagesSdkSettingsReasonMonthDecision:
+        """The messages under `monthDecision`."""
+        return MessagesSdkSettingsReasonMonthDecision(self._r)
+
+    @property
+    def rule(self) -> MessagesSdkSettingsReasonRule:
+        """The messages under `rule`."""
+        return MessagesSdkSettingsReasonRule(self._r)
+
+    @property
+    def sunrise(self) -> MessagesSdkSettingsReasonSunrise:
+        """The messages under `sunrise`."""
+        return MessagesSdkSettingsReasonSunrise(self._r)
+
+
+class MessagesSdkSettingsReasonSunrise:
+    """The messages under `MessagesSdkSettingsReasonSunrise`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def label(self) -> str:
+        """`sdk.settings.reason.sunrise.label`"""
+        return self._r.render("sdk.settings.reason.sunrise.label")
+
+    def note(self) -> str:
+        """`sdk.settings.reason.sunrise.note`"""
+        return self._r.render("sdk.settings.reason.sunrise.note")
+
+
+class MessagesSdkSettingsReasonRule:
+    """The messages under `MessagesSdkSettingsReasonRule`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def label(self) -> str:
+        """`sdk.settings.reason.rule.label`"""
+        return self._r.render("sdk.settings.reason.rule.label")
+
+    def note(self) -> str:
+        """`sdk.settings.reason.rule.note`"""
+        return self._r.render("sdk.settings.reason.rule.note")
+
+
+class MessagesSdkSettingsReasonMonthDecision:
+    """The messages under `MessagesSdkSettingsReasonMonthDecision`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def label(self) -> str:
+        """`sdk.settings.reason.monthDecision.label`"""
+        return self._r.render("sdk.settings.reason.monthDecision.label")
+
+    def note(self) -> str:
+        """`sdk.settings.reason.monthDecision.note`"""
+        return self._r.render("sdk.settings.reason.monthDecision.note")
+
+
+class MessagesSdkSettingsReasonModel:
+    """The messages under `MessagesSdkSettingsReasonModel`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def label(self) -> str:
+        """`sdk.settings.reason.model.label`"""
+        return self._r.render("sdk.settings.reason.model.label")
+
+    def note(self) -> str:
+        """`sdk.settings.reason.model.note`"""
+        return self._r.render("sdk.settings.reason.model.note")
+
+
+class MessagesSdkSettingsReasonLimbAtSunrise:
+    """The messages under `MessagesSdkSettingsReasonLimbAtSunrise`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def label(self) -> str:
+        """`sdk.settings.reason.limbAtSunrise.label`"""
+        return self._r.render("sdk.settings.reason.limbAtSunrise.label")
+
+    def note(self) -> str:
+        """`sdk.settings.reason.limbAtSunrise.note`"""
+        return self._r.render("sdk.settings.reason.limbAtSunrise.note")
+
 
 class MessagesSdkSettingsEffect:
     """The messages under `MessagesSdkSettingsEffect`, each rendered by its own key."""

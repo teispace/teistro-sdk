@@ -97,6 +97,8 @@ pub(crate) fn drik_sun<'p>(
 #[cfg(feature = "schema")]
 pub(crate) use almanac::DigestAsked;
 #[cfg(feature = "schema")]
+pub(crate) use almanac::DisagreementAsked;
+#[cfg(feature = "schema")]
 pub(crate) use almanac::FestivalCalendarAsked;
 #[cfg(feature = "muhurta")]
 pub use almanac::MuhurtaDays;
@@ -106,9 +108,10 @@ pub(crate) use almanac::PackAsked;
 pub(crate) use almanac::ReasonsAsked;
 pub use almanac::{
     AlmanacAnswer, AlmanacArea, AlmanacRequest, AlmanacSections, DayDisagreement, DayDisagreements,
-    DisagreementRequest, Disagreements, EkadashiDisagreement, FeedForm, FeedHint, FeedOptions,
-    FeedSelector, FestivalCalendarRequest, FestivalDays, FestivalDisagreement,
-    FestivalDisagreements, LimbChange, LimbDisagreement, ReckonedLimb, SuppliedEvent,
+    DisagreementReason, DisagreementRequest, Disagreements, EkadashiDisagreement, FeedForm,
+    FeedHint, FeedOptions, FeedSelector, FestivalCalendarRequest, FestivalDays,
+    FestivalDisagreement, FestivalDisagreements, LimbChange, LimbDisagreement, MonthDisagreement,
+    ReckonedLimb, ReckonedMonth, SuppliedEvent,
 };
 #[cfg(feature = "schema")]
 pub(crate) use almanac::{

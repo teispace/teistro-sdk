@@ -12472,6 +12472,280 @@ pub mod sdk {
 
         }
 
+        /// The `reason` group.
+        pub mod reason {
+            /// The `limbAtSunrise` group.
+            pub mod limb_at_sunrise {
+                /// The message `sdk.settings.reason.limbAtSunrise.label`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::reason::limb_at_sunrise::Label;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Label;
+                /// assert_eq!(Label::KEY, "sdk.settings.reason.limbAtSunrise.label");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Label;
+
+                impl crate::TypedMessage for Label {
+                    const KEY: &'static str = "sdk.settings.reason.limbAtSunrise.label";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.reason.limbAtSunrise.note`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::reason::limb_at_sunrise::Note;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Note;
+                /// assert_eq!(Note::KEY, "sdk.settings.reason.limbAtSunrise.note");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Note;
+
+                impl crate::TypedMessage for Note {
+                    const KEY: &'static str = "sdk.settings.reason.limbAtSunrise.note";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `model` group.
+            pub mod model {
+                /// The message `sdk.settings.reason.model.label`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::reason::model::Label;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Label;
+                /// assert_eq!(Label::KEY, "sdk.settings.reason.model.label");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Label;
+
+                impl crate::TypedMessage for Label {
+                    const KEY: &'static str = "sdk.settings.reason.model.label";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.reason.model.note`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::reason::model::Note;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Note;
+                /// assert_eq!(Note::KEY, "sdk.settings.reason.model.note");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Note;
+
+                impl crate::TypedMessage for Note {
+                    const KEY: &'static str = "sdk.settings.reason.model.note";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `monthDecision` group.
+            pub mod month_decision {
+                /// The message `sdk.settings.reason.monthDecision.label`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::reason::month_decision::Label;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Label;
+                /// assert_eq!(Label::KEY, "sdk.settings.reason.monthDecision.label");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Label;
+
+                impl crate::TypedMessage for Label {
+                    const KEY: &'static str = "sdk.settings.reason.monthDecision.label";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.reason.monthDecision.note`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::reason::month_decision::Note;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Note;
+                /// assert_eq!(Note::KEY, "sdk.settings.reason.monthDecision.note");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Note;
+
+                impl crate::TypedMessage for Note {
+                    const KEY: &'static str = "sdk.settings.reason.monthDecision.note";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `rule` group.
+            pub mod rule {
+                /// The message `sdk.settings.reason.rule.label`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::reason::rule::Label;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Label;
+                /// assert_eq!(Label::KEY, "sdk.settings.reason.rule.label");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Label;
+
+                impl crate::TypedMessage for Label {
+                    const KEY: &'static str = "sdk.settings.reason.rule.label";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.reason.rule.note`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::reason::rule::Note;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Note;
+                /// assert_eq!(Note::KEY, "sdk.settings.reason.rule.note");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Note;
+
+                impl crate::TypedMessage for Note {
+                    const KEY: &'static str = "sdk.settings.reason.rule.note";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `sunrise` group.
+            pub mod sunrise {
+                /// The message `sdk.settings.reason.sunrise.label`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::reason::sunrise::Label;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Label;
+                /// assert_eq!(Label::KEY, "sdk.settings.reason.sunrise.label");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Label;
+
+                impl crate::TypedMessage for Label {
+                    const KEY: &'static str = "sdk.settings.reason.sunrise.label";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.reason.sunrise.note`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::reason::sunrise::Note;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Note;
+                /// assert_eq!(Note::KEY, "sdk.settings.reason.sunrise.note");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Note;
+
+                impl crate::TypedMessage for Note {
+                    const KEY: &'static str = "sdk.settings.reason.sunrise.note";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+        }
+
     }
 
     /// The `voice` group.

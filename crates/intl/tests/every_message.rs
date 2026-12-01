@@ -25,7 +25,7 @@ fn renders<M: TypedMessage>(intl: &Intl, message: &M, clean: bool) {
 
 #[test]
 #[rustfmt::skip]
-#[expect(clippy::too_many_lines, reason = "one line a message, 553 messages")]
+#[expect(clippy::too_many_lines, reason = "one line a message, 563 messages")]
 fn every_typed_message_renders_from_the_sdk_sources() {
     let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
         .expect("plural rules for every locale");
@@ -774,6 +774,16 @@ fn every_typed_message_renders_from_the_sdk_sources() {
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::time::UnknownTime, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::vargas::Schemes, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::vargas::UnattestedDn, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::reason::limb_at_sunrise::Label, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::reason::limb_at_sunrise::Note, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::reason::model::Label, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::reason::model::Note, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::reason::month_decision::Label, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::reason::month_decision::Note, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::reason::rule::Label, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::reason::rule::Note, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::reason::sunrise::Label, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::reason::sunrise::Note, true);
     renders(&intl, &teistro_intl::messages::sdk::voice::festival::About { festival: String::from("festival.RAMA_NAVAMI") }, false);
     renders(&intl, &teistro_intl::messages::sdk::voice::festival::Observance { act: String::from("observance.KALASH_SET_UP") }, false);
     renders(&intl, &teistro_intl::messages::sdk::voice::festival::Who {

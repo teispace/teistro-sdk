@@ -166,5 +166,27 @@
     "rashifal": {
       "scoreBands": "Moves which band a baseline score's overall falls in; the score itself does not move"
     }
+  },
+  "reason": {
+    "monthDecision": {
+      "label": "Month decision",
+      "note": "The two decide a lunar month otherwise: one keeps an adhika or kshaya month the other does not"
+    },
+    "limbAtSunrise": {
+      "label": "Limb at sunrise",
+      "note": "Under the two skies a limb ends before and after the same sunrise"
+    },
+    "sunrise": {
+      "label": "Sunrise",
+      "note": "The sunrise itself moved across a limb's end, so the limb read at sunrise changes"
+    },
+    "model": {
+      "label": "Model",
+      "note": "The two skies differ in a way no one sunrise names: a limb only one sky skips, or a festival's own time moved"
+    },
+    "rule": {
+      "label": "Rule",
+      "note": "The same sky and sunrise, read by another rule"
+    }
   }
 }

@@ -30515,6 +30515,210 @@ public final class Messages {
 
             }
 
+
+            /**
+             * The messages under `reason`.
+             *
+             * @return the group
+             */
+            public SdkSettingsReason reason() {
+                return new SdkSettingsReason(r);
+            }
+
+            /** The messages under `SdkSettingsReason`, each rendered by its own key. */
+            public static final class SdkSettingsReason {
+                private final Renderer r;
+
+                SdkSettingsReason(Renderer r) {
+                    this.r = r;
+                }
+
+                /**
+                 * The messages under `limbAtSunrise`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsReasonLimbAtSunrise limbAtSunrise() {
+                    return new SdkSettingsReasonLimbAtSunrise(r);
+                }
+
+                /** The messages under `SdkSettingsReasonLimbAtSunrise`, each rendered by its own key. */
+                public static final class SdkSettingsReasonLimbAtSunrise {
+                    private final Renderer r;
+
+                    SdkSettingsReasonLimbAtSunrise(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.reason.limbAtSunrise.label`
+                     *
+                     * @return the text
+                     */
+                    public String label() {
+                        return r.render("sdk.settings.reason.limbAtSunrise.label", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.reason.limbAtSunrise.note`
+                     *
+                     * @return the text
+                     */
+                    public String note() {
+                        return r.render("sdk.settings.reason.limbAtSunrise.note", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `model`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsReasonModel model() {
+                    return new SdkSettingsReasonModel(r);
+                }
+
+                /** The messages under `SdkSettingsReasonModel`, each rendered by its own key. */
+                public static final class SdkSettingsReasonModel {
+                    private final Renderer r;
+
+                    SdkSettingsReasonModel(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.reason.model.label`
+                     *
+                     * @return the text
+                     */
+                    public String label() {
+                        return r.render("sdk.settings.reason.model.label", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.reason.model.note`
+                     *
+                     * @return the text
+                     */
+                    public String note() {
+                        return r.render("sdk.settings.reason.model.note", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `monthDecision`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsReasonMonthDecision monthDecision() {
+                    return new SdkSettingsReasonMonthDecision(r);
+                }
+
+                /** The messages under `SdkSettingsReasonMonthDecision`, each rendered by its own key. */
+                public static final class SdkSettingsReasonMonthDecision {
+                    private final Renderer r;
+
+                    SdkSettingsReasonMonthDecision(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.reason.monthDecision.label`
+                     *
+                     * @return the text
+                     */
+                    public String label() {
+                        return r.render("sdk.settings.reason.monthDecision.label", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.reason.monthDecision.note`
+                     *
+                     * @return the text
+                     */
+                    public String note() {
+                        return r.render("sdk.settings.reason.monthDecision.note", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `rule`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsReasonRule rule() {
+                    return new SdkSettingsReasonRule(r);
+                }
+
+                /** The messages under `SdkSettingsReasonRule`, each rendered by its own key. */
+                public static final class SdkSettingsReasonRule {
+                    private final Renderer r;
+
+                    SdkSettingsReasonRule(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.reason.rule.label`
+                     *
+                     * @return the text
+                     */
+                    public String label() {
+                        return r.render("sdk.settings.reason.rule.label", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.reason.rule.note`
+                     *
+                     * @return the text
+                     */
+                    public String note() {
+                        return r.render("sdk.settings.reason.rule.note", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `sunrise`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsReasonSunrise sunrise() {
+                    return new SdkSettingsReasonSunrise(r);
+                }
+
+                /** The messages under `SdkSettingsReasonSunrise`, each rendered by its own key. */
+                public static final class SdkSettingsReasonSunrise {
+                    private final Renderer r;
+
+                    SdkSettingsReasonSunrise(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.reason.sunrise.label`
+                     *
+                     * @return the text
+                     */
+                    public String label() {
+                        return r.render("sdk.settings.reason.sunrise.label", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.reason.sunrise.note`
+                     *
+                     * @return the text
+                     */
+                    public String note() {
+                        return r.render("sdk.settings.reason.sunrise.note", Map.of());
+                    }
+                }
+
+            }
+
         }
 
 
