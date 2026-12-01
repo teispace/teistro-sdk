@@ -3,7 +3,7 @@
     "frame": {
       "zodiac": "हरेक भोगांशलाई अयनांशले, आज करिब २४° ले, सार्छ र सँगै हरेक राशि, नक्षत्र र भाव पनि",
       "ayanamsha": "हरेक निरयण भोगांशलाई दुई अयनांशको फरकले एकैनासले सार्छ: लाहिरी र कृष्णमूर्ति करिब ६′ ले फरक छन्",
-      "ayanamshaBasis": "हरेक निरयण भोगांशलाई भोगांशको नुटेसनले, बढीमा १७.२″ ले, सार्छ",
+      "ayanamshaBasis": "हरेक निरयण भोगांशलाई भोगांशको नुटेसनले, बढीमा १९″ ले, सार्छ",
       "node": "मध्यम र स्पष्ट पातबीच राहु र केतुलाई बढीमा करिब २° ले सार्छ",
       "centre": "चन्द्रमालाई करिब एक अंशसम्म र ग्रहहरूलाई विकलाले सार्छ: तिथिको अन्त्य दुई घण्टासम्म",
       "positions": "दृश्य र वास्तविक स्थानबीच सूर्यलाई करिब २१″ र बुधलाई बढीमा करिब १′ ले सार्छ",
@@ -355,6 +355,526 @@
     },
     "output": {
       "precision": "नतिजाको परिशुद्धता"
+    }
+  },
+  "value": {
+    "zodiac": {
+      "TROPICAL": "सायन",
+      "SIDEREAL": "निरयण"
+    },
+    "ayanamshaBasis": {
+      "MEAN": "मध्यम",
+      "TRUE": "स्पष्ट, नुटेसनसहित"
+    },
+    "node": {
+      "MEAN": "मध्यम पात",
+      "TRUE": "स्पष्ट पात"
+    },
+    "centre": {
+      "GEOCENTRIC": "पृथ्वीको केन्द्र",
+      "TOPOCENTRIC": "जन्म स्थान"
+    },
+    "positions": {
+      "APPARENT": "दृश्य",
+      "TRUE": "ज्यामितीय"
+    },
+    "nakshatraScheme": {
+      "TWENTY_SEVEN": "सत्ताइस",
+      "TWENTY_EIGHT": "अट्ठाइस, अभिजित्‌सहित"
+    },
+    "polarPolicy": {
+      "ERROR": "कुण्डली अस्वीकार",
+      "FALLBACK_WHOLE_SIGN": "सम्पूर्ण राशि भाव",
+      "FALLBACK_PORPHYRY": "पोर्फिरी भाव",
+      "CLAMP": "नजिकको परिभाषित अक्षांश"
+    },
+    "sunrise": {
+      "CENTRE_NO_REFRACTION": "बिम्बको केन्द्र, अपवर्तनबिना",
+      "UPPER_LIMB_REFRACTION": "माथिल्लो किनार, अपवर्तनसहित",
+      "LOWER_LIMB_REFRACTION": "तल्लो किनार, अपवर्तनसहित",
+      "CENTRE_REFRACTION": "बिम्बको केन्द्र, अपवर्तनसहित",
+      "UPPER_LIMB_NO_REFRACTION": "माथिल्लो किनार, अपवर्तनबिना",
+      "LOWER_LIMB_NO_REFRACTION": "तल्लो किनार, अपवर्तनबिना"
+    },
+    "dayBoundary": {
+      "MIDNIGHT": "मध्यरात",
+      "SUNRISE": "सूर्योदय",
+      "SUNSET": "सूर्यास्त",
+      "NOON": "स्थानीय मध्याह्न"
+    },
+    "polarDayPolicy": {
+      "UNDEFINED": "अपरिभाषित छोड्ने",
+      "NEAREST_EVENT": "नजिकको वास्तविक सूर्योदय",
+      "CIVIL_MIDNIGHT": "नागरिक मध्यरात"
+    },
+    "ghatiReckoning": {
+      "CIVIL": "प्रत्येक २४ मिनेट",
+      "PROPORTIONAL": "दिन र रातको अनुपातमा"
+    },
+    "dualLord": {
+      "BPHS": "बृहत्पाराशर",
+      "KENDRA": "केन्द्रमा रहेको स्वामी"
+    },
+    "rashiStart": {
+      "STRONGER": "बलियो राशिबाट (बृहत्पाराशर)",
+      "LAGNA": "लग्नबाट"
+    },
+    "releasingSharedSign": {
+      "NEXT": "अर्को राशि (वालेन्स)",
+      "SAME": "उही राशि"
+    },
+    "firdariaNodes": {
+      "END": "सात ग्रहपछि (अल-बिरुनी)",
+      "AFTER_MARS": "मङ्गलपछि (बोनाट्टी)"
+    },
+    "decennialDivision": {
+      "PROPORTIONAL": "अनुपातमा (वालेन्सका तालिका)",
+      "CYCLES": "बराबर चक्र (वालेन्सको जन्मकुण्डली)"
+    },
+    "grahaDivision": {
+      "PROPORTIONAL": "अनुपातमा",
+      "EQUAL": "बराबर भाग"
+    },
+    "strongestGraha": {
+      "SHADBALA_TOTAL": "सबैभन्दा बढी षड्बल",
+      "SHADBALA_RATIO": "आवश्यक रूपको तुलनामा सबैभन्दा बढी षड्बल"
+    },
+    "antardashaPlace": {
+      "SHARE": "भाग अनुसार",
+      "HOUSE": "भाव अनुसार"
+    },
+    "naisargikaDivision": {
+      "SHARES": "श्लोकका भाग अनुसार",
+      "PROPORTIONAL": "अनुपातमा",
+      "EQUAL": "बराबर सातौं भाग"
+    },
+    "ayurdayaSpan": {
+      "STRONGEST": "सबैभन्दा बलियोको आयु",
+      "PINDAYU": "पिण्डायु",
+      "AMSAYU": "अंशायु",
+      "NISARGAYU": "निसर्गायु"
+    },
+    "ayurdayaReadings": {
+      "BPHS": "बृहत्पाराशर",
+      "JATAKA_PARIJATA": "जातक पारिजात"
+    },
+    "shantaSign": {
+      "FRIENDLY": "मैत्रीपूर्ण राशि",
+      "FRIEND": "मित्रको राशि मात्र"
+    },
+    "sayanadiGhatis": {
+      "ELAPSED": "बितेका घडी",
+      "RUNNING": "चलिरहेको घडी"
+    },
+    "sayanadiNodes": {
+      "NINE_GRAHA_ORDER": "राहु ८, केतु ९",
+      "SHARED_WITH_RAHU": "दुवै ८"
+    },
+    "pushkaraBhaga": {
+      "VIDYAMADHAVIYA": "विद्यामाधवीयम्",
+      "JATAKA_PARIJATA": "जातक पारिजात"
+    },
+    "maranaSaturn": {
+      "FIRST": "पहिलो भाव",
+      "BIRTH_STAR": "जन्म नक्षत्र"
+    },
+    "maranaVenus": {
+      "SIXTH": "छैटौं भाव",
+      "ENEMY_SIGN": "शत्रुको राशि"
+    },
+    "moonEvents": {
+      "WINDOW": "पञ्चाङ्ग दिनभित्र",
+      "CIVIL_DAY": "नागरिक मध्यरातदेखि"
+    },
+    "panchakaStart": {
+      "AQUARIUS": "कुम्भदेखि",
+      "DHANISHTHA": "धनिष्ठादेखि"
+    },
+    "varjyam": {
+      "MUHURTA_CHINTAMANI": "मुहूर्त चिन्तामणि",
+      "RAMAN": "रमण",
+      "NONE": "छैन"
+    },
+    "amritKalam": {
+      "RAMAN": "रमण",
+      "PRASNA_MARGA": "प्रश्नमार्गको टीका",
+      "NONE": "छैन"
+    },
+    "durmuhurtaTable": {
+      "MUHURTA_CHINTAMANI": "मुहूर्त चिन्तामणि",
+      "RAMAN": "रमण"
+    },
+    "panchakaName": {
+      "WEEKDAY": "वार अनुसार",
+      "NONE": "नामबिना"
+    },
+    "shivaVasaReading": {
+      "PRINTED": "पञ्चाङ्गमा छापिएझैं",
+      "NONE": "छैन"
+    },
+    "punyaKalaTable": {
+      "DHARMASINDHU": "धर्मसिन्धु",
+      "HEMADRI": "हेमाद्रि",
+      "MADHAVA": "माधव"
+    },
+    "rituReckoning": {
+      "SOLAR": "सौर मास",
+      "LUNAR": "चान्द्र मास",
+      "TROPICAL": "सायन राशि"
+    },
+    "eclipseShadow": {
+      "DANJON": "Danjon",
+      "CHAUVENET": "Chauvenet"
+    },
+    "eclipseVedha": {
+      "DHARMASINDHU": "धर्मसिन्धु",
+      "FULL_LUNAR_FOUR": "धर्मसिन्धु, खग्रास चन्द्रग्रहणमा चार",
+      "FIXED_HOURS": "निश्चित घण्टा (नेपाल)"
+    },
+    "solarMonthStart": {
+      "PUNYAKALA": "पुण्यकाल अनुसार",
+      "SANKRANTI_DAY": "संक्रान्तिकै दिन",
+      "FOLLOWING_DAY": "भोलिपल्ट (बङ्गाल)",
+      "SUNRISE_TO_SUNRISE": "सूर्योदयदेखि सूर्योदयसम्म (ओडिशा)",
+      "BEFORE_SUNSET": "सूर्यास्तअघि (तमिलनाडु)",
+      "BEFORE_APARAHNA": "अपराह्णअघि (मलबार)",
+      "BIKRAM_SAMBAT": "विक्रम संवत्"
+    },
+    "horaReckoning": {
+      "PROPORTIONAL": "दिन र रातको अनुपातमा",
+      "EQUAL": "सूर्योदयदेखि बराबर घण्टा"
+    },
+    "dstGap": {
+      "ERROR": "अस्वीकार",
+      "SHIFT_FORWARD": "अगाडि सार्ने"
+    },
+    "dstOverlap": {
+      "EARLIER": "पहिलेको समय अन्तर",
+      "LATER": "पछिको समय अन्तर",
+      "ERROR": "अस्वीकार"
+    },
+    "unknownTime": {
+      "REFUSE": "अस्वीकार",
+      "NOON": "मध्याह्न",
+      "SUNRISE": "सूर्योदय",
+      "MIDNIGHT": "मध्यरात"
+    },
+    "deltaT": {
+      "TABLE_THEN_MODEL": "मापित तालिका, त्यसपछि प्रतिरूप",
+      "ESPENAK_MEEUS_2006": "Espenak र Meeus 2006",
+      "STEPHENSON_MORRISON_HOHENKERK_2016": "Stephenson, Morrison र Hohenkerk 2016",
+      "PROVIDER": "प्रदायकको आफ्नै"
+    },
+    "precession": {
+      "VONDRAK_2011": "Vondrák 2011",
+      "IAU_2006": "IAU 2006",
+      "IAU_1976": "IAU 1976",
+      "NEWCOMB": "Newcomb"
+    },
+    "nutation": {
+      "IAU_2000B": "IAU 2000B",
+      "IAU_2000A": "IAU 2000A",
+      "IAU_1980": "IAU 1980"
+    },
+    "frameBias": {
+      "IAU_2006": "IAU 2006",
+      "IAU_2000": "IAU 2000",
+      "NONE": "छैन"
+    },
+    "siderealTime": {
+      "IERS_2010": "IERS 2010",
+      "IAU_2006": "IAU 2006",
+      "IAU_1976": "IAU 1982",
+      "LONG_TERM": "दीर्घकालीन"
+    },
+    "refractionFormula": {
+      "BENNETT": "Bennett",
+      "SAEMUNDSSON": "Saemundsson",
+      "SINCLAIR": "Sinclair"
+    },
+    "risingLatitude": {
+      "BODY": "पिण्डको आफ्नै शर",
+      "ZERO": "शून्य शर"
+    },
+    "dip": {
+      "NONE": "झुकाव छैन",
+      "GEOMETRIC": "ज्यामितीय झुकाव",
+      "REFRACTED": "अपवर्तित झुकाव"
+    },
+    "balance": {
+      "SPATIAL": "चाप अनुसार",
+      "TEMPORAL": "समय अनुसार"
+    },
+    "yearLength": {
+      "JULIAN_365_25": "३६५.२५ दिन",
+      "SAVANA_360": "३६० दिन (सावन)",
+      "SIDEREAL": "नाक्षत्र वर्ष",
+      "TROPICAL": "सायन वर्ष",
+      "LUNAR": "बाह्र चान्द्र मास",
+      "NAKSHATRA_324": "३२४ दिन (नक्षत्र)"
+    },
+    "birthPeriod": {
+      "COMPRESSED": "भोग्य शेषमा खुम्चिएको",
+      "ELAPSED": "बितेका भाग हटाइएको"
+    },
+    "afterCycle": {
+      "END": "अन्त्य",
+      "REPEAT": "पुनरावृत्ति"
+    },
+    "kalachakraMembership": {
+      "LISTED": "सूचीमा जस्तै",
+      "TRIAD": "त्रिक अनुसार"
+    },
+    "kalachakraBalance": {
+      "FIRST_SIGN": "पहिलो राशिको",
+      "WHOLE_PADA": "पूरै पादको"
+    },
+    "kalachakraAfterNinth": {
+      "REVERSE": "उल्टो क्रममा",
+      "REPEAT": "उही क्रममा दोहोरिने"
+    },
+    "ashtottariGrouping": {
+      "THREE_EACH": "तीन-तीन",
+      "FOUR_AND_THREE": "चार र तीन (बृहत्पाराशर)"
+    },
+    "seedOverflow": {
+      "WRAP_TO_START": "सुरुमा फर्काउने",
+      "REJECT": "अस्वीकार"
+    },
+    "charaKarakas": {
+      "SEVEN": "सात",
+      "EIGHT": "आठ, राहुसहित",
+      "EIGHT_ON_A_TIE": "बराबरी हुँदा आठ"
+    },
+    "sevenKarakaOrder": {
+      "JAIMINI": "जैमिनि सूत्र",
+      "MATRI_IS_PUTRA": "मातृ नै पुत्र"
+    },
+    "eightKarakaOrder": {
+      "PARASHARA": "पराशर",
+      "PITRIKARAKA_LAST": "पितृकारक अन्तिममा"
+    },
+    "brahmaRule": {
+      "VERSES": "श्लोक",
+      "TRANSLATORS_NOTE": "अनुवादकको टिप्पणी"
+    },
+    "nodeVedha": {
+      "LIKE_THE_SUN": "सूर्यको जस्तै",
+      "NONE": "छैन"
+    },
+    "nodeObstruction": {
+      "NOT_EACH_OTHER": "एकअर्कालाई होइन",
+      "EACH_OTHER_TOO": "एकअर्कालाई पनि",
+      "NONE": "छैन"
+    },
+    "ashtakavargaGoodFrom": {
+      "FIVE": "पाँच बिन्दु",
+      "FOUR": "चार बिन्दु"
+    },
+    "transitCentre": {
+      "AS_CHART": "कुण्डली अनुसार",
+      "GEOCENTRIC": "पृथ्वीको केन्द्र",
+      "TOPOCENTRIC": "जन्म स्थान"
+    },
+    "grahaArudhaException": {
+      "NONE": "छैन",
+      "AS_BHAVAS": "भावको जस्तै"
+    },
+    "nodeCoLordship": {
+      "NONE": "छैन",
+      "STRONGER_LORD": "बलियो स्वामी",
+      "BOTH": "दुवै"
+    },
+    "nodeAspects": {
+      "NONE": "सातौं मात्र",
+      "FIVE_SEVEN_NINE": "पाँचौं, सातौं र नवौं",
+      "THREE_SEVEN_ELEVEN": "तेस्रो, सातौं र एघारौं"
+    },
+    "ekadhipatya": {
+      "BPHS": "बृहत्पाराशर",
+      "EMPTY_TO_ZERO": "खाली राशि शून्यमा"
+    },
+    "vimshopaka": {
+      "BPHS": "बृहत्पाराशर",
+      "SAPTAVARGAJA_VIRUPAS": "सप्तवर्गज विरूप"
+    },
+    "saptavargaja": {
+      "COMPOUND": "पञ्चधा मैत्री (रमण)",
+      "NATURAL": "नैसर्गिक मैत्री",
+      "TEXT": "संस्कृत मूल पाठ"
+    },
+    "nathonnatha": {
+      "MIDNIGHT": "मध्यरातदेखि (बृहत्पाराशर)",
+      "ARC": "चाप अनुसार"
+    },
+    "preDawnNight": {
+      "PREVIOUS_EVENING": "अघिल्लो सूर्यास्तदेखि",
+      "SAME_EVENING": "उही मितिको सूर्यास्तदेखि"
+    },
+    "sunAyana": {
+      "DOUBLED": "दोब्बर",
+      "NOT_IN_KAALA": "काल बलमा होइन",
+      "ONCE": "एक पटक"
+    },
+    "moonPaksha": {
+      "DOUBLED": "दोब्बर",
+      "ONCE": "एक पटक"
+    },
+    "bhavaBalaDivision": {
+      "CHALIT": "चलित",
+      "PLACEMENT": "स्थान विभाजन"
+    },
+    "luminaryCheshta": {
+      "AYANA_AND_PAKSHA": "अयन र पक्ष",
+      "AYANA_AND_ELONGATION": "अयन र सूर्यबाटको दूरी",
+      "NONE": "छैन"
+    },
+    "kranti": {
+      "TRUE": "स्पष्ट क्रान्ति",
+      "ECLIPTIC": "क्रान्तिवृत्तीय भोगांश",
+      "HINDU_TABLE": "हिन्दू तालिका",
+      "KHANDA": "खण्ड"
+    },
+    "kaalaLords": {
+      "AHARGANA": "अहर्गण",
+      "SANKRANTI": "संक्रान्ति"
+    },
+    "digKendras": {
+      "ANGLES": "केन्द्रहरू",
+      "LAGNA_PROJECTION": "लग्नबाट"
+    },
+    "drik": {
+      "QUARTER_WITH_JUPITER_MERCURY": "चौथाइ, बृहस्पति र बुध पूर्ण",
+      "QUARTER": "चौथाइ",
+      "FULL": "पूर्ण"
+    },
+    "naisargika": {
+      "EXACT": "ठ्याक्कै सातौं भाग",
+      "HUNDREDTHS": "सयौं भागमा गोलाइएको"
+    },
+    "requiredRupas": {
+      "BPHS": "बृहत्पाराशर",
+      "SRIPATI": "श्रीपति"
+    },
+    "drekkana": {
+      "MALE_FEMALE_NEUTER": "पुरुष, स्त्री, नपुंसक",
+      "MALE_NEUTER_FEMALE": "पुरुष, नपुंसक, स्त्री"
+    },
+    "benefics": {
+      "CONDITIONAL": "सशर्त",
+      "FIXED": "स्थिर"
+    },
+    "cheshta": {
+      "SRIPATI": "श्रीपति",
+      "RECORDING_ENGINE": "J2000 तत्त्व"
+    },
+    "yuddha": {
+      "SRIPATI": "श्रीपति",
+      "NONE": "छैन"
+    },
+    "ishtaKashta": {
+      "RAYS": "रश्मि (बृहत्पाराशर)",
+      "SQUARE_ROOTS": "वर्गमूल",
+      "SHADBALA_CHESHTA": "षड्बलकै बलको वर्गमूल"
+    },
+    "bhavaDig": {
+      "BPHS": "बृहत्पाराशर",
+      "SRIPATI": "श्रीपति",
+      "WHOLE_SIGN": "सम्पूर्ण राशि अनुसार"
+    },
+    "bhavaDrishti": {
+      "QUARTER_OF_DIG": "दिग् बलको चौथाइ",
+      "SPHUTA": "स्फुट दृष्टि"
+    },
+    "bhavaSpecialRules": {
+      "BPHS": "बृहत्पाराशर",
+      "NONE": "छैन"
+    },
+    "shodhana": {
+      "EACH_GRAHA": "हरेक ग्रहको आफ्नै",
+      "SARVA": "सर्वाष्टकवर्गमा"
+    },
+    "moonBinduFromJupiter": {
+      "TWELFTH": "१२ औं",
+      "SECOND": "२ औं"
+    },
+    "rulingCount": {
+      "FIVE": "पाँच",
+      "WITH_SUBS": "सात, उपस्वामीसहित"
+    },
+    "dayLordDay": {
+      "SUNRISE": "सूर्योदयदेखि सूर्योदयसम्म",
+      "CIVIL": "नागरिक मिति"
+    },
+    "nodeRulers": {
+      "SIGN_OR_CONJOINED": "राशि वा युति",
+      "SIGN": "राशि मात्र"
+    },
+    "retrogradeRejection": {
+      "STAR": "नक्षत्र",
+      "STAR_OR_SUB": "नक्षत्र वा उप"
+    },
+    "vargaVariant": {
+      "PARASHARA": "पराशर",
+      "PARIVRITTI": "परिवृत्ति",
+      "KASHINATHA": "काशीनाथ",
+      "UMA_SHAMBHU": "उमा-शम्भु",
+      "SOMANATHA": "सोमनाथ",
+      "KRISHNA_MISHRA": "कृष्ण मिश्र",
+      "CUSTOM": "आफ्नै"
+    },
+    "unattestedDn": {
+      "CYCLIC": "चक्रीय"
+    },
+    "lunarMonth": {
+      "AMANTA": "अमान्त",
+      "PURNIMANTA": "पूर्णिमान्त"
+    },
+    "samvatsaraCount": {
+      "BARHASPATYA": "बार्हस्पत्य",
+      "BARHASPATYA_RUNNING": "बार्हस्पत्य, चालु",
+      "CHANDRAMANA": "चान्द्रमान"
+    },
+    "kiratYeleEpoch": {
+      "KIRATI": "किराती",
+      "YALAMBAR": "यलम्बर (रेग्मी)"
+    },
+    "crescentCriterion": {
+      "ODEH_2006": "Odeh 2006",
+      "YALLOP_1997": "Yallop 1997"
+    },
+    "crescentZone": {
+      "A": "A: सजिलै देखिने",
+      "B": "B: उत्तम अवस्थामा देखिने",
+      "C": "C: प्रकाशीय साधन चाहिन सक्ने",
+      "D": "D: प्रकाशीय साधनले मात्र"
+    },
+    "suryaSunrise": {
+      "TEXT": "ग्रन्थको",
+      "MODERN": "आधुनिक",
+      "BHUJANTARA": "ग्रन्थको, भुजान्तरसहित"
+    },
+    "suryaTrig": {
+      "TABLE": "ग्रन्थको ज्या तालिका",
+      "EXACT": "ठ्याक्कै ज्या"
+    },
+    "festivalObserver": {
+      "EVERY": "हरेक पाठ",
+      "SMARTA": "स्मार्त गृहस्थ",
+      "SMARTA_RENUNCIANT": "स्मार्त संन्यासी",
+      "VAISHNAVA": "वैष्णव",
+      "GAUDIYA": "गौडीय वैष्णव"
+    },
+    "overridePolicy": {
+      "PREFER_NATIVE": "स्रोतको आफ्नैलाई प्राथमिकता",
+      "SDK_ONLY": "एसडीकेको मात्र",
+      "NATIVE_ONLY": "स्रोतको आफ्नै मात्र"
+    },
+    "tier": {
+      "COMPACT": "सङ्क्षिप्त",
+      "STANDARD": "मानक",
+      "FULL": "पूर्ण",
+      "REFERENCE": "सन्दर्भ"
     }
   }
 }

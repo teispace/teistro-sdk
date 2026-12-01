@@ -3,7 +3,7 @@
     "frame": {
       "zodiac": "Moves every longitude by the ayanamsha, about 24° today, and with it every sign, nakshatra and house",
       "ayanamsha": "Moves every sidereal longitude alike, by the difference between the two ayanamshas: Lahiri's and Krishnamurti's part by about 6′",
-      "ayanamshaBasis": "Moves every sidereal longitude by the nutation in longitude, up to 17.2″",
+      "ayanamshaBasis": "Moves every sidereal longitude by the nutation in longitude, up to 19″",
       "node": "Moves Rahu and Ketu by up to about 2° between the mean node and the true",
       "centre": "Moves the Moon by up to about a degree and the planets by seconds: two hours on a tithi's end",
       "positions": "Moves the Sun by about 21″ and Mercury by up to about 1′ between apparent and true places",
@@ -355,6 +355,526 @@
     },
     "output": {
       "precision": "Output precision"
+    }
+  },
+  "value": {
+    "zodiac": {
+      "TROPICAL": "Tropical",
+      "SIDEREAL": "Sidereal"
+    },
+    "ayanamshaBasis": {
+      "MEAN": "Mean",
+      "TRUE": "True, with nutation"
+    },
+    "node": {
+      "MEAN": "Mean node",
+      "TRUE": "True node"
+    },
+    "centre": {
+      "GEOCENTRIC": "Earth's centre",
+      "TOPOCENTRIC": "The place"
+    },
+    "positions": {
+      "APPARENT": "Apparent",
+      "TRUE": "Geometric"
+    },
+    "nakshatraScheme": {
+      "TWENTY_SEVEN": "Twenty-seven",
+      "TWENTY_EIGHT": "Twenty-eight, with Abhijit"
+    },
+    "polarPolicy": {
+      "ERROR": "Refuse the chart",
+      "FALLBACK_WHOLE_SIGN": "Whole-sign houses",
+      "FALLBACK_PORPHYRY": "Porphyry houses",
+      "CLAMP": "Nearest defined latitude"
+    },
+    "sunrise": {
+      "CENTRE_NO_REFRACTION": "Disc centre, no refraction",
+      "UPPER_LIMB_REFRACTION": "Upper limb, with refraction",
+      "LOWER_LIMB_REFRACTION": "Lower limb, with refraction",
+      "CENTRE_REFRACTION": "Disc centre, with refraction",
+      "UPPER_LIMB_NO_REFRACTION": "Upper limb, no refraction",
+      "LOWER_LIMB_NO_REFRACTION": "Lower limb, no refraction"
+    },
+    "dayBoundary": {
+      "MIDNIGHT": "Midnight",
+      "SUNRISE": "Sunrise",
+      "SUNSET": "Sunset",
+      "NOON": "Local noon"
+    },
+    "polarDayPolicy": {
+      "UNDEFINED": "Leave undefined",
+      "NEAREST_EVENT": "Nearest real sunrise",
+      "CIVIL_MIDNIGHT": "Civil midnight"
+    },
+    "ghatiReckoning": {
+      "CIVIL": "24 minutes each",
+      "PROPORTIONAL": "In proportion to day and night"
+    },
+    "dualLord": {
+      "BPHS": "BPHS",
+      "KENDRA": "Lord in a kendra"
+    },
+    "rashiStart": {
+      "STRONGER": "From the stronger sign (BPHS)",
+      "LAGNA": "From the lagna"
+    },
+    "releasingSharedSign": {
+      "NEXT": "The next sign (Valens)",
+      "SAME": "The same sign"
+    },
+    "firdariaNodes": {
+      "END": "After the seven (al-Biruni)",
+      "AFTER_MARS": "After Mars (Bonatti)"
+    },
+    "decennialDivision": {
+      "PROPORTIONAL": "In proportion (Valens's tables)",
+      "CYCLES": "Equal cycles (Valens's nativity)"
+    },
+    "grahaDivision": {
+      "PROPORTIONAL": "In proportion",
+      "EQUAL": "Equal parts"
+    },
+    "strongestGraha": {
+      "SHADBALA_TOTAL": "Most shadbala",
+      "SHADBALA_RATIO": "Most shadbala against its required rupas"
+    },
+    "antardashaPlace": {
+      "SHARE": "By share",
+      "HOUSE": "By house"
+    },
+    "naisargikaDivision": {
+      "SHARES": "By the verse's shares",
+      "PROPORTIONAL": "In proportion",
+      "EQUAL": "Equal sevenths"
+    },
+    "ayurdayaSpan": {
+      "STRONGEST": "The strongest's span",
+      "PINDAYU": "Pindayu",
+      "AMSAYU": "Amsayu",
+      "NISARGAYU": "Nisargayu"
+    },
+    "ayurdayaReadings": {
+      "BPHS": "BPHS",
+      "JATAKA_PARIJATA": "Jataka Parijata"
+    },
+    "shantaSign": {
+      "FRIENDLY": "A friendly sign",
+      "FRIEND": "A friend's sign only"
+    },
+    "sayanadiGhatis": {
+      "ELAPSED": "Ghatis elapsed",
+      "RUNNING": "Ghati running"
+    },
+    "sayanadiNodes": {
+      "NINE_GRAHA_ORDER": "Rahu 8, Ketu 9",
+      "SHARED_WITH_RAHU": "Both 8"
+    },
+    "pushkaraBhaga": {
+      "VIDYAMADHAVIYA": "Vidyamadhaviyam",
+      "JATAKA_PARIJATA": "Jataka Parijata"
+    },
+    "maranaSaturn": {
+      "FIRST": "First house",
+      "BIRTH_STAR": "Birth star"
+    },
+    "maranaVenus": {
+      "SIXTH": "Sixth house",
+      "ENEMY_SIGN": "An enemy's sign"
+    },
+    "moonEvents": {
+      "WINDOW": "Within the panchanga day",
+      "CIVIL_DAY": "From civil midnight"
+    },
+    "panchakaStart": {
+      "AQUARIUS": "From Aquarius",
+      "DHANISHTHA": "From Dhanishtha"
+    },
+    "varjyam": {
+      "MUHURTA_CHINTAMANI": "Muhurta Chintamani",
+      "RAMAN": "Raman",
+      "NONE": "None"
+    },
+    "amritKalam": {
+      "RAMAN": "Raman",
+      "PRASNA_MARGA": "Prasna Marga commentary",
+      "NONE": "None"
+    },
+    "durmuhurtaTable": {
+      "MUHURTA_CHINTAMANI": "Muhurta Chintamani",
+      "RAMAN": "Raman"
+    },
+    "panchakaName": {
+      "WEEKDAY": "By weekday",
+      "NONE": "No name"
+    },
+    "shivaVasaReading": {
+      "PRINTED": "As the almanacs print it",
+      "NONE": "None"
+    },
+    "punyaKalaTable": {
+      "DHARMASINDHU": "Dharmasindhu",
+      "HEMADRI": "Hemadri",
+      "MADHAVA": "Madhava"
+    },
+    "rituReckoning": {
+      "SOLAR": "Solar months",
+      "LUNAR": "Lunar months",
+      "TROPICAL": "Tropical signs"
+    },
+    "eclipseShadow": {
+      "DANJON": "Danjon",
+      "CHAUVENET": "Chauvenet"
+    },
+    "eclipseVedha": {
+      "DHARMASINDHU": "Dharmasindhu",
+      "FULL_LUNAR_FOUR": "Dharmasindhu, four for a total lunar",
+      "FIXED_HOURS": "Fixed hours (Nepal)"
+    },
+    "solarMonthStart": {
+      "PUNYAKALA": "By punya kala",
+      "SANKRANTI_DAY": "The sankranti's day",
+      "FOLLOWING_DAY": "The day after (Bengal)",
+      "SUNRISE_TO_SUNRISE": "Sunrise to sunrise (Odisha)",
+      "BEFORE_SUNSET": "Before sunset (Tamil Nadu)",
+      "BEFORE_APARAHNA": "Before aparahna (Malabar)",
+      "BIKRAM_SAMBAT": "Bikram Sambat"
+    },
+    "horaReckoning": {
+      "PROPORTIONAL": "In proportion to day and night",
+      "EQUAL": "Equal hours from sunrise"
+    },
+    "dstGap": {
+      "ERROR": "Refuse",
+      "SHIFT_FORWARD": "Shift forward"
+    },
+    "dstOverlap": {
+      "EARLIER": "Earlier offset",
+      "LATER": "Later offset",
+      "ERROR": "Refuse"
+    },
+    "unknownTime": {
+      "REFUSE": "Refuse",
+      "NOON": "Noon",
+      "SUNRISE": "Sunrise",
+      "MIDNIGHT": "Midnight"
+    },
+    "deltaT": {
+      "TABLE_THEN_MODEL": "Measured table, then model",
+      "ESPENAK_MEEUS_2006": "Espenak and Meeus 2006",
+      "STEPHENSON_MORRISON_HOHENKERK_2016": "Stephenson, Morrison and Hohenkerk 2016",
+      "PROVIDER": "The provider's"
+    },
+    "precession": {
+      "VONDRAK_2011": "Vondrák 2011",
+      "IAU_2006": "IAU 2006",
+      "IAU_1976": "IAU 1976",
+      "NEWCOMB": "Newcomb"
+    },
+    "nutation": {
+      "IAU_2000B": "IAU 2000B",
+      "IAU_2000A": "IAU 2000A",
+      "IAU_1980": "IAU 1980"
+    },
+    "frameBias": {
+      "IAU_2006": "IAU 2006",
+      "IAU_2000": "IAU 2000",
+      "NONE": "None"
+    },
+    "siderealTime": {
+      "IERS_2010": "IERS 2010",
+      "IAU_2006": "IAU 2006",
+      "IAU_1976": "IAU 1982",
+      "LONG_TERM": "Long-term"
+    },
+    "refractionFormula": {
+      "BENNETT": "Bennett",
+      "SAEMUNDSSON": "Saemundsson",
+      "SINCLAIR": "Sinclair"
+    },
+    "risingLatitude": {
+      "BODY": "The body's latitude",
+      "ZERO": "Zero latitude"
+    },
+    "dip": {
+      "NONE": "No dip",
+      "GEOMETRIC": "Geometric dip",
+      "REFRACTED": "Refracted dip"
+    },
+    "balance": {
+      "SPATIAL": "By arc",
+      "TEMPORAL": "By time"
+    },
+    "yearLength": {
+      "JULIAN_365_25": "365.25 days",
+      "SAVANA_360": "360 days (savana)",
+      "SIDEREAL": "Sidereal year",
+      "TROPICAL": "Tropical year",
+      "LUNAR": "Twelve lunar months",
+      "NAKSHATRA_324": "324 days (nakshatra)"
+    },
+    "birthPeriod": {
+      "COMPRESSED": "Compressed into the balance",
+      "ELAPSED": "Elapsed shares dropped"
+    },
+    "afterCycle": {
+      "END": "End",
+      "REPEAT": "Repeat"
+    },
+    "kalachakraMembership": {
+      "LISTED": "As listed",
+      "TRIAD": "By triad"
+    },
+    "kalachakraBalance": {
+      "FIRST_SIGN": "Of the first sign",
+      "WHOLE_PADA": "Of the whole pada"
+    },
+    "kalachakraAfterNinth": {
+      "REVERSE": "Reversed",
+      "REPEAT": "Repeated"
+    },
+    "ashtottariGrouping": {
+      "THREE_EACH": "Three each",
+      "FOUR_AND_THREE": "Four and three (BPHS)"
+    },
+    "seedOverflow": {
+      "WRAP_TO_START": "Wrap to the start",
+      "REJECT": "Refuse"
+    },
+    "charaKarakas": {
+      "SEVEN": "Seven",
+      "EIGHT": "Eight, with Rahu",
+      "EIGHT_ON_A_TIE": "Eight on a tie"
+    },
+    "sevenKarakaOrder": {
+      "JAIMINI": "Jaimini Sutras",
+      "MATRI_IS_PUTRA": "Matri as Putra"
+    },
+    "eightKarakaOrder": {
+      "PARASHARA": "Parashara",
+      "PITRIKARAKA_LAST": "Pitrikaraka last"
+    },
+    "brahmaRule": {
+      "VERSES": "The verses",
+      "TRANSLATORS_NOTE": "The translator's note"
+    },
+    "nodeVedha": {
+      "LIKE_THE_SUN": "Like the Sun's",
+      "NONE": "None"
+    },
+    "nodeObstruction": {
+      "NOT_EACH_OTHER": "Not each other",
+      "EACH_OTHER_TOO": "Each other too",
+      "NONE": "None"
+    },
+    "ashtakavargaGoodFrom": {
+      "FIVE": "Five bindus",
+      "FOUR": "Four bindus"
+    },
+    "transitCentre": {
+      "AS_CHART": "As the chart",
+      "GEOCENTRIC": "Earth's centre",
+      "TOPOCENTRIC": "The birthplace"
+    },
+    "grahaArudhaException": {
+      "NONE": "None",
+      "AS_BHAVAS": "As the bhavas'"
+    },
+    "nodeCoLordship": {
+      "NONE": "None",
+      "STRONGER_LORD": "The stronger lord",
+      "BOTH": "Both"
+    },
+    "nodeAspects": {
+      "NONE": "Seventh only",
+      "FIVE_SEVEN_NINE": "Fifth, seventh and ninth",
+      "THREE_SEVEN_ELEVEN": "Third, seventh and eleventh"
+    },
+    "ekadhipatya": {
+      "BPHS": "BPHS",
+      "EMPTY_TO_ZERO": "Empty sign to zero"
+    },
+    "vimshopaka": {
+      "BPHS": "BPHS",
+      "SAPTAVARGAJA_VIRUPAS": "Saptavargaja virupas"
+    },
+    "saptavargaja": {
+      "COMPOUND": "Compound relationship (Raman)",
+      "NATURAL": "Natural relationship",
+      "TEXT": "The Sanskrit text"
+    },
+    "nathonnatha": {
+      "MIDNIGHT": "From midnight (BPHS)",
+      "ARC": "By arc"
+    },
+    "preDawnNight": {
+      "PREVIOUS_EVENING": "From the previous sunset",
+      "SAME_EVENING": "From the same date's sunset"
+    },
+    "sunAyana": {
+      "DOUBLED": "Doubled",
+      "NOT_IN_KAALA": "Not in Kaala",
+      "ONCE": "Once"
+    },
+    "moonPaksha": {
+      "DOUBLED": "Doubled",
+      "ONCE": "Once"
+    },
+    "bhavaBalaDivision": {
+      "CHALIT": "Chalit",
+      "PLACEMENT": "Placement division"
+    },
+    "luminaryCheshta": {
+      "AYANA_AND_PAKSHA": "Ayana and Paksha",
+      "AYANA_AND_ELONGATION": "Ayana and elongation",
+      "NONE": "None"
+    },
+    "kranti": {
+      "TRUE": "True declination",
+      "ECLIPTIC": "Ecliptic longitude",
+      "HINDU_TABLE": "Hindu table",
+      "KHANDA": "Khandas"
+    },
+    "kaalaLords": {
+      "AHARGANA": "Ahargana",
+      "SANKRANTI": "Sankranti"
+    },
+    "digKendras": {
+      "ANGLES": "The angles",
+      "LAGNA_PROJECTION": "From the lagna"
+    },
+    "drik": {
+      "QUARTER_WITH_JUPITER_MERCURY": "A quarter, Jupiter and Mercury in full",
+      "QUARTER": "A quarter",
+      "FULL": "In full"
+    },
+    "naisargika": {
+      "EXACT": "Exact sevenths",
+      "HUNDREDTHS": "Rounded to hundredths"
+    },
+    "requiredRupas": {
+      "BPHS": "BPHS",
+      "SRIPATI": "Sripati"
+    },
+    "drekkana": {
+      "MALE_FEMALE_NEUTER": "Male, female, neuter",
+      "MALE_NEUTER_FEMALE": "Male, neuter, female"
+    },
+    "benefics": {
+      "CONDITIONAL": "Conditional",
+      "FIXED": "Fixed"
+    },
+    "cheshta": {
+      "SRIPATI": "Sripati",
+      "RECORDING_ENGINE": "J2000 elements"
+    },
+    "yuddha": {
+      "SRIPATI": "Sripati",
+      "NONE": "None"
+    },
+    "ishtaKashta": {
+      "RAYS": "Rays (BPHS)",
+      "SQUARE_ROOTS": "Square roots",
+      "SHADBALA_CHESHTA": "Square roots of the Shadbala's"
+    },
+    "bhavaDig": {
+      "BPHS": "BPHS",
+      "SRIPATI": "Sripati",
+      "WHOLE_SIGN": "By whole sign"
+    },
+    "bhavaDrishti": {
+      "QUARTER_OF_DIG": "A quarter of Dig bala",
+      "SPHUTA": "Sphuta drishti"
+    },
+    "bhavaSpecialRules": {
+      "BPHS": "BPHS",
+      "NONE": "None"
+    },
+    "shodhana": {
+      "EACH_GRAHA": "Each graha's",
+      "SARVA": "On the sum"
+    },
+    "moonBinduFromJupiter": {
+      "TWELFTH": "The 12th",
+      "SECOND": "The 2nd"
+    },
+    "rulingCount": {
+      "FIVE": "Five",
+      "WITH_SUBS": "Seven, with sub lords"
+    },
+    "dayLordDay": {
+      "SUNRISE": "Sunrise to sunrise",
+      "CIVIL": "Civil date"
+    },
+    "nodeRulers": {
+      "SIGN_OR_CONJOINED": "Sign or conjunction",
+      "SIGN": "Sign only"
+    },
+    "retrogradeRejection": {
+      "STAR": "Star",
+      "STAR_OR_SUB": "Star or sub"
+    },
+    "vargaVariant": {
+      "PARASHARA": "Parashara",
+      "PARIVRITTI": "Parivritti",
+      "KASHINATHA": "Kashinatha",
+      "UMA_SHAMBHU": "Uma-Shambhu",
+      "SOMANATHA": "Somanatha",
+      "KRISHNA_MISHRA": "Krishna Mishra",
+      "CUSTOM": "Custom"
+    },
+    "unattestedDn": {
+      "CYCLIC": "Cyclic"
+    },
+    "lunarMonth": {
+      "AMANTA": "Amanta",
+      "PURNIMANTA": "Purnimanta"
+    },
+    "samvatsaraCount": {
+      "BARHASPATYA": "Barhaspatya",
+      "BARHASPATYA_RUNNING": "Barhaspatya, running",
+      "CHANDRAMANA": "Chandramana"
+    },
+    "kiratYeleEpoch": {
+      "KIRATI": "Kirati",
+      "YALAMBAR": "Yalambar (Regmi)"
+    },
+    "crescentCriterion": {
+      "ODEH_2006": "Odeh 2006",
+      "YALLOP_1997": "Yallop 1997"
+    },
+    "crescentZone": {
+      "A": "A: easily seen",
+      "B": "B: seen in perfect conditions",
+      "C": "C: may need optical aid",
+      "D": "D: optical aid only"
+    },
+    "suryaSunrise": {
+      "TEXT": "The text's",
+      "MODERN": "Modern",
+      "BHUJANTARA": "The text's, with bhujantara"
+    },
+    "suryaTrig": {
+      "TABLE": "The text's sine table",
+      "EXACT": "Exact sine"
+    },
+    "festivalObserver": {
+      "EVERY": "Every reading",
+      "SMARTA": "Smarta householder",
+      "SMARTA_RENUNCIANT": "Smarta renunciant",
+      "VAISHNAVA": "Vaishnava",
+      "GAUDIYA": "Gaudiya Vaishnava"
+    },
+    "overridePolicy": {
+      "PREFER_NATIVE": "Prefer native",
+      "SDK_ONLY": "SDK only",
+      "NATIVE_ONLY": "Native only"
+    },
+    "tier": {
+      "COMPACT": "Compact",
+      "STANDARD": "Standard",
+      "FULL": "Full",
+      "REFERENCE": "Reference"
     }
   }
 }

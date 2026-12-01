@@ -10776,9 +10776,50 @@ export interface KnobExplained {
   readonly moves: SettingsMoves;
   /** What it changes, in one line, in the context's locale. */
   readonly effect: string;
+  /** Its name on a settings screen, in the context's locale. */
+  readonly label: string;
+  /** Where a settings screen shows it. */
+  readonly tier: KnobTier;
+  /** What values it takes. */
+  readonly values: KnobValues;
+  /** The ids of the coherence rules it takes part in. */
+  readonly incompatible: readonly string[];
+  /** Its effect measured, where it is one number with a unit; null where the note alone says it. */
+  readonly size: EffectSize | null;
 }
 
-/** Every knob asked, each with the layer that set it, why and what it changes. */
+/** Where a settings screen shows a knob: picked once, a school's convention, or an engine model. */
+export type KnobTier = 'BASIC' | 'ADVANCED' | 'EXPERT';
+
+/** One value of a closed knob. */
+export interface KnobChoice {
+  /** The key, as the settings document writes it. */
+  readonly key: string;
+  /** Its name on a settings screen, in the context's locale. */
+  readonly label: string;
+}
+
+/** What values a knob takes. */
+export type KnobValues =
+  | { readonly kind: 'CLOSED'; /** In declaration order. */ readonly choices: readonly KnobChoice[] }
+  | { readonly kind: 'CATALOGUE' | 'SET'; /** The catalogue kind, `house_system`. */ readonly catalogue: string }
+  | { readonly kind: 'MAP' | 'STRUCTURED' | 'NUMBER' | 'TEXT' };
+
+/** A knob's effect measured, one value against the root's. */
+export interface EffectSize {
+  /** The value measured against, the root's. */
+  readonly against: string;
+  /** The value measured. */
+  readonly value: string;
+  readonly unit: 'ARCSEC' | 'ARCMIN' | 'DEG' | 'SECONDS' | 'MINUTES' | 'DAYS';
+  /** The median difference over the span. */
+  readonly typical: number;
+  /** The largest difference over the span. */
+  readonly largest: number;
+  /** How it was measured. */
+  readonly measured: string;
+}
+
 /** A Gregorian date, on UT, as `Context.coverage` writes it. */
 export interface CoverageDate {
   readonly calendar: 'GREGORIAN';
@@ -10811,6 +10852,7 @@ export interface Coverage {
   readonly holidays: readonly { readonly set: string; readonly years: readonly number[] }[];
 }
 
+/** Every knob asked, each with the layer that set it, why and what it changes. */
 export interface SettingsExplained {
   readonly profile: string;
   readonly settingsHash: string;

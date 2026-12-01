@@ -1135,7 +1135,10 @@ __all__ = [
     "SettingsQuery",
     "SettingsDiffQuery",
     "KnobSource",
+    "EffectSize",
+    "KnobChoice",
     "KnobExplained",
+    "KnobValues",
     "SettingsExplained",
     "KnobDifference",
     "SettingsDiff",
@@ -2531,6 +2534,43 @@ class KnobSource(TypedDict):
     reference: str
 
 
+class KnobChoice(TypedDict):
+    """One value of a closed knob."""
+
+    key: str
+    """The key, as the settings document writes it."""
+    label: str
+    """Its name on a settings screen, in the context's locale."""
+
+
+class KnobValues(TypedDict, total=False):
+    """What values a knob takes: ``kind`` says which other field is present."""
+
+    kind: Required[Literal["CLOSED", "CATALOGUE", "SET", "MAP", "STRUCTURED", "NUMBER", "TEXT"]]
+    """Which shape, and so which other field is present."""
+    choices: List[KnobChoice]
+    """A ``CLOSED`` knob's values, in declaration order."""
+    catalogue: str
+    """A ``CATALOGUE`` or ``SET`` knob's catalogue kind (``house_system``)."""
+
+
+class EffectSize(TypedDict):
+    """A knob's effect measured, one value against the root's."""
+
+    against: str
+    """The value measured against, the root's."""
+    value: str
+    """The value measured."""
+    unit: Literal["ARCSEC", "ARCMIN", "DEG", "SECONDS", "MINUTES", "DAYS"]
+    """The unit of ``typical`` and ``largest``."""
+    typical: float
+    """The median difference over the span."""
+    largest: float
+    """The largest difference over the span."""
+    measured: str
+    """How it was measured."""
+
+
 class KnobExplained(TypedDict):
     """One knob explained (`Context.explain_settings`)."""
 
@@ -2548,6 +2588,16 @@ class KnobExplained(TypedDict):
     """``SKY``, ``SUNRISE``, ``RULE``, ``TIME`` or ``FORM``."""
     effect: str
     """What it changes, in one line, in the context's locale."""
+    label: str
+    """Its name on a settings screen, in the context's locale."""
+    tier: Literal["BASIC", "ADVANCED", "EXPERT"]
+    """Where a settings screen shows it."""
+    values: KnobValues
+    """What values it takes."""
+    incompatible: List[str]
+    """The ids of the coherence rules it takes part in."""
+    size: Optional[EffectSize]
+    """Its effect measured, where it is one number with a unit; None where the note alone says it."""
 
 
 class SettingsExplained(TypedDict):

@@ -43,6 +43,7 @@ macro_rules! knob {
 
         impl crate::settings::KnobValue for $name {
             const SHAPE: crate::settings::KnobShape = crate::settings::KnobShape::Closed {
+                name: stringify!($name),
                 keys: &[ $first_key, $( $key ),* ],
             };
         }

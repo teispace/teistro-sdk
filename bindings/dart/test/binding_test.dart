@@ -223,6 +223,28 @@ void main() {
     expect(knob('frame.centre').profile, 'nepali-drik');
     expect(knob('frame.siddhanta').moves, 'SKY');
     expect(knob('frame.node').effect, contains('राहु'));
+    // SR-117: where a settings screen shows it, its values named, its rules
+    // and its measured size.
+    final node = knob('frame.node');
+    expect(
+      [knob('frame.zodiac').tier, knob('frame.precession').tier],
+      ['BASIC', 'EXPERT'],
+    );
+    expect(node.values.kind, 'CLOSED');
+    expect(node.values.choices.map((one) => one.key).toList(), [
+      'MEAN',
+      'TRUE',
+    ]);
+    expect(
+      node.values.choices.every(
+        (one) => one.label.isNotEmpty && one.label != one.key,
+      ),
+      isTrue,
+    );
+    expect(knob('frame.centre').incompatible, contains('siddhanta-topocentric'));
+    expect([node.size!.unit, node.size!.value], ['ARCMIN', 'TRUE']);
+    expect(node.size!.largest, greaterThan(node.size!.typical));
+    expect(knob('output.precision').size, isNull);
     // A shipped profile cites every knob; a selection keeps the order.
     final shipped = context();
     expect(

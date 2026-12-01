@@ -3,7 +3,7 @@
     "frame": {
       "zodiac": "प्रत्येकं भोगांशम् अयनांशेन, अद्य प्रायः २४° मितेन, चालयति, तेन सह प्रत्येकं राशिं नक्षत्रं भावं च",
       "ayanamsha": "प्रत्येकं निरयणभोगांशं द्वयोः अयनांशयोः अन्तरेण समं चालयति: लाहिडीकृष्णमूर्त्योः अन्तरं प्रायः ६′",
-      "ayanamshaBasis": "प्रत्येकं निरयणभोगांशं भोगांशनुटेशनेन, अधिकतमं १७.२″, चालयति",
+      "ayanamshaBasis": "प्रत्येकं निरयणभोगांशं भोगांशनुटेशनेन, अधिकतमं १९″, चालयति",
       "node": "मध्यमस्पष्टपातयोः मध्ये राहुकेतू अधिकतमं प्रायः २° चालयति",
       "centre": "चन्द्रं प्रायः एकम् अंशं यावत् ग्रहान् विकलाभिः च चालयति: तिथ्यन्तं होराद्वयं यावत्",
       "positions": "दृश्यवास्तवस्थानयोः मध्ये सूर्यं प्रायः २१″ बुधं च अधिकतमं प्रायः १′ चालयति",
@@ -355,6 +355,526 @@
     },
     "output": {
       "precision": "फलपरिशुद्धता"
+    }
+  },
+  "value": {
+    "zodiac": {
+      "TROPICAL": "सायनम्",
+      "SIDEREAL": "निरयणम्"
+    },
+    "ayanamshaBasis": {
+      "MEAN": "मध्यमः",
+      "TRUE": "स्पष्टः, नुटेशनसहितः"
+    },
+    "node": {
+      "MEAN": "मध्यमपातः",
+      "TRUE": "स्पष्टपातः"
+    },
+    "centre": {
+      "GEOCENTRIC": "भूकेन्द्रम्",
+      "TOPOCENTRIC": "स्थानम्"
+    },
+    "positions": {
+      "APPARENT": "दृश्याः",
+      "TRUE": "ज्यामितीयाः"
+    },
+    "nakshatraScheme": {
+      "TWENTY_SEVEN": "सप्तविंशतिः",
+      "TWENTY_EIGHT": "अष्टाविंशतिः, अभिजित्सहिता"
+    },
+    "polarPolicy": {
+      "ERROR": "कुण्डलीनिषेधः",
+      "FALLBACK_WHOLE_SIGN": "पूर्णराशिभावाः",
+      "FALLBACK_PORPHYRY": "पोर्फिरीभावाः",
+      "CLAMP": "समीपतमः सिद्धाक्षांशः"
+    },
+    "sunrise": {
+      "CENTRE_NO_REFRACTION": "बिम्बमध्यम्, वक्रीभवनं विना",
+      "UPPER_LIMB_REFRACTION": "बिम्बोर्ध्वप्रान्तः, वक्रीभवनसहितः",
+      "LOWER_LIMB_REFRACTION": "बिम्बाधःप्रान्तः, वक्रीभवनसहितः",
+      "CENTRE_REFRACTION": "बिम्बमध्यम्, वक्रीभवनसहितम्",
+      "UPPER_LIMB_NO_REFRACTION": "बिम्बोर्ध्वप्रान्तः, वक्रीभवनं विना",
+      "LOWER_LIMB_NO_REFRACTION": "बिम्बाधःप्रान्तः, वक्रीभवनं विना"
+    },
+    "dayBoundary": {
+      "MIDNIGHT": "अर्धरात्रः",
+      "SUNRISE": "सूर्योदयः",
+      "SUNSET": "सूर्यास्तः",
+      "NOON": "स्थानीयमध्याह्नः"
+    },
+    "polarDayPolicy": {
+      "UNDEFINED": "अनिर्दिष्टम्",
+      "NEAREST_EVENT": "समीपतमः वास्तविकसूर्योदयः",
+      "CIVIL_MIDNIGHT": "नागरिकार्धरात्रः"
+    },
+    "ghatiReckoning": {
+      "CIVIL": "प्रत्येकं २४ निमेषाः",
+      "PROPORTIONAL": "अहोरात्रानुपातेन"
+    },
+    "dualLord": {
+      "BPHS": "बृहत्पाराशरहोराशास्त्रम्",
+      "KENDRA": "केन्द्रस्थः स्वामी"
+    },
+    "rashiStart": {
+      "STRONGER": "बलवत्तरराशितः (बृहत्पाराशरहोराशास्त्रम्)",
+      "LAGNA": "लग्नात्"
+    },
+    "releasingSharedSign": {
+      "NEXT": "अग्रिमराशिः (वेलेन्सः)",
+      "SAME": "समानराशिः"
+    },
+    "firdariaNodes": {
+      "END": "सप्तानाम् अनन्तरम् (अल्बीरूनी)",
+      "AFTER_MARS": "कुजानन्तरम् (बोनाट्टी)"
+    },
+    "decennialDivision": {
+      "PROPORTIONAL": "अनुपातेन (वेलेन्सस्य सारण्यः)",
+      "CYCLES": "समचक्राणि (वेलेन्सस्य जातकम्)"
+    },
+    "grahaDivision": {
+      "PROPORTIONAL": "अनुपातेन",
+      "EQUAL": "समभागाः"
+    },
+    "strongestGraha": {
+      "SHADBALA_TOTAL": "अधिकतमं षड्बलम्",
+      "SHADBALA_RATIO": "आवश्यकरूपापेक्षया अधिकतमं षड्बलम्"
+    },
+    "antardashaPlace": {
+      "SHARE": "भागानुसारम्",
+      "HOUSE": "भावानुसारम्"
+    },
+    "naisargikaDivision": {
+      "SHARES": "श्लोकोक्तभागैः",
+      "PROPORTIONAL": "अनुपातेन",
+      "EQUAL": "समसप्तमांशाः"
+    },
+    "ayurdayaSpan": {
+      "STRONGEST": "बलिष्ठस्य आयुः",
+      "PINDAYU": "पिण्डायुः",
+      "AMSAYU": "अंशायुः",
+      "NISARGAYU": "निसर्गायुः"
+    },
+    "ayurdayaReadings": {
+      "BPHS": "बृहत्पाराशरहोराशास्त्रम्",
+      "JATAKA_PARIJATA": "जातकपारिजातः"
+    },
+    "shantaSign": {
+      "FRIENDLY": "मित्राधिमित्रराशिः",
+      "FRIEND": "केवलं मित्रराशिः"
+    },
+    "sayanadiGhatis": {
+      "ELAPSED": "गतघट्यः",
+      "RUNNING": "वर्तमानघटी"
+    },
+    "sayanadiNodes": {
+      "NINE_GRAHA_ORDER": "राहुः ८, केतुः ९",
+      "SHARED_WITH_RAHU": "उभौ ८"
+    },
+    "pushkaraBhaga": {
+      "VIDYAMADHAVIYA": "विद्यामाधवीयम्",
+      "JATAKA_PARIJATA": "जातकपारिजातः"
+    },
+    "maranaSaturn": {
+      "FIRST": "प्रथमभावः",
+      "BIRTH_STAR": "जन्मनक्षत्रम्"
+    },
+    "maranaVenus": {
+      "SIXTH": "षष्ठभावः",
+      "ENEMY_SIGN": "शत्रुराशिः"
+    },
+    "moonEvents": {
+      "WINDOW": "पञ्चाङ्गदिनान्तः",
+      "CIVIL_DAY": "नागरिकार्धरात्रात्"
+    },
+    "panchakaStart": {
+      "AQUARIUS": "कुम्भात्",
+      "DHANISHTHA": "धनिष्ठातः"
+    },
+    "varjyam": {
+      "MUHURTA_CHINTAMANI": "मुहूर्तचिन्तामणिः",
+      "RAMAN": "रमणः",
+      "NONE": "नास्ति"
+    },
+    "amritKalam": {
+      "RAMAN": "रमणः",
+      "PRASNA_MARGA": "प्रश्नमार्गव्याख्या",
+      "NONE": "नास्ति"
+    },
+    "durmuhurtaTable": {
+      "MUHURTA_CHINTAMANI": "मुहूर्तचिन्तामणिः",
+      "RAMAN": "रमणः"
+    },
+    "panchakaName": {
+      "WEEKDAY": "वासरानुसारम्",
+      "NONE": "नामरहितम्"
+    },
+    "shivaVasaReading": {
+      "PRINTED": "पञ्चाङ्गेषु मुद्रितवत्",
+      "NONE": "नास्ति"
+    },
+    "punyaKalaTable": {
+      "DHARMASINDHU": "धर्मसिन्धुः",
+      "HEMADRI": "हेमाद्रिः",
+      "MADHAVA": "माधवः"
+    },
+    "rituReckoning": {
+      "SOLAR": "सौरमासाः",
+      "LUNAR": "चान्द्रमासाः",
+      "TROPICAL": "सायनराशयः"
+    },
+    "eclipseShadow": {
+      "DANJON": "Danjon",
+      "CHAUVENET": "Chauvenet"
+    },
+    "eclipseVedha": {
+      "DHARMASINDHU": "धर्मसिन्धुः",
+      "FULL_LUNAR_FOUR": "धर्मसिन्धुः, खग्रासचन्द्रग्रहणे चत्वारः प्रहराः",
+      "FIXED_HOURS": "निश्चितहोराः (नेपालः)"
+    },
+    "solarMonthStart": {
+      "PUNYAKALA": "पुण्यकालानुसारम्",
+      "SANKRANTI_DAY": "सङ्क्रान्तिदिनम्",
+      "FOLLOWING_DAY": "परदिनम् (वङ्गः)",
+      "SUNRISE_TO_SUNRISE": "सूर्योदयात् सूर्योदयपर्यन्तम् (उत्कलः)",
+      "BEFORE_SUNSET": "सूर्यास्तात् पूर्वम् (तमिळनाडुः)",
+      "BEFORE_APARAHNA": "अपराह्णात् पूर्वम् (मलबारः)",
+      "BIKRAM_SAMBAT": "विक्रमसंवत्"
+    },
+    "horaReckoning": {
+      "PROPORTIONAL": "अहोरात्रानुपातेन",
+      "EQUAL": "सूर्योदयात् समहोराः"
+    },
+    "dstGap": {
+      "ERROR": "निषेधः",
+      "SHIFT_FORWARD": "अग्रे चालनम्"
+    },
+    "dstOverlap": {
+      "EARLIER": "पूर्वसमयान्तरम्",
+      "LATER": "उत्तरसमयान्तरम्",
+      "ERROR": "निषेधः"
+    },
+    "unknownTime": {
+      "REFUSE": "निषेधः",
+      "NOON": "मध्याह्नः",
+      "SUNRISE": "सूर्योदयः",
+      "MIDNIGHT": "अर्धरात्रः"
+    },
+    "deltaT": {
+      "TABLE_THEN_MODEL": "मापितसारणी, ततः प्रतिरूपम्",
+      "ESPENAK_MEEUS_2006": "Espenak–Meeus 2006",
+      "STEPHENSON_MORRISON_HOHENKERK_2016": "Stephenson–Morrison–Hohenkerk 2016",
+      "PROVIDER": "प्रदातुः स्वम्"
+    },
+    "precession": {
+      "VONDRAK_2011": "Vondrák 2011",
+      "IAU_2006": "IAU 2006",
+      "IAU_1976": "IAU 1976",
+      "NEWCOMB": "Newcomb"
+    },
+    "nutation": {
+      "IAU_2000B": "IAU 2000B",
+      "IAU_2000A": "IAU 2000A",
+      "IAU_1980": "IAU 1980"
+    },
+    "frameBias": {
+      "IAU_2006": "IAU 2006",
+      "IAU_2000": "IAU 2000",
+      "NONE": "नास्ति"
+    },
+    "siderealTime": {
+      "IERS_2010": "IERS 2010",
+      "IAU_2006": "IAU 2006",
+      "IAU_1976": "IAU 1982",
+      "LONG_TERM": "दीर्घकालिकम्"
+    },
+    "refractionFormula": {
+      "BENNETT": "Bennett",
+      "SAEMUNDSSON": "Saemundsson",
+      "SINCLAIR": "Sinclair"
+    },
+    "risingLatitude": {
+      "BODY": "ग्रहस्य विक्षेपः",
+      "ZERO": "शून्यविक्षेपः"
+    },
+    "dip": {
+      "NONE": "नत्यभावः",
+      "GEOMETRIC": "ज्यामितीयनतिः",
+      "REFRACTED": "वक्रीभूतनतिः"
+    },
+    "balance": {
+      "SPATIAL": "चापानुसारम्",
+      "TEMPORAL": "कालानुसारम्"
+    },
+    "yearLength": {
+      "JULIAN_365_25": "३६५.२५ दिनानि",
+      "SAVANA_360": "३६० दिनानि (सावनम्)",
+      "SIDEREAL": "नाक्षत्रवर्षम्",
+      "TROPICAL": "सायनवर्षम्",
+      "LUNAR": "द्वादश चान्द्रमासाः",
+      "NAKSHATRA_324": "३२४ दिनानि (नाक्षत्रम्)"
+    },
+    "birthPeriod": {
+      "COMPRESSED": "शेषे सङ्कुचिताः",
+      "ELAPSED": "गतभागाः त्यक्ताः"
+    },
+    "afterCycle": {
+      "END": "समाप्तिः",
+      "REPEAT": "पुनरावृत्तिः"
+    },
+    "kalachakraMembership": {
+      "LISTED": "सूच्यनुसारम्",
+      "TRIAD": "त्रिकानुसारम्"
+    },
+    "kalachakraBalance": {
+      "FIRST_SIGN": "प्रथमराशेः",
+      "WHOLE_PADA": "सम्पूर्णपादस्य"
+    },
+    "kalachakraAfterNinth": {
+      "REVERSE": "विपरीतम्",
+      "REPEAT": "पुनरावृत्तम्"
+    },
+    "ashtottariGrouping": {
+      "THREE_EACH": "प्रत्येकं त्रीणि",
+      "FOUR_AND_THREE": "चत्वारि त्रीणि च (बृहत्पाराशरहोराशास्त्रम्)"
+    },
+    "seedOverflow": {
+      "WRAP_TO_START": "आरम्भे पुनरावर्तनम्",
+      "REJECT": "निषेधः"
+    },
+    "charaKarakas": {
+      "SEVEN": "सप्त",
+      "EIGHT": "अष्ट, राहुसहिताः",
+      "EIGHT_ON_A_TIE": "साम्ये अष्ट"
+    },
+    "sevenKarakaOrder": {
+      "JAIMINI": "जैमिनिसूत्राणि",
+      "MATRI_IS_PUTRA": "मातृकारकः एव पुत्रकारकः"
+    },
+    "eightKarakaOrder": {
+      "PARASHARA": "पराशरः",
+      "PITRIKARAKA_LAST": "पितृकारकः अन्ते"
+    },
+    "brahmaRule": {
+      "VERSES": "श्लोकाः",
+      "TRANSLATORS_NOTE": "अनुवादकस्य टिप्पणी"
+    },
+    "nodeVedha": {
+      "LIKE_THE_SUN": "सूर्यवत्",
+      "NONE": "नास्ति"
+    },
+    "nodeObstruction": {
+      "NOT_EACH_OTHER": "परस्परं न",
+      "EACH_OTHER_TOO": "परस्परम् अपि",
+      "NONE": "नास्ति"
+    },
+    "ashtakavargaGoodFrom": {
+      "FIVE": "पञ्च बिन्दवः",
+      "FOUR": "चत्वारः बिन्दवः"
+    },
+    "transitCentre": {
+      "AS_CHART": "कुण्डलीवत्",
+      "GEOCENTRIC": "भूकेन्द्रम्",
+      "TOPOCENTRIC": "जन्मस्थानम्"
+    },
+    "grahaArudhaException": {
+      "NONE": "नास्ति",
+      "AS_BHAVAS": "भावारूढवत्"
+    },
+    "nodeCoLordship": {
+      "NONE": "नास्ति",
+      "STRONGER_LORD": "बलवत्तरः स्वामी",
+      "BOTH": "उभौ"
+    },
+    "nodeAspects": {
+      "NONE": "केवलं सप्तमी",
+      "FIVE_SEVEN_NINE": "पञ्चमी सप्तमी नवमी च",
+      "THREE_SEVEN_ELEVEN": "तृतीया सप्तमी एकादशी च"
+    },
+    "ekadhipatya": {
+      "BPHS": "बृहत्पाराशरहोराशास्त्रम्",
+      "EMPTY_TO_ZERO": "रिक्तराशिः शून्यम्"
+    },
+    "vimshopaka": {
+      "BPHS": "बृहत्पाराशरहोराशास्त्रम्",
+      "SAPTAVARGAJA_VIRUPAS": "सप्तवर्गजविरूपाः"
+    },
+    "saptavargaja": {
+      "COMPOUND": "पञ्चधामैत्री (रमणः)",
+      "NATURAL": "नैसर्गिकमैत्री",
+      "TEXT": "संस्कृतपाठः"
+    },
+    "nathonnatha": {
+      "MIDNIGHT": "अर्धरात्रात् (बृहत्पाराशरहोराशास्त्रम्)",
+      "ARC": "चापानुसारम्"
+    },
+    "preDawnNight": {
+      "PREVIOUS_EVENING": "पूर्वसूर्यास्तात्",
+      "SAME_EVENING": "तद्दिनाङ्कस्य सूर्यास्तात्"
+    },
+    "sunAyana": {
+      "DOUBLED": "द्विगुणम्",
+      "NOT_IN_KAALA": "कालबले न",
+      "ONCE": "सकृत्"
+    },
+    "moonPaksha": {
+      "DOUBLED": "द्विगुणम्",
+      "ONCE": "सकृत्"
+    },
+    "bhavaBalaDivision": {
+      "CHALIT": "चलितम्",
+      "PLACEMENT": "स्थापनविभागः"
+    },
+    "luminaryCheshta": {
+      "AYANA_AND_PAKSHA": "अयनपक्षौ",
+      "AYANA_AND_ELONGATION": "अयनं चन्द्रान्तरं च",
+      "NONE": "नास्ति"
+    },
+    "kranti": {
+      "TRUE": "स्पष्टक्रान्तिः",
+      "ECLIPTIC": "क्रान्तिवृत्तभोगांशः",
+      "HINDU_TABLE": "हिन्दुसारणी",
+      "KHANDA": "खण्डाः"
+    },
+    "kaalaLords": {
+      "AHARGANA": "अहर्गणः",
+      "SANKRANTI": "सङ्क्रान्तिः"
+    },
+    "digKendras": {
+      "ANGLES": "केन्द्राणि",
+      "LAGNA_PROJECTION": "लग्नात्"
+    },
+    "drik": {
+      "QUARTER_WITH_JUPITER_MERCURY": "चतुर्थांशः, गुरुबुधौ पूर्णौ",
+      "QUARTER": "चतुर्थांशः",
+      "FULL": "पूर्णम्"
+    },
+    "naisargika": {
+      "EXACT": "यथार्थसप्तमांशाः",
+      "HUNDREDTHS": "शततमांशेषु वर्तुलितम्"
+    },
+    "requiredRupas": {
+      "BPHS": "बृहत्पाराशरहोराशास्त्रम्",
+      "SRIPATI": "श्रीपतिः"
+    },
+    "drekkana": {
+      "MALE_FEMALE_NEUTER": "पुरुषः, स्त्री, नपुंसकम्",
+      "MALE_NEUTER_FEMALE": "पुरुषः, नपुंसकम्, स्त्री"
+    },
+    "benefics": {
+      "CONDITIONAL": "सोपाधिकाः",
+      "FIXED": "नियताः"
+    },
+    "cheshta": {
+      "SRIPATI": "श्रीपतिः",
+      "RECORDING_ENGINE": "J2000 कक्षातत्त्वानि"
+    },
+    "yuddha": {
+      "SRIPATI": "श्रीपतिः",
+      "NONE": "नास्ति"
+    },
+    "ishtaKashta": {
+      "RAYS": "रश्मयः (बृहत्पाराशरहोराशास्त्रम्)",
+      "SQUARE_ROOTS": "वर्गमूलानि",
+      "SHADBALA_CHESHTA": "षड्बलांशानां वर्गमूलानि"
+    },
+    "bhavaDig": {
+      "BPHS": "बृहत्पाराशरहोराशास्त्रम्",
+      "SRIPATI": "श्रीपतिः",
+      "WHOLE_SIGN": "पूर्णराश्यनुसारम्"
+    },
+    "bhavaDrishti": {
+      "QUARTER_OF_DIG": "दिग्बलस्य चतुर्थांशः",
+      "SPHUTA": "स्फुटदृष्टिः"
+    },
+    "bhavaSpecialRules": {
+      "BPHS": "बृहत्पाराशरहोराशास्त्रम्",
+      "NONE": "नास्ति"
+    },
+    "shodhana": {
+      "EACH_GRAHA": "प्रत्येकग्रहस्य",
+      "SARVA": "सर्वाष्टकवर्गे"
+    },
+    "moonBinduFromJupiter": {
+      "TWELFTH": "द्वादशः",
+      "SECOND": "द्वितीयः"
+    },
+    "rulingCount": {
+      "FIVE": "पञ्च",
+      "WITH_SUBS": "सप्त, उपस्वामिसहिताः"
+    },
+    "dayLordDay": {
+      "SUNRISE": "सूर्योदयात् सूर्योदयपर्यन्तम्",
+      "CIVIL": "नागरिकदिनाङ्कः"
+    },
+    "nodeRulers": {
+      "SIGN_OR_CONJOINED": "राशिः युतिः वा",
+      "SIGN": "केवलं राशिः"
+    },
+    "retrogradeRejection": {
+      "STAR": "नक्षत्रम्",
+      "STAR_OR_SUB": "नक्षत्रम् उपस्वामी वा"
+    },
+    "vargaVariant": {
+      "PARASHARA": "पराशरः",
+      "PARIVRITTI": "परिवृत्तिः",
+      "KASHINATHA": "काशीनाथः",
+      "UMA_SHAMBHU": "उमाशम्भुः",
+      "SOMANATHA": "सोमनाथः",
+      "KRISHNA_MISHRA": "कृष्णमिश्रः",
+      "CUSTOM": "स्वनिर्मितम्"
+    },
+    "unattestedDn": {
+      "CYCLIC": "चक्रीयम्"
+    },
+    "lunarMonth": {
+      "AMANTA": "अमान्तः",
+      "PURNIMANTA": "पूर्णिमान्तः"
+    },
+    "samvatsaraCount": {
+      "BARHASPATYA": "बार्हस्पत्यम्",
+      "BARHASPATYA_RUNNING": "बार्हस्पत्यम्, प्रचलितम्",
+      "CHANDRAMANA": "चान्द्रमानम्"
+    },
+    "kiratYeleEpoch": {
+      "KIRATI": "किरातीयः",
+      "YALAMBAR": "यलम्बरः (रेग्मी)"
+    },
+    "crescentCriterion": {
+      "ODEH_2006": "Odeh 2006",
+      "YALLOP_1997": "Yallop 1997"
+    },
+    "crescentZone": {
+      "A": "A: सुखेन दृश्यः",
+      "B": "B: आदर्शस्थितौ दृश्यः",
+      "C": "C: प्रकाशिकसाधनं स्यात् अपेक्षितम्",
+      "D": "D: केवलं प्रकाशिकसाधनेन"
+    },
+    "suryaSunrise": {
+      "TEXT": "ग्रन्थस्य",
+      "MODERN": "आधुनिकम्",
+      "BHUJANTARA": "ग्रन्थस्य, भुजान्तरसहितम्"
+    },
+    "suryaTrig": {
+      "TABLE": "ग्रन्थस्य ज्यासारणी",
+      "EXACT": "यथार्थज्या"
+    },
+    "festivalObserver": {
+      "EVERY": "प्रत्येकः पाठः",
+      "SMARTA": "स्मार्तगृहस्थः",
+      "SMARTA_RENUNCIANT": "स्मार्तसंन्यासी",
+      "VAISHNAVA": "वैष्णवः",
+      "GAUDIYA": "गौडीयवैष्णवः"
+    },
+    "overridePolicy": {
+      "PREFER_NATIVE": "यन्त्रकार्यान्वयनं वरम्",
+      "SDK_ONLY": "केवलम् एसडीके",
+      "NATIVE_ONLY": "केवलं यन्त्रकार्यान्वयनम्"
+    },
+    "tier": {
+      "COMPACT": "संक्षिप्तः",
+      "STANDARD": "मानकः",
+      "FULL": "पूर्णः",
+      "REFERENCE": "सन्दर्भभूतः"
     }
   }
 }

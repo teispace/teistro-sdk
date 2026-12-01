@@ -11,28 +11,55 @@
     reason = "tests fail by panicking"
 )]
 
+use std::collections::BTreeSet;
+
 use teistro::Context;
-use teistro::settings::{Layer, Settings, SettingsQuery};
+use teistro::settings::{
+    KnobShape, KnobValues, Layer, NESTED_KNOB_VALUES, Settings, SettingsQuery, value_label_key,
+};
 
 /// The locales whose packs carry the notes themselves; `sa-Latn` is
 /// derived from `sa-Deva`.
 const LOCALES: [&str; 5] = ["en-Latn", "ne-Deva-NP", "hi-Deva-IN", "sa-Deva", "sa-Latn"];
 
+/// Every closed value's label key, from the knobs' own shapes and the
+/// closed types structured knobs hold.
+fn value_label_keys() -> BTreeSet<String> {
+    Settings::knobs()
+        .into_iter()
+        .map(|knob| knob.shape)
+        .chain(NESTED_KNOB_VALUES.iter().copied())
+        .filter_map(|shape| match shape {
+            KnobShape::Closed { name, keys } => {
+                Some(keys.iter().map(move |key| value_label_key(name, key)))
+            }
+            _ => None,
+        })
+        .flatten()
+        .collect()
+}
+
 #[test]
 fn every_knob_has_an_effect_note_and_a_label_in_every_shipped_locale() {
     let sdk = Context::builder().build().unwrap();
     let intl = sdk.locale_engine();
+    let values = value_label_keys();
     for (knob, key) in Settings::knobs()
         .into_iter()
-        .flat_map(|knob| [(knob, knob.effect_key()), (knob, knob.label_key())])
+        .flat_map(|knob| {
+            [
+                (knob.path(), knob.effect_key()),
+                (knob.path(), knob.label_key()),
+            ]
+        })
+        .chain(values.into_iter().map(|key| (String::from("a value"), key)))
     {
         for locale in LOCALES {
             let note = intl.render_in(locale, &key, &teistro::Params::new());
             assert_eq!(
                 note.resolved_from.as_deref(),
                 Some(locale),
-                "{locale} has no note for {}",
-                knob.path()
+                "{locale} has no note for {knob}: {key}"
             );
             assert!(
                 note.warnings.is_empty(),
@@ -173,4 +200,45 @@ fn a_receipt_of_an_explanation_holds_and_other_settings_are_a_documents() {
             .iter()
             .all(|knob| knob.layer == Layer::Document)
     );
+}
+
+#[test]
+fn the_packs_label_every_closed_value_and_nothing_else() {
+    // A label left behind by a renamed or removed value is found here,
+    // not by a reader who never sees it.
+    let pack = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../intl/i18n/en-Latn/sdk.settings.json");
+    let pack: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(pack).unwrap()).unwrap();
+    let written: BTreeSet<String> = pack["value"]
+        .as_object()
+        .unwrap()
+        .iter()
+        .flat_map(|(kind, keys)| {
+            keys.as_object()
+                .unwrap()
+                .keys()
+                .map(move |key| format!("sdk.settings.value.{kind}.{key}"))
+        })
+        .collect();
+    assert_eq!(written, value_label_keys());
+}
+
+#[test]
+fn a_closed_knob_names_its_values_in_the_contexts_locale() {
+    let sdk = Context::builder().locale("en-Latn").build().unwrap();
+    let explained = sdk.explain_settings(&SettingsQuery::default()).unwrap();
+    let node = explained
+        .knobs
+        .iter()
+        .find(|knob| knob.knob == "frame.node")
+        .unwrap();
+    let KnobValues::Closed { choices } = &node.values else {
+        panic!("frame.node is closed: {:?}", node.values);
+    };
+    let named: Vec<(&str, &str)> = choices
+        .iter()
+        .map(|one| (one.key.as_str(), one.label.as_str()))
+        .collect();
+    assert_eq!(named, [("MEAN", "Mean node"), ("TRUE", "True node")]);
 }

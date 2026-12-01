@@ -189,6 +189,17 @@ public final class BindingTest {
                 same("nepali-drik", knob.apply("frame.centre").profile(), "the profile that set it");
                 same("SKY", knob.apply("frame.siddhanta").moves(), "what it moves");
                 check(knob.apply("frame.node").effect().contains("Rahu"), "the note in the context's locale");
+                // SR-117: where a settings screen shows it, its values named, its rules and its measured size.
+                SettingsExplained.Knob node = knob.apply("frame.node");
+                same(List.of("BASIC", "EXPERT"),
+                        List.of(knob.apply("frame.zodiac").tier(), knob.apply("frame.precession").tier()), "the tiers");
+                same("CLOSED", node.values().kind(), "a closed knob");
+                same(List.of(new SettingsExplained.Choice("MEAN", "Mean node"),
+                        new SettingsExplained.Choice("TRUE", "True node")), node.values().choices(), "its values named");
+                check(knob.apply("frame.centre").incompatible().contains("siddhanta-topocentric"), "its rules");
+                same(List.of("ARCMIN", "TRUE"), List.of(node.size().unit(), node.size().value()), "its size");
+                check(node.size().largest() > node.size().typical(), "the largest over the typical");
+                check(knob.apply("output.precision").size() == null, "no size where the note alone says it");
                 check(sky.explainSettings().knobs().stream()
                                 .allMatch(one -> one.citation() != null || one.layer().equals("CONTEXT")),
                         "a shipped profile cites every knob the caller did not set");
