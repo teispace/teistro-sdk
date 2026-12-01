@@ -50,7 +50,7 @@ public final class Requests {
             Map.entry("chart.mundane", MundaneRequest::of),
             Map.entry("chart.rashifal", BatchAsked::of),
             Map.entry("chart.relocated", RelocationRequest::of),
-            Map.entry("frame.positions", PositionsRequest::of),
+            Map.entry("frame.positions", FramePositionsRequest::of),
             Map.entry("geo.list", PlaceListing::of),
             Map.entry("geo.names", PlaceNamesRequest::of),
             Map.entry("geo.place", PlaceLookup::of),
@@ -202,8 +202,8 @@ public final class Requests {
     /** {@code chart.relocated}, whose request is {@link RelocationRequest}. */
     public static final RecordOf<RelocationRequest> CHART_RELOCATED = new RecordOf<>("chart.relocated");
 
-    /** {@code frame.positions}, whose request is {@link PositionsRequest}. */
-    public static final RecordOf<PositionsRequest> FRAME_POSITIONS = new RecordOf<>("frame.positions");
+    /** {@code frame.positions}, whose request is {@link FramePositionsRequest}. */
+    public static final RecordOf<FramePositionsRequest> FRAME_POSITIONS = new RecordOf<>("frame.positions");
 
     /** {@code geo.list}, whose request is {@link PlaceListing}. */
     public static final RecordOf<PlaceListing> GEO_LIST = new RecordOf<>("geo.list");

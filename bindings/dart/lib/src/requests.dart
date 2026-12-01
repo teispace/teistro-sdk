@@ -2178,8 +2178,8 @@ final class RelocationRequest extends _Request {
 }
 
 /// The request as a binding writes it.
-final class PositionsRequest extends _Request {
-  const PositionsRequest({
+final class FramePositionsRequest extends _Request {
+  const FramePositionsRequest({
     this.altitudeM,
     required this.bodies,
     this.frame = const FrameAsked(),
@@ -17070,8 +17070,8 @@ abstract final class Records {
   /// `chart.relocated`, whose request is [RelocationRequest].
   static const chartRelocated = RecordOf<RelocationRequest>._('chart.relocated');
 
-  /// `frame.positions`, whose request is [PositionsRequest].
-  static const framePositions = RecordOf<PositionsRequest>._('frame.positions');
+  /// `frame.positions`, whose request is [FramePositionsRequest].
+  static const framePositions = RecordOf<FramePositionsRequest>._('frame.positions');
 
   /// `geo.list`, whose request is [PlaceListing].
   static const geoList = RecordOf<PlaceListing>._('geo.list');

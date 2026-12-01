@@ -20,7 +20,7 @@ import java.util.Objects;
  * @param scale `UT1` (when left out) or `TT`. Null leaves the SDK's default.
  * @param speeds Whether speeds are wanted, yes when left out. Null leaves the SDK's default.
  */
-public record PositionsRequest(Double altitudeM, List<com.teispace.teistro.Body> bodies, FrameAsked frame, List<Double> instants, Double latitudeDeg, Double longitudeDeg, com.teispace.teistro.TimeScale scale, Boolean speeds) implements RequestJson {
+public record FramePositionsRequest(Double altitudeM, List<com.teispace.teistro.Body> bodies, FrameAsked frame, List<Double> instants, Double latitudeDeg, Double longitudeDeg, com.teispace.teistro.TimeScale scale, Boolean speeds) implements RequestJson {
     /**
      * Checks a required field is present and a whole number fits its width, and
      * copies a list or a map so the record's own cannot change.
@@ -28,10 +28,10 @@ public record PositionsRequest(Double altitudeM, List<com.teispace.teistro.Body>
      * @throws IllegalArgumentException naming the field that is out of range
      * @throws NullPointerException naming the required field that is missing
      */
-    public PositionsRequest {
-        Objects.requireNonNull(bodies, "`PositionsRequest.bodies` is required");
+    public FramePositionsRequest {
+        Objects.requireNonNull(bodies, "`FramePositionsRequest.bodies` is required");
         bodies = List.copyOf(bodies);
-        Objects.requireNonNull(instants, "`PositionsRequest.instants` is required");
+        Objects.requireNonNull(instants, "`FramePositionsRequest.instants` is required");
         instants = List.copyOf(instants);
     }
 
@@ -42,7 +42,7 @@ public record PositionsRequest(Double altitudeM, List<com.teispace.teistro.Body>
      * @param bodies The bodies, each once: `SUN`, `MOON`, `MERCURY` to `PLUTO`, `MEAN_NODE`, `TRUE_NODE`, `MEAN_APOGEE`, `OSCULATING_APOGEE`.
      * @param instants The instants, Julian days on `scale`: one to 4096.
      */
-    public PositionsRequest(List<com.teispace.teistro.Body> bodies, List<Double> instants) {
+    public FramePositionsRequest(List<com.teispace.teistro.Body> bodies, List<Double> instants) {
         this(null, bodies, null, instants, null, null, null, null);
     }
 
@@ -56,7 +56,7 @@ public record PositionsRequest(Double altitudeM, List<com.teispace.teistro.Body>
         return new Builder();
     }
 
-    /** Builds a {@link PositionsRequest} a field at a time. */
+    /** Builds a {@link FramePositionsRequest} a field at a time. */
     public static final class Builder {
         private Double altitudeM;
         private List<com.teispace.teistro.Body> bodies;
@@ -163,29 +163,29 @@ public record PositionsRequest(Double altitudeM, List<com.teispace.teistro.Body>
          * @return the record
          * @throws NullPointerException naming a required field left unset
          */
-        public PositionsRequest build() {
-            return new PositionsRequest(altitudeM, bodies, frame, instants, latitudeDeg, longitudeDeg, scale, speeds);
+        public FramePositionsRequest build() {
+            return new FramePositionsRequest(altitudeM, bodies, frame, instants, latitudeDeg, longitudeDeg, scale, speeds);
         }
     }
 
     /**
-     * A {@code PositionsRequest} from its JSON, as {@code Json.read} answers it.
+     * A {@code FramePositionsRequest} from its JSON, as {@code Json.read} answers it.
      *
      * @param raw the JSON value
      * @return the record
      * @throws IllegalArgumentException for JSON that is not one, naming the field
      */
-    public static PositionsRequest of(Object raw) {
-        Map<String, Object> json = Read.object(raw, "PositionsRequest");
-        return new PositionsRequest(
-            Read.orNull(json.get("altitudeM"), present -> Read.number(present, "PositionsRequest.altitudeM")),
-            Read.list(Read.required(json.get("bodies"), "PositionsRequest.bodies"), "PositionsRequest.bodies", item0 -> Read.member(item0, "PositionsRequest.bodies", com.teispace.teistro.Body::byKey)),
+    public static FramePositionsRequest of(Object raw) {
+        Map<String, Object> json = Read.object(raw, "FramePositionsRequest");
+        return new FramePositionsRequest(
+            Read.orNull(json.get("altitudeM"), present -> Read.number(present, "FramePositionsRequest.altitudeM")),
+            Read.list(Read.required(json.get("bodies"), "FramePositionsRequest.bodies"), "FramePositionsRequest.bodies", item0 -> Read.member(item0, "FramePositionsRequest.bodies", com.teispace.teistro.Body::byKey)),
             Read.orNull(json.get("frame"), present -> FrameAsked.of(present)),
-            Read.list(Read.required(json.get("instants"), "PositionsRequest.instants"), "PositionsRequest.instants", item0 -> Read.number(item0, "PositionsRequest.instants")),
-            Read.orNull(json.get("latitudeDeg"), present -> Read.number(present, "PositionsRequest.latitudeDeg")),
-            Read.orNull(json.get("longitudeDeg"), present -> Read.number(present, "PositionsRequest.longitudeDeg")),
-            Read.orNull(json.get("scale"), present -> Read.member(present, "PositionsRequest.scale", com.teispace.teistro.TimeScale::byKey)),
-            Read.orNull(json.get("speeds"), present -> Read.bool(present, "PositionsRequest.speeds")));
+            Read.list(Read.required(json.get("instants"), "FramePositionsRequest.instants"), "FramePositionsRequest.instants", item0 -> Read.number(item0, "FramePositionsRequest.instants")),
+            Read.orNull(json.get("latitudeDeg"), present -> Read.number(present, "FramePositionsRequest.latitudeDeg")),
+            Read.orNull(json.get("longitudeDeg"), present -> Read.number(present, "FramePositionsRequest.longitudeDeg")),
+            Read.orNull(json.get("scale"), present -> Read.member(present, "FramePositionsRequest.scale", com.teispace.teistro.TimeScale::byKey)),
+            Read.orNull(json.get("speeds"), present -> Read.bool(present, "FramePositionsRequest.speeds")));
     }
 
     @Override

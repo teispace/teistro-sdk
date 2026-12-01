@@ -1244,7 +1244,7 @@ export interface RelocationRequest {
 /**
  * The request as a binding writes it.
  */
-export interface PositionsRequest {
+export interface FramePositionsRequest {
   /**
    * The observer's height above sea level in metres, 0 when left out.
    */
@@ -11415,7 +11415,7 @@ export interface RecordRequests {
   readonly 'chart.mundane': MundaneRequest;
   readonly 'chart.rashifal': BatchAsked;
   readonly 'chart.relocated': RelocationRequest;
-  readonly 'frame.positions': PositionsRequest;
+  readonly 'frame.positions': FramePositionsRequest;
   readonly 'geo.list': PlaceListing;
   readonly 'geo.names': PlaceNamesRequest;
   readonly 'geo.place': PlaceLookup;
