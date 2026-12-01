@@ -188,5 +188,173 @@
       "label": "नियमः",
       "note": "आकाशः सूर्योदयश्च समानौ, अन्येन तु नियमेन पठितौ"
     }
+  },
+  "label": {
+    "frame": {
+      "zodiac": "राशिचक्रम्",
+      "ayanamsha": "अयनांशः",
+      "ayanamshaBasis": "अयनांशस्य आधारः",
+      "node": "पातः",
+      "centre": "आकाशस्य केन्द्रम्",
+      "positions": "स्थितयः",
+      "siddhanta": "सिद्धान्तः",
+      "nakshatraScheme": "नक्षत्रपद्धतिः",
+      "precession": "पुरस्सरणप्रतिरूपम्",
+      "nutation": "नुटेशनप्रतिरूपम्",
+      "frameBias": "फ्रेमबायसः"
+    },
+    "houses": {
+      "placementSystem": "भावपद्धतिः",
+      "chalitSystem": "भावचलितपद्धतिः",
+      "moduleOverrides": "खण्डानुसारं भावपद्धतिः",
+      "polarPolicy": "ध्रुवसमीपे भावाः"
+    },
+    "day": {
+      "sunrise": "सूर्योदयपरिपाटी",
+      "moonrise": "चन्द्रोदयपरिपाटी",
+      "dayBoundary": "दिनारम्भः",
+      "polarDayPolicy": "सूर्योदयरहितदिनानि",
+      "ghatiReckoning": "घटीगणना",
+      "horaReckoning": "होरागणना",
+      "horizon": "क्षितिजप्रतिरूपम्"
+    },
+    "panchanga": {
+      "centre": "पञ्चाङ्गकेन्द्रम्",
+      "moonEvents": "चन्द्रघटनाः",
+      "muhurtaTables": "मुहूर्तसारण्यः",
+      "panchakaStart": "पञ्चकारम्भः",
+      "panchakaName": "पञ्चकनाम",
+      "shivaVasa": "शिववासपाठः",
+      "varjyam": "वर्ज्यम्",
+      "amritKalam": "अमृतकालः",
+      "lagnaTable": "लग्नसारणी",
+      "durmuhurta": "दुर्मुहूर्तसारणी",
+      "punyaKala": "पुण्यकालसारणी",
+      "ritu": "ऋतुगणना",
+      "solarMonthStart": "सौरमासारम्भः",
+      "eclipseShadow": "ग्रहणच्छाया",
+      "eclipseHorizon": "ग्रहणक्षितिजम्",
+      "eclipseVedha": "ग्रहणवेधः"
+    },
+    "time": {
+      "dstGap": "डीएसटीत्यक्तसमयः",
+      "dstOverlap": "डीएसटीपुनरावृत्तसमयः",
+      "unknownTime": "अज्ञातजन्मसमयः",
+      "deltaT": "ΔTप्रतिरूपम्",
+      "dut1": "UT1 ऊन UTC",
+      "siderealTime": "नाक्षत्रसमयप्रतिरूपम्"
+    },
+    "dasha": {
+      "balance": "दशाशेषः",
+      "yearLength": "दशावर्षमानम्",
+      "depth": "दशागाम्भीर्यम्",
+      "seedOverflow": "चक्रातीतबीजम्",
+      "ashtottariGrouping": "अष्टोत्तरीसमूहः",
+      "birthPeriod": "जन्मदशा",
+      "afterCycle": "चक्रानन्तरम्",
+      "kalachakraMembership": "कालचक्रसदस्यता",
+      "kalachakraBalance": "कालचक्रशेषः",
+      "kalachakraAfterNinth": "नवमानन्तरं कालचक्रम्",
+      "shantaSign": "शान्तराशिः",
+      "dualLord": "द्विस्वामी",
+      "rashiStart": "राशिदशारम्भः",
+      "releasingSharedSign": "साधारणराशितः मोचनम्",
+      "firdariaNodes": "फिर्दारियायां पातौ",
+      "decennialDivision": "दशवार्षिकविभागः",
+      "karakaDivision": "कारकविभागः",
+      "strongestGraha": "बलिष्ठग्रहः",
+      "ayurdayaPlace": "आयुर्दायस्थानम्",
+      "naisargikaDivision": "नैसर्गिकविभागः",
+      "ayurdayaSpan": "आयुर्दायावधिः",
+      "ayurdayaReadings": "आयुर्दायपाठाः"
+    },
+    "jaimini": {
+      "charaKarakas": "चरकारकाः",
+      "eightKarakaOrder": "अष्टकारकक्रमः",
+      "nodeCoLordship": "सहस्वामी पातः",
+      "brahma": "ब्रह्मनियमः",
+      "grahaArudhaException": "ग्रहारूढापवादः",
+      "sevenKarakaOrder": "सप्तकारकक्रमः"
+    },
+    "gochar": {
+      "nodeVedha": "पातवेधः",
+      "nodeObstruction": "पातावरोधः",
+      "ashtakavargaGoodFrom": "शुभाष्टकवर्गात्",
+      "transitCentre": "गोचरकेन्द्रम्"
+    },
+    "rashifal": {
+      "scoreBands": "अङ्कश्रेणयः"
+    },
+    "kp": {
+      "rulingCount": "गण्याः शासकग्रहाः",
+      "dayLordDay": "दिनपतिदिनम्",
+      "nodeRulers": "पातस्वामिनः",
+      "retrogradeRejection": "वक्रशासकत्यागः"
+    },
+    "aspect": {
+      "nodeAspects": "पातदृष्टिः",
+      "drishtiTable": "दृष्टिसारणी"
+    },
+    "state": {
+      "combustionOrbs": "अस्तसीमा",
+      "sayanadiGhatis": "शयनादिघट्यः",
+      "sayanadiNodes": "पातशयनादयः",
+      "pushkaraBhaga": "पुष्करभागः",
+      "maranaSaturn": "शनिमरणस्थानम्",
+      "maranaVenus": "शुक्रमरणस्थानम्"
+    },
+    "strength": {
+      "balaScheme": "बलपद्धतिः",
+      "ekadhipatya": "एकाधिपत्यशोधनम्",
+      "shodhana": "शोधनम्",
+      "moonBinduFromJupiter": "गुरोः चन्द्रबिन्दुः",
+      "vimshopaka": "विंशोपकम्",
+      "saptavargaja": "सप्तवर्गजबलम्",
+      "nathonnatha": "नतोन्नतबलम्",
+      "preDawnNight": "उषःपूर्वरात्रिः",
+      "sunAyana": "सूर्यायनबलम्",
+      "moonPaksha": "चन्द्रपक्षबलम्",
+      "luminaryCheshta": "ज्योतिश्चेष्टा",
+      "kranti": "क्रान्तिः",
+      "kaalaLords": "कालस्वामिनः",
+      "dig": "दिग्बलम्",
+      "drik": "दृग्बलम्",
+      "naisargika": "नैसर्गिकबलम्",
+      "requiredRupas": "आवश्यकरूपाणि",
+      "drekkana": "द्रेष्काणबलम्",
+      "benefics": "शुभग्रहाः",
+      "cheshta": "चेष्टाबलम्",
+      "yuddha": "ग्रहयुद्धम्",
+      "ishtaKashta": "इष्टकष्टे",
+      "bhavaDivision": "भावबलविभागः",
+      "bhavaDig": "भावदिग्बलम्",
+      "bhavaDrishti": "भावदृष्टिबलम्",
+      "bhavaSpecialRules": "भावबलविशेषनियमाः"
+    },
+    "vargas": {
+      "unattestedDn": "अप्रमाणितवर्गाः",
+      "schemes": "वर्गपद्धतयः"
+    },
+    "calendars": {
+      "civilCalendar": "नागरिकपञ्चाङ्गम्",
+      "lunarMonth": "चान्द्रमासः",
+      "samvatsara": "संवत्सरगणना",
+      "eras": "संवत्सराः",
+      "marginalMonthMinutes": "सीमान्तमासनिमेषाः",
+      "kiratYele": "किरातयेलेसंवदारम्भः",
+      "hijriCriterion": "हिजरीचन्द्रकलामानदण्डः",
+      "hijriZone": "हिजरीदर्शनक्षेत्रम्"
+    },
+    "festivals": {
+      "observer": "उत्सवदर्शकः"
+    },
+    "provider": {
+      "overrides": "प्रदातृपरिवर्तनानि",
+      "tier": "प्रदातृस्तरः",
+      "cacheCells": "संग्रहितकोष्ठाः"
+    },
+    "output": {
+      "precision": "फलपरिशुद्धता"
+    }
   }
 }

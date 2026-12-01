@@ -399,12 +399,22 @@ const SETTINGS_LAYER: [&str; 3] = [
 /// generated message surfaces without reading one.
 const EFFECT_KEYS: &str = "sdk.settings.effect.";
 
-/// `text` with every effect note's key taken out, so a key does not
-/// count as a reader of the knob it names.
+/// The prefix of a knob's label's message key
+/// (`sdk.settings.label.calendars.eras`, SR-117), which names every knob
+/// as the effect notes do.
+const LABEL_KEYS: &str = "sdk.settings.label.";
+
+/// `text` with every effect note's and label's key taken out, so a key
+/// does not count as a reader of the knob it names.
 fn without_effect_keys(text: &str) -> String {
+    without_keys(&without_keys(text, EFFECT_KEYS), LABEL_KEYS)
+}
+
+/// `text` with every message key under `prefix` taken out.
+fn without_keys(text: &str, prefix: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut rest = text;
-    while let Some((before, after)) = rest.split_once(EFFECT_KEYS) {
+    while let Some((before, after)) = rest.split_once(prefix) {
         out.push_str(before);
         let end = after
             .find(|c: char| !(c.is_ascii_alphanumeric() || c == '.' || c == '_'))
