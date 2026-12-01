@@ -1538,6 +1538,13 @@ impl<P: EphemerisProvider + ?Sized> EphemerisProvider for Refusing<'_, P> {
     fn crossings(&self, request: &CrossingRequest) -> Result<Vec<CrossingEvent>, ProviderError> {
         self.inner.crossings(request)
     }
+
+    fn mean_positions(
+        &self,
+        request: &PositionRequest<'_>,
+    ) -> Result<PositionColumns, ProviderError> {
+        self.inner.mean_positions(request)
+    }
 }
 
 #[cfg(test)]

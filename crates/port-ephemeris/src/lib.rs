@@ -79,7 +79,7 @@ pub use error::ProviderError;
 pub use frame::{Centre, Coordinates, Corrections, Equinox, Frame, Zodiac};
 pub use horizon::{DiscPoint, Horizon, HorizonEventKind, HorizonRequest, Horizons, Refraction};
 pub use native::{Native, NativeFunction, NativeManifest, NativeParam, Role};
-pub use provider::{EphemerisProvider, PositionRequest, ask_positions, validate};
+pub use provider::{EphemerisProvider, MeanSky, PositionRequest, ask_positions, validate};
 pub use test_provider::TestProvider;
 pub use vtable::{
     AYANAMSHA_BASIS_MEAN, AYANAMSHA_BASIS_TRUE, AyanamshaFn, CapabilitiesFn, CrossingsFn,

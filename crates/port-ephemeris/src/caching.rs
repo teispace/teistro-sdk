@@ -567,6 +567,13 @@ impl<P: EphemerisProvider> EphemerisProvider for CachingProvider<P> {
     fn native_call(&self, function: &str, arguments_json: &str) -> Result<String, ProviderError> {
         self.inner.native_call(function, arguments_json)
     }
+
+    fn mean_positions(
+        &self,
+        request: &PositionRequest<'_>,
+    ) -> Result<PositionColumns, ProviderError> {
+        self.inner.mean_positions(request)
+    }
 }
 
 /// The instants and bodies a request still needs: the instants that lack

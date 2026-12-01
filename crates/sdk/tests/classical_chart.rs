@@ -60,6 +60,48 @@ fn text_lagna() -> (f64, f64) {
     (lagna.sidereal_deg, lagna.meridian_sidereal_deg)
 }
 
+/// Mean planets over the text are its own madhyama (SR-111,
+/// `03-design/frame-knobs.md` §4): each graha at the text's mean place
+/// with no latitude, Mercury and Venus at the mean Sun, completed into the
+/// chart by the same steps as the true places, and the true places apart
+/// from them by the equations.
+#[test]
+fn mean_planets_over_the_text_are_its_madhyama() {
+    let at = JulianDay::<Ut1>::literal(BIRTH);
+    let text = SuryaSiddhanta::text();
+    let mean = chart(&over_the_text(r#""frame": {"planets": "MEAN"}"#)).unwrap();
+    let true_chart = chart(&over_the_text("")).unwrap();
+    let sun = text
+        .trace(Graha::Sun, at)
+        .unwrap()
+        .mean_deg
+        .rem_euclid(360.0);
+    for graha in [
+        Graha::Sun,
+        Graha::Moon,
+        Graha::Mars,
+        Graha::Mercury,
+        Graha::Jupiter,
+        Graha::Venus,
+        Graha::Saturn,
+    ] {
+        let madhyama = text.trace(graha, at).unwrap().mean_deg.rem_euclid(360.0);
+        let founded = mean.foundation.graha(graha).unwrap();
+        assert!(
+            (founded.longitude_deg - madhyama).abs() < 1e-9,
+            "{graha:?}: {} against {madhyama}",
+            founded.longitude_deg
+        );
+        assert!(founded.latitude_deg.abs() < 1e-12, "{graha:?}");
+        let placed = true_chart.foundation.graha(graha).unwrap();
+        assert!((placed.longitude_deg - madhyama).abs() > 1e-3, "{graha:?}");
+    }
+    for inferior in [Graha::Mercury, Graha::Venus] {
+        let founded = mean.foundation.graha(inferior).unwrap();
+        assert!((founded.longitude_deg - sun).abs() < 1e-9, "{inferior:?}");
+    }
+}
+
 #[test]
 fn the_default_policy_founds_the_texts_chart() {
     let sdk = over_the_text("");

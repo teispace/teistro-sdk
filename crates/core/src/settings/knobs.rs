@@ -133,7 +133,8 @@ knob!(
 knob!(
     /// True or mean planets: a mean planet is its mean longitude on the
     /// mean equinox of date, with no equation of centre, for the texts
-    /// that read madhyama grahas (`03-design/frame-knobs.md` §4, C2434).
+    /// that read madhyama grahas (`03-design/frame-knobs.md` §4, C2434);
+    /// under a classical siddhanta, the text's own madhyama.
     Planets { /// The true places the ephemeris gives.
         True = "TRUE", /// The mean longitudes (IERS 2003, Simon et al. 1994);
         /// Mercury and Venus take the mean Sun (C2435).

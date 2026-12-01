@@ -40,7 +40,7 @@ use teistro_core::settings::{
 use teistro_core::time::{ClockReading, LocalClock, ZoneSource};
 use teistro_port_ephemeris::columns::{Cell, CellStatus};
 use teistro_port_ephemeris::{
-    Angles, AnglesRequest, Astronomy, Body, Conventions, EphemerisProvider, Frame, Models,
+    Angles, AnglesRequest, Astronomy, Body, Conventions, EphemerisProvider, Frame, MeanSky, Models,
     Overrides, PositionRequest, ProviderError, TimeScale,
 };
 use teistro_time::ghati::{self, GhatiPala};
@@ -2223,9 +2223,8 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
     /// the nodes and the apogees keep their own. Under true planets the
     /// grid is returned as it came.
     ///
-    /// The text's own madhyama, under a classical siddhanta, is refused
-    /// here: it is the text's model, reached through its provider, and the
-    /// port does not ask it yet (`03-design/frame-knobs.md` §4).
+    /// Under a classical siddhanta the mean places are the text's own
+    /// madhyama ([`Founder::texts_madhyama`]), not the modern ones.
     fn madhyama(
         &self,
         mut completed: Completed,
@@ -2236,10 +2235,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
             return Ok(completed);
         }
         if frame.siddhanta != Siddhanta::Drik {
-            return Err(Error::unsupported(
-                "mean planets are the modern mean longitudes; a text's own madhyama is not asked of its provider yet (set frame.planets to TRUE under a classical siddhanta)",
-            )
-            .with_field("settings.frame.planets"));
+            return self.texts_madhyama(completed, request);
         }
         for (row, jd) in request.jds.iter().enumerate() {
             let (tt, _) = tt_of(JulianDay::<Ut1>::literal(*jd), self.delta_t)?;
@@ -2266,6 +2262,55 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
                         lon_speed: rate,
                         lat_speed: 0.0,
                         ..cell
+                    },
+                );
+            }
+        }
+        Ok(completed)
+    }
+
+    /// A grid's places made the text's mean ones under a classical
+    /// siddhanta (`03-design/frame-knobs.md` §3.4): the provider's
+    /// [`EphemerisProvider::mean_positions`] completed into the grid's
+    /// frame by the same steps as its true places ([`MeanSky`]), each
+    /// graha taking the mean longitude, latitude and motion the text
+    /// gives and keeping its true distance. A body the text gives no mean
+    /// place of keeps its true one.
+    fn texts_madhyama(
+        &self,
+        mut completed: Completed,
+        request: &PositionRequest<'_>,
+    ) -> Result<Completed, Error> {
+        let sky = MeanSky(self.provider);
+        let mean = Completion::new(&sky, self.settings().provider.overrides, self.delta_t)
+            .with_precession(self.precession)
+            .with_models(Models::of(self.settings()))
+            .positions(request)
+            .map_err(|error| {
+                Error::unsupported(format!(
+                    "mean planets under a classical siddhanta are its own madhyama, which its provider does not give ({})",
+                    Error::from(error)
+                ))
+                .with_field("settings.frame.planets")
+                .with_hint("set frame.planets to TRUE, or choose a siddhanta whose provider gives its mean planets (SURYA)")
+            })?;
+        for row in 0..request.jds.len() {
+            for index in 0..request.bodies.len() {
+                let (Some(true_cell), Some(mean_cell)) = (
+                    completed.columns.at(row, index).filter(Cell::is_ok),
+                    mean.columns.at(row, index).filter(Cell::is_ok),
+                ) else {
+                    continue;
+                };
+                completed.columns.set_at(
+                    row,
+                    index,
+                    Cell {
+                        lon: mean_cell.lon,
+                        lat: mean_cell.lat,
+                        lon_speed: mean_cell.lon_speed,
+                        lat_speed: mean_cell.lat_speed,
+                        ..true_cell
                     },
                 );
             }

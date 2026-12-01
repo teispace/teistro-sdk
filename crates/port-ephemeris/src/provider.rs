@@ -224,6 +224,38 @@ pub trait EphemerisProvider: Send + Sync {
     /// statuses, not errors.
     fn positions(&self, request: &PositionRequest<'_>) -> Result<PositionColumns, ProviderError>;
 
+    /// The bodies' **mean** places over a grid, as [`positions`] answers
+    /// the true ones: each body's mean longitude (a classical text's
+    /// madhyama) and its mean motion, on the ecliptic with no latitude,
+    /// in the provider's native frame or any frame it can produce
+    /// natively. What `frame.planets: MEAN` reads from a provider that
+    /// defines its own mean planets, a classical siddhanta's; a modern
+    /// provider answers [`ProviderError::Unsupported`], the default, and
+    /// the SDK takes the modern mean longitudes instead
+    /// (`03-design/frame-knobs.md` §3.4).
+    ///
+    /// [`positions`]: EphemerisProvider::positions
+    ///
+    /// ```
+    /// use teistro_port_ephemeris::{Body, EphemerisProvider, Frame, PositionRequest, ProviderError, TestProvider, TimeScale};
+    ///
+    /// let request = PositionRequest::new(&[2_451_545.0], TimeScale::Ut1, &[Body::Mars], Frame::CANONICAL);
+    /// assert!(matches!(TestProvider::new().mean_positions(&request), Err(ProviderError::Unsupported { .. })));
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// [`ProviderError::Unsupported`] from a provider that defines no mean
+    /// planets, and otherwise as [`positions`]; a body it gives no mean
+    /// place of is a cell status, not an error.
+    fn mean_positions(
+        &self,
+        request: &PositionRequest<'_>,
+    ) -> Result<PositionColumns, ProviderError> {
+        let _ = request;
+        Err(ProviderError::unsupported("mean_positions"))
+    }
+
     /// The obliquity and nutation at an instant under the conventions
     /// asked (the nutation model, and the Delta T model when the instant
     /// is UT1); an override.
@@ -539,6 +571,13 @@ impl<P: EphemerisProvider + ?Sized> EphemerisProvider for &P {
         (**self).positions(request)
     }
 
+    fn mean_positions(
+        &self,
+        request: &PositionRequest<'_>,
+    ) -> Result<PositionColumns, ProviderError> {
+        (**self).mean_positions(request)
+    }
+
     fn obliquity(
         &self,
         jd: f64,
@@ -605,6 +644,13 @@ impl<P: EphemerisProvider + ?Sized> EphemerisProvider for Box<P> {
         (**self).positions(request)
     }
 
+    fn mean_positions(
+        &self,
+        request: &PositionRequest<'_>,
+    ) -> Result<PositionColumns, ProviderError> {
+        (**self).mean_positions(request)
+    }
+
     fn obliquity(
         &self,
         jd: f64,
@@ -653,6 +699,75 @@ impl<P: EphemerisProvider + ?Sized> EphemerisProvider for Box<P> {
 
     fn native_call(&self, function: &str, arguments_json: &str) -> Result<String, ProviderError> {
         (**self).native_call(function, arguments_json)
+    }
+}
+
+/// A provider's **mean** sky: its [`EphemerisProvider::mean_positions`]
+/// answered as its positions, so the SDK's completion carries mean places
+/// into any frame by the same steps as true ones. The rest of the sky it
+/// answers as the provider inside does: the obliquity, Delta T, the
+/// ayanamsha, DUT1 and the angles, which are not a planet's. A crossing or
+/// a horizon event of a mean body is not asked of it, and it refuses them.
+///
+/// ```
+/// use teistro_port_ephemeris::{Body, EphemerisProvider, Frame, MeanSky, PositionRequest, ProviderError, TestProvider, TimeScale};
+///
+/// let request = PositionRequest::new(&[2_451_545.0], TimeScale::Ut1, &[Body::Mars], Frame::CANONICAL);
+/// let mean = MeanSky(TestProvider::new());
+/// // A modern provider defines no mean planets of its own.
+/// assert!(matches!(mean.positions(&request), Err(ProviderError::Unsupported { .. })));
+/// assert_eq!(mean.capabilities(), TestProvider::new().capabilities());
+/// ```
+#[derive(Clone, Copy, Debug)]
+pub struct MeanSky<P>(pub P);
+
+impl<P: EphemerisProvider> EphemerisProvider for MeanSky<P> {
+    fn capabilities(&self) -> Capabilities {
+        self.0.capabilities()
+    }
+
+    fn positions(&self, request: &PositionRequest<'_>) -> Result<PositionColumns, ProviderError> {
+        self.0.mean_positions(request)
+    }
+
+    fn mean_positions(
+        &self,
+        request: &PositionRequest<'_>,
+    ) -> Result<PositionColumns, ProviderError> {
+        self.0.mean_positions(request)
+    }
+
+    fn obliquity(
+        &self,
+        jd: f64,
+        scale: TimeScale,
+        conventions: Conventions,
+    ) -> Result<Obliquity, ProviderError> {
+        self.0.obliquity(jd, scale, conventions)
+    }
+
+    fn delta_t(&self, jd_ut1: f64, model: DeltaTModel) -> Result<DeltaTEstimate, ProviderError> {
+        self.0.delta_t(jd_ut1, model)
+    }
+
+    fn ayanamsha_deg(
+        &self,
+        jd: f64,
+        scale: TimeScale,
+        ayanamsha: Ayanamsha,
+        basis: AyanamshaBasis,
+        conventions: Conventions,
+    ) -> Result<f64, ProviderError> {
+        self.0
+            .ayanamsha_deg(jd, scale, ayanamsha, basis, conventions)
+    }
+
+    fn dut1_seconds(&self, jd_utc: f64) -> Result<f64, ProviderError> {
+        self.0.dut1_seconds(jd_utc)
+    }
+
+    fn angles(&self, request: &AnglesRequest) -> Result<Angles, ProviderError> {
+        self.0.angles(request)
     }
 }
 
