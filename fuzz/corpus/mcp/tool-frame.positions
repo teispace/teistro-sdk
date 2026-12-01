@@ -1,0 +1,1 @@
+{"method":"tools/call","params":{"name":"frame.positions","arguments":{"request":{"instants":[2461345.25,2461345.5],"bodies":["VENUS","MARS","JUPITER"],"frame":{"centre":"HELIOCENTRIC","equinox":"J2000"}}},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}},"jsonrpc":"2.0","id":168}
