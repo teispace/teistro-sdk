@@ -48,8 +48,14 @@ pub const SCHEMA_VERSION: u32 = 1;
 /// assert_eq!(Mark::Traditional.to_string(), "traditional");
 /// // Ordered best first.
 /// assert!(Mark::Verified < Mark::Shape);
+/// // A consumer profile's document writes it in capitals (SR-109).
+/// assert_eq!(serde_json::to_value(Mark::Traditional).unwrap(), "TRADITIONAL");
 /// ```
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[derive(
+    Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, serde::Serialize, serde::Deserialize,
+)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum Mark {
     /// Verified against a text or the baseline engine's validated data.
     Verified,

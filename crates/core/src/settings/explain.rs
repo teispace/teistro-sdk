@@ -10,6 +10,7 @@
 //! [`Resolved::diff`] compares two values over the same enumeration of
 //! knobs ([`Settings::knobs`]), so the two can never list different knobs.
 
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
@@ -40,6 +41,9 @@ pub enum Layer {
     /// A profile: the one the context names or the profile it extends,
     /// which the row's `profile` names.
     Profile,
+    /// A consumer's profile, a document over a shipped one or another
+    /// consumer profile (SR-109), which the row's `profile` names.
+    Consumer,
     /// The patch a context was built with.
     Context,
     /// A patch laid over a context for one call or a derived context
@@ -266,6 +270,25 @@ impl Knob {
     }
 }
 
+/// A profile a layer is laid from: a shipped one or a consumer's, each
+/// naming itself and citing its knobs.
+pub(crate) trait Cites {
+    /// Its id, which every knob it sets names.
+    fn profile_id(&self) -> &ProfileId;
+    /// What it cites for `group.knob`.
+    fn citation(&self, group: &str, knob: &str) -> Option<KnobSource>;
+}
+
+impl Cites for Profile {
+    fn profile_id(&self) -> &ProfileId {
+        &self.id
+    }
+
+    fn citation(&self, group: &str, knob: &str) -> Option<KnobSource> {
+        self.cited(group, knob).map(KnobSource::from)
+    }
+}
+
 /// Who set one knob: the layer, the profile where a profile did, and the
 /// citation the layer gives for it (none for a patch or a document,
 /// which are the consumer's choice).
@@ -273,10 +296,11 @@ impl Knob {
 pub struct Origin {
     /// The layer.
     pub layer: Layer,
-    /// The profile that set it, for [`Layer::Profile`].
+    /// The profile that set it, for [`Layer::Profile`] and
+    /// [`Layer::Consumer`].
     pub profile: Option<ProfileId>,
     /// The citation the layer gives for its value.
-    pub source: Option<Source>,
+    pub source: Option<KnobSource>,
 }
 
 /// Where every knob of a resolved value came from: the accounting
@@ -320,7 +344,9 @@ impl Origins {
                     layer: self.under,
                     profile: None,
                     source: match self.under {
-                        Layer::Root => super::profiles::root_source(group, knob),
+                        Layer::Root => {
+                            super::profiles::root_source(group, knob).map(KnobSource::from)
+                        }
                         _ => None,
                     },
                 },
@@ -369,13 +395,13 @@ impl Settings {
         patch: &SettingsPatch,
         origins: &mut Origins,
         layer: Layer,
-        profile: Option<&Profile>,
+        profile: Option<&dyn Cites>,
     ) -> Settings {
         self.patched_noting(patch, &mut |group, knob| {
             let origin = Origin {
                 layer,
-                profile: profile.map(|p| p.id.clone()),
-                source: profile.and_then(|p| p.cited(group, knob)),
+                profile: profile.map(|p| p.profile_id().clone()),
+                source: profile.and_then(|p| p.citation(group, knob)),
             };
             origins.set.insert((group, knob), origin);
         })
@@ -426,16 +452,24 @@ impl SettingsQuery {
         let Some(asked) = &self.knobs else {
             return Ok(every);
         };
-        for (at, name) in asked.iter().enumerate() {
-            if !every.iter().any(|knob| names(knob, name)) {
-                return Err(unknown_knob(at, name));
-            }
-        }
-        Ok(every
-            .into_iter()
-            .filter(|knob| asked.iter().any(|name| names(knob, name)))
-            .collect())
+        knobs_named("knobs", asked)
     }
+}
+
+/// The knobs `asked` names, groups (`frame`) or knobs
+/// (`frame.ayanamsha`), in document order; `list` names the field a
+/// refusal is at (`knobs[2]`, `locks[0]`).
+pub(super) fn knobs_named(list: &str, asked: &[String]) -> Result<Vec<Knob>, Error> {
+    let every = Settings::knobs();
+    for (at, name) in asked.iter().enumerate() {
+        if !every.iter().any(|knob| names(knob, name)) {
+            return Err(unknown_knob(list, at, name));
+        }
+    }
+    Ok(every
+        .into_iter()
+        .filter(|knob| asked.iter().any(|name| names(knob, name)))
+        .collect())
 }
 
 /// What `settings.diff` reads: the knobs to compare, as
@@ -486,11 +520,11 @@ fn names(knob: &Knob, name: &str) -> bool {
 
 #[cold]
 #[inline(never)]
-fn unknown_knob(at: usize, name: &str) -> Error {
+fn unknown_knob(list: &str, at: usize, name: &str) -> Error {
     let mut groups: Vec<&str> = Settings::knobs().iter().map(|knob| knob.group).collect();
     groups.dedup();
     Error::invalid_arg(format!("no settings group or knob `{name}`"))
-        .with_field(format!("knobs[{at}]"))
+        .with_field(format!("{list}[{at}]"))
         .with_hint(format!(
             "a group ({}) or a knob, `frame.ayanamsha`",
             groups.join(", ")
@@ -503,16 +537,17 @@ fn unknown_knob(at: usize, name: &str) -> Error {
 #[serde(rename_all = "camelCase")]
 pub struct KnobSource {
     /// The text, the record or the body: `BPHS`, `Nepal Panchanga Nirnayak Vikas Samiti`.
-    pub text: String,
+    pub text: Cow<'static, str>,
     /// Where in it: a chapter and verse, a page, a measurement.
-    pub reference: String,
+    pub reference: Cow<'static, str>,
 }
 
 impl From<Source> for KnobSource {
+    /// A shipped citation, borrowed: no profile's resolution copies one.
     fn from(source: Source) -> KnobSource {
         KnobSource {
-            text: source.text.to_owned(),
-            reference: source.reference.to_owned(),
+            text: Cow::Borrowed(source.text),
+            reference: Cow::Borrowed(source.reference),
         }
     }
 }
@@ -903,7 +938,7 @@ impl Resolved {
                     value: value_of(&written, knob)?,
                     layer: origin.layer,
                     profile: origin.profile,
-                    citation: origin.source.map(KnobSource::from),
+                    citation: origin.source,
                     moves: knob.moves,
                     effect: effect(&knob.effect_key()),
                     label: effect(&knob.label_key()),
@@ -994,12 +1029,21 @@ impl Resolved {
     /// `INVALID_ARG` naming the first knob a coherence error names, under
     /// `settings`, as [`Settings::derived`].
     pub fn derived(&self, patch: &SettingsPatch) -> Result<Resolved, Error> {
+        self.locks
+            .hold(&self.settings, patch)
+            .map_err(|e| e.under("settings"))?;
         let mut origins = self.origins.clone();
-        self.settings
+        let mut derived = self
+            .settings
             .clone()
             .laid(patch, &mut origins, Layer::Request, None)
             .validated_with(self.profile.clone(), origins)
-            .map_err(|diagnostics: Diagnostics| Error::from(diagnostics).under("settings"))
+            .map_err(|diagnostics: Diagnostics| Error::from(diagnostics).under("settings"))?;
+        // The consumer profile's locks and document go with every value
+        // derived from it.
+        derived.locks = self.locks.clone();
+        derived.document.clone_from(&self.document);
+        Ok(derived)
     }
 }
 

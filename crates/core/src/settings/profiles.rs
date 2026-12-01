@@ -8,6 +8,7 @@ use crate::catalogue::{
     Ayanamsha, BalaScheme, Calendar, DashaFamily, DashaSystem, Era, HouseSystem, Mark, Source, Star,
 };
 
+use super::explain::Cites;
 use super::knobs::{
     AfterCycle, AmritKalam, AntardashaPlace, AshtakavargaGoodFrom, AshtottariGrouping,
     AyanamshaBasis, AyurdayaReadings, AyurdayaSpan, Balance, Benefics, BhavaBalaDivision, BhavaDig,
@@ -2289,7 +2290,7 @@ impl Profile {
     /// [`Profile::settings`] with where each knob came from: the root's,
     /// the base's or this profile's, each with the citation that layer
     /// gives for it.
-    fn settings_noted(&self) -> (Settings, Origins) {
+    pub(super) fn settings_noted(&self) -> (Settings, Origins) {
         let mut origins = Origins::under(Layer::Root);
         let mut settings = root();
         if let Some(base) = self
@@ -2297,9 +2298,19 @@ impl Profile {
             .as_ref()
             .and_then(|b| Profile::shipped(b.as_str()))
         {
-            settings = settings.laid(&base.patch, &mut origins, Layer::Profile, Some(&base));
+            settings = settings.laid(
+                &base.patch,
+                &mut origins,
+                Layer::Profile,
+                Some(&base as &dyn Cites),
+            );
         }
-        let settings = settings.laid(&self.patch, &mut origins, Layer::Profile, Some(self));
+        let settings = settings.laid(
+            &self.patch,
+            &mut origins,
+            Layer::Profile,
+            Some(self as &dyn Cites),
+        );
         (settings, origins)
     }
 
