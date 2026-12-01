@@ -30,6 +30,11 @@ the 9.13-day and 5.64-day terms less. The test sweep
 nutations to 0.01 mas and the longitude rate to 1e-11 rad a day over the
 data range, against the brief's acceptance of 0.1 mas.
 
+**Measured.** The scenario's `panchanga` section under callgrind
+(`gates/jobs/cg-panchanga.sh`, same machine and build): 29,822,167
+instructions on the series, 14,730,954 on the grid, 49% of the work, a
+2.0× speed-up of the almanac's sky.
+
 ## 3. What reads it
 
 Every sky the SDK computes: `sky::obliquity_parts` (the obliquity record
