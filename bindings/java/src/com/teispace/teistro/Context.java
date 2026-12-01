@@ -217,6 +217,7 @@ public final class Context implements AutoCloseable {
             Native.TsContextOptions.LOCALE.set(raw, 0L, Boundary.cString(arena, options.locale()));
             Native.TsContextOptions.LAYOUTS_JSON.set(raw, 0L, Boundary.cString(arena, options.layoutsJson()));
             Native.TsContextOptions.DASHAS_JSON.set(raw, 0L, Boundary.cString(arena, options.dashasJson()));
+            Native.TsContextOptions.PROFILES_JSON.set(raw, 0L, Boundary.cString(arena, options.profilesJson()));
             Ephemeris named = entry instanceof EphemerisChoice.Own own ? own.ephemeris() : before;
             Native.TsContextOptions.EPHEMERIS.set(raw, 0L, (byte) named.id());
             MemorySegment out = arena.allocate(ValueLayout.ADDRESS);
@@ -449,7 +450,8 @@ public final class Context implements AutoCloseable {
     /**
      * <b>Why each knob has its value</b> ({@code settings.explain}): each
      * knob with its value, the layer that set it ({@code ROOT},
-     * {@code PROFILE}, {@code CONTEXT} for the context's settings patch,
+     * {@code PROFILE}, {@code CONSUMER} for one of the options'
+     * {@code profilesJson}, {@code CONTEXT} for the context's settings patch,
      * {@code REQUEST} for a {@link #withSettings(Map)} patch), the source the
      * root or the profile cites for it, what a difference in it moves and
      * its effect note in this context's locale.
@@ -470,6 +472,22 @@ public final class Context implements AutoCloseable {
     public SettingsExplained explainSettings(List<String> knobs) {
         String json = SettingsExplained.query(knobs);
         return SettingsExplained.read(locked((lib, raw) -> Calls.explainSettings(lib, raw, json)));
+    }
+
+    /**
+     * <b>A consumer profile's document checked</b> over this context's
+     * {@code profilesJson}, which it may extend, without building: its id,
+     * version, hash, canonical text and the settings hash it resolves to. A
+     * document with the id of one of the context's replaces it, so a new
+     * version is checked against the rest.
+     *
+     * @param documentJson the document, as JSON
+     * @return the document checked
+     * @throws TeistroException {@code INVALID_ARG} named under {@code profile}
+     *     ({@code profile.patch.frame.node} for a value a lock under it holds)
+     */
+    public ProfileChecked checkProfile(String documentJson) {
+        return ProfileChecked.read(locked((lib, raw) -> Calls.checkProfile(lib, raw, documentJson)));
     }
 
     /**

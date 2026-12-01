@@ -1140,6 +1140,8 @@ __all__ = [
     "KnobExplained",
     "KnobValues",
     "SettingsExplained",
+    "ConsumerProfile",
+    "ProfileChecked",
     "KnobDifference",
     "SettingsDiff",
     "Coverage",
@@ -2579,11 +2581,12 @@ class KnobExplained(TypedDict):
     value: Any
     """Its value, as the canonical settings document writes it."""
     layer: str
-    """``ROOT``, ``PROFILE``, ``CONTEXT``, ``REQUEST`` or ``DOCUMENT``."""
+    """``ROOT``, ``PROFILE``, ``CONSUMER`` (a consumer profile of the
+    context's ``profiles``), ``CONTEXT``, ``REQUEST`` or ``DOCUMENT``."""
     profile: Optional[str]
     """The profile that set it, where a profile did."""
     citation: Optional[KnobSource]
-    """The root's or the profile's citation; None where a patch set it."""
+    """The root's or a profile's citation; None where a patch set it."""
     moves: str
     """``SKY``, ``SUNRISE``, ``RULE``, ``TIME`` or ``FORM``."""
     effect: str
@@ -2598,6 +2601,47 @@ class KnobExplained(TypedDict):
     """The ids of the coherence rules it takes part in."""
     size: Optional[EffectSize]
     """Its effect measured, where it is one number with a unit; None where the note alone says it."""
+
+
+class ConsumerProfile(TypedDict, total=False):
+    """A consumer's own profile, as its document writes it
+    (``03-design/settings-and-profiles.md`` §3.2): an id no shipped
+    profile has, the profile it extends (shipped, or another of a
+    context's ``profiles``, at most three deep), and what it sets."""
+
+    schema: Required[int]
+    """The document's schema, 1."""
+    id: Required[str]
+    """Lower-case letters, digits, ``.`` and ``-``, at most 64 bytes."""
+    version: Required[int]
+    """Bumped by the consumer when a value changes."""
+    extends: Required[str]
+    """A shipped profile, by id or alias, or another consumer profile."""
+    mark: Required[str]
+    """``VERIFIED``, ``TRADITIONAL`` or ``SHAPE``."""
+    patch: Mapping[str, object]
+    """What it sets over what it extends: a settings patch."""
+    citations: Mapping[str, KnobSource]
+    """Why each value, by knob (``frame.ayanamsha``)."""
+    locks: List[str]
+    """The groups (``frame``) or knobs (``day.sunrise``) no later layer
+    may change."""
+
+
+class ProfileChecked(TypedDict):
+    """A consumer profile's document checked (`Context.check_profile`)."""
+
+    id: str
+    version: int
+    hash: str
+    """The SHA-256 of its canonical JSON, which every answer under it is
+    stamped with (the ``profile.document`` convention)."""
+    canonical: str
+    """Its canonical JSON."""
+    settingsHash: str
+    """The hash of the settings it resolves to."""
+    warnings: List[str]
+    """The coherence rules' warnings on those settings."""
 
 
 class SettingsExplained(TypedDict):
@@ -2817,8 +2861,17 @@ class Teistro:
         test_provider: bool = False,
         layouts: Sequence[LayoutRow] = (),
         dasha_systems: Sequence[DashaDefinition] = (),
+        profiles: Sequence[ConsumerProfile] = (),
     ) -> Context:
         """A context: settings, a locale and an ephemeris.
+
+        `profiles` are profiles of your own, as documents (`ConsumerProfile`):
+        each extends a shipped profile or another of them, sets a patch with
+        its citations, and may lock groups or knobs no later layer may
+        change. `profile` then names one by its id, every answer under it
+        carries the document's hash, and a patch moving a locked knob raises
+        `TeistroError` naming it (``settings.frame.node``)
+        (``03-design/settings-and-profiles.md`` §3.2).
 
         `layouts` are chart layouts of your own, to draw in beside the
         shipped ones: each a row as `sdk.chart.layout(key)` answers it, with
@@ -2885,9 +2938,16 @@ class Teistro:
                 "dasha_systems is a sequence of dasha system definitions",
                 field="dasha_systems",
             )
+        if isinstance(profiles, (str, bytes)) or not isinstance(profiles, Sequence):
+            raise TeistroError(
+                Status.INVALID_ARG,
+                "profiles is a sequence of consumer profile documents",
+                field="profiles",
+            )
         rows_json = _RowsJson(
             layouts=layouts_json,
             dashas=json.dumps(list(dasha_systems), separators=(",", ":")) if dasha_systems else None,
+            profiles=json.dumps(list(profiles), separators=(",", ":")) if profiles else None,
         )
         # One rule, written once: `provider` is a chain of one, a named
         # ephemeris wins, and the older flag decides only when none was
@@ -3007,6 +3067,7 @@ class Teistro:
             locale=locale,
             layouts_json=rows_json.layouts,
             dashas_json=rows_json.dashas,
+            profiles_json=rows_json.profiles,
             ephemeris=named,
         )
         if isinstance(entry, Ephemeris):
@@ -6636,6 +6697,22 @@ class Context(RecordCalls):
         """
         asked = _settings_query(knobs, "explain_settings")
         return cast(SettingsExplained, json.loads(self.inner.explain_settings(asked)))
+
+    def check_profile(self, document: Union[ConsumerProfile, str]) -> ProfileChecked:
+        """**A consumer profile's document checked** over this context's
+        ``profiles``, which it may extend, without building: its id,
+        version, hash, canonical text and the settings hash it resolves
+        to. A document with the id of one of the context's replaces it, so
+        a new version is checked against the rest. A refusal raises
+        `TeistroError` named under ``profile`` (``profile.patch.frame.node``
+        for a value a lock under it holds)::
+
+            checked = ctx.check_profile({"schema": 1, "id": "house", "version": 2,
+                                         "extends": "nepali-drik", "mark": "VERIFIED"})
+            checked["hash"]
+        """
+        text = document if isinstance(document, str) else json.dumps(document, separators=(",", ":"))
+        return cast(ProfileChecked, json.loads(self.inner.check_profile(text)))
 
     def coverage(self) -> Coverage:
         """**What this context answers over** (SR-136): the first and last
@@ -17478,6 +17555,7 @@ class _RowsJson(NamedTuple):
 
     layouts: Optional[str]
     dashas: Optional[str]
+    profiles: Optional[str]
 
 
 class LayoutRow(TypedDict):

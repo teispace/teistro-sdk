@@ -30,7 +30,7 @@ public record SettingsExplained(String profile, String settingsHash, List<Knob> 
      *
      * @param knob {@code group.knob}
      * @param value its value, as {@link Json#read} reads the canonical settings document's
-     * @param layer {@code ROOT}, {@code PROFILE}, {@code CONTEXT}, {@code REQUEST} or {@code DOCUMENT}
+     * @param layer {@code ROOT}, {@code PROFILE}, {@code CONSUMER}, {@code CONTEXT}, {@code REQUEST} or {@code DOCUMENT}
      * @param profile the profile that set it, where a profile did; null otherwise
      * @param citation the root's or the profile's citation; null where a patch set it
      * @param moves {@code SKY}, {@code SUNRISE}, {@code RULE}, {@code TIME} or {@code FORM}

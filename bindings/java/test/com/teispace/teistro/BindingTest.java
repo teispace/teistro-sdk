@@ -172,6 +172,30 @@ public final class BindingTest {
                         "the gazette's years: " + coverage.holidays());
             }
         });
+        tests.put("a consumer profile is named, explained, locked and checked", () -> {
+            // SR-109: a profile of the caller's own, named like a shipped one.
+            String house = "{\"schema\":1,\"id\":\"house\",\"version\":2,\"extends\":\"nepali-drik\","
+                    + "\"mark\":\"VERIFIED\",\"patch\":{\"frame\":{\"node\":\"TRUE\"}},"
+                    + "\"citations\":{\"frame.node\":{\"text\":\"our editors\",\"reference\":\"style guide\"}},"
+                    + "\"locks\":[\"frame.node\"]}";
+            try (Context ours = teistro.context(ContextOptions.builder().profile("house")
+                    .profilesJson("[" + house + "]").testProvider(true).build())) {
+                same("house", ours.profile(), "named like a shipped one");
+                SettingsExplained.Knob node = ours.explainSettings(List.of("frame.node")).knobs().get(0);
+                same(List.of("CONSUMER", "house"), List.of(node.layer(), node.profile()), "its layer");
+                same("our editors", node.citation().text(), "its citation");
+                TeistroException moved = refusal(() -> ours.withSettings(Map.of("frame", Map.of("node", "MEAN"))));
+                same("settings.frame.node", moved.field(), "a lock holds a request's patch");
+                ProfileChecked checked = ours.checkProfile("{\"schema\":1,\"id\":\"house.daily\",\"version\":2,"
+                        + "\"extends\":\"house\",\"mark\":\"VERIFIED\"}");
+                same(List.of("house.daily", 2), List.of(checked.id(), checked.version()), "the document checked");
+                check(checked.hash().matches("[0-9a-f]{64}"), "its hash");
+                TeistroException breaks = refusal(() -> ours.checkProfile("{\"schema\":1,\"id\":\"house.daily\","
+                        + "\"version\":2,\"extends\":\"house\",\"mark\":\"VERIFIED\","
+                        + "\"patch\":{\"frame\":{\"node\":\"MEAN\"}}}"));
+                same("profile.patch.frame.node", breaks.field(), "a child moving a lock");
+            }
+        });
         tests.put("explainSettings names each knob's layer and source, and diffSettings where two part", () -> {
             // The context's own patch is its layer, a per-call patch the request's.
             try (Context sky = teistro.context(ContextOptions.builder().profile("nepali-drik")
