@@ -1779,115 +1779,36 @@ struct Group {
 }
 
 const fn groups() -> [Group; 18] {
+    /// A group's row: its name and its declared lists.
+    macro_rules! row {
+        ($name:literal, $group:ident) => {
+            Group {
+                name: $name,
+                knobs: $group::KNOBS,
+                moves: $group::MOVES,
+                tiers: $group::TIERS,
+            }
+        };
+    }
     [
-        Group {
-            name: "frame",
-            knobs: Frame::KNOBS,
-            moves: Frame::MOVES,
-            tiers: Frame::TIERS,
-        },
-        Group {
-            name: "houses",
-            knobs: Houses::KNOBS,
-            moves: Houses::MOVES,
-            tiers: Houses::TIERS,
-        },
-        Group {
-            name: "day",
-            knobs: Day::KNOBS,
-            moves: Day::MOVES,
-            tiers: Day::TIERS,
-        },
-        Group {
-            name: "panchanga",
-            knobs: Panchanga::KNOBS,
-            moves: Panchanga::MOVES,
-            tiers: Panchanga::TIERS,
-        },
-        Group {
-            name: "time",
-            knobs: Time::KNOBS,
-            moves: Time::MOVES,
-            tiers: Time::TIERS,
-        },
-        Group {
-            name: "dasha",
-            knobs: Dasha::KNOBS,
-            moves: Dasha::MOVES,
-            tiers: Dasha::TIERS,
-        },
-        Group {
-            name: "jaimini",
-            knobs: Jaimini::KNOBS,
-            moves: Jaimini::MOVES,
-            tiers: Jaimini::TIERS,
-        },
-        Group {
-            name: "gochar",
-            knobs: Gochar::KNOBS,
-            moves: Gochar::MOVES,
-            tiers: Gochar::TIERS,
-        },
-        Group {
-            name: "rashifal",
-            knobs: Rashifal::KNOBS,
-            moves: Rashifal::MOVES,
-            tiers: Rashifal::TIERS,
-        },
-        Group {
-            name: "kp",
-            knobs: Kp::KNOBS,
-            moves: Kp::MOVES,
-            tiers: Kp::TIERS,
-        },
-        Group {
-            name: "aspect",
-            knobs: Aspect::KNOBS,
-            moves: Aspect::MOVES,
-            tiers: Aspect::TIERS,
-        },
-        Group {
-            name: "state",
-            knobs: State::KNOBS,
-            moves: State::MOVES,
-            tiers: State::TIERS,
-        },
-        Group {
-            name: "strength",
-            knobs: Strength::KNOBS,
-            moves: Strength::MOVES,
-            tiers: Strength::TIERS,
-        },
-        Group {
-            name: "vargas",
-            knobs: Vargas::KNOBS,
-            moves: Vargas::MOVES,
-            tiers: Vargas::TIERS,
-        },
-        Group {
-            name: "calendars",
-            knobs: Calendars::KNOBS,
-            moves: Calendars::MOVES,
-            tiers: Calendars::TIERS,
-        },
-        Group {
-            name: "festivals",
-            knobs: Festivals::KNOBS,
-            moves: Festivals::MOVES,
-            tiers: Festivals::TIERS,
-        },
-        Group {
-            name: "provider",
-            knobs: Provider::KNOBS,
-            moves: Provider::MOVES,
-            tiers: Provider::TIERS,
-        },
-        Group {
-            name: "output",
-            knobs: Output::KNOBS,
-            moves: Output::MOVES,
-            tiers: Output::TIERS,
-        },
+        row!("frame", Frame),
+        row!("houses", Houses),
+        row!("day", Day),
+        row!("panchanga", Panchanga),
+        row!("time", Time),
+        row!("dasha", Dasha),
+        row!("jaimini", Jaimini),
+        row!("gochar", Gochar),
+        row!("rashifal", Rashifal),
+        row!("kp", Kp),
+        row!("aspect", Aspect),
+        row!("state", State),
+        row!("strength", Strength),
+        row!("vargas", Vargas),
+        row!("calendars", Calendars),
+        row!("festivals", Festivals),
+        row!("provider", Provider),
+        row!("output", Output),
     ]
 }
 
