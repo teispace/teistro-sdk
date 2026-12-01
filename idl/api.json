@@ -1,6 +1,6 @@
 {
   "schema": "teistro-api/1",
-  "abi_version": 4,
+  "abi_version": 5,
   "sdk_version": "1.0.0-rc.14",
   "prefix": "ts_",
   "sources": [
@@ -66,9 +66,9 @@
     },
     {
       "name": "TS_ABI_VERSION",
-      "doc": "The ABI version `ts_abi_version` returns; a binding refuses to load a\nlibrary whose version it was not generated for.\n\n2: the provider vtable's ayanamsha override takes the basis asked\n(vtable version 5, SR-100).\n\n3: every question to a provider states its conventions (vtable\nversion 6, the boundary audit): the Delta T model and the models of\nthe precession, the nutation, the frame bias and the sidereal time on\neach request and on the obliquity, Delta T and ayanamsha overrides; the\nhorizon model on a rise or set; Delta T answered with its uncertainty\nand band.\n\n4: the `panchanga` blob's per-day `counts` section gains the\n`maha_punya_kala` column (SR-160), so a reader built for 3 reads every\nlater day's rows from the wrong place.",
+      "doc": "The ABI version `ts_abi_version` returns; a binding refuses to load a\nlibrary whose version it was not generated for.\n\n2: the provider vtable's ayanamsha override takes the basis asked\n(vtable version 5, SR-100).\n\n3: every question to a provider states its conventions (vtable\nversion 6, the boundary audit): the Delta T model and the models of\nthe precession, the nutation, the frame bias and the sidereal time on\neach request and on the obliquity, Delta T and ayanamsha overrides; the\nhorizon model on a rise or set; Delta T answered with its uncertainty\nand band.\n\n4: the `panchanga` blob's per-day `counts` section gains the\n`maha_punya_kala` column (SR-160), so a reader built for 3 reads every\nlater day's rows from the wrong place.\n\n5: `ts_context_options` gains `profiles_json`, the consumer's own\nprofiles (SR-109), so the record a caller built for 4 is the wrong\nsize.",
       "ty": "u32",
-      "value": 4,
+      "value": 5,
       "source": "crates/ffi/src/lib.rs"
     },
     {
@@ -13792,6 +13792,20 @@
           }
         },
         {
+          "name": "profiles_json",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "char"
+            },
+            "mutable": false
+          },
+          "doc": "Profiles of the consumer's own, as a JSON array of documents: each\nwith its `schema` (1), an `id` no shipped profile has, a `version`,\nthe profile it `extends` (shipped, or another of these, at most\nthree deep), a `patch`, `citations` by knob, a `mark` and `locks`,\nthe groups or knobs no later layer may change. `profile` then names\none by its id. Refused by the field, as `options.profiles_json`, the\nindex, then the field. Null for none (`03-design/settings-and-profiles.md` §3.5).",
+          "meta": {
+            "nullable": true
+          }
+        },
+        {
           "name": "ephemeris",
           "ty": {
             "kind": "scalar",
@@ -16342,7 +16356,7 @@
     },
     {
       "name": "ts_context_explain_settings",
-      "doc": "**Why each knob has its value** (`settings.explain`,\n`03-design/settings-and-profiles.md` §3.5), as canonical JSON:\n`{profile, settingsHash, knobs}`, each knob `{knob, value, layer,\nprofile, citation, moves, effect}`. `layer` is the one that set it:\n`ROOT`, `PROFILE` (its shipped profile or the base it extends, named in\n`profile`), `CONTEXT` (the patch the context was built with), `REQUEST`\n(a patch `ts_context_derive` laid over it) or `DOCUMENT` (settings read\nwhole from a recorded document); `citation` is `{text, reference}`, the\nsource the root or the profile gives, null where a patch set the knob;\n`moves` is what a difference in it moves (`SKY`, `SUNRISE`, `RULE`,\n`TIME` or `FORM`); and `effect` is its one-line note in the context's\nlocale.\n\n`request_json` is `{\"knobs\"}`, groups (`frame`) or knobs\n(`frame.ayanamsha`), every knob when left out (`{}`); the answer keeps\nthe document's order. A key it does not read, or an entry that names\nno group or knob, is `INVALID_ARG` naming it (`knobs[0]`).",
+      "doc": "**Why each knob has its value** (`settings.explain`,\n`03-design/settings-and-profiles.md` §3.5), as canonical JSON:\n`{profile, settingsHash, knobs}`, each knob `{knob, value, layer,\nprofile, citation, moves, effect}`. `layer` is the one that set it:\n`ROOT`, `PROFILE` (its shipped profile or the base it extends, named in\n`profile`), `CONSUMER` (a consumer profile of `options.profiles_json`,\nnamed in `profile`), `CONTEXT` (the patch the context was built with),\n`REQUEST` (a patch `ts_context_derive` laid over it) or `DOCUMENT`\n(settings read whole from a recorded document); `citation` is `{text,\nreference}`, the source the root or a profile gives, null where a patch\nset the knob;\n`moves` is what a difference in it moves (`SKY`, `SUNRISE`, `RULE`,\n`TIME` or `FORM`); and `effect` is its one-line note in the context's\nlocale.\n\n`request_json` is `{\"knobs\"}`, groups (`frame`) or knobs\n(`frame.ayanamsha`), every knob when left out (`{}`); the answer keeps\nthe document's order. A key it does not read, or an entry that names\nno group or knob, is `INVALID_ARG` naming it (`knobs[0]`).",
       "safety": "`context` must be a live handle; `request_json` NUL-terminated;\n`out_json` valid for a write.",
       "params": [
         {
@@ -16360,6 +16374,57 @@
         },
         {
           "name": "request_json",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "char"
+            },
+            "mutable": false
+          },
+          "role": "string_in",
+          "meta": {}
+        },
+        {
+          "name": "out_json",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "struct",
+              "name": "TsString"
+            },
+            "mutable": true
+          },
+          "role": "string_out",
+          "meta": {}
+        }
+      ],
+      "returns": {
+        "kind": "enum",
+        "name": "Status"
+      },
+      "meta": {},
+      "source": "crates/ffi/src/context.rs"
+    },
+    {
+      "name": "ts_context_check_profile",
+      "doc": "**A consumer profile's document checked** (SR-109,\n`03-design/settings-and-profiles.md` §3.5) over this context's own\nprofiles (`options.profiles_json`), which it may extend, as canonical\nJSON: `{id, version, hash, canonical, settingsHash, warnings}`. `hash`\nis what every answer under it is stamped with (the `profile.document`\nconvention), `canonical` the document's canonical text and\n`settingsHash` the hash of the settings it resolves to. A document with\nthe id of one of this context's replaces it, so a new version is\nchecked against the rest. Nothing is built; a refusal is the one a\nbuild would give, named under `profile` (`profile.patch.frame.node`\nfor a value a lock under it holds).",
+      "safety": "`context` must be a live handle; `profile_json` NUL-terminated;\n`out_json` valid for a write.",
+      "params": [
+        {
+          "name": "context",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "opaque",
+              "name": "TsContext"
+            },
+            "mutable": false
+          },
+          "role": "handle",
+          "meta": {}
+        },
+        {
+          "name": "profile_json",
           "ty": {
             "kind": "pointer",
             "to": {

@@ -8,7 +8,7 @@ design written from it is [`python-binding.md`](python-binding.md).
 ## 1. What a binding must marshal
 
 The description carries 29 exported constants, 192 enums of 1602 members
-in all, 2 opaque handle types, 10 callback types, 30 structs, 122 entry
+in all, 2 opaque handle types, 10 callback types, 30 structs, 123 entry
 points and 6 result-blob schemas, extracted from 37 source files. A
 binding's mechanical layer is a rule per **role**, not a rule per entry
 point, which is why a third binding costs what it costs.
@@ -16,7 +16,7 @@ point, which is why a third binding costs what it costs.
 | parameter role | how often |
 |---|---|
 | `value` | 28 |
-| `handle` | 111 |
+| `handle` | 112 |
 | `handle_out` | 4 |
 | `struct_in` | 16 |
 | `struct_out` | 19 |
@@ -24,8 +24,8 @@ point, which is why a third binding costs what it costs.
 | `user_data` | 1 |
 | `blob_out` | 6 |
 | `blob_free` | 1 |
-| `string_in` | 84 |
-| `string_out` | 71 |
+| `string_in` | 85 |
+| `string_out` | 72 |
 | `string_free` | 1 |
 | `str_out` | 6 |
 | `error_free` | 1 |
@@ -69,21 +69,21 @@ a call gets in the binding.
 
 | target | identifiers | members | fields | parameters | calls |
 |---|---|---|---|---|---|
-| Dart | 2352 | 2 | 0 | 0 | 0 |
-| TypeScript | 750 | 0 | 0 | 1 | 0 |
-| Python | 2352 | 0 | 1 | 3 | 0 |
-| Java | 2352 | 0 | 1 | 0 | 0 |
+| Dart | 2357 | 2 | 0 | 0 | 0 |
+| TypeScript | 755 | 0 | 0 | 1 | 0 |
+| Python | 2357 | 0 | 1 | 3 | 0 |
+| Java | 2357 | 0 | 1 | 0 | 0 |
 
 | proposed rule | verdict | measured |
 |---|---|---|
-| no identifier the Dart emitter writes is a reserved word there | **holds** | 2 caught and renamed, 0 left; 2352 looked at |
-| no identifier the TypeScript emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 750 looked at |
-| no identifier the Python emitter writes is a reserved word there | **holds** | 4 caught and renamed, 0 left; 2352 looked at |
-| no identifier the Java emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 2352 looked at |
-| renaming leaves no two names alike in one scope in Dart | **holds** | 0 of 2352 disagree |
-| renaming leaves no two names alike in one scope in TypeScript | **holds** | 0 of 750 disagree |
-| renaming leaves no two names alike in one scope in Python | **holds** | 0 of 2352 disagree |
-| renaming leaves no two names alike in one scope in Java | **holds** | 0 of 2352 disagree |
+| no identifier the Dart emitter writes is a reserved word there | **holds** | 2 caught and renamed, 0 left; 2357 looked at |
+| no identifier the TypeScript emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 755 looked at |
+| no identifier the Python emitter writes is a reserved word there | **holds** | 4 caught and renamed, 0 left; 2357 looked at |
+| no identifier the Java emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 2357 looked at |
+| renaming leaves no two names alike in one scope in Dart | **holds** | 0 of 2357 disagree |
+| renaming leaves no two names alike in one scope in TypeScript | **holds** | 0 of 755 disagree |
+| renaming leaves no two names alike in one scope in Python | **holds** | 0 of 2357 disagree |
+| renaming leaves no two names alike in one scope in Java | **holds** | 0 of 2357 disagree |
 
 What Dart renames:
 
@@ -146,7 +146,7 @@ against them on the machine the library was actually built for.
 | `ts_str` | 16 | 8 | 8 | yes |
 | `ts_hash` | 32 | 1 | same | no |
 | `ts_blob` | 24 | 8 | 12 | yes |
-| `ts_context_options` | 56 | 8 | 32 | yes |
+| `ts_context_options` | 64 | 8 | 36 | yes |
 | `ts_error` | 56 | 8 | 36 | yes |
 | `ts_frame` | 16 | 4 | same | no |
 | `ts_date_span` | 16 | 4 | same | no |
@@ -208,7 +208,7 @@ the class of mistake a generated binding exists to make impossible.
 ADR-0023 puts the units, ranges, examples and enum links on the `api:`
 line of the Rust field, so that one sentence written once reaches every
 binding's documentation and every binding's type. What follows is how
-much of that there is to reach for: 256 of 256 visible struct fields
+much of that there is to reach for: 257 of 257 visible struct fields
 carry a doc comment.
 
 | `api:` tag | fields |
@@ -219,15 +219,15 @@ carry a doc comment.
 | `example` | 146 |
 | `flag` | 16 |
 | `len` | 17 |
-| `nullable` | 49 |
+| `nullable` | 50 |
 | `present_if` | 2 |
 | `range` | 43 |
 | `unit` | 56 |
 
 | proposed rule | verdict | measured |
 |---|---|---|
-| every visible field carries a doc comment | **holds** | 0 of 256 disagree |
-| every floating-point field carries a unit | **holds** | 0 of 256 disagree |
+| every visible field carries a doc comment | **holds** | 0 of 257 disagree |
+| every floating-point field carries a unit | **holds** | 0 of 257 disagree |
 
 Every number that crosses the boundary says what it is measured in, so
 no binding has to document one as a bare `float`.
