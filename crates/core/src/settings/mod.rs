@@ -38,7 +38,7 @@ use crate::quantity::Depth;
 pub use crate::varga_rows::VargaChoice;
 pub use explain::{
     Knob, KnobDifference, KnobExplained, KnobSource, Layer, Moves, Origin, Origins, SettingsDiff,
-    SettingsDiffQuery, SettingsExplained, SettingsQuery,
+    SettingsDiffQuery, SettingsExplained, SettingsQuery, Tier,
 };
 pub use knobs::{
     AfterCycle, AmritKalam, AntardashaPlace, AshtakavargaGoodFrom, AshtottariGrouping,
@@ -1100,8 +1100,8 @@ pub const DEFAULT_MARGINAL_MONTH_MINUTES: u32 = 420;
 
 macro_rules! group {
     ($(#[$m:meta])* $name:ident, $patch:ident, $path:ident {
-        $(#[$ffm:meta])* $first:ident : $fty:ty => $fmoves:ident
-        $(, $(#[$fm:meta])* $field:ident : $ty:ty => $moves:ident )* $(,)?
+        $(#[$ffm:meta])* $first:ident : $fty:ty => $fmoves:ident, $ftier:ident
+        $(, $(#[$fm:meta])* $field:ident : $ty:ty => $moves:ident, $tier:ident )* $(,)?
     }) => {
         $(#[$m])*
         ///
@@ -1150,6 +1150,10 @@ macro_rules! group {
             /// What a difference in each knob moves, in the order of
             /// [`Self::KNOBS`], declared beside each knob.
             pub const MOVES: &'static [Moves] = &[ Moves::$fmoves, $( Moves::$moves ),* ];
+
+            /// Where a settings screen shows each knob, in the order of
+            /// [`Self::KNOBS`], declared beside each knob (SR-117, C2437).
+            pub const TIERS: &'static [Tier] = &[ Tier::$ftier, $( Tier::$tier ),* ];
         }
 
         impl $patch {
@@ -1170,34 +1174,34 @@ group!(
     FramePatch,
     frame {
         /// Tropical or sidereal.
-        zodiac: Zodiac => Sky,
+        zodiac: Zodiac => Sky, Basic,
         /// Which ayanamsha, when sidereal.
-        ayanamsha: AyanamshaChoice => Sky,
+        ayanamsha: AyanamshaChoice => Sky, Basic,
         /// Mean or with nutation.
-        ayanamsha_basis: AyanamshaBasis => Sky,
+        ayanamsha_basis: AyanamshaBasis => Sky, Expert,
         /// Which node.
-        node: Node => Sky,
+        node: Node => Sky, Basic,
         /// Geocentric or topocentric.
-        centre: Centre => Sky,
+        centre: Centre => Sky, Basic,
         /// Apparent or true.
-        positions: Positions => Sky,
+        positions: Positions => Sky, Expert,
         /// Modern or classical astronomy: which the chart asks for. The
         /// context holds it to the provider it opens, refusing a modern
         /// engine under the Surya Siddhanta, since only the text defines
         /// the text's chart (`03-design/classical-chart.md`).
-        siddhanta: Siddhanta => Sky,
+        siddhanta: Siddhanta => Sky, Advanced,
         /// Twenty-seven or twenty-eight nakshatras.
         /// lint: knob-has-a-reader — `panchanga` and `core::angle` both divide
         /// by twenty-seven today; the twenty-eighth (Abhijit) is unequal and
         /// wants its own measurement before either reads this.
-        nakshatra_scheme: NakshatraScheme => Rule,
+        nakshatra_scheme: NakshatraScheme => Rule, Advanced,
         /// Which precession carries positions and epoch-defined ayanamshas
         /// between epochs; asked of the engine with every position.
-        precession: Precession => Sky,
+        precession: Precession => Sky, Expert,
         /// Which nutation series; asked of the engine with every position.
-        nutation: Nutation => Sky,
+        nutation: Nutation => Sky, Expert,
         /// Which frame bias; asked of the engine with every position.
-        frame_bias: FrameBias => Sky,
+        frame_bias: FrameBias => Sky, Expert,
     }
 );
 
@@ -1205,13 +1209,13 @@ group!(
     /// House systems and their policy.
     Houses, HousesPatch, houses {
         /// The system placements use.
-        placement_system: HouseSystem => Rule,
+        placement_system: HouseSystem => Rule, Basic,
         /// The Bhava-Chalit system.
-        chalit_system: HouseSystem => Rule,
+        chalit_system: HouseSystem => Rule, Advanced,
         /// Per-module overrides (`kp` to Placidus).
-        module_overrides: BTreeMap<String, HouseSystem> => Rule,
+        module_overrides: BTreeMap<String, HouseSystem> => Rule, Advanced,
         /// What to do where the system has no solution.
-        polar_policy: PolarPolicy => Rule,
+        polar_policy: PolarPolicy => Rule, Advanced,
     }
 );
 
@@ -1221,7 +1225,7 @@ group!(
     DayPatch,
     day {
         /// The sunrise convention.
-        sunrise: SunriseConvention => Sunrise,
+        sunrise: SunriseConvention => Sunrise, Basic,
         /// The moonrise convention: the Moon's rise and set, read with her
         /// own semidiameter and horizontal parallax under the same horizon
         /// model (`day.horizon`). The almanacs time the upper limb with 34
@@ -1229,19 +1233,19 @@ group!(
         /// Definitions*; *Explanatory Supplement* §9.33), which is the
         /// root's; a day's sunrise convention does not carry over (SR-102,
         /// `03-design/moonrise-convention.md`).
-        moonrise: SunriseConvention => Sunrise,
+        moonrise: SunriseConvention => Sunrise, Advanced,
         /// When the day begins.
-        day_boundary: DayBoundary => Rule,
+        day_boundary: DayBoundary => Rule, Basic,
         /// A day without a sunrise.
-        polar_day_policy: PolarDayPolicy => Rule,
+        polar_day_policy: PolarDayPolicy => Rule, Advanced,
         /// How ghatis are counted.
-        ghati_reckoning: GhatiReckoning => Rule,
+        ghati_reckoning: GhatiReckoning => Rule, Advanced,
         /// How the planetary hours are counted.
-        hora_reckoning: HoraReckoning => Rule,
+        hora_reckoning: HoraReckoning => Rule, Advanced,
         /// How every horizon is reckoned beyond the sunrise convention: the
         /// refraction formula, the disc's size and radii, the rising
         /// body's latitude, the dip and the horizon's altitude.
-        horizon: HorizonModel => Sunrise,
+        horizon: HorizonModel => Sunrise, Expert,
     }
 );
 
@@ -1259,51 +1263,51 @@ group!(
         /// Which centre the day's limbs are computed from. An almanac is
         /// geocentric wherever the chart is: the lunar parallax reaches a
         /// degree, which is two hours of tithi boundary.
-        centre: Centre => Sky,
+        centre: Centre => Sky, Advanced,
         /// Which window the Moon's rise and set are found in.
-        moon_events: MoonEvents => Rule,
+        moon_events: MoonEvents => Rule, Advanced,
         /// The muhurta yoga tables' key, as `aspect.drishti_table` is:
         /// `CLASSICAL`, read at the star and tithi of sunrise, or
         /// `MUHURTA_CHINTAMANI`, the text's full tables over every star of
         /// the day (`03-design/day-markers.md` §2).
-        muhurta_tables: String => Rule,
+        muhurta_tables: String => Rule, Advanced,
         /// Where panchaka begins: Dhanishtha's third quarter or the
         /// whole of it (crux C158).
-        panchaka_start: PanchakaStart => Rule,
+        panchaka_start: PanchakaStart => Rule, Advanced,
         /// What the panchaka is named: by the vara it begins on, a
         /// printed convention, or not at all (crux C821).
-        panchaka_name: PanchakaName => Rule,
+        panchaka_name: PanchakaName => Rule, Advanced,
         /// Where Shiva dwells on each tithi: the almanacs' printed
         /// convention or none (crux C750).
-        shiva_vasa: ShivaVasaReading => Rule,
+        shiva_vasa: ShivaVasaReading => Rule, Advanced,
         /// Which table places each nakshatra's varjyam (crux C165).
-        varjyam: Varjyam => Rule,
+        varjyam: Varjyam => Rule, Advanced,
         /// Which reading places each nakshatra's amrita kalam (crux C677).
-        amrit_kalam: AmritKalam => Rule,
+        amrit_kalam: AmritKalam => Rule, Advanced,
         /// Which ascendant the day's lagna table reads, when asked for
         /// (crux C680).
-        lagna_table: LagnaTable => Rule,
+        lagna_table: LagnaTable => Rule, Advanced,
         /// Which muhurtas of each weekday are censured, the durmuhurtas
         /// (crux C398).
-        durmuhurta: DurmuhurtaTable => Rule,
+        durmuhurta: DurmuhurtaTable => Rule, Advanced,
         /// How many ghatis around each sankranti are its punya kala
         /// (crux C752).
-        punya_kala: PunyaKalaTable => Rule,
+        punya_kala: PunyaKalaTable => Rule, Advanced,
         /// Which season a day falls in: the sidereal solar months', the
         /// lunar month's or the tropical Sun's (crux C178).
-        ritu: RituReckoning => Rule,
+        ritu: RituReckoning => Rule, Advanced,
         /// Which civil day a sidereal solar month begins on, which the
         /// solar season reads (crux C186).
-        solar_month_start: SolarMonthStart => Rule,
+        solar_month_start: SolarMonthStart => Rule, Advanced,
         /// How much the Earth's shadow is enlarged for a lunar eclipse.
-        eclipse_shadow: EclipseShadow => Rule,
+        eclipse_shadow: EclipseShadow => Rule, Advanced,
         /// The horizon an eclipsed body is seen above. The eye sees the
         /// upper limb, lifted by refraction, which is *Dharmasindhu*'s test
         /// for an eclipse that counts and the rising Nepal's committee
         /// times a vedha from (`03-design/eclipses.md` §5).
-        eclipse_horizon: SunriseConvention => Rule,
+        eclipse_horizon: SunriseConvention => Rule, Advanced,
         /// How far before an eclipse its vedha opens (crux C192).
-        eclipse_vedha: EclipseVedha => Rule,
+        eclipse_vedha: EclipseVedha => Rule, Advanced,
     }
 );
 
@@ -1313,17 +1317,17 @@ group!(
     TimePatch,
     time {
         /// A civil time in a DST gap.
-        dst_gap: DstGap => Time,
+        dst_gap: DstGap => Time, Advanced,
         /// A civil time in a DST overlap.
-        dst_overlap: DstOverlap => Time,
+        dst_overlap: DstOverlap => Time, Advanced,
         /// A birth without a time.
-        unknown_time: UnknownTime => Time,
+        unknown_time: UnknownTime => Time, Advanced,
         /// Which Delta T.
-        delta_t: DeltaT => Sky,
+        delta_t: DeltaT => Sky, Expert,
         /// UT1 less UTC: none, the IERS's, or a given value.
-        dut1: Dut1 => Time,
+        dut1: Dut1 => Time, Expert,
         /// Which sidereal time turns the Earth.
-        sidereal_time: SiderealTime => Sky,
+        sidereal_time: SiderealTime => Sky, Expert,
     }
 );
 
@@ -1331,62 +1335,62 @@ group!(
     /// Dasha computation.
     Dasha, DashaPatch, dasha {
         /// How the first period is balanced.
-        balance: Balance => Rule,
+        balance: Balance => Rule, Advanced,
         /// The year length per system.
-        year_length: BTreeMap<DashaSystem, YearLength> => Rule,
+        year_length: BTreeMap<DashaSystem, YearLength> => Rule, Basic,
         /// The default depth per system.
-        depth: BTreeMap<DashaSystem, Depth> => Rule,
+        depth: BTreeMap<DashaSystem, Depth> => Rule, Advanced,
         /// A seed outside a conditional cycle.
         /// lint: knob-has-a-reader — `teistro_dasha::Rules::of`, which is handed the `dasha` group and reads it as `settings.seed_overflow`.
-        seed_overflow: SeedOverflow => Rule,
+        seed_overflow: SeedOverflow => Rule, Advanced,
         /// How Ashtottari's lords share the nakshatras (crux C5).
         /// lint: knob-has-a-reader — `teistro_dasha::Rules::of`, which is handed the `dasha` group and reads it as `settings.ashtottari_grouping`.
-        ashtottari_grouping: AshtottariGrouping => Rule,
+        ashtottari_grouping: AshtottariGrouping => Rule, Advanced,
         /// How the birth period is divided among its sub-periods (crux C48).
         /// lint: knob-has-a-reader — `teistro_dasha::Rules::of`, which is handed the `dasha` group and reads it as `settings.birth_period`.
-        birth_period: BirthPeriod => Rule,
+        birth_period: BirthPeriod => Rule, Advanced,
         /// What a dasha answers past the end of its cycle (crux C48).
-        after_cycle: AfterCycle => Rule,
+        after_cycle: AfterCycle => Rule, Advanced,
         /// Which pada table a nakshatra takes in the Kalachakra dasha (crux C54).
-        kalachakra_membership: KalachakraMembership => Rule,
+        kalachakra_membership: KalachakraMembership => Rule, Advanced,
         /// How the Kalachakra balance at birth is taken (crux C55).
-        kalachakra_balance: KalachakraBalance => Rule,
+        kalachakra_balance: KalachakraBalance => Rule, Advanced,
         /// What follows the ninth Kalachakra mahadasha (crux C56).
-        kalachakra_after_ninth: KalachakraAfterNinth => Rule,
+        kalachakra_after_ninth: KalachakraAfterNinth => Rule, Advanced,
         /// Which friendly signs make a dasha favourable (crux C79).
-        shanta_sign: ShantaSign => Rule,
+        shanta_sign: ShantaSign => Rule, Advanced,
         /// How a rashi dasha finds the stronger lord of a dual-lorded sign
         /// (crux C51).
-        dual_lord: DualLord => Rule,
+        dual_lord: DualLord => Rule, Advanced,
         /// Where the rashi dashas that start from a stronger sign begin (crux
         /// C53).
-        rashi_start: RashiStart => Rule,
+        rashi_start: RashiStart => Rule, Advanced,
         /// Where releasing from Daimon begins when Daimon shares Fortune's
         /// sign (crux C223).
-        releasing_shared_sign: ReleasingSharedSign => Rule,
+        releasing_shared_sign: ReleasingSharedSign => Rule, Advanced,
         /// Where the nodes take their years in a night birth's firdaria
         /// (crux C225).
-        firdaria_nodes: FirdariaNodes => Rule,
+        firdaria_nodes: FirdariaNodes => Rule, Advanced,
         /// How the decennials divide a period below the second level (crux
         /// C228).
-        decennial_division: DecennialDivision => Rule,
+        decennial_division: DecennialDivision => Rule, Advanced,
         /// How the Karaka dasha divides a period among its sub-periods
         /// (crux C737).
-        karaka_division: GrahaDivision => Rule,
+        karaka_division: GrahaDivision => Rule, Advanced,
         /// What makes a graha the strongest where a dasha begins from the
         /// strongest and names no measure (crux C735).
-        strongest_graha: StrongestGraha => Rule,
+        strongest_graha: StrongestGraha => Rule, Advanced,
         /// Which of several bodies in one place takes the share in an
         /// ayurdaya dasha's antardashas (crux C741).
-        ayurdaya_place: AntardashaPlace => Rule,
+        ayurdaya_place: AntardashaPlace => Rule, Advanced,
         /// How the Naisargika dasha divides a period among its sub-periods
         /// (crux C743).
-        naisargika_division: NaisargikaDivision => Rule,
+        naisargika_division: NaisargikaDivision => Rule, Advanced,
         /// Which span's years an ayurdaya dasha runs (crux C742).
-        ayurdaya_span: AyurdayaSpan => Rule,
+        ayurdaya_span: AyurdayaSpan => Rule, Advanced,
         /// Whose readings of the reductions give the ayurdaya dashas'
         /// years (crux C742).
-        ayurdaya_readings: AyurdayaReadings => Rule,
+        ayurdaya_readings: AyurdayaReadings => Rule, Advanced,
     }
 );
 
@@ -1397,20 +1401,20 @@ group!(
     jaimini {
         /// Seven or eight chara karakas: which ranks the Atmakaraka the
         /// karakamsha is read from.
-        chara_karakas: CharaKarakas => Rule,
+        chara_karakas: CharaKarakas => Rule, Basic,
         /// Which karaka each rank carries when eight are counted (crux
         /// C101): the ranking is the sky's, the names are this.
-        eight_karaka_order: EightKarakaOrder => Rule,
+        eight_karaka_order: EightKarakaOrder => Rule, Advanced,
         /// The nodes' co-lordship of Scorpio and Aquarius: which lords of
         /// the 6th, 8th and 12th the Brahma graha is chosen among (C126).
-        node_co_lordship: NodeCoLordship => Rule,
+        node_co_lordship: NodeCoLordship => Rule, Advanced,
         /// Which rule finds the Brahma graha (crux C128).
-        brahma: BrahmaRule => Rule,
+        brahma: BrahmaRule => Rule, Advanced,
         /// Whether a graha's arudha moves as a bhava's does (crux C132).
-        graha_arudha_exception: GrahaArudhaException => Rule,
+        graha_arudha_exception: GrahaArudhaException => Rule, Advanced,
         /// Which karaka each rank carries when seven are counted (crux
         /// C2061): the ranking is the sky's, the names are this.
-        seven_karaka_order: SevenKarakaOrder => Rule,
+        seven_karaka_order: SevenKarakaOrder => Rule, Advanced,
     }
 );
 
@@ -1421,14 +1425,14 @@ group!(
     GocharPatch,
     gochar {
         /// The nodes' vedha (crux C136).
-        node_vedha: NodeVedha => Rule,
+        node_vedha: NodeVedha => Rule, Advanced,
         /// Whether the nodes obstruct another graha's transit (crux C137).
-        node_obstruction: NodeObstruction => Rule,
+        node_obstruction: NodeObstruction => Rule, Advanced,
         /// How many bindus in a graha's own Ashtakavarga make its transit
         /// good (crux C141; `03-design/gochar-ashtakavarga.md`).
-        ashtakavarga_good_from: AshtakavargaGoodFrom => Rule,
+        ashtakavarga_good_from: AshtakavargaGoodFrom => Rule, Advanced,
         /// Where a transit is seen from (crux C778).
-        transit_centre: TransitCentre => Sky,
+        transit_centre: TransitCentre => Sky, Advanced,
     }
 );
 
@@ -1440,7 +1444,7 @@ group!(
         /// The three descending thresholds a baseline score's overall is
         /// banded by: Tithipatra's 75, 50 and 30 (SR-124), since no text
         /// bands a score (`03-design/rashifal.md`, "The score band").
-        score_bands: ScoreBands => Rule,
+        score_bands: ScoreBands => Rule, Basic,
     }
 );
 
@@ -1450,13 +1454,13 @@ group!(
     KpPatch,
     kp {
         /// How many ruling planets are counted (crux C150).
-        ruling_count: RulingCount => Rule,
+        ruling_count: RulingCount => Rule, Advanced,
         /// The day the ruling day lord belongs to (crux C151).
-        day_lord_day: DayLordDay => Rule,
+        day_lord_day: DayLordDay => Rule, Advanced,
         /// When a node joins the ruling planets as an agent (crux C152).
-        node_rulers: NodeRulers => Rule,
+        node_rulers: NodeRulers => Rule, Advanced,
         /// Which ruling planets a retrograde planet rejects (crux C153).
-        retrograde_rejection: RetrogradeRejection => Rule,
+        retrograde_rejection: RetrogradeRejection => Rule, Advanced,
     }
 );
 
@@ -1466,9 +1470,9 @@ group!(
     AspectPatch,
     aspect {
         /// The nodes' aspects.
-        node_aspects: NodeAspects => Rule,
+        node_aspects: NodeAspects => Rule, Advanced,
         /// The sphuta drishti table's key.
-        drishti_table: String => Rule,
+        drishti_table: String => Rule, Advanced,
     }
 );
 
@@ -1478,17 +1482,17 @@ group!(
     StatePatch,
     state {
         /// The combustion orb table's key.
-        combustion_orbs: String => Rule,
+        combustion_orbs: String => Rule, Advanced,
         /// Which count of the ghatis of birth the Sayanadi avasthas add (crux C78).
-        sayanadi_ghatis: SayanadiGhatis => Rule,
+        sayanadi_ghatis: SayanadiGhatis => Rule, Advanced,
         /// The numbers Rahu and Ketu multiply by in the Sayanadi avasthas (crux C78).
-        sayanadi_nodes: SayanadiNodes => Rule,
+        sayanadi_nodes: SayanadiNodes => Rule, Advanced,
         /// Which degrees of a sign are pushkara bhagas (crux C767).
-        pushkara_bhaga: PushkaraBhaga => Rule,
+        pushkara_bhaga: PushkaraBhaga => Rule, Advanced,
         /// Where Saturn's marana karaka sthana is (crux C768).
-        marana_saturn: MaranaSaturn => Rule,
+        marana_saturn: MaranaSaturn => Rule, Advanced,
         /// Where Venus's marana karaka sthana is (crux C768).
-        marana_venus: MaranaVenus => Rule,
+        marana_venus: MaranaVenus => Rule, Advanced,
     }
 );
 
@@ -1498,59 +1502,59 @@ group!(
     StrengthPatch,
     strength {
         /// Which components the Shadbala counts: the six of BPHS ch. 27.
-        bala_scheme: BalaScheme => Rule,
+        bala_scheme: BalaScheme => Rule, Advanced,
         /// How the Ashtakavarga's Ekadhipatya reduction treats a co-ruled sign
         /// beside an occupied one (crux C60).
-        ekadhipatya: Ekadhipatya => Rule,
+        ekadhipatya: Ekadhipatya => Rule, Expert,
         /// Where the Ashtakavarga's reductions and pindas are made (crux C59).
-        shodhana: Shodhana => Rule,
+        shodhana: Shodhana => Rule, Expert,
         /// Where Jupiter gives the Moon a bindu in the Ashtakavarga (crux
         /// C144; `03-design/gochar-ashtakavarga.md`).
-        moon_bindu_from_jupiter: MoonBinduFromJupiter => Rule,
+        moon_bindu_from_jupiter: MoonBinduFromJupiter => Rule, Expert,
         /// How the Vimshopaka scores a graha in a varga (crux C63).
-        vimshopaka: Vimshopaka => Rule,
+        vimshopaka: Vimshopaka => Rule, Expert,
         /// How the Shadbala's Saptavargaja scores a varga (crux C64).
-        saptavargaja: Saptavargaja => Rule,
+        saptavargaja: Saptavargaja => Rule, Expert,
         /// How the Shadbala's Nathonnatha measures the hour (crux C65).
-        nathonnatha: Nathonnatha => Rule,
+        nathonnatha: Nathonnatha => Rule, Expert,
         /// Which night a birth before sunrise is measured in (crux C65).
-        pre_dawn_night: PreDawnNight => Rule,
+        pre_dawn_night: PreDawnNight => Rule, Expert,
         /// Where the Sun's Ayana bala is counted (crux C66).
-        sun_ayana: SunAyana => Rule,
+        sun_ayana: SunAyana => Rule, Expert,
         /// Whether the Moon's Paksha bala is doubled (crux C66).
-        moon_paksha: MoonPaksha => Rule,
+        moon_paksha: MoonPaksha => Rule, Expert,
         /// The Sun's and the Moon's Cheshta balas (crux C66).
-        luminary_cheshta: LuminaryCheshta => Rule,
+        luminary_cheshta: LuminaryCheshta => Rule, Expert,
         /// The declination the Ayana bala reads (crux C66).
-        kranti: Kranti => Rule,
+        kranti: Kranti => Rule, Expert,
         /// Whose weekdays the Abda and Masa lords are (crux C67).
-        kaala_lords: KaalaLords => Rule,
+        kaala_lords: KaalaLords => Rule, Expert,
         /// The kendras the Dig bala measures from (crux C68).
-        dig: DigKendras => Rule,
+        dig: DigKendras => Rule, Expert,
         /// How the Drik bala weighs the drishtis received (crux C69).
-        drik: Drik => Rule,
+        drik: Drik => Rule, Expert,
         /// The natural strengths (crux C71).
-        naisargika: Naisargika => Rule,
+        naisargika: Naisargika => Rule, Expert,
         /// The rupas a graha's Shadbala must reach (crux C71).
-        required_rupas: RequiredRupas => Rule,
+        required_rupas: RequiredRupas => Rule, Expert,
         /// Which decanate gives each gender its Drekkana bala (crux C72).
-        drekkana: Drekkana => Rule,
+        drekkana: Drekkana => Rule, Expert,
         /// Which grahas are benefics for Paksha and Drik (crux C69).
-        benefics: Benefics => Rule,
+        benefics: Benefics => Rule, Expert,
         /// The mean elements the Cheshta bala reads (crux C70).
-        cheshta: Cheshta => Rule,
+        cheshta: Cheshta => Rule, Expert,
         /// Whether grahas at war gain and lose the Yuddha bala (crux C70).
-        yuddha: Yuddha => Rule,
+        yuddha: Yuddha => Rule, Expert,
         /// How the Ishta and Kashta phalas are read (crux C76).
-        ishta_kashta: IshtaKashta => Rule,
+        ishta_kashta: IshtaKashta => Rule, Expert,
         /// Which division's bhavas the Bhava bala measures (crux C73).
-        bhava_division: BhavaBalaDivision => Rule,
+        bhava_division: BhavaBalaDivision => Rule, Expert,
         /// How the Bhava bala's Dig bala reads a bhava's sign class (crux C73).
-        bhava_dig: BhavaDig => Rule,
+        bhava_dig: BhavaDig => Rule, Expert,
         /// How the Bhava bala weighs the drishtis a bhava receives (crux C74).
-        bhava_drishti: BhavaDrishti => Rule,
+        bhava_drishti: BhavaDrishti => Rule, Expert,
         /// Whether the Bhava bala adds the special rules (crux C75).
-        bhava_special_rules: BhavaSpecialRules => Rule,
+        bhava_special_rules: BhavaSpecialRules => Rule, Expert,
     }
 );
 
@@ -1560,13 +1564,13 @@ group!(
     VargasPatch,
     vargas {
         /// The convention for an unattested D-N.
-        unattested_dn: UnattestedDn => Rule,
+        unattested_dn: UnattestedDn => Rule, Advanced,
         /// The scheme each catalogued chart is computed by, where it is not
         /// `PARASHARA`: a named scheme of the texts or a consumer's own rows
         /// (`03-design/varga-schemes.md`). A chart left out is BPHS ch. 6's.
         /// Every reader of a chart under these settings asks
         /// `teistro_vargas::Scheme::chosen`.
-        schemes: BTreeMap<Varga, VargaChoice> => Rule,
+        schemes: BTreeMap<Varga, VargaChoice> => Rule, Advanced,
     }
 );
 
@@ -1578,15 +1582,15 @@ group!(
         /// Read by `ts_chart_found`, which is what the deferral this knob
         /// carried was waiting for: "a binding builds a chart from a
         /// settings document alone".
-        civil_calendar: Calendar => Rule,
+        civil_calendar: Calendar => Rule, Basic,
         /// The lunar month system.
-        lunar_month: LunarMonth => Rule,
+        lunar_month: LunarMonth => Rule, Basic,
         /// How the sixty-year cycle names a lunar year.
-        samvatsara: SamvatsaraCount => Rule,
+        samvatsara: SamvatsaraCount => Rule, Advanced,
         /// The era numbers a date carries.
         /// lint: knob-has-a-reader — as `civil_calendar` above — `crates/calendar` renders the eras a
         /// caller asks for rather than the ones the settings name.
-        eras: BTreeSet<Era> => Rule,
+        eras: BTreeSet<Era> => Rule, Basic,
         /// How near a sankranti, in minutes of the Sun's motion, one of a
         /// lunar month's two new moons may fall before the month is
         /// called `marginal`: near enough that a reckoning with another
@@ -1597,7 +1601,7 @@ group!(
         /// no month marginal. [`DEFAULT_MARGINAL_MONTH_MINUTES`] covers
         /// every month Nepal's committee and a drik almanac decided
         /// differently in AD 1900–2100, the widest by 6.3 hours.
-        marginal_month_minutes: u32 => Rule,
+        marginal_month_minutes: u32 => Rule, Advanced,
         /// Where the Kirat Yele Sambat's year 1 stands, the year a
         /// Bikram Sambat date carries in `era.KIRAT_YELE`: `KIRATI`, the
         /// count printed today (5086 from Magh 1, 2082 BS; *Kantipur*,
@@ -1605,19 +1609,19 @@ group!(
         /// `YALAMBAR`, J. C. Regmi's count from Yalambar's accession
         /// (*Kirat Yele Samvat Abhilekh*, 2010), 1281 years fewer
         /// (`calendars/bikram-sambat.md` §Kirat Yele Sambat).
-        kirat_yele: KiratYeleEpoch => Rule,
+        kirat_yele: KiratYeleEpoch => Rule, Advanced,
         /// The test a sighted Hijri month's crescent is judged by
         /// (`calendar.HIJRI_SIGHTED`, `03-design/hijri-sighted.md` §2):
         /// Odeh's zones over the topocentric arc of vision and crescent
         /// width (*Experimental Astronomy* 18, 2004, eq. 2, p. 61), or
         /// Yallop's q-test (NAO Technical Note 69, 1997, eq. 6.1, p. 11).
-        hijri_criterion: CrescentCriterion => Rule,
+        hijri_criterion: CrescentCriterion => Rule, Advanced,
         /// The weakest zone of `hijri_criterion` a crescent counts as
         /// seen in. The default, zone A, is Odeh's "visible by naked
         /// eyes": at Kathmandu it gives all twelve of Nepal's Eids of
         /// AH 1440 to 1447 measured, and 339 of the 386 moon-sighted days
         /// India's lists print (`03-design/hijri-sighted-measured.md`).
-        hijri_zone: CrescentZone => Rule,
+        hijri_zone: CrescentZone => Rule, Advanced,
     }
 );
 
@@ -1635,7 +1639,7 @@ group!(
         /// so it only ever drops a reading: of *Dharmasindhu*'s three Ekadashi
         /// observers, and of a Smarta pack's Janmashtami, Rama Navami or
         /// Nrisimha jayanti beside the `GAUDIYA` pack's. No day moves.
-        observer: FestivalObserver => Rule,
+        observer: FestivalObserver => Rule, Basic,
     }
 );
 
@@ -1645,11 +1649,11 @@ group!(
     ProviderPatch,
     provider {
         /// The override policy (ADR-0013).
-        overrides: OverridePolicy => Sky,
+        overrides: OverridePolicy => Sky, Expert,
         /// The built-in ephemeris tier.
         /// lint: knob-has-a-reader — Phase 3's built-in ephemeris, which is what has tiers to choose
         /// between; a provider a caller supplies declares its own.
-        tier: Tier => Sky,
+        tier: Tier => Sky, Expert,
         /// How many ephemeris cells a context remembers, so that a batch
         /// asks for each of them once.
         ///
@@ -1665,7 +1669,7 @@ group!(
         /// answered the same again.
         /// [`DEFAULT_CACHE_CELLS`] is what a fifty-day almanac range
         /// needs, measured (`03-design/batch-and-parallelism-measured.md`).
-        cache_cells: u32 => Form,
+        cache_cells: u32 => Form, Expert,
     }
 );
 
@@ -1675,7 +1679,7 @@ group!(
     OutputPatch,
     output {
         /// The rounding contract.
-        precision: Precision => Form,
+        precision: Precision => Form, Basic,
     }
 );
 
@@ -1764,26 +1768,126 @@ impl Settings {
 /// Every group of the document with its knobs and what each moves, in
 /// document order: the one list [`Settings::knobs`] and
 /// [`Settings::knob_paths`] read.
-const fn groups() -> [(&'static str, &'static [&'static str], &'static [Moves]); 18] {
+/// One group of the settings document as [`groups`] lists it: its name and,
+/// in document order, its knobs and what each moves and where it shows.
+#[derive(Clone, Copy)]
+struct Group {
+    name: &'static str,
+    knobs: &'static [&'static str],
+    moves: &'static [Moves],
+    tiers: &'static [Tier],
+}
+
+const fn groups() -> [Group; 18] {
     [
-        ("frame", Frame::KNOBS, Frame::MOVES),
-        ("houses", Houses::KNOBS, Houses::MOVES),
-        ("day", Day::KNOBS, Day::MOVES),
-        ("panchanga", Panchanga::KNOBS, Panchanga::MOVES),
-        ("time", Time::KNOBS, Time::MOVES),
-        ("dasha", Dasha::KNOBS, Dasha::MOVES),
-        ("jaimini", Jaimini::KNOBS, Jaimini::MOVES),
-        ("gochar", Gochar::KNOBS, Gochar::MOVES),
-        ("rashifal", Rashifal::KNOBS, Rashifal::MOVES),
-        ("kp", Kp::KNOBS, Kp::MOVES),
-        ("aspect", Aspect::KNOBS, Aspect::MOVES),
-        ("state", State::KNOBS, State::MOVES),
-        ("strength", Strength::KNOBS, Strength::MOVES),
-        ("vargas", Vargas::KNOBS, Vargas::MOVES),
-        ("calendars", Calendars::KNOBS, Calendars::MOVES),
-        ("festivals", Festivals::KNOBS, Festivals::MOVES),
-        ("provider", Provider::KNOBS, Provider::MOVES),
-        ("output", Output::KNOBS, Output::MOVES),
+        Group {
+            name: "frame",
+            knobs: Frame::KNOBS,
+            moves: Frame::MOVES,
+            tiers: Frame::TIERS,
+        },
+        Group {
+            name: "houses",
+            knobs: Houses::KNOBS,
+            moves: Houses::MOVES,
+            tiers: Houses::TIERS,
+        },
+        Group {
+            name: "day",
+            knobs: Day::KNOBS,
+            moves: Day::MOVES,
+            tiers: Day::TIERS,
+        },
+        Group {
+            name: "panchanga",
+            knobs: Panchanga::KNOBS,
+            moves: Panchanga::MOVES,
+            tiers: Panchanga::TIERS,
+        },
+        Group {
+            name: "time",
+            knobs: Time::KNOBS,
+            moves: Time::MOVES,
+            tiers: Time::TIERS,
+        },
+        Group {
+            name: "dasha",
+            knobs: Dasha::KNOBS,
+            moves: Dasha::MOVES,
+            tiers: Dasha::TIERS,
+        },
+        Group {
+            name: "jaimini",
+            knobs: Jaimini::KNOBS,
+            moves: Jaimini::MOVES,
+            tiers: Jaimini::TIERS,
+        },
+        Group {
+            name: "gochar",
+            knobs: Gochar::KNOBS,
+            moves: Gochar::MOVES,
+            tiers: Gochar::TIERS,
+        },
+        Group {
+            name: "rashifal",
+            knobs: Rashifal::KNOBS,
+            moves: Rashifal::MOVES,
+            tiers: Rashifal::TIERS,
+        },
+        Group {
+            name: "kp",
+            knobs: Kp::KNOBS,
+            moves: Kp::MOVES,
+            tiers: Kp::TIERS,
+        },
+        Group {
+            name: "aspect",
+            knobs: Aspect::KNOBS,
+            moves: Aspect::MOVES,
+            tiers: Aspect::TIERS,
+        },
+        Group {
+            name: "state",
+            knobs: State::KNOBS,
+            moves: State::MOVES,
+            tiers: State::TIERS,
+        },
+        Group {
+            name: "strength",
+            knobs: Strength::KNOBS,
+            moves: Strength::MOVES,
+            tiers: Strength::TIERS,
+        },
+        Group {
+            name: "vargas",
+            knobs: Vargas::KNOBS,
+            moves: Vargas::MOVES,
+            tiers: Vargas::TIERS,
+        },
+        Group {
+            name: "calendars",
+            knobs: Calendars::KNOBS,
+            moves: Calendars::MOVES,
+            tiers: Calendars::TIERS,
+        },
+        Group {
+            name: "festivals",
+            knobs: Festivals::KNOBS,
+            moves: Festivals::MOVES,
+            tiers: Festivals::TIERS,
+        },
+        Group {
+            name: "provider",
+            knobs: Provider::KNOBS,
+            moves: Provider::MOVES,
+            tiers: Provider::TIERS,
+        },
+        Group {
+            name: "output",
+            knobs: Output::KNOBS,
+            moves: Output::MOVES,
+            tiers: Output::TIERS,
+        },
     ]
 }
 
