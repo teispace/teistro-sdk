@@ -173,6 +173,38 @@ pub struct ProfileDocument {
     pub hash: Hash,
 }
 
+/// What checking one consumer profile answers: the document as it will
+/// be stamped, its canonical text, and the settings it resolves to.
+///
+/// ```
+/// use teistro_core::settings::ConsumerProfiles;
+///
+/// let checked = ConsumerProfiles::default().check(
+///     r#"{"schema": 1, "id": "house", "version": 2, "extends": "nepali-drik", "mark": "VERIFIED"}"#,
+/// )?;
+/// assert_eq!((checked.id.as_str(), checked.version), ("house", 2));
+/// assert!(checked.canonical.starts_with('{'));
+/// # Ok::<(), teistro_core::Error>(())
+/// ```
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct ProfileChecked {
+    /// The document's id.
+    pub id: ProfileId,
+    /// Its version.
+    pub version: u32,
+    /// The SHA-256 of its canonical JSON, what an answer under it is
+    /// stamped with.
+    pub hash: Hash,
+    /// Its canonical JSON.
+    pub canonical: String,
+    /// The hash of the settings it resolves to, with no patch.
+    pub settings_hash: Hash,
+    /// The coherence rules' warnings on those settings.
+    pub warnings: Vec<String>,
+}
+
 /// The knobs a resolved value's consumer profiles lock, each with the
 /// profile that locked it first.
 ///
@@ -367,6 +399,68 @@ impl ConsumerProfiles {
                 .map_err(|e| e.under(&format!("profiles[{i}]")))?;
         }
         Ok(profiles)
+    }
+
+    /// **One document checked** over these profiles, which it may
+    /// extend: read and held to the rules a context's profiles are. A
+    /// document with the id of one of these replaces it, so a new version
+    /// is checked against the rest.
+    ///
+    /// ```
+    /// use teistro_core::settings::ConsumerProfiles;
+    ///
+    /// let ours = ConsumerProfiles::from_json(
+    ///     r#"[{"schema": 1, "id": "house", "version": 1, "extends": "nepali-drik", "mark": "VERIFIED", "locks": ["frame"]}]"#,
+    /// )?;
+    /// let daily = r#"{"schema": 1, "id": "house.daily", "version": 2, "extends": "house", "mark": "VERIFIED"}"#;
+    /// assert_eq!(ours.check(daily)?.version, 2);
+    /// // One that moves a lock under it is refused by its own field.
+    /// let moved = r#"{"schema": 1, "id": "house.daily", "version": 3, "extends": "house", "mark": "VERIFIED",
+    ///     "patch": {"frame": {"node": "TRUE"}}}"#;
+    /// assert_eq!(ours.check(moved).unwrap_err().field(), Some("profile.patch.frame.node"));
+    /// # Ok::<(), teistro_core::Error>(())
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// `INVALID_ARG` under `profile`: the document's own refusals, a
+    /// base none of these is, a cycle, a chain too deep, a value the
+    /// coherence rules refuse or a lock moved.
+    pub fn check(&self, json: &str) -> Result<ProfileChecked, Error> {
+        let profile = ConsumerProfile::from_json(json)?;
+        let mut all: Vec<ConsumerProfile> = self
+            .iter()
+            .filter(|other| other.id != profile.id)
+            .cloned()
+            .collect();
+        // The document last, and named as itself.
+        let at = format!("profiles[{}]", all.len());
+        all.push(profile.clone());
+        let profiles = ConsumerProfiles::new(all).map_err(|e| {
+            let renamed = e
+                .field()
+                .and_then(|field| field.strip_prefix(at.as_str()))
+                .map(|rest| format!("profile{rest}"));
+            match renamed {
+                Some(field) => e.with_field(field),
+                None => e,
+            }
+        })?;
+        let resolved = profiles
+            .laid(profile.id.as_str(), &SettingsPatch::default())
+            .map_err(|e| e.under("profile"))?;
+        Ok(ProfileChecked {
+            id: profile.id.clone(),
+            version: profile.version,
+            hash: profile.hash(),
+            canonical: profile.canonical_json(),
+            settings_hash: resolved.settings.hash(),
+            warnings: resolved
+                .warnings
+                .iter()
+                .map(|w| w.message.clone())
+                .collect(),
+        })
     }
 
     /// The profiles read from a JSON array of documents.

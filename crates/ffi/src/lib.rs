@@ -119,12 +119,16 @@ use teistro_core::Status;
 /// `maha_punya_kala` column (SR-160), so a reader built for 3 reads every
 /// later day's rows from the wrong place.
 ///
+/// 5: `ts_context_options` gains `profiles_json`, the consumer's own
+/// profiles (SR-109), so the record a caller built for 4 is the wrong
+/// size.
+///
 /// `api: constant`
 ///
 /// ```
-/// assert_eq!(teistro_ffi::TS_ABI_VERSION, 4);
+/// assert_eq!(teistro_ffi::TS_ABI_VERSION, 5);
 /// ```
-pub const TS_ABI_VERSION: u32 = 4;
+pub const TS_ABI_VERSION: u32 = 5;
 
 /// The SDK version this crate was built as, the one `ts_sdk_version`
 /// returns and the description records.

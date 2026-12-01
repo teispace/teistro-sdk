@@ -177,7 +177,7 @@ fn a_varga_scheme_the_settings_choose_places_the_chart() {
 
 #[test]
 fn a_context_with_every_default_reports_its_settings() {
-    assert_eq!(ts_abi_version(), 4);
+    assert_eq!(ts_abi_version(), 5);
     let ctx = Ctx::defaults();
     let mut profile = TsStr {
         data: ptr::null(),
@@ -225,6 +225,7 @@ fn a_refused_construction_owns_its_record_and_frees_it_once() {
         locale: ptr::null(),
         layouts_json: ptr::null(),
         dashas_json: ptr::null(),
+        profiles_json: ptr::null(),
         ephemeris: 0,
     };
     let new = |out: *mut *mut TsContext, error: *mut TsError| {
@@ -351,6 +352,7 @@ fn a_context_refuses_what_it_cannot_build_and_says_why() {
         locale: ptr::null(),
         layouts_json: ptr::null(),
         dashas_json: ptr::null(),
+        profiles_json: ptr::null(),
         ephemeris: TsEphemeris::None as u8,
     };
     let mut handle = ptr::null_mut();

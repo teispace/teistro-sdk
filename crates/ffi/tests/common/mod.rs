@@ -153,6 +153,7 @@ impl Ctx {
             locale: locale.as_ref().map_or(ptr::null(), |p| p.as_ptr()),
             layouts_json: layouts.as_ref().map_or(ptr::null(), |p| p.as_ptr()),
             dashas_json: dashas.as_ref().map_or(ptr::null(), |p| p.as_ptr()),
+            profiles_json: ptr::null(),
             ephemeris: ephemeris as u8,
         };
         let mut handle = ptr::null_mut();
