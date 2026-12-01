@@ -58,6 +58,17 @@ the previous release, not by nobody having looked.
   `nut00b` stays the exact ERFA port. The panchanga scenario runs on half
   the instructions under callgrind (29.8 M to 14.7 M). **Numbers:** every
   apparent and true-basis value moves by under 0.01 mas; no settings hash moves.
+- **Fitted planets for a search (SR-120).** The port's request gains
+  `sweep`: the caller will ask again at nearby instants, and a provider
+  may answer from a fit it reuses. The C request takes it from its
+  reserved bytes, so `PositionRequestC` keeps its size and offsets. The
+  built-in answers a sweep's Mercury to Neptune from Chebyshev fits of
+  their VSOP87A sums, on segments of 4 to 16 days measured at every tier
+  (`03-design/planet-fits.md`). A search sets it; a chart, a single
+  position and a grid do not, and still sum each planet once.
+  **Numbers:** a search's planets move by under 4e-6 arcseconds (the
+  instant's own resolution) and their rates by under 2e-8 degrees a day;
+  a chart's do not move. No settings hash moves.
 - **A muhurta search asks for its sky in one call (SR-120).**
   `Longitudes::longitudes_and_speeds_at` gives many bodies at one
   instant. The provider-backed source answers it in one request, so the
