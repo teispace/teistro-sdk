@@ -1,0 +1,136 @@
+{
+  "os": "macos",
+  "arch": "aarch64",
+  "commit": "v1.0.0-rc.14-22-g95dd78ffe",
+  "node": "v26.13.1",
+  "figures": [
+    {
+      "side": "node",
+      "request": "open",
+      "runs": 21,
+      "median_ms": 0.021,
+      "min_ms": 0.015,
+      "max_ms": 0.046
+    },
+    {
+      "side": "wasm",
+      "request": "open",
+      "runs": 21,
+      "median_ms": 0.043,
+      "min_ms": 0.034,
+      "max_ms": 0.106
+    },
+    {
+      "side": "node",
+      "request": "day",
+      "runs": 21,
+      "median_ms": 1.281,
+      "min_ms": 1.259,
+      "max_ms": 1.334
+    },
+    {
+      "side": "wasm",
+      "request": "day",
+      "runs": 21,
+      "median_ms": 3.053,
+      "min_ms": 2.846,
+      "max_ms": 3.831
+    },
+    {
+      "side": "node",
+      "request": "month",
+      "runs": 21,
+      "median_ms": 16.581,
+      "min_ms": 16.366,
+      "max_ms": 18.219
+    },
+    {
+      "side": "wasm",
+      "request": "month",
+      "runs": 21,
+      "median_ms": 37.68,
+      "min_ms": 36.259,
+      "max_ms": 38.477
+    },
+    {
+      "side": "node",
+      "request": "year",
+      "runs": 15,
+      "median_ms": 268.762,
+      "min_ms": 263.853,
+      "max_ms": 271.258
+    },
+    {
+      "side": "wasm",
+      "request": "year",
+      "runs": 9,
+      "median_ms": 446.893,
+      "min_ms": 441.358,
+      "max_ms": 456.947
+    },
+    {
+      "side": "node",
+      "request": "festivals",
+      "runs": 21,
+      "median_ms": 128.578,
+      "min_ms": 124.595,
+      "max_ms": 197.86
+    },
+    {
+      "side": "wasm",
+      "request": "festivals",
+      "runs": 19,
+      "median_ms": 205.879,
+      "min_ms": 203.079,
+      "max_ms": 381.511
+    },
+    {
+      "side": "node",
+      "request": "changes",
+      "runs": 21,
+      "median_ms": 111.882,
+      "min_ms": 109.851,
+      "max_ms": 131.458
+    },
+    {
+      "side": "wasm",
+      "request": "changes",
+      "runs": 21,
+      "median_ms": 173.975,
+      "min_ms": 170.632,
+      "max_ms": 210.737
+    },
+    {
+      "side": "node",
+      "request": "muhurta",
+      "runs": 14,
+      "median_ms": 290.642,
+      "min_ms": 285.089,
+      "max_ms": 296.841
+    },
+    {
+      "side": "wasm",
+      "request": "muhurta",
+      "runs": 15,
+      "median_ms": 269.688,
+      "min_ms": 265.539,
+      "max_ms": 274.873
+    },
+    {
+      "side": "node",
+      "request": "chart",
+      "runs": 21,
+      "median_ms": 1.421,
+      "min_ms": 1.293,
+      "max_ms": 1.685
+    },
+    {
+      "side": "wasm",
+      "request": "chart",
+      "runs": 21,
+      "median_ms": 2.265,
+      "min_ms": 2.002,
+      "max_ms": 2.801
+    }
+  ]
+}
