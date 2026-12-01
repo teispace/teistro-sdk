@@ -102,6 +102,49 @@ pub enum KnobTier {
     Expert,
 }
 
+/// What values a knob takes, as `settings.describe` lists them (SR-117).
+///
+/// ```
+/// use teistro_core::settings::{Frame, KnobShape};
+///
+/// // The zodiac is one of two keys.
+/// assert_eq!(Frame::SHAPES[0], KnobShape::Closed { keys: &["TROPICAL", "SIDEREAL"] });
+/// ```
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum KnobShape {
+    /// One of a closed set of keys.
+    Closed {
+        /// The keys, in declaration order.
+        keys: &'static [&'static str],
+    },
+    /// One member of a catalogue kind.
+    Catalogue {
+        /// The kind.
+        kind: crate::catalogue::Kind,
+    },
+    /// A set of members of a catalogue kind.
+    Set {
+        /// The kind.
+        kind: crate::catalogue::Kind,
+    },
+    /// A map from keys to values, as the patch schema gives it.
+    Map,
+    /// A value with fields, as the patch schema gives it.
+    Structured,
+    /// A number.
+    Number,
+    /// A free text.
+    Text,
+}
+
+/// The shape of a knob's values, implemented by every type a knob holds:
+/// what [`KnobShape`] each knob of a group has, read from its type, so no
+/// knob can be left out.
+pub trait KnobValue {
+    /// The shape.
+    const SHAPE: KnobShape;
+}
+
 /// One knob of the settings document: its group, its name and what a
 /// difference in it moves.
 ///
@@ -123,6 +166,8 @@ pub struct Knob {
     pub moves: Moves,
     /// Where a settings screen shows it.
     pub tier: KnobTier,
+    /// What values it takes.
+    pub shape: KnobShape,
 }
 
 impl Knob {
@@ -231,14 +276,19 @@ impl Settings {
         super::groups()
             .into_iter()
             .flat_map(|group| {
-                group.knobs.iter().zip(group.moves).zip(group.tiers).map(
-                    move |((name, moves), tier)| Knob {
+                group
+                    .knobs
+                    .iter()
+                    .zip(group.moves)
+                    .zip(group.tiers)
+                    .zip(group.shapes)
+                    .map(move |(((name, moves), tier), shape)| Knob {
                         group: group.name,
                         name,
                         moves: *moves,
                         tier: *tier,
-                    },
-                )
+                        shape: *shape,
+                    })
             })
             .collect()
     }
@@ -827,6 +877,7 @@ mod tests {
         for group in super::super::groups() {
             assert_eq!(group.knobs.len(), group.moves.len(), "{}", group.name);
             assert_eq!(group.knobs.len(), group.tiers.len(), "{}", group.name);
+            assert_eq!(group.knobs.len(), group.shapes.len(), "{}", group.name);
         }
     }
 }

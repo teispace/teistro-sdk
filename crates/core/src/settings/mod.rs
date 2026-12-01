@@ -37,8 +37,8 @@ use crate::error::{Error, Status};
 use crate::quantity::Depth;
 pub use crate::varga_rows::VargaChoice;
 pub use explain::{
-    Knob, KnobDifference, KnobExplained, KnobSource, KnobTier, Layer, Moves, Origin, Origins,
-    SettingsDiff, SettingsDiffQuery, SettingsExplained, SettingsQuery,
+    Knob, KnobDifference, KnobExplained, KnobShape, KnobSource, KnobTier, KnobValue, Layer, Moves,
+    Origin, Origins, SettingsDiff, SettingsDiffQuery, SettingsExplained, SettingsQuery,
 };
 pub use knobs::{
     AfterCycle, AmritKalam, AntardashaPlace, AshtakavargaGoodFrom, AshtottariGrouping,
@@ -1154,6 +1154,10 @@ macro_rules! group {
             /// Where a settings screen shows each knob, in the order of
             /// [`Self::KNOBS`], declared beside each knob (SR-117, C2437).
             pub const TIERS: &'static [KnobTier] = &[ KnobTier::$ftier, $( KnobTier::$tier ),* ];
+
+            /// What values each knob takes, in the order of
+            /// [`Self::KNOBS`], read from each knob's type.
+            pub const SHAPES: &'static [KnobShape] = &[ <$fty as KnobValue>::SHAPE, $( <$ty as KnobValue>::SHAPE ),* ];
         }
 
         impl $patch {
@@ -1768,6 +1772,25 @@ impl Settings {
 /// Every group of the document with its knobs and what each moves, in
 /// document order: the one list [`Settings::knobs`] and
 /// [`Settings::knob_paths`] read.
+/// The shapes of the knob types that are not a closed `knob!` set.
+macro_rules! shaped {
+    ($shape:expr => $($ty:ty),+ $(,)?) => {
+        $( impl KnobValue for $ty { const SHAPE: KnobShape = $shape; } )+
+    };
+}
+
+shaped!(KnobShape::Structured => AyanamshaChoice, Dut1, HorizonModel, LagnaTable, Precision, ScoreBands, Siddhanta, SunriseConvention);
+shaped!(KnobShape::Number => u32);
+shaped!(KnobShape::Text => String);
+shaped!(KnobShape::Catalogue { kind: HouseSystem::KIND } => HouseSystem);
+shaped!(KnobShape::Catalogue { kind: Calendar::KIND } => Calendar);
+shaped!(KnobShape::Catalogue { kind: BalaScheme::KIND } => BalaScheme);
+shaped!(KnobShape::Set { kind: Era::KIND } => BTreeSet<Era>);
+
+impl<K, V> KnobValue for BTreeMap<K, V> {
+    const SHAPE: KnobShape = KnobShape::Map;
+}
+
 /// One group of the settings document as [`groups`] lists it: its name and,
 /// in document order, its knobs and what each moves and where it shows.
 #[derive(Clone, Copy)]
@@ -1776,6 +1799,7 @@ struct Group {
     knobs: &'static [&'static str],
     moves: &'static [Moves],
     tiers: &'static [KnobTier],
+    shapes: &'static [KnobShape],
 }
 
 const fn groups() -> [Group; 18] {
@@ -1787,6 +1811,7 @@ const fn groups() -> [Group; 18] {
                 knobs: $group::KNOBS,
                 moves: $group::MOVES,
                 tiers: $group::TIERS,
+                shapes: $group::SHAPES,
             }
         };
     }

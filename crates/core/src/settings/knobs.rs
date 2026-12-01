@@ -41,6 +41,12 @@ macro_rules! knob {
             }
         }
 
+        impl crate::settings::KnobValue for $name {
+            const SHAPE: crate::settings::KnobShape = crate::settings::KnobShape::Closed {
+                keys: &[ $first_key, $( $key ),* ],
+            };
+        }
+
         impl core::fmt::Display for $name {
             fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
                 f.write_str(self.key())
