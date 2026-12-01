@@ -1,0 +1,159 @@
+# Frame knobs: centre, corrections, equinox, coordinates and mean planets
+
+Status: `draft`, written 2026-12-01 for SR-111 (addendum 8, P2). Derives
+from `settings-and-profiles.md` (§3.1 the knobs, §3.3 coherence, §3.4 the
+hash), `ephemeris-port-and-adapters.md` (the port's `Frame`),
+`astro-timescales-and-frames.md` (the reductions) and the boundary audit's
+A11 ("record 'mean planets: none defined'"). Cruxes C2434 to C2436.
+
+## 1. What is asked
+
+The consumer asks for the frame choices Swiss Ephemeris exposes as flags,
+each as its own knob, beside today's `APPARENT` and `TRUE`: heliocentric
+and barycentric centres, the corrections switched off one by one (no
+nutation, no aberration, no light deflection), the J2000 equinox, the
+equatorial system, and **mean planets** ("no equation of centre, for the
+texts that use mean positions"). Acceptance: each checked against DE440,
+or against Swiss where DE440 has no counterpart.
+
+## 2. What exists
+
+- **The port already has every frame.** `Frame` is a centre (geocentric,
+  topocentric, heliocentric, barycentric), an equinox (of date, J2000),
+  coordinates (ecliptic, equatorial), a zodiac and four correction
+  switches (`light_time`, `aberration`, `deflection`, `nutation`). C and
+  every binding reach all of them through `ts_positions` today, over an
+  engine that answers them (Teimeris maps every bit).
+- **The settings have two of them.** `frame.centre` is geocentric or
+  topocentric; `frame.positions` is `APPARENT` or `TRUE` (geometric,
+  nutation kept). `chart::zodiac::request_of` folds anything else into
+  the root's values.
+- **One road to the sky.** Every chart, transit, muhurta and panchanga
+  reading asks for its frame through `request_of` (the panchanga then
+  replaces the centre with `panchanga.centre`). So a knob widened there
+  reaches all of them.
+- **The built-in** is native in geocentric J2000 ecliptic geometric
+  coordinates; completion adds the rest except a heliocentric or
+  barycentric centre and an of-date-to-J2000 step, which it refuses.
+- **Mean longitudes** exist only as the texts': the Surya Siddhanta's
+  madhyama (`siddhanta` `mean_deg`) and Kedarnath Dutt's elements for the
+  cheshta bala (`strength.cheshta`, C70). Neither engine has a modern mean
+  planet.
+
+## 3. Decisions
+
+### 3.1 The knobs
+
+| Knob | Values (root first) | Swiss | Port |
+|---|---|---|---|
+| `frame.centre` (widened) | `GEOCENTRIC`, `TOPOCENTRIC`, `HELIOCENTRIC`, `BARYCENTRIC` | `TOPOCTR`, `HELCTR`, `BARYCTR` | `Centre` |
+| `frame.positions` (widened) | `APPARENT`, `TRUE`, `ASTROMETRIC`, `NO_DEFLECTION`, `NO_ABERRATION` | `TRUEPOS`, `NOABERR\|NOGDEFL`, `NOGDEFL`, `NOABERR` | `Corrections` |
+| `frame.equinox` (new) | `TRUE_OF_DATE`, `MEAN_OF_DATE`, `J2000` | `NONUT`, `J2000` | `Equinox` and `Corrections.nutation` |
+| `frame.coordinates` (new) | `ECLIPTIC`, `EQUATORIAL` | `EQUATORIAL` | `Coordinates` |
+| `frame.planets` (new, §4) | `TRUE`, `MEAN` | none | a mean-longitude question |
+
+`ASTROMETRIC` is light time alone (Swiss's `NOABERR|NOGDEFL`); `TRUE` stays
+the geometric position. `frame.positions` takes the five combinations a
+reduction uses rather than three switches: no reduction applies aberration
+without light time, so three switches would admit states nothing computes
+(C2436). `TRUE_OF_DATE` is today's behaviour, so the root does not move
+any number.
+
+### 3.2 Who reads which (C2436)
+
+A sign, a nakshatra, a house, a lagna and a panchanga limb are defined on
+the ecliptic of date seen from the Earth. A knob that leaves that
+definition is honoured where an answer is a position, and refused where an
+answer is one of those:
+
+- **Positions** (the positions record, `ts_positions`' settings default,
+  the chart's grahas as longitudes, declinations, the sky view): every
+  knob.
+- **Signs, nakshatras and the chart's grahas in them**: `centre`
+  (geocentric, topocentric, heliocentric, barycentric) and `positions` and
+  `equinox: MEAN_OF_DATE`. `J2000` and `EQUATORIAL` are refused.
+- **Lagna, houses, aspects to angles**: a geocentric or topocentric centre
+  only.
+- **The panchanga** (limbs, months, years, days): its own
+  `panchanga.centre`, `positions` and `equinox: MEAN_OF_DATE`; never
+  `J2000`, `EQUATORIAL` or another centre.
+
+A refusal is `CAPABILITY` at the knob (`settings.frame.equinox`), raised by
+the reader, not at resolution: a heliocentric profile still resolves and
+answers its planets, and only a request for its lagna is refused. One
+function, `chart::zodiac::sign_frame(settings) -> Result<Frame, Error>`,
+answers the frame every sign reader asks for and refuses there, so no
+reader can forget the rule.
+
+Coherence errors at resolution, where no reader could ever answer:
+`equinox-sidereal` (a sidereal zodiac on `J2000`: no ayanamsha is defined
+on a fixed equinox until a sidereal projection exists, A11's
+`SE_SIDBIT_*`), `equinox-basis` (`MEAN_OF_DATE` with `ayanamsha_basis:
+TRUE`, which adds back the nutation the equinox removed).
+
+### 3.3 The built-in
+
+- `HELIOCENTRIC` natively: it holds VSOP87A heliocentric vectors. The
+  Earth becomes a body (`Body::Earth`), the geocentric Sun + 180° to the
+  last bit, and replaces the Sun in a heliocentric chart.
+- `BARYCENTRIC` refused by capability: VSOP87E would cost wasm size for a
+  centre no reading uses (memory: measure what ships).
+- `J2000` natively; the of-date-to-J2000 completion step is the inverse
+  rotation of the existing precession step.
+- `EQUATORIAL` already completes.
+
+### 3.4 The hash
+
+Three new knobs change every shipped profile's canonical document, so every
+settings hash and every golden's `settingsHash` moves once, as each earlier
+knob's arrival did (`day.moonrise`, `festivals`). No value moves: each new
+knob's root is today's behaviour. Each shipped profile's `version` rises
+by one, and the CHANGELOG says so.
+
+## 4. Mean planets (C2434, C2435)
+
+A modern madhyama graha is the planet's **mean longitude** on the mean
+ecliptic and equinox of date, Simon et al. 1994 (A&A 282, 663), Table 6:
+a polynomial in time, no equation of centre, no perturbation.
+
+- The Sun is the Earth's mean longitude + 180°.
+- The Moon is the Delaunay `L = F + Ω` (IERS Conventions 2010, Simon's
+  lunar arguments, already in `astro` for the nutation series).
+- Mercury and Venus take the mean Sun, as the Indian texts do and as
+  `strength::shadbala::cheshta` already does (C2435): their heliocentric
+  mean motion is not the madhyama a text means.
+- Under `frame.siddhanta: SURYA`, `MEAN` is the text's own `mean_deg`.
+- The nodes keep `frame.node`; `planets-mean-node` warns when `MEAN`
+  planets meet `TRUE` nodes.
+
+There is no DE440 or Swiss counterpart. The acceptance check is Simon's
+own printed values at J2000 and at ±10 centuries, recorded in C2434.
+Teimeris gains `tm_mean_longitude` with the same polynomial, and the kit
+holds the two to 1e-9°.
+
+## 5. Order
+
+1. **SR-111a, the frame knobs** (this lane): `frame.centre` and
+   `frame.positions` widened, `frame.equinox` and `frame.coordinates`, `sign_frame`
+   and the refusals, the coherence rules, the effects and four-locale
+   text, the hash move. Readers over Teimeris answer every frame at once;
+   the built-in answers what it already completes.
+2. **SR-111b, the built-in's centres and J2000**: `Body::Earth`,
+   heliocentric natively, the J2000 completion step, the kit's bounds.
+3. **SR-111c, mean planets**: the port's mean-longitude question
+   (vtable), `frame.planets`, Simon's polynomial in `astro` and in
+   Teimeris, the printed-value check.
+4. **The positions record**: `sky.positions`, a JSON record over
+   `ts_positions`, so the MCP reaches every frame.
+5. **The frame oracle**: `oracle/frames.json` from DE440 (jplephem plus
+   the IAU reductions), 50 instants × 10 bodies per combination, held to
+   1 mas on Teimeris in its gate and to the built-in's tier bounds.
+
+## 6. Tests
+
+`chart::zodiac` unit tests for each mapping and each refusal;
+`crates/sdk/tests/settings_effects.rs` measures each new knob for the
+effects table; a new `crates/sdk/tests/frames.rs` (a heliocentric Earth
+against the geocentric Sun, J2000 against the of-date precession, `MEAN`
+against Simon's printed values); `every_profile.rs`; the goldens
+regenerated once.
