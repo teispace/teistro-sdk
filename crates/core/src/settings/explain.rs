@@ -76,6 +76,32 @@ pub enum Moves {
     Form,
 }
 
+/// Where a settings screen shows a knob, declared beside each knob
+/// (SR-117). No source ranks the knobs; the SDK's rule (C2437): `BASIC` is
+/// what a user picks once and a screen shows first (the zodiac, the
+/// ayanamsha, the sunrise, the calendar); `EXPERT` an engine model or an
+/// alternative recorded from a reference engine (precession, ΔT, the
+/// horizon, the provider, most of the strength knobs); `ADVANCED` every
+/// other sourced convention a school chooses. A consumer may rank them
+/// otherwise in its own screens.
+///
+/// ```
+/// use teistro_core::settings::{Frame, Tier};
+///
+/// assert_eq!(Frame::TIERS[0], Tier::Basic);
+/// ```
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum Tier {
+    /// Picked once and shown first.
+    Basic,
+    /// A sourced convention a school chooses.
+    Advanced,
+    /// An engine model or a reference engine's alternative.
+    Expert,
+}
+
 /// One knob of the settings document: its group, its name and what a
 /// difference in it moves.
 ///
@@ -95,6 +121,8 @@ pub struct Knob {
     pub name: &'static str,
     /// What a difference in it moves.
     pub moves: Moves,
+    /// Where a settings screen shows it.
+    pub tier: Tier,
 }
 
 impl Knob {
@@ -202,15 +230,15 @@ impl Settings {
     pub fn knobs() -> Vec<Knob> {
         super::groups()
             .into_iter()
-            .flat_map(|(group, names, moves)| {
-                names
-                    .iter()
-                    .zip(moves.iter())
-                    .map(move |(name, moves)| Knob {
-                        group,
+            .flat_map(|group| {
+                group.knobs.iter().zip(group.moves).zip(group.tiers).map(
+                    move |((name, moves), tier)| Knob {
+                        group: group.name,
                         name,
                         moves: *moves,
-                    })
+                        tier: *tier,
+                    },
+                )
             })
             .collect()
     }
@@ -796,8 +824,9 @@ mod tests {
 
     #[test]
     fn every_knob_declares_what_it_moves() {
-        for (group, names, moves) in super::super::groups() {
-            assert_eq!(names.len(), moves.len(), "{group}");
+        for group in super::super::groups() {
+            assert_eq!(group.knobs.len(), group.moves.len(), "{}", group.name);
+            assert_eq!(group.knobs.len(), group.tiers.len(), "{}", group.name);
         }
     }
 }
