@@ -6,14 +6,14 @@ A **member** is a catalogue key a document can carry (its schema names the kind)
 
 | locale | completeness | members named | | messages translated | |
 |---|---|---:|---:|---:|---:|
-| `en-Latn` | strict | 672 of 672 | 100.0% | 693 of 693 | 100.0% |
-| `en-Latn-NP` | base | 12 of 672 | 1.8% | 0 of 693 | 0.0% |
-| `hi-Deva-IN` | base | 662 of 672 | 98.5% | 596 of 693 | 86.0% |
-| `ne-Deva-NP` | strict | 672 of 672 | 100.0% | 693 of 693 | 100.0% |
-| `sa-Deva` | base | 661 of 672 | 98.4% | 596 of 693 | 86.0% |
-| `sa-Latn` | base | 661 of 672 | 98.4% | 501 of 693 | 72.3% |
+| `en-Latn` | strict | 672 of 672 | 100.0% | 985 of 985 | 100.0% |
+| `en-Latn-NP` | base | 12 of 672 | 1.8% | 0 of 985 | 0.0% |
+| `hi-Deva-IN` | base | 662 of 672 | 98.5% | 888 of 985 | 90.2% |
+| `ne-Deva-NP` | strict | 672 of 672 | 100.0% | 985 of 985 | 100.0% |
+| `sa-Deva` | base | 661 of 672 | 98.4% | 888 of 985 | 90.2% |
+| `sa-Latn` | base | 661 of 672 | 98.4% | 793 of 985 | 80.5% |
 
-672 members of 45 kinds, 693 messages.
+672 members of 45 kinds, 985 messages.
 
 ## By kind
 

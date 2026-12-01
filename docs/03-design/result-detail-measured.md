@@ -26,8 +26,8 @@ pays each figure twice.
 
 | | full | brief | brief against full |
 |---|---|---|---|
-| the envelope | 384 730 | 126 174 | 32.8% |
-| the value | 359 660 | 122 198 | 34.0% |
+| the envelope | 385 292 | 126 736 | 32.9% |
+| the value | 360 222 | 122 760 | 34.1% |
 | the provenance | 24 356 | 2942 | 12.1% |
 
 21 of the 70 records answered keep fields in brief; the rest answer their whole value, and every one writes the brief provenance (`Brief::PROVENANCE`).
@@ -109,7 +109,7 @@ value.
 | `numerology.profile` | 889 | 889 | 100.0% | the whole value |
 | `research.study` | 1480 | 851 | 57.5% | the whole value |
 | `settings.diff` | 141 | 141 | 100.0% | the whole value |
-| `settings.explain` | 3269 | 3269 | 100.0% | the whole value |
+| `settings.explain` | 3831 | 3831 | 100.0% | the whole value |
 | `time.civil` | 263 | 263 | 100.0% | the whole value |
 | `time.convert` | 104 | 104 | 100.0% | the whole value |
 | `time.resolve` | 210 | 210 | 100.0% | the whole value |
@@ -198,6 +198,6 @@ marked.
 - `naming.syllables`: `initials` 463 (kept), `devanagari` 130 (kept), `rashi` 130 (kept), `nakshatra` 129 (kept), `varga` 104 (kept), `iast` 99 (kept), `cell` 65 (kept), `pada` 65 (kept).
 - `numerology.profile`: `chaldeanName` 348 (kept), `pythagoreanName` 348 (kept), `pythagoreanBirth` 114 (kept), `chaldeanBirth` 60 (kept), `baseline` 6 (kept).
 - `research.study`: `rows` 733 (kept).
-- `settings.explain`: `knobs` 3199 (kept), `settingsHash` 45 (kept), `profile` 14 (kept).
+- `settings.explain`: `knobs` 3761 (kept), `settingsHash` 45 (kept), `profile` 14 (kept).
 - `verify.claims`: `claims` 297 (kept).
 - `verify.issue`: `receipt` 3456 (kept), `answer` 147 (kept).

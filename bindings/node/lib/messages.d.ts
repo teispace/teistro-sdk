@@ -97,7 +97,7 @@ export type YearOfficeKey = 'year_office.RAJA' | 'year_office.MANTRI' | 'year_of
 export type YogaKey = 'yoga.VISHKAMBHA' | 'yoga.PRITI' | 'yoga.AYUSHMAN' | 'yoga.SAUBHAGYA' | 'yoga.SHOBHANA' | 'yoga.ATIGANDA' | 'yoga.SUKARMA' | 'yoga.DHRITI' | 'yoga.SHOOLA' | 'yoga.GANDA' | 'yoga.VRIDDHI' | 'yoga.DHRUVA' | 'yoga.VYAGHATA' | 'yoga.HARSHANA' | 'yoga.VAJRA' | 'yoga.SIDDHI' | 'yoga.VYATIPATA' | 'yoga.VARIYANA' | 'yoga.PARIGHA' | 'yoga.SHIVA' | 'yoga.SIDDHA' | 'yoga.SADHYA' | 'yoga.SHUBHA' | 'yoga.SHUKLA' | 'yoga.BRAHMA' | 'yoga.INDRA' | 'yoga.VAIDHRITI';
 export type YoniKey = 'yoni.HORSE' | 'yoni.ELEPHANT' | 'yoni.GOAT' | 'yoni.SERPENT' | 'yoni.DOG' | 'yoni.CAT' | 'yoni.RAT' | 'yoni.COW' | 'yoni.BUFFALO' | 'yoni.TIGER' | 'yoni.DEER' | 'yoni.MONKEY' | 'yoni.MONGOOSE' | 'yoni.LION';
 export type EntityKey = AgniVasaKey | AshubhaYogaKey | AuspiciousnessKey | AvasthaBaladiKey | AvasthaCheshtaKey | AvasthaDeeptadiKey | AvasthaJagradadiKey | AvasthaLajjitadiKey | AvasthaSayanadiKey | AyanaKey | AyanamshaKey | AyanamshaCategoryKey | BalaSchemeKey | BhadraVasaKey | BlackoutKindKey | BodyClassKey | CalendarKey | CharaKarakaKey | ChartFrameKey | ChartKindKey | ChartLayoutKey | ChoghadiyaKey | ColourKey | CommunityKey | DashaFamilyKey | DashaSystemKey | DayMarkerKey | DegeneracyKey | DeityKey | DignityKey | DirectionKey | EraKey | FastKindKey | FestivalKey | FestivalKindKey | GanaKey | GenderKey | GocharVerdictKey | GowriKey | GrahaKey | GunaKey | HolidayScopeKey | HouseSystemKey | KaalaKey | KaranaKey | KootaKey | LifeAreaKey | LunarEclipseKindKey | MasaKey | ModalityKey | MuhurtaNatureKey | MuhurtaYogaKey | MundaneKindKey | NadiKey | NakshatraKey | NatureKey | ObservanceKey | PakshaKey | PanchakaKey | ParityKey | PayaKey | PointKey | PointFamilyKey | RashiKey | RegionKey | RelationshipKey | RisingKey | RituKey | RulerDayRuleKey | RulerTextKey | SamvatsaraKey | ScoreBandKey | SexKey | ShivaVasaKey | SolarEclipseKindKey | StarKey | StarClassKey | StateKey | TatwaKey | TibetanAnimalKey | TibetanElementKey | TithiKey | TithiClassKey | TraditionKey | TridoshaKey | VaiseshikamsaKey | VaraKey | VargaKey | VarnaKey | VastuYoniKey | VyayaKindKey | YearOfficeKey | YogaKey | YoniKey;
-export type MessageKey = 'sdk.amount.words' | 'sdk.amount.only' | 'sdk.amount.INR.major' | 'sdk.amount.INR.minor' | 'sdk.amount.NPR.major' | 'sdk.amount.NPR.minor' | 'sdk.aspect.cast' | 'sdk.aspect.mutual' | 'sdk.calendar.weekdayName' | 'sdk.calendar.weekdayShort' | 'sdk.calendar.lunarMonth' | 'sdk.calendar.nepalSambatMonth' | 'sdk.calendar.nepalSambatHalf' | 'sdk.calendar.nepalSambatDate' | 'sdk.calendar.parana' | 'sdk.calendar.GREGORIAN.monthName' | 'sdk.calendar.GREGORIAN.monthShort' | 'sdk.calendar.GREGORIAN.monthYear' | 'sdk.calendar.GREGORIAN.monthYearRange' | 'sdk.calendar.GREGORIAN.date.numeric' | 'sdk.calendar.GREGORIAN.date.long' | 'sdk.calendar.GREGORIAN.date.full' | 'sdk.calendar.JULIAN.monthName' | 'sdk.calendar.JULIAN.monthShort' | 'sdk.calendar.JULIAN.monthYear' | 'sdk.calendar.JULIAN.monthYearRange' | 'sdk.calendar.JULIAN.date.numeric' | 'sdk.calendar.JULIAN.date.long' | 'sdk.calendar.JULIAN.date.full' | 'sdk.calendar.MIXED.monthName' | 'sdk.calendar.MIXED.monthShort' | 'sdk.calendar.MIXED.monthYear' | 'sdk.calendar.MIXED.monthYearRange' | 'sdk.calendar.MIXED.date.numeric' | 'sdk.calendar.MIXED.date.long' | 'sdk.calendar.MIXED.date.full' | 'sdk.calendar.ISO_WEEK.date.numeric' | 'sdk.calendar.ISO_WEEK.date.long' | 'sdk.calendar.ISO_WEEK.date.full' | 'sdk.calendar.BIKRAM_SAMBAT.monthName' | 'sdk.calendar.BIKRAM_SAMBAT.monthShort' | 'sdk.calendar.BIKRAM_SAMBAT.monthYear' | 'sdk.calendar.BIKRAM_SAMBAT.monthYearRange' | 'sdk.calendar.BIKRAM_SAMBAT.date.numeric' | 'sdk.calendar.BIKRAM_SAMBAT.date.long' | 'sdk.calendar.BIKRAM_SAMBAT.date.full' | 'sdk.calendar.INDIAN_NATIONAL.monthName' | 'sdk.calendar.INDIAN_NATIONAL.monthShort' | 'sdk.calendar.INDIAN_NATIONAL.monthYear' | 'sdk.calendar.INDIAN_NATIONAL.monthYearRange' | 'sdk.calendar.INDIAN_NATIONAL.date.numeric' | 'sdk.calendar.INDIAN_NATIONAL.date.long' | 'sdk.calendar.INDIAN_NATIONAL.date.full' | 'sdk.calendar.HIJRI_TABULAR.monthName' | 'sdk.calendar.HIJRI_TABULAR.monthShort' | 'sdk.calendar.HIJRI_TABULAR.monthYear' | 'sdk.calendar.HIJRI_TABULAR.monthYearRange' | 'sdk.calendar.HIJRI_TABULAR.date.numeric' | 'sdk.calendar.HIJRI_TABULAR.date.long' | 'sdk.calendar.HIJRI_TABULAR.date.full' | 'sdk.calendar.HIJRI_SIGHTED.monthName' | 'sdk.calendar.HIJRI_SIGHTED.monthShort' | 'sdk.calendar.HIJRI_SIGHTED.monthYear' | 'sdk.calendar.HIJRI_SIGHTED.monthYearRange' | 'sdk.calendar.HIJRI_SIGHTED.date.numeric' | 'sdk.calendar.HIJRI_SIGHTED.date.long' | 'sdk.calendar.HIJRI_SIGHTED.date.full' | 'sdk.calendar.TIBETAN_PHUGPA.monthName' | 'sdk.calendar.TIBETAN_PHUGPA.monthShort' | 'sdk.calendar.TIBETAN_PHUGPA.monthYear' | 'sdk.calendar.TIBETAN_PHUGPA.monthYearRange' | 'sdk.calendar.TIBETAN_PHUGPA.date.numeric' | 'sdk.calendar.TIBETAN_PHUGPA.date.long' | 'sdk.calendar.TIBETAN_PHUGPA.date.full' | 'sdk.calendar.BANGLADESHI.monthName' | 'sdk.calendar.BANGLADESHI.monthShort' | 'sdk.calendar.BANGLADESHI.monthYear' | 'sdk.calendar.BANGLADESHI.monthYearRange' | 'sdk.calendar.BANGLADESHI.date.numeric' | 'sdk.calendar.BANGLADESHI.date.long' | 'sdk.calendar.BANGLADESHI.date.full' | 'sdk.calendar.ASSAM_SOLAR.monthName' | 'sdk.calendar.ASSAM_SOLAR.monthShort' | 'sdk.calendar.ASSAM_SOLAR.monthYear' | 'sdk.calendar.ASSAM_SOLAR.monthYearRange' | 'sdk.calendar.ASSAM_SOLAR.date.numeric' | 'sdk.calendar.ASSAM_SOLAR.date.long' | 'sdk.calendar.ASSAM_SOLAR.date.full' | 'sdk.calendar.time.numeric' | 'sdk.calendar.time.long' | 'sdk.calendar.time.numeric12' | 'sdk.calendar.time.long12' | 'sdk.calendar.datetime.join' | 'sdk.calendar.datetime.inZone' | 'sdk.calendar.ghati.numeric' | 'sdk.calendar.ghati.long' | 'sdk.calendar.duration.year' | 'sdk.calendar.duration.month' | 'sdk.calendar.duration.week' | 'sdk.calendar.duration.day' | 'sdk.calendar.duration.hour' | 'sdk.calendar.duration.minute' | 'sdk.calendar.duration.second' | 'sdk.calendar.duration.daysHours' | 'sdk.calendar.duration.hoursMinutes' | 'sdk.calendar.duration.hoursMinutesSeconds' | 'sdk.calendar.duration.weeksDays' | 'sdk.calendar.duration.yearsMonthsDays' | 'sdk.calendar.dayPeriod.am' | 'sdk.calendar.dayPeriod.pm' | 'sdk.calendar.dayPeriod.morning' | 'sdk.calendar.dayPeriod.afternoon' | 'sdk.calendar.dayPeriod.evening' | 'sdk.calendar.dayPeriod.night' | 'sdk.condition.dignity' | 'sdk.condition.navamsha' | 'sdk.condition.vargottama' | 'sdk.condition.retrograde' | 'sdk.condition.combust' | 'sdk.condition.friendship' | 'sdk.condition.age' | 'sdk.condition.wakefulness' | 'sdk.condition.brightness' | 'sdk.condition.lajjitadi' | 'sdk.condition.undecided' | 'sdk.day.vara' | 'sdk.day.tithi' | 'sdk.day.nakshatra' | 'sdk.day.yoga' | 'sdk.day.karana' | 'sdk.day.sun' | 'sdk.day.sunUp' | 'sdk.day.sunDown' | 'sdk.day.sunSign' | 'sdk.day.sankranti' | 'sdk.day.moonSign' | 'sdk.day.moonrise' | 'sdk.day.moonset' | 'sdk.day.month' | 'sdk.day.ritu' | 'sdk.day.ayana' | 'sdk.day.kaala' | 'sdk.day.abhijit' | 'sdk.day.punyaKala' | 'sdk.karaka.ofSeven' | 'sdk.karaka.ofEight' | 'sdk.matching.band' | 'sdk.matching.graded' | 'sdk.naming.pada' | 'sdk.naming.by' | 'sdk.naming.syllables' | 'sdk.naming.counted' | 'sdk.naming.clause' | 'sdk.naming.holds' | 'sdk.naming.source' | 'sdk.phala.grahaInBhava' | 'sdk.phala.lagnaRashi' | 'sdk.phala.tithi' | 'sdk.phala.vara' | 'sdk.phala.nakshatra' | 'sdk.phala.yoga' | 'sdk.phala.namakarana' | 'sdk.phala.gana' | 'sdk.phala.nadi' | 'sdk.phala.yoni' | 'sdk.phala.varna' | 'sdk.phala.tatwa' | 'sdk.phala.dashaLord' | 'sdk.phala.dashaActivation' | 'sdk.phala.avasthaBaladi' | 'sdk.phala.avasthaJagradadi' | 'sdk.phala.avasthaDeeptadi' | 'sdk.phala.avasthaLajjitadi' | 'sdk.phala.dignity' | 'sdk.phala.state' | 'sdk.phala.sadeSati' | 'sdk.rashifal.saturn' | 'sdk.rashifal.passing' | 'sdk.rashifal.ingress' | 'sdk.rashifal.station' | 'sdk.reading.effect' | 'sdk.reading.says' | 'sdk.reading.timing' | 'sdk.reading.lifeSpan' | 'sdk.reading.lifeClass' | 'sdk.reading.participants' | 'sdk.reading.status' | 'sdk.reading.severity' | 'sdk.reason.appName' | 'sdk.reason.welcome' | 'sdk.reason.grahaInBhava' | 'sdk.reason.bhavaInRashi' | 'sdk.reason.chalitShift' | 'sdk.reason.grahaInRashi' | 'sdk.reason.pointInRashi' | 'sdk.reason.grahaAt' | 'sdk.reason.pointAt' | 'sdk.reason.exactLongitude' | 'sdk.reason.conjunction' | 'sdk.reason.rashiNature' | 'sdk.reason.greeting' | 'sdk.reason.lordship' | 'sdk.reason.occupants' | 'sdk.reason.strength.score' | 'sdk.reason.strength.meets' | 'sdk.reason.strength.rank' | 'sdk.reason.dasha.phase' | 'sdk.reason.dasha.place' | 'sdk.reason.dasha.points' | 'sdk.reason.dasha.favour' | 'sdk.reason.panchanga.tithi' | 'sdk.reason.panchanga.vara' | 'sdk.reason.panchanga.nakshatra' | 'sdk.reason.panchanga.pada' | 'sdk.reason.panchanga.yoga' | 'sdk.reason.panchanga.karana' | 'sdk.reason.panchanga.byDay' | 'sdk.reason.bhavaBala' | 'sdk.reason.vimshopaka' | 'sdk.reason.ashtakavarga' | 'sdk.reason.sarvashtakavarga' | 'sdk.reason.gochar.from' | 'sdk.reason.gochar.transit' | 'sdk.reason.gochar.vedha' | 'sdk.reason.gochar.fruition' | 'sdk.reason.gochar.ashtakavarga' | 'sdk.rite.ashauchKind' | 'sdk.rite.ashauchLength' | 'sdk.rite.ashauchDays' | 'sdk.rite.relation' | 'sdk.rite.clause' | 'sdk.rite.rite' | 'sdk.rite.riteVerdict' | 'sdk.rite.riteBeginning' | 'sdk.rite.kinKeeps' | 'sdk.rite.firstYearRite' | 'sdk.rite.riteForm' | 'sdk.rite.sapindanaAt' | 'sdk.rite.anniversaryKind' | 'sdk.sankalpa.himavatkhande' | 'sdk.sankalpa.himavatkhandePlace' | 'sdk.sankalpa.himavatkhandeMonth' | 'sdk.sankalpa.himavatkhandePitris' | 'sdk.sankalpa.himavatkhandeVara' | 'sdk.settings.effect.frame.zodiac' | 'sdk.settings.effect.frame.ayanamsha' | 'sdk.settings.effect.frame.ayanamshaBasis' | 'sdk.settings.effect.frame.node' | 'sdk.settings.effect.frame.centre' | 'sdk.settings.effect.frame.positions' | 'sdk.settings.effect.frame.siddhanta' | 'sdk.settings.effect.frame.nakshatraScheme' | 'sdk.settings.effect.frame.precession' | 'sdk.settings.effect.frame.nutation' | 'sdk.settings.effect.frame.frameBias' | 'sdk.settings.effect.houses.placementSystem' | 'sdk.settings.effect.houses.chalitSystem' | 'sdk.settings.effect.houses.moduleOverrides' | 'sdk.settings.effect.houses.polarPolicy' | 'sdk.settings.effect.day.sunrise' | 'sdk.settings.effect.day.moonrise' | 'sdk.settings.effect.day.dayBoundary' | 'sdk.settings.effect.day.polarDayPolicy' | 'sdk.settings.effect.day.ghatiReckoning' | 'sdk.settings.effect.day.horaReckoning' | 'sdk.settings.effect.day.horizon' | 'sdk.settings.effect.panchanga.centre' | 'sdk.settings.effect.panchanga.moonEvents' | 'sdk.settings.effect.panchanga.muhurtaTables' | 'sdk.settings.effect.panchanga.panchakaStart' | 'sdk.settings.effect.panchanga.panchakaName' | 'sdk.settings.effect.panchanga.shivaVasa' | 'sdk.settings.effect.panchanga.varjyam' | 'sdk.settings.effect.panchanga.amritKalam' | 'sdk.settings.effect.panchanga.lagnaTable' | 'sdk.settings.effect.panchanga.durmuhurta' | 'sdk.settings.effect.panchanga.punyaKala' | 'sdk.settings.effect.panchanga.ritu' | 'sdk.settings.effect.panchanga.solarMonthStart' | 'sdk.settings.effect.panchanga.eclipseShadow' | 'sdk.settings.effect.panchanga.eclipseHorizon' | 'sdk.settings.effect.panchanga.eclipseVedha' | 'sdk.settings.effect.time.dstGap' | 'sdk.settings.effect.time.dstOverlap' | 'sdk.settings.effect.time.unknownTime' | 'sdk.settings.effect.time.deltaT' | 'sdk.settings.effect.time.dut1' | 'sdk.settings.effect.time.siderealTime' | 'sdk.settings.effect.dasha.balance' | 'sdk.settings.effect.dasha.yearLength' | 'sdk.settings.effect.dasha.depth' | 'sdk.settings.effect.dasha.seedOverflow' | 'sdk.settings.effect.dasha.ashtottariGrouping' | 'sdk.settings.effect.dasha.birthPeriod' | 'sdk.settings.effect.dasha.afterCycle' | 'sdk.settings.effect.dasha.kalachakraMembership' | 'sdk.settings.effect.dasha.kalachakraBalance' | 'sdk.settings.effect.dasha.kalachakraAfterNinth' | 'sdk.settings.effect.dasha.shantaSign' | 'sdk.settings.effect.dasha.dualLord' | 'sdk.settings.effect.dasha.rashiStart' | 'sdk.settings.effect.dasha.releasingSharedSign' | 'sdk.settings.effect.dasha.firdariaNodes' | 'sdk.settings.effect.dasha.decennialDivision' | 'sdk.settings.effect.dasha.karakaDivision' | 'sdk.settings.effect.dasha.strongestGraha' | 'sdk.settings.effect.dasha.ayurdayaPlace' | 'sdk.settings.effect.dasha.naisargikaDivision' | 'sdk.settings.effect.dasha.ayurdayaSpan' | 'sdk.settings.effect.dasha.ayurdayaReadings' | 'sdk.settings.effect.jaimini.charaKarakas' | 'sdk.settings.effect.jaimini.eightKarakaOrder' | 'sdk.settings.effect.jaimini.nodeCoLordship' | 'sdk.settings.effect.jaimini.brahma' | 'sdk.settings.effect.jaimini.grahaArudhaException' | 'sdk.settings.effect.jaimini.sevenKarakaOrder' | 'sdk.settings.effect.gochar.nodeVedha' | 'sdk.settings.effect.gochar.nodeObstruction' | 'sdk.settings.effect.gochar.ashtakavargaGoodFrom' | 'sdk.settings.effect.gochar.transitCentre' | 'sdk.settings.effect.kp.rulingCount' | 'sdk.settings.effect.kp.dayLordDay' | 'sdk.settings.effect.kp.nodeRulers' | 'sdk.settings.effect.kp.retrogradeRejection' | 'sdk.settings.effect.aspect.nodeAspects' | 'sdk.settings.effect.aspect.drishtiTable' | 'sdk.settings.effect.state.combustionOrbs' | 'sdk.settings.effect.state.sayanadiGhatis' | 'sdk.settings.effect.state.sayanadiNodes' | 'sdk.settings.effect.state.pushkaraBhaga' | 'sdk.settings.effect.state.maranaSaturn' | 'sdk.settings.effect.state.maranaVenus' | 'sdk.settings.effect.strength.balaScheme' | 'sdk.settings.effect.strength.ekadhipatya' | 'sdk.settings.effect.strength.shodhana' | 'sdk.settings.effect.strength.moonBinduFromJupiter' | 'sdk.settings.effect.strength.vimshopaka' | 'sdk.settings.effect.strength.saptavargaja' | 'sdk.settings.effect.strength.nathonnatha' | 'sdk.settings.effect.strength.preDawnNight' | 'sdk.settings.effect.strength.sunAyana' | 'sdk.settings.effect.strength.moonPaksha' | 'sdk.settings.effect.strength.luminaryCheshta' | 'sdk.settings.effect.strength.kranti' | 'sdk.settings.effect.strength.kaalaLords' | 'sdk.settings.effect.strength.dig' | 'sdk.settings.effect.strength.drik' | 'sdk.settings.effect.strength.naisargika' | 'sdk.settings.effect.strength.requiredRupas' | 'sdk.settings.effect.strength.drekkana' | 'sdk.settings.effect.strength.benefics' | 'sdk.settings.effect.strength.cheshta' | 'sdk.settings.effect.strength.yuddha' | 'sdk.settings.effect.strength.ishtaKashta' | 'sdk.settings.effect.strength.bhavaDivision' | 'sdk.settings.effect.strength.bhavaDig' | 'sdk.settings.effect.strength.bhavaDrishti' | 'sdk.settings.effect.strength.bhavaSpecialRules' | 'sdk.settings.effect.vargas.unattestedDn' | 'sdk.settings.effect.vargas.schemes' | 'sdk.settings.effect.calendars.civilCalendar' | 'sdk.settings.effect.calendars.lunarMonth' | 'sdk.settings.effect.calendars.samvatsara' | 'sdk.settings.effect.calendars.eras' | 'sdk.settings.effect.calendars.marginalMonthMinutes' | 'sdk.settings.effect.calendars.kiratYele' | 'sdk.settings.effect.calendars.hijriCriterion' | 'sdk.settings.effect.calendars.hijriZone' | 'sdk.settings.effect.festivals.observer' | 'sdk.settings.effect.provider.overrides' | 'sdk.settings.effect.provider.tier' | 'sdk.settings.effect.provider.cacheCells' | 'sdk.settings.effect.output.precision' | 'sdk.settings.effect.rashifal.scoreBands' | 'sdk.settings.reason.monthDecision.label' | 'sdk.settings.reason.monthDecision.note' | 'sdk.settings.reason.limbAtSunrise.label' | 'sdk.settings.reason.limbAtSunrise.note' | 'sdk.settings.reason.sunrise.label' | 'sdk.settings.reason.sunrise.note' | 'sdk.settings.reason.model.label' | 'sdk.settings.reason.model.note' | 'sdk.settings.reason.rule.label' | 'sdk.settings.reason.rule.note' | 'sdk.settings.label.frame.zodiac' | 'sdk.settings.label.frame.ayanamsha' | 'sdk.settings.label.frame.ayanamshaBasis' | 'sdk.settings.label.frame.node' | 'sdk.settings.label.frame.centre' | 'sdk.settings.label.frame.positions' | 'sdk.settings.label.frame.siddhanta' | 'sdk.settings.label.frame.nakshatraScheme' | 'sdk.settings.label.frame.precession' | 'sdk.settings.label.frame.nutation' | 'sdk.settings.label.frame.frameBias' | 'sdk.settings.label.houses.placementSystem' | 'sdk.settings.label.houses.chalitSystem' | 'sdk.settings.label.houses.moduleOverrides' | 'sdk.settings.label.houses.polarPolicy' | 'sdk.settings.label.day.sunrise' | 'sdk.settings.label.day.moonrise' | 'sdk.settings.label.day.dayBoundary' | 'sdk.settings.label.day.polarDayPolicy' | 'sdk.settings.label.day.ghatiReckoning' | 'sdk.settings.label.day.horaReckoning' | 'sdk.settings.label.day.horizon' | 'sdk.settings.label.panchanga.centre' | 'sdk.settings.label.panchanga.moonEvents' | 'sdk.settings.label.panchanga.muhurtaTables' | 'sdk.settings.label.panchanga.panchakaStart' | 'sdk.settings.label.panchanga.panchakaName' | 'sdk.settings.label.panchanga.shivaVasa' | 'sdk.settings.label.panchanga.varjyam' | 'sdk.settings.label.panchanga.amritKalam' | 'sdk.settings.label.panchanga.lagnaTable' | 'sdk.settings.label.panchanga.durmuhurta' | 'sdk.settings.label.panchanga.punyaKala' | 'sdk.settings.label.panchanga.ritu' | 'sdk.settings.label.panchanga.solarMonthStart' | 'sdk.settings.label.panchanga.eclipseShadow' | 'sdk.settings.label.panchanga.eclipseHorizon' | 'sdk.settings.label.panchanga.eclipseVedha' | 'sdk.settings.label.time.dstGap' | 'sdk.settings.label.time.dstOverlap' | 'sdk.settings.label.time.unknownTime' | 'sdk.settings.label.time.deltaT' | 'sdk.settings.label.time.dut1' | 'sdk.settings.label.time.siderealTime' | 'sdk.settings.label.dasha.balance' | 'sdk.settings.label.dasha.yearLength' | 'sdk.settings.label.dasha.depth' | 'sdk.settings.label.dasha.seedOverflow' | 'sdk.settings.label.dasha.ashtottariGrouping' | 'sdk.settings.label.dasha.birthPeriod' | 'sdk.settings.label.dasha.afterCycle' | 'sdk.settings.label.dasha.kalachakraMembership' | 'sdk.settings.label.dasha.kalachakraBalance' | 'sdk.settings.label.dasha.kalachakraAfterNinth' | 'sdk.settings.label.dasha.shantaSign' | 'sdk.settings.label.dasha.dualLord' | 'sdk.settings.label.dasha.rashiStart' | 'sdk.settings.label.dasha.releasingSharedSign' | 'sdk.settings.label.dasha.firdariaNodes' | 'sdk.settings.label.dasha.decennialDivision' | 'sdk.settings.label.dasha.karakaDivision' | 'sdk.settings.label.dasha.strongestGraha' | 'sdk.settings.label.dasha.ayurdayaPlace' | 'sdk.settings.label.dasha.naisargikaDivision' | 'sdk.settings.label.dasha.ayurdayaSpan' | 'sdk.settings.label.dasha.ayurdayaReadings' | 'sdk.settings.label.jaimini.charaKarakas' | 'sdk.settings.label.jaimini.eightKarakaOrder' | 'sdk.settings.label.jaimini.nodeCoLordship' | 'sdk.settings.label.jaimini.brahma' | 'sdk.settings.label.jaimini.grahaArudhaException' | 'sdk.settings.label.jaimini.sevenKarakaOrder' | 'sdk.settings.label.gochar.nodeVedha' | 'sdk.settings.label.gochar.nodeObstruction' | 'sdk.settings.label.gochar.ashtakavargaGoodFrom' | 'sdk.settings.label.gochar.transitCentre' | 'sdk.settings.label.rashifal.scoreBands' | 'sdk.settings.label.kp.rulingCount' | 'sdk.settings.label.kp.dayLordDay' | 'sdk.settings.label.kp.nodeRulers' | 'sdk.settings.label.kp.retrogradeRejection' | 'sdk.settings.label.aspect.nodeAspects' | 'sdk.settings.label.aspect.drishtiTable' | 'sdk.settings.label.state.combustionOrbs' | 'sdk.settings.label.state.sayanadiGhatis' | 'sdk.settings.label.state.sayanadiNodes' | 'sdk.settings.label.state.pushkaraBhaga' | 'sdk.settings.label.state.maranaSaturn' | 'sdk.settings.label.state.maranaVenus' | 'sdk.settings.label.strength.balaScheme' | 'sdk.settings.label.strength.ekadhipatya' | 'sdk.settings.label.strength.shodhana' | 'sdk.settings.label.strength.moonBinduFromJupiter' | 'sdk.settings.label.strength.vimshopaka' | 'sdk.settings.label.strength.saptavargaja' | 'sdk.settings.label.strength.nathonnatha' | 'sdk.settings.label.strength.preDawnNight' | 'sdk.settings.label.strength.sunAyana' | 'sdk.settings.label.strength.moonPaksha' | 'sdk.settings.label.strength.luminaryCheshta' | 'sdk.settings.label.strength.kranti' | 'sdk.settings.label.strength.kaalaLords' | 'sdk.settings.label.strength.dig' | 'sdk.settings.label.strength.drik' | 'sdk.settings.label.strength.naisargika' | 'sdk.settings.label.strength.requiredRupas' | 'sdk.settings.label.strength.drekkana' | 'sdk.settings.label.strength.benefics' | 'sdk.settings.label.strength.cheshta' | 'sdk.settings.label.strength.yuddha' | 'sdk.settings.label.strength.ishtaKashta' | 'sdk.settings.label.strength.bhavaDivision' | 'sdk.settings.label.strength.bhavaDig' | 'sdk.settings.label.strength.bhavaDrishti' | 'sdk.settings.label.strength.bhavaSpecialRules' | 'sdk.settings.label.vargas.unattestedDn' | 'sdk.settings.label.vargas.schemes' | 'sdk.settings.label.calendars.civilCalendar' | 'sdk.settings.label.calendars.lunarMonth' | 'sdk.settings.label.calendars.samvatsara' | 'sdk.settings.label.calendars.eras' | 'sdk.settings.label.calendars.marginalMonthMinutes' | 'sdk.settings.label.calendars.kiratYele' | 'sdk.settings.label.calendars.hijriCriterion' | 'sdk.settings.label.calendars.hijriZone' | 'sdk.settings.label.festivals.observer' | 'sdk.settings.label.provider.overrides' | 'sdk.settings.label.provider.tier' | 'sdk.settings.label.provider.cacheCells' | 'sdk.settings.label.output.precision' | 'sdk.voice.rashifal.nth' | 'sdk.voice.rashifal.theme' | 'sdk.voice.rashifal.best' | 'sdk.voice.rashifal.worst' | 'sdk.voice.rashifal.frame.WHOLE' | 'sdk.voice.rashifal.frame.BEFORE_MOON' | 'sdk.voice.rashifal.frame.AFTER_MOON' | 'sdk.voice.rashifal.frame.START' | 'sdk.voice.rashifal.frame.MIDDLE' | 'sdk.voice.rashifal.frame.END' | 'sdk.voice.rashifal.frame.FIRST_HALF' | 'sdk.voice.rashifal.frame.SECOND_HALF' | 'sdk.voice.rashifal.frame.SLOW' | 'sdk.voice.rashifal.frame.QUARTER1' | 'sdk.voice.rashifal.frame.QUARTER2' | 'sdk.voice.rashifal.frame.QUARTER3' | 'sdk.voice.rashifal.frame.QUARTER4' | 'sdk.voice.rashifal.headline.EXCELLENT' | 'sdk.voice.rashifal.headline.GOOD' | 'sdk.voice.rashifal.headline.MIXED' | 'sdk.voice.rashifal.headline.CARE' | 'sdk.voice.rashifal.headline.SPLIT' | 'sdk.voice.rashifal.why.TRANSIT.GOOD' | 'sdk.voice.rashifal.why.TRANSIT.OBSTRUCTED' | 'sdk.voice.rashifal.why.TRANSIT.NOT_GOOD' | 'sdk.voice.rashifal.why.MOON_TURN' | 'sdk.voice.rashifal.why.SATURN.RISING' | 'sdk.voice.rashifal.why.SATURN.PEAK' | 'sdk.voice.rashifal.why.SATURN.SETTING' | 'sdk.voice.rashifal.why.SATURN.DHAIYA' | 'sdk.voice.rashifal.event.INGRESS.GOOD' | 'sdk.voice.rashifal.event.INGRESS.NOT_GOOD' | 'sdk.voice.rashifal.event.STATION_RETROGRADE.GOOD' | 'sdk.voice.rashifal.event.STATION_RETROGRADE.NOT_GOOD' | 'sdk.voice.rashifal.event.STATION_DIRECT.GOOD' | 'sdk.voice.rashifal.event.STATION_DIRECT.NOT_GOOD' | 'sdk.voice.rashifal.moon.GOOD' | 'sdk.voice.rashifal.moon.NOT_GOOD' | 'sdk.voice.rashifal.line.WORK.EXCELLENT' | 'sdk.voice.rashifal.line.WORK.GOOD' | 'sdk.voice.rashifal.line.WORK.MIXED' | 'sdk.voice.rashifal.line.WORK.CARE' | 'sdk.voice.rashifal.line.MONEY.EXCELLENT' | 'sdk.voice.rashifal.line.MONEY.GOOD' | 'sdk.voice.rashifal.line.MONEY.MIXED' | 'sdk.voice.rashifal.line.MONEY.CARE' | 'sdk.voice.rashifal.line.LOVE_FAMILY.EXCELLENT' | 'sdk.voice.rashifal.line.LOVE_FAMILY.GOOD' | 'sdk.voice.rashifal.line.LOVE_FAMILY.MIXED' | 'sdk.voice.rashifal.line.LOVE_FAMILY.CARE' | 'sdk.voice.rashifal.line.HEALTH.EXCELLENT' | 'sdk.voice.rashifal.line.HEALTH.GOOD' | 'sdk.voice.rashifal.line.HEALTH.MIXED' | 'sdk.voice.rashifal.line.HEALTH.CARE' | 'sdk.voice.rashifal.area.WORK.EXCELLENT' | 'sdk.voice.rashifal.area.WORK.GOOD' | 'sdk.voice.rashifal.area.WORK.MIXED' | 'sdk.voice.rashifal.area.WORK.CARE' | 'sdk.voice.rashifal.area.MONEY.EXCELLENT' | 'sdk.voice.rashifal.area.MONEY.GOOD' | 'sdk.voice.rashifal.area.MONEY.MIXED' | 'sdk.voice.rashifal.area.MONEY.CARE' | 'sdk.voice.rashifal.area.LOVE_FAMILY.EXCELLENT' | 'sdk.voice.rashifal.area.LOVE_FAMILY.GOOD' | 'sdk.voice.rashifal.area.LOVE_FAMILY.MIXED' | 'sdk.voice.rashifal.area.LOVE_FAMILY.CARE' | 'sdk.voice.rashifal.area.HEALTH.EXCELLENT' | 'sdk.voice.rashifal.area.HEALTH.GOOD' | 'sdk.voice.rashifal.area.HEALTH.MIXED' | 'sdk.voice.rashifal.area.HEALTH.CARE' | 'sdk.voice.rashifal.areaName' | 'sdk.voice.rashifal.areaLine.WORK.EXCELLENT' | 'sdk.voice.rashifal.areaLine.WORK.GOOD' | 'sdk.voice.rashifal.areaLine.WORK.MIXED' | 'sdk.voice.rashifal.areaLine.WORK.CARE' | 'sdk.voice.rashifal.areaLine.MONEY.EXCELLENT' | 'sdk.voice.rashifal.areaLine.MONEY.GOOD' | 'sdk.voice.rashifal.areaLine.MONEY.MIXED' | 'sdk.voice.rashifal.areaLine.MONEY.CARE' | 'sdk.voice.rashifal.areaLine.LOVE_FAMILY.EXCELLENT' | 'sdk.voice.rashifal.areaLine.LOVE_FAMILY.GOOD' | 'sdk.voice.rashifal.areaLine.LOVE_FAMILY.MIXED' | 'sdk.voice.rashifal.areaLine.LOVE_FAMILY.CARE' | 'sdk.voice.rashifal.areaLine.HEALTH.EXCELLENT' | 'sdk.voice.rashifal.areaLine.HEALTH.GOOD' | 'sdk.voice.rashifal.areaLine.HEALTH.MIXED' | 'sdk.voice.rashifal.areaLine.HEALTH.CARE' | 'sdk.voice.rashifal.week.EXCELLENT' | 'sdk.voice.rashifal.week.GOOD' | 'sdk.voice.rashifal.week.MIXED' | 'sdk.voice.rashifal.week.CARE' | 'sdk.voice.rashifal.week.BEST_DAY' | 'sdk.voice.rashifal.year.SLOW.GOOD' | 'sdk.voice.rashifal.year.SLOW.OBSTRUCTED' | 'sdk.voice.rashifal.year.SLOW.NOT_GOOD' | 'sdk.voice.festival.about' | 'sdk.voice.festival.observance' | 'sdk.voice.festival.who' | 'sdk.voice.muhurta.line' | 'sdk.voice.muhurta.favours.TITHI' | 'sdk.voice.muhurta.favours.NAKSHATRA' | 'sdk.voice.muhurta.favours.YOGA' | 'sdk.voice.muhurta.favours.KARANA' | 'sdk.voice.muhurta.favours.VARA' | 'sdk.voice.muhurta.favours.MONTH' | 'sdk.voice.muhurta.favours.SOLAR_MONTH' | 'sdk.voice.muhurta.favours.LAGNA' | 'sdk.voice.muhurta.favours.CHOGHADIYA' | 'sdk.voice.muhurta.favours.ABHIJIT' | 'sdk.voice.muhurta.favours.MUHURTA_YOGA' | 'sdk.voice.muhurta.favours.TARABALA' | 'sdk.voice.muhurta.favours.CHANDRABALA' | 'sdk.voice.muhurta.favours.BENEFIC_IN_LAGNA' | 'sdk.voice.muhurta.favours.EXALTED_IN_LAGNA' | 'sdk.voice.muhurta.favours.LUMINARY_IN_ELEVENTH' | 'sdk.voice.muhurta.favours.KENDRA_BENEFICS' | 'sdk.voice.muhurta.favours.VRISHA_VASTU' | 'sdk.voice.muhurta.despite.TITHI' | 'sdk.voice.muhurta.despite.NAKSHATRA' | 'sdk.voice.muhurta.despite.YOGA' | 'sdk.voice.muhurta.despite.KARANA' | 'sdk.voice.muhurta.despite.VARA' | 'sdk.voice.muhurta.despite.MONTH' | 'sdk.voice.muhurta.despite.SOLAR_MONTH' | 'sdk.voice.muhurta.despite.LAGNA' | 'sdk.voice.muhurta.despite.PADA' | 'sdk.voice.muhurta.despite.KAALA' | 'sdk.voice.muhurta.despite.CHOGHADIYA' | 'sdk.voice.muhurta.despite.MUHURTA_YOGA' | 'sdk.voice.muhurta.despite.TARABALA' | 'sdk.voice.muhurta.despite.CHANDRABALA' | 'sdk.voice.muhurta.despite.KARTARI' | 'sdk.voice.muhurta.despite.MOON_IN_DUSTHANA' | 'sdk.voice.muhurta.despite.MOON_JOINED' | 'sdk.voice.muhurta.despite.VENUS_IN_SIXTH' | 'sdk.voice.muhurta.despite.MARS_IN_EIGHTH' | 'sdk.voice.muhurta.despite.ASHTAMA_LAGNA' | 'sdk.voice.muhurta.despite.KUNAVAMSA' | 'sdk.voice.muhurta.despite.PANCHAKA_REMAINDER' | 'sdk.voice.muhurta.despite.LAGNA_TYAJYA' | 'sdk.voice.muhurta.despite.SEVENTH_OCCUPIED' | 'sdk.voice.muhurta.despite.MALEFIC_IN_LAGNA' | 'sdk.voice.muhurta.despite.UNWANTED_PLACEMENT' | 'sdk.voice.muhurta.despite.VARJYAM' | 'sdk.voice.muhurta.despite.GHATA' | 'sdk.voice.muhurta.despite.ASHUBHA_YOGA' | 'sdk.voice.muhurta.despite.VRISHA_VASTU' | 'sdk.voice.muhurta.despite.PRADOSHA' | 'sdk.voice.muhurta.avoided.TITHI' | 'sdk.voice.muhurta.avoided.NAKSHATRA' | 'sdk.voice.muhurta.avoided.YOGA' | 'sdk.voice.muhurta.avoided.KARANA' | 'sdk.voice.muhurta.avoided.VARA' | 'sdk.voice.muhurta.avoided.MONTH' | 'sdk.voice.muhurta.avoided.SOLAR_MONTH' | 'sdk.voice.muhurta.avoided.LAGNA' | 'sdk.voice.muhurta.avoided.PADA' | 'sdk.voice.muhurta.avoided.KAALA' | 'sdk.voice.muhurta.avoided.CHOGHADIYA' | 'sdk.voice.muhurta.avoided.MUHURTA_YOGA' | 'sdk.voice.muhurta.avoided.TARABALA' | 'sdk.voice.muhurta.avoided.CHANDRABALA' | 'sdk.voice.muhurta.avoided.KARTARI' | 'sdk.voice.muhurta.avoided.MOON_IN_DUSTHANA' | 'sdk.voice.muhurta.avoided.MOON_JOINED' | 'sdk.voice.muhurta.avoided.VENUS_IN_SIXTH' | 'sdk.voice.muhurta.avoided.MARS_IN_EIGHTH' | 'sdk.voice.muhurta.avoided.ASHTAMA_LAGNA' | 'sdk.voice.muhurta.avoided.KUNAVAMSA' | 'sdk.voice.muhurta.avoided.PANCHAKA_REMAINDER' | 'sdk.voice.muhurta.avoided.LAGNA_TYAJYA' | 'sdk.voice.muhurta.avoided.SEVENTH_OCCUPIED' | 'sdk.voice.muhurta.avoided.MALEFIC_IN_LAGNA' | 'sdk.voice.muhurta.avoided.UNWANTED_PLACEMENT' | 'sdk.voice.muhurta.avoided.VARJYAM' | 'sdk.voice.muhurta.avoided.GHATA' | 'sdk.voice.muhurta.avoided.ASHUBHA_YOGA' | 'sdk.voice.muhurta.avoided.VRISHA_VASTU' | 'sdk.voice.muhurta.avoided.PRADOSHA';
+export type MessageKey = 'sdk.amount.words' | 'sdk.amount.only' | 'sdk.amount.INR.major' | 'sdk.amount.INR.minor' | 'sdk.amount.NPR.major' | 'sdk.amount.NPR.minor' | 'sdk.aspect.cast' | 'sdk.aspect.mutual' | 'sdk.calendar.weekdayName' | 'sdk.calendar.weekdayShort' | 'sdk.calendar.lunarMonth' | 'sdk.calendar.nepalSambatMonth' | 'sdk.calendar.nepalSambatHalf' | 'sdk.calendar.nepalSambatDate' | 'sdk.calendar.parana' | 'sdk.calendar.GREGORIAN.monthName' | 'sdk.calendar.GREGORIAN.monthShort' | 'sdk.calendar.GREGORIAN.monthYear' | 'sdk.calendar.GREGORIAN.monthYearRange' | 'sdk.calendar.GREGORIAN.date.numeric' | 'sdk.calendar.GREGORIAN.date.long' | 'sdk.calendar.GREGORIAN.date.full' | 'sdk.calendar.JULIAN.monthName' | 'sdk.calendar.JULIAN.monthShort' | 'sdk.calendar.JULIAN.monthYear' | 'sdk.calendar.JULIAN.monthYearRange' | 'sdk.calendar.JULIAN.date.numeric' | 'sdk.calendar.JULIAN.date.long' | 'sdk.calendar.JULIAN.date.full' | 'sdk.calendar.MIXED.monthName' | 'sdk.calendar.MIXED.monthShort' | 'sdk.calendar.MIXED.monthYear' | 'sdk.calendar.MIXED.monthYearRange' | 'sdk.calendar.MIXED.date.numeric' | 'sdk.calendar.MIXED.date.long' | 'sdk.calendar.MIXED.date.full' | 'sdk.calendar.ISO_WEEK.date.numeric' | 'sdk.calendar.ISO_WEEK.date.long' | 'sdk.calendar.ISO_WEEK.date.full' | 'sdk.calendar.BIKRAM_SAMBAT.monthName' | 'sdk.calendar.BIKRAM_SAMBAT.monthShort' | 'sdk.calendar.BIKRAM_SAMBAT.monthYear' | 'sdk.calendar.BIKRAM_SAMBAT.monthYearRange' | 'sdk.calendar.BIKRAM_SAMBAT.date.numeric' | 'sdk.calendar.BIKRAM_SAMBAT.date.long' | 'sdk.calendar.BIKRAM_SAMBAT.date.full' | 'sdk.calendar.INDIAN_NATIONAL.monthName' | 'sdk.calendar.INDIAN_NATIONAL.monthShort' | 'sdk.calendar.INDIAN_NATIONAL.monthYear' | 'sdk.calendar.INDIAN_NATIONAL.monthYearRange' | 'sdk.calendar.INDIAN_NATIONAL.date.numeric' | 'sdk.calendar.INDIAN_NATIONAL.date.long' | 'sdk.calendar.INDIAN_NATIONAL.date.full' | 'sdk.calendar.HIJRI_TABULAR.monthName' | 'sdk.calendar.HIJRI_TABULAR.monthShort' | 'sdk.calendar.HIJRI_TABULAR.monthYear' | 'sdk.calendar.HIJRI_TABULAR.monthYearRange' | 'sdk.calendar.HIJRI_TABULAR.date.numeric' | 'sdk.calendar.HIJRI_TABULAR.date.long' | 'sdk.calendar.HIJRI_TABULAR.date.full' | 'sdk.calendar.HIJRI_SIGHTED.monthName' | 'sdk.calendar.HIJRI_SIGHTED.monthShort' | 'sdk.calendar.HIJRI_SIGHTED.monthYear' | 'sdk.calendar.HIJRI_SIGHTED.monthYearRange' | 'sdk.calendar.HIJRI_SIGHTED.date.numeric' | 'sdk.calendar.HIJRI_SIGHTED.date.long' | 'sdk.calendar.HIJRI_SIGHTED.date.full' | 'sdk.calendar.TIBETAN_PHUGPA.monthName' | 'sdk.calendar.TIBETAN_PHUGPA.monthShort' | 'sdk.calendar.TIBETAN_PHUGPA.monthYear' | 'sdk.calendar.TIBETAN_PHUGPA.monthYearRange' | 'sdk.calendar.TIBETAN_PHUGPA.date.numeric' | 'sdk.calendar.TIBETAN_PHUGPA.date.long' | 'sdk.calendar.TIBETAN_PHUGPA.date.full' | 'sdk.calendar.BANGLADESHI.monthName' | 'sdk.calendar.BANGLADESHI.monthShort' | 'sdk.calendar.BANGLADESHI.monthYear' | 'sdk.calendar.BANGLADESHI.monthYearRange' | 'sdk.calendar.BANGLADESHI.date.numeric' | 'sdk.calendar.BANGLADESHI.date.long' | 'sdk.calendar.BANGLADESHI.date.full' | 'sdk.calendar.ASSAM_SOLAR.monthName' | 'sdk.calendar.ASSAM_SOLAR.monthShort' | 'sdk.calendar.ASSAM_SOLAR.monthYear' | 'sdk.calendar.ASSAM_SOLAR.monthYearRange' | 'sdk.calendar.ASSAM_SOLAR.date.numeric' | 'sdk.calendar.ASSAM_SOLAR.date.long' | 'sdk.calendar.ASSAM_SOLAR.date.full' | 'sdk.calendar.time.numeric' | 'sdk.calendar.time.long' | 'sdk.calendar.time.numeric12' | 'sdk.calendar.time.long12' | 'sdk.calendar.datetime.join' | 'sdk.calendar.datetime.inZone' | 'sdk.calendar.ghati.numeric' | 'sdk.calendar.ghati.long' | 'sdk.calendar.duration.year' | 'sdk.calendar.duration.month' | 'sdk.calendar.duration.week' | 'sdk.calendar.duration.day' | 'sdk.calendar.duration.hour' | 'sdk.calendar.duration.minute' | 'sdk.calendar.duration.second' | 'sdk.calendar.duration.daysHours' | 'sdk.calendar.duration.hoursMinutes' | 'sdk.calendar.duration.hoursMinutesSeconds' | 'sdk.calendar.duration.weeksDays' | 'sdk.calendar.duration.yearsMonthsDays' | 'sdk.calendar.dayPeriod.am' | 'sdk.calendar.dayPeriod.pm' | 'sdk.calendar.dayPeriod.morning' | 'sdk.calendar.dayPeriod.afternoon' | 'sdk.calendar.dayPeriod.evening' | 'sdk.calendar.dayPeriod.night' | 'sdk.condition.dignity' | 'sdk.condition.navamsha' | 'sdk.condition.vargottama' | 'sdk.condition.retrograde' | 'sdk.condition.combust' | 'sdk.condition.friendship' | 'sdk.condition.age' | 'sdk.condition.wakefulness' | 'sdk.condition.brightness' | 'sdk.condition.lajjitadi' | 'sdk.condition.undecided' | 'sdk.day.vara' | 'sdk.day.tithi' | 'sdk.day.nakshatra' | 'sdk.day.yoga' | 'sdk.day.karana' | 'sdk.day.sun' | 'sdk.day.sunUp' | 'sdk.day.sunDown' | 'sdk.day.sunSign' | 'sdk.day.sankranti' | 'sdk.day.moonSign' | 'sdk.day.moonrise' | 'sdk.day.moonset' | 'sdk.day.month' | 'sdk.day.ritu' | 'sdk.day.ayana' | 'sdk.day.kaala' | 'sdk.day.abhijit' | 'sdk.day.punyaKala' | 'sdk.karaka.ofSeven' | 'sdk.karaka.ofEight' | 'sdk.matching.band' | 'sdk.matching.graded' | 'sdk.naming.pada' | 'sdk.naming.by' | 'sdk.naming.syllables' | 'sdk.naming.counted' | 'sdk.naming.clause' | 'sdk.naming.holds' | 'sdk.naming.source' | 'sdk.phala.grahaInBhava' | 'sdk.phala.lagnaRashi' | 'sdk.phala.tithi' | 'sdk.phala.vara' | 'sdk.phala.nakshatra' | 'sdk.phala.yoga' | 'sdk.phala.namakarana' | 'sdk.phala.gana' | 'sdk.phala.nadi' | 'sdk.phala.yoni' | 'sdk.phala.varna' | 'sdk.phala.tatwa' | 'sdk.phala.dashaLord' | 'sdk.phala.dashaActivation' | 'sdk.phala.avasthaBaladi' | 'sdk.phala.avasthaJagradadi' | 'sdk.phala.avasthaDeeptadi' | 'sdk.phala.avasthaLajjitadi' | 'sdk.phala.dignity' | 'sdk.phala.state' | 'sdk.phala.sadeSati' | 'sdk.rashifal.saturn' | 'sdk.rashifal.passing' | 'sdk.rashifal.ingress' | 'sdk.rashifal.station' | 'sdk.reading.effect' | 'sdk.reading.says' | 'sdk.reading.timing' | 'sdk.reading.lifeSpan' | 'sdk.reading.lifeClass' | 'sdk.reading.participants' | 'sdk.reading.status' | 'sdk.reading.severity' | 'sdk.reason.appName' | 'sdk.reason.welcome' | 'sdk.reason.grahaInBhava' | 'sdk.reason.bhavaInRashi' | 'sdk.reason.chalitShift' | 'sdk.reason.grahaInRashi' | 'sdk.reason.pointInRashi' | 'sdk.reason.grahaAt' | 'sdk.reason.pointAt' | 'sdk.reason.exactLongitude' | 'sdk.reason.conjunction' | 'sdk.reason.rashiNature' | 'sdk.reason.greeting' | 'sdk.reason.lordship' | 'sdk.reason.occupants' | 'sdk.reason.strength.score' | 'sdk.reason.strength.meets' | 'sdk.reason.strength.rank' | 'sdk.reason.dasha.phase' | 'sdk.reason.dasha.place' | 'sdk.reason.dasha.points' | 'sdk.reason.dasha.favour' | 'sdk.reason.panchanga.tithi' | 'sdk.reason.panchanga.vara' | 'sdk.reason.panchanga.nakshatra' | 'sdk.reason.panchanga.pada' | 'sdk.reason.panchanga.yoga' | 'sdk.reason.panchanga.karana' | 'sdk.reason.panchanga.byDay' | 'sdk.reason.bhavaBala' | 'sdk.reason.vimshopaka' | 'sdk.reason.ashtakavarga' | 'sdk.reason.sarvashtakavarga' | 'sdk.reason.gochar.from' | 'sdk.reason.gochar.transit' | 'sdk.reason.gochar.vedha' | 'sdk.reason.gochar.fruition' | 'sdk.reason.gochar.ashtakavarga' | 'sdk.rite.ashauchKind' | 'sdk.rite.ashauchLength' | 'sdk.rite.ashauchDays' | 'sdk.rite.relation' | 'sdk.rite.clause' | 'sdk.rite.rite' | 'sdk.rite.riteVerdict' | 'sdk.rite.riteBeginning' | 'sdk.rite.kinKeeps' | 'sdk.rite.firstYearRite' | 'sdk.rite.riteForm' | 'sdk.rite.sapindanaAt' | 'sdk.rite.anniversaryKind' | 'sdk.sankalpa.himavatkhande' | 'sdk.sankalpa.himavatkhandePlace' | 'sdk.sankalpa.himavatkhandeMonth' | 'sdk.sankalpa.himavatkhandePitris' | 'sdk.sankalpa.himavatkhandeVara' | 'sdk.settings.effect.frame.zodiac' | 'sdk.settings.effect.frame.ayanamsha' | 'sdk.settings.effect.frame.ayanamshaBasis' | 'sdk.settings.effect.frame.node' | 'sdk.settings.effect.frame.centre' | 'sdk.settings.effect.frame.positions' | 'sdk.settings.effect.frame.siddhanta' | 'sdk.settings.effect.frame.nakshatraScheme' | 'sdk.settings.effect.frame.precession' | 'sdk.settings.effect.frame.nutation' | 'sdk.settings.effect.frame.frameBias' | 'sdk.settings.effect.houses.placementSystem' | 'sdk.settings.effect.houses.chalitSystem' | 'sdk.settings.effect.houses.moduleOverrides' | 'sdk.settings.effect.houses.polarPolicy' | 'sdk.settings.effect.day.sunrise' | 'sdk.settings.effect.day.moonrise' | 'sdk.settings.effect.day.dayBoundary' | 'sdk.settings.effect.day.polarDayPolicy' | 'sdk.settings.effect.day.ghatiReckoning' | 'sdk.settings.effect.day.horaReckoning' | 'sdk.settings.effect.day.horizon' | 'sdk.settings.effect.panchanga.centre' | 'sdk.settings.effect.panchanga.moonEvents' | 'sdk.settings.effect.panchanga.muhurtaTables' | 'sdk.settings.effect.panchanga.panchakaStart' | 'sdk.settings.effect.panchanga.panchakaName' | 'sdk.settings.effect.panchanga.shivaVasa' | 'sdk.settings.effect.panchanga.varjyam' | 'sdk.settings.effect.panchanga.amritKalam' | 'sdk.settings.effect.panchanga.lagnaTable' | 'sdk.settings.effect.panchanga.durmuhurta' | 'sdk.settings.effect.panchanga.punyaKala' | 'sdk.settings.effect.panchanga.ritu' | 'sdk.settings.effect.panchanga.solarMonthStart' | 'sdk.settings.effect.panchanga.eclipseShadow' | 'sdk.settings.effect.panchanga.eclipseHorizon' | 'sdk.settings.effect.panchanga.eclipseVedha' | 'sdk.settings.effect.time.dstGap' | 'sdk.settings.effect.time.dstOverlap' | 'sdk.settings.effect.time.unknownTime' | 'sdk.settings.effect.time.deltaT' | 'sdk.settings.effect.time.dut1' | 'sdk.settings.effect.time.siderealTime' | 'sdk.settings.effect.dasha.balance' | 'sdk.settings.effect.dasha.yearLength' | 'sdk.settings.effect.dasha.depth' | 'sdk.settings.effect.dasha.seedOverflow' | 'sdk.settings.effect.dasha.ashtottariGrouping' | 'sdk.settings.effect.dasha.birthPeriod' | 'sdk.settings.effect.dasha.afterCycle' | 'sdk.settings.effect.dasha.kalachakraMembership' | 'sdk.settings.effect.dasha.kalachakraBalance' | 'sdk.settings.effect.dasha.kalachakraAfterNinth' | 'sdk.settings.effect.dasha.shantaSign' | 'sdk.settings.effect.dasha.dualLord' | 'sdk.settings.effect.dasha.rashiStart' | 'sdk.settings.effect.dasha.releasingSharedSign' | 'sdk.settings.effect.dasha.firdariaNodes' | 'sdk.settings.effect.dasha.decennialDivision' | 'sdk.settings.effect.dasha.karakaDivision' | 'sdk.settings.effect.dasha.strongestGraha' | 'sdk.settings.effect.dasha.ayurdayaPlace' | 'sdk.settings.effect.dasha.naisargikaDivision' | 'sdk.settings.effect.dasha.ayurdayaSpan' | 'sdk.settings.effect.dasha.ayurdayaReadings' | 'sdk.settings.effect.jaimini.charaKarakas' | 'sdk.settings.effect.jaimini.eightKarakaOrder' | 'sdk.settings.effect.jaimini.nodeCoLordship' | 'sdk.settings.effect.jaimini.brahma' | 'sdk.settings.effect.jaimini.grahaArudhaException' | 'sdk.settings.effect.jaimini.sevenKarakaOrder' | 'sdk.settings.effect.gochar.nodeVedha' | 'sdk.settings.effect.gochar.nodeObstruction' | 'sdk.settings.effect.gochar.ashtakavargaGoodFrom' | 'sdk.settings.effect.gochar.transitCentre' | 'sdk.settings.effect.kp.rulingCount' | 'sdk.settings.effect.kp.dayLordDay' | 'sdk.settings.effect.kp.nodeRulers' | 'sdk.settings.effect.kp.retrogradeRejection' | 'sdk.settings.effect.aspect.nodeAspects' | 'sdk.settings.effect.aspect.drishtiTable' | 'sdk.settings.effect.state.combustionOrbs' | 'sdk.settings.effect.state.sayanadiGhatis' | 'sdk.settings.effect.state.sayanadiNodes' | 'sdk.settings.effect.state.pushkaraBhaga' | 'sdk.settings.effect.state.maranaSaturn' | 'sdk.settings.effect.state.maranaVenus' | 'sdk.settings.effect.strength.balaScheme' | 'sdk.settings.effect.strength.ekadhipatya' | 'sdk.settings.effect.strength.shodhana' | 'sdk.settings.effect.strength.moonBinduFromJupiter' | 'sdk.settings.effect.strength.vimshopaka' | 'sdk.settings.effect.strength.saptavargaja' | 'sdk.settings.effect.strength.nathonnatha' | 'sdk.settings.effect.strength.preDawnNight' | 'sdk.settings.effect.strength.sunAyana' | 'sdk.settings.effect.strength.moonPaksha' | 'sdk.settings.effect.strength.luminaryCheshta' | 'sdk.settings.effect.strength.kranti' | 'sdk.settings.effect.strength.kaalaLords' | 'sdk.settings.effect.strength.dig' | 'sdk.settings.effect.strength.drik' | 'sdk.settings.effect.strength.naisargika' | 'sdk.settings.effect.strength.requiredRupas' | 'sdk.settings.effect.strength.drekkana' | 'sdk.settings.effect.strength.benefics' | 'sdk.settings.effect.strength.cheshta' | 'sdk.settings.effect.strength.yuddha' | 'sdk.settings.effect.strength.ishtaKashta' | 'sdk.settings.effect.strength.bhavaDivision' | 'sdk.settings.effect.strength.bhavaDig' | 'sdk.settings.effect.strength.bhavaDrishti' | 'sdk.settings.effect.strength.bhavaSpecialRules' | 'sdk.settings.effect.vargas.unattestedDn' | 'sdk.settings.effect.vargas.schemes' | 'sdk.settings.effect.calendars.civilCalendar' | 'sdk.settings.effect.calendars.lunarMonth' | 'sdk.settings.effect.calendars.samvatsara' | 'sdk.settings.effect.calendars.eras' | 'sdk.settings.effect.calendars.marginalMonthMinutes' | 'sdk.settings.effect.calendars.kiratYele' | 'sdk.settings.effect.calendars.hijriCriterion' | 'sdk.settings.effect.calendars.hijriZone' | 'sdk.settings.effect.festivals.observer' | 'sdk.settings.effect.provider.overrides' | 'sdk.settings.effect.provider.tier' | 'sdk.settings.effect.provider.cacheCells' | 'sdk.settings.effect.output.precision' | 'sdk.settings.effect.rashifal.scoreBands' | 'sdk.settings.reason.monthDecision.label' | 'sdk.settings.reason.monthDecision.note' | 'sdk.settings.reason.limbAtSunrise.label' | 'sdk.settings.reason.limbAtSunrise.note' | 'sdk.settings.reason.sunrise.label' | 'sdk.settings.reason.sunrise.note' | 'sdk.settings.reason.model.label' | 'sdk.settings.reason.model.note' | 'sdk.settings.reason.rule.label' | 'sdk.settings.reason.rule.note' | 'sdk.settings.label.frame.zodiac' | 'sdk.settings.label.frame.ayanamsha' | 'sdk.settings.label.frame.ayanamshaBasis' | 'sdk.settings.label.frame.node' | 'sdk.settings.label.frame.centre' | 'sdk.settings.label.frame.positions' | 'sdk.settings.label.frame.siddhanta' | 'sdk.settings.label.frame.nakshatraScheme' | 'sdk.settings.label.frame.precession' | 'sdk.settings.label.frame.nutation' | 'sdk.settings.label.frame.frameBias' | 'sdk.settings.label.houses.placementSystem' | 'sdk.settings.label.houses.chalitSystem' | 'sdk.settings.label.houses.moduleOverrides' | 'sdk.settings.label.houses.polarPolicy' | 'sdk.settings.label.day.sunrise' | 'sdk.settings.label.day.moonrise' | 'sdk.settings.label.day.dayBoundary' | 'sdk.settings.label.day.polarDayPolicy' | 'sdk.settings.label.day.ghatiReckoning' | 'sdk.settings.label.day.horaReckoning' | 'sdk.settings.label.day.horizon' | 'sdk.settings.label.panchanga.centre' | 'sdk.settings.label.panchanga.moonEvents' | 'sdk.settings.label.panchanga.muhurtaTables' | 'sdk.settings.label.panchanga.panchakaStart' | 'sdk.settings.label.panchanga.panchakaName' | 'sdk.settings.label.panchanga.shivaVasa' | 'sdk.settings.label.panchanga.varjyam' | 'sdk.settings.label.panchanga.amritKalam' | 'sdk.settings.label.panchanga.lagnaTable' | 'sdk.settings.label.panchanga.durmuhurta' | 'sdk.settings.label.panchanga.punyaKala' | 'sdk.settings.label.panchanga.ritu' | 'sdk.settings.label.panchanga.solarMonthStart' | 'sdk.settings.label.panchanga.eclipseShadow' | 'sdk.settings.label.panchanga.eclipseHorizon' | 'sdk.settings.label.panchanga.eclipseVedha' | 'sdk.settings.label.time.dstGap' | 'sdk.settings.label.time.dstOverlap' | 'sdk.settings.label.time.unknownTime' | 'sdk.settings.label.time.deltaT' | 'sdk.settings.label.time.dut1' | 'sdk.settings.label.time.siderealTime' | 'sdk.settings.label.dasha.balance' | 'sdk.settings.label.dasha.yearLength' | 'sdk.settings.label.dasha.depth' | 'sdk.settings.label.dasha.seedOverflow' | 'sdk.settings.label.dasha.ashtottariGrouping' | 'sdk.settings.label.dasha.birthPeriod' | 'sdk.settings.label.dasha.afterCycle' | 'sdk.settings.label.dasha.kalachakraMembership' | 'sdk.settings.label.dasha.kalachakraBalance' | 'sdk.settings.label.dasha.kalachakraAfterNinth' | 'sdk.settings.label.dasha.shantaSign' | 'sdk.settings.label.dasha.dualLord' | 'sdk.settings.label.dasha.rashiStart' | 'sdk.settings.label.dasha.releasingSharedSign' | 'sdk.settings.label.dasha.firdariaNodes' | 'sdk.settings.label.dasha.decennialDivision' | 'sdk.settings.label.dasha.karakaDivision' | 'sdk.settings.label.dasha.strongestGraha' | 'sdk.settings.label.dasha.ayurdayaPlace' | 'sdk.settings.label.dasha.naisargikaDivision' | 'sdk.settings.label.dasha.ayurdayaSpan' | 'sdk.settings.label.dasha.ayurdayaReadings' | 'sdk.settings.label.jaimini.charaKarakas' | 'sdk.settings.label.jaimini.eightKarakaOrder' | 'sdk.settings.label.jaimini.nodeCoLordship' | 'sdk.settings.label.jaimini.brahma' | 'sdk.settings.label.jaimini.grahaArudhaException' | 'sdk.settings.label.jaimini.sevenKarakaOrder' | 'sdk.settings.label.gochar.nodeVedha' | 'sdk.settings.label.gochar.nodeObstruction' | 'sdk.settings.label.gochar.ashtakavargaGoodFrom' | 'sdk.settings.label.gochar.transitCentre' | 'sdk.settings.label.rashifal.scoreBands' | 'sdk.settings.label.kp.rulingCount' | 'sdk.settings.label.kp.dayLordDay' | 'sdk.settings.label.kp.nodeRulers' | 'sdk.settings.label.kp.retrogradeRejection' | 'sdk.settings.label.aspect.nodeAspects' | 'sdk.settings.label.aspect.drishtiTable' | 'sdk.settings.label.state.combustionOrbs' | 'sdk.settings.label.state.sayanadiGhatis' | 'sdk.settings.label.state.sayanadiNodes' | 'sdk.settings.label.state.pushkaraBhaga' | 'sdk.settings.label.state.maranaSaturn' | 'sdk.settings.label.state.maranaVenus' | 'sdk.settings.label.strength.balaScheme' | 'sdk.settings.label.strength.ekadhipatya' | 'sdk.settings.label.strength.shodhana' | 'sdk.settings.label.strength.moonBinduFromJupiter' | 'sdk.settings.label.strength.vimshopaka' | 'sdk.settings.label.strength.saptavargaja' | 'sdk.settings.label.strength.nathonnatha' | 'sdk.settings.label.strength.preDawnNight' | 'sdk.settings.label.strength.sunAyana' | 'sdk.settings.label.strength.moonPaksha' | 'sdk.settings.label.strength.luminaryCheshta' | 'sdk.settings.label.strength.kranti' | 'sdk.settings.label.strength.kaalaLords' | 'sdk.settings.label.strength.dig' | 'sdk.settings.label.strength.drik' | 'sdk.settings.label.strength.naisargika' | 'sdk.settings.label.strength.requiredRupas' | 'sdk.settings.label.strength.drekkana' | 'sdk.settings.label.strength.benefics' | 'sdk.settings.label.strength.cheshta' | 'sdk.settings.label.strength.yuddha' | 'sdk.settings.label.strength.ishtaKashta' | 'sdk.settings.label.strength.bhavaDivision' | 'sdk.settings.label.strength.bhavaDig' | 'sdk.settings.label.strength.bhavaDrishti' | 'sdk.settings.label.strength.bhavaSpecialRules' | 'sdk.settings.label.vargas.unattestedDn' | 'sdk.settings.label.vargas.schemes' | 'sdk.settings.label.calendars.civilCalendar' | 'sdk.settings.label.calendars.lunarMonth' | 'sdk.settings.label.calendars.samvatsara' | 'sdk.settings.label.calendars.eras' | 'sdk.settings.label.calendars.marginalMonthMinutes' | 'sdk.settings.label.calendars.kiratYele' | 'sdk.settings.label.calendars.hijriCriterion' | 'sdk.settings.label.calendars.hijriZone' | 'sdk.settings.label.festivals.observer' | 'sdk.settings.label.provider.overrides' | 'sdk.settings.label.provider.tier' | 'sdk.settings.label.provider.cacheCells' | 'sdk.settings.label.output.precision' | 'sdk.settings.value.zodiac.TROPICAL' | 'sdk.settings.value.zodiac.SIDEREAL' | 'sdk.settings.value.ayanamshaBasis.MEAN' | 'sdk.settings.value.ayanamshaBasis.TRUE' | 'sdk.settings.value.node.MEAN' | 'sdk.settings.value.node.TRUE' | 'sdk.settings.value.centre.GEOCENTRIC' | 'sdk.settings.value.centre.TOPOCENTRIC' | 'sdk.settings.value.positions.APPARENT' | 'sdk.settings.value.positions.TRUE' | 'sdk.settings.value.nakshatraScheme.TWENTY_SEVEN' | 'sdk.settings.value.nakshatraScheme.TWENTY_EIGHT' | 'sdk.settings.value.polarPolicy.ERROR' | 'sdk.settings.value.polarPolicy.FALLBACK_WHOLE_SIGN' | 'sdk.settings.value.polarPolicy.FALLBACK_PORPHYRY' | 'sdk.settings.value.polarPolicy.CLAMP' | 'sdk.settings.value.sunrise.CENTRE_NO_REFRACTION' | 'sdk.settings.value.sunrise.UPPER_LIMB_REFRACTION' | 'sdk.settings.value.sunrise.LOWER_LIMB_REFRACTION' | 'sdk.settings.value.sunrise.CENTRE_REFRACTION' | 'sdk.settings.value.sunrise.UPPER_LIMB_NO_REFRACTION' | 'sdk.settings.value.sunrise.LOWER_LIMB_NO_REFRACTION' | 'sdk.settings.value.dayBoundary.MIDNIGHT' | 'sdk.settings.value.dayBoundary.SUNRISE' | 'sdk.settings.value.dayBoundary.SUNSET' | 'sdk.settings.value.dayBoundary.NOON' | 'sdk.settings.value.polarDayPolicy.UNDEFINED' | 'sdk.settings.value.polarDayPolicy.NEAREST_EVENT' | 'sdk.settings.value.polarDayPolicy.CIVIL_MIDNIGHT' | 'sdk.settings.value.ghatiReckoning.CIVIL' | 'sdk.settings.value.ghatiReckoning.PROPORTIONAL' | 'sdk.settings.value.dualLord.BPHS' | 'sdk.settings.value.dualLord.KENDRA' | 'sdk.settings.value.rashiStart.STRONGER' | 'sdk.settings.value.rashiStart.LAGNA' | 'sdk.settings.value.releasingSharedSign.NEXT' | 'sdk.settings.value.releasingSharedSign.SAME' | 'sdk.settings.value.firdariaNodes.END' | 'sdk.settings.value.firdariaNodes.AFTER_MARS' | 'sdk.settings.value.decennialDivision.PROPORTIONAL' | 'sdk.settings.value.decennialDivision.CYCLES' | 'sdk.settings.value.grahaDivision.PROPORTIONAL' | 'sdk.settings.value.grahaDivision.EQUAL' | 'sdk.settings.value.strongestGraha.SHADBALA_TOTAL' | 'sdk.settings.value.strongestGraha.SHADBALA_RATIO' | 'sdk.settings.value.antardashaPlace.SHARE' | 'sdk.settings.value.antardashaPlace.HOUSE' | 'sdk.settings.value.naisargikaDivision.SHARES' | 'sdk.settings.value.naisargikaDivision.PROPORTIONAL' | 'sdk.settings.value.naisargikaDivision.EQUAL' | 'sdk.settings.value.ayurdayaSpan.STRONGEST' | 'sdk.settings.value.ayurdayaSpan.PINDAYU' | 'sdk.settings.value.ayurdayaSpan.AMSAYU' | 'sdk.settings.value.ayurdayaSpan.NISARGAYU' | 'sdk.settings.value.ayurdayaReadings.BPHS' | 'sdk.settings.value.ayurdayaReadings.JATAKA_PARIJATA' | 'sdk.settings.value.shantaSign.FRIENDLY' | 'sdk.settings.value.shantaSign.FRIEND' | 'sdk.settings.value.sayanadiGhatis.ELAPSED' | 'sdk.settings.value.sayanadiGhatis.RUNNING' | 'sdk.settings.value.sayanadiNodes.NINE_GRAHA_ORDER' | 'sdk.settings.value.sayanadiNodes.SHARED_WITH_RAHU' | 'sdk.settings.value.pushkaraBhaga.VIDYAMADHAVIYA' | 'sdk.settings.value.pushkaraBhaga.JATAKA_PARIJATA' | 'sdk.settings.value.maranaSaturn.FIRST' | 'sdk.settings.value.maranaSaturn.BIRTH_STAR' | 'sdk.settings.value.maranaVenus.SIXTH' | 'sdk.settings.value.maranaVenus.ENEMY_SIGN' | 'sdk.settings.value.moonEvents.WINDOW' | 'sdk.settings.value.moonEvents.CIVIL_DAY' | 'sdk.settings.value.panchakaStart.AQUARIUS' | 'sdk.settings.value.panchakaStart.DHANISHTHA' | 'sdk.settings.value.varjyam.MUHURTA_CHINTAMANI' | 'sdk.settings.value.varjyam.RAMAN' | 'sdk.settings.value.varjyam.NONE' | 'sdk.settings.value.amritKalam.RAMAN' | 'sdk.settings.value.amritKalam.PRASNA_MARGA' | 'sdk.settings.value.amritKalam.NONE' | 'sdk.settings.value.durmuhurtaTable.MUHURTA_CHINTAMANI' | 'sdk.settings.value.durmuhurtaTable.RAMAN' | 'sdk.settings.value.panchakaName.WEEKDAY' | 'sdk.settings.value.panchakaName.NONE' | 'sdk.settings.value.shivaVasaReading.PRINTED' | 'sdk.settings.value.shivaVasaReading.NONE' | 'sdk.settings.value.punyaKalaTable.DHARMASINDHU' | 'sdk.settings.value.punyaKalaTable.HEMADRI' | 'sdk.settings.value.punyaKalaTable.MADHAVA' | 'sdk.settings.value.rituReckoning.SOLAR' | 'sdk.settings.value.rituReckoning.LUNAR' | 'sdk.settings.value.rituReckoning.TROPICAL' | 'sdk.settings.value.eclipseShadow.DANJON' | 'sdk.settings.value.eclipseShadow.CHAUVENET' | 'sdk.settings.value.eclipseVedha.DHARMASINDHU' | 'sdk.settings.value.eclipseVedha.FULL_LUNAR_FOUR' | 'sdk.settings.value.eclipseVedha.FIXED_HOURS' | 'sdk.settings.value.solarMonthStart.PUNYAKALA' | 'sdk.settings.value.solarMonthStart.SANKRANTI_DAY' | 'sdk.settings.value.solarMonthStart.FOLLOWING_DAY' | 'sdk.settings.value.solarMonthStart.SUNRISE_TO_SUNRISE' | 'sdk.settings.value.solarMonthStart.BEFORE_SUNSET' | 'sdk.settings.value.solarMonthStart.BEFORE_APARAHNA' | 'sdk.settings.value.solarMonthStart.BIKRAM_SAMBAT' | 'sdk.settings.value.horaReckoning.PROPORTIONAL' | 'sdk.settings.value.horaReckoning.EQUAL' | 'sdk.settings.value.dstGap.ERROR' | 'sdk.settings.value.dstGap.SHIFT_FORWARD' | 'sdk.settings.value.dstOverlap.EARLIER' | 'sdk.settings.value.dstOverlap.LATER' | 'sdk.settings.value.dstOverlap.ERROR' | 'sdk.settings.value.unknownTime.REFUSE' | 'sdk.settings.value.unknownTime.NOON' | 'sdk.settings.value.unknownTime.SUNRISE' | 'sdk.settings.value.unknownTime.MIDNIGHT' | 'sdk.settings.value.deltaT.TABLE_THEN_MODEL' | 'sdk.settings.value.deltaT.ESPENAK_MEEUS_2006' | 'sdk.settings.value.deltaT.STEPHENSON_MORRISON_HOHENKERK_2016' | 'sdk.settings.value.deltaT.PROVIDER' | 'sdk.settings.value.precession.VONDRAK_2011' | 'sdk.settings.value.precession.IAU_2006' | 'sdk.settings.value.precession.IAU_1976' | 'sdk.settings.value.precession.NEWCOMB' | 'sdk.settings.value.nutation.IAU_2000B' | 'sdk.settings.value.nutation.IAU_2000A' | 'sdk.settings.value.nutation.IAU_1980' | 'sdk.settings.value.frameBias.IAU_2006' | 'sdk.settings.value.frameBias.IAU_2000' | 'sdk.settings.value.frameBias.NONE' | 'sdk.settings.value.siderealTime.IERS_2010' | 'sdk.settings.value.siderealTime.IAU_2006' | 'sdk.settings.value.siderealTime.IAU_1976' | 'sdk.settings.value.siderealTime.LONG_TERM' | 'sdk.settings.value.refractionFormula.BENNETT' | 'sdk.settings.value.refractionFormula.SAEMUNDSSON' | 'sdk.settings.value.refractionFormula.SINCLAIR' | 'sdk.settings.value.risingLatitude.BODY' | 'sdk.settings.value.risingLatitude.ZERO' | 'sdk.settings.value.dip.NONE' | 'sdk.settings.value.dip.GEOMETRIC' | 'sdk.settings.value.dip.REFRACTED' | 'sdk.settings.value.balance.SPATIAL' | 'sdk.settings.value.balance.TEMPORAL' | 'sdk.settings.value.yearLength.JULIAN_365_25' | 'sdk.settings.value.yearLength.SAVANA_360' | 'sdk.settings.value.yearLength.SIDEREAL' | 'sdk.settings.value.yearLength.TROPICAL' | 'sdk.settings.value.yearLength.LUNAR' | 'sdk.settings.value.yearLength.NAKSHATRA_324' | 'sdk.settings.value.birthPeriod.COMPRESSED' | 'sdk.settings.value.birthPeriod.ELAPSED' | 'sdk.settings.value.afterCycle.END' | 'sdk.settings.value.afterCycle.REPEAT' | 'sdk.settings.value.kalachakraMembership.LISTED' | 'sdk.settings.value.kalachakraMembership.TRIAD' | 'sdk.settings.value.kalachakraBalance.FIRST_SIGN' | 'sdk.settings.value.kalachakraBalance.WHOLE_PADA' | 'sdk.settings.value.kalachakraAfterNinth.REVERSE' | 'sdk.settings.value.kalachakraAfterNinth.REPEAT' | 'sdk.settings.value.ashtottariGrouping.THREE_EACH' | 'sdk.settings.value.ashtottariGrouping.FOUR_AND_THREE' | 'sdk.settings.value.seedOverflow.WRAP_TO_START' | 'sdk.settings.value.seedOverflow.REJECT' | 'sdk.settings.value.charaKarakas.SEVEN' | 'sdk.settings.value.charaKarakas.EIGHT' | 'sdk.settings.value.charaKarakas.EIGHT_ON_A_TIE' | 'sdk.settings.value.sevenKarakaOrder.JAIMINI' | 'sdk.settings.value.sevenKarakaOrder.MATRI_IS_PUTRA' | 'sdk.settings.value.eightKarakaOrder.PARASHARA' | 'sdk.settings.value.eightKarakaOrder.PITRIKARAKA_LAST' | 'sdk.settings.value.brahmaRule.VERSES' | 'sdk.settings.value.brahmaRule.TRANSLATORS_NOTE' | 'sdk.settings.value.nodeVedha.LIKE_THE_SUN' | 'sdk.settings.value.nodeVedha.NONE' | 'sdk.settings.value.nodeObstruction.NOT_EACH_OTHER' | 'sdk.settings.value.nodeObstruction.EACH_OTHER_TOO' | 'sdk.settings.value.nodeObstruction.NONE' | 'sdk.settings.value.ashtakavargaGoodFrom.FIVE' | 'sdk.settings.value.ashtakavargaGoodFrom.FOUR' | 'sdk.settings.value.transitCentre.AS_CHART' | 'sdk.settings.value.transitCentre.GEOCENTRIC' | 'sdk.settings.value.transitCentre.TOPOCENTRIC' | 'sdk.settings.value.grahaArudhaException.NONE' | 'sdk.settings.value.grahaArudhaException.AS_BHAVAS' | 'sdk.settings.value.nodeCoLordship.NONE' | 'sdk.settings.value.nodeCoLordship.STRONGER_LORD' | 'sdk.settings.value.nodeCoLordship.BOTH' | 'sdk.settings.value.nodeAspects.NONE' | 'sdk.settings.value.nodeAspects.FIVE_SEVEN_NINE' | 'sdk.settings.value.nodeAspects.THREE_SEVEN_ELEVEN' | 'sdk.settings.value.ekadhipatya.BPHS' | 'sdk.settings.value.ekadhipatya.EMPTY_TO_ZERO' | 'sdk.settings.value.vimshopaka.BPHS' | 'sdk.settings.value.vimshopaka.SAPTAVARGAJA_VIRUPAS' | 'sdk.settings.value.saptavargaja.COMPOUND' | 'sdk.settings.value.saptavargaja.NATURAL' | 'sdk.settings.value.saptavargaja.TEXT' | 'sdk.settings.value.nathonnatha.MIDNIGHT' | 'sdk.settings.value.nathonnatha.ARC' | 'sdk.settings.value.preDawnNight.PREVIOUS_EVENING' | 'sdk.settings.value.preDawnNight.SAME_EVENING' | 'sdk.settings.value.sunAyana.DOUBLED' | 'sdk.settings.value.sunAyana.NOT_IN_KAALA' | 'sdk.settings.value.sunAyana.ONCE' | 'sdk.settings.value.moonPaksha.DOUBLED' | 'sdk.settings.value.moonPaksha.ONCE' | 'sdk.settings.value.bhavaBalaDivision.CHALIT' | 'sdk.settings.value.bhavaBalaDivision.PLACEMENT' | 'sdk.settings.value.luminaryCheshta.AYANA_AND_PAKSHA' | 'sdk.settings.value.luminaryCheshta.AYANA_AND_ELONGATION' | 'sdk.settings.value.luminaryCheshta.NONE' | 'sdk.settings.value.kranti.TRUE' | 'sdk.settings.value.kranti.ECLIPTIC' | 'sdk.settings.value.kranti.HINDU_TABLE' | 'sdk.settings.value.kranti.KHANDA' | 'sdk.settings.value.kaalaLords.AHARGANA' | 'sdk.settings.value.kaalaLords.SANKRANTI' | 'sdk.settings.value.digKendras.ANGLES' | 'sdk.settings.value.digKendras.LAGNA_PROJECTION' | 'sdk.settings.value.drik.QUARTER_WITH_JUPITER_MERCURY' | 'sdk.settings.value.drik.QUARTER' | 'sdk.settings.value.drik.FULL' | 'sdk.settings.value.naisargika.EXACT' | 'sdk.settings.value.naisargika.HUNDREDTHS' | 'sdk.settings.value.requiredRupas.BPHS' | 'sdk.settings.value.requiredRupas.SRIPATI' | 'sdk.settings.value.drekkana.MALE_FEMALE_NEUTER' | 'sdk.settings.value.drekkana.MALE_NEUTER_FEMALE' | 'sdk.settings.value.benefics.CONDITIONAL' | 'sdk.settings.value.benefics.FIXED' | 'sdk.settings.value.cheshta.SRIPATI' | 'sdk.settings.value.cheshta.RECORDING_ENGINE' | 'sdk.settings.value.yuddha.SRIPATI' | 'sdk.settings.value.yuddha.NONE' | 'sdk.settings.value.ishtaKashta.RAYS' | 'sdk.settings.value.ishtaKashta.SQUARE_ROOTS' | 'sdk.settings.value.ishtaKashta.SHADBALA_CHESHTA' | 'sdk.settings.value.bhavaDig.BPHS' | 'sdk.settings.value.bhavaDig.SRIPATI' | 'sdk.settings.value.bhavaDig.WHOLE_SIGN' | 'sdk.settings.value.bhavaDrishti.QUARTER_OF_DIG' | 'sdk.settings.value.bhavaDrishti.SPHUTA' | 'sdk.settings.value.bhavaSpecialRules.BPHS' | 'sdk.settings.value.bhavaSpecialRules.NONE' | 'sdk.settings.value.shodhana.EACH_GRAHA' | 'sdk.settings.value.shodhana.SARVA' | 'sdk.settings.value.moonBinduFromJupiter.TWELFTH' | 'sdk.settings.value.moonBinduFromJupiter.SECOND' | 'sdk.settings.value.rulingCount.FIVE' | 'sdk.settings.value.rulingCount.WITH_SUBS' | 'sdk.settings.value.dayLordDay.SUNRISE' | 'sdk.settings.value.dayLordDay.CIVIL' | 'sdk.settings.value.nodeRulers.SIGN_OR_CONJOINED' | 'sdk.settings.value.nodeRulers.SIGN' | 'sdk.settings.value.retrogradeRejection.STAR' | 'sdk.settings.value.retrogradeRejection.STAR_OR_SUB' | 'sdk.settings.value.vargaVariant.PARASHARA' | 'sdk.settings.value.vargaVariant.PARIVRITTI' | 'sdk.settings.value.vargaVariant.KASHINATHA' | 'sdk.settings.value.vargaVariant.UMA_SHAMBHU' | 'sdk.settings.value.vargaVariant.SOMANATHA' | 'sdk.settings.value.vargaVariant.KRISHNA_MISHRA' | 'sdk.settings.value.vargaVariant.CUSTOM' | 'sdk.settings.value.unattestedDn.CYCLIC' | 'sdk.settings.value.lunarMonth.AMANTA' | 'sdk.settings.value.lunarMonth.PURNIMANTA' | 'sdk.settings.value.samvatsaraCount.BARHASPATYA' | 'sdk.settings.value.samvatsaraCount.BARHASPATYA_RUNNING' | 'sdk.settings.value.samvatsaraCount.CHANDRAMANA' | 'sdk.settings.value.kiratYeleEpoch.KIRATI' | 'sdk.settings.value.kiratYeleEpoch.YALAMBAR' | 'sdk.settings.value.crescentCriterion.ODEH_2006' | 'sdk.settings.value.crescentCriterion.YALLOP_1997' | 'sdk.settings.value.crescentZone.A' | 'sdk.settings.value.crescentZone.B' | 'sdk.settings.value.crescentZone.C' | 'sdk.settings.value.crescentZone.D' | 'sdk.settings.value.suryaSunrise.TEXT' | 'sdk.settings.value.suryaSunrise.MODERN' | 'sdk.settings.value.suryaSunrise.BHUJANTARA' | 'sdk.settings.value.suryaTrig.TABLE' | 'sdk.settings.value.suryaTrig.EXACT' | 'sdk.settings.value.festivalObserver.EVERY' | 'sdk.settings.value.festivalObserver.SMARTA' | 'sdk.settings.value.festivalObserver.SMARTA_RENUNCIANT' | 'sdk.settings.value.festivalObserver.VAISHNAVA' | 'sdk.settings.value.festivalObserver.GAUDIYA' | 'sdk.settings.value.overridePolicy.PREFER_NATIVE' | 'sdk.settings.value.overridePolicy.SDK_ONLY' | 'sdk.settings.value.overridePolicy.NATIVE_ONLY' | 'sdk.settings.value.tier.COMPACT' | 'sdk.settings.value.tier.STANDARD' | 'sdk.settings.value.tier.FULL' | 'sdk.settings.value.tier.REFERENCE' | 'sdk.voice.rashifal.nth' | 'sdk.voice.rashifal.theme' | 'sdk.voice.rashifal.best' | 'sdk.voice.rashifal.worst' | 'sdk.voice.rashifal.frame.WHOLE' | 'sdk.voice.rashifal.frame.BEFORE_MOON' | 'sdk.voice.rashifal.frame.AFTER_MOON' | 'sdk.voice.rashifal.frame.START' | 'sdk.voice.rashifal.frame.MIDDLE' | 'sdk.voice.rashifal.frame.END' | 'sdk.voice.rashifal.frame.FIRST_HALF' | 'sdk.voice.rashifal.frame.SECOND_HALF' | 'sdk.voice.rashifal.frame.SLOW' | 'sdk.voice.rashifal.frame.QUARTER1' | 'sdk.voice.rashifal.frame.QUARTER2' | 'sdk.voice.rashifal.frame.QUARTER3' | 'sdk.voice.rashifal.frame.QUARTER4' | 'sdk.voice.rashifal.headline.EXCELLENT' | 'sdk.voice.rashifal.headline.GOOD' | 'sdk.voice.rashifal.headline.MIXED' | 'sdk.voice.rashifal.headline.CARE' | 'sdk.voice.rashifal.headline.SPLIT' | 'sdk.voice.rashifal.why.TRANSIT.GOOD' | 'sdk.voice.rashifal.why.TRANSIT.OBSTRUCTED' | 'sdk.voice.rashifal.why.TRANSIT.NOT_GOOD' | 'sdk.voice.rashifal.why.MOON_TURN' | 'sdk.voice.rashifal.why.SATURN.RISING' | 'sdk.voice.rashifal.why.SATURN.PEAK' | 'sdk.voice.rashifal.why.SATURN.SETTING' | 'sdk.voice.rashifal.why.SATURN.DHAIYA' | 'sdk.voice.rashifal.event.INGRESS.GOOD' | 'sdk.voice.rashifal.event.INGRESS.NOT_GOOD' | 'sdk.voice.rashifal.event.STATION_RETROGRADE.GOOD' | 'sdk.voice.rashifal.event.STATION_RETROGRADE.NOT_GOOD' | 'sdk.voice.rashifal.event.STATION_DIRECT.GOOD' | 'sdk.voice.rashifal.event.STATION_DIRECT.NOT_GOOD' | 'sdk.voice.rashifal.moon.GOOD' | 'sdk.voice.rashifal.moon.NOT_GOOD' | 'sdk.voice.rashifal.line.WORK.EXCELLENT' | 'sdk.voice.rashifal.line.WORK.GOOD' | 'sdk.voice.rashifal.line.WORK.MIXED' | 'sdk.voice.rashifal.line.WORK.CARE' | 'sdk.voice.rashifal.line.MONEY.EXCELLENT' | 'sdk.voice.rashifal.line.MONEY.GOOD' | 'sdk.voice.rashifal.line.MONEY.MIXED' | 'sdk.voice.rashifal.line.MONEY.CARE' | 'sdk.voice.rashifal.line.LOVE_FAMILY.EXCELLENT' | 'sdk.voice.rashifal.line.LOVE_FAMILY.GOOD' | 'sdk.voice.rashifal.line.LOVE_FAMILY.MIXED' | 'sdk.voice.rashifal.line.LOVE_FAMILY.CARE' | 'sdk.voice.rashifal.line.HEALTH.EXCELLENT' | 'sdk.voice.rashifal.line.HEALTH.GOOD' | 'sdk.voice.rashifal.line.HEALTH.MIXED' | 'sdk.voice.rashifal.line.HEALTH.CARE' | 'sdk.voice.rashifal.area.WORK.EXCELLENT' | 'sdk.voice.rashifal.area.WORK.GOOD' | 'sdk.voice.rashifal.area.WORK.MIXED' | 'sdk.voice.rashifal.area.WORK.CARE' | 'sdk.voice.rashifal.area.MONEY.EXCELLENT' | 'sdk.voice.rashifal.area.MONEY.GOOD' | 'sdk.voice.rashifal.area.MONEY.MIXED' | 'sdk.voice.rashifal.area.MONEY.CARE' | 'sdk.voice.rashifal.area.LOVE_FAMILY.EXCELLENT' | 'sdk.voice.rashifal.area.LOVE_FAMILY.GOOD' | 'sdk.voice.rashifal.area.LOVE_FAMILY.MIXED' | 'sdk.voice.rashifal.area.LOVE_FAMILY.CARE' | 'sdk.voice.rashifal.area.HEALTH.EXCELLENT' | 'sdk.voice.rashifal.area.HEALTH.GOOD' | 'sdk.voice.rashifal.area.HEALTH.MIXED' | 'sdk.voice.rashifal.area.HEALTH.CARE' | 'sdk.voice.rashifal.areaName' | 'sdk.voice.rashifal.areaLine.WORK.EXCELLENT' | 'sdk.voice.rashifal.areaLine.WORK.GOOD' | 'sdk.voice.rashifal.areaLine.WORK.MIXED' | 'sdk.voice.rashifal.areaLine.WORK.CARE' | 'sdk.voice.rashifal.areaLine.MONEY.EXCELLENT' | 'sdk.voice.rashifal.areaLine.MONEY.GOOD' | 'sdk.voice.rashifal.areaLine.MONEY.MIXED' | 'sdk.voice.rashifal.areaLine.MONEY.CARE' | 'sdk.voice.rashifal.areaLine.LOVE_FAMILY.EXCELLENT' | 'sdk.voice.rashifal.areaLine.LOVE_FAMILY.GOOD' | 'sdk.voice.rashifal.areaLine.LOVE_FAMILY.MIXED' | 'sdk.voice.rashifal.areaLine.LOVE_FAMILY.CARE' | 'sdk.voice.rashifal.areaLine.HEALTH.EXCELLENT' | 'sdk.voice.rashifal.areaLine.HEALTH.GOOD' | 'sdk.voice.rashifal.areaLine.HEALTH.MIXED' | 'sdk.voice.rashifal.areaLine.HEALTH.CARE' | 'sdk.voice.rashifal.week.EXCELLENT' | 'sdk.voice.rashifal.week.GOOD' | 'sdk.voice.rashifal.week.MIXED' | 'sdk.voice.rashifal.week.CARE' | 'sdk.voice.rashifal.week.BEST_DAY' | 'sdk.voice.rashifal.year.SLOW.GOOD' | 'sdk.voice.rashifal.year.SLOW.OBSTRUCTED' | 'sdk.voice.rashifal.year.SLOW.NOT_GOOD' | 'sdk.voice.festival.about' | 'sdk.voice.festival.observance' | 'sdk.voice.festival.who' | 'sdk.voice.muhurta.line' | 'sdk.voice.muhurta.favours.TITHI' | 'sdk.voice.muhurta.favours.NAKSHATRA' | 'sdk.voice.muhurta.favours.YOGA' | 'sdk.voice.muhurta.favours.KARANA' | 'sdk.voice.muhurta.favours.VARA' | 'sdk.voice.muhurta.favours.MONTH' | 'sdk.voice.muhurta.favours.SOLAR_MONTH' | 'sdk.voice.muhurta.favours.LAGNA' | 'sdk.voice.muhurta.favours.CHOGHADIYA' | 'sdk.voice.muhurta.favours.ABHIJIT' | 'sdk.voice.muhurta.favours.MUHURTA_YOGA' | 'sdk.voice.muhurta.favours.TARABALA' | 'sdk.voice.muhurta.favours.CHANDRABALA' | 'sdk.voice.muhurta.favours.BENEFIC_IN_LAGNA' | 'sdk.voice.muhurta.favours.EXALTED_IN_LAGNA' | 'sdk.voice.muhurta.favours.LUMINARY_IN_ELEVENTH' | 'sdk.voice.muhurta.favours.KENDRA_BENEFICS' | 'sdk.voice.muhurta.favours.VRISHA_VASTU' | 'sdk.voice.muhurta.despite.TITHI' | 'sdk.voice.muhurta.despite.NAKSHATRA' | 'sdk.voice.muhurta.despite.YOGA' | 'sdk.voice.muhurta.despite.KARANA' | 'sdk.voice.muhurta.despite.VARA' | 'sdk.voice.muhurta.despite.MONTH' | 'sdk.voice.muhurta.despite.SOLAR_MONTH' | 'sdk.voice.muhurta.despite.LAGNA' | 'sdk.voice.muhurta.despite.PADA' | 'sdk.voice.muhurta.despite.KAALA' | 'sdk.voice.muhurta.despite.CHOGHADIYA' | 'sdk.voice.muhurta.despite.MUHURTA_YOGA' | 'sdk.voice.muhurta.despite.TARABALA' | 'sdk.voice.muhurta.despite.CHANDRABALA' | 'sdk.voice.muhurta.despite.KARTARI' | 'sdk.voice.muhurta.despite.MOON_IN_DUSTHANA' | 'sdk.voice.muhurta.despite.MOON_JOINED' | 'sdk.voice.muhurta.despite.VENUS_IN_SIXTH' | 'sdk.voice.muhurta.despite.MARS_IN_EIGHTH' | 'sdk.voice.muhurta.despite.ASHTAMA_LAGNA' | 'sdk.voice.muhurta.despite.KUNAVAMSA' | 'sdk.voice.muhurta.despite.PANCHAKA_REMAINDER' | 'sdk.voice.muhurta.despite.LAGNA_TYAJYA' | 'sdk.voice.muhurta.despite.SEVENTH_OCCUPIED' | 'sdk.voice.muhurta.despite.MALEFIC_IN_LAGNA' | 'sdk.voice.muhurta.despite.UNWANTED_PLACEMENT' | 'sdk.voice.muhurta.despite.VARJYAM' | 'sdk.voice.muhurta.despite.GHATA' | 'sdk.voice.muhurta.despite.ASHUBHA_YOGA' | 'sdk.voice.muhurta.despite.VRISHA_VASTU' | 'sdk.voice.muhurta.despite.PRADOSHA' | 'sdk.voice.muhurta.avoided.TITHI' | 'sdk.voice.muhurta.avoided.NAKSHATRA' | 'sdk.voice.muhurta.avoided.YOGA' | 'sdk.voice.muhurta.avoided.KARANA' | 'sdk.voice.muhurta.avoided.VARA' | 'sdk.voice.muhurta.avoided.MONTH' | 'sdk.voice.muhurta.avoided.SOLAR_MONTH' | 'sdk.voice.muhurta.avoided.LAGNA' | 'sdk.voice.muhurta.avoided.PADA' | 'sdk.voice.muhurta.avoided.KAALA' | 'sdk.voice.muhurta.avoided.CHOGHADIYA' | 'sdk.voice.muhurta.avoided.MUHURTA_YOGA' | 'sdk.voice.muhurta.avoided.TARABALA' | 'sdk.voice.muhurta.avoided.CHANDRABALA' | 'sdk.voice.muhurta.avoided.KARTARI' | 'sdk.voice.muhurta.avoided.MOON_IN_DUSTHANA' | 'sdk.voice.muhurta.avoided.MOON_JOINED' | 'sdk.voice.muhurta.avoided.VENUS_IN_SIXTH' | 'sdk.voice.muhurta.avoided.MARS_IN_EIGHTH' | 'sdk.voice.muhurta.avoided.ASHTAMA_LAGNA' | 'sdk.voice.muhurta.avoided.KUNAVAMSA' | 'sdk.voice.muhurta.avoided.PANCHAKA_REMAINDER' | 'sdk.voice.muhurta.avoided.LAGNA_TYAJYA' | 'sdk.voice.muhurta.avoided.SEVENTH_OCCUPIED' | 'sdk.voice.muhurta.avoided.MALEFIC_IN_LAGNA' | 'sdk.voice.muhurta.avoided.UNWANTED_PLACEMENT' | 'sdk.voice.muhurta.avoided.VARJYAM' | 'sdk.voice.muhurta.avoided.GHATA' | 'sdk.voice.muhurta.avoided.ASHUBHA_YOGA' | 'sdk.voice.muhurta.avoided.VRISHA_VASTU' | 'sdk.voice.muhurta.avoided.PRADOSHA';
 
 export interface DateValue { readonly calendar: string; readonly year: number; readonly month: number; readonly day: number; }
 export interface TimeValue { readonly hour: number; readonly minute: number; readonly second: number; }
@@ -3202,6 +3202,526 @@ export interface Messages {
         readonly sunrise: {
           readonly label: () => string;
           readonly note: () => string;
+        };
+      };
+      readonly value: {
+        readonly afterCycle: {
+          readonly end: () => string;
+          readonly repeat: () => string;
+        };
+        readonly amritKalam: {
+          readonly none: () => string;
+          readonly prasnaMarga: () => string;
+          readonly raman: () => string;
+        };
+        readonly antardashaPlace: {
+          readonly house: () => string;
+          readonly share: () => string;
+        };
+        readonly ashtakavargaGoodFrom: {
+          readonly five: () => string;
+          readonly four: () => string;
+        };
+        readonly ashtottariGrouping: {
+          readonly fourAndThree: () => string;
+          readonly threeEach: () => string;
+        };
+        readonly ayanamshaBasis: {
+          readonly mean: () => string;
+          readonly true: () => string;
+        };
+        readonly ayurdayaReadings: {
+          readonly bphs: () => string;
+          readonly jatakaParijata: () => string;
+        };
+        readonly ayurdayaSpan: {
+          readonly amsayu: () => string;
+          readonly nisargayu: () => string;
+          readonly pindayu: () => string;
+          readonly strongest: () => string;
+        };
+        readonly balance: {
+          readonly spatial: () => string;
+          readonly temporal: () => string;
+        };
+        readonly benefics: {
+          readonly conditional: () => string;
+          readonly fixed: () => string;
+        };
+        readonly bhavaBalaDivision: {
+          readonly chalit: () => string;
+          readonly placement: () => string;
+        };
+        readonly bhavaDig: {
+          readonly bphs: () => string;
+          readonly sripati: () => string;
+          readonly wholeSign: () => string;
+        };
+        readonly bhavaDrishti: {
+          readonly quarterOfDig: () => string;
+          readonly sphuta: () => string;
+        };
+        readonly bhavaSpecialRules: {
+          readonly bphs: () => string;
+          readonly none: () => string;
+        };
+        readonly birthPeriod: {
+          readonly compressed: () => string;
+          readonly elapsed: () => string;
+        };
+        readonly brahmaRule: {
+          readonly translatorsNote: () => string;
+          readonly verses: () => string;
+        };
+        readonly centre: {
+          readonly geocentric: () => string;
+          readonly topocentric: () => string;
+        };
+        readonly charaKarakas: {
+          readonly eight: () => string;
+          readonly eightOnATie: () => string;
+          readonly seven: () => string;
+        };
+        readonly cheshta: {
+          readonly recordingEngine: () => string;
+          readonly sripati: () => string;
+        };
+        readonly crescentCriterion: {
+          readonly odeh2006: () => string;
+          readonly yallop1997: () => string;
+        };
+        readonly crescentZone: {
+          readonly a: () => string;
+          readonly b: () => string;
+          readonly c: () => string;
+          readonly d: () => string;
+        };
+        readonly dayBoundary: {
+          readonly midnight: () => string;
+          readonly noon: () => string;
+          readonly sunrise: () => string;
+          readonly sunset: () => string;
+        };
+        readonly dayLordDay: {
+          readonly civil: () => string;
+          readonly sunrise: () => string;
+        };
+        readonly decennialDivision: {
+          readonly cycles: () => string;
+          readonly proportional: () => string;
+        };
+        readonly deltaT: {
+          readonly espenakMeeus2006: () => string;
+          readonly provider: () => string;
+          readonly stephensonMorrisonHohenkerk2016: () => string;
+          readonly tableThenModel: () => string;
+        };
+        readonly digKendras: {
+          readonly angles: () => string;
+          readonly lagnaProjection: () => string;
+        };
+        readonly dip: {
+          readonly geometric: () => string;
+          readonly none: () => string;
+          readonly refracted: () => string;
+        };
+        readonly drekkana: {
+          readonly maleFemaleNeuter: () => string;
+          readonly maleNeuterFemale: () => string;
+        };
+        readonly drik: {
+          readonly full: () => string;
+          readonly quarter: () => string;
+          readonly quarterWithJupiterMercury: () => string;
+        };
+        readonly dstGap: {
+          readonly error: () => string;
+          readonly shiftForward: () => string;
+        };
+        readonly dstOverlap: {
+          readonly earlier: () => string;
+          readonly error: () => string;
+          readonly later: () => string;
+        };
+        readonly dualLord: {
+          readonly bphs: () => string;
+          readonly kendra: () => string;
+        };
+        readonly durmuhurtaTable: {
+          readonly muhurtaChintamani: () => string;
+          readonly raman: () => string;
+        };
+        readonly eclipseShadow: {
+          readonly chauvenet: () => string;
+          readonly danjon: () => string;
+        };
+        readonly eclipseVedha: {
+          readonly dharmasindhu: () => string;
+          readonly fixedHours: () => string;
+          readonly fullLunarFour: () => string;
+        };
+        readonly eightKarakaOrder: {
+          readonly parashara: () => string;
+          readonly pitrikarakaLast: () => string;
+        };
+        readonly ekadhipatya: {
+          readonly bphs: () => string;
+          readonly emptyToZero: () => string;
+        };
+        readonly festivalObserver: {
+          readonly every: () => string;
+          readonly gaudiya: () => string;
+          readonly smarta: () => string;
+          readonly smartaRenunciant: () => string;
+          readonly vaishnava: () => string;
+        };
+        readonly firdariaNodes: {
+          readonly afterMars: () => string;
+          readonly end: () => string;
+        };
+        readonly frameBias: {
+          readonly iau2000: () => string;
+          readonly iau2006: () => string;
+          readonly none: () => string;
+        };
+        readonly ghatiReckoning: {
+          readonly civil: () => string;
+          readonly proportional: () => string;
+        };
+        readonly grahaArudhaException: {
+          readonly asBhavas: () => string;
+          readonly none: () => string;
+        };
+        readonly grahaDivision: {
+          readonly equal: () => string;
+          readonly proportional: () => string;
+        };
+        readonly horaReckoning: {
+          readonly equal: () => string;
+          readonly proportional: () => string;
+        };
+        readonly ishtaKashta: {
+          readonly rays: () => string;
+          readonly shadbalaCheshta: () => string;
+          readonly squareRoots: () => string;
+        };
+        readonly kaalaLords: {
+          readonly ahargana: () => string;
+          readonly sankranti: () => string;
+        };
+        readonly kalachakraAfterNinth: {
+          readonly repeat: () => string;
+          readonly reverse: () => string;
+        };
+        readonly kalachakraBalance: {
+          readonly firstSign: () => string;
+          readonly wholePada: () => string;
+        };
+        readonly kalachakraMembership: {
+          readonly listed: () => string;
+          readonly triad: () => string;
+        };
+        readonly kiratYeleEpoch: {
+          readonly kirati: () => string;
+          readonly yalambar: () => string;
+        };
+        readonly kranti: {
+          readonly ecliptic: () => string;
+          readonly hinduTable: () => string;
+          readonly khanda: () => string;
+          readonly true: () => string;
+        };
+        readonly luminaryCheshta: {
+          readonly ayanaAndElongation: () => string;
+          readonly ayanaAndPaksha: () => string;
+          readonly none: () => string;
+        };
+        readonly lunarMonth: {
+          readonly amanta: () => string;
+          readonly purnimanta: () => string;
+        };
+        readonly maranaSaturn: {
+          readonly birthStar: () => string;
+          readonly first: () => string;
+        };
+        readonly maranaVenus: {
+          readonly enemySign: () => string;
+          readonly sixth: () => string;
+        };
+        readonly moonBinduFromJupiter: {
+          readonly second: () => string;
+          readonly twelfth: () => string;
+        };
+        readonly moonEvents: {
+          readonly civilDay: () => string;
+          readonly window: () => string;
+        };
+        readonly moonPaksha: {
+          readonly doubled: () => string;
+          readonly once: () => string;
+        };
+        readonly naisargika: {
+          readonly exact: () => string;
+          readonly hundredths: () => string;
+        };
+        readonly naisargikaDivision: {
+          readonly equal: () => string;
+          readonly proportional: () => string;
+          readonly shares: () => string;
+        };
+        readonly nakshatraScheme: {
+          readonly twentyEight: () => string;
+          readonly twentySeven: () => string;
+        };
+        readonly nathonnatha: {
+          readonly arc: () => string;
+          readonly midnight: () => string;
+        };
+        readonly node: {
+          readonly mean: () => string;
+          readonly true: () => string;
+        };
+        readonly nodeAspects: {
+          readonly fiveSevenNine: () => string;
+          readonly none: () => string;
+          readonly threeSevenEleven: () => string;
+        };
+        readonly nodeCoLordship: {
+          readonly both: () => string;
+          readonly none: () => string;
+          readonly strongerLord: () => string;
+        };
+        readonly nodeObstruction: {
+          readonly eachOtherToo: () => string;
+          readonly none: () => string;
+          readonly notEachOther: () => string;
+        };
+        readonly nodeRulers: {
+          readonly sign: () => string;
+          readonly signOrConjoined: () => string;
+        };
+        readonly nodeVedha: {
+          readonly likeTheSun: () => string;
+          readonly none: () => string;
+        };
+        readonly nutation: {
+          readonly iau1980: () => string;
+          readonly iau2000A: () => string;
+          readonly iau2000B: () => string;
+        };
+        readonly overridePolicy: {
+          readonly nativeOnly: () => string;
+          readonly preferNative: () => string;
+          readonly sdkOnly: () => string;
+        };
+        readonly panchakaName: {
+          readonly none: () => string;
+          readonly weekday: () => string;
+        };
+        readonly panchakaStart: {
+          readonly aquarius: () => string;
+          readonly dhanishtha: () => string;
+        };
+        readonly polarDayPolicy: {
+          readonly civilMidnight: () => string;
+          readonly nearestEvent: () => string;
+          readonly undefined: () => string;
+        };
+        readonly polarPolicy: {
+          readonly clamp: () => string;
+          readonly error: () => string;
+          readonly fallbackPorphyry: () => string;
+          readonly fallbackWholeSign: () => string;
+        };
+        readonly positions: {
+          readonly apparent: () => string;
+          readonly true: () => string;
+        };
+        readonly preDawnNight: {
+          readonly previousEvening: () => string;
+          readonly sameEvening: () => string;
+        };
+        readonly precession: {
+          readonly iau1976: () => string;
+          readonly iau2006: () => string;
+          readonly newcomb: () => string;
+          readonly vondrak2011: () => string;
+        };
+        readonly punyaKalaTable: {
+          readonly dharmasindhu: () => string;
+          readonly hemadri: () => string;
+          readonly madhava: () => string;
+        };
+        readonly pushkaraBhaga: {
+          readonly jatakaParijata: () => string;
+          readonly vidyamadhaviya: () => string;
+        };
+        readonly rashiStart: {
+          readonly lagna: () => string;
+          readonly stronger: () => string;
+        };
+        readonly refractionFormula: {
+          readonly bennett: () => string;
+          readonly saemundsson: () => string;
+          readonly sinclair: () => string;
+        };
+        readonly releasingSharedSign: {
+          readonly next: () => string;
+          readonly same: () => string;
+        };
+        readonly requiredRupas: {
+          readonly bphs: () => string;
+          readonly sripati: () => string;
+        };
+        readonly retrogradeRejection: {
+          readonly star: () => string;
+          readonly starOrSub: () => string;
+        };
+        readonly risingLatitude: {
+          readonly body: () => string;
+          readonly zero: () => string;
+        };
+        readonly rituReckoning: {
+          readonly lunar: () => string;
+          readonly solar: () => string;
+          readonly tropical: () => string;
+        };
+        readonly rulingCount: {
+          readonly five: () => string;
+          readonly withSubs: () => string;
+        };
+        readonly samvatsaraCount: {
+          readonly barhaspatya: () => string;
+          readonly barhaspatyaRunning: () => string;
+          readonly chandramana: () => string;
+        };
+        readonly saptavargaja: {
+          readonly compound: () => string;
+          readonly natural: () => string;
+          readonly text: () => string;
+        };
+        readonly sayanadiGhatis: {
+          readonly elapsed: () => string;
+          readonly running: () => string;
+        };
+        readonly sayanadiNodes: {
+          readonly nineGrahaOrder: () => string;
+          readonly sharedWithRahu: () => string;
+        };
+        readonly seedOverflow: {
+          readonly reject: () => string;
+          readonly wrapToStart: () => string;
+        };
+        readonly sevenKarakaOrder: {
+          readonly jaimini: () => string;
+          readonly matriIsPutra: () => string;
+        };
+        readonly shantaSign: {
+          readonly friend: () => string;
+          readonly friendly: () => string;
+        };
+        readonly shivaVasaReading: {
+          readonly none: () => string;
+          readonly printed: () => string;
+        };
+        readonly shodhana: {
+          readonly eachGraha: () => string;
+          readonly sarva: () => string;
+        };
+        readonly siderealTime: {
+          readonly iau1976: () => string;
+          readonly iau2006: () => string;
+          readonly iers2010: () => string;
+          readonly longTerm: () => string;
+        };
+        readonly solarMonthStart: {
+          readonly beforeAparahna: () => string;
+          readonly beforeSunset: () => string;
+          readonly bikramSambat: () => string;
+          readonly followingDay: () => string;
+          readonly punyakala: () => string;
+          readonly sankrantiDay: () => string;
+          readonly sunriseToSunrise: () => string;
+        };
+        readonly strongestGraha: {
+          readonly shadbalaRatio: () => string;
+          readonly shadbalaTotal: () => string;
+        };
+        readonly sunAyana: {
+          readonly doubled: () => string;
+          readonly notInKaala: () => string;
+          readonly once: () => string;
+        };
+        readonly sunrise: {
+          readonly centreNoRefraction: () => string;
+          readonly centreRefraction: () => string;
+          readonly lowerLimbNoRefraction: () => string;
+          readonly lowerLimbRefraction: () => string;
+          readonly upperLimbNoRefraction: () => string;
+          readonly upperLimbRefraction: () => string;
+        };
+        readonly suryaSunrise: {
+          readonly bhujantara: () => string;
+          readonly modern: () => string;
+          readonly text: () => string;
+        };
+        readonly suryaTrig: {
+          readonly exact: () => string;
+          readonly table: () => string;
+        };
+        readonly tier: {
+          readonly compact: () => string;
+          readonly full: () => string;
+          readonly reference: () => string;
+          readonly standard: () => string;
+        };
+        readonly transitCentre: {
+          readonly asChart: () => string;
+          readonly geocentric: () => string;
+          readonly topocentric: () => string;
+        };
+        readonly unattestedDn: {
+          readonly cyclic: () => string;
+        };
+        readonly unknownTime: {
+          readonly midnight: () => string;
+          readonly noon: () => string;
+          readonly refuse: () => string;
+          readonly sunrise: () => string;
+        };
+        readonly vargaVariant: {
+          readonly custom: () => string;
+          readonly kashinatha: () => string;
+          readonly krishnaMishra: () => string;
+          readonly parashara: () => string;
+          readonly parivritti: () => string;
+          readonly somanatha: () => string;
+          readonly umaShambhu: () => string;
+        };
+        readonly varjyam: {
+          readonly muhurtaChintamani: () => string;
+          readonly none: () => string;
+          readonly raman: () => string;
+        };
+        readonly vimshopaka: {
+          readonly bphs: () => string;
+          readonly saptavargajaVirupas: () => string;
+        };
+        readonly yearLength: {
+          readonly julian36525: () => string;
+          readonly lunar: () => string;
+          readonly nakshatra324: () => string;
+          readonly savana360: () => string;
+          readonly sidereal: () => string;
+          readonly tropical: () => string;
+        };
+        readonly yuddha: {
+          readonly none: () => string;
+          readonly sripati: () => string;
+        };
+        readonly zodiac: {
+          readonly sidereal: () => string;
+          readonly tropical: () => string;
         };
       };
     };
