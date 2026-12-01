@@ -1688,7 +1688,7 @@ const FASTS: [(&str, &[Reading]); 42] = [
 
 /// The groups of [`NEPAL_KEYS`], whose rows name them by index: each one set
 /// of sourced values, in the order the table reads.
-const NEPAL_GROUPS: [Group; 26] = [
+const NEPAL_GROUPS: [Group; 27] = [
     Group {
         kind: Some(FestivalKind::Gazetted),
         tradition: Some(Tradition::Buddhist),
@@ -1851,13 +1851,21 @@ const NEPAL_GROUPS: [Group; 26] = [
         communities: &["CHEPANG"],
         regions: &["NP"],
     },
+    // 26: a Sikh day no gazette sets, Guru Gobind Singh's birthday (C2444).
+    Group {
+        kind: Some(FestivalKind::ReligiousCultural),
+        tradition: Some(Tradition::Sikh),
+        communities: &[],
+        regions: &["NP"],
+    },
 ];
 
 /// Every key `NEPAL` and `NEPAL_PANCHANGA` ship, sorted for the binary
 /// search, with its group in [`NEPAL_GROUPS`].
-const NEPAL_KEYS: [(&str, u8); 580] = [
+const NEPAL_KEYS: [(&str, u8); 582] = [
     ("AANPKO_MUJURA_KHANE_DIN", 15),
     ("ACHALA_SAPTAMI", 15),
+    ("ADHIKA_MASA_ARAMBHA", 15),
     ("ADUKHA_NAVAMI", 17),
     ("AJA_EKADASHI", 15),
     ("AKASHDEEPADAN_ARAMBHA", 15),
@@ -2018,6 +2026,7 @@ const NEPAL_KEYS: [(&str, u8); 580] = [
     ("GUNLA_ENDS", 17),
     ("GURHI_PARVA", 24),
     ("GURIYA_PARVA", 24),
+    ("GURU_GOBIND_SINGH_JAYANTI", 26),
     ("GURU_NANAK_JAYANTI", 14),
     ("GURU_PADMASAMBHAVA_JAYANTI", 18),
     ("GURU_PURNIMA", 15),

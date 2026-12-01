@@ -2124,6 +2124,15 @@ const IN_ADHIKA: [(&str, Tithi, &str); 2] = [
     ),
 ];
 
+/// The first day of an adhika month, whichever month is doubled: key,
+/// tithi, fit, and where the rule and its days are read (C2445).
+const ADHIKA_BEGINS: [(&str, Tithi, Fit, &str); 1] = [(
+    "ADHIKA_MASA_ARAMBHA",
+    Tithi::ShuklaPratipada,
+    Fit::Udaya,
+    "V. B. Ketkar, Jyotirganitam (1937), ch. 1 p. 7: months from new moon to new moon, a month with no sankranti adhika; the committee's announcements give the मलमास from Jestha 3 to Ashar 1 in VS 2083 (C177), Jestha 3 the day whose sunrise holds the doubled month's bright 1st; two of three calendars published in Nepal over VS 2076 to 2083 print अधिकमास आरम्भ on that day, 18 September 2020 and 17 May 2026",
+)];
+
 /// The fitted rules kept in every month, the adhika included, as the
 /// committee prints them in both editions: key, what is kept, fit, and
 /// where the days are printed (§3.4, §3.5).
@@ -2473,7 +2482,9 @@ fn in_adhika(key: &str, month: Option<Masa>) -> InAdhika {
         | "GANGA_PUJA"
         | "RAMESHWAR_PUJA"
         | "GURU_PADMASAMBHAVA_JAYANTI" => InAdhika::First,
-        "ANALA_PUNHI" | "PADMINI_EKADASHI" | "PARAMA_EKADASHI" => InAdhika::Only,
+        "ADHIKA_MASA_ARAMBHA" | "ANALA_PUNHI" | "PADMINI_EKADASHI" | "PARAMA_EKADASHI" => {
+            InAdhika::Only
+        }
         _ if month.is_none() => InAdhika::Also,
         _ => InAdhika::Nija,
     }
@@ -2550,6 +2561,9 @@ impl FestivalRule {
                 "the print's table",
             )
         });
+        let adhika_begins = ADHIKA_BEGINS.iter().map(|&(key, tithi, fit, read)| {
+            (key, None, tithi.into(), fit, read, "the text's rule")
+        });
         let monthly = EVERY_MONTH
             .iter()
             .map(|&(key, occurs, fit, printed)| (key, None, occurs, fit, printed, "fitted"));
@@ -2591,6 +2605,7 @@ impl FestivalRule {
             .chain(at_sunrise)
             .chain(ekadashis)
             .chain(adhika)
+            .chain(adhika_begins)
             .chain(monthly)
             .chain(monthly_by_text)
             .chain(by_text)

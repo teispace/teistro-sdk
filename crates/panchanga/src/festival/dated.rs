@@ -1253,7 +1253,7 @@ const LISTED_UN_DAYS: [(&str, u8, i8, &str); 22] = [
 /// on the date the keeping body's own page gives: key, month, day, and the
 /// body, its page, the line read and when, and the source's rank (C2345,
 /// C2346).
-const KEEPERS_DAYS: [(&str, u8, i8, &str); 9] = [
+const KEEPERS_DAYS: [(&str, u8, i8, &str); 10] = [
     (
         "GLOBAL_TIGER_DAY",
         7,
@@ -1307,6 +1307,12 @@ const KEEPERS_DAYS: [(&str, u8, i8, &str); 9] = [
         8,
         19,
         "World Photography Day, worldphotographyday.com: \"The next World Photography Day will take place on Thursday, August 19th, 2027.\" (read 2026-12-01, rank 3: the site names no organiser; C2443)",
+    ),
+    (
+        "GURU_GOBIND_SINGH_JAYANTI",
+        1,
+        5,
+        "the original Nanakshahi calendar, approved by the SGPC and the Akal Takht in 2003, as Wikipedia's Nanakshahi calendar page tabulates it: the birth of Guru Gobind Singh on 23 Poh, 5 January (read 2026-12-01, rank 3); Nepal's national panchanga prints it on Poush 21, 5 January, in both editions (C2444)",
     ),
 ];
 
