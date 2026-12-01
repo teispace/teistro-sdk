@@ -80,7 +80,7 @@ pub struct BirthTiming {
 use crate::bhava::{Bhavas, Chalit, Placement};
 use crate::day::{ChartDay, chart_day};
 use crate::moment::{RisingSign, risings};
-use crate::zodiac::{ChartZodiac, request_of};
+use crate::zodiac::{ChartZodiac, sign_frame};
 
 /// A chart's angles at an instant, in its own zodiac, with the obliquity of
 /// the date they were built on.
@@ -1299,7 +1299,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
         let Some(first) = zodiacs.first() else {
             return Ok(Envelope::new(
                 Vec::new(),
-                self.stamp(input_hash, request_of(self.settings()), Vec::new(), None),
+                self.stamp(input_hash, sign_frame(self.settings())?, Vec::new(), None),
             ));
         };
         let bodies = bodies_of(self.settings());
@@ -2565,6 +2565,7 @@ fn angles_in(
     zodiac: &ChartZodiac,
     policy: PolarPolicy,
 ) -> Result<ChartAngles, Error> {
+    zodiac.angles_defined()?;
     let frame = ChartFrame {
         sidereal_offset_deg: zodiac.offset_deg,
         sun_declination_deg: None,
@@ -2588,6 +2589,7 @@ fn cusps_in(
     zodiac: &ChartZodiac,
     policy: PolarPolicy,
 ) -> Result<([f64; 12], HouseSystem), Error> {
+    zodiac.angles_defined()?;
     let frame = ChartFrame {
         sidereal_offset_deg: zodiac.offset_deg,
         sun_declination_deg: None,

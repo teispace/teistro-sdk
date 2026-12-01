@@ -415,7 +415,7 @@ impl Settings {
 /// use teistro_core::settings::SettingsQuery;
 ///
 /// let asked = SettingsQuery::from_json(r#"{"knobs": ["frame", "day.sunrise"]}"#)?;
-/// assert_eq!(asked.selected()?.len(), 12);
+/// assert_eq!(asked.selected()?.len(), 14);
 /// let refused = SettingsQuery::from_json(r#"{"knobs": ["frame.nod"]}"#)?.selected().unwrap_err();
 /// assert_eq!(refused.field(), Some("knobs[0]"));
 /// # Ok::<(), teistro_core::Error>(())
@@ -480,7 +480,7 @@ pub(super) fn knobs_named(list: &str, asked: &[String]) -> Result<Vec<Knob>, Err
 /// use teistro_core::settings::SettingsDiffQuery;
 ///
 /// let asked = SettingsDiffQuery::from_json(r#"{"knobs": ["frame"]}"#)?;
-/// assert_eq!(asked.query().selected()?.len(), 11);
+/// assert_eq!(asked.query().selected()?.len(), 13);
 /// # Ok::<(), teistro_core::Error>(())
 /// ```
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

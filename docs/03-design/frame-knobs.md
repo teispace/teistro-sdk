@@ -1,6 +1,7 @@
 # Frame knobs: centre, corrections, equinox, coordinates and mean planets
 
-Status: `draft`, written 2026-12-01 for SR-111 (addendum 8, P2). Derives
+Status: `accepted` 2026-12-01 for SR-111 (addendum 8, P2); §3.1 and §3.2
+built in SR-111a. Derives
 from `settings-and-profiles.md` (§3.1 the knobs, §3.3 coherence, §3.4 the
 hash), `ephemeris-port-and-adapters.md` (the port's `Frame`),
 `astro-timescales-and-frames.md` (the reductions) and the boundary audit's
@@ -78,18 +79,28 @@ answer is one of those:
   `panchanga.centre`, `positions` and `equinox: MEAN_OF_DATE`; never
   `J2000`, `EQUATORIAL` or another centre.
 
-A refusal is `CAPABILITY` at the knob (`settings.frame.equinox`), raised by
-the reader, not at resolution: a heliocentric profile still resolves and
-answers its planets, and only a request for its lagna is refused. One
-function, `chart::zodiac::sign_frame(settings) -> Result<Frame, Error>`,
-answers the frame every sign reader asks for and refuses there, so no
-reader can forget the rule.
+A refusal is `UNSUPPORTED` at the knob (`settings.frame.equinox`), raised
+by the reader, not at resolution: a heliocentric profile still resolves and
+answers its planets, and only a request for its lagna is refused. Not
+`CAPABILITY`, which says a provider lacks something: here no provider
+could answer, since the reading is not defined there. One function,
+`chart::zodiac::sign_frame(settings) -> Result<Frame, Error>`, answers the
+frame every sign reader asks for and refuses there, so no reader can
+forget the rule; `ChartZodiac::angles_defined` refuses the centres in the
+one computation behind every lagna and cusp.
 
 Coherence errors at resolution, where no reader could ever answer:
 `equinox-sidereal` (a sidereal zodiac on `J2000`: no ayanamsha is defined
 on a fixed equinox until a sidereal projection exists, A11's
-`SE_SIDBIT_*`), `equinox-basis` (`MEAN_OF_DATE` with `ayanamsha_basis:
-TRUE`, which adds back the nutation the equinox removed).
+`SE_SIDBIT_*`), `coordinates-sidereal` (right ascension has no sidereal
+form), and `panchanga-centre` (`panchanga.centre` is the same `Centre`
+type, and a tithi is the Earth's).
+
+One warning, the twin of `ayanamsha-mean-basis`: `equinox-true-basis`,
+`MEAN_OF_DATE` with `ayanamsha_basis: TRUE`, which takes away the nutation
+the equinox already left out. `ayanamsha-mean-basis` now fires on the true
+equinox of date alone, since on the mean one the mean basis is the right
+one (memory: a one-sided branch has a twin).
 
 ### 3.3 The built-in
 
@@ -104,11 +115,11 @@ TRUE`, which adds back the nutation the equinox removed).
 
 ### 3.4 The hash
 
-Three new knobs change every shipped profile's canonical document, so every
-settings hash and every golden's `settingsHash` moves once, as each earlier
-knob's arrival did (`day.moonrise`, `festivals`). No value moves: each new
-knob's root is today's behaviour. Each shipped profile's `version` rises
-by one, and the CHANGELOG says so.
+New knobs change every canonical document, so every settings hash and
+every golden's `settingsHash` moves once, as each earlier knob's arrival
+did (`day.moonrise`, `calendars.hijri_criterion`). No value moves: each new
+knob's root is today's behaviour. No profile's `version` moves, since no
+profile but the root sets them (the `calendars.hijri_*` precedent).
 
 ## 4. Mean planets (C2434, C2435)
 

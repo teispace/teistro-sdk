@@ -13,21 +13,21 @@ use super::knobs::{
     AfterCycle, AmritKalam, AntardashaPlace, AshtakavargaGoodFrom, AshtottariGrouping,
     AyanamshaBasis, AyurdayaReadings, AyurdayaSpan, Balance, Benefics, BhavaBalaDivision, BhavaDig,
     BhavaDrishti, BhavaSpecialRules, BirthPeriod, BrahmaRule, Centre, CharaKarakas, Cheshta,
-    CrescentCriterion, CrescentZone, DayBoundary, DayLordDay, DecennialDivision, DeltaT,
-    DigKendras, Drekkana, Drik, DstGap, DstOverlap, DualLord, DurmuhurtaTable, EclipseShadow,
-    EclipseVedha, EightKarakaOrder, Ekadhipatya, FestivalObserver, FirdariaNodes, FrameBias,
-    GhatiReckoning, GrahaArudhaException, GrahaDivision, HoraReckoning, IshtaKashta, KaalaLords,
-    KalachakraAfterNinth, KalachakraBalance, KalachakraMembership, KiratYeleEpoch, Kranti,
-    LuminaryCheshta, LunarMonth, MaranaSaturn, MaranaVenus, MoonBinduFromJupiter, MoonEvents,
-    MoonPaksha, Naisargika, NaisargikaDivision, NakshatraScheme, Nathonnatha, Node, NodeAspects,
-    NodeCoLordship, NodeObstruction, NodeRulers, NodeVedha, Nutation, OverridePolicy, PanchakaName,
-    PanchakaStart, PolarDayPolicy, PolarPolicy, Positions, PreDawnNight, Precession,
-    PunyaKalaTable, PushkaraBhaga, RashiStart, ReleasingSharedSign, RequiredRupas,
-    RetrogradeRejection, RituReckoning, RulingCount, SamvatsaraCount, Saptavargaja, SayanadiGhatis,
-    SayanadiNodes, SeedOverflow, SevenKarakaOrder, ShantaSign, ShivaVasaReading, Shodhana,
-    SiderealTime, SolarMonthStart, StrongestGraha, SunAyana, Sunrise, SuryaSunrise, SuryaTrig,
-    Tier, TransitCentre, UnattestedDn, UnknownTime, Varjyam, Vimshopaka, YearLength, Yuddha,
-    Zodiac,
+    Coordinates, CrescentCriterion, CrescentZone, DayBoundary, DayLordDay, DecennialDivision,
+    DeltaT, DigKendras, Drekkana, Drik, DstGap, DstOverlap, DualLord, DurmuhurtaTable,
+    EclipseShadow, EclipseVedha, EightKarakaOrder, Ekadhipatya, Equinox, FestivalObserver,
+    FirdariaNodes, FrameBias, GhatiReckoning, GrahaArudhaException, GrahaDivision, HoraReckoning,
+    IshtaKashta, KaalaLords, KalachakraAfterNinth, KalachakraBalance, KalachakraMembership,
+    KiratYeleEpoch, Kranti, LuminaryCheshta, LunarMonth, MaranaSaturn, MaranaVenus,
+    MoonBinduFromJupiter, MoonEvents, MoonPaksha, Naisargika, NaisargikaDivision, NakshatraScheme,
+    Nathonnatha, Node, NodeAspects, NodeCoLordship, NodeObstruction, NodeRulers, NodeVedha,
+    Nutation, OverridePolicy, PanchakaName, PanchakaStart, PolarDayPolicy, PolarPolicy, Positions,
+    PreDawnNight, Precession, PunyaKalaTable, PushkaraBhaga, RashiStart, ReleasingSharedSign,
+    RequiredRupas, RetrogradeRejection, RituReckoning, RulingCount, SamvatsaraCount, Saptavargaja,
+    SayanadiGhatis, SayanadiNodes, SeedOverflow, SevenKarakaOrder, ShantaSign, ShivaVasaReading,
+    Shodhana, SiderealTime, SolarMonthStart, StrongestGraha, SunAyana, Sunrise, SuryaSunrise,
+    SuryaTrig, Tier, TransitCentre, UnattestedDn, UnknownTime, Varjyam, Vimshopaka, YearLength,
+    Yuddha, Zodiac,
 };
 use super::{
     Aspect, AyanamshaChoice, Calendars, Citation, Dasha, Day, Diagnostics, Dut1, Festivals, Frame,
@@ -947,6 +947,20 @@ pub(crate) const ROOT_SOURCES: &[Citation] = &[
         ),
     ),
     Citation::new(
+        "frame.equinox",
+        Source::new(
+            "Indian Astronomical Ephemeris",
+            "longitudes referred to the true equinox and ecliptic of date, nutation applied, as a sayana or nirayana place is tabulated; docs/03-design/frame-knobs.md",
+        ),
+    ),
+    Citation::new(
+        "frame.coordinates",
+        Source::new(
+            SURYA,
+            "a graha's sphuta is a longitude on the ecliptic, the circle the signs and nakshatras divide; docs/03-design/frame-knobs.md",
+        ),
+    ),
+    Citation::new(
         "frame.frame_bias",
         Source::new(
             "IERS Conventions (2010)",
@@ -1197,6 +1211,10 @@ pub fn root() -> Settings {
             node: Node::Mean,
             centre: Centre::Geocentric,
             positions: Positions::Apparent,
+            // The ecliptic of date seen from the Earth: where a sign, a
+            // nakshatra and a panchanga limb are defined.
+            equinox: Equinox::TrueOfDate,
+            coordinates: Coordinates::Ecliptic,
             siddhanta: Siddhanta::Drik,
             nakshatra_scheme: NakshatraScheme::TwentySeven,
             // Vondrák et al. (2011): valid at every catalogued epoch (C1752).

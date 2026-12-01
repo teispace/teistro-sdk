@@ -30,10 +30,12 @@ use teistro_astro::sidereal::Zodiac as SearchZodiac;
 use teistro_core::error::Error;
 use teistro_core::quantity::{JulianDay, Tt};
 use teistro_core::settings::{
-    AyanamshaBasis, AyanamshaChoice, Centre, Positions, Settings, Zodiac as ZodiacKnob,
+    AyanamshaBasis, AyanamshaChoice, Centre, Coordinates as CoordinatesKnob, Equinox, Positions,
+    Settings, Zodiac as ZodiacKnob,
 };
 use teistro_port_ephemeris::{
-    Centre as FrameCentre, Corrections, EphemerisProvider, Frame, TimeScale, Zodiac,
+    Centre as FrameCentre, Coordinates, Corrections, EphemerisProvider, Equinox as FrameEquinox,
+    Frame, TimeScale, Zodiac,
 };
 
 /// The chart's zodiac as a search reads it ([`ChartZodiac::searched`]).
@@ -70,41 +72,110 @@ pub struct Searched {
 /// over, days: far inside the shortest nutation term's period.
 const RATE_STEP_DAYS: f64 = 0.01;
 
-/// The port's centre a setting names.
+/// The frame a position is asked in under the settings: the tropical
+/// zodiac, whatever the chart's own is, with every frame knob
+/// (`frame.centre`, `frame.positions`, `frame.equinox`,
+/// `frame.coordinates`) mapped onto the port's frame.
 ///
-/// The port has four — it can be asked for a heliocentric or barycentric
-/// position — and the settings have the two a chart is ever computed
-/// from. A knob core adds before this crate learns it is geocentric,
-/// which is the root's own value.
-const fn centre_of(centre: Centre) -> FrameCentre {
-    match centre {
-        Centre::Topocentric => FrameCentre::Topocentric,
-        _ => FrameCentre::Geocentric,
+/// Each match names every value core has but the root's; the knobs are
+/// non-exhaustive, so the root's arm is the wildcard, and a value core
+/// adds before this crate learns it reads as the root's.
+///
+/// ```
+/// use teistro_chart::zodiac::position_frame;
+/// use teistro_core::settings::{Equinox, Positions, SettingsPatch, root};
+/// use teistro_port_ephemeris::{Equinox as PortEquinox, Frame};
+///
+/// // The root is the canonical frame: apparent, ecliptic, true equinox of date.
+/// assert_eq!(position_frame(&root()), Frame::CANONICAL);
+/// let mut patch = SettingsPatch::default();
+/// patch.frame.positions = Some(Positions::Astrometric);
+/// patch.frame.equinox = Some(Equinox::J2000);
+/// let frame = position_frame(&root().patched(&patch));
+/// assert_eq!(frame.equinox, PortEquinox::J2000);
+/// assert!(frame.corrections.light_time && !frame.corrections.aberration);
+/// ```
+#[must_use]
+pub fn position_frame(settings: &Settings) -> Frame {
+    let frame = &settings.frame;
+    let (light_time, aberration, deflection) = match frame.positions {
+        Positions::True => (false, false, false),
+        Positions::Astrometric => (true, false, false),
+        Positions::NoDeflection => (true, true, false),
+        Positions::NoAberration => (true, false, true),
+        // `APPARENT`, the root's.
+        _ => (true, true, true),
+    };
+    let (equinox, nutation) = match frame.equinox {
+        Equinox::MeanOfDate => (FrameEquinox::OfDate, false),
+        // A fixed equinox has no nutation to apply.
+        Equinox::J2000 => (FrameEquinox::J2000, false),
+        // `TRUE_OF_DATE`, the root's.
+        _ => (FrameEquinox::OfDate, true),
+    };
+    Frame {
+        centre: match frame.centre {
+            Centre::Topocentric => FrameCentre::Topocentric,
+            Centre::Heliocentric => FrameCentre::Heliocentric,
+            Centre::Barycentric => FrameCentre::Barycentric,
+            // `GEOCENTRIC`, the root's.
+            _ => FrameCentre::Geocentric,
+        },
+        equinox,
+        coordinates: match frame.coordinates {
+            CoordinatesKnob::Equatorial => Coordinates::Equatorial,
+            // `ECLIPTIC`, the root's.
+            _ => Coordinates::Ecliptic,
+        },
+        zodiac: Zodiac::Tropical,
+        corrections: Corrections {
+            light_time,
+            aberration,
+            deflection,
+            nutation,
+        },
     }
 }
 
-/// The frame a chart asks the provider for: the tropical zodiac of date,
-/// whatever the chart's own is, at the centre and with the corrections
-/// the settings name.
-pub(crate) fn request_of(settings: &Settings) -> Frame {
+/// The frame every sign reader asks for: [`position_frame`], refused
+/// where it leaves the ecliptic of date on which a sign, a nakshatra and
+/// a panchanga limb are defined (`03-design/frame-knobs.md` §3.2, C2436).
+/// The one place the rule is kept, so no reader can forget it.
+///
+/// ```
+/// use teistro_chart::zodiac::sign_frame;
+/// use teistro_core::error::Status;
+/// use teistro_core::settings::{Coordinates, SettingsPatch, Zodiac, root};
+///
+/// assert!(sign_frame(&root()).is_ok());
+/// let mut patch = SettingsPatch::default();
+/// patch.frame.zodiac = Some(Zodiac::Tropical);
+/// patch.frame.coordinates = Some(Coordinates::Equatorial);
+/// let refused = sign_frame(&root().patched(&patch)).unwrap_err();
+/// assert_eq!((refused.status, refused.field()), (Status::Unsupported, Some("settings.frame.coordinates")));
+/// ```
+///
+/// # Errors
+///
+/// `UNSUPPORTED` at `settings.frame.equinox` for `J2000` and at
+/// `settings.frame.coordinates` for `EQUATORIAL`.
+pub fn sign_frame(settings: &Settings) -> Result<Frame, Error> {
     let frame = &settings.frame;
-    Frame {
-        centre: centre_of(frame.centre),
-        zodiac: Zodiac::Tropical,
-        corrections: match frame.positions {
-            Positions::Apparent => Corrections::APPARENT,
-            // A true position is the geometric one with the equinox
-            // still of date; the nutation stays because the equinox
-            // does.
-            _ => Corrections {
-                light_time: false,
-                aberration: false,
-                deflection: false,
-                nutation: true,
-            },
-        },
-        ..Frame::CANONICAL
+    if frame.equinox == Equinox::J2000 {
+        return Err(Error::unsupported(
+            "a sign, a nakshatra and a panchanga limb are defined on the equinox of date; \
+             J2000 serves positions alone (set frame.equinox to TRUE_OF_DATE or MEAN_OF_DATE)",
+        )
+        .with_field("settings.frame.equinox"));
     }
+    if frame.coordinates == CoordinatesKnob::Equatorial {
+        return Err(Error::unsupported(
+            "a sign, a nakshatra and a panchanga limb are ecliptic longitudes; \
+             equatorial coordinates serve positions alone (set frame.coordinates to ECLIPTIC)",
+        )
+        .with_field("settings.frame.coordinates"));
+    }
+    Ok(position_frame(settings))
 }
 
 /// The zodiac of one chart: what to ask the provider for, and how far to
@@ -165,7 +236,7 @@ impl ChartZodiac {
         delta_t: DeltaTModel,
     ) -> Result<ChartZodiac, Error> {
         let frame = &settings.frame;
-        let request = request_of(settings);
+        let request = sign_frame(settings)?;
         let (offset_deg, ayanamsha) = if frame.zodiac == ZodiacKnob::Tropical {
             (0.0, None)
         } else {
@@ -251,7 +322,7 @@ impl ChartZodiac {
         let rate = (value(RATE_STEP_DAYS)? - value(-RATE_STEP_DAYS)?) / (2.0 * RATE_STEP_DAYS);
         Ok(Some((
             ChartZodiac {
-                request: request_of(settings),
+                request: sign_frame(settings)?,
                 offset_deg: value(0.0)?,
                 ayanamsha: Some(frame.ayanamsha),
             },
@@ -484,6 +555,38 @@ impl ChartZodiac {
     pub fn needs_observer(&self) -> bool {
         self.request.centre == FrameCentre::Topocentric
     }
+
+    /// Whether this zodiac's frame has a lagna and houses: a lagna is
+    /// where the ecliptic meets a place's horizon, so it is the Earth's,
+    /// read from its centre or the place (`03-design/frame-knobs.md`
+    /// §3.2, C2436).
+    ///
+    /// ```
+    /// use teistro_chart::zodiac::ChartZodiac;
+    /// use teistro_core::error::Status;
+    /// use teistro_port_ephemeris::{Centre, Frame};
+    ///
+    /// let geocentric = ChartZodiac { request: Frame::CANONICAL, offset_deg: 0.0, ayanamsha: None };
+    /// assert!(geocentric.angles_defined().is_ok());
+    /// let heliocentric = ChartZodiac { request: Frame::CANONICAL.with_centre(Centre::Heliocentric), ..geocentric };
+    /// assert_eq!(heliocentric.angles_defined().unwrap_err().status, Status::Unsupported);
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// `UNSUPPORTED` at `settings.frame.centre` for a heliocentric or
+    /// barycentric frame.
+    pub fn angles_defined(&self) -> Result<(), Error> {
+        match self.request.centre {
+            FrameCentre::Geocentric | FrameCentre::Topocentric => Ok(()),
+            _ => Err(Error::unsupported(
+                "a lagna and a house are where the ecliptic meets a place's horizon on the Earth; \
+                 a heliocentric or barycentric chart has its positions alone \
+                 (set frame.centre to GEOCENTRIC or TOPOCENTRIC)",
+            )
+            .with_field("settings.frame.centre")),
+        }
+    }
 }
 
 #[cfg(test)]
@@ -491,15 +594,19 @@ impl ChartZodiac {
 mod tests {
     #![allow(clippy::panic, clippy::unwrap_used, reason = "tests fail by panicking")]
 
-    use super::ChartZodiac;
+    use super::{ChartZodiac, position_frame, sign_frame};
     use teistro_astro::delta_t::DeltaTModel;
     use teistro_astro::precession::PrecessionModel;
     use teistro_core::catalogue::Ayanamsha;
+    use teistro_core::error::Status;
     use teistro_core::quantity::{JulianDay, Tt};
     use teistro_core::settings::{
-        AyanamshaChoice, Centre, Positions, Profile, SettingsPatch, Zodiac as ZodiacKnob, root,
+        AyanamshaChoice, Centre, Coordinates as CoordinatesKnob, Equinox, Positions, Profile,
+        SettingsPatch, Zodiac as ZodiacKnob, root,
     };
-    use teistro_port_ephemeris::{Centre as FrameCentre, Corrections, Zodiac};
+    use teistro_port_ephemeris::{
+        Centre as FrameCentre, Coordinates, Corrections, Equinox as FrameEquinox, Zodiac,
+    };
 
     fn at() -> JulianDay<Tt> {
         JulianDay::<Tt>::literal(2_451_545.0)
@@ -616,5 +723,119 @@ mod tests {
                 id: Ayanamsha::Lahiri
             }
         );
+    }
+    #[test]
+    fn every_corrections_value_is_its_combination() {
+        // C2436: five combinations, none with aberration and no light time.
+        let cases = [
+            (Positions::Apparent, (true, true, true)),
+            (Positions::True, (false, false, false)),
+            (Positions::Astrometric, (true, false, false)),
+            (Positions::NoDeflection, (true, true, false)),
+            (Positions::NoAberration, (true, false, true)),
+        ];
+        assert_eq!(cases.len(), Positions::ALL.len(), "every value is a case");
+        for (positions, (light_time, aberration, deflection)) in cases {
+            let mut patch = SettingsPatch::default();
+            patch.frame.positions = Some(positions);
+            let corrections = position_frame(&root().patched(&patch)).corrections;
+            assert_eq!(
+                corrections,
+                Corrections {
+                    light_time,
+                    aberration,
+                    deflection,
+                    nutation: true,
+                },
+                "{positions}"
+            );
+            assert!(corrections.light_time || !corrections.aberration);
+        }
+    }
+
+    #[test]
+    fn the_equinox_carries_the_nutation_and_the_centre_and_coordinates_map_one_to_one() {
+        let frame = |patch: &SettingsPatch| position_frame(&root().patched(patch));
+        let mut patch = SettingsPatch::default();
+        patch.frame.equinox = Some(Equinox::MeanOfDate);
+        let mean = frame(&patch);
+        assert_eq!(
+            (mean.equinox, mean.corrections.nutation),
+            (FrameEquinox::OfDate, false)
+        );
+        patch.frame.equinox = Some(Equinox::J2000);
+        let fixed = frame(&patch);
+        assert_eq!(
+            (fixed.equinox, fixed.corrections.nutation),
+            (FrameEquinox::J2000, false)
+        );
+
+        let centres = [
+            (Centre::Geocentric, FrameCentre::Geocentric),
+            (Centre::Topocentric, FrameCentre::Topocentric),
+            (Centre::Heliocentric, FrameCentre::Heliocentric),
+            (Centre::Barycentric, FrameCentre::Barycentric),
+        ];
+        assert_eq!(centres.len(), Centre::ALL.len());
+        for (centre, port) in centres {
+            let mut patch = SettingsPatch::default();
+            patch.frame.centre = Some(centre);
+            assert_eq!(frame(&patch).centre, port);
+        }
+        let mut patch = SettingsPatch::default();
+        patch.frame.coordinates = Some(CoordinatesKnob::Equatorial);
+        assert_eq!(frame(&patch).coordinates, Coordinates::Equatorial);
+    }
+
+    #[test]
+    fn a_sign_reader_refuses_what_the_ecliptic_of_date_does_not_define() {
+        // C2436: J2000 and equatorial coordinates serve positions alone; a
+        // mean equinox of date and every centre still have signs.
+        let tropical = |set: &dyn Fn(&mut SettingsPatch)| {
+            let mut patch = SettingsPatch::default();
+            patch.frame.zodiac = Some(ZodiacKnob::Tropical);
+            set(&mut patch);
+            root().patched(&patch)
+        };
+        let refused = |settings| {
+            let error = ChartZodiac::of(
+                &settings,
+                at(),
+                PrecessionModel::Iau2006,
+                DeltaTModel::TableThenModel,
+            )
+            .err()
+            .unwrap_or_else(|| panic!("refused"));
+            (error.status, error.field().map(str::to_owned))
+        };
+        assert_eq!(
+            refused(tropical(&|p| p.frame.equinox = Some(Equinox::J2000))),
+            (
+                Status::Unsupported,
+                Some(String::from("settings.frame.equinox"))
+            )
+        );
+        assert_eq!(
+            refused(tropical(
+                &|p| p.frame.coordinates = Some(CoordinatesKnob::Equatorial)
+            )),
+            (
+                Status::Unsupported,
+                Some(String::from("settings.frame.coordinates"))
+            )
+        );
+        assert!(sign_frame(&tropical(&|p| p.frame.equinox = Some(Equinox::MeanOfDate))).is_ok());
+
+        // A heliocentric chart has signs and no angles.
+        let mut patch = SettingsPatch::default();
+        patch.frame.centre = Some(Centre::Heliocentric);
+        let helio = of(&root().patched(&patch));
+        assert_eq!(helio.request.centre, FrameCentre::Heliocentric);
+        let error = helio
+            .angles_defined()
+            .err()
+            .unwrap_or_else(|| panic!("no lagna"));
+        assert_eq!(error.field(), Some("settings.frame.centre"));
+        assert!(of(&root()).angles_defined().is_ok());
     }
 }

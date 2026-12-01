@@ -94,17 +94,48 @@ knob!(
     /// geocentric default a place does not move a single position. It
     /// still serves the houses and the lagna, which are the place's
     /// under either centre.
+    ///
+    /// The Sun's and the solar system's centres serve a position alone: a
+    /// sign, a nakshatra and a panchanga limb are read from the Earth, and
+    /// a lagna or a house from a place on it, so a reader of those refuses
+    /// them (`03-design/frame-knobs.md` §3.2, C2436).
     Centre { /// The Earth's centre; the place serves the houses and the
         /// lagna, never the positions.
         Geocentric = "GEOCENTRIC", /// The place of birth, for the positions as
         /// well as the houses and the lagna.
-        Topocentric = "TOPOCENTRIC" }
+        Topocentric = "TOPOCENTRIC", /// The Sun's centre: the Earth becomes a
+        /// body, and no lagna or house is defined.
+        Heliocentric = "HELIOCENTRIC", /// The solar system's barycentre.
+        Barycentric = "BARYCENTRIC" }
 );
 knob!(
-    /// Apparent or true positions.
+    /// Which corrections a position carries: the five combinations a
+    /// reduction uses, not three switches, since none applies aberration
+    /// without light time (`03-design/frame-knobs.md` §3.1, C2436).
     Positions { /// Light time, aberration and deflection applied.
         Apparent = "APPARENT", /// Geometric positions.
-        True = "TRUE" }
+        True = "TRUE", /// Light time alone: the astrometric place.
+        Astrometric = "ASTROMETRIC", /// Light time and aberration, without the
+        /// Sun's light deflection.
+        NoDeflection = "NO_DEFLECTION", /// Light time and deflection, without
+        /// aberration.
+        NoAberration = "NO_ABERRATION" }
+);
+knob!(
+    /// Which equinox a position is referred to. Signs, nakshatras and the
+    /// panchanga are defined on the equinox of date, so they refuse
+    /// `J2000` (`03-design/frame-knobs.md` §3.2).
+    Equinox { /// The true equinox of date: nutation applied.
+        TrueOfDate = "TRUE_OF_DATE", /// The mean equinox of date: no nutation.
+        MeanOfDate = "MEAN_OF_DATE", /// The fixed equinox of J2000.0.
+        J2000 = "J2000" }
+);
+knob!(
+    /// Ecliptic or equatorial coordinates. Signs, nakshatras and the
+    /// panchanga are ecliptic longitudes, so they refuse `EQUATORIAL`.
+    Coordinates { /// Longitude and latitude on the ecliptic.
+        Ecliptic = "ECLIPTIC", /// Right ascension and declination.
+        Equatorial = "EQUATORIAL" }
 );
 knob!(
     /// Which nakshatra scheme.

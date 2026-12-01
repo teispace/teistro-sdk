@@ -12,6 +12,23 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **Frame knobs (SR-111a).** `frame.centre` gains `HELIOCENTRIC` and
+  `BARYCENTRIC`; `frame.positions` gains `ASTROMETRIC`, `NO_DEFLECTION` and
+  `NO_ABERRATION`; two new knobs, `frame.equinox` (`TRUE_OF_DATE`,
+  `MEAN_OF_DATE`, `J2000`) and `frame.coordinates` (`ECLIPTIC`,
+  `EQUATORIAL`), reach the port's frame from the settings. Signs,
+  nakshatras and the panchanga refuse `J2000` and `EQUATORIAL` with
+  `UNSUPPORTED` at the knob; a lagna or a house refuses a heliocentric or
+  barycentric centre. Resolution refuses a sidereal zodiac on J2000
+  (`equinox-sidereal`) or in equatorial coordinates
+  (`coordinates-sidereal`), and a panchanga off the Earth
+  (`panchanga-centre`); it warns of a true ayanamsha on the mean equinox of
+  date (`equinox-true-basis`), and `ayanamsha-mean-basis` now warns on the
+  true equinox of date only (`03-design/frame-knobs.md`, C2434 to C2436).
+  **Numbers:** no value moves, each new knob's root being what the SDK
+  read before. Every settings hash moves, the settings gaining
+  `frame.equinox` and `frame.coordinates`; no profile version moves, since
+  no profile but the root sets them.
 - **Every value of a closed knob named, in four locales (SR-117).**
   `settings.explain` gives a closed knob's values as `choices`, each a
   `key` and its `label` in the context's locale (`MEAN`, "Mean node"),

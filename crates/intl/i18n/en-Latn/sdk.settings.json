@@ -5,13 +5,15 @@
       "ayanamsha": "Moves every sidereal longitude alike, by the difference between the two ayanamshas: Lahiri's and Krishnamurti's part by about 6′",
       "ayanamshaBasis": "Moves every sidereal longitude by the nutation in longitude, up to 19″",
       "node": "Moves Rahu and Ketu by up to about 2° between the mean node and the true",
-      "centre": "Moves the Moon by up to about a degree and the planets by seconds: two hours on a tithi's end",
+      "centre": "Moves the Moon by up to about a degree and the planets by seconds: two hours on a tithi's end; heliocentric and barycentric serve positions alone, with no lagna or houses",
       "positions": "Moves the Sun by about 21″ and Mercury by up to about 1′ between apparent and true places",
       "siddhanta": "Replaces the sky: the text's planets stand up to degrees from the modern ones, and a limb's end moves by up to hours",
       "nakshatraScheme": "Changes the nakshatras from twenty-seven equal ones to twenty-eight with Abhijit",
       "precession": "Moves every position carried between epochs, and every ayanamsha defined at an epoch, by the models' difference: a fraction of an arcsecond within a few centuries of today, more in antiquity",
       "nutation": "Moves every apparent position by the series' difference: under a milliarcsecond between IAU 2000B and IAU 2000A",
-      "frameBias": "Moves every position by the biases' difference, at most the bias itself, about 0.02″"
+      "frameBias": "Moves every position by the biases' difference, at most the bias itself, about 0.02″",
+      "equinox": "Mean of date takes the nutation away, up to about 19″; J2000 moves every longitude by the precession since 2000, about 50″ a year. Signs, nakshatras and the panchanga refuse J2000",
+      "coordinates": "Equatorial answers right ascension and declination for longitude and latitude; signs, nakshatras and the panchanga refuse it"
     },
     "houses": {
       "placementSystem": "Changes which house each graha stands in, and the cusps",
@@ -201,7 +203,9 @@
       "nakshatraScheme": "Nakshatra scheme",
       "precession": "Precession model",
       "nutation": "Nutation model",
-      "frameBias": "Frame bias"
+      "frameBias": "Frame bias",
+      "equinox": "Equinox",
+      "coordinates": "Coordinates"
     },
     "houses": {
       "placementSystem": "House system",
@@ -372,11 +376,16 @@
     },
     "centre": {
       "GEOCENTRIC": "Earth's centre",
-      "TOPOCENTRIC": "The place"
+      "TOPOCENTRIC": "The place",
+      "HELIOCENTRIC": "The Sun's centre",
+      "BARYCENTRIC": "The solar system's barycentre"
     },
     "positions": {
       "APPARENT": "Apparent",
-      "TRUE": "Geometric"
+      "TRUE": "Geometric",
+      "ASTROMETRIC": "Astrometric",
+      "NO_DEFLECTION": "Without light deflection",
+      "NO_ABERRATION": "Without aberration"
     },
     "nakshatraScheme": {
       "TWENTY_SEVEN": "Twenty-seven",
@@ -875,6 +884,15 @@
       "STANDARD": "Standard",
       "FULL": "Full",
       "REFERENCE": "Reference"
+    },
+    "equinox": {
+      "TRUE_OF_DATE": "True equinox of date",
+      "MEAN_OF_DATE": "Mean equinox of date",
+      "J2000": "J2000"
+    },
+    "coordinates": {
+      "ECLIPTIC": "Ecliptic",
+      "EQUATORIAL": "Equatorial"
     }
   }
 }
