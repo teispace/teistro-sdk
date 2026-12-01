@@ -338,7 +338,7 @@ mod tests {
 
     #[test]
     fn the_static_answers_read_back() {
-        assert_eq!(ts_abi_version(), 4);
+        assert_eq!(ts_abi_version(), 5);
         // SAFETY: static NUL-terminated strings.
         let (version, profile, message, unknown) = unsafe {
             (
