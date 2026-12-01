@@ -10,6 +10,31 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
+## Unreleased
+
+- **Every value of a closed knob named, in four locales (SR-117).**
+  `settings.explain` gives a closed knob's values as `choices`, each a
+  `key` and its `label` in the context's locale (`MEAN`, "Mean node"),
+  from `sdk.settings.value.<type>.<KEY>`: 292 values of 113 types in
+  en-Latn, ne-Deva-NP, hi-Deva-IN and sa-Deva, sa-Latn derived. **Breaking
+  for rc.14's shape:** `values` of kind `CLOSED` had `keys`, a list of
+  strings; it now has `choices`. A knob's description is its effect
+  note, which a settings screen shows under the label (C2437).
+- **Three more knobs measured (SR-117).** `settings.explain`'s `size`
+  now covers `frame.ayanamsha` (Krishnamurti against Lahiri, a constant
+  5.81′ on the panchanga's Moon), `frame.ayanamsha_basis` (mean against
+  true, up to 18.96″, typically 12.10″) and `time.delta_t` (Espenak and
+  Meeus 2006 against the measured table, typically 0.09 s, up to 12.96 s
+  by 2100). The basis note said "up to 17.2″", the nutation's largest
+  term alone; it now says 19″ in every locale. No number moves.
+- **The bindings' typed answers carry rc.14's fields.** Python's
+  `KnobExplained`, TypeScript's, Dart's and Java's `SettingsExplained.Knob`
+  now have `label`, `tier`, `values`, `incompatible` and `size`, with
+  `KnobChoice`, `KnobValues` and `EffectSize` beside them; rc.14 sent
+  them in the JSON but the typed models dropped them.
+- **A consumer with `default-features = false`** names the text switches
+  it shows; see rc.12's entry below.
+
 ## 1.0.0-rc.14
 
 The fourteenth release candidate of 1.0.0. Two almanacs compared now say

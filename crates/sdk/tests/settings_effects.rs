@@ -20,8 +20,10 @@
 )]
 
 use teistro::{Context, Ephemeris};
-use teistro_core::quantity::{Altitude, Latitude, Longitude, Place};
+use teistro_astro::{DeltaTModel, delta_t};
+use teistro_core::quantity::{Altitude, JulianDay, Latitude, Longitude, Place, Ut1, Utc};
 use teistro_core::settings::{KNOB_EFFECTS, KnobEffect};
+use teistro_panchanga::almanac::MOST_ANGLE_INSTANTS;
 use teistro_port_ephemeris::{Body, Centre, Corrections, Frame, PositionRequest, TimeScale};
 
 /// `knob`'s row of the effect table settings.explain reports.
@@ -195,18 +197,13 @@ fn apparent_positions_stand_seconds_from_true_ones() {
 fn centre(step: f64) -> (f64, f64) {
     let sdk = context();
     let jds = instants(step);
-    let kathmandu = Place::new(
-        Latitude::literal(27.7172),
-        Longitude::literal(85.324),
-        Altitude::literal(1400.0),
-    );
     let geocentric = longitudes(&sdk, &jds, &[Body::Moon], Frame::CANONICAL, None);
     let topocentric = longitudes(
         &sdk,
         &jds,
         &[Body::Moon],
         Frame::CANONICAL.with_centre(Centre::Topocentric),
-        Some(kathmandu),
+        Some(kathmandu()),
     );
     (
         largest(&geocentric, &topocentric, 0, 1) * 60.0,
@@ -226,6 +223,127 @@ fn the_place_moves_the_moon_by_up_to_a_degree() {
         (61.0..=62.0).contains(&arcmin),
         "{arcmin}′, the note says up to 61′"
     );
+}
+
+/// Kathmandu, where a place matters.
+fn kathmandu() -> Place {
+    Place::new(
+        Latitude::literal(27.7172),
+        Longitude::literal(85.324),
+        Altitude::literal(1400.0),
+    )
+}
+
+/// The Moon's sidereal longitude where the panchanga reads it, at every
+/// instant, under `sdk`'s settings: what a frame knob moves in a day's
+/// nakshatra and tithi.
+fn panchanga_moon(sdk: &Context, jds: &[f64]) -> Vec<f64> {
+    let place = kathmandu();
+    jds.chunks(MOST_ANGLE_INSTANTS)
+        .flat_map(|chunk| {
+            let instants: Vec<JulianDay<Utc>> =
+                chunk.iter().map(|jd| JulianDay::literal(*jd)).collect();
+            sdk.almanac()
+                .limb_angles(&instants, &place)
+                .expect("the built-in sky")
+                .value
+                .into_iter()
+                .map(|angles| angles.moon_deg)
+        })
+        .collect()
+}
+
+/// A frame knob's effect on the panchanga's Moon: the root's value
+/// against `patch`'s, largest and typical, in `per_degree` units.
+fn frame_knob(patch: &str, step: f64, per_degree: f64) -> (f64, f64) {
+    let root = context();
+    let other = root.with_patch_json(patch, None).expect("the patch");
+    let jds = instants(step);
+    let (a, b) = (panchanga_moon(&root, &jds), panchanga_moon(&other, &jds));
+    (
+        largest(&a, &b, 0, 1) * per_degree,
+        typical(&a, &b, 0, 1) * per_degree,
+    )
+}
+
+/// The frame knobs measured through the panchanga's Moon: each knob's
+/// patch to the measured value and the units a degree is.
+///
+/// Not here: `frame.precession`, which leaves the panchanga's sidereal
+/// Moon where it was (measured 0.0000″ for IAU 2006 against Vondrák
+/// 2011) because Lahiri's ayanamsha carries its own precession, while
+/// charts, muhurtas and mundane work read it; and `frame.nutation` and
+/// `frame_bias`, whose other values the built-in ephemeris refuses as a
+/// completion it does not implement. Their notes say their size.
+const FRAME_KNOBS: [(&str, &str, f64); 2] = [
+    // Krishnamurti's ayanamsha against Lahiri's, the commonest pair.
+    (
+        "frame.ayanamsha",
+        r#"{"frame": {"ayanamsha": {"kind": "CATALOGUED", "id": "KRISHNAMURTI"}}}"#,
+        60.0,
+    ),
+    // The mean ayanamsha against the true: the nutation in longitude.
+    (
+        "frame.ayanamsha_basis",
+        r#"{"frame": {"ayanamsha_basis": "MEAN"}}"#,
+        3600.0,
+    ),
+    (
+        "frame.precession",
+        r#"{"frame": {"precession": "IAU_2006"}}"#,
+        3600.0,
+    ),
+    (
+        "frame.nutation",
+        r#"{"frame": {"nutation": "IAU_1980"}}"#,
+        3600.0,
+    ),
+    (
+        "frame.frame_bias",
+        r#"{"frame": {"frame_bias": "NONE"}}"#,
+        3600.0,
+    ),
+];
+
+/// `frame.ayanamsha` and `ayanamsha_basis`: each moves the panchanga's
+/// Moon by what its row says.
+#[test]
+#[ignore = "a measurement: minutes in a release build"]
+fn each_frame_knob_moves_the_panchangas_moon_by_its_row() {
+    // Every knob measured and printed before any is held, so a first run
+    // gives the whole table.
+    let measured: Vec<(&str, f64, f64)> = FRAME_KNOBS
+        .iter()
+        .map(|(knob, patch, per_degree)| {
+            let (largest, typical) = frame_knob(patch, FINE, *per_degree);
+            println!("{knob}: largest {largest:.4} typical {typical:.4}");
+            (*knob, typical, largest)
+        })
+        .collect();
+    for (knob, typical, largest) in measured {
+        holds(knob, typical, largest);
+    }
+}
+
+/// `time.delta_t`: Espenak and Meeus's model against the measured table
+/// then the model, seconds of time.
+#[test]
+#[ignore = "a measurement: seconds in a release build"]
+fn espenak_and_meeus_part_from_the_table_by_seconds() {
+    let parted: Vec<f64> = instants(FINE)
+        .into_iter()
+        .map(|jd| {
+            let at = JulianDay::<Ut1>::literal(jd);
+            let table = delta_t(at, DeltaTModel::TableThenModel).unwrap().seconds;
+            let model = delta_t(at, DeltaTModel::EspenakMeeus2006).unwrap().seconds;
+            (table - model).abs()
+        })
+        .collect();
+    let mut sorted = parted.clone();
+    sorted.sort_by(f64::total_cmp);
+    let (largest, typical) = (sorted[sorted.len() - 1], sorted[sorted.len() / 2]);
+    println!("time.delta_t: largest {largest:.3}s typical {typical:.3}s");
+    holds("time.delta_t", typical, largest);
 }
 
 /// What always runs: a coarse sample never passes a note's bound, and

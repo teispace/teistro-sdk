@@ -404,10 +404,16 @@ const EFFECT_KEYS: &str = "sdk.settings.effect.";
 /// as the effect notes do.
 const LABEL_KEYS: &str = "sdk.settings.label.";
 
+/// The prefix of a closed value's label's message key
+/// (`sdk.settings.value.node.MEAN`, SR-117).
+const VALUE_KEYS: &str = "sdk.settings.value.";
+
 /// `text` with every effect note's and label's key taken out, so a key
 /// does not count as a reader of the knob it names.
 fn without_effect_keys(text: &str) -> String {
-    without_keys(&without_keys(text, EFFECT_KEYS), LABEL_KEYS)
+    [EFFECT_KEYS, LABEL_KEYS, VALUE_KEYS]
+        .into_iter()
+        .fold(text.to_owned(), |text, prefix| without_keys(&text, prefix))
 }
 
 /// `text` with every message key under `prefix` taken out.

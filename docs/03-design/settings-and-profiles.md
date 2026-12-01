@@ -218,7 +218,7 @@ never the first:
 | `CLAMP` polar policy with `WHOLE_SIGN` placements | warning: the policy never applies |
 | a house system the provider declares it cannot compute natively under `NATIVE_ONLY` | error `CAPABILITY` |
 | `SURYA` siddhanta with `TOPOCENTRIC` | warning: the model is geocentric; the correction is applied on top and stamped |
-| `SIDEREAL` zodiac, `DRIK` siddhanta and a `MEAN` ayanamsha basis | warning (`ayanamsha-mean-basis`, SR-118): positions are referred to the true equinox of date, apparent and geometric alike, so less the mean ayanamsha every sidereal longitude keeps the nutation in longitude, up to 17.2″; a shipped profile may carry it only with a citation on `frame.ayanamsha_basis`, which a test holds (C1750) |
+| `SIDEREAL` zodiac, `DRIK` siddhanta and a `MEAN` ayanamsha basis | warning (`ayanamsha-mean-basis`, SR-118): positions are referred to the true equinox of date, apparent and geometric alike, so less the mean ayanamsha every sidereal longitude keeps the nutation in longitude, up to 19″; a shipped profile may carry it only with a citation on `frame.ayanamsha_basis`, which a test holds (C1750) |
 | `SURYA` siddhanta at the `TEXT` sunrise with a `day.sunrise` other than `CENTRE_NO_REFRACTION` | warning (`siddhanta-text-sunrise-convention`): the text's sunrise is the centre on the geometric horizon, so another convention is solved over the text's Sun and is neither the text's nor a modern one |
 | a year length that is not the system's classical one | warning, recorded in `applied_conventions` |
 | `REFUSE` unknown time with a request lacking a time | error, with the fallbacks that would have applied |
@@ -310,10 +310,20 @@ default and run with `--ignored`, and a coarse sample always runs):
 | `frame.node` | the true node stands up to 117.96′ (1°58′) from the mean |
 | `frame.positions` | apparent against true: the Sun 20.9″, the Moon 0.8″, Mercury 60.7″, Venus 49.3″, Mars 41.6″, Jupiter 33.4″, Saturn 28.8″ |
 | `frame.centre` | the Moon from Kathmandu stands up to 61.42′ from the geocentric Moon |
+| `frame.ayanamsha` | Krishnamurti's against Lahiri's moves the panchanga's sidereal Moon by a constant 5.81′ |
+| `frame.ayanamsha_basis` | the mean against the true moves the panchanga's sidereal Moon by up to 18.96″, typically 12.10″: the whole nutation in longitude, whose largest term alone is 17.2″ |
+| `time.delta_t` | Espenak and Meeus 2006 against the measured table then the model: typically 0.09 s, up to 12.96 s by 2100 |
+
+`frame.precession` is not in the table: IAU 2006 against Vondrák 2011
+leaves the panchanga's sidereal Moon where it was (0.0000″), because
+Lahiri's ayanamsha carries its own precession; charts, muhurtas and
+mundane work read the knob. The built-in ephemeris refuses the other
+values of `frame.nutation` and `frame_bias` as a completion it does not
+implement, so their notes give their size.
 
 Each row is also one of `KNOB_EFFECTS` (SR-117), with its typical
 difference (the median) beside the largest: the node 62.68′, the Moon's
-centre 33.23′, Mercury's place 30.5″. `settings.explain` carries a
+centre 33.23′, Mercury's place 30.5″, the basis 12.10″, ΔT 0.09 s. `settings.explain` carries a
 knob's row as `size`, and the measurement holds each row to a hundredth.
 
 Each knob also declares a **tier** beside what it moves (`BASIC`,
@@ -322,9 +332,7 @@ takes: a closed set's keys, a catalogue kind, a set of one, a map, a
 structure, a number or a text. `settings.explain` carries both, so a
 settings screen is built from one call.
 
-The rest are standard values rather than measurements: nutation in
-longitude up to 17.2″ (`frame.ayanamsha_basis`), Lahiri against
-Krishnamurti about 6′, the compact tier's Moon about 1″, and 360 against
+The rest are standard values rather than measurements: the compact tier's Moon about 1″, and 360 against
 365.25 days compounding to about 21 months over 120 years (crux C6).
 `kp-default` and `western-tropical-default` set the true node, which
 neither tradition's sources name; that choice is cited as the SDK's own
@@ -456,9 +464,19 @@ a newer schema: `SCHEMA_VERSION`.
 `effect.<group>.<knob>` (§3.5), which `settings.explain` and
 `settings.diff` render in the context's locale, and every knob's label
 under `label.<group>.<knob>` (SR-117), which `settings.explain` carries
-as `label`; both in en, ne, hi and sa, sa-Latn derived. Each value's
-label is not in it yet: a catalogue value takes its member's name from
-the catalogue's packs.
+as `label`; both in en, ne, hi and sa, sa-Latn derived. Every closed
+value's label is under `value.<type>.<KEY>`, the value type in camelCase
+(`value.ayanamshaBasis.MEAN`), so knobs sharing a type share its labels;
+`settings.explain` carries a closed knob's values as `choices`, each a
+`key` and its `label`. A test holds the packs to exactly the keys the
+knobs' types declare, so a renamed or removed value leaves no label
+behind. A catalogue value takes its member's name from the catalogue's
+packs.
+
+A knob has no description beside its label and its effect note: the
+note, one line on what the knob changes and by how much, is the
+description a settings screen shows under the label, and a second
+string would say the same thing in four locales (C2437).
 
 ## 10. Open questions
 

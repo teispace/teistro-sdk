@@ -4722,6 +4722,11 @@ final class KnobExplained {
     required this.citation,
     required this.moves,
     required this.effect,
+    required this.label,
+    required this.tier,
+    required this.values,
+    required this.incompatible,
+    required this.size,
   });
 
   factory KnobExplained._of(Map<String, Object?> json) => KnobExplained(
@@ -4735,6 +4740,16 @@ final class KnobExplained {
             : KnobSource._of(json['citation']! as Map<String, Object?>),
     moves: json['moves']! as String,
     effect: json['effect']! as String,
+    label: json['label']! as String,
+    tier: json['tier']! as String,
+    values: KnobValues._of(json['values']! as Map<String, Object?>),
+    incompatible: List.unmodifiable(
+      (json['incompatible']! as List<Object?>).cast<String>(),
+    ),
+    size:
+        json['size'] == null
+            ? null
+            : EffectSize._of(json['size']! as Map<String, Object?>),
   );
 
   /// `group.knob`.
@@ -4757,6 +4772,107 @@ final class KnobExplained {
 
   /// What it changes, in one line, in the context's locale.
   final String effect;
+
+  /// Its name on a settings screen, in the context's locale.
+  final String label;
+
+  /// Where a settings screen shows it: `BASIC`, `ADVANCED` or `EXPERT`.
+  final String tier;
+
+  /// What values it takes.
+  final KnobValues values;
+
+  /// The ids of the coherence rules it takes part in.
+  final List<String> incompatible;
+
+  /// Its effect measured, where it is one number with a unit; null where
+  /// the note alone says it.
+  final EffectSize? size;
+}
+
+/// One value of a closed knob.
+final class KnobChoice {
+  const KnobChoice({required this.key, required this.label});
+
+  factory KnobChoice._of(Map<String, Object?> json) => KnobChoice(
+    key: json['key']! as String,
+    label: json['label']! as String,
+  );
+
+  /// The key, as the settings document writes it.
+  final String key;
+
+  /// Its name on a settings screen, in the context's locale.
+  final String label;
+}
+
+/// What values a knob takes.
+final class KnobValues {
+  const KnobValues({
+    required this.kind,
+    required this.choices,
+    required this.catalogue,
+  });
+
+  factory KnobValues._of(Map<String, Object?> json) => KnobValues(
+    kind: json['kind']! as String,
+    choices: List.unmodifiable(
+      ((json['choices'] as List<Object?>?) ?? const []).map(
+        (one) => KnobChoice._of(one! as Map<String, Object?>),
+      ),
+    ),
+    catalogue: json['catalogue'] as String?,
+  );
+
+  /// `CLOSED`, `CATALOGUE`, `SET`, `MAP`, `STRUCTURED`, `NUMBER` or
+  /// `TEXT`.
+  final String kind;
+
+  /// A `CLOSED` knob's values, in declaration order; empty otherwise.
+  final List<KnobChoice> choices;
+
+  /// A `CATALOGUE` or `SET` knob's catalogue kind (`house_system`); null
+  /// otherwise.
+  final String? catalogue;
+}
+
+/// A knob's effect measured, one value against the root's.
+final class EffectSize {
+  const EffectSize({
+    required this.against,
+    required this.value,
+    required this.unit,
+    required this.typical,
+    required this.largest,
+    required this.measured,
+  });
+
+  factory EffectSize._of(Map<String, Object?> json) => EffectSize(
+    against: json['against']! as String,
+    value: json['value']! as String,
+    unit: json['unit']! as String,
+    typical: (json['typical']! as num).toDouble(),
+    largest: (json['largest']! as num).toDouble(),
+    measured: json['measured']! as String,
+  );
+
+  /// The value measured against, the root's.
+  final String against;
+
+  /// The value measured.
+  final String value;
+
+  /// `ARCSEC`, `ARCMIN`, `DEG`, `SECONDS`, `MINUTES` or `DAYS`.
+  final String unit;
+
+  /// The median difference over the span.
+  final double typical;
+
+  /// The largest difference over the span.
+  final double largest;
+
+  /// How it was measured.
+  final String measured;
 }
 
 /// Every knob asked, each with the layer that set it, why and what it

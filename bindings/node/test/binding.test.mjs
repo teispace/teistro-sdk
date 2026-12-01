@@ -177,6 +177,16 @@ test('explainSettings names each knob\'s layer and source, and diffSettings wher
   assert.equal(knob('frame.siddhanta').moves, 'SKY');
   // The note in the context's locale, Nepali here.
   assert.match(knob('frame.node').effect, /राहु/);
+  // SR-117: where a settings screen shows it, its values named, its rules and its measured size.
+  const node = knob('frame.node');
+  assert.deepEqual([knob('frame.zodiac').tier, knob('frame.precession').tier], ['BASIC', 'EXPERT']);
+  assert.equal(node.values.kind, 'CLOSED');
+  assert.deepEqual(node.values.choices.map((one) => one.key), ['MEAN', 'TRUE']);
+  assert.ok(node.values.choices.every((one) => one.label && one.label !== one.key));
+  assert.ok(knob('frame.centre').incompatible.includes('siddhanta-topocentric'));
+  assert.deepEqual([node.size.unit, node.size.value], ['ARCMIN', 'TRUE']);
+  assert.ok(node.size.largest > node.size.typical);
+  assert.equal(knob('output.precision').size, null);
   // A shipped profile cites every knob.
   const shipped = context();
   assert.ok(shipped.explainSettings().knobs.every((one) => one.citation !== null));

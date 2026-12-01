@@ -297,6 +297,16 @@ class AContext(WithLibrary):
             self.assertEqual(knob["frame.centre"]["profile"], "nepali-drik")
             self.assertEqual(knob["frame.siddhanta"]["moves"], "SKY")
             self.assertIn("राहु", knob["frame.node"]["effect"])
+            # SR-117: where a settings screen shows it, its values named, its rules and its measured size.
+            node = knob["frame.node"]
+            self.assertEqual((knob["frame.zodiac"]["tier"], knob["frame.precession"]["tier"]), ("BASIC", "EXPERT"))
+            self.assertEqual(node["values"]["kind"], "CLOSED")
+            self.assertEqual([one["key"] for one in node["values"]["choices"]], ["MEAN", "TRUE"])
+            self.assertTrue(all(one["label"] and one["label"] != one["key"] for one in node["values"]["choices"]))
+            self.assertIn("siddhanta-topocentric", knob["frame.centre"]["incompatible"])
+            self.assertEqual((node["size"]["unit"], node["size"]["value"]), ("ARCMIN", "TRUE"))
+            self.assertGreater(node["size"]["largest"], node["size"]["typical"])
+            self.assertIsNone(knob["output.precision"]["size"])
         # A shipped profile cites every knob, and a selection keeps the document's order.
         self.assertTrue(all(one["citation"] is not None for one in self.ctx.explain_settings()["knobs"]))
         chosen = self.ctx.explain_settings(["day.sunrise", "frame"])["knobs"]

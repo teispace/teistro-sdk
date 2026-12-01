@@ -107,13 +107,16 @@ pub enum KnobTier {
 /// ```
 /// use teistro_core::settings::{Frame, KnobShape};
 ///
-/// // The zodiac is one of two keys.
-/// assert_eq!(Frame::SHAPES[0], KnobShape::Closed { keys: &["TROPICAL", "SIDEREAL"] });
+/// // The zodiac is one of two keys of the `Zodiac` type.
+/// assert_eq!(Frame::SHAPES[0], KnobShape::Closed { name: "Zodiac", keys: &["TROPICAL", "SIDEREAL"] });
 /// ```
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum KnobShape {
     /// One of a closed set of keys.
     Closed {
+        /// The value type's name, `AyanamshaBasis`: knobs sharing a type
+        /// share its value labels ([`value_label_key`]).
+        name: &'static str,
         /// The keys, in declaration order.
         keys: &'static [&'static str],
     },
@@ -144,6 +147,35 @@ pub trait KnobValue {
     /// The shape.
     const SHAPE: KnobShape;
 }
+
+/// The closed types a structured or map knob holds rather than a knob
+/// itself (SR-117): the sunrise and moonrise conventions' disc and
+/// refraction, the horizon model's parts, the Surya Siddhanta's sunrise
+/// and sines, a varga's variant and a dasha's year length. A settings
+/// screen names their values as it names a closed knob's, so the locale
+/// packs label them under the same `sdk.settings.value.<type>.<KEY>`.
+///
+/// ```
+/// use teistro_core::settings::{KnobShape, NESTED_KNOB_VALUES};
+///
+/// assert!(NESTED_KNOB_VALUES.iter().any(|shape| matches!(shape, KnobShape::Closed { name: "Dip", .. })));
+/// ```
+pub const NESTED_KNOB_VALUES: &[KnobShape] = {
+    use super::knobs::{
+        Dip, RefractionFormula, RisingLatitude, Sunrise, SuryaSunrise, SuryaTrig, VargaVariant,
+        YearLength,
+    };
+    &[
+        <Sunrise as KnobValue>::SHAPE,
+        <RefractionFormula as KnobValue>::SHAPE,
+        <RisingLatitude as KnobValue>::SHAPE,
+        <Dip as KnobValue>::SHAPE,
+        <SuryaSunrise as KnobValue>::SHAPE,
+        <SuryaTrig as KnobValue>::SHAPE,
+        <VargaVariant as KnobValue>::SHAPE,
+        <YearLength as KnobValue>::SHAPE,
+    ]
+};
 
 /// One knob of the settings document: its group, its name and what a
 /// difference in it moves.
@@ -603,6 +635,37 @@ pub const KNOB_EFFECTS: &[KnobEffect] = &[
         typical: 30.5,
         largest: 60.7,
     },
+    // Krishnamurti's ayanamsha against Lahiri's, on the panchanga's
+    // sidereal Moon: a constant 5.81′ over the span.
+    KnobEffect {
+        knob: "frame.ayanamsha",
+        against: "LAHIRI",
+        value: "KRISHNAMURTI",
+        unit: EffectUnit::Arcmin,
+        typical: 5.8111,
+        largest: 5.8111,
+    },
+    // The mean ayanamsha against the true, on the panchanga's sidereal
+    // Moon: the whole nutation in longitude, up to 19″ (its largest
+    // term alone is 17.2″).
+    KnobEffect {
+        knob: "frame.ayanamsha_basis",
+        against: "TRUE",
+        value: "MEAN",
+        unit: EffectUnit::Arcsec,
+        typical: 12.0958,
+        largest: 18.9619,
+    },
+    // Espenak and Meeus's model against the measured table then the
+    // model: a tenth of a second while the table holds, 13 s by 2100.
+    KnobEffect {
+        knob: "time.delta_t",
+        against: "TABLE_THEN_MODEL",
+        value: "ESPENAK_MEEUS_2006",
+        unit: EffectUnit::Seconds,
+        typical: 0.090,
+        largest: 12.958,
+    },
 ];
 
 /// A knob's measured effect, as a record writes a [`KnobEffect`].
@@ -637,22 +700,59 @@ impl From<&KnobEffect> for EffectSize {
     }
 }
 
+/// The key of a closed value's label in the locale packs:
+/// `sdk.settings.value.<type>.<KEY>`, the type in camelCase as a pack's
+/// keys are, so knobs sharing a type share its labels (SR-117).
+///
+/// ```
+/// use teistro_core::settings::value_label_key;
+///
+/// assert_eq!(value_label_key("AyanamshaBasis", "MEAN"), "sdk.settings.value.ayanamshaBasis.MEAN");
+/// ```
+#[must_use]
+pub fn value_label_key(name: &str, key: &str) -> String {
+    let mut chars = name.chars();
+    let head = chars.next().map(|c| c.to_ascii_lowercase()).into_iter();
+    format!(
+        "sdk.settings.value.{}.{key}",
+        head.chain(chars).collect::<String>()
+    )
+}
+
+/// One value of a closed knob: its key and its label.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct KnobChoice {
+    /// The key, as the settings document writes it.
+    pub key: String,
+    /// Its name on a settings screen: the
+    /// `sdk.settings.value.<type>.<KEY>` message in the context's locale.
+    pub label: String,
+}
+
 /// What values a knob takes, as a record writes [`KnobShape`].
 ///
 /// ```
 /// use teistro_core::settings::{KnobShape, KnobValues};
 ///
-/// let values = KnobValues::from(KnobShape::Closed { keys: &["TROPICAL", "SIDEREAL"] });
-/// assert_eq!(serde_json::to_value(&values).unwrap(), serde_json::json!({"kind": "CLOSED", "keys": ["TROPICAL", "SIDEREAL"]}));
+/// let shape = KnobShape::Closed { name: "Zodiac", keys: &["TROPICAL", "SIDEREAL"] };
+/// let values = KnobValues::of(shape, &|key| key.rsplit('.').next().unwrap().to_lowercase());
+/// assert_eq!(
+///     serde_json::to_value(&values).unwrap(),
+///     serde_json::json!({"kind": "CLOSED", "choices": [
+///         {"key": "TROPICAL", "label": "tropical"},
+///         {"key": "SIDEREAL", "label": "sidereal"},
+///     ]}),
+/// );
 /// ```
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(tag = "kind", rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum KnobValues {
-    /// One of these keys.
+    /// One of these values.
     Closed {
-        /// The keys, in declaration order.
-        keys: Vec<String>,
+        /// The values, in declaration order, each with its label.
+        choices: Vec<KnobChoice>,
     },
     /// One member of a catalogue kind.
     Catalogue {
@@ -674,11 +774,20 @@ pub enum KnobValues {
     Text,
 }
 
-impl From<KnobShape> for KnobValues {
-    fn from(shape: KnobShape) -> KnobValues {
+impl KnobValues {
+    /// A shape's values, each closed value labelled by `message`, which
+    /// answers a `sdk.settings.value.*` key in the context's locale.
+    #[must_use]
+    pub fn of(shape: KnobShape, message: &dyn Fn(&str) -> String) -> KnobValues {
         match shape {
-            KnobShape::Closed { keys } => KnobValues::Closed {
-                keys: keys.iter().map(|key| (*key).to_owned()).collect(),
+            KnobShape::Closed { name, keys } => KnobValues::Closed {
+                choices: keys
+                    .iter()
+                    .map(|key| KnobChoice {
+                        key: (*key).to_owned(),
+                        label: message(&value_label_key(name, key)),
+                    })
+                    .collect(),
             },
             KnobShape::Catalogue { kind } => KnobValues::Catalogue {
                 catalogue: kind.name().to_owned(),
@@ -799,7 +908,7 @@ impl Resolved {
                     effect: effect(&knob.effect_key()),
                     label: effect(&knob.label_key()),
                     tier: knob.tier,
-                    values: knob.shape.into(),
+                    values: KnobValues::of(knob.shape, effect),
                     incompatible: knob.incompatible(),
                     size: KNOB_EFFECTS
                         .iter()
