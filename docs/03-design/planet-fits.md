@@ -1,6 +1,7 @@
 # Fitted planets for searches (SR-120)
 
-Status: `proposed`, 2026-12-02. Nothing built. Consumer brief addendum 8,
+Status: `decided`, 2026-12-02: segment lengths measured (§2), the
+hint decided (§3). Not built yet. Consumer brief addendum 8,
 SR-120 (speed); `fitted.rs` decided the planets were not fitted.
 
 ## 1. What was measured
@@ -18,40 +19,90 @@ asks for each once, where a fit would cost nine". That holds for a chart.
 It inverts for a search, which asks for each planet at thousands of
 instants over weeks.
 
-## 2. Proposal
+## 2. How long a segment can be
 
-Fit Mercury to Saturn (and Uranus to Pluto under the same rule) from
-their VSOP87A position sums on Chebyshev segments, as the Earth is:
+Measured by `tests/planet_fits.rs` (ignored; run with `--ignored
+--nocapture`). Each planet was fitted at degree 8 on segments of 2 to
+256 days, at 1,500 instants spread over 1800–2400, and compared with its
+standard-tier sum. Both errors are seen from the Earth at the planet's
+closest approach, where an error in its heliocentric place looks
+largest.
 
-- segments of a power of two in days from J2000, per body: as long as
-  the fit stays within the bound in §3, so the slow planets take long
-  segments;
-- degree 8 (nine nodes), the rate the fit's own derivative, as for the
-  Earth;
-- a thread's own store, so the answer depends on the instant alone.
+| planet | segment kept | worst position | worst rate | next length up, worst tier |
+|---|---:|---:|---:|---|
+| Mercury | 4 days | 2.7e-6″ | 1.0e-8 °/day | 8 days: 2.3e-4″ (full) |
+| Venus | 16 days | 2.7e-6″ | 2.2e-9 °/day | 32 days: 4.3e-5″ (full) |
+| Mars | 16 days | 1.3e-6″ | 1.2e-9 °/day | 32 days: 7.8e-6″ (full) |
+| Jupiter | 16 days | 6.8e-8″ | 6.4e-11 °/day | 32 days: 7.1e-7″ (full) |
+| Saturn | 16 days | 2.7e-8″ | 2.6e-11 °/day | 32 days: 5.4e-6″ (full) |
+| Uranus | 16 days | 1.3e-8″ | 9.7e-12 °/day | 32 days: 3.8e-6″ (full) |
+| Neptune | 8 days | 7.0e-9″ | 4.9e-12 °/day | 16 days: 2.3e-7″ (standard) |
 
-Under `fitted: false` (the theory at every instant) nothing changes.
+One table serves the three tiers, so each length is the shortest any
+tier needs. The full tier carries short-period terms that the standard
+tier truncates: on the standard tier Mars could take 32 days and
+Jupiter and Saturn 64. A search asks some 250 times a day, so a
+16-day segment is fitted once for thousands of answers, and a longer
+one would save nothing a search can feel.
 
-## 3. Acceptance
+The inner planets have a floor of about 2e-6″ that is the same at 2
+days as at 8. That floor is the instant, not the fit: a Julian day near
+2.4 million is an `f64` good to 40 microseconds, and Mercury moves that
+much in that time. This is the floor `fitted.rs` states for the Moon.
+The §4 bound is therefore the floor, not the 1e-6″ first proposed.
 
-- **Accuracy:** each planet's fit within 1e-6 arcseconds of its
-  VSOP87A sum, seen from the Earth, across the provider's span. That is
-  a thousand times under the theory's own truncation. The rate must be
-  within 1e-8 degrees a day. This is measured in `tests/fitted.rs` as
-  the Moon and the Sun are.
-- **Speed:** the muhurta row of `05-testing/wasm-speed-measured.md` and
-  the callgrind panchanga scenario fall. The chart row must not rise
-  past its spread. If a single chart pays more for nine nodes than it
-  did for one sum, segment lengths are tuned until it does not, or the
-  proposal is dropped for charts.
-- **Numbers:** every value moves by under the accuracy bound. Settings
-  hashes do not move, but content hashes do, so the change is a
-  calculation-version step with its own CHANGELOG **Numbers** line.
+Neptune loses accuracy on a shorter segment than its slow motion
+suggests, at every tier: its series carries short-period terms. Every
+length above is still a thousand times under the standard tier's own
+truncation.
 
-## 4. Open
+## 3. Who pays for the fit
 
-- How long each planet's segment can be. To measure: the maximum error
-  against segment length, for each planet, over 1800–2400.
-- Whether a chart's cost is held: one chart fits one segment per planet.
-  To measure: chart medians before and after, on both sides of the wasm
-  harness.
+The standard tier sums 15,000 terms for the seven planets at an
+instant. Mercury has 410, Saturn 4,169 and Uranus 4,616. A chart asks
+for each planet once, so fitting would cost it nine sums where it now
+pays one. That is about 2.5 ms on a chart the Node addon answers in
+1.4 ms. A search asks for the same planet thousands of times inside one
+segment, and there a fit pays for itself on the second instant. So the
+choice is made by whether the caller is sweeping, not by the provider.
+
+**Decision: the request carries a `sweep` hint.** `PositionRequest`
+gains `sweep: bool`, meaning "the caller will ask again at nearby
+instants". The C request takes it in one of its two reserved bytes, so
+the struct keeps its size and its offsets.
+
+- **The built-in:** fits the planets under the hint and sums them
+  without it. The Moon and the Earth stay fitted either way.
+- **Callers:** a search sets the hint (`FrameLongitudes`, the events
+  and muhurta paths). A chart, a single position or a grid of instants
+  does not.
+- **Other providers:** may ignore the hint. A hosted provider sees one
+  more byte it can read or skip.
+
+A request's answer still depends on the request alone. The same request
+is the same bits on every thread, whatever was asked before. A chart and
+a search at the same instant may differ in a planet by under 3e-6″,
+which is the floor in §2.
+
+Two alternatives were rejected:
+
+- **Fit on the second ask in a segment.** A first answer from the sum
+  and later ones from the fit would make an instant's bits depend on
+  what was asked before it.
+- **A provider option the consumer sets.** That leaves the default slow,
+  and the choice belongs to the caller who knows it is sweeping. No
+  consumer can know that for every request a context makes.
+
+## 4. Acceptance
+
+- **Accuracy:** each swept planet within 5e-6″ of its sum, seen from
+  the Earth, and its rate within 2e-8 degrees a day, at every tier.
+  This is checked in `tests/fitted.rs` as the Moon and the Sun are. The
+  measured worst is 3.8e-6″ (Venus) and 1.2e-8 degrees a day: the
+  planet's fit and the Earth's together, at the instant's floor.
+- **Speed:** the muhurta and changes rows of
+  `05-testing/wasm-speed-measured.md` fall. The chart row does not move
+  past its spread, since a chart does not set the hint.
+- **Numbers:** a search's values move by under the floor. Settings
+  hashes do not move. Content hashes of searched values may, so this is
+  a calculation-version step with its own CHANGELOG **Numbers** line.

@@ -50,31 +50,16 @@ fn instants() -> Vec<f64> {
     jds
 }
 
-/// The Sun's longitude and the Moon's, their latitudes, distances and
-/// every rate, from the fit against the theories.
-#[test]
-fn the_fit_is_the_theory_to_the_resolution_of_the_instant() {
-    let bodies = [Body::Sun, Body::Moon, Body::Mars, Body::TrueNode];
-    let jds = instants();
-    let (fitted, series) = (
-        ask(Builtin::new(), &jds, &bodies),
-        ask(Builtin::new().with_series(), &jds, &bodies),
-    );
-    // (body, position in arcseconds, distance in parts, rate in degrees
-    // a day). A planet's rate is a difference that passes through zero at
-    // a station, so the rates are bounded absolutely. The true node is
-    // the plane of the Moon's position and velocity, so it shows the
-    // rate's difference: the series' analytic rate is 1e-8 to 3e-8 from
-    // the derivative of its own positions (a twice-extrapolated central
-    // difference), the fit's derivative 6e-9, its floor, and the plane
-    // tilts by hundredths of an arcsecond between the two.
-    let bounds = [
-        (Body::Sun, 2e-6, 1e-12, 1e-8),
-        (Body::Moon, 3e-5, 1e-11, 1e-6),
-        (Body::Mars, 2e-6, 1e-11, 1e-8),
-        (Body::TrueNode, 0.1, 0.0, 1e-4),
-    ];
-    for (b, (body, angle, distance, rate)) in bounds.into_iter().enumerate() {
+/// Each body of `bounds` (the request's bodies, in order) from the fit
+/// against the theories: (body, position in arcseconds, distance in
+/// parts, rate in degrees a day). Prints the worst figures it found.
+fn within(
+    fitted: &PositionColumns,
+    series: &PositionColumns,
+    jds: &[f64],
+    bounds: &[(Body, f64, f64, f64)],
+) {
+    for (b, &(body, angle, distance, rate)) in bounds.iter().enumerate() {
         let (mut worst_angle, mut worst_distance, mut worst_rate) = (0.0_f64, 0.0_f64, 0.0_f64);
         for (j, jd) in jds.iter().enumerate() {
             let (f, s) = (fitted.at(j, b).unwrap(), series.at(j, b).unwrap());
@@ -101,6 +86,62 @@ fn the_fit_is_the_theory_to_the_resolution_of_the_instant() {
             "{body:?}: {worst_angle:.2e}″, distance {worst_distance:.1e}, rate {worst_rate:.1e}°/d"
         );
     }
+}
+
+/// The Sun's longitude and the Moon's, their latitudes, distances and
+/// every rate, from the fit against the theories.
+#[test]
+fn the_fit_is_the_theory_to_the_resolution_of_the_instant() {
+    let bodies = [Body::Sun, Body::Moon, Body::Mars, Body::TrueNode];
+    let jds = instants();
+    let (fitted, series) = (
+        ask(Builtin::new(), &jds, &bodies),
+        ask(Builtin::new().with_series(), &jds, &bodies),
+    );
+    // A planet's rate is a difference that passes through zero at a
+    // station, so the rates are bounded absolutely. The true node is
+    // the plane of the Moon's position and velocity, so it shows the
+    // rate's difference: the series' analytic rate is 1e-8 to 3e-8 from
+    // the derivative of its own positions (a twice-extrapolated central
+    // difference), the fit's derivative 6e-9, its floor, and the plane
+    // tilts by hundredths of an arcsecond between the two.
+    within(
+        &fitted,
+        &series,
+        &jds,
+        &[
+            (Body::Sun, 2e-6, 1e-12, 1e-8),
+            (Body::Moon, 3e-5, 1e-11, 1e-6),
+            (Body::Mars, 2e-6, 1e-11, 1e-8),
+            (Body::TrueNode, 0.1, 0.0, 1e-4),
+        ],
+    );
+}
+
+/// The planets a sweeping request asks for, from their own fits
+/// (`fitted::PLANET_SEGMENT_DAYS`) against their sums: each within the
+/// instant's own resolution, seen from the Earth.
+#[test]
+fn a_sweep_fits_the_planets_to_the_resolution_of_the_instant() {
+    let bodies = [
+        Body::Mercury,
+        Body::Venus,
+        Body::Mars,
+        Body::Jupiter,
+        Body::Saturn,
+        Body::Uranus,
+        Body::Neptune,
+    ];
+    let jds = instants();
+    let swept = PositionRequest::new(&jds, TimeScale::Tt, &bodies, frame()).sweeping();
+    let fitted = Builtin::new()
+        .positions(&swept)
+        .unwrap_or_else(|error| panic!("the provider refused: {error}"));
+    let series = ask(Builtin::new().with_series(), &jds, &bodies);
+    // Measured at every tier: within 3.9e-6″ and 1.2e-8 degrees a day,
+    // the planet's fit and the Earth's together.
+    let bound = |body| (body, 5e-6, 1e-11, 2e-8);
+    within(&fitted, &series, &jds, &bodies.map(bound));
 }
 
 /// The fit is a fixed grid, so the same instant gives the same bits

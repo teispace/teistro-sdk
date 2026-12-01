@@ -631,7 +631,9 @@ impl<P: EphemerisProvider + ?Sized> FrameLongitudes<'_, P> {
     /// was built for, and the reason a scan asks for its samples at
     /// once rather than one round trip at a time.
     fn grid(&self, bodies: &[Body], jds: &[f64]) -> Result<Completed, Error> {
-        let mut request = PositionRequest::new(jds, TimeScale::Ut1, bodies, self.frame);
+        // A search asks again at nearby instants: a provider may answer
+        // it from a fit it reuses (`PositionRequest::sweep`).
+        let mut request = PositionRequest::new(jds, TimeScale::Ut1, bodies, self.frame).sweeping();
         request.observer = self.observer;
         Ok(self.completion.positions(&request)?)
     }
