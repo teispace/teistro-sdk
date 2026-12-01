@@ -58,6 +58,15 @@ the previous release, not by nobody having looked.
   is added (18 September 2020, 18 July 2023, 17 May 2026). Eclipses are
   left to a design (C2446).
 
+- **A knob's tier, values and rules in `settings.explain` (SR-117,
+  C2437).** Each knob of `settings.explain` now says where a settings
+  screen shows it (`tier`: `BASIC`, `ADVANCED` or `EXPERT`), what values
+  it takes (`values`: a closed set's keys, a catalogue kind, a map, a
+  structure, a number or a text) and the coherence rules it takes part in
+  (`incompatible`, by id). The rules are declared in one table,
+  `COHERENCE_RULES`, with each rule's severity and knobs. Numbers: no
+  value or hash moves; three fields are added to each explained knob.
+
 - **A month cell's date goes back in unchanged (JavaScript).** Month cells
   handed back a date whose `calendar` and `era` carried serde's spelling
   (`BIKRAM_SAMBAT`, `VIKRAMA`), so `calendar.convert` refused the date it
