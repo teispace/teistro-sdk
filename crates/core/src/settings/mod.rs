@@ -39,7 +39,7 @@ use crate::quantity::Depth;
 pub use crate::varga_rows::VargaChoice;
 pub use consumer::{
     CONSUMER_PROFILE_SCHEMA, ConsumerProfile, ConsumerProfiles, Locks, MOST_CONSUMER_LEVELS,
-    PROFILE_DOCUMENT_CONVENTION, ProfileDocument,
+    PROFILE_DOCUMENT_CONVENTION, ProfileChecked, ProfileDocument,
 };
 pub use explain::{
     EffectSize, EffectUnit, KNOB_EFFECTS, KNOB_EFFECTS_MEASURED, Knob, KnobChoice, KnobDifference,

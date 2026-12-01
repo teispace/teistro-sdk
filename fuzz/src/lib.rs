@@ -26,28 +26,28 @@ use teistro_ffi::context::{
     ts_context_explain_settings, ts_context_free, ts_context_new, ts_error_free,
 };
 use teistro_ffi::ephemeris::ts_ephemeris_call;
-use teistro_ffi::intl::{
-    TsIntlLoaded, ts_intl_dates, ts_intl_entity, ts_intl_has, ts_intl_lexicon, ts_intl_load_pack, ts_intl_lookup,
-    ts_intl_render, ts_intl_set_locale, ts_intl_transliterate,
-};
 use teistro_ffi::finders::{ts_almanac_elect, ts_almanac_observance, ts_almanac_people};
+use teistro_ffi::intl::{
+    TsIntlLoaded, ts_intl_dates, ts_intl_entity, ts_intl_has, ts_intl_lexicon, ts_intl_load_pack,
+    ts_intl_lookup, ts_intl_render, ts_intl_set_locale, ts_intl_transliterate,
+};
 use teistro_ffi::key::ts_key_parse;
 use teistro_ffi::mapping::{ts_chart_astrocartography, ts_chart_relocated};
 use teistro_ffi::mundane::ts_chart_mundane;
-use teistro_ffi::verify::{ts_verify_claims, ts_verify_issue, ts_verify_receipt};
 use teistro_ffi::naam::ts_naam_milan;
 use teistro_ffi::numerology::ts_numerology_profile;
 use teistro_ffi::pakshi::ts_pakshi;
 use teistro_ffi::panchanga::{
-    TsPanchangaRequest, ts_almanac_ashauch, ts_almanac_digest, ts_almanac_disagreements,
-    ts_almanac_festival_calendar, ts_almanac_first_year, ts_almanac_published_reasons,
-    ts_almanac_blackouts, ts_almanac_limb_angles, ts_almanac_sankalpa, ts_almanac_sky_pose,
+    TsPanchangaRequest, ts_almanac_ashauch, ts_almanac_blackouts, ts_almanac_digest,
+    ts_almanac_disagreements, ts_almanac_festival_calendar, ts_almanac_first_year,
+    ts_almanac_limb_angles, ts_almanac_published_reasons, ts_almanac_sankalpa, ts_almanac_sky_pose,
     ts_almanac_sky_view, ts_panchanga_days,
 };
 use teistro_ffi::published::ts_published_verify;
 use teistro_ffi::rashifal::ts_rashifal;
 use teistro_ffi::research::ts_research;
 use teistro_ffi::string::{TsStr, TsString, ts_string_free};
+use teistro_ffi::verify::{ts_verify_claims, ts_verify_issue, ts_verify_receipt};
 use teistro_idl::blob::Reader;
 use teistro_idl::model::{Api, BlobSchema, SectionKind};
 use teistro_mcp::{Engine, Limits, Server};
@@ -87,6 +87,7 @@ fn open(ephemeris: TsEphemeris, option: Option<(usize, &CString)>) -> Option<*mu
         locale: ptr::null(),
         layouts_json: text(1),
         dashas_json: text(2),
+        profiles_json: text(3),
         ephemeris: ephemeris as u8,
     };
     let mut handle = ptr::null_mut();
@@ -216,6 +217,7 @@ pub const OTHER_SLOTS: &[&str] = &[
     "settings_json",
     "layouts_json",
     "dashas_json",
+    "profiles_json",
     "ts_almanac_sankalpa",
     "ts_almanac_ashauch",
     "ts_almanac_first_year",
@@ -450,6 +452,11 @@ pub const JSON_SEEDS: &[(&str, Seed, &str)] = &[
         r#"[{"kernel":"UDU","key":"ACME_SAPTAKA","lords":[{"graha":"SUN","years":10},{"graha":"MOON","years":10},{"graha":"MARS","years":10},{"graha":"MERCURY","years":10},{"graha":"JUPITER","years":10},{"graha":"VENUS","years":10},{"graha":"SATURN","years":10}],"reference":"KRITTIKA"}]"#,
     ),
     (
+        "profiles_json",
+        Seed::Answered,
+        r#"[{"schema":1,"id":"house","version":1,"extends":"nepali-drik","mark":"VERIFIED","patch":{"frame":{"node":"TRUE"}},"locks":["frame"]}]"#,
+    ),
+    (
         "ts_almanac_sankalpa",
         Seed::Answered,
         r#"{"at":2461055.59375,"latitudeDeg":27.7172,"longitudeDeg":85.324,"altitudeM":1400,"utcOffsetSeconds":20700,"ayana":"TROPICAL"}"#,
@@ -496,7 +503,8 @@ pub const JSON_SEEDS: &[(&str, Seed, &str)] = &[
         "ts_almanac_digest",
         Seed::Answered,
         r#"{"first":{"year":2025,"month":10,"day":1},"days":3,"latitudeDeg":27.7172,"longitudeDeg":85.324,"altitudeM":1400,"utcOffsetSeconds":20700,"festivals":{"rules":"NEPAL"}}"#,
-    ),    (
+    ),
+    (
         "ts_chart_disagreements",
         Seed::Answered,
         r#"{"first":{"instant":2447000.25,"latitudeDeg":27.7172,"longitudeDeg":85.324,"utcOffsetSeconds":20700,"rules":{"shipped":["YOGAS"]}},"at":2460000.5}"#,
@@ -520,7 +528,8 @@ pub const JSON_SEEDS: &[(&str, Seed, &str)] = &[
         "ts_verify_claims",
         Seed::Answered,
         r#"{"text":"आज एकादशी हो। The Moon is in Rohini?","at":2461055.59375,"latitudeDeg":27.7172,"longitudeDeg":85.324,"utcOffsetSeconds":20700}"#,
-    ),    (
+    ),
+    (
         "ts_almanac_elect",
         Seed::Answered,
         r#"{"first":{"year":2026,"month":11,"day":25},"latitudeDeg":27.7172,"longitudeDeg":85.324,"utcOffsetSeconds":20700,"muhurta":{"rules":"RAMAN_MARRIAGE","most":2}}"#,
@@ -585,7 +594,11 @@ pub const JSON_SEEDS: &[(&str, Seed, &str)] = &[
         Seed::Answered,
         r#"{"knobs":["frame","day.sunrise"]}"#,
     ),
-    ("ts_context_diff_settings", Seed::Answered, r#"{"knobs":["frame"]}"#),
+    (
+        "ts_context_diff_settings",
+        Seed::Answered,
+        r#"{"knobs":["frame"]}"#,
+    ),
     (
         "ts_almanac_limb_angles",
         Seed::Answered,
@@ -740,6 +753,7 @@ fn answer(at: usize, text: &CString) -> Status {
         "settings_json" => option(0, text),
         "layouts_json" => option(1, text),
         "dashas_json" => option(2, text),
+        "profiles_json" => option(3, text),
         "ts_almanac_sankalpa" => string_call(ts_almanac_sankalpa, text),
         "ts_almanac_ashauch" => string_call(ts_almanac_ashauch, text),
         "ts_almanac_first_year" => string_call(ts_almanac_first_year, text),

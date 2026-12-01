@@ -94,6 +94,7 @@ fn context(hosted: Option<(&ProviderVtable, *mut core::ffi::c_void)>) -> *mut Ts
         locale: ptr::null(),
         layouts_json: ptr::null(),
         dashas_json: ptr::null(),
+        profiles_json: ptr::null(),
         ephemeris: TsEphemeris::None as u8,
     };
     let (vtable, user_data) = hosted.map_or((ptr::null(), ptr::null_mut()), |(v, u)| {

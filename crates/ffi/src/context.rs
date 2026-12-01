@@ -97,6 +97,7 @@ impl TsEphemeris {
 ///     locale: core::ptr::null(),
 ///     layouts_json: core::ptr::null(),
 ///     dashas_json: core::ptr::null(),
+///     profiles_json: core::ptr::null(),
 ///     ephemeris: TsEphemeris::Builtin as u8,
 /// };
 /// assert_eq!(options.ephemeris, 1);
@@ -153,6 +154,15 @@ pub struct TsContextOptions {
     /// registration order. Null for none (`03-design/dasha-kernels.md`).
     /// `api: nullable`
     pub dashas_json: *const c_char,
+    /// Profiles of the consumer's own, as a JSON array of documents: each
+    /// with its `schema` (1), an `id` no shipped profile has, a `version`,
+    /// the profile it `extends` (shipped, or another of these, at most
+    /// three deep), a `patch`, `citations` by knob, a `mark` and `locks`,
+    /// the groups or knobs no later layer may change. `profile` then names
+    /// one by its id. Refused by the field, as `options.profiles_json`, the
+    /// index, then the field. Null for none (`03-design/settings-and-profiles.md` §3.5).
+    /// `api: nullable`
+    pub profiles_json: *const c_char,
     /// Which of the SDK's own ephemerides to use when no provider is
     /// given (ADR-0028). With a provider, `SURYA_SIDDHANTA` puts the text
     /// in front of it, the provider giving the day's modern sunrise and
@@ -407,7 +417,7 @@ pub(crate) unsafe fn refuse_into(out_error: *mut TsError, error: &Error) {
 ///     struct_size: u32::try_from(size_of::<TsContextOptions>())?,
 ///     flags: 0, profile: c"no-such-profile".as_ptr(), settings_json: core::ptr::null(),
 ///     locale: core::ptr::null(), layouts_json: core::ptr::null(), dashas_json: core::ptr::null(),
-///     ephemeris: 0,
+///     profiles_json: core::ptr::null(), ephemeris: 0,
 /// };
 /// let mut context: *mut TsContext = core::ptr::null_mut();
 /// let mut error = blank()?;
@@ -527,6 +537,9 @@ impl TsContext {
         if let Some(tag) = texts.locale {
             building = building.locale(tag);
         }
+        if let Some(json) = texts.profiles_json {
+            building = building.profiles_json(json);
+        }
         if let Some(json) = texts.layouts_json {
             for layout in teistro::registrations::layouts_from_json(json, "options.layouts_json")? {
                 building = building.layout(layout);
@@ -560,6 +573,11 @@ impl TsContext {
                         field
                             .strip_prefix("dashas")
                             .map(|rest| format!("options.dashas_json{rest}"))
+                    })
+                    .or_else(|| {
+                        field
+                            .strip_prefix("profiles")
+                            .map(|rest| format!("options.profiles_json{rest}"))
                     })
             });
             match renamed {
@@ -960,6 +978,8 @@ pub struct OptionTexts<'a> {
     pub layouts_json: Option<&'a str>,
     /// A JSON array of the consumer's own dasha system definitions.
     pub dashas_json: Option<&'a str>,
+    /// A JSON array of the consumer's own profiles.
+    pub profiles_json: Option<&'a str>,
 }
 
 /// The strings an options record carries, checked and borrowed, and its
@@ -1003,6 +1023,7 @@ unsafe fn texts_of<'a>(options: Option<&TsContextOptions>) -> Result<OptionTexts
         locale: field(|o| o.locale, "options.locale")?,
         layouts_json: field(|o| o.layouts_json, "options.layouts_json")?,
         dashas_json: field(|o| o.dashas_json, "options.dashas_json")?,
+        profiles_json: field(|o| o.profiles_json, "options.profiles_json")?,
     })
 }
 
@@ -1313,10 +1334,12 @@ pub unsafe extern "C" fn ts_context_settings_hash(
 /// `{profile, settingsHash, knobs}`, each knob `{knob, value, layer,
 /// profile, citation, moves, effect}`. `layer` is the one that set it:
 /// `ROOT`, `PROFILE` (its shipped profile or the base it extends, named in
-/// `profile`), `CONTEXT` (the patch the context was built with), `REQUEST`
-/// (a patch `ts_context_derive` laid over it) or `DOCUMENT` (settings read
-/// whole from a recorded document); `citation` is `{text, reference}`, the
-/// source the root or the profile gives, null where a patch set the knob;
+/// `profile`), `CONSUMER` (a consumer profile of `options.profiles_json`,
+/// named in `profile`), `CONTEXT` (the patch the context was built with),
+/// `REQUEST` (a patch `ts_context_derive` laid over it) or `DOCUMENT`
+/// (settings read whole from a recorded document); `citation` is `{text,
+/// reference}`, the source the root or a profile gives, null where a patch
+/// set the knob;
 /// `moves` is what a difference in it moves (`SKY`, `SUNRISE`, `RULE`,
 /// `TIME` or `FORM`); and `effect` is its one-line note in the context's
 /// locale.
@@ -1369,6 +1392,63 @@ pub unsafe extern "C" fn ts_context_explain_settings(
         }?)?;
         let answer = ctx.sdk().explain_settings(&asked)?;
         let json = TsString::from_string(teistro_core::envelope::canonical_json(&answer));
+        // SAFETY: the entry point's contract.
+        unsafe { write_plain(out_json, "out_json", json) }
+    })
+}
+
+/// **A consumer profile's document checked** (SR-109,
+/// `03-design/settings-and-profiles.md` §3.5) over this context's own
+/// profiles (`options.profiles_json`), which it may extend, as canonical
+/// JSON: `{id, version, hash, canonical, settingsHash, warnings}`. `hash`
+/// is what every answer under it is stamped with (the `profile.document`
+/// convention), `canonical` the document's canonical text and
+/// `settingsHash` the hash of the settings it resolves to. A document with
+/// the id of one of this context's replaces it, so a new version is
+/// checked against the rest. Nothing is built; a refusal is the one a
+/// build would give, named under `profile` (`profile.patch.frame.node`
+/// for a value a lock under it holds).
+///
+/// ```
+/// # use teistro_ffi::context::{OptionTexts, TsContext};
+/// #
+/// # let ctx = TsContext::build(&OptionTexts::default(), teistro::Ephemeris::Test)?;
+/// # fn owned(mut out: teistro_ffi::string::TsString) -> String {
+/// #     // SAFETY: the library wrote `len` bytes of UTF-8 at `data`.
+/// #     let text = String::from_utf8_lossy(unsafe { core::slice::from_raw_parts(out.data, out.len) }).into_owned();
+/// #     // SAFETY: a descriptor the library wrote, freed once.
+/// #     unsafe { teistro_ffi::string::ts_string_free(&raw mut out) };
+/// #     text
+/// # }
+/// use teistro_core::Status;
+/// use teistro_ffi::context::ts_context_check_profile;
+/// use teistro_ffi::string::TsString;
+///
+/// let document = c"{\"schema\": 1, \"id\": \"house\", \"version\": 2, \"extends\": \"nepali-drik\", \"mark\": \"VERIFIED\"}";
+/// let mut out = TsString::empty();
+/// // SAFETY: a live context, a NUL-terminated document and a writable slot.
+/// let status = unsafe { ts_context_check_profile(&raw const ctx, document.as_ptr(), &raw mut out) };
+/// assert_eq!(status, Status::Ok);
+/// let checked: serde_json::Value = serde_json::from_str(&owned(out))?;
+/// assert_eq!((&checked["id"], &checked["version"]), (&"house".into(), &2.into()));
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+///
+/// # Safety
+///
+/// `context` must be a live handle; `profile_json` NUL-terminated;
+/// `out_json` valid for a write.
+#[cfg_attr(not(test), unsafe(no_mangle))]
+pub unsafe extern "C" fn ts_context_check_profile(
+    context: *const TsContext,
+    profile_json: *const c_char,
+    out_json: *mut TsString,
+) -> Status {
+    with_context(context, |ctx| {
+        // SAFETY: the entry point's contract.
+        let document = unsafe { crate::support::text(profile_json, "profile_json") }?;
+        let checked = ctx.sdk().check_profile(document)?;
+        let json = TsString::from_string(teistro_core::envelope::canonical_json(&checked));
         // SAFETY: the entry point's contract.
         unsafe { write_plain(out_json, "out_json", json) }
     })

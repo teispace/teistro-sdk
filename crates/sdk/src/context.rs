@@ -12,8 +12,9 @@ use teistro_core::envelope::{Envelope, Hash, PackStamp, Provenance, Version, con
 use teistro_core::error::{Error, Status};
 use teistro_core::quantity::{JulianDay, Ut1};
 use teistro_core::settings::{
-    ConsumerProfiles, DEFAULT_PROFILE, Diagnostic, Profile, ProfileDocument, Resolved, Settings,
-    SettingsDiff, SettingsExplained, SettingsPatch, SettingsQuery, Severity, Siddhanta,
+    ConsumerProfiles, DEFAULT_PROFILE, Diagnostic, Profile, ProfileChecked, ProfileDocument,
+    Resolved, Settings, SettingsDiff, SettingsExplained, SettingsPatch, SettingsQuery, Severity,
+    Siddhanta,
 };
 #[cfg(feature = "chart")]
 use teistro_dasha::{DashaDefinition, DashaSystems};
@@ -565,6 +566,32 @@ impl Context {
     #[must_use]
     pub fn consumer_profiles(&self) -> &ConsumerProfiles {
         &self.core.profiles
+    }
+
+    /// **A consumer profile's document checked** over this context's
+    /// profiles, which it may extend: its id, version, hash, canonical
+    /// text and the settings hash it resolves to, or the refusal a build
+    /// would give, named under `profile`. Nothing is built.
+    ///
+    /// ```
+    /// use teistro::Context;
+    ///
+    /// let sdk = Context::builder().build()?;
+    /// let checked = sdk.check_profile(
+    ///     r#"{"schema": 1, "id": "house", "version": 1, "extends": "nepali-drik", "mark": "VERIFIED"}"#,
+    /// )?;
+    /// assert_eq!(checked.id.as_str(), "house");
+    /// let refused = sdk.check_profile(r#"{"schema": 1, "id": "nepali-drik", "version": 1,
+    ///     "extends": "nepali-drik", "mark": "VERIFIED"}"#).unwrap_err();
+    /// assert_eq!(refused.field(), Some("profile.id"));
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// What [`ConsumerProfiles::check`] refuses.
+    pub fn check_profile(&self, json: &str) -> Result<ProfileChecked, Error> {
+        self.core.profiles.check(json)
     }
 
     /// The canonical settings document: the JSON the hash is taken of,
