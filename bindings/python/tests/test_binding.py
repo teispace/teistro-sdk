@@ -304,8 +304,10 @@ class AContext(WithLibrary):
             self.assertEqual([one["key"] for one in node["values"]["choices"]], ["MEAN", "TRUE"])
             self.assertTrue(all(one["label"] and one["label"] != one["key"] for one in node["values"]["choices"]))
             self.assertIn("siddhanta-topocentric", knob["frame.centre"]["incompatible"])
-            self.assertEqual((node["size"]["unit"], node["size"]["value"]), ("ARCMIN", "TRUE"))
-            self.assertGreater(node["size"]["largest"], node["size"]["typical"])
+            size = node["size"]
+            assert size is not None
+            self.assertEqual((size["unit"], size["value"]), ("ARCMIN", "TRUE"))
+            self.assertGreater(size["largest"], size["typical"])
             self.assertIsNone(knob["output.precision"]["size"])
         # A shipped profile cites every knob, and a selection keeps the document's order.
         self.assertTrue(all(one["citation"] is not None for one in self.ctx.explain_settings()["knobs"]))
