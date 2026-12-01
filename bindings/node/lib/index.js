@@ -3943,9 +3943,9 @@ function rashifalAnswerFrom({ period, baseline, plans, readings }) {
   });
   return {
     period: {
-      first: dateFrom({ ...period.first, calendar: `calendar.${period.first.calendar}` }),
-      last: dateFrom({ ...period.last, calendar: `calendar.${period.last.calendar}` }),
-      reference: dateFrom({ ...period.reference, calendar: `calendar.${period.reference.calendar}` }),
+      first: dateFrom(period.first),
+      last: dateFrom(period.last),
+      reference: dateFrom(period.reference),
       instant: period.instant,
       transits: period.transits.map(transit),
       retrograde: period.retrograde,
@@ -7000,8 +7000,12 @@ function dateFrom(json) {
   const { resolution } = json;
   const divergent = resolution.kind === 'DIVERGENT';
   return {
-    calendar: json.calendar,
-    ...(json.era == null ? {} : { era: json.era.era }),
+    // A `Calendar` member, whichever spelling the JSON carried: serde's
+    // `BIKRAM_SAMBAT` or the catalogue's `calendar.BIKRAM_SAMBAT`. A date
+    // handed back must go back in unchanged (`calendar.convert` reads the
+    // catalogue's), and month cells once handed back serde's.
+    calendar: json.calendar.startsWith('calendar.') ? json.calendar : `calendar.${json.calendar}`,
+    ...(json.era == null ? {} : { era: json.era.era.startsWith('era.') ? json.era.era : `era.${json.era.era}` }),
     year: json.year,
     eraYear: json.era == null ? 0 : json.era.year,
     month: json.month,
@@ -9781,7 +9785,7 @@ function festivalDisagreementsFrom({ value, provenance }) {
  */
 function pakshiDayFrom({ date: civil, reading }) {
   return {
-    date: dateFrom({ ...civil, calendar: `calendar.${civil.calendar}` }),
+    date: dateFrom(civil),
     reading:
       reading === null
         ? null

@@ -4007,6 +4007,17 @@ test('a month of cells is its full days\' own', () => {
   });
   assert.ok(kept.observances.observances.length > 0);
   assert.ok(kept.cells.some((cell) => cell.festivals.length > 0));
+  // A cell's date is a date every other call takes back unchanged, in the
+  // catalogue's spelling: month cells once handed back serde's
+  // `BIKRAM_SAMBAT`, which `calendar.convert` refused.
+  const nepali = ctx.almanac.cells({
+    from: { calendar: Calendar.BikramSambat, year: 2082, month: 7, day: 1 },
+    place,
+    utcOffsetSeconds: 20700,
+  }).cells[0].date;
+  assert.deepEqual([nepali.calendar, nepali.era], [Calendar.BikramSambat, 'era.VIKRAMA']);
+  const back = ctx.calendar.convert(nepali, Calendar.Gregorian);
+  assert.deepEqual([back.calendar, back.year, back.month, back.day], [Calendar.Gregorian, 2025, 10, 18]);
   ctx.dispose();
 });
 
