@@ -2,8 +2,8 @@
   "schema": "teistro-sizes/1",
   "why": "A wasm module's budget is held both ways by `cargo xtask check-wasm`: over it fails, and so does more than 5% under it. Each budget is 2% over the module measured on CI's Linux runner, to the next ten kilobytes, and moves only through `cargo xtask sizes --from DIR --why SENTENCE`, which adds a row here saying what moved it; the figures before this record began are in the history of `bindings/wasm/size.json`.",
   "recorded": {
-    "run": "46613445419",
-    "commit": "06d4f1a86d7964407cc5b6d0c43253f7079a3b81",
+    "run": "46690804003",
+    "commit": "1497d1e316cd48e1875ba884244336c4a4be9144",
     "date": "2026-12-01",
     "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
     "flate2": "1.1.10"
@@ -12,224 +12,224 @@
     {
       "subject": "linux-x64",
       "artefact": "library",
-      "raw": 31410928,
-      "gzip": 10065313
+      "raw": 31531264,
+      "gzip": 10102648
     },
     {
       "subject": "linux-x64",
       "artefact": "c-bundle",
-      "gzip": 39407899
+      "gzip": 39497318
     },
     {
       "subject": "linux-x64",
       "artefact": "addon",
-      "raw": 32088056,
-      "gzip": 10275544
+      "raw": 32208344,
+      "gzip": 10312960
     },
     {
       "subject": "linux-x64",
       "artefact": "wheel",
-      "raw": 10723176
+      "raw": 10770591
     },
     {
       "subject": "linux-x64",
       "artefact": "jar",
-      "raw": 13814623
+      "raw": 13961100
     },
     {
       "subject": "linux-arm64",
       "artefact": "library",
-      "raw": 28140592,
-      "gzip": 9370104
+      "raw": 28257760,
+      "gzip": 9410928
     },
     {
       "subject": "linux-arm64",
       "artefact": "c-bundle",
-      "gzip": 38498511
+      "gzip": 38565157
     },
     {
       "subject": "linux-arm64",
       "artefact": "addon",
-      "raw": 28691360,
-      "gzip": 9569996
+      "raw": 28808544,
+      "gzip": 9602305
     },
     {
       "subject": "linux-arm64",
       "artefact": "wheel",
-      "raw": 10027968
+      "raw": 10078876
     },
     {
       "subject": "linux-arm64",
       "artefact": "jar",
-      "raw": 13118893
+      "raw": 13268853
     },
     {
       "subject": "darwin-arm64",
       "artefact": "library",
-      "raw": 35766880,
-      "gzip": 10350820
+      "raw": 35750528,
+      "gzip": 10368750
     },
     {
       "subject": "darwin-arm64",
       "artefact": "c-bundle",
-      "gzip": 37446631
+      "gzip": 37511771
     },
     {
       "subject": "darwin-arm64",
       "artefact": "addon",
-      "raw": 36456512,
-      "gzip": 10570804
+      "raw": 36456672,
+      "gzip": 10594397
     },
     {
       "subject": "darwin-arm64",
       "artefact": "wheel",
-      "raw": 11008694
+      "raw": 11036703
     },
     {
       "subject": "darwin-arm64",
       "artefact": "jar",
-      "raw": 14099619
+      "raw": 14226685
     },
     {
       "subject": "darwin-x64",
       "artefact": "library",
-      "raw": 37087384,
-      "gzip": 10677773
+      "raw": 37199512,
+      "gzip": 10718018
     },
     {
       "subject": "darwin-x64",
       "artefact": "c-bundle",
-      "gzip": 37213788
+      "gzip": 37312282
     },
     {
       "subject": "darwin-x64",
       "artefact": "addon",
-      "raw": 37918704,
-      "gzip": 10916861
+      "raw": 38026744,
+      "gzip": 10957317
     },
     {
       "subject": "darwin-x64",
       "artefact": "wheel",
-      "raw": 11335640
+      "raw": 11385967
     },
     {
       "subject": "darwin-x64",
       "artefact": "jar",
-      "raw": 14426549
+      "raw": 14575931
     },
     {
       "subject": "win32-x64",
       "artefact": "library",
-      "raw": 34093056,
-      "gzip": 10254677
+      "raw": 34180096,
+      "gzip": 10280234
     },
     {
       "subject": "win32-x64",
       "artefact": "c-bundle",
-      "gzip": 43749990
+      "gzip": 43809201
     },
     {
       "subject": "win32-x64",
       "artefact": "addon",
-      "raw": 34987008,
-      "gzip": 10507374
+      "raw": 35072512,
+      "gzip": 10534800
     },
     {
       "subject": "win32-x64",
       "artefact": "wheel",
-      "raw": 10912524
+      "raw": 10948164
     },
     {
       "subject": "win32-x64",
       "artefact": "jar",
-      "raw": 14003536
+      "raw": 14138230
     },
     {
       "subject": "win32-arm64",
       "artefact": "library",
-      "raw": 29409280,
-      "gzip": 9508760
+      "raw": 29526016,
+      "gzip": 9548976
     },
     {
       "subject": "win32-arm64",
       "artefact": "c-bundle",
-      "gzip": 41804696
+      "gzip": 41904694
     },
     {
       "subject": "win32-arm64",
       "artefact": "addon",
-      "raw": 30147072,
-      "gzip": 9742113
+      "raw": 30263808,
+      "gzip": 9778777
     },
     {
       "subject": "win32-arm64",
       "artefact": "wheel",
-      "raw": 10166609
+      "raw": 10216908
     },
     {
       "subject": "win32-arm64",
       "artefact": "jar",
-      "raw": 13257550
+      "raw": 13406904
     },
     {
       "subject": "linux-x64-musl",
       "artefact": "library",
-      "raw": 40437464,
-      "gzip": 11822538
+      "raw": 40551184,
+      "gzip": 11864115
     },
     {
       "subject": "linux-x64-musl",
       "artefact": "c-bundle",
-      "gzip": 41149086
+      "gzip": 41251502
     },
     {
       "subject": "linux-x64-musl",
       "artefact": "addon",
-      "raw": 41266576,
-      "gzip": 12071625
+      "raw": 41384392,
+      "gzip": 12112264
     },
     {
       "subject": "linux-x64-musl",
       "artefact": "wheel",
-      "raw": 12480405
+      "raw": 12532064
     },
     {
       "subject": "linux-x64-musl",
       "artefact": "jar",
-      "raw": 15571247
+      "raw": 15721959
     },
     {
       "subject": "linux-arm64-musl",
       "artefact": "library",
-      "raw": 39333480,
-      "gzip": 11394255
+      "raw": 39459944,
+      "gzip": 11422280
     },
     {
       "subject": "linux-arm64-musl",
       "artefact": "c-bundle",
-      "gzip": 40494264
+      "gzip": 40578893
     },
     {
       "subject": "linux-arm64-musl",
       "artefact": "addon",
-      "raw": 40065608,
-      "gzip": 11632008
+      "raw": 40191976,
+      "gzip": 11664063
     },
     {
       "subject": "linux-arm64-musl",
       "artefact": "wheel",
-      "raw": 12052122
+      "raw": 12090230
     },
     {
       "subject": "linux-arm64-musl",
       "artefact": "jar",
-      "raw": 15142972
+      "raw": 15280135
     },
     {
       "subject": "full",
       "artefact": "module",
-      "raw": 19366917,
-      "gzip": 4728266
+      "raw": 19476028,
+      "gzip": 4766480
     },
     {
       "subject": "full",
@@ -240,8 +240,8 @@
     {
       "subject": "panchanga",
       "artefact": "module",
-      "raw": 10496624,
-      "gzip": 2933896
+      "raw": 10605720,
+      "gzip": 2970273
     },
     {
       "subject": "panchanga",
@@ -257,12 +257,12 @@
     {
       "subject": "esbuild everything",
       "artefact": "bundle",
-      "raw": 417531
+      "raw": 438823
     },
     {
       "subject": "esbuild panchanga",
       "artefact": "bundle",
-      "raw": 417541
+      "raw": 438833
     },
     {
       "subject": "vite catalogue",
@@ -272,12 +272,12 @@
     {
       "subject": "vite everything",
       "artefact": "bundle",
-      "raw": 415843
+      "raw": 437135
     },
     {
       "subject": "vite panchanga",
       "artefact": "bundle",
-      "raw": 415843
+      "raw": 437135
     },
     {
       "subject": "webpack catalogue",
@@ -287,12 +287,12 @@
     {
       "subject": "webpack everything",
       "artefact": "bundle",
-      "raw": 422414
+      "raw": 443706
     },
     {
       "subject": "webpack panchanga",
       "artefact": "bundle",
-      "raw": 422410
+      "raw": 443702
     }
   ],
   "budgets": [
@@ -305,8 +305,8 @@
     {
       "subject": "panchanga",
       "artefact": "module",
-      "raw": 10580000,
-      "gzip": 2960000
+      "raw": 10820000,
+      "gzip": 3030000
     },
     {
       "subject": "@teistro/compat",
@@ -783,6 +783,15 @@
       "raw": 10365394,
       "gzip": 2893325,
       "why": "rc.12: the strict reader (SR-159), the about texts' acts and the batch's festivals grow the full module 4.47 to 4.70 MB and panchanga's 2.73 to 2.89 MB gzipped (verify 46462004281)"
+    },
+    {
+      "run": "46690804003",
+      "date": "2026-12-01",
+      "subject": "panchanga",
+      "artefact": "module",
+      "raw": 10605720,
+      "gzip": 2970273,
+      "why": "SR-117 value labels: each closed knob's values named in four locales"
     }
   ]
 }
