@@ -226,6 +226,13 @@ never the first:
 Warnings travel in the result's provenance; errors stop the request
 with every field involved.
 
+Every rule's id, severity and the knobs a finding of it may name are
+declared in one table, `COHERENCE_RULES` (`core/src/settings/mod.rs`,
+SR-117, C2437); a debug build panics on a finding the table does not
+declare, so every test that fires a rule also checks its row. Each
+knob's `incompatible` in `settings.explain` is the ids of the rules
+naming it.
+
 ### 3.4 The canonical form and the hash
 
 The canonical serialisation is JSON with keys in Unicode code-point
@@ -303,6 +310,17 @@ default and run with `--ignored`, and a coarse sample always runs):
 | `frame.node` | the true node stands up to 117.96′ (1°58′) from the mean |
 | `frame.positions` | apparent against true: the Sun 20.9″, the Moon 0.8″, Mercury 60.7″, Venus 49.3″, Mars 41.6″, Jupiter 33.4″, Saturn 28.8″ |
 | `frame.centre` | the Moon from Kathmandu stands up to 61.42′ from the geocentric Moon |
+
+Each row is also one of `KNOB_EFFECTS` (SR-117), with its typical
+difference (the median) beside the largest: the node 62.68′, the Moon's
+centre 33.23′, Mercury's place 30.5″. `settings.explain` carries a
+knob's row as `size`, and the measurement holds each row to a hundredth.
+
+Each knob also declares a **tier** beside what it moves (`BASIC`,
+`ADVANCED`, `EXPERT`; C2437) and, read from its type, the **values** it
+takes: a closed set's keys, a catalogue kind, a set of one, a map, a
+structure, a number or a text. `settings.explain` carries both, so a
+settings screen is built from one call.
 
 The rest are standard values rather than measurements: nutation in
 longitude up to 17.2″ (`frame.ayanamsha_basis`), Lahiri against
@@ -436,8 +454,11 @@ a newer schema: `SCHEMA_VERSION`.
 
 `sdk.settings` holds every knob's effect note under
 `effect.<group>.<knob>` (§3.5), which `settings.explain` and
-`settings.diff` render in the context's locale. A knob's display name
-and each value's label are not in it yet.
+`settings.diff` render in the context's locale, and every knob's label
+under `label.<group>.<knob>` (SR-117), which `settings.explain` carries
+as `label`; both in en, ne, hi and sa, sa-Latn derived. Each value's
+label is not in it yet: a catalogue value takes its member's name from
+the catalogue's packs.
 
 ## 10. Open questions
 
