@@ -33,6 +33,10 @@ impl EphemerisProvider for Marked {
         Err(marked("positions"))
     }
 
+    fn mean_positions(&self, _: &PositionRequest<'_>) -> Result<PositionColumns, ProviderError> {
+        Err(marked("mean_positions"))
+    }
+
     fn obliquity(&self, _: f64, _: TimeScale, _: Conventions) -> Result<Obliquity, ProviderError> {
         Err(marked("obliquity"))
     }
@@ -111,6 +115,7 @@ fn answers(provider: &impl EphemerisProvider) -> Vec<String> {
     vec![
         format!("{:?}", provider.capabilities()),
         format!("{:?}", provider.positions(&request).err()),
+        format!("{:?}", provider.mean_positions(&request).err()),
         format!(
             "{:?}",
             provider.obliquity(jd.get(), TimeScale::Ut1, Conventions::STANDARD)

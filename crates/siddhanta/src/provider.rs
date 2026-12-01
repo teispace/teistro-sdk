@@ -289,6 +289,63 @@ impl SiddhantaProvider {
         }
     }
 
+    /// A body's mean place at a UT1 instant: the text's madhyama, on the
+    /// ecliptic with no latitude, moving at its mean motion (the change
+    /// in a day, which the text's linear mean motions make exact), at the
+    /// true place's distance. The node's mean place is its place, the
+    /// text knowing no other.
+    fn mean_cell(&self, body: Body, at: JulianDay<Ut1>, speeds: bool) -> Cell {
+        let Some(trace) = self.trace(body, at) else {
+            return Cell::failed(CellStatus::UnsupportedBody);
+        };
+        let lon_speed = if speeds {
+            self.trace(body, JulianDay::literal(at.get() + 1.0))
+                .map_or(0.0, |next| {
+                    (next.mean_deg - trace.mean_deg + 180.0).rem_euclid(360.0) - 180.0
+                })
+        } else {
+            0.0
+        };
+        Cell {
+            lon: trace.mean_deg.rem_euclid(360.0),
+            lat: 0.0,
+            lon_speed,
+            lat_speed: 0.0,
+            ..self.cell(body, at, false)
+        }
+    }
+
+    /// A grid of cells in the text's own frame, each from `cell`, and an
+    /// instant outside the text's span out of range.
+    fn grid(
+        &self,
+        request: &PositionRequest<'_>,
+        cell: impl Fn(Body, JulianDay<Ut1>) -> Cell,
+    ) -> Result<PositionColumns, ProviderError> {
+        let capabilities = self.capabilities();
+        validate(&capabilities, request)?;
+        if request.frame != SiddhantaProvider::FRAME {
+            return Err(ProviderError::unsupported(format!(
+                "a frame other than the text's own ({})",
+                SiddhantaProvider::FRAME
+            )));
+        }
+        let mut columns =
+            PositionColumns::new(request.jds.len(), request.bodies.len(), request.frame);
+        for (jd_index, jd) in request.jds.iter().enumerate() {
+            let at = SiddhantaProvider::ut1_of(*jd, request.scale, request.conventions.delta_t)?;
+            for (body_index, body) in request.bodies.iter().enumerate() {
+                let found = if capabilities.covers(at.get()) {
+                    cell(*body, at)
+                } else {
+                    Cell::failed(CellStatus::OutOfRange)
+                };
+                columns.set_at(jd_index, body_index, found);
+            }
+        }
+        Ok(columns)
+    }
+
     /// The identity: the text and the model's stamp.
     fn identity(&self) -> Identity {
         Identity {
@@ -356,28 +413,14 @@ impl EphemerisProvider for SiddhantaProvider {
     }
 
     fn positions(&self, request: &PositionRequest<'_>) -> Result<PositionColumns, ProviderError> {
-        let capabilities = self.capabilities();
-        validate(&capabilities, request)?;
-        if request.frame != SiddhantaProvider::FRAME {
-            return Err(ProviderError::unsupported(format!(
-                "a frame other than the text's own ({})",
-                SiddhantaProvider::FRAME
-            )));
-        }
-        let mut columns =
-            PositionColumns::new(request.jds.len(), request.bodies.len(), request.frame);
-        for (jd_index, jd) in request.jds.iter().enumerate() {
-            let at = SiddhantaProvider::ut1_of(*jd, request.scale, request.conventions.delta_t)?;
-            for (body_index, body) in request.bodies.iter().enumerate() {
-                let cell = if capabilities.covers(at.get()) {
-                    self.cell(*body, at, request.speeds)
-                } else {
-                    Cell::failed(CellStatus::OutOfRange)
-                };
-                columns.set_at(jd_index, body_index, cell);
-            }
-        }
-        Ok(columns)
+        self.grid(request, |body, at| self.cell(body, at, request.speeds))
+    }
+
+    fn mean_positions(
+        &self,
+        request: &PositionRequest<'_>,
+    ) -> Result<PositionColumns, ProviderError> {
+        self.grid(request, |body, at| self.mean_cell(body, at, request.speeds))
     }
 
     fn obliquity(
@@ -574,6 +617,50 @@ mod tests {
             provider.positions(&early).unwrap().at(0, 0).unwrap().status,
             CellStatus::OutOfRange
         );
+    }
+
+    /// The mean sky is the text's madhyama: the trace's mean place, the
+    /// mean motion a day's change, no latitude, and Mercury and Venus at
+    /// the mean Sun (the text's inferior planets, whose own revolutions are
+    /// their conjunctions').
+    #[test]
+    fn the_mean_sky_is_the_texts_madhyama() {
+        let provider = SiddhantaProvider::text();
+        let at = [2_460_413.5];
+        let request = PositionRequest::new(
+            &at,
+            TimeScale::Ut1,
+            &SiddhantaProvider::BODIES,
+            SiddhantaProvider::FRAME,
+        );
+        let mean = provider.mean_positions(&request).unwrap();
+        assert!(mean.all_ok(), "{:?}", mean.status);
+        let ut1 = JulianDay::<Ut1>::literal(at[0]);
+        for (index, body) in SiddhantaProvider::BODIES.iter().enumerate() {
+            let cell = mean.at(0, index).unwrap();
+            let trace = provider.trace(*body, ut1).unwrap();
+            assert!(
+                (cell.lon - trace.mean_deg.rem_euclid(360.0)).abs() < 1e-12,
+                "{body:?}"
+            );
+            assert!(cell.lat.abs() < f64::EPSILON, "{body:?}");
+        }
+        let sun = mean.at(0, 0).unwrap();
+        assert!((sun.lon_speed - 0.9856).abs() < 1e-3, "{}", sun.lon_speed);
+        for inferior in [2, 3] {
+            let cell = mean.at(0, inferior).unwrap();
+            assert!(
+                (cell.lon - sun.lon).abs() < 1e-9 && (cell.lon_speed - sun.lon_speed).abs() < 1e-9
+            );
+        }
+        // The true sky differs from the mean by the equations.
+        let true_sun = provider.positions(&request).unwrap().at(0, 0).unwrap();
+        assert!((true_sun.lon - sun.lon).abs() > 1e-3);
+        // A frame the text does not answer in is refused here too.
+        assert!(matches!(
+            provider.mean_positions(&request.in_frame(Frame::CANONICAL)),
+            Err(ProviderError::Unsupported { .. })
+        ));
     }
 
     #[test]

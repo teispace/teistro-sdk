@@ -39,9 +39,11 @@ the previous release, not by nobody having looked.
   chart's grahas at their mean longitudes on the equinox of date: the
   IERS Conventions 2003 statement of Simon et al. 1994, the Moon `F + Ω`,
   Mercury and Venus the mean Sun (C2434, C2435); `planets-mean-node` warns
-  beside the true node, and a classical siddhanta's own madhyama is not
-  asked yet. **Numbers:** none under the root; every settings hash moves
-  once more, the settings gaining `frame.planets`.
+  beside the true node. Under the Surya Siddhanta they are the text's own
+  madhyama: the port gains `mean_positions` (unsupported by default), the
+  text's provider answers it, and `MeanSky` carries it through the same
+  completion as the true places. **Numbers:** none under the root; every
+  settings hash moves once more, the settings gaining `frame.planets`.
 - **Positions in any frame as a record (SR-111 step 4).** `frame.positions`
   (`sdk.frame().positions`, `ts_frame_positions`, the MCP's
   `frame.positions` tool) answers a grid of instants and bodies in the
