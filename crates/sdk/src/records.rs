@@ -1836,12 +1836,12 @@ fn reach_records() -> [Record; 3] {
             title: "Positions of bodies at instants in any frame: geocentric, topocentric, heliocentric or barycentric; of date or J2000; ecliptic or equatorial; tropical or sidereal; apparent, true or between",
             reads: None,
             run: |context, json| {
-                let asked = crate::PositionsRequest::from_json(json)?;
+                let asked = crate::FramePositionsRequest::from_json(json)?;
                 Answered::sealed(context.frame().positions(&asked)?)
             },
             compares: None,
             brief: Brief::Whole,
-            schemas: schemas!(crate::positions_request::PositionsAsked => crate::Completed),
+            schemas: schemas!(crate::positions_request::FramePositionsAsked => crate::Completed),
         },
     ]
 }

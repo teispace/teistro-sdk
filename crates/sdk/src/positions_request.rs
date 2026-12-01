@@ -27,20 +27,20 @@ pub const MOST_POSITION_INSTANTS: usize = 4_096;
 /// Instants, bodies and a frame, as a binding asks positions.
 ///
 /// ```
-/// use teistro::{Coordinates, PositionsRequest, TimeScale};
+/// use teistro::{Coordinates, FramePositionsRequest, TimeScale};
 ///
-/// let asked = PositionsRequest::from_json(
+/// let asked = FramePositionsRequest::from_json(
 ///     r#"{"instants": [2451545.0], "scale": "TT", "bodies": ["SUN", "MOON"], "frame": {"coordinates": "EQUATORIAL"}}"#,
 /// )?;
 /// assert_eq!((asked.scale, asked.bodies.len()), (TimeScale::Tt, 2));
 /// assert_eq!(asked.frame.coordinates, Some(Coordinates::Equatorial));
-/// let twice = PositionsRequest::from_json(r#"{"instants": [2451545.0], "bodies": ["SUN", "SUN"]}"#)
+/// let twice = FramePositionsRequest::from_json(r#"{"instants": [2451545.0], "bodies": ["SUN", "SUN"]}"#)
 ///     .unwrap_err();
 /// assert_eq!(twice.field(), Some("positions.bodies"));
 /// # Ok::<(), teistro::Error>(())
 /// ```
 #[derive(Clone, Debug, PartialEq)]
-pub struct PositionsRequest {
+pub struct FramePositionsRequest {
     /// The instants, Julian days on `scale`.
     pub instants: Vec<f64>,
     /// The instants' time scale.
@@ -137,9 +137,9 @@ impl FrameAsked {
 /// The request as a binding writes it.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[cfg_attr(feature = "schema", schemars(rename = "PositionsRequest"))]
+#[cfg_attr(feature = "schema", schemars(rename = "FramePositionsRequest"))]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub(crate) struct PositionsAsked {
+pub(crate) struct FramePositionsAsked {
     /// The instants, Julian days on `scale`: one to 4096.
     instants: Vec<f64>,
     /// `UT1` (when left out) or `TT`.
@@ -174,7 +174,7 @@ const fn yes() -> bool {
     true
 }
 
-impl PositionsRequest {
+impl FramePositionsRequest {
     /// The record a binding sends, as JSON: `instants` and their `scale`
     /// (`UT1` when left out), `bodies`, the frame's `centre`, `equinox`,
     /// `coordinates`, `zodiac` and `corrections` (each the profile's when
@@ -187,14 +187,14 @@ impl PositionsRequest {
     /// read, no instants or more than [`MOST_POSITION_INSTANTS`], an
     /// instant that is not finite, no bodies or a body named twice, a
     /// place out of range or half a place, each named under `positions`.
-    pub fn from_json(text: &str) -> Result<PositionsRequest, Error> {
-        let asked: PositionsAsked = teistro_core::strict::read(text, POSITIONS)?;
+    pub fn from_json(text: &str) -> Result<FramePositionsRequest, Error> {
+        let asked: FramePositionsAsked = teistro_core::strict::read(text, POSITIONS)?;
         asked.request().map_err(|why| why.under(POSITIONS))
     }
 }
 
-impl PositionsAsked {
-    fn request(self) -> Result<PositionsRequest, Error> {
+impl FramePositionsAsked {
+    fn request(self) -> Result<FramePositionsRequest, Error> {
         if self.instants.is_empty() || self.instants.len() > MOST_POSITION_INSTANTS {
             return Err(Error::invalid_arg(format!(
                 "positions are asked at one to {MOST_POSITION_INSTANTS} instants, not {}",
@@ -231,7 +231,7 @@ impl PositionsAsked {
                 .with_field("latitudeDeg"));
             }
         };
-        Ok(PositionsRequest {
+        Ok(FramePositionsRequest {
             instants: self.instants,
             scale: self.scale,
             bodies: self.bodies,
@@ -269,10 +269,10 @@ impl FrameArea<'_> {
     /// are [`FrameArea::profile`]'s.
     ///
     /// ```no_run
-    /// use teistro::{Context, PositionsRequest};
+    /// use teistro::{Context, FramePositionsRequest};
     ///
     /// let sdk = Context::builder().build()?;
-    /// let asked = PositionsRequest::from_json(
+    /// let asked = FramePositionsRequest::from_json(
     ///     r#"{"instants": [2461345.25], "bodies": ["VENUS"], "frame": {"centre": "HELIOCENTRIC"}}"#,
     /// )?;
     /// let answer = sdk.frame().positions(&asked)?;
@@ -285,7 +285,7 @@ impl FrameArea<'_> {
     /// A context with no ephemeris (`CAPABILITY`), a topocentric frame
     /// with no place, a frame the provider refuses and the SDK cannot
     /// complete, and the provider's own refusal.
-    pub fn positions(self, asked: &PositionsRequest) -> Result<Envelope<Completed>, Error> {
+    pub fn positions(self, asked: &FramePositionsRequest) -> Result<Envelope<Completed>, Error> {
         let frame = asked.frame.over(self.profile());
         let mut request = PositionRequest::new(&asked.instants, asked.scale, &asked.bodies, frame);
         request.observer = asked.observer;
@@ -302,14 +302,14 @@ mod tests {
     use super::*;
 
     fn refused(text: &str) -> Option<String> {
-        PositionsRequest::from_json(text)
+        FramePositionsRequest::from_json(text)
             .err()
             .and_then(|why| why.field().map(str::to_string))
     }
 
     #[test]
     fn a_request_reads_each_part_and_defaults_the_rest() -> Result<(), Error> {
-        let asked = PositionsRequest::from_json(
+        let asked = FramePositionsRequest::from_json(
             r#"{"instants": [2451545.0, 2451546.0], "bodies": ["MARS"], "latitudeDeg": 27.7, "longitudeDeg": 85.3, "speeds": false,
                 "frame": {"zodiac": {"kind": "SIDEREAL", "ayanamsha": "LAHIRI"},
                           "corrections": {"light_time": true, "aberration": false, "deflection": false, "nutation": false}}}"#,

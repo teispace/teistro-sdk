@@ -211,7 +211,7 @@ fn page(records: &[(String, Record)]) -> String {
         "Status: `generated` by `cargo xtask wasm-speed` from `{RECORDED}/*.json`, gated by \
          `check-wasm-speed`. Do not edit. Each record is written by `cargo xtask \
          measure-wasm-speed`, which builds the Node addon in release, stages the wasm package \
-         as `check-wasm` does, and runs `{HARNESS}` (consumer brief SR-120).\n"
+         as the wasm binding's check does, and runs `{HARNESS}` (consumer brief SR-120).\n"
     );
     let _ = writeln!(
         out,

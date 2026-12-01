@@ -186,6 +186,7 @@ impl EphemerisKind {
 /// ```
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schema", schemars(rename = "CellSource"))]
 pub struct Source {
     /// The ephemeris kind.
     pub kind: EphemerisKind,
