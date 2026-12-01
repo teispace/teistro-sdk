@@ -86,14 +86,14 @@ pub enum Moves {
 /// otherwise in its own screens.
 ///
 /// ```
-/// use teistro_core::settings::{Frame, Tier};
+/// use teistro_core::settings::{Frame, KnobTier};
 ///
-/// assert_eq!(Frame::TIERS[0], Tier::Basic);
+/// assert_eq!(Frame::TIERS[0], KnobTier::Basic);
 /// ```
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
-pub enum Tier {
+pub enum KnobTier {
     /// Picked once and shown first.
     Basic,
     /// A sourced convention a school chooses.
@@ -122,7 +122,7 @@ pub struct Knob {
     /// What a difference in it moves.
     pub moves: Moves,
     /// Where a settings screen shows it.
-    pub tier: Tier,
+    pub tier: KnobTier,
 }
 
 impl Knob {
