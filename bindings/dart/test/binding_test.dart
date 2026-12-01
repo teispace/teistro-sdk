@@ -195,6 +195,72 @@ void main() {
     }
   });
 
+  test('a consumer profile is named, explained, locked and checked', () {
+    // SR-109: a profile of the caller's own, named like a shipped one.
+    final house = <String, Object?>{
+      'schema': 1,
+      'id': 'house',
+      'version': 2,
+      'extends': 'nepali-drik',
+      'mark': 'VERIFIED',
+      'patch': {
+        'frame': {'node': 'TRUE'},
+      },
+      'citations': {
+        'frame.node': {'text': 'our editors', 'reference': 'style guide §2'},
+      },
+      'locks': ['frame.node'],
+    };
+    final ctx = teistro.context(
+      profile: 'house',
+      profiles: [house],
+      testProvider: true,
+    );
+    expect(ctx.profile, 'house');
+    final node = ctx.explainSettings(knobs: ['frame.node']).knobs.single;
+    expect([node.layer, node.profile, node.value], ['CONSUMER', 'house', 'TRUE']);
+    expect(node.citation?.text, 'our editors');
+    expect(
+      () => ctx.withSettings({
+        'frame': {'node': 'MEAN'},
+      }),
+      throwsA(
+        isA<TeistroException>().having(
+          (e) => e.field,
+          'field',
+          'settings.frame.node',
+        ),
+      ),
+    );
+    final checked = ctx.checkProfile({
+      ...house,
+      'id': 'house.daily',
+      'extends': 'house',
+      'patch': <String, Object?>{},
+      'locks': <String>[],
+    });
+    expect([checked.id, checked.version], ['house.daily', 2]);
+    expect(checked.hash, matches(RegExp(r'^[0-9a-f]{64}$')));
+    expect(
+      () => ctx.checkProfile({
+        ...house,
+        'id': 'house.daily',
+        'extends': 'house',
+        'patch': {
+          'frame': {'node': 'MEAN'},
+        },
+      }),
+      throwsA(
+        isA<TeistroException>().having(
+          (e) => e.field,
+          'field',
+          'profile.patch.frame.node',
+        ),
+      ),
+    );
+    ctx.dispose();
+  });
+
   test('explainSettings names each knob\'s layer and source, and '
       'diffSettings where two contexts part', () {
     // The context's own patch is its layer, a per-call patch the request's.

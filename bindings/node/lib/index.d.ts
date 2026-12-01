@@ -7932,7 +7932,7 @@ export interface ProviderColumns {
 
 /** How a context is built. */
 export interface ContextInit {
-  /** A shipped profile's id; `defaultProfile()` names the default. */
+  /** A shipped profile's id, or one of `profiles`; `defaultProfile()` names the default. */
   readonly profile?: string;
   /** A settings patch over the profile, as the settings document shapes it. */
   readonly settings?: Record<string, unknown>;
@@ -7952,6 +7952,13 @@ export interface ContextInit {
    * is refused whichever kernel asks for it.
    */
   readonly dashaSystems?: readonly DashaDefinition[];
+  /**
+   * Profiles of your own, as documents: each extends a shipped profile or
+   * another of these (at most three deep), sets a patch with its citations
+   * and may lock groups or knobs no later layer may change. `profile` then
+   * names one by its id (`03-design/settings-and-profiles.md` §3.2).
+   */
+  readonly profiles?: readonly ConsumerProfile[];
   /** Use the SDK's analytic test provider; for examples and tests only. */
   readonly testProvider?: boolean;
   /** An ephemeris of your own, answered in this language. */
@@ -10751,7 +10758,38 @@ export declare class ResearchArea {
 }
 
 /** The layer that set a knob. */
-export type SettingsLayer = 'ROOT' | 'PROFILE' | 'CONTEXT' | 'REQUEST' | 'DOCUMENT';
+/** A consumer's own profile, as its document writes it. */
+export interface ConsumerProfile {
+  /** The document's schema, 1. */
+  readonly schema: 1;
+  /** Lower-case letters, digits, `.` and `-`; no shipped profile's id. */
+  readonly id: string;
+  /** Bumped by the consumer when a value changes. */
+  readonly version: number;
+  /** A shipped profile, by id or alias, or another consumer profile. */
+  readonly extends: string;
+  readonly mark: 'VERIFIED' | 'TRADITIONAL' | 'SHAPE';
+  /** What it sets over what it extends: a settings patch. */
+  readonly patch?: Record<string, unknown>;
+  /** Why each value, by knob (`frame.ayanamsha`). */
+  readonly citations?: Readonly<Record<string, { readonly text: string; readonly reference: string }>>;
+  /** The groups (`frame`) or knobs (`day.sunrise`) no later layer may change. */
+  readonly locks?: readonly string[];
+}
+
+/** A consumer profile's document checked (`Context.checkProfile`). */
+export interface ProfileChecked {
+  readonly id: string;
+  readonly version: number;
+  /** The SHA-256 of its canonical JSON, stamped on every answer under it. */
+  readonly hash: string;
+  readonly canonical: string;
+  /** The hash of the settings it resolves to. */
+  readonly settingsHash: string;
+  readonly warnings: readonly string[];
+}
+
+export type SettingsLayer = 'ROOT' | 'PROFILE' | 'CONSUMER' | 'CONTEXT' | 'REQUEST' | 'DOCUMENT';
 
 /** What a difference in a knob moves: the sky, sunrise, a rule's reading, a civil time, or only the answer's form. */
 export type SettingsMoves = 'SKY' | 'SUNRISE' | 'RULE' | 'TIME' | 'FORM';
@@ -10947,6 +10985,11 @@ export declare class Context {
    * knob throws a `TeistroError` naming it (`knobs[0]`).
    */
   explainSettings(query?: SettingsQuery): SettingsExplained;
+  /**
+   * A consumer profile's document checked over this context's `profiles`,
+   * without building; a refusal is named under `profile`.
+   */
+  checkProfile(document: ConsumerProfile | string): ProfileChecked;
   /**
    * **What this context answers over** (SR-136): the days its ephemeris
    * covers under its profile, the Bikram Sambat table's years and each

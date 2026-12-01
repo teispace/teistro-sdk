@@ -9,12 +9,14 @@ back out of the one it filled.
 from __future__ import annotations
 
 import dataclasses
+import hashlib
 import json
 import os
 import unittest
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 from teistro import (
+    ConsumerProfile,
     CellsRequest,
     SolarSeenMaximum,
     DevicePose,
@@ -280,6 +282,32 @@ class AContext(WithLibrary):
         self.assertLess(span["fromJd"], span["toJd"])
         self.assertLessEqual(coverage["bikramSambat"]["officialFirstYear"], 2083)
         self.assertEqual(coverage["holidays"][0], {"set": "NEPAL_GAZETTE", "years": list(range(2076, 2084))})
+
+    def test_a_consumer_profile_is_named_explained_locked_and_checked(self) -> None:
+        # SR-109: a profile of the caller's own, named like a shipped one.
+        house: ConsumerProfile = {
+            "schema": 1, "id": "house", "version": 2, "extends": "nepali-drik", "mark": "VERIFIED",
+            "patch": {"frame": {"node": "TRUE"}},
+            "citations": {"frame.node": {"text": "our editors", "reference": "style guide §2"}},
+            "locks": ["frame.node"],
+        }
+        with self.teistro.context(profile="house", profiles=[house]) as ctx:
+            self.assertEqual(ctx.profile, "house")
+            node = ctx.explain_settings(["frame.node"])["knobs"][0]
+            self.assertEqual((node["layer"], node["profile"], node["value"]), ("CONSUMER", "house", "TRUE"))
+            self.assertEqual(node["citation"], {"text": "our editors", "reference": "style guide §2"})
+            with self.assertRaises(TeistroError) as moved:
+                ctx.with_settings({"frame": {"node": "MEAN"}})
+            self.assertEqual(moved.exception.field, "settings.frame.node")
+            checked = ctx.check_profile({**house, "id": "house.daily", "extends": "house", "patch": {}, "locks": []})
+            self.assertEqual((checked["id"], checked["version"]), ("house.daily", 2))
+            self.assertEqual(hashlib.sha256(checked["canonical"].encode()).hexdigest(), checked["hash"])
+            with self.assertRaises(TeistroError) as breaks:
+                ctx.check_profile({**house, "id": "house.daily", "extends": "house", "patch": {"frame": {"node": "MEAN"}}})
+            self.assertEqual(breaks.exception.field, "profile.patch.frame.node")
+        with self.assertRaises(TeistroError) as unknown:
+            self.teistro.context(profiles=[{**house, "extends": "nowhere"}])
+        self.assertEqual(unknown.exception.field, "options.profiles_json[0].extends")
 
     def test_explain_settings_names_each_layer_and_diff_settings_where_two_part(self) -> None:
         # The context's own patch is its layer, a per-call patch the request's.

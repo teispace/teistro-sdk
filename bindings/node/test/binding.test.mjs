@@ -4,6 +4,7 @@
 // `cargo xtask check-node` builds the addon and runs this file. Node's own
 // test runner and assertions only, so the binding's tests need no install.
 
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -157,6 +158,36 @@ test('coverage is the range as data (SR-136)', () => {
   assert.ok(coverage.bikramSambat.officialFirstYear <= 2083);
   assert.deepEqual(coverage.holidays[0], { set: 'NEPAL_GAZETTE', years: [2076, 2077, 2078, 2079, 2080, 2081, 2082, 2083] });
   assert.ok(Object.isFrozen(coverage));
+});
+
+test('a consumer profile is named, explained, locked and checked', () => {
+  // SR-109: a profile of the caller's own, named like a shipped one.
+  const house = {
+    schema: 1, id: 'house', version: 2, extends: 'nepali-drik', mark: 'VERIFIED',
+    patch: { frame: { node: 'TRUE' } },
+    citations: { 'frame.node': { text: 'our editors', reference: 'style guide §2' } },
+    locks: ['frame.node'],
+  };
+  const ctx = context({ profile: 'house', profiles: [house] });
+  assert.equal(ctx.profile, 'house');
+  const [node] = ctx.explainSettings({ knobs: ['frame.node'] }).knobs;
+  assert.deepEqual([node.layer, node.profile, node.value], ['CONSUMER', 'house', 'TRUE']);
+  assert.deepEqual(node.citation, { text: 'our editors', reference: 'style guide §2' });
+  assert.throws(
+    () => ctx.withSettings({ frame: { node: 'MEAN' } }),
+    (error) => error instanceof TeistroError && error.field === 'settings.frame.node',
+  );
+  const checked = ctx.checkProfile({ ...house, id: 'house.daily', extends: 'house', patch: {}, locks: [] });
+  assert.deepEqual([checked.id, checked.version], ['house.daily', 2]);
+  assert.equal(createHash('sha256').update(checked.canonical).digest('hex'), checked.hash);
+  assert.throws(
+    () => ctx.checkProfile({ ...house, id: 'house.daily', extends: 'house', patch: { frame: { node: 'MEAN' } } }),
+    (error) => error instanceof TeistroError && error.field === 'profile.patch.frame.node',
+  );
+  assert.throws(
+    () => context({ profiles: [{ ...house, extends: 'nowhere' }] }),
+    (error) => error instanceof TeistroError && error.field === 'options.profiles_json[0].extends',
+  );
 });
 
 test('explainSettings names each knob\'s layer and source, and diffSettings where two contexts part', () => {

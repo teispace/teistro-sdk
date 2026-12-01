@@ -10,6 +10,8 @@ package com.teispace.teistro;
  * @param locale the locale every render resolves from, or null
  * @param layoutsJson chart layouts of the caller's own, as JSON, or null
  * @param dashasJson dasha systems of the caller's own, as JSON, or null
+ * @param profilesJson profiles of the caller's own, as a JSON array of
+ *     documents, or null; {@code profile} may then name one by its id
  * @param ephemeris the ephemeris chain, tried in order: the SDK's own by
  *     name, an adapter's {@link Plugin} or a provider written in Java;
  *     empty for none
@@ -23,6 +25,7 @@ public record ContextOptions(
         String locale,
         String layoutsJson,
         String dashasJson,
+        String profilesJson,
         java.util.List<EphemerisChoice> ephemeris,
         boolean testProvider,
         EphemerisProvider provider) {
@@ -37,6 +40,26 @@ public record ContextOptions(
             throw new IllegalArgumentException(
                     "a provider and an ephemeris each say what computes positions: give one of them");
         }
+    }
+
+    /**
+     * The options without profiles of the caller's own: the shape before
+     * {@code profilesJson} joined, kept so a caller who built options
+     * directly still compiles.
+     *
+     * @param profile the shipped profile's id, or null
+     * @param settingsJson a JSON settings patch, or null
+     * @param locale the locale, or null
+     * @param layoutsJson chart layouts as JSON, or null
+     * @param dashasJson dasha systems as JSON, or null
+     * @param ephemeris the ephemeris chain; empty for none
+     * @param testProvider whether the context runs on the test provider
+     * @param provider an ephemeris written in Java, or null
+     */
+    public ContextOptions(String profile, String settingsJson, String locale, String layoutsJson,
+            String dashasJson, java.util.List<EphemerisChoice> ephemeris, boolean testProvider,
+            EphemerisProvider provider) {
+        this(profile, settingsJson, locale, layoutsJson, dashasJson, null, ephemeris, testProvider, provider);
     }
 
     /** The profile {@link Builder#nepalOfficial} opens: the Nepali committee's. */
@@ -58,6 +81,7 @@ public record ContextOptions(
         private String locale;
         private String layoutsJson;
         private String dashasJson;
+        private String profilesJson;
         private java.util.List<EphemerisChoice> ephemeris = java.util.List.of();
         private boolean testProvider;
         private EphemerisProvider provider;
@@ -116,6 +140,20 @@ public record ContextOptions(
          */
         public Builder dashasJson(String dashasJson) {
             this.dashasJson = dashasJson;
+            return this;
+        }
+
+        /**
+         * Profiles of the caller's own, as documents: each extends a shipped
+         * profile or another of these, at most three deep, and
+         * {@link #profile} then names one by its id
+         * ({@code 03-design/settings-and-profiles.md} §3.2).
+         *
+         * @param profilesJson the documents as a JSON array
+         * @return this builder
+         */
+        public Builder profilesJson(String profilesJson) {
+            this.profilesJson = profilesJson;
             return this;
         }
 
@@ -205,8 +243,8 @@ public record ContextOptions(
          * @return the options
          */
         public ContextOptions build() {
-            return new ContextOptions(profile, settingsJson, locale, layoutsJson, dashasJson, ephemeris, testProvider,
-                    provider);
+            return new ContextOptions(profile, settingsJson, locale, layoutsJson, dashasJson, profilesJson,
+                    ephemeris, testProvider, provider);
         }
     }
 }

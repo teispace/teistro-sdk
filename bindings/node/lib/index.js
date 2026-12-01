@@ -10016,9 +10016,10 @@ export class Context {
 
   /**
    * **Why each knob has its value** (`settings.explain`): each knob with
-   * its value, the layer that set it (`ROOT`, `PROFILE`, `CONTEXT` for
-   * `options.settings`, `REQUEST` for a `withSettings` patch), the source
-   * the root or the profile cites for it, what a difference in it moves
+   * its value, the layer that set it (`ROOT`, `PROFILE`, `CONSUMER` for
+   * one of `options.profiles`, `CONTEXT` for `options.settings`, `REQUEST`
+   * for a `withSettings` patch), the source the root or a profile cites
+   * for it, what a difference in it moves
    * (`SKY`, `SUNRISE`, `RULE`, `TIME`, `FORM`) and its effect note in
    * this context's locale.
    *
@@ -10034,6 +10035,29 @@ export class Context {
   explainSettings(query = {}) {
     const asked = settingsQuery(query, 'explainSettings');
     return deepFreeze(JSON.parse(this.#call(() => this.#inner.explainSettings(asked))));
+  }
+
+  /**
+   * **A consumer profile's document checked** over this context's
+   * `options.profiles`, which it may extend, without building: its id,
+   * version, hash, canonical text and the settings hash it resolves to. A
+   * document with the id of one of the context's replaces it, so a new
+   * version is checked against the rest. A refusal throws a
+   * `TeistroError` named under `profile` (`profile.patch.frame.node` for a
+   * value a lock under it holds).
+   *
+   * ```js
+   * const { hash } = ctx.checkProfile({
+   *   schema: 1, id: 'house', version: 2, extends: 'nepali-drik', mark: 'VERIFIED',
+   * });
+   * ```
+   *
+   * @param {object | string} document the document, or its JSON
+   * @returns {object} `{ id, version, hash, canonical, settingsHash, warnings }`
+   */
+  checkProfile(document) {
+    const text = typeof document === 'string' ? document : JSON.stringify(document);
+    return deepFreeze(JSON.parse(this.#call(() => this.#inner.checkProfile(text))));
   }
 
   /**
@@ -10308,12 +10332,16 @@ function entryName(entry) {
  * the chain tried in order.
  */
 function opened(options) {
-  const { profile, settings, locale, layouts, dashaSystems, ephemeris, testProvider = false, provider } = options;
+  const { profile, settings, locale, layouts, dashaSystems, profiles, ephemeris, testProvider = false, provider } =
+    options;
   if (layouts !== undefined && !Array.isArray(layouts)) {
     throw new TypeError('layouts: expected an array of layout rows');
   }
   if (dashaSystems !== undefined && !Array.isArray(dashaSystems)) {
     throw new TypeError('dashaSystems: expected an array of dasha system definitions');
+  }
+  if (profiles !== undefined && !Array.isArray(profiles)) {
+    throw new TypeError('profiles: expected an array of consumer profile documents');
   }
   // Two ways to answer one question, so both together is a refusal
   // rather than one silently winning — the rule the settings patch
@@ -10331,6 +10359,7 @@ function opened(options) {
     locale,
     layoutsJson: layouts === undefined ? undefined : JSON.stringify(layouts),
     dashasJson: dashaSystems === undefined ? undefined : JSON.stringify(dashaSystems),
+    profilesJson: profiles === undefined ? undefined : JSON.stringify(profiles),
   });
   return guarded(null, () => open(chain, settled));
 }

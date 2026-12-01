@@ -213,6 +213,13 @@ final class Teistro {
   /// (ADR-0028). With none of them the context has no ephemeris and
   /// positions answer `Status.capability`.
   ///
+  /// `profiles` are profiles of your own, as documents (each with
+  /// `schema`, `id`, `version`, `extends`, `mark`, and optionally `patch`,
+  /// `citations` and `locks`): each extends a shipped profile or another of
+  /// them, at most three deep, and `profile` then names one by its id. A
+  /// patch moving a knob one locks throws a [TeistroException] naming it
+  /// (`settings.frame.node`) (`03-design/settings-and-profiles.md` §3.2).
+  ///
   /// `ephemeris` is an **ordered chain**, tried in order (ADR-0029). An
   /// entry is an adapter's own descriptor — [PluginEphemeris], what your
   /// engine's adapter package exports, carrying the platform binary it
@@ -240,16 +247,20 @@ final class Teistro {
     bool testProvider = false,
     List<LayoutRow> layouts = const <LayoutRow>[],
     List<DashaDefinition> dashaSystems = const <DashaDefinition>[],
+    List<Map<String, Object?>> profiles = const <Map<String, Object?>>[],
   }) {
     // Serialised once, however many entries of the chain are tried.
-    final layoutsJson =
-        layouts.isEmpty
-            ? null
-            : jsonEncode([for (final row in layouts) row.toJson()]);
-    final dashasJson =
-        dashaSystems.isEmpty
-            ? null
-            : jsonEncode([for (final system in dashaSystems) system.toJson()]);
+    final rows = (
+      layouts:
+          layouts.isEmpty
+              ? null
+              : jsonEncode([for (final row in layouts) row.toJson()]),
+      dashas:
+          dashaSystems.isEmpty
+              ? null
+              : jsonEncode([for (final system in dashaSystems) system.toJson()]),
+      profiles: profiles.isEmpty ? null : jsonEncode(profiles),
+    );
     // Two ways to answer one question, so both together is a refusal
     // rather than one silently winning.
     if (provider != null && ephemeris != null) {
@@ -312,8 +323,7 @@ final class Teistro {
             profile,
             settings,
             locale,
-            layoutsJson,
-            dashasJson,
+            rows,
             hosts,
           ),
         );
@@ -334,8 +344,7 @@ final class Teistro {
                 profile,
                 settings,
                 locale,
-                layoutsJson,
-                dashasJson,
+                rows,
                 hosts,
               ),
             );
@@ -352,8 +361,7 @@ final class Teistro {
               profile,
               settings,
               locale,
-              layoutsJson,
-              dashasJson,
+              rows,
               hosts,
             ),
           );
@@ -391,8 +399,7 @@ final class Teistro {
     String? profile,
     Map<String, Object?>? settings,
     String? locale,
-    String? layoutsJson,
-    String? dashasJson,
+    _RowsJson rows,
     Map<EphemerisChoice, HostProvider> hosts,
   ) {
     for (final entry in rest.where((entry) => entry is! NamedEphemeris)) {
@@ -402,8 +409,7 @@ final class Teistro {
           profile,
           settings,
           locale,
-          layoutsJson,
-          dashasJson,
+          rows,
           hosts,
           before: Ephemeris.suryaSiddhanta,
         );
@@ -416,8 +422,7 @@ final class Teistro {
       profile,
       settings,
       locale,
-      layoutsJson,
-      dashasJson,
+      rows,
       hosts,
     );
   }
@@ -462,8 +467,7 @@ final class Teistro {
     String? profile,
     Map<String, Object?>? settings,
     String? locale,
-    String? layoutsJson,
-    String? dashasJson,
+    _RowsJson rows,
     Map<EphemerisChoice, HostProvider> hosts, {
     Ephemeris before = Ephemeris.none,
   }) {
@@ -473,8 +477,9 @@ final class Teistro {
       profile: profile,
       settingsJson: settings == null ? null : jsonEncode(settings),
       locale: locale,
-      layoutsJson: layoutsJson,
-      dashasJson: dashasJson,
+      layoutsJson: rows.layouts,
+      dashasJson: rows.dashas,
+      profilesJson: rows.profiles,
     );
     switch (entry) {
       case NamedEphemeris(:final name):
@@ -4664,6 +4669,25 @@ final class Context {
             as Map<String, Object?>,
       );
 
+  /// **A consumer profile's document checked** over this context's
+  /// `profiles`, which it may extend, without building: its id, version,
+  /// hash, canonical text and the settings hash it resolves to. A document
+  /// with the id of one of the context's replaces it, so a new version is
+  /// checked against the rest. A refusal throws a [TeistroException] named
+  /// under `profile` (`profile.patch.frame.node` for a value a lock under
+  /// it holds).
+  ///
+  /// ```dart
+  /// final checked = ctx.checkProfile({'schema': 1, 'id': 'house', 'version': 2,
+  ///     'extends': 'nepali-drik', 'mark': 'VERIFIED'});
+  /// checked.hash;
+  /// ```
+  ProfileChecked checkProfile(Map<String, Object?> document) =>
+      ProfileChecked._of(
+        jsonDecode(_inner.checkProfile(jsonEncode(document)))
+            as Map<String, Object?>,
+      );
+
   /// **What this context answers over** (SR-136): the first and last
   /// instants its ephemeris covers under its profile (Julian days on UT1)
   /// with the first and last dates it holds at least half of, the Bikram
@@ -4758,7 +4782,8 @@ final class KnobExplained {
   /// Its value, as the canonical settings document writes it.
   final Object? value;
 
-  /// `ROOT`, `PROFILE`, `CONTEXT`, `REQUEST` or `DOCUMENT`.
+  /// `ROOT`, `PROFILE`, `CONSUMER` (one of the context's `profiles`),
+  /// `CONTEXT`, `REQUEST` or `DOCUMENT`.
   final String layer;
 
   /// The profile that set it, where a profile did.
@@ -4875,6 +4900,9 @@ final class EffectSize {
 
 /// Every knob asked, each with the layer that set it, why and what it
 /// changes.
+/// The consumer's own rows a context registers, serialised once.
+typedef _RowsJson = ({String? layouts, String? dashas, String? profiles});
+
 final class SettingsExplained {
   const SettingsExplained({
     required this.profile,
@@ -4895,6 +4923,48 @@ final class SettingsExplained {
   final String profile;
   final String settingsHash;
   final List<KnobExplained> knobs;
+}
+
+/// A consumer profile's document checked ([Context.checkProfile], SR-109).
+final class ProfileChecked {
+  const ProfileChecked({
+    required this.id,
+    required this.version,
+    required this.hash,
+    required this.canonical,
+    required this.settingsHash,
+    required this.warnings,
+  });
+
+  factory ProfileChecked._of(Map<String, Object?> json) => ProfileChecked(
+    id: json['id']! as String,
+    version: json['version']! as int,
+    hash: json['hash']! as String,
+    canonical: json['canonical']! as String,
+    settingsHash: json['settingsHash']! as String,
+    warnings: List.unmodifiable(
+      (json['warnings']! as List<Object?>).map((one) => one! as String),
+    ),
+  );
+
+  /// The document's id.
+  final String id;
+
+  /// Its version.
+  final int version;
+
+  /// The SHA-256 of its canonical JSON, which every answer under it is
+  /// stamped with (the `profile.document` convention).
+  final String hash;
+
+  /// Its canonical JSON.
+  final String canonical;
+
+  /// The hash of the settings it resolves to.
+  final String settingsHash;
+
+  /// The coherence rules' warnings on those settings.
+  final List<String> warnings;
 }
 
 /// What a context answers over ([Context.coverage], SR-136).
