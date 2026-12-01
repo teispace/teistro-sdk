@@ -23,6 +23,11 @@ the previous release, not by nobody having looked.
   added (C2442). Numbers: no day moves and no key is added; two names are
   added, each named in four locales (sa-Latn follows by derivation).
 
+- **World Photography Day (C2443).** Nepal's pack gains
+  `WORLD_PHOTOGRAPHY_DAY` on 19 August, the date worldphotographyday.com
+  gives and the day all three calendars published in Nepal print it.
+  Numbers: no day moves; one key is added (19 August 2025 and 2026).
+
 ## 1.0.0-rc.13
 
 The thirteenth release candidate of 1.0.0. 1.0.0-rc.12 was tagged, but its

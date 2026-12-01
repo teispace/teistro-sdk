@@ -1023,7 +1023,7 @@ const MORE_KEPT_DAYS: [(&str, Day, Day); 31] = [
 /// cooperatives' 5 July 2025 (the UN's list) and 4 July 2026 (its page),
 /// World Leprosy Day's 25 January 2026, and World Philosophy Day's
 /// 19 November 2026 (UNESCO's page).
-const COVERAGE_DAYS: [(&str, Day, Day); 33] = [
+const COVERAGE_DAYS: [(&str, Day, Day); 34] = [
     (
         "WORLD_DAY_FOR_SAFETY_AND_HEALTH_AT_WORK",
         (2025, 4, 28),
@@ -1058,6 +1058,7 @@ const COVERAGE_DAYS: [(&str, Day, Day); 33] = [
         (2026, 7, 30),
     ),
     ("WORLD_BREASTFEEDING_WEEK", (2025, 8, 1), (2026, 8, 1)),
+    ("WORLD_PHOTOGRAPHY_DAY", (2025, 8, 19), (2026, 8, 19)),
     (
         "INTERNATIONAL_DAY_AGAINST_NUCLEAR_TESTS",
         (2025, 8, 29),

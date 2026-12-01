@@ -488,7 +488,9 @@ One more ships in `MORE_KEPT_DAYS` beside them: `CHHONAM` on Bhadra 22, the day 
 - Six on their keepers' dates: `WORLD_NGO_DAY` (27 February), `INTERNATIONAL_TRANSGENDER_DAY_OF_VISIBILITY` (31 March), `WORLD_ART_DAY` (15 April, UNESCO), `INTERSEX_AWARENESS_DAY` (26 October), `WORLD_SCIENCE_DAY_FOR_PEACE_AND_DEVELOPMENT` (10 November, UNESCO) and `WORLD_PNEUMONIA_DAY` (12 November).
 - One on a weekday of the month: `WORLD_PHILOSOPHY_DAY` (November's third Thursday, UNESCO).
 
-The other unprinted days wait for a source of their own (C1603): Safer Internet day's kept Tuesdays fit no `civilWeekday` (C1806), and Earthquake memorial, Forest users', Siddhicharan's, UNESCO and World photography day lack a source that dates them (C1807 to C1811).
+The other unprinted days wait for a source of their own (C1603): Safer Internet day's kept Tuesdays fit no `civilWeekday` (C1806), and Earthquake memorial, Forest users', Siddhicharan's and UNESCO day lack a source that dates them (C1807 to C1810).
+
+One more ships in `KEEPERS_DAYS`: `WORLD_PHOTOGRAPHY_DAY` on 19 August, the date worldphotographyday.com gives for its next edition (read 2026-12-01, rank 3, the site naming no organiser), and the day all three calendars published in Nepal print it in the years checked, as the consumer keeps it (C2443, which closes C1811).
 
 | key | name |
 |---|---|

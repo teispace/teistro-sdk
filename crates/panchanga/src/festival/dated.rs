@@ -1253,7 +1253,7 @@ const LISTED_UN_DAYS: [(&str, u8, i8, &str); 22] = [
 /// on the date the keeping body's own page gives: key, month, day, and the
 /// body, its page, the line read and when, and the source's rank (C2345,
 /// C2346).
-const KEEPERS_DAYS: [(&str, u8, i8, &str); 8] = [
+const KEEPERS_DAYS: [(&str, u8, i8, &str); 9] = [
     (
         "GLOBAL_TIGER_DAY",
         7,
@@ -1301,6 +1301,12 @@ const KEEPERS_DAYS: [(&str, u8, i8, &str); 8] = [
         11,
         12,
         "Every Breath Counts, stoppneumonia.org/world-pneumonia-day: \"A global day of action: 12 November\" (read 2026-11-23, rank 2)",
+    ),
+    (
+        "WORLD_PHOTOGRAPHY_DAY",
+        8,
+        19,
+        "World Photography Day, worldphotographyday.com: \"The next World Photography Day will take place on Thursday, August 19th, 2027.\" (read 2026-12-01, rank 3: the site names no organiser; C2443)",
     ),
 ];
 
