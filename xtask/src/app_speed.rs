@@ -358,7 +358,7 @@ fn threads(record: &Record) -> String {
     );
     let _ = writeln!(out, "|---|---:|---:|---:|---:|---|");
     for row in &record.scaling {
-        let under = row.threads <= FLOOR_THREADS && row.efficiency < FLOOR;
+        let under = floor_holds(row.threads, record.parallelism) && row.efficiency < FLOOR;
         let _ = writeln!(
             out,
             "| {} | {} | {} ({} trials of {} months) | {:.2} | {:.3}{} | {} |",
