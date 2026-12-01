@@ -205,6 +205,58 @@ pub trait Longitudes: Send + Sync {
         ])
     }
 
+    /// **Many bodies' longitudes and rates at one instant**, written into
+    /// `out` in the order asked: the pair's form for a whole sky.
+    ///
+    /// A search that judges a sky at an instant (a muhurta's grahas)
+    /// asks for every body there, and all an instant's own work (its
+    /// ΔT, the frame's precession and nutation, a sidereal zodiac's
+    /// offset) is the same for each. A source that can answer the bodies
+    /// in one request does so here, computing that work once; the
+    /// default asks for them one at a time. Either way the values are the
+    /// ones [`Longitudes::longitude_and_speed`] gives, to the bit.
+    ///
+    /// ```
+    /// # use teistro_astro::completion::Completion;
+    /// # use teistro_astro::delta_t::DeltaTModel;
+    /// # use teistro_core::quantity::{JulianDay, Ut1};
+    /// # use teistro_core::settings::OverridePolicy;
+    /// # use teistro_port_ephemeris::{Body, Frame, TestProvider};
+    /// # let provider = TestProvider::new();
+    /// # let sky = Completion::new(&provider, OverridePolicy::SdkOnly, DeltaTModel::TableThenModel);
+    /// # let longitudes = sky.longitudes(Frame::CANONICAL);
+    /// # let j2000 = JulianDay::<Ut1>::J2000;
+    /// use teistro_astro::events::Longitudes;
+    ///
+    /// let bodies = [
+    ///     Body::Sun, Body::Moon, Body::Mars, Body::Mercury,
+    ///     Body::Jupiter, Body::Venus, Body::Saturn, Body::MeanNode,
+    /// ];
+    /// let mut out = Vec::new();
+    /// longitudes.longitudes_and_speeds_at(&bodies, j2000, &mut out)?;
+    /// for (body, read) in bodies.iter().zip(&out) {
+    ///     assert_eq!(*read, longitudes.longitude_and_speed(*body, j2000)?);
+    /// }
+    /// # Ok::<(), teistro_core::error::Error>(())
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// An instant or a body the source cannot answer for.
+    fn longitudes_and_speeds_at(
+        &self,
+        bodies: &[Body],
+        ut1: JulianDay<Ut1>,
+        out: &mut Vec<(f64, f64)>,
+    ) -> Result<(), Error> {
+        out.clear();
+        out.reserve(bodies.len());
+        for body in bodies {
+            out.push(self.longitude_and_speed(*body, ut1)?);
+        }
+        Ok(())
+    }
+
     /// A body's longitude and rate at **many instants at once**, written
     /// into `out` in the order asked.
     ///
@@ -405,6 +457,15 @@ impl<S: Longitudes + ?Sized> Longitudes for &S {
         ut1: JulianDay<Ut1>,
     ) -> Result<[(f64, f64); 2], Error> {
         (**self).longitude_and_speed_pair(bodies, ut1)
+    }
+
+    fn longitudes_and_speeds_at(
+        &self,
+        bodies: &[Body],
+        ut1: JulianDay<Ut1>,
+        out: &mut Vec<(f64, f64)>,
+    ) -> Result<(), Error> {
+        (**self).longitudes_and_speeds_at(bodies, ut1, out)
     }
 
     // The grids too: a provided method not forwarded here answers a
@@ -614,6 +675,24 @@ impl<P: EphemerisProvider + ?Sized> Longitudes for FrameLongitudes<'_, P> {
             reading(&done, 0, 0, first, ut1)?,
             reading(&done, 0, 1, second, ut1)?,
         ])
+    }
+
+    fn longitudes_and_speeds_at(
+        &self,
+        bodies: &[Body],
+        ut1: JulianDay<Ut1>,
+        out: &mut Vec<(f64, f64)>,
+    ) -> Result<(), Error> {
+        out.clear();
+        if bodies.is_empty() {
+            return Ok(());
+        }
+        let done = self.request(bodies, ut1)?;
+        out.reserve(bodies.len());
+        for (index, body) in bodies.iter().enumerate() {
+            out.push(reading(&done, 0, index, *body, ut1)?);
+        }
+        Ok(())
     }
 
     fn longitudes_and_speeds(

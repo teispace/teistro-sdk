@@ -194,6 +194,21 @@ impl<S: Longitudes + ?Sized> Longitudes for Sidereal<'_, S> {
         Ok(pair.map(|(longitude, speed)| ((longitude - offset).rem_euclid(360.0), speed - rate)))
     }
 
+    fn longitudes_and_speeds_at(
+        &self,
+        bodies: &[Body],
+        ut1: JulianDay<Ut1>,
+        out: &mut Vec<(f64, f64)>,
+    ) -> Result<(), Error> {
+        self.tropical.longitudes_and_speeds_at(bodies, ut1, out)?;
+        let (offset, rate) = self.offset(ut1)?;
+        for (longitude, speed) in out.iter_mut() {
+            *longitude = (*longitude - offset).rem_euclid(360.0);
+            *speed -= rate;
+        }
+        Ok(())
+    }
+
     fn longitudes_and_speeds(
         &self,
         body: Body,
