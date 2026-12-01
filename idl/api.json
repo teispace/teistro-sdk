@@ -1,6 +1,6 @@
 {
   "schema": "teistro-api/1",
-  "abi_version": 3,
+  "abi_version": 4,
   "sdk_version": "1.0.0-rc.13",
   "prefix": "ts_",
   "sources": [
@@ -66,9 +66,9 @@
     },
     {
       "name": "TS_ABI_VERSION",
-      "doc": "The ABI version `ts_abi_version` returns; a binding refuses to load a\nlibrary whose version it was not generated for.\n\n2: the provider vtable's ayanamsha override takes the basis asked\n(vtable version 5, SR-100).\n\n3: every question to a provider states its conventions (vtable\nversion 6, the boundary audit): the Delta T model and the models of\nthe precession, the nutation, the frame bias and the sidereal time on\neach request and on the obliquity, Delta T and ayanamsha overrides; the\nhorizon model on a rise or set; Delta T answered with its uncertainty\nand band.",
+      "doc": "The ABI version `ts_abi_version` returns; a binding refuses to load a\nlibrary whose version it was not generated for.\n\n2: the provider vtable's ayanamsha override takes the basis asked\n(vtable version 5, SR-100).\n\n3: every question to a provider states its conventions (vtable\nversion 6, the boundary audit): the Delta T model and the models of\nthe precession, the nutation, the frame bias and the sidereal time on\neach request and on the obliquity, Delta T and ayanamsha overrides; the\nhorizon model on a rise or set; Delta T answered with its uncertainty\nand band.\n\n4: the `panchanga` blob's per-day `counts` section gains the\n`maha_punya_kala` column (SR-160), so a reader built for 3 reads every\nlater day's rows from the wrong place.",
       "ty": "u32",
-      "value": 3,
+      "value": 4,
       "source": "crates/ffi/src/lib.rs"
     },
     {
