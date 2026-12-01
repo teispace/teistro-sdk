@@ -1145,6 +1145,66 @@ fn schema_describe_answers_the_full_schemas_and_refuses_by_field() {
 }
 
 #[test]
+fn two_reckonings_compare_with_a_reason_on_every_row() {
+    // `almanac.disagreements` under the server's context and the one
+    // `other` names (`03-design/setup-disagreements.md` §7): each month,
+    // day and festival row says why and the minutes it turned on. The
+    // other takes its sunrise twelve degrees down under one profile whose
+    // day begins at sunrise, so a day that differs differs by its sunrise.
+    let mut server = Server::new(Engine::Builtin);
+    let range = json!({"first": {"year": 2025, "month": 11, "day": 1},
+                       "last": {"year": 2025, "month": 12, "day": 31},
+                       "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "altitudeM": 1400,
+                       "utcOffsetSeconds": 20_700, "festivals": {"rules": "NEPAL"}});
+    let found = call(
+        &mut server,
+        "almanac.disagreements",
+        &json!({"request": range, "profile": "nepali-drik",
+                "other": {"profile": "nepali-drik",
+                          "settings": {"day": {"sunrise": {"kind": "CUSTOM", "altitude_deg": -12.0}}}}}),
+    );
+    assert_eq!(found["isError"], false, "{found}");
+    let value = &found["structuredContent"]["value"];
+    let days = &value["days"]["value"];
+    assert!(days["months"].is_array());
+    let reasons = [
+        "MONTH_DECISION",
+        "LIMB_AT_SUNRISE",
+        "SUNRISE",
+        "MODEL",
+        "RULE",
+    ];
+    let rows = days["days"].as_array().unwrap();
+    assert!(!rows.is_empty(), "the two sunrises part somewhere: {days}");
+    for row in rows {
+        for limb in ["tithi", "nakshatra", "yoga", "karana"] {
+            if row[limb].is_object() {
+                assert_eq!(row[limb]["reason"], "SUNRISE", "{row}");
+                assert!(row[limb]["marginMinutes"].is_number());
+            }
+        }
+    }
+    for row in value["festivals"]["value"]["observances"]
+        .as_array()
+        .unwrap()
+    {
+        assert!(reasons.contains(&row["reason"].as_str().unwrap()));
+    }
+    let alone = call(
+        &mut server,
+        "almanac.disagreements",
+        &json!({"request": range}),
+    );
+    let value = &alone["structuredContent"]["value"];
+    assert_eq!(
+        value["days"]["value"]["days"],
+        json!([]),
+        "one context agrees with itself"
+    );
+    assert_eq!(value["days"]["value"]["months"], json!([]));
+}
+
+#[test]
 fn a_comparison_names_the_context_it_is_compared_with() {
     // `chart.disagreements` reads one more argument than other records:
     // the context the second chart is founded under, by the same three

@@ -16,7 +16,7 @@
 /// from both sides; where it is required, the generated records below it
 /// are held instead.
 ///
-/// The cases compare 643 of the examples' 658 members.
+/// The cases compare 691 of the examples' 706 members.
 library;
 
 import 'dart:convert';
@@ -1297,6 +1297,387 @@ void main() {
   test('almanac.digest at festivals.rules: FestivalRules', () {
     _holds(
       'almanac.digest',
+      path: ['festivals', 'rules'],
+      dropping: [],
+      members: 37,
+      written: FestivalRulesValue([
+        FestivalRuleItemSaitRule(SaitRule(
+          choose: SaitChoice.latest,
+          rising: SaitRising(
+            freeOf: [Graha.moon],
+            modalities: [Modality.sthira],
+            of: RisingOf.lagna,
+          ),
+          rule: 'x',
+          source: 'x',
+          windows: [
+            SaitWindowRule(
+              avoid: [SaitAvoidNakshatra(nakshatra: Nakshatra.bharani, quarters: 1)],
+              within: SaitWindowDayMuhurta(from: 1, to: 1),
+            ),
+          ],
+        )),
+        FestivalRuleItemEkadashiRule(EkadashiRule(
+          key: 'x',
+          mahadvadashi: MahadvadashiRule(
+            joining: NakshatraJoining.outlastsTwelfth,
+            kinds: [MahadvadashiKind.vyanjuli],
+            sampurna: true,
+            trisprisha: TrisprishaAt.arunodaya,
+            vyanjuli: VyanjuliPast.halfMuhurta,
+          ),
+          meta: FestivalMeta(
+            communities: ['x'],
+            fast: [
+              VrataFast(
+                end: FastEnd.night,
+                ifUnable: true,
+                kind: FastKind.ekabhakta,
+                source: 'x',
+                start: FastStart.morning,
+              ),
+            ],
+            kind: FestivalKind.religiousCultural,
+            names: [
+              FestivalNames(aliases: ['x'], lead: 'x', rank: 1, region: 'x', source: 'x'),
+            ],
+            optional: true,
+            regions: ['x'],
+            significance: SignificanceMark(source: 'x', tier: Significance.major),
+            tradition: Tradition.buddhist,
+            variant: Variant(festival: 'x', observer: FestivalObserver.smarta),
+          ),
+          parana: ParanaRule(
+            at: [WindowDayMuhurta(from: 1, to: 1)],
+            bars: [
+              <String, Object?>{'month': 'masa.VAISHAKHA', 'nakshatra': 'nakshatra.BHARANI', 'portion': <String, Object?>{'parts': 1, 'which': 1}, 'tithi': 'tithi.SHUKLA_DVITIYA'},
+            ],
+            hariVasara: true,
+          ),
+          source: 'x',
+          table: EkadashiTable(
+            pierced: EkadashiKinds(
+              both: FestivalWhich.later,
+              eleventh: FestivalWhich.later,
+              neither: FestivalWhich.later,
+              twelfth: FestivalWhich.later,
+            ),
+            pure: EkadashiKinds(
+              both: FestivalWhich.later,
+              eleventh: FestivalWhich.later,
+              neither: FestivalWhich.later,
+              twelfth: FestivalWhich.later,
+            ),
+          ),
+          vedha: EkadashiVedha.sunrise,
+        )),
+        FestivalRuleItemAnniversary(Anniversary(
+          firstYearAdhika: FirstYearAdhika.nija,
+          inSamsarpa: InSamsarpa.nija,
+          janma: JanmaOptions(nakshatraTie: true, twoMuhurtaFloor: true),
+          key: 'x',
+          kind: AnniversaryKind.ekoddishta,
+          origin: OriginLunar(
+            adhika: true,
+            at: 1.5,
+            half: TithiHalf.second,
+            month: Masa.vaishakha,
+            tithi: Tithi.shuklaDvitiya,
+          ),
+          window: WindowDayMuhurta(from: 1, to: 1),
+        )),
+        FestivalRuleItemFollowingRule(FollowingRule(
+          after: 'x',
+          days: 1,
+          key: 'x',
+          meta: FestivalMeta(
+            communities: ['x'],
+            fast: [
+              VrataFast(
+                end: FastEnd.night,
+                ifUnable: true,
+                kind: FastKind.ekabhakta,
+                source: 'x',
+                start: FastStart.morning,
+              ),
+            ],
+            kind: FestivalKind.religiousCultural,
+            names: [
+              FestivalNames(aliases: ['x'], lead: 'x', rank: 1, region: 'x', source: 'x'),
+            ],
+            optional: true,
+            regions: ['x'],
+            significance: SignificanceMark(source: 'x', tier: Significance.major),
+            tradition: Tradition.buddhist,
+            variant: Variant(festival: 'x', observer: FestivalObserver.smarta),
+          ),
+          source: 'x',
+        )),
+        FestivalRuleItemDatedRule(DatedRule(
+          civilDate: DatedRuleCivilDate(
+            calendar: Calendar.julian,
+            day: 1,
+            month: 1,
+            skipped: SkippedDay.after,
+          ),
+          civilWeekday: DatedRuleCivilWeekday(
+            calendar: Calendar.julian,
+            month: 1,
+            nth: 1,
+            weekday: Vara.somavara,
+          ),
+          easter: DatedRuleEaster(computus: Computus.julian, days: 1),
+          key: 'x',
+          meta: FestivalMeta(
+            communities: ['x'],
+            fast: [
+              VrataFast(
+                end: FastEnd.night,
+                ifUnable: true,
+                kind: FastKind.ekabhakta,
+                source: 'x',
+                start: FastStart.morning,
+              ),
+            ],
+            kind: FestivalKind.religiousCultural,
+            names: [
+              FestivalNames(aliases: ['x'], lead: 'x', rank: 1, region: 'x', source: 'x'),
+            ],
+            optional: true,
+            regions: ['x'],
+            significance: SignificanceMark(source: 'x', tier: Significance.major),
+            tradition: Tradition.buddhist,
+            variant: Variant(festival: 'x', observer: FestivalObserver.smarta),
+          ),
+          nakshatraInMonth: DatedRuleNakshatraInMonth(
+            calendar: Calendar.julian,
+            days: 1,
+            month: 1,
+            nakshatra: Nakshatra.bharani,
+            twice: FestivalWhich.later,
+          ),
+          source: 'x',
+          sunEnters: DatedRuleSunEnters(
+            days: 1,
+            nakshatra: Nakshatra.bharani,
+            reckoning: DayReckoning.sunrise,
+          ),
+          tithiInMonth: DatedRuleTithiInMonth(
+            at: WindowDayMuhurta(from: 1, to: 1),
+            calendar: Calendar.julian,
+            days: 1,
+            month: 1,
+            tithi: Tithi.shuklaDvitiya,
+            twice: FestivalWhich.later,
+          ),
+        )),
+        FestivalRuleItemFestivalRule(FestivalRule(
+          at: WindowDayMuhurta(from: 1, to: 1),
+          barred: BarredFrom(
+            calendar: Calendar.julian,
+            day: 1,
+            instead: Tithi.shuklaDvitiya,
+            month: 1,
+          ),
+          convention: LunarMonth.purnimanta,
+          dayOfPaksha: 1,
+          decide: [
+            Guard(
+              choose: FestivalChoice.later,
+              when: [
+                PredicateJoined(
+                  at: WindowDayMuhurta(from: 1, to: 1),
+                  day: FestivalWhich.later,
+                  nakshatra: Nakshatra.bharani,
+                  portion: Portion(parts: 1, which: 1),
+                ),
+              ],
+            ),
+          ],
+          ekadashi: EkadashiDecision(
+            table: EkadashiTable(
+              pierced: EkadashiKinds(
+                both: FestivalWhich.later,
+                eleventh: FestivalWhich.later,
+                neither: FestivalWhich.later,
+                twelfth: FestivalWhich.later,
+              ),
+              pure: EkadashiKinds(
+                both: FestivalWhich.later,
+                eleventh: FestivalWhich.later,
+                neither: FestivalWhich.later,
+                twelfth: FestivalWhich.later,
+              ),
+            ),
+            vedha: EkadashiVedha.sunrise,
+          ),
+          inAdhika: InAdhikaValue(true),
+          inMonth: InMonth(calendar: Calendar.julian, month: 1, twice: FestivalWhich.later),
+          key: 'x',
+          meta: FestivalMeta(
+            communities: ['x'],
+            fast: [
+              VrataFast(
+                end: FastEnd.night,
+                ifUnable: true,
+                kind: FastKind.ekabhakta,
+                source: 'x',
+                start: FastStart.morning,
+              ),
+            ],
+            kind: FestivalKind.religiousCultural,
+            names: [
+              FestivalNames(aliases: ['x'], lead: 'x', rank: 1, region: 'x', source: 'x'),
+            ],
+            optional: true,
+            regions: ['x'],
+            significance: SignificanceMark(source: 'x', tier: Significance.major),
+            tradition: Tradition.buddhist,
+            variant: Variant(festival: 'x', observer: FestivalObserver.smarta),
+          ),
+          month: Masa.vaishakha,
+          nakshatra: Nakshatra.bharani,
+          otherwise: FestivalChoice.later,
+          paksha: Paksha.krishna,
+          parana: [VrataParanaTithiEnd(nakshatra: Nakshatra.bharani, yamas: 1)],
+          source: 'x',
+          tithi: Tithi.shuklaDvitiya,
+        )),
+      ]).toJson(),
+    );
+  });
+
+  test('almanac.disagreements: DisagreementRequest', () {
+    _holds(
+      'almanac.disagreements',
+      path: [],
+      dropping: [['festivals']],
+      members: 1,
+      written: DisagreementRequest(
+        altitudeM: 1.5,
+        calendar: Calendar.julian,
+        days: true,
+        first: DayAsked(day: 1, month: 1, year: 1),
+        last: DayAsked(day: 1, month: 1, year: 1),
+        latitudeDeg: 1.5,
+        longitudeDeg: 1.5,
+        utcOffsetSeconds: 1,
+        zone: <String, Object?>{'kind': 'IANA', 'zone': 'x'},
+      ).toJson(),
+    );
+  });
+
+  test('almanac.disagreements at festivals.groups[0]: FestivalGroup', () {
+    _holds(
+      'almanac.disagreements',
+      path: ['festivals', 'groups', 0],
+      dropping: [],
+      members: 0,
+      written: FestivalGroup(key: 'x', main: 'x', members: ['x'], source: 'x').toJson(),
+    );
+  });
+
+  test('almanac.disagreements at festivals.meta.x: MetaPatch', () {
+    _holds(
+      'almanac.disagreements',
+      path: ['festivals', 'meta', 'x'],
+      dropping: [],
+      members: 3,
+      written: MetaPatch(
+        communities: ['x'],
+        fast: [
+          VrataFast(
+            end: FastEnd.night,
+            ifUnable: true,
+            kind: FastKind.ekabhakta,
+            source: 'x',
+            start: FastStart.morning,
+          ),
+        ],
+        kind: FestivalKind.religiousCultural,
+        names: [
+          FestivalNames(aliases: ['x'], lead: 'x', rank: 1, region: 'x', source: 'x'),
+        ],
+        optional: true,
+        regions: ['x'],
+        significance: Significance.major,
+        tradition: Tradition.buddhist,
+      ).toJson(),
+    );
+  });
+
+  test('almanac.disagreements at festivals.only: MetaFilter', () {
+    _holds(
+      'almanac.disagreements',
+      path: ['festivals', 'only'],
+      dropping: [],
+      members: 2,
+      written: MetaFilter(
+        communities: ['x'],
+        keys: ['x'],
+        kinds: [FestivalKind.religiousCultural],
+        minSignificance: Significance.major,
+        regions: ['x'],
+        traditions: [Tradition.buddhist],
+      ).toJson(),
+    );
+  });
+
+  test('almanac.disagreements at festivals.published[0]: PublishedSet', () {
+    _holds(
+      'almanac.disagreements',
+      path: ['festivals', 'published', 0],
+      dropping: [['entries', 0, 'window']],
+      members: 5,
+      written: PublishedSet(
+        entries: [
+          PublishedEntryAdd(
+            day: CalendarDay(
+              calendar: Calendar.julian,
+              day: 1,
+              era: EraNumber(era: Era.shaka, year: 1),
+              leap: Leap.day,
+              month: 1,
+              year: 1,
+            ),
+            key: 'x',
+            meta: FestivalMeta(
+              communities: ['x'],
+              fast: [
+                VrataFast(
+                  end: FastEnd.night,
+                  ifUnable: true,
+                  kind: FastKind.ekabhakta,
+                  source: 'x',
+                  start: FastStart.morning,
+                ),
+              ],
+              kind: FestivalKind.religiousCultural,
+              names: [
+                FestivalNames(aliases: ['x'], lead: 'x', rank: 1, region: 'x', source: 'x'),
+              ],
+              optional: true,
+              regions: ['x'],
+              significance: SignificanceMark(source: 'x', tier: Significance.major),
+              tradition: Tradition.buddhist,
+              variant: Variant(festival: 'x', observer: FestivalObserver.smarta),
+            ),
+            names: {'x': 'x'},
+            source: 'x',
+            subjectTo: SubjectTo.moonSighting,
+          ),
+        ],
+        format: 'x',
+        id: 'x',
+        publisher: 'x',
+        version: 1,
+      ).toJson(),
+    );
+  });
+
+  test('almanac.disagreements at festivals.rules: FestivalRules', () {
+    _holds(
+      'almanac.disagreements',
       path: ['festivals', 'rules'],
       dropping: [],
       members: 37,

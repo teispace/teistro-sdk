@@ -21,6 +21,7 @@ public final class Requests {
             Map.entry("almanac.days", AlmanacDaysRequest::of),
             Map.entry("almanac.deathTime", DeathTimeQuery::of),
             Map.entry("almanac.digest", DigestRequest::of),
+            Map.entry("almanac.disagreements", DisagreementRequest::of),
             Map.entry("almanac.elect", ElectRequest::of),
             Map.entry("almanac.festivalPack", PackRequest::of),
             Map.entry("almanac.festival_calendar", FestivalCalendarRequest::of),
@@ -112,6 +113,9 @@ public final class Requests {
 
     /** {@code almanac.digest}, whose request is {@link DigestRequest}. */
     public static final RecordOf<DigestRequest> ALMANAC_DIGEST = new RecordOf<>("almanac.digest");
+
+    /** {@code almanac.disagreements}, whose request is {@link DisagreementRequest}. */
+    public static final RecordOf<DisagreementRequest> ALMANAC_DISAGREEMENTS = new RecordOf<>("almanac.disagreements");
 
     /** {@code almanac.elect}, whose request is {@link ElectRequest}. */
     public static final RecordOf<ElectRequest> ALMANAC_ELECT = new RecordOf<>("almanac.elect");

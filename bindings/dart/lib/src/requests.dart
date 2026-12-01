@@ -581,6 +581,63 @@ final class DigestRequest extends _Request {
 }
 
 /// The request as a binding writes it.
+final class DisagreementRequest extends _Request {
+  const DisagreementRequest({
+    this.altitudeM = 0.0,
+    this.calendar,
+    this.days = true,
+    this.festivals,
+    required this.first,
+    this.last,
+    required this.latitudeDeg,
+    required this.longitudeDeg,
+    this.utcOffsetSeconds,
+    this.zone,
+  });
+
+  final double altitudeM;
+
+  final Calendar? calendar;
+
+  /// Whether the days are compared; true when left out.
+  final bool days;
+
+  /// The festivals to compare, as a festival request; none when left out.
+  final FestivalRequest? festivals;
+
+  final DayAsked first;
+
+  final DayAsked? last;
+
+  final double latitudeDeg;
+
+  final double longitudeDeg;
+
+  /// The offset from UTC the civil days run at, in seconds, east positive; or `zone`, not both.
+  final int? utcOffsetSeconds;
+
+  /// The zone each instant is read on, at its offset then; or `utcOffsetSeconds`, not both.
+  final Object? zone;
+
+  @override
+  Map<String, Object?> get _wire => <String, Object?>{
+    'altitudeM': altitudeM,
+    if (calendar case final calendarValue?) 'calendar': calendarValue.key,
+    'days': days,
+    if (festivals case final festivalsValue?) 'festivals': festivalsValue._wire,
+    'first': first._wire,
+    if (last case final lastValue?) 'last': lastValue._wire,
+    'latitudeDeg': latitudeDeg,
+    'longitudeDeg': longitudeDeg,
+    if (utcOffsetSeconds case final utcOffsetSecondsValue?) 'utcOffsetSeconds': utcOffsetSecondsValue,
+    if (zone case final zoneValue?) 'zone': zoneValue,
+  };
+
+  @override
+  List<Object?> get _fields => [altitudeM, calendar, days, festivals, first, last, latitudeDeg, longitudeDeg, utcOffsetSeconds, zone];
+}
+
+/// The request as a binding writes it.
 final class ElectRequest extends _Request {
   const ElectRequest({
     this.altitudeM = 0.0,
@@ -16765,6 +16822,9 @@ abstract final class Records {
   /// `almanac.digest`, whose request is [DigestRequest].
   static const almanacDigest = RecordOf<DigestRequest>._('almanac.digest');
 
+  /// `almanac.disagreements`, whose request is [DisagreementRequest].
+  static const almanacDisagreements = RecordOf<DisagreementRequest>._('almanac.disagreements');
+
   /// `almanac.elect`, whose request is [ElectRequest].
   static const almanacElect = RecordOf<ElectRequest>._('almanac.elect');
 
@@ -16952,6 +17012,7 @@ abstract final class Records {
     almanacDays,
     almanacDeathTime,
     almanacDigest,
+    almanacDisagreements,
     almanacElect,
     almanacFestivalPack,
     almanacFestivalCalendar,
