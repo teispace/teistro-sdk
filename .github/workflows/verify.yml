@@ -72,6 +72,10 @@ jobs:
             platform: win32-x64
           - os: windows-11-arm
             platform: win32-arm64
+    # Every check after the first runs when one before it failed
+    # (`!cancelled()`), as the fast check's do, so one run names every
+    # failure: a job that stopped at its first hid the next behind it, and
+    # rc.12 took five dispatches to see them all (2026-12-01).
     steps:
       # The linux-x64 row builds every binding, the wasm package and the
       # coverage build in one target directory, and on 2026-10-31 ran the
@@ -122,19 +126,24 @@ jobs:
       - name: One version across the workspace and both packages
         run: cargo xtask check-versions
       - name: The C binding against the generated header
+        if: ${{ !cancelled() }}
         run: cargo xtask check-c
       - name: The Node binding, its decoders and a strict consumer
+        if: ${{ !cancelled() }}
         run: cargo xtask check-node
       - name: The Dart binding against the real library
+        if: ${{ !cancelled() }}
         run: cargo xtask check-dart
       - name: The Python binding, its sizes and a strict type check
+        if: ${{ !cancelled() }}
         run: cargo xtask check-python
       - name: The Java binding at its floor's release, against the real library
+        if: ${{ !cancelled() }}
         run: cargo xtask check-java
       # The floor itself: the binding is compiled for 22, so one row runs it
       # on a JDK 22 too (`03-design/java-binding.md` §11); FFM's API has not
       # changed since 22, and this is what would show it if it did.
-      - if: matrix.platform == 'linux-x64'
+      - if: ${{ !cancelled() && matrix.platform == 'linux-x64' }}
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -146,13 +155,15 @@ jobs:
           path: target/binding-coverage
           if-no-files-found: ignore
       - name: The Java binding on the JDK 22 floor
-        if: matrix.platform == 'linux-x64'
+        if: ${{ !cancelled() && matrix.platform == 'linux-x64' }}
         env:
           TEISTRO_BINDING_COVERAGE: ""
         run: cargo xtask check-java
       - name: The bindings against each other, value by value (and the wasm package, where built)
+        if: ${{ !cancelled() }}
         run: cargo xtask check-parity
       - name: The packages installed into throwaway projects and run
+        if: ${{ !cancelled() }}
         run: cargo xtask check-package
       # What the row built and measured, for `SIZES.md` (the `sizes` job),
       # kept when a later step fails, as the wasm row's is: a test failing
@@ -164,12 +175,12 @@ jobs:
           path: target/sizes/
           if-no-files-found: error
       - name: Each binding's layer at or over its coverage floors
-        if: matrix.platform == 'linux-x64'
+        if: ${{ !cancelled() && matrix.platform == 'linux-x64' }}
         run: cargo xtask check-coverage --bindings target/binding-coverage
       - name: The documentation site builds and renders every generated page
         # One machine is enough: the site is the same everywhere, and the
         # matrix is here for the libraries.
-        if: matrix.platform == 'linux-x64'
+        if: ${{ !cancelled() && matrix.platform == 'linux-x64' }}
         run: cargo xtask check-site
 
   # The musl rows, in Alpine on the Linux runner of each architecture
@@ -355,6 +366,7 @@ jobs:
       - name: An app built on it, and its framework read back
         run: cargo xtask check-flutter ios
       - name: The four facts inside the app, on a simulator
+        if: ${{ !cancelled() }}
         run: cargo xtask check-flutter ios-simulator
 
   # Every artefact the run built, held to `docs/05-testing/sizes.json`
@@ -589,6 +601,7 @@ jobs:
         run: cargo +nightly-2026-10-21 xtask check-coverage --from coverage.json
       # The same pinned nightly counts the items that can carry an example.
       - name: Every item of the held crates carries an example
+        if: ${{ !cancelled() }}
         run: cargo +nightly-2026-10-21 xtask check-doc-examples
 
   # The same crates' unit and integration tests built with
@@ -832,6 +845,7 @@ jobs:
           cargo hack check --workspace --exclude teistro-ephemeris-builtin
           --each-feature --no-dev-deps --exclude-features builtin-ephemeris
       - name: Each tier of the built-in ephemeris alone
+        if: ${{ !cancelled() }}
         run: >
           cargo hack check -p teistro-ephemeris-builtin --each-feature
           --exclude-no-default-features --exclude-features ingest --no-dev-deps
@@ -843,6 +857,7 @@ jobs:
       # A test build has its dev-dependencies, which may turn a feature
       # back on: that the crate does not need it is the step above's.
       - name: Every crate's tests under each feature alone, and none
+        if: ${{ !cancelled() }}
         run: >
           cargo hack test --workspace --each-feature
           --exclude teistro --exclude teistro-ffi --exclude teistro-wasm
