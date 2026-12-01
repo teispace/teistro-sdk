@@ -5719,6 +5719,38 @@ impl Context {
         take_blob(&env, &mut out_blob)
     }
 
+    /// Positions in any frame as JSON (SR-111 step 4,
+    /// `03-design/frame-knobs.md` §4): the record twin of `ts_positions`
+    /// for a caller that speaks JSON, answered with `{value, provenance}` as
+    /// canonical JSON, `value` the completed columns and the steps applied.
+    ///
+    /// `request_json` is `{"instants", "scale", "bodies", "frame",
+    /// "latitudeDeg", "longitudeDeg", "altitudeM", "speeds"}`: Julian days on
+    /// `scale` (`UT1` when left out, or `TT`), body keys each named once, the
+    /// frame's `centre`, `equinox`, `coordinates`, `zodiac` and `corrections`
+    /// (each the profile's when left out, the zodiac tropical), the place a
+    /// topocentric centre reads, and whether speeds are wanted (yes when left
+    /// out). A record it cannot read is `INVALID_ARG`, named under
+    /// `positions`; a context without an ephemeris is `CAPABILITY`.
+    #[napi]
+    pub fn frame_positions(&self, env: Env, request_json: String) -> Result<String> {
+        let request_json =
+            std::ffi::CString::new(request_json).map_err(|e| Error::from_reason(e.to_string()))?;
+        let mut out_json = ffi::string::TsString::empty();
+        self.enter(env);
+        // SAFETY: the handle is live and every pointer is valid for the call.
+        let status = unsafe {
+            ffi::positions::ts_frame_positions(
+                self.handle,
+                request_json.as_ptr(),
+                &raw mut out_json,
+            )
+        };
+        self.leave()?;
+        self.check(&env, status)?;
+        Ok(take_string(&mut out_json))
+    }
+
     /// Founds the almanac of every day in a range at one place and answers
     /// with its blob: the four moving limbs, the periods, the lunar month,
     /// what the Moon and the Sun did, and what each day is said to be.

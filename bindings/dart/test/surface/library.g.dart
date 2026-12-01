@@ -661,6 +661,16 @@ final List<Surface> requests = [
     Param('instant', Scalar('double')),
     Param('places', ListOf(Named('RelocationPlace'), (items) => List<RelocationPlace>.from(items))),
   ], fields: (v) => [v.houseSystem, v.instant, v.places]),
+  Built<PositionsRequest>('PositionsRequest', PositionsRequest.new, [
+    Param('altitudeM', Scalar('double')),
+    Param('bodies', ListOf(Named('Body'), (items) => List<Body>.from(items))),
+    Param('frame', Named('FrameAsked')),
+    Param('instants', ListOf(Scalar('double'), (items) => List<double>.from(items))),
+    Param('latitudeDeg', Scalar('double')),
+    Param('longitudeDeg', Scalar('double')),
+    Param('scale', Named('TimeScale')),
+    Param('speeds', Scalar('bool')),
+  ], fields: (v) => [v.altitudeM, v.bodies, v.frame, v.instants, v.latitudeDeg, v.longitudeDeg, v.scale, v.speeds]),
   Built<PlaceListing>('PlaceListing', PlaceListing.new, [
     Param('depth', Scalar('int')),
     Param('kinds', ListOf(Named('PlaceKind'), (items) => List<PlaceKind>.from(items))),
@@ -1130,6 +1140,13 @@ final List<Surface> requests = [
     Param('latitudeDeg', Scalar('double')),
     Param('longitudeDeg', Scalar('double')),
   ], fields: (v) => [v.altitudeM, v.latitudeDeg, v.longitudeDeg]),
+  Built<FrameAsked>('FrameAsked', FrameAsked.new, [
+    Param('centre', Named('Centre')),
+    Param('coordinates', Named('Coordinates')),
+    Param('corrections', Named('Corrections')),
+    Param('equinox', Named('Equinox')),
+    Param('zodiac', Named('Zodiac')),
+  ], fields: (v) => [v.centre, v.coordinates, v.corrections, v.equinox, v.zodiac]),
   KeySet<PlaceKind>('PlaceKind', PlaceKind.values, (m) => m.key),
   Built<SearchFocus>('SearchFocus', SearchFocus.new, [
     Param('latitudeDeg', Scalar('double')),
@@ -1653,6 +1670,17 @@ final List<Surface> requests = [
     Param('hour', Scalar('int')),
     Param('minute', Scalar('int')),
   ], parent: 'Snapshot', fields: (v) => [v.hour, v.minute]),
+  Built<Corrections>('Corrections', Corrections.new, [
+    Param('aberration', Scalar('bool')),
+    Param('deflection', Scalar('bool')),
+    Param('lightTime', Scalar('bool')),
+    Param('nutation', Scalar('bool')),
+  ], fields: (v) => [v.aberration, v.deflection, v.lightTime, v.nutation]),
+  Sealed('Zodiac'),
+  Built<ZodiacTropical>('ZodiacTropical', ZodiacTropical.new, const [], parent: 'Zodiac', fields: (_) => const []),
+  Built<ZodiacSidereal>('ZodiacSidereal', ZodiacSidereal.new, [
+    Param('ayanamsha', Named('Ayanamsha')),
+  ], parent: 'Zodiac', fields: (v) => [v.ayanamsha]),
   Built<EraNumber>('EraNumber', EraNumber.new, [
     Param('era', Named('Era')),
     Param('year', Scalar('int')),

@@ -1242,6 +1242,44 @@ export interface RelocationRequest {
 }
 
 /**
+ * The request as a binding writes it.
+ */
+export interface PositionsRequest {
+  /**
+   * The observer's height above sea level in metres, 0 when left out.
+   */
+  readonly altitudeM?: number | null;
+  /**
+   * The bodies, each once: `SUN`, `MOON`, `MERCURY` to `PLUTO`, `MEAN_NODE`, `TRUE_NODE`, `MEAN_APOGEE`, `OSCULATING_APOGEE`.
+   */
+  readonly bodies: readonly catalogue.Body[];
+  /**
+   * The frame's parts, each the profile's when left out.
+   */
+  readonly frame?: FrameAsked;
+  /**
+   * The instants, Julian days on `scale`: one to 4096.
+   */
+  readonly instants: readonly number[];
+  /**
+   * The observer's latitude, degrees north positive; with the longitude, for a topocentric centre.
+   */
+  readonly latitudeDeg?: number | null;
+  /**
+   * The observer's longitude, degrees east positive.
+   */
+  readonly longitudeDeg?: number | null;
+  /**
+   * `UT1` (when left out) or `TT`.
+   */
+  readonly scale?: catalogue.TimeScale;
+  /**
+   * Whether speeds are wanted, yes when left out.
+   */
+  readonly speeds?: boolean;
+}
+
+/**
  * The places of a unit: what `geo.list` reads.
  */
 export interface PlaceListing {
@@ -3328,6 +3366,32 @@ export interface RelocationPlace {
    * Longitude, degrees, east positive.
    */
   readonly longitudeDeg: number;
+}
+
+/**
+ * The parts of a frame a request may name, each the profile's when left out.
+ */
+export interface FrameAsked {
+  /**
+   * Where the bodies are seen from: `GEOCENTRIC`, `TOPOCENTRIC` (with the place), `HELIOCENTRIC` or `BARYCENTRIC`.
+   */
+  readonly centre?: catalogue.Centre | null;
+  /**
+   * `ECLIPTIC` longitude and latitude, or `EQUATORIAL` right ascension and declination.
+   */
+  readonly coordinates?: catalogue.Coordinates | null;
+  /**
+   * Which of `light_time`, `aberration`, `deflection` and `nutation` apply, each a boolean. When left out, the profile's, less nutation under `J2000` and geometric from the Sun or the barycentre.
+   */
+  readonly corrections?: Corrections | null;
+  /**
+   * The equinox: `OF_DATE` or `J2000`.
+   */
+  readonly equinox?: catalogue.Equinox | null;
+  /**
+   * `{"kind": "TROPICAL"}`, or `{"kind": "SIDEREAL", "ayanamsha": …}` by a catalogued ayanamsha. Tropical when left out, whatever the profile's chart zodiac: the frame is the astronomy's, and a sign is a chart's reading of it.
+   */
+  readonly zodiac?: Zodiac | null;
 }
 
 /**
@@ -5764,6 +5828,51 @@ export interface SnapshotClock {
    * The minute, 0 to 59.
    */
   readonly minute: number;
+}
+
+/**
+ * Which corrections a position includes.
+ */
+export interface Corrections {
+  /**
+   * Annual aberration applied.
+   */
+  readonly aberration: boolean;
+  /**
+   * Gravitational deflection applied.
+   */
+  readonly deflection: boolean;
+  /**
+   * Light-time correction applied.
+   */
+  readonly light_time: boolean;
+  /**
+   * Nutation applied (the true equinox rather than the mean).
+   */
+  readonly nutation: boolean;
+}
+
+/**
+ * Which zodiac longitudes are measured in.
+ */
+export type Zodiac = ZodiacTropical | ZodiacSidereal;
+
+/**
+ * From the equinox.
+ */
+export interface ZodiacTropical {
+  readonly kind: 'TROPICAL';
+}
+
+/**
+ * From the equinox less a catalogued ayanamsha (the mean value, without the nutation in longitude).
+ */
+export interface ZodiacSidereal {
+  readonly kind: 'SIDEREAL';
+  /**
+   * The ayanamsha.
+   */
+  readonly ayanamsha: Member<catalogue.Ayanamsha>;
 }
 
 /**
@@ -11306,6 +11415,7 @@ export interface RecordRequests {
   readonly 'chart.mundane': MundaneRequest;
   readonly 'chart.rashifal': BatchAsked;
   readonly 'chart.relocated': RelocationRequest;
+  readonly 'frame.positions': PositionsRequest;
   readonly 'geo.list': PlaceListing;
   readonly 'geo.names': PlaceNamesRequest;
   readonly 'geo.place': PlaceLookup;

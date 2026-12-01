@@ -4578,6 +4578,11 @@ class MessagesSdkSettingsValue:
         return MessagesSdkSettingsValueCheshta(self._r)
 
     @property
+    def coordinates(self) -> MessagesSdkSettingsValueCoordinates:
+        """The messages under `coordinates`."""
+        return MessagesSdkSettingsValueCoordinates(self._r)
+
+    @property
     def crescent_criterion(self) -> MessagesSdkSettingsValueCrescentCriterion:
         """The messages under `crescentCriterion`."""
         return MessagesSdkSettingsValueCrescentCriterion(self._r)
@@ -4666,6 +4671,11 @@ class MessagesSdkSettingsValue:
     def ekadhipatya(self) -> MessagesSdkSettingsValueEkadhipatya:
         """The messages under `ekadhipatya`."""
         return MessagesSdkSettingsValueEkadhipatya(self._r)
+
+    @property
+    def equinox(self) -> MessagesSdkSettingsValueEquinox:
+        """The messages under `equinox`."""
+        return MessagesSdkSettingsValueEquinox(self._r)
 
     @property
     def festival_observer(self) -> MessagesSdkSettingsValueFestivalObserver:
@@ -4841,6 +4851,11 @@ class MessagesSdkSettingsValue:
     def panchaka_start(self) -> MessagesSdkSettingsValuePanchakaStart:
         """The messages under `panchakaStart`."""
         return MessagesSdkSettingsValuePanchakaStart(self._r)
+
+    @property
+    def planets(self) -> MessagesSdkSettingsValuePlanets:
+        """The messages under `planets`."""
+        return MessagesSdkSettingsValuePlanets(self._r)
 
     @property
     def polar_day_policy(self) -> MessagesSdkSettingsValuePolarDayPolicy:
@@ -5803,6 +5818,18 @@ class MessagesSdkSettingsValuePositions:
         """`sdk.settings.value.positions.APPARENT`"""
         return self._r.render("sdk.settings.value.positions.APPARENT")
 
+    def astrometric(self) -> str:
+        """`sdk.settings.value.positions.ASTROMETRIC`"""
+        return self._r.render("sdk.settings.value.positions.ASTROMETRIC")
+
+    def no_aberration(self) -> str:
+        """`sdk.settings.value.positions.NO_ABERRATION`"""
+        return self._r.render("sdk.settings.value.positions.NO_ABERRATION")
+
+    def no_deflection(self) -> str:
+        """`sdk.settings.value.positions.NO_DEFLECTION`"""
+        return self._r.render("sdk.settings.value.positions.NO_DEFLECTION")
+
     def true(self) -> str:
         """`sdk.settings.value.positions.TRUE`"""
         return self._r.render("sdk.settings.value.positions.TRUE")
@@ -5850,6 +5877,22 @@ class MessagesSdkSettingsValuePolarDayPolicy:
     def undefined(self) -> str:
         """`sdk.settings.value.polarDayPolicy.UNDEFINED`"""
         return self._r.render("sdk.settings.value.polarDayPolicy.UNDEFINED")
+
+
+class MessagesSdkSettingsValuePlanets:
+    """The messages under `MessagesSdkSettingsValuePlanets`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def mean(self) -> str:
+        """`sdk.settings.value.planets.MEAN`"""
+        return self._r.render("sdk.settings.value.planets.MEAN")
+
+    def true(self) -> str:
+        """`sdk.settings.value.planets.TRUE`"""
+        return self._r.render("sdk.settings.value.planets.TRUE")
 
 
 class MessagesSdkSettingsValuePanchakaStart:
@@ -6468,6 +6511,26 @@ class MessagesSdkSettingsValueFestivalObserver:
         return self._r.render("sdk.settings.value.festivalObserver.VAISHNAVA")
 
 
+class MessagesSdkSettingsValueEquinox:
+    """The messages under `MessagesSdkSettingsValueEquinox`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def j2000(self) -> str:
+        """`sdk.settings.value.equinox.J2000`"""
+        return self._r.render("sdk.settings.value.equinox.J2000")
+
+    def mean_of_date(self) -> str:
+        """`sdk.settings.value.equinox.MEAN_OF_DATE`"""
+        return self._r.render("sdk.settings.value.equinox.MEAN_OF_DATE")
+
+    def true_of_date(self) -> str:
+        """`sdk.settings.value.equinox.TRUE_OF_DATE`"""
+        return self._r.render("sdk.settings.value.equinox.TRUE_OF_DATE")
+
+
 class MessagesSdkSettingsValueEkadhipatya:
     """The messages under `MessagesSdkSettingsValueEkadhipatya`, each rendered by its own key."""
 
@@ -6796,6 +6859,22 @@ class MessagesSdkSettingsValueCrescentCriterion:
         return self._r.render("sdk.settings.value.crescentCriterion.YALLOP_1997")
 
 
+class MessagesSdkSettingsValueCoordinates:
+    """The messages under `MessagesSdkSettingsValueCoordinates`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def ecliptic(self) -> str:
+        """`sdk.settings.value.coordinates.ECLIPTIC`"""
+        return self._r.render("sdk.settings.value.coordinates.ECLIPTIC")
+
+    def equatorial(self) -> str:
+        """`sdk.settings.value.coordinates.EQUATORIAL`"""
+        return self._r.render("sdk.settings.value.coordinates.EQUATORIAL")
+
+
 class MessagesSdkSettingsValueCheshta:
     """The messages under `MessagesSdkSettingsValueCheshta`, each rendered by its own key."""
 
@@ -6839,9 +6918,17 @@ class MessagesSdkSettingsValueCentre:
         self._r = renderer
 
 
+    def barycentric(self) -> str:
+        """`sdk.settings.value.centre.BARYCENTRIC`"""
+        return self._r.render("sdk.settings.value.centre.BARYCENTRIC")
+
     def geocentric(self) -> str:
         """`sdk.settings.value.centre.GEOCENTRIC`"""
         return self._r.render("sdk.settings.value.centre.GEOCENTRIC")
+
+    def heliocentric(self) -> str:
+        """`sdk.settings.value.centre.HELIOCENTRIC`"""
+        return self._r.render("sdk.settings.value.centre.HELIOCENTRIC")
 
     def topocentric(self) -> str:
         """`sdk.settings.value.centre.TOPOCENTRIC`"""
@@ -7762,6 +7849,14 @@ class MessagesSdkSettingsLabelFrame:
         """`sdk.settings.label.frame.centre`"""
         return self._r.render("sdk.settings.label.frame.centre")
 
+    def coordinates(self) -> str:
+        """`sdk.settings.label.frame.coordinates`"""
+        return self._r.render("sdk.settings.label.frame.coordinates")
+
+    def equinox(self) -> str:
+        """`sdk.settings.label.frame.equinox`"""
+        return self._r.render("sdk.settings.label.frame.equinox")
+
     def frame_bias(self) -> str:
         """`sdk.settings.label.frame.frameBias`"""
         return self._r.render("sdk.settings.label.frame.frameBias")
@@ -7777,6 +7872,10 @@ class MessagesSdkSettingsLabelFrame:
     def nutation(self) -> str:
         """`sdk.settings.label.frame.nutation`"""
         return self._r.render("sdk.settings.label.frame.nutation")
+
+    def planets(self) -> str:
+        """`sdk.settings.label.frame.planets`"""
+        return self._r.render("sdk.settings.label.frame.planets")
 
     def positions(self) -> str:
         """`sdk.settings.label.frame.positions`"""
@@ -8524,6 +8623,14 @@ class MessagesSdkSettingsEffectFrame:
         """`sdk.settings.effect.frame.centre`"""
         return self._r.render("sdk.settings.effect.frame.centre")
 
+    def coordinates(self) -> str:
+        """`sdk.settings.effect.frame.coordinates`"""
+        return self._r.render("sdk.settings.effect.frame.coordinates")
+
+    def equinox(self) -> str:
+        """`sdk.settings.effect.frame.equinox`"""
+        return self._r.render("sdk.settings.effect.frame.equinox")
+
     def frame_bias(self) -> str:
         """`sdk.settings.effect.frame.frameBias`"""
         return self._r.render("sdk.settings.effect.frame.frameBias")
@@ -8539,6 +8646,10 @@ class MessagesSdkSettingsEffectFrame:
     def nutation(self) -> str:
         """`sdk.settings.effect.frame.nutation`"""
         return self._r.render("sdk.settings.effect.frame.nutation")
+
+    def planets(self) -> str:
+        """`sdk.settings.effect.frame.planets`"""
+        return self._r.render("sdk.settings.effect.frame.planets")
 
     def positions(self) -> str:
         """`sdk.settings.effect.frame.positions`"""

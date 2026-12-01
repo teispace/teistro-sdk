@@ -25,7 +25,7 @@ fn renders<M: TypedMessage>(intl: &Intl, message: &M, clean: bool) {
 
 #[test]
 #[rustfmt::skip]
-#[expect(clippy::too_many_lines, reason = "one line a message, 985 messages")]
+#[expect(clippy::too_many_lines, reason = "one line a message, 1003 messages")]
 fn every_typed_message_renders_from_the_sdk_sources() {
     let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
         .expect("plural rules for every locale");
@@ -687,10 +687,13 @@ fn every_typed_message_renders_from_the_sdk_sources() {
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::frame::Ayanamsha, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::frame::AyanamshaBasis, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::frame::Centre, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::effect::frame::Coordinates, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::effect::frame::Equinox, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::frame::FrameBias, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::frame::NakshatraScheme, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::frame::Node, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::frame::Nutation, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::effect::frame::Planets, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::frame::Positions, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::frame::Precession, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::frame::Siddhanta, true);
@@ -817,10 +820,13 @@ fn every_typed_message_renders_from_the_sdk_sources() {
     renders(&intl, &teistro_intl::messages::sdk::settings::label::frame::Ayanamsha, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::frame::AyanamshaBasis, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::frame::Centre, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::label::frame::Coordinates, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::label::frame::Equinox, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::frame::FrameBias, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::frame::NakshatraScheme, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::frame::Node, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::frame::Nutation, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::label::frame::Planets, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::frame::Positions, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::frame::Precession, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::frame::Siddhanta, true);
@@ -950,13 +956,17 @@ fn every_typed_message_renders_from_the_sdk_sources() {
     renders(&intl, &teistro_intl::messages::sdk::settings::value::birth_period::Elapsed, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::brahma_rule::TranslatorsNote, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::brahma_rule::Verses, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::centre::Barycentric, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::centre::Geocentric, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::centre::Heliocentric, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::centre::Topocentric, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::chara_karakas::Eight, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::chara_karakas::EightOnATie, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::chara_karakas::Seven, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::cheshta::RecordingEngine, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::cheshta::Sripati, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::coordinates::Ecliptic, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::coordinates::Equatorial, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::crescent_criterion::Odeh2006, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::crescent_criterion::Yallop1997, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::crescent_zone::A, true);
@@ -1003,6 +1013,9 @@ fn every_typed_message_renders_from_the_sdk_sources() {
     renders(&intl, &teistro_intl::messages::sdk::settings::value::eight_karaka_order::PitrikarakaLast, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::ekadhipatya::Bphs, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::ekadhipatya::EmptyToZero, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::equinox::J2000, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::equinox::MeanOfDate, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::equinox::TrueOfDate, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::festival_observer::Every, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::festival_observer::Gaudiya, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::festival_observer::Smarta, true);
@@ -1087,6 +1100,8 @@ fn every_typed_message_renders_from_the_sdk_sources() {
     renders(&intl, &teistro_intl::messages::sdk::settings::value::panchaka_name::Weekday, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::panchaka_start::Aquarius, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::panchaka_start::Dhanishtha, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::planets::Mean, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::planets::True, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::polar_day_policy::CivilMidnight, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::polar_day_policy::NearestEvent, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::polar_day_policy::Undefined, true);
@@ -1095,6 +1110,9 @@ fn every_typed_message_renders_from_the_sdk_sources() {
     renders(&intl, &teistro_intl::messages::sdk::settings::value::polar_policy::FallbackPorphyry, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::polar_policy::FallbackWholeSign, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::positions::Apparent, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::positions::Astrometric, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::positions::NoAberration, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::positions::NoDeflection, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::positions::True, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::pre_dawn_night::PreviousEvening, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::pre_dawn_night::SameEvening, true);

@@ -7824,6 +7824,37 @@
     }
   },
   {
+    "record": "frame.positions",
+    "request": {
+      "altitudeM": 1.5,
+      "bodies": [
+        "MOON"
+      ],
+      "frame": {
+        "centre": "TOPOCENTRIC",
+        "coordinates": "EQUATORIAL",
+        "corrections": {
+          "aberration": true,
+          "deflection": true,
+          "light_time": true,
+          "nutation": true
+        },
+        "equinox": "J2000",
+        "zodiac": {
+          "kind": "SIDEREAL",
+          "ayanamsha": "ayanamsha.LAHIRI"
+        }
+      },
+      "instants": [
+        1.5
+      ],
+      "latitudeDeg": 1.5,
+      "longitudeDeg": 1.5,
+      "scale": "TT",
+      "speeds": true
+    }
+  },
+  {
     "record": "geo.list",
     "request": {
       "depth": 1,

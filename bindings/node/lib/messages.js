@@ -2769,10 +2769,13 @@ export function messages(r) {
             ayanamsha: () => r.render('sdk.settings.effect.frame.ayanamsha'),
             ayanamshaBasis: () => r.render('sdk.settings.effect.frame.ayanamshaBasis'),
             centre: () => r.render('sdk.settings.effect.frame.centre'),
+            coordinates: () => r.render('sdk.settings.effect.frame.coordinates'),
+            equinox: () => r.render('sdk.settings.effect.frame.equinox'),
             frameBias: () => r.render('sdk.settings.effect.frame.frameBias'),
             nakshatraScheme: () => r.render('sdk.settings.effect.frame.nakshatraScheme'),
             node: () => r.render('sdk.settings.effect.frame.node'),
             nutation: () => r.render('sdk.settings.effect.frame.nutation'),
+            planets: () => r.render('sdk.settings.effect.frame.planets'),
             positions: () => r.render('sdk.settings.effect.frame.positions'),
             precession: () => r.render('sdk.settings.effect.frame.precession'),
             siddhanta: () => r.render('sdk.settings.effect.frame.siddhanta'),
@@ -2937,10 +2940,13 @@ export function messages(r) {
             ayanamsha: () => r.render('sdk.settings.label.frame.ayanamsha'),
             ayanamshaBasis: () => r.render('sdk.settings.label.frame.ayanamshaBasis'),
             centre: () => r.render('sdk.settings.label.frame.centre'),
+            coordinates: () => r.render('sdk.settings.label.frame.coordinates'),
+            equinox: () => r.render('sdk.settings.label.frame.equinox'),
             frameBias: () => r.render('sdk.settings.label.frame.frameBias'),
             nakshatraScheme: () => r.render('sdk.settings.label.frame.nakshatraScheme'),
             node: () => r.render('sdk.settings.label.frame.node'),
             nutation: () => r.render('sdk.settings.label.frame.nutation'),
+            planets: () => r.render('sdk.settings.label.frame.planets'),
             positions: () => r.render('sdk.settings.label.frame.positions'),
             precession: () => r.render('sdk.settings.label.frame.precession'),
             siddhanta: () => r.render('sdk.settings.label.frame.siddhanta'),
@@ -3142,7 +3148,9 @@ export function messages(r) {
             verses: () => r.render('sdk.settings.value.brahmaRule.VERSES'),
           },
           centre: {
+            barycentric: () => r.render('sdk.settings.value.centre.BARYCENTRIC'),
             geocentric: () => r.render('sdk.settings.value.centre.GEOCENTRIC'),
+            heliocentric: () => r.render('sdk.settings.value.centre.HELIOCENTRIC'),
             topocentric: () => r.render('sdk.settings.value.centre.TOPOCENTRIC'),
           },
           charaKarakas: {
@@ -3153,6 +3161,10 @@ export function messages(r) {
           cheshta: {
             recordingEngine: () => r.render('sdk.settings.value.cheshta.RECORDING_ENGINE'),
             sripati: () => r.render('sdk.settings.value.cheshta.SRIPATI'),
+          },
+          coordinates: {
+            ecliptic: () => r.render('sdk.settings.value.coordinates.ECLIPTIC'),
+            equatorial: () => r.render('sdk.settings.value.coordinates.EQUATORIAL'),
           },
           crescentCriterion: {
             odeh2006: () => r.render('sdk.settings.value.crescentCriterion.ODEH_2006'),
@@ -3235,6 +3247,11 @@ export function messages(r) {
           ekadhipatya: {
             bphs: () => r.render('sdk.settings.value.ekadhipatya.BPHS'),
             emptyToZero: () => r.render('sdk.settings.value.ekadhipatya.EMPTY_TO_ZERO'),
+          },
+          equinox: {
+            j2000: () => r.render('sdk.settings.value.equinox.J2000'),
+            meanOfDate: () => r.render('sdk.settings.value.equinox.MEAN_OF_DATE'),
+            trueOfDate: () => r.render('sdk.settings.value.equinox.TRUE_OF_DATE'),
           },
           festivalObserver: {
             every: () => r.render('sdk.settings.value.festivalObserver.EVERY'),
@@ -3390,6 +3407,10 @@ export function messages(r) {
             aquarius: () => r.render('sdk.settings.value.panchakaStart.AQUARIUS'),
             dhanishtha: () => r.render('sdk.settings.value.panchakaStart.DHANISHTHA'),
           },
+          planets: {
+            mean: () => r.render('sdk.settings.value.planets.MEAN'),
+            true: () => r.render('sdk.settings.value.planets.TRUE'),
+          },
           polarDayPolicy: {
             civilMidnight: () => r.render('sdk.settings.value.polarDayPolicy.CIVIL_MIDNIGHT'),
             nearestEvent: () => r.render('sdk.settings.value.polarDayPolicy.NEAREST_EVENT'),
@@ -3403,6 +3424,9 @@ export function messages(r) {
           },
           positions: {
             apparent: () => r.render('sdk.settings.value.positions.APPARENT'),
+            astrometric: () => r.render('sdk.settings.value.positions.ASTROMETRIC'),
+            noAberration: () => r.render('sdk.settings.value.positions.NO_ABERRATION'),
+            noDeflection: () => r.render('sdk.settings.value.positions.NO_DEFLECTION'),
             true: () => r.render('sdk.settings.value.positions.TRUE'),
           },
           preDawnNight: {

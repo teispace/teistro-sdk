@@ -1187,6 +1187,33 @@ final class Calls {
     }
 
     /**
+     * `ts_frame_positions`: Positions in any frame as JSON (SR-111 step 4,
+     * `03-design/frame-knobs.md` §4): the record twin of `ts_positions`
+     * for a caller that speaks JSON, answered with `{value, provenance}` as
+     * canonical JSON, `value` the completed columns and the steps applied.
+     *
+     * `request_json` is `{"instants", "scale", "bodies", "frame",
+     * "latitudeDeg", "longitudeDeg", "altitudeM", "speeds"}`: Julian days on
+     * `scale` (`UT1` when left out, or `TT`), body keys each named once, the
+     * frame's `centre`, `equinox`, `coordinates`, `zodiac` and `corrections`
+     * (each the profile's when left out, the zodiac tropical), the place a
+     * topocentric centre reads, and whether speeds are wanted (yes when left
+     * out). A record it cannot read is `INVALID_ARG`, named under
+     * `positions`; a context without an ephemeris is `CAPABILITY`.
+     */
+    static String framePositions(Native lib, MemorySegment context, String requestJson) {
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment requestJsonRaw = Boundary.cString(arena, Objects.requireNonNull(requestJson, "requestJson"));
+            MemorySegment outJson = arena.allocate(Native.TsString.LAYOUT);
+            int status = Boundary.call(() -> (int) lib.ts_frame_positions.invokeExact(context, requestJsonRaw, outJson));
+            if (status != 0) {
+                throw refused(lib, context, status);
+            }
+            return owned(lib, outJson);
+        }
+    }
+
+    /**
      * `ts_panchanga_days`: Founds the almanac of every day in a range at one place and answers
      * with its blob: the four moving limbs, the periods, the lunar month,
      * what the Moon and the Sun did, and what each day is said to be.

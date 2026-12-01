@@ -6838,10 +6838,13 @@ final class MessagesSdkSettingsEffectFrame {
   String ayanamsha() => _r.render('sdk.settings.effect.frame.ayanamsha');
   String ayanamshaBasis() => _r.render('sdk.settings.effect.frame.ayanamshaBasis');
   String centre() => _r.render('sdk.settings.effect.frame.centre');
+  String coordinates() => _r.render('sdk.settings.effect.frame.coordinates');
+  String equinox() => _r.render('sdk.settings.effect.frame.equinox');
   String frameBias() => _r.render('sdk.settings.effect.frame.frameBias');
   String nakshatraScheme() => _r.render('sdk.settings.effect.frame.nakshatraScheme');
   String node() => _r.render('sdk.settings.effect.frame.node');
   String nutation() => _r.render('sdk.settings.effect.frame.nutation');
+  String planets() => _r.render('sdk.settings.effect.frame.planets');
   String positions() => _r.render('sdk.settings.effect.frame.positions');
   String precession() => _r.render('sdk.settings.effect.frame.precession');
   String siddhanta() => _r.render('sdk.settings.effect.frame.siddhanta');
@@ -7119,10 +7122,13 @@ final class MessagesSdkSettingsLabelFrame {
   String ayanamsha() => _r.render('sdk.settings.label.frame.ayanamsha');
   String ayanamshaBasis() => _r.render('sdk.settings.label.frame.ayanamshaBasis');
   String centre() => _r.render('sdk.settings.label.frame.centre');
+  String coordinates() => _r.render('sdk.settings.label.frame.coordinates');
+  String equinox() => _r.render('sdk.settings.label.frame.equinox');
   String frameBias() => _r.render('sdk.settings.label.frame.frameBias');
   String nakshatraScheme() => _r.render('sdk.settings.label.frame.nakshatraScheme');
   String node() => _r.render('sdk.settings.label.frame.node');
   String nutation() => _r.render('sdk.settings.label.frame.nutation');
+  String planets() => _r.render('sdk.settings.label.frame.planets');
   String positions() => _r.render('sdk.settings.label.frame.positions');
   String precession() => _r.render('sdk.settings.label.frame.precession');
   String siddhanta() => _r.render('sdk.settings.label.frame.siddhanta');
@@ -7527,7 +7533,9 @@ final class MessagesSdkSettingsValueCentre {
 
   final Renderer _r;
 
+  String barycentric() => _r.render('sdk.settings.value.centre.BARYCENTRIC');
   String geocentric() => _r.render('sdk.settings.value.centre.GEOCENTRIC');
+  String heliocentric() => _r.render('sdk.settings.value.centre.HELIOCENTRIC');
   String topocentric() => _r.render('sdk.settings.value.centre.TOPOCENTRIC');
 }
 
@@ -7548,6 +7556,15 @@ final class MessagesSdkSettingsValueCheshta {
 
   String recordingEngine() => _r.render('sdk.settings.value.cheshta.RECORDING_ENGINE');
   String sripati() => _r.render('sdk.settings.value.cheshta.SRIPATI');
+}
+
+final class MessagesSdkSettingsValueCoordinates {
+  const MessagesSdkSettingsValueCoordinates(this._r);
+
+  final Renderer _r;
+
+  String ecliptic() => _r.render('sdk.settings.value.coordinates.ECLIPTIC');
+  String equatorial() => _r.render('sdk.settings.value.coordinates.EQUATORIAL');
 }
 
 final class MessagesSdkSettingsValueCrescentCriterion {
@@ -7720,6 +7737,16 @@ final class MessagesSdkSettingsValueEkadhipatya {
 
   String bphs() => _r.render('sdk.settings.value.ekadhipatya.BPHS');
   String emptyToZero() => _r.render('sdk.settings.value.ekadhipatya.EMPTY_TO_ZERO');
+}
+
+final class MessagesSdkSettingsValueEquinox {
+  const MessagesSdkSettingsValueEquinox(this._r);
+
+  final Renderer _r;
+
+  String j2000() => _r.render('sdk.settings.value.equinox.J2000');
+  String meanOfDate() => _r.render('sdk.settings.value.equinox.MEAN_OF_DATE');
+  String trueOfDate() => _r.render('sdk.settings.value.equinox.TRUE_OF_DATE');
 }
 
 final class MessagesSdkSettingsValueFestivalObserver {
@@ -8051,6 +8078,15 @@ final class MessagesSdkSettingsValuePanchakaStart {
   String dhanishtha() => _r.render('sdk.settings.value.panchakaStart.DHANISHTHA');
 }
 
+final class MessagesSdkSettingsValuePlanets {
+  const MessagesSdkSettingsValuePlanets(this._r);
+
+  final Renderer _r;
+
+  String mean() => _r.render('sdk.settings.value.planets.MEAN');
+  String true$() => _r.render('sdk.settings.value.planets.TRUE');
+}
+
 final class MessagesSdkSettingsValuePolarDayPolicy {
   const MessagesSdkSettingsValuePolarDayPolicy(this._r);
 
@@ -8078,6 +8114,9 @@ final class MessagesSdkSettingsValuePositions {
   final Renderer _r;
 
   String apparent() => _r.render('sdk.settings.value.positions.APPARENT');
+  String astrometric() => _r.render('sdk.settings.value.positions.ASTROMETRIC');
+  String noAberration() => _r.render('sdk.settings.value.positions.NO_ABERRATION');
+  String noDeflection() => _r.render('sdk.settings.value.positions.NO_DEFLECTION');
   String true$() => _r.render('sdk.settings.value.positions.TRUE');
 }
 
@@ -8481,6 +8520,7 @@ final class MessagesSdkSettingsValue {
   MessagesSdkSettingsValueCentre get centre => MessagesSdkSettingsValueCentre(_r);
   MessagesSdkSettingsValueCharaKarakas get charaKarakas => MessagesSdkSettingsValueCharaKarakas(_r);
   MessagesSdkSettingsValueCheshta get cheshta => MessagesSdkSettingsValueCheshta(_r);
+  MessagesSdkSettingsValueCoordinates get coordinates => MessagesSdkSettingsValueCoordinates(_r);
   MessagesSdkSettingsValueCrescentCriterion get crescentCriterion => MessagesSdkSettingsValueCrescentCriterion(_r);
   MessagesSdkSettingsValueCrescentZone get crescentZone => MessagesSdkSettingsValueCrescentZone(_r);
   MessagesSdkSettingsValueDayBoundary get dayBoundary => MessagesSdkSettingsValueDayBoundary(_r);
@@ -8499,6 +8539,7 @@ final class MessagesSdkSettingsValue {
   MessagesSdkSettingsValueEclipseVedha get eclipseVedha => MessagesSdkSettingsValueEclipseVedha(_r);
   MessagesSdkSettingsValueEightKarakaOrder get eightKarakaOrder => MessagesSdkSettingsValueEightKarakaOrder(_r);
   MessagesSdkSettingsValueEkadhipatya get ekadhipatya => MessagesSdkSettingsValueEkadhipatya(_r);
+  MessagesSdkSettingsValueEquinox get equinox => MessagesSdkSettingsValueEquinox(_r);
   MessagesSdkSettingsValueFestivalObserver get festivalObserver => MessagesSdkSettingsValueFestivalObserver(_r);
   MessagesSdkSettingsValueFirdariaNodes get firdariaNodes => MessagesSdkSettingsValueFirdariaNodes(_r);
   MessagesSdkSettingsValueFrameBias get frameBias => MessagesSdkSettingsValueFrameBias(_r);
@@ -8534,6 +8575,7 @@ final class MessagesSdkSettingsValue {
   MessagesSdkSettingsValueOverridePolicy get overridePolicy => MessagesSdkSettingsValueOverridePolicy(_r);
   MessagesSdkSettingsValuePanchakaName get panchakaName => MessagesSdkSettingsValuePanchakaName(_r);
   MessagesSdkSettingsValuePanchakaStart get panchakaStart => MessagesSdkSettingsValuePanchakaStart(_r);
+  MessagesSdkSettingsValuePlanets get planets => MessagesSdkSettingsValuePlanets(_r);
   MessagesSdkSettingsValuePolarDayPolicy get polarDayPolicy => MessagesSdkSettingsValuePolarDayPolicy(_r);
   MessagesSdkSettingsValuePolarPolicy get polarPolicy => MessagesSdkSettingsValuePolarPolicy(_r);
   MessagesSdkSettingsValuePositions get positions => MessagesSdkSettingsValuePositions(_r);

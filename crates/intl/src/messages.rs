@@ -10245,6 +10245,56 @@ pub mod sdk {
                     }
                 }
 
+                /// The message `sdk.settings.effect.frame.coordinates`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::effect::frame::Coordinates;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Coordinates;
+                /// assert_eq!(Coordinates::KEY, "sdk.settings.effect.frame.coordinates");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Coordinates;
+
+                impl crate::TypedMessage for Coordinates {
+                    const KEY: &'static str = "sdk.settings.effect.frame.coordinates";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.effect.frame.equinox`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::effect::frame::Equinox;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Equinox;
+                /// assert_eq!(Equinox::KEY, "sdk.settings.effect.frame.equinox");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Equinox;
+
+                impl crate::TypedMessage for Equinox {
+                    const KEY: &'static str = "sdk.settings.effect.frame.equinox";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
                 /// The message `sdk.settings.effect.frame.frameBias`.
                 ///
                 /// ```
@@ -10340,6 +10390,31 @@ pub mod sdk {
 
                 impl crate::TypedMessage for Nutation {
                     const KEY: &'static str = "sdk.settings.effect.frame.nutation";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.effect.frame.planets`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::effect::frame::Planets;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Planets;
+                /// assert_eq!(Planets::KEY, "sdk.settings.effect.frame.planets");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Planets;
+
+                impl crate::TypedMessage for Planets {
+                    const KEY: &'static str = "sdk.settings.effect.frame.planets";
                     fn params(&self) -> crate::Params {
                         crate::Params::new()
                     }
@@ -13571,6 +13646,56 @@ pub mod sdk {
                     }
                 }
 
+                /// The message `sdk.settings.label.frame.coordinates`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::Coordinates;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Coordinates;
+                /// assert_eq!(Coordinates::KEY, "sdk.settings.label.frame.coordinates");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Coordinates;
+
+                impl crate::TypedMessage for Coordinates {
+                    const KEY: &'static str = "sdk.settings.label.frame.coordinates";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.frame.equinox`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::Equinox;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Equinox;
+                /// assert_eq!(Equinox::KEY, "sdk.settings.label.frame.equinox");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Equinox;
+
+                impl crate::TypedMessage for Equinox {
+                    const KEY: &'static str = "sdk.settings.label.frame.equinox";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
                 /// The message `sdk.settings.label.frame.frameBias`.
                 ///
                 /// ```
@@ -13666,6 +13791,31 @@ pub mod sdk {
 
                 impl crate::TypedMessage for Nutation {
                     const KEY: &'static str = "sdk.settings.label.frame.nutation";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.frame.planets`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::frame::Planets;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Planets;
+                /// assert_eq!(Planets::KEY, "sdk.settings.label.frame.planets");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Planets;
+
+                impl crate::TypedMessage for Planets {
+                    const KEY: &'static str = "sdk.settings.label.frame.planets";
                     fn params(&self) -> crate::Params {
                         crate::Params::new()
                     }
@@ -17040,6 +17190,31 @@ pub mod sdk {
 
             /// The `centre` group.
             pub mod centre {
+                /// The message `sdk.settings.value.centre.BARYCENTRIC`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::centre::Barycentric;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Barycentric;
+                /// assert_eq!(Barycentric::KEY, "sdk.settings.value.centre.BARYCENTRIC");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Barycentric;
+
+                impl crate::TypedMessage for Barycentric {
+                    const KEY: &'static str = "sdk.settings.value.centre.BARYCENTRIC";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
                 /// The message `sdk.settings.value.centre.GEOCENTRIC`.
                 ///
                 /// ```
@@ -17060,6 +17235,31 @@ pub mod sdk {
 
                 impl crate::TypedMessage for Geocentric {
                     const KEY: &'static str = "sdk.settings.value.centre.GEOCENTRIC";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.value.centre.HELIOCENTRIC`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::centre::Heliocentric;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Heliocentric;
+                /// assert_eq!(Heliocentric::KEY, "sdk.settings.value.centre.HELIOCENTRIC");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Heliocentric;
+
+                impl crate::TypedMessage for Heliocentric {
+                    const KEY: &'static str = "sdk.settings.value.centre.HELIOCENTRIC";
                     fn params(&self) -> crate::Params {
                         crate::Params::new()
                     }
@@ -17218,6 +17418,60 @@ pub mod sdk {
 
                 impl crate::TypedMessage for Sripati {
                     const KEY: &'static str = "sdk.settings.value.cheshta.SRIPATI";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `coordinates` group.
+            pub mod coordinates {
+                /// The message `sdk.settings.value.coordinates.ECLIPTIC`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::coordinates::Ecliptic;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Ecliptic;
+                /// assert_eq!(Ecliptic::KEY, "sdk.settings.value.coordinates.ECLIPTIC");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Ecliptic;
+
+                impl crate::TypedMessage for Ecliptic {
+                    const KEY: &'static str = "sdk.settings.value.coordinates.ECLIPTIC";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.value.coordinates.EQUATORIAL`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::coordinates::Equatorial;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Equatorial;
+                /// assert_eq!(Equatorial::KEY, "sdk.settings.value.coordinates.EQUATORIAL");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Equatorial;
+
+                impl crate::TypedMessage for Equatorial {
+                    const KEY: &'static str = "sdk.settings.value.coordinates.EQUATORIAL";
                     fn params(&self) -> crate::Params {
                         crate::Params::new()
                     }
@@ -18440,6 +18694,85 @@ pub mod sdk {
 
                 impl crate::TypedMessage for EmptyToZero {
                     const KEY: &'static str = "sdk.settings.value.ekadhipatya.EMPTY_TO_ZERO";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `equinox` group.
+            pub mod equinox {
+                /// The message `sdk.settings.value.equinox.J2000`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::equinox::J2000;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = J2000;
+                /// assert_eq!(J2000::KEY, "sdk.settings.value.equinox.J2000");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct J2000;
+
+                impl crate::TypedMessage for J2000 {
+                    const KEY: &'static str = "sdk.settings.value.equinox.J2000";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.value.equinox.MEAN_OF_DATE`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::equinox::MeanOfDate;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = MeanOfDate;
+                /// assert_eq!(MeanOfDate::KEY, "sdk.settings.value.equinox.MEAN_OF_DATE");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct MeanOfDate;
+
+                impl crate::TypedMessage for MeanOfDate {
+                    const KEY: &'static str = "sdk.settings.value.equinox.MEAN_OF_DATE";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.value.equinox.TRUE_OF_DATE`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::equinox::TrueOfDate;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = TrueOfDate;
+                /// assert_eq!(TrueOfDate::KEY, "sdk.settings.value.equinox.TRUE_OF_DATE");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct TrueOfDate;
+
+                impl crate::TypedMessage for TrueOfDate {
+                    const KEY: &'static str = "sdk.settings.value.equinox.TRUE_OF_DATE";
                     fn params(&self) -> crate::Params {
                         crate::Params::new()
                     }
@@ -20687,6 +21020,60 @@ pub mod sdk {
 
             }
 
+            /// The `planets` group.
+            pub mod planets {
+                /// The message `sdk.settings.value.planets.MEAN`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::planets::Mean;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Mean;
+                /// assert_eq!(Mean::KEY, "sdk.settings.value.planets.MEAN");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Mean;
+
+                impl crate::TypedMessage for Mean {
+                    const KEY: &'static str = "sdk.settings.value.planets.MEAN";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.value.planets.TRUE`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::planets::True;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = True;
+                /// assert_eq!(True::KEY, "sdk.settings.value.planets.TRUE");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct True;
+
+                impl crate::TypedMessage for True {
+                    const KEY: &'static str = "sdk.settings.value.planets.TRUE";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
             /// The `polarDayPolicy` group.
             pub mod polar_day_policy {
                 /// The message `sdk.settings.value.polarDayPolicy.CIVIL_MIDNIGHT`.
@@ -20892,6 +21279,81 @@ pub mod sdk {
 
                 impl crate::TypedMessage for Apparent {
                     const KEY: &'static str = "sdk.settings.value.positions.APPARENT";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.value.positions.ASTROMETRIC`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::positions::Astrometric;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Astrometric;
+                /// assert_eq!(Astrometric::KEY, "sdk.settings.value.positions.ASTROMETRIC");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Astrometric;
+
+                impl crate::TypedMessage for Astrometric {
+                    const KEY: &'static str = "sdk.settings.value.positions.ASTROMETRIC";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.value.positions.NO_ABERRATION`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::positions::NoAberration;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = NoAberration;
+                /// assert_eq!(NoAberration::KEY, "sdk.settings.value.positions.NO_ABERRATION");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct NoAberration;
+
+                impl crate::TypedMessage for NoAberration {
+                    const KEY: &'static str = "sdk.settings.value.positions.NO_ABERRATION";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.value.positions.NO_DEFLECTION`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::positions::NoDeflection;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = NoDeflection;
+                /// assert_eq!(NoDeflection::KEY, "sdk.settings.value.positions.NO_DEFLECTION");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct NoDeflection;
+
+                impl crate::TypedMessage for NoDeflection {
+                    const KEY: &'static str = "sdk.settings.value.positions.NO_DEFLECTION";
                     fn params(&self) -> crate::Params {
                         crate::Params::new()
                     }

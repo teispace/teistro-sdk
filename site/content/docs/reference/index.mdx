@@ -3,7 +3,7 @@ title: Reference
 description: Every entry point of the Teistro C ABI, generated from the API description.
 ---
 
-The SDK has one boundary: a C ABI of 123 entry points over 30 structs and 192 enums. Every binding's mechanical layer is generated from a description of it, `idl/api.json`, which is extracted from the boundary crates' own source and gated by `cargo xtask check-ffi`. These pages are generated from that same description, so a page cannot describe an entry point the library does not have.
+The SDK has one boundary: a C ABI of 124 entry points over 30 structs and 192 enums. Every binding's mechanical layer is generated from a description of it, `idl/api.json`, which is extracted from the boundary crates' own source and gated by `cargo xtask check-ffi`. These pages are generated from that same description, so a page cannot describe an entry point the library does not have.
 
 ABI version **5**, SDK **1.0.0-rc.14**, symbol prefix `ts_`.
 
@@ -136,6 +136,7 @@ ABI version **5**, SDK **1.0.0-rc.14**, symbol prefix `ts_`.
 | entry point | what it does |
 |---|---|
 | [`ts_positions`](positions/ts_positions) | Positions over a grid of instants and bodies in the requested frame: the provider answers in the frame it can, the SDK completes the rest under the profile's override policy, and every step is stamped. |
+| [`ts_frame_positions`](positions/ts_frame_positions) | Positions in any frame as JSON (SR-111 step 4, `03-design/frame-knobs.md` §4): the record twin of `ts_positions` for a caller that speaks JSON, answered with `{value, provenance}` as canonical JSON, `value` the completed columns and the steps applied. |
 
 ### Panchanga
 

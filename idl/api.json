@@ -19200,6 +19200,57 @@
       "source": "crates/ffi/src/positions.rs"
     },
     {
+      "name": "ts_frame_positions",
+      "doc": "Positions in any frame as JSON (SR-111 step 4,\n`03-design/frame-knobs.md` §4): the record twin of `ts_positions`\nfor a caller that speaks JSON, answered with `{value, provenance}` as\ncanonical JSON, `value` the completed columns and the steps applied.\n\n`request_json` is `{\"instants\", \"scale\", \"bodies\", \"frame\",\n\"latitudeDeg\", \"longitudeDeg\", \"altitudeM\", \"speeds\"}`: Julian days on\n`scale` (`UT1` when left out, or `TT`), body keys each named once, the\nframe's `centre`, `equinox`, `coordinates`, `zodiac` and `corrections`\n(each the profile's when left out, the zodiac tropical), the place a\ntopocentric centre reads, and whether speeds are wanted (yes when left\nout). A record it cannot read is `INVALID_ARG`, named under\n`positions`; a context without an ephemeris is `CAPABILITY`.",
+      "safety": "`context` must be a live handle; `request_json` NUL-terminated;\n`out_json` valid for a write.",
+      "params": [
+        {
+          "name": "context",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "opaque",
+              "name": "TsContext"
+            },
+            "mutable": false
+          },
+          "role": "handle",
+          "meta": {}
+        },
+        {
+          "name": "request_json",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "char"
+            },
+            "mutable": false
+          },
+          "role": "string_in",
+          "meta": {}
+        },
+        {
+          "name": "out_json",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "struct",
+              "name": "TsString"
+            },
+            "mutable": true
+          },
+          "role": "string_out",
+          "meta": {}
+        }
+      ],
+      "returns": {
+        "kind": "enum",
+        "name": "Status"
+      },
+      "meta": {},
+      "source": "crates/ffi/src/positions.rs"
+    },
+    {
       "name": "ts_panchanga_days",
       "doc": "Founds the almanac of every day in a range at one place and answers\nwith its blob: the four moving limbs, the periods, the lunar month,\nwhat the Moon and the Sun did, and what each day is said to be.\n\nA **range** rather than a grid, because consecutive windows share a\nboundary — day *n*'s next sunrise is day *n+1*'s sunrise — so a month\nof days is much cheaper than thirty days computed separately. A caller\nwanting one day passes a range of one. A range holding more than a\nyear and a day is `OUT_OF_RANGE` naming the limit.\n\nEverything but the request is the context's settings, so two calls\nunder one context are comparable and the settings hash says why.\n\nA context without an ephemeris is `CAPABILITY`; a provider failure is\n`PROVIDER` with the provider's own code in the last error. A polar day\nunder `day.polar_day_policy = UNDEFINED` is `UNSUPPORTED` naming the\npolicies that would synthesise one.",
       "safety": "`context` must be a live handle; `request` valid for a read; `out_blob`\nvalid for a write.",

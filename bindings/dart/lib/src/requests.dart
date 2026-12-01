@@ -2177,6 +2177,59 @@ final class RelocationRequest extends _Request {
   List<Object?> get _fields => [houseSystem, instant, places];
 }
 
+/// The request as a binding writes it.
+final class PositionsRequest extends _Request {
+  const PositionsRequest({
+    this.altitudeM,
+    required this.bodies,
+    this.frame = const FrameAsked(),
+    required this.instants,
+    this.latitudeDeg,
+    this.longitudeDeg,
+    this.scale = TimeScale.ut1,
+    this.speeds = true,
+  });
+
+  /// The observer's height above sea level in metres, 0 when left out.
+  final double? altitudeM;
+
+  /// The bodies, each once: `SUN`, `MOON`, `MERCURY` to `PLUTO`, `MEAN_NODE`, `TRUE_NODE`, `MEAN_APOGEE`, `OSCULATING_APOGEE`.
+  final List<Body> bodies;
+
+  /// The frame's parts, each the profile's when left out.
+  final FrameAsked frame;
+
+  /// The instants, Julian days on `scale`: one to 4096.
+  final List<double> instants;
+
+  /// The observer's latitude, degrees north positive; with the longitude, for a topocentric centre.
+  final double? latitudeDeg;
+
+  /// The observer's longitude, degrees east positive.
+  final double? longitudeDeg;
+
+  /// `UT1` (when left out) or `TT`.
+  final TimeScale scale;
+
+  /// Whether speeds are wanted, yes when left out.
+  final bool speeds;
+
+  @override
+  Map<String, Object?> get _wire => <String, Object?>{
+    if (altitudeM case final altitudeMValue?) 'altitudeM': altitudeMValue,
+    'bodies': [for (final e0 in bodies) e0.key],
+    'frame': frame._wire,
+    'instants': instants,
+    if (latitudeDeg case final latitudeDegValue?) 'latitudeDeg': latitudeDegValue,
+    if (longitudeDeg case final longitudeDegValue?) 'longitudeDeg': longitudeDegValue,
+    'scale': scale.key,
+    'speeds': speeds,
+  };
+
+  @override
+  List<Object?> get _fields => [altitudeM, bodies, frame, instants, latitudeDeg, longitudeDeg, scale, speeds];
+}
+
 /// The places of a unit: what `geo.list` reads.
 final class PlaceListing extends _Request {
   const PlaceListing({
@@ -4752,6 +4805,44 @@ final class RelocationPlace extends _Request {
 
   @override
   List<Object?> get _fields => [altitudeM, latitudeDeg, longitudeDeg];
+}
+
+/// The parts of a frame a request may name, each the profile's when left out.
+final class FrameAsked extends _Request {
+  const FrameAsked({
+    this.centre,
+    this.coordinates,
+    this.corrections,
+    this.equinox,
+    this.zodiac,
+  });
+
+  /// Where the bodies are seen from: `GEOCENTRIC`, `TOPOCENTRIC` (with the place), `HELIOCENTRIC` or `BARYCENTRIC`.
+  final Centre? centre;
+
+  /// `ECLIPTIC` longitude and latitude, or `EQUATORIAL` right ascension and declination.
+  final Coordinates? coordinates;
+
+  /// Which of `light_time`, `aberration`, `deflection` and `nutation` apply, each a boolean. When left out, the profile's, less nutation under `J2000` and geometric from the Sun or the barycentre.
+  final Corrections? corrections;
+
+  /// The equinox: `OF_DATE` or `J2000`.
+  final Equinox? equinox;
+
+  /// `{"kind": "TROPICAL"}`, or `{"kind": "SIDEREAL", "ayanamsha": …}` by a catalogued ayanamsha. Tropical when left out, whatever the profile's chart zodiac: the frame is the astronomy's, and a sign is a chart's reading of it.
+  final Zodiac? zodiac;
+
+  @override
+  Map<String, Object?> get _wire => <String, Object?>{
+    if (centre case final centreValue?) 'centre': centreValue.key,
+    if (coordinates case final coordinatesValue?) 'coordinates': coordinatesValue.key,
+    if (corrections case final correctionsValue?) 'corrections': correctionsValue._wire,
+    if (equinox case final equinoxValue?) 'equinox': equinoxValue.key,
+    if (zodiac case final zodiacValue?) 'zodiac': zodiacValue._wire,
+  };
+
+  @override
+  List<Object?> get _fields => [centre, coordinates, corrections, equinox, zodiac];
 }
 
 /// What a place of the catalogue is.
@@ -8450,6 +8541,76 @@ final class SnapshotClock extends Snapshot {
 
   @override
   List<Object?> get _fields => [hour, minute];
+}
+
+/// Which corrections a position includes.
+final class Corrections extends _Request {
+  const Corrections({
+    required this.aberration,
+    required this.deflection,
+    required this.lightTime,
+    required this.nutation,
+  });
+
+  /// Annual aberration applied.
+  final bool aberration;
+
+  /// Gravitational deflection applied.
+  final bool deflection;
+
+  /// Light-time correction applied.
+  final bool lightTime;
+
+  /// Nutation applied (the true equinox rather than the mean).
+  final bool nutation;
+
+  @override
+  Map<String, Object?> get _wire => <String, Object?>{
+    'aberration': aberration,
+    'deflection': deflection,
+    'light_time': lightTime,
+    'nutation': nutation,
+  };
+
+  @override
+  List<Object?> get _fields => [aberration, deflection, lightTime, nutation];
+}
+
+/// Which zodiac longitudes are measured in.
+sealed class Zodiac extends _Request {
+  const Zodiac();
+}
+
+/// From the equinox.
+final class ZodiacTropical extends Zodiac {
+  const ZodiacTropical();
+
+  @override
+  Map<String, Object?> get _wire => <String, Object?>{
+    'kind': 'TROPICAL',
+  };
+
+  @override
+  List<Object?> get _fields => [];
+}
+
+/// From the equinox less a catalogued ayanamsha (the mean value, without the nutation in longitude).
+final class ZodiacSidereal extends Zodiac {
+  const ZodiacSidereal({
+    required this.ayanamsha,
+  });
+
+  /// The ayanamsha.
+  final Ayanamsha ayanamsha;
+
+  @override
+  Map<String, Object?> get _wire => <String, Object?>{
+    'kind': 'SIDEREAL',
+    'ayanamsha': ayanamsha.key,
+  };
+
+  @override
+  List<Object?> get _fields => [ayanamsha];
 }
 
 /// A year in an era, for presentation.
@@ -16909,6 +17070,9 @@ abstract final class Records {
   /// `chart.relocated`, whose request is [RelocationRequest].
   static const chartRelocated = RecordOf<RelocationRequest>._('chart.relocated');
 
+  /// `frame.positions`, whose request is [PositionsRequest].
+  static const framePositions = RecordOf<PositionsRequest>._('frame.positions');
+
   /// `geo.list`, whose request is [PlaceListing].
   static const geoList = RecordOf<PlaceListing>._('geo.list');
 
@@ -17041,6 +17205,7 @@ abstract final class Records {
     chartMundane,
     chartRashifal,
     chartRelocated,
+    framePositions,
     geoList,
     geoNames,
     geoPlace,

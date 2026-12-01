@@ -36,7 +36,7 @@ its own cost.
 | almanac | 1 | 201 | 453 | 413 | 48 | 2.25 | 201.0 |
 | almanac | 2 | 197 | 674 | 629 | 70 | 3.42 | 98.5 |
 | almanac | 10 | 246 | 2035 | 1933 | 158 | 8.27 | 24.6 |
-| almanac | 50 | 343 | 8411 | 8135 | 598 | 24.52 | 6.9 |
+| almanac | 50 | 344 | 8413 | 8137 | 598 | 24.46 | 6.9 |
 | sunrise | 1 | 18 | 18 | 18 | 1 | 1.00 | 18.0 |
 
 Read the first row and the last of each operation together. A
@@ -45,7 +45,7 @@ grid of positions is **one call** whether it holds one instant or
 everything else is compared with. A batch of 50 charts is 3434 calls
 — 69 per chart, the same as one chart costs on its own: a loop
 that shares a provenance stamp, and no batch the ephemeris can see.
-A range of 50 almanac days is 343 calls, 1.7 days' worth of the 201
+A range of 50 almanac days is 344 calls, 1.7 days' worth of the 201
 one day makes alone. It is a batch the ephemeris sees: the range
 finds its days' local days and moonrises together, every day's
 searches stepping in lockstep so that a round of all of them is one
@@ -58,7 +58,7 @@ asked for alone to the bit; the content hashes say so.
 
 The widest call a batch of charts makes is 8 cells — the grahas of one
 chart, asked for once — and the widest an almanac makes is 598. The
-mean width is 1.10 for charts and 24.52 for an almanac range: a chart
+mean width is 1.10 for charts and 24.46 for an almanac range: a chart
 still asks its ephemeris for one cell at a time, through a port whose
 one required operation takes a grid, where an almanac range's rounds ask
 for every day's next instants together.
@@ -110,14 +110,14 @@ answers are identical cell for cell.
 | 1 | 201 | 453 | 122 | 343 | 7.8% |
 | 2 | 197 | 674 | 119 | 509 | 5.9% |
 | 10 | 246 | 2035 | 151 | 1417 | 4.9% |
-| 50 | 343 | 8411 | 229 | 5589 | 2.7% |
+| 50 | 344 | 8413 | 230 | 5591 | 2.7% |
 
 The share answered from memory **falls with the batch** — 7.8% for a
 single day, 2.7% across 50 — since the almanac's range walk already
 shares between its days what a memo would (a lunation found once for
 every day it holds), and the memo answers what each day repeats of its
-own. A range of 50 days asks the ephemeris for 5589 cells instead of
-8411, in 229 calls instead of 343.
+own. A range of 50 days asks the ephemeris for 5591 cells instead of
+8413, in 230 calls instead of 344.
 
 Of the 276 cells the 50-day range asks for again, the memo answers 156
 with a cell. The other 120 are **refusals it remembers**: the completion
@@ -161,11 +161,11 @@ might wrap.
 |---|---|---|
 | a batch of positions is one call whatever its size | **holds** | 1 call for 50 instants, 150 cells wide |
 | a batch of charts is one call whatever its size | falsified | 3434 calls for 50, 69 per item |
-| a batch of almanac is one call whatever its size | falsified | 343 calls for 50, 7 per item |
-| a range of almanac days costs less than three of its days alone | **holds** | 343 calls for 50 days, where one day alone makes 201: 1.7 days' worth |
-| the calls a batch makes are grids rather than cells | falsified | a chart's calls are 1.10 cells wide on average and an almanac day's 24.52; the widest either makes is 8 and 598 |
+| a batch of almanac is one call whatever its size | falsified | 344 calls for 50, 7 per item |
+| a range of almanac days costs less than three of its days alone | **holds** | 344 calls for 50 days, where one day alone makes 201: 1.7 days' worth |
+| the calls a batch makes are grids rather than cells | falsified | a chart's calls are 1.10 cells wide on average and an almanac day's 24.46; the widest either makes is 8 and 598 |
 | a batch asks for each cell once | falsified | 64.7% of a batch of 50 charts and 3.3% of 50 almanac days are cells already fetched |
-| a memo answers a repeated cell without touching the engine | **holds** | 156 of the 276 cells a range of 50 days asks for again are answered from memory, and the other 120 are refusals it remembers; 2.7% of all its cells: 5589 asked of the engine instead of 8411 |
+| a memo answers a repeated cell without touching the engine | **holds** | 156 of the 276 cells a range of 50 days asks for again are answered from memory, and the other 120 are refusals it remembers; 2.7% of all its cells: 5591 asked of the engine instead of 8413 |
 | a consumer can reach what their engine offers beyond the port | **holds** | the port names 8 and an engine's own manifest is read through it; the provider measured here declares 2 beyond them |
 
 four of the eight claims are falsified, and they are falsified in an
