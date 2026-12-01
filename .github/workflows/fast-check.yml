@@ -35,9 +35,12 @@ jobs:
     name: checks
     runs-on: ubuntu-latest
     steps:
+      # The whole history, so `check-abi` finds the last `v*` tag; a
+      # shallow clone finds none and compares with nothing.
       - uses: actions/checkout@v5
         with:
           submodules: recursive
+          fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -83,6 +86,11 @@ jobs:
         run: cargo doc --workspace --no-deps --keep-going
         env:
           RUSTDOCFLAGS: -D warnings
+      # The release's gate ran this alone, so rc.12's appended `counts`
+      # column was first seen after its tag (2026-12-01).
+      - name: The C ABI keeps what the last release described, or its version rose
+        if: ${{ !cancelled() }}
+        run: cargo xtask check-abi
       - name: Documentation gates
         if: ${{ !cancelled() }}
         run: cargo xtask check-docs

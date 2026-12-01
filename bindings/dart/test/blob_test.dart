@@ -168,7 +168,7 @@ void main() {
   });
 
   test('the constants come from the boundary, not from a literal', () {
-    expect(generatedAbiVersion, 3);
+    expect(generatedAbiVersion, 4);
     expect(contextTestProvider, 1);
     expect(vtableAbiVersion, 6);
   });

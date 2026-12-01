@@ -115,12 +115,16 @@ use teistro_core::Status;
 /// horizon model on a rise or set; Delta T answered with its uncertainty
 /// and band.
 ///
+/// 4: the `panchanga` blob's per-day `counts` section gains the
+/// `maha_punya_kala` column (SR-160), so a reader built for 3 reads every
+/// later day's rows from the wrong place.
+///
 /// `api: constant`
 ///
 /// ```
-/// assert_eq!(teistro_ffi::TS_ABI_VERSION, 3);
+/// assert_eq!(teistro_ffi::TS_ABI_VERSION, 4);
 /// ```
-pub const TS_ABI_VERSION: u32 = 3;
+pub const TS_ABI_VERSION: u32 = 4;
 
 /// The SDK version this crate was built as, the one `ts_sdk_version`
 /// returns and the description records.
@@ -330,7 +334,7 @@ mod tests {
 
     #[test]
     fn the_static_answers_read_back() {
-        assert_eq!(ts_abi_version(), 3);
+        assert_eq!(ts_abi_version(), 4);
         // SAFETY: static NUL-terminated strings.
         let (version, profile, message, unknown) = unsafe {
             (
