@@ -34,16 +34,14 @@ page and year, and not copied.
 The committee's book prints the days below. Each is now a rule of
 `NEPAL_PANCHANGA`, read three ways:
 
-- **By the committee's rule.** `GAI_PUJA`, the cows' worship, is kept
-  "at the new moon's end and the 1st's beginning", as a committee member
-  told RSS (2023) and Onlinekhabar (2024): the day Kartika's bright 1st
-  begins on when it begins before sunset, the next day otherwise
-  (`Fit::EarlierAny` over the daylight). The print meets it in VS 2076,
-  2082 and 2083, and the gazette's notice in VS 2079, the eclipse's new
-  moon, where *Dharmasindhu* p. 78's 18 ghatis past the 1st's sunrise
-  gave the day after (C2427, superseding C2301's rule). The `NEPAL` pack
-  reads its `BALI_PRATIPADA` at sunrise (C197), which is Govardhan puja's
-  day and not the cows'.
+- **By a text.** `GAI_PUJA`, the cows' worship: *Dharmasindhu* p. 78
+  keeps the Bali puja and the cows' play on the later day only when
+  Kartika's bright 1st lasts nine muhurtas (18 ghatis) past its sunrise,
+  and on the earlier otherwise (`Fit::LaterPastSunrise(18)`). The print
+  meets it in VS 2082 (the later day), VS 2083 (the new moon's day the
+  1st begins on, Kartik 23) and VS 2076 (the earlier day) (C2301). The
+  `NEPAL` pack reads its `BALI_PRATIPADA` at sunrise (C197), which is
+  Govardhan puja's day and not the cows'.
 - **At a window, as its kin are.** `PRAUSHTHAPADI_SHRADDHA`, the full
   moon's shraddha, at aparahna as the fortnight's shraddhas are (C2302).
 - **On another rule's day**, as the print sets it in that rule's row

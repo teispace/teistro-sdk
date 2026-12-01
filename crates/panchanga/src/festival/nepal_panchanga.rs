@@ -113,6 +113,10 @@ pub(super) enum Fit {
     /// past its moonrise, the earlier otherwise: the Mahalakshmi vrata's
     /// close (*Nirnayasindhu* pp. 300–301).
     LaterPastMoonrise(u8),
+    /// At sunrise: the later day when the tithi lasts this many ghatis
+    /// past its sunrise, the earlier otherwise: the Bali pratipada's
+    /// cows' worship (*Dharmasindhu* p. 78).
+    LaterPastSunrise(u8),
     /// The fortnight's Ekadashi, decided as Nepal's calendars print it
     /// ([`EkadashiDecision::NEPAL_SMARTA`]) rather than by a window; only
     /// [`Fit::rule`] carries the decision, so a rule takes it from there.
@@ -148,7 +152,8 @@ impl Fit {
                 Later,
                 "the earlier day when the tithi holds it wholly, the later otherwise",
             ),
-            Fit::LaterPastMoonrise(ghatis) => Fit::later_past_moonrise(ghatis),
+            Fit::LaterPastMoonrise(ghatis) => Fit::later_past(Edge::Moonrise, ghatis),
+            Fit::LaterPastSunrise(ghatis) => Fit::later_past(Edge::Sunrise, ghatis),
             Fit::EarlierAlone(window) => Fit::at(
                 window,
                 vec![Guard::new([case(Case::EarlierOnly)], Earlier)],
@@ -223,23 +228,28 @@ impl Fit {
         )
     }
 
-    /// [`Fit::LaterPastMoonrise`]'s window, guards, fallback and words:
-    /// the later day when the tithi lasts `ghatis` past its moonrise, the
-    /// earlier otherwise.
-    fn later_past_moonrise(ghatis: u8) -> (Window, Vec<Guard>, Choice, String) {
+    /// [`Fit::LaterPastMoonrise`]'s and [`Fit::LaterPastSunrise`]'s
+    /// window, guards, fallback and words: the later day when the tithi
+    /// lasts `ghatis` past `from` on it, the earlier otherwise.
+    fn later_past(from: Edge, ghatis: u8) -> (Window, Vec<Guard>, Choice, String) {
+        let (window, edge) = match from {
+            Edge::Sunrise => (Window::Sunrise, "sunrise"),
+            Edge::Sunset => (Window::Sunset, "sunset"),
+            Edge::Moonrise => (Window::Moonrise, "moonrise"),
+        };
         (
-            Window::Moonrise,
+            window,
             vec![Guard::new(
                 [Predicate::Lasts {
                     day: Which::Later,
-                    from: Edge::Moonrise,
+                    from,
                     ghatis,
                 }],
                 Choice::Later,
             )],
             Choice::Earlier,
             format!(
-                "moonrise: the later day when the tithi lasts {ghatis} ghatis past its moonrise, the earlier otherwise"
+                "{edge}: the later day when the tithi lasts {ghatis} ghatis past its {edge}, the earlier otherwise"
             ),
         )
     }
@@ -346,7 +356,7 @@ impl Fit {
 
 /// The fitted rules: key, month (amanta, the nija month), tithi, fit, and
 /// where the day is printed.
-const RULES: [(&str, Masa, Tithi, Fit, &str); 75] = [
+const RULES: [(&str, Masa, Tithi, Fit, &str); 74] = [
     (
         "INDRA_JATRA",
         Masa::Bhadrapada,
@@ -642,13 +652,6 @@ const RULES: [(&str, Masa, Tithi, Fit, &str); 75] = [
         "Nepal's national panchanga, VS 2082 p. 16: हलेसीमहादेवमेला; VS 2083 p. 18: हलेसीमहादेव मेला",
     ),
     (
-        "GAI_PUJA",
-        Masa::Kartika,
-        Tithi::ShuklaPratipada,
-        Fit::EarlierAny(DAYLIGHT),
-        "the committee's rule, the cows worshipped \"at the new moon's end and the 1st's beginning\" (a member to RSS, 13 November 2023, and to Onlinekhabar, Kartik 17, 2081): the day the 1st begins on when it begins before sunset, the next day otherwise; Nepal's national panchanga, VS 2076 p. 14: गाईगोरुपूजा, VS 2082 p. 15 and VS 2083 p. 16: गाईपूजा, and the Nepal Gazette's notice of VS 2079: गाई तिहार on Kartik 8, the eclipse's new moon, each on that day; Dharmasindhu p. 78's 18 ghatis past the 1st's sunrise gave VS 2079's a day late (C2427, superseding C2301's rule)",
-    ),
-    (
         "BALA_CHATURDASHI",
         Masa::Kartika,
         Tithi::KrishnaChaturdashi,
@@ -877,7 +880,14 @@ const RULES: [(&str, Masa, Tithi, Fit, &str); 75] = [
 /// The rules a text gives, which the committee's print follows in both
 /// editions: key, month (amanta, the nija month), tithi, the decision,
 /// and the text with the page it was read from.
-const BY_TEXT: [(&str, Masa, Tithi, Fit, &str); 8] = [
+const BY_TEXT: [(&str, Masa, Tithi, Fit, &str); 9] = [
+    (
+        "GAI_PUJA",
+        Masa::Kartika,
+        Tithi::ShuklaPratipada,
+        Fit::LaterPastSunrise(18),
+        "Dharmasindhu p. 78: the Bali puja and the cows' play (गोक्रीडा) on the later day when Kartika's bright 1st holds nine muhurtas past its sunrise, since the Moon is not seen then, and less, on the 1st the new moon pierces, nine muhurtas being 18 ghatis; Nepal's national panchanga, VS 2082 p. 15: गाईपूजा on the 1st's later day, VS 2083 p. 16: गाईपूजा on the new moon's day the 1st begins on, and VS 2076 p. 14: गाईगोरुपूजा on the earlier day (C2301)",
+    ),
     (
         "NARASIMHA_JAYANTI",
         Masa::Vaishakha,
