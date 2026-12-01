@@ -148,6 +148,8 @@ Nepal's entries (`NAMES` in `meta.rs`):
 | `JANMASHTAMI` | | `MOHARATRI` |
 | `RISHI_PANCHAMI` | | `SAPTARSHI_PUJA` |
 | `GAYA_MAUNI_AUNSI` | | `PAUSHE_AUNSI` |
+| `GAI_PUJA` | | `GAI_TIHAR` |
+| `MATA_TIRTHA_AUNSI` | | `AAMAKO_MUKH_HERNE_DIN` |
 
 The sankrantis' names are measured over Nepal's patros (C2312): the locales
 once named the Makara and Karkata sankrantis माघे and साउने in Nepali and
@@ -175,9 +177,19 @@ is another act than the leaf's keeping, so it is no name of
 (C2341).
 A test holds every listed name to a festival name in every locale.
 
-Not shipped (C2311): गाई तिहार, which the book does not print (it prints
-गाईपूजा), and धनत्रयोदशी as Dhanteras's other name, which is its Sanskrit
-name already.
+Not shipped (C2311): धनत्रयोदशी as Dhanteras's other name, which is its
+Sanskrit name already. गाई तिहार was left out with it because the book
+prints गाईपूजा; it is now an other name (C2440), since the Ministry of
+Home Affairs' notice of VS 2079 and all three calendars name the day so,
+and an other name is what the calendars print, as C2340 has it. Mata Tirtha Aunsi lists
+आमाको मुख हेर्ने दिन, as Kushe Aunsi lists बुबाको मुख हेर्ने दिन (C2441).
+
+A spelling is not a name (C2442). A calendar's form of a name the day
+already has, its words joined or split, a nasal mark or a long vowel
+changed, सुरु for प्रारम्भ, चौथी for चतुर्थी, an honorific added
+(गोस्वामी तुलसीदास), or a place said otherwise (पहाडमा for पहाडी
+जिल्लामा), is the consumer's matching to fold, not an entry here: it
+would read the same in English, Hindi and Sanskrit as the name it repeats.
 
 A request's `meta` patch replaces the names like any field, and its
 check refuses an entry with no region or source, a name that is no key,

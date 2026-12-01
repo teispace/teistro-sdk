@@ -1209,7 +1209,7 @@ type Names = (
     Option<u16>,
     &'static str,
 );
-const NAMES: [Names; 51] = [
+const NAMES: [Names; 53] = [
     (
         "AMAVASYA_SHRADDHA",
         None,
@@ -1254,6 +1254,13 @@ const NAMES: [Names; 51] = [
         &["POUSH_SANKRANTI"],
         Some(0),
         SANKRANTI,
+    ),
+    (
+        "GAI_PUJA",
+        None,
+        &["GAI_TIHAR"],
+        None,
+        "the Ministry of Home Affairs' notice of VS 2079 (Nepal Gazette, part 5) names the cows' day गाई तिहार, between Lakshmi puja's and Mha puja's (C2427); all three calendars published in Nepal over VS 2076 to 2083, read for SR-145, print गाई तिहार, one of them also as गाइ तिहार, among them on the new moon's day of VS 2079 and 2080, a day before this rule's (C2427); the committee's print says गाईपूजा (C2440)",
     ),
     (
         "GAYA_MAUNI_AUNSI",
@@ -1352,6 +1359,13 @@ const NAMES: [Names; 51] = [
         ],
         Some(0),
         "Nepal's national panchanga (the committee's VS 2083 print) prints it first among the day's observances of its tier, and its VS 2082 print माघसङ्क्रान्ति, उत्तरायण सुरु in one row; Surya Siddhanta 14.9: the six months from the Sun's entry into Capricorn are his northern course; Nepal's calendars over VS 2076 to 2083 print उत्तरायण आरम्भ on this day in all 17 years they print it; Nepal's patros from 2013 to 2027, read for SR-145, name it माघे सङ्क्रान्ति (C2312); Kantipur, VS 2082 Magh 1: Magh 1 is माघे सङ्क्रान्ति, also called घ्यू-चाकु खाने दिन (C2315); two of three calendars published in Nepal over VS 2076 to 2083, read for SR-145, print its Nepal Bhasa name घ्यःचाकु सल्हू beside it, 10 printings over the 8 years",
+    ),
+    (
+        "MATA_TIRTHA_AUNSI",
+        None,
+        &["AAMAKO_MUKH_HERNE_DIN"],
+        None,
+        "two of three calendars published in Nepal over VS 2076 to 2083, read for SR-145, print आमाको मुख हेर्ने दिन, 5 printings, on this day in VS 2083 (Baisakh 4); the mothers' twin of Kushe Aunsi's बुबाको मुख हेर्ने दिन (C2441)",
     ),
     (
         "MESHA_SANKRANTI",

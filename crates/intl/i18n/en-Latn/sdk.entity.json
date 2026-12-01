@@ -4015,6 +4015,11 @@
       "prose": "Bubako Mukh Herne Din, Father's Day",
       "iast": "Bubāko mukh herne din"
     },
+    "AAMAKO_MUKH_HERNE_DIN": {
+      "name": "Aamako Mukh Herne Din",
+      "prose": "Aamako Mukh Herne Din, Mother's Day",
+      "iast": "Āmāko mukh herne din"
+    },
     "UDHAULI_PARVA": {
       "name": "Udhauli Parva",
       "prose": "Udhauli Parva",
@@ -6249,6 +6254,10 @@
       "name": "Gai Puja",
       "prose": "Gai Puja",
       "iast": "Gopūjā"
+    },
+    "GAI_TIHAR": {
+      "name": "Gai Tihar",
+      "prose": "Gai Tihar"
     },
     "GORU_PUJA": {
       "name": "Goru Puja",
