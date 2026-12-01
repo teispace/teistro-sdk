@@ -31,7 +31,7 @@ use crate::iau::apparent::{ab, ldsun, numat, pmpx};
 use crate::iau::epv00::epv00;
 use crate::iau::p06::bp06;
 use crate::iau::vector::{c2s, pm, pn, rxp};
-use crate::iau::{AULT, DAYSEC, DEG2RAD, DJM00, DJM0, DJY, DMAS2R, RAD2DEG, nut00b};
+use crate::iau::{AULT, DAYSEC, DEG2RAD, DJM00, DJM0, DJY, DMAS2R, RAD2DEG, nutation};
 use crate::precession::{self, PrecessionModel};
 
 /// The ICRS astrometry of a star: its direction at an epoch, its space
@@ -517,7 +517,7 @@ pub fn place(
     let mut equatorial = precession::to_date(options.precession, tt, rxp(&bias, &direction));
     let mut obliquity = precession::mean_obliquity_rad(options.precession, tt);
     if corrections.nutation {
-        let nutation = nut00b(date1, date2);
+        let nutation = nutation(date1, date2);
         equatorial = rxp(&numat(obliquity, nutation.dpsi, nutation.deps), &equatorial);
         obliquity += nutation.deps;
     }
