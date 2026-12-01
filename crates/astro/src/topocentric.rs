@@ -322,6 +322,47 @@ fn subtract(left: Vector3, right: Vector3) -> Vector3 {
     [left[0] - right[0], left[1] - right[1], left[2] - right[2]]
 }
 
+/// A geometric cell seen from another body's centre: both are vectors
+/// from one centre in one frame, so the place from `origin` is their
+/// difference, and its rate the difference of their rates (SR-111: the
+/// heliocentric place is the geocentric one less the geocentric Sun).
+///
+/// ```
+/// use teistro_astro::topocentric::seen_from;
+/// use teistro_port_ephemeris::Cell;
+///
+/// let body = Cell { lon: 90.0, dist: 2.0, ..Cell::EMPTY };
+/// let origin = Cell { lon: 0.0, dist: 1.0, ..Cell::EMPTY };
+/// let seen = seen_from(body, origin, false);
+/// // From (1, 0, 0) to (0, 2, 0): the direction (-1, 2, 0).
+/// assert!((seen.dist - 5f64.sqrt()).abs() < 1e-12);
+/// assert!((seen.lon - (180.0 - 2f64.atan().to_degrees())).abs() < 1e-9);
+/// ```
+#[must_use]
+pub fn seen_from(cell: Cell, origin: Cell, speeds: bool) -> Cell {
+    let place = |c: Cell| vector::sxp(c.dist, &vector::s2c(c.lon * DEG2RAD, c.lat * DEG2RAD));
+    let relative = subtract(place(cell), place(origin));
+    let relative_rate = subtract(rate_of(cell), rate_of(origin));
+    let (distance, line) = vector::pn(&relative);
+    let (lon, lat) = vector::c2s(&line);
+    let (lon_speed, lat_speed, dist_speed) = if speeds && distance > 0.0 {
+        let (lon_speed, lat_speed) = rates(&relative, &relative_rate);
+        let closing = vector::pdp(&relative, &relative_rate);
+        (lon_speed, lat_speed, closing / distance)
+    } else {
+        (0.0, 0.0, 0.0)
+    };
+    Cell {
+        lon: normalise_deg(lon * RAD2DEG),
+        lat: lat * RAD2DEG,
+        dist: distance,
+        lon_speed,
+        lat_speed,
+        dist_speed,
+        ..cell
+    }
+}
+
 /// The spherical position a direction points at, degrees.
 ///
 /// ```
