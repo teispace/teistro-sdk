@@ -1,6 +1,6 @@
 # Fitted planets for searches (SR-120)
 
-**Status:** proposed 2026-12-02. Nothing built. Consumer brief addendum 8,
+Status: `proposed`, 2026-12-02. Nothing built. Consumer brief addendum 8,
 SR-120 (speed); `fitted.rs` decided the planets were not fitted.
 
 ## 1. What was measured

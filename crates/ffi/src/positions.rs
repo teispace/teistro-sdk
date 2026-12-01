@@ -166,7 +166,7 @@ pub unsafe extern "C" fn ts_frame_positions(
 ) -> Status {
     with_context(context, |ctx| {
         // SAFETY: the entry point's contract.
-        let asked = teistro::PositionsRequest::from_json(unsafe {
+        let asked = teistro::FramePositionsRequest::from_json(unsafe {
             crate::support::text(request_json, "request_json")
         }?)?;
         let answer = ctx.sdk().frame().positions(&asked)?;

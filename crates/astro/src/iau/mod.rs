@@ -567,7 +567,7 @@ fn nutation_node(node: f64) -> (Nutation, Rates) {
     }
     let key = node.to_bits();
     // Consecutive nodes take consecutive slots, so a span of up to
-    // `NUTATION_NODES` nodes (256 days) is held whole.
+    // `NUTATION_NODES` nodes (1024 days) is held whole.
     #[allow(
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
@@ -589,11 +589,15 @@ fn nutation_node(node: f64) -> (Nutation, Rates) {
     found
 }
 
-/// How many grid nodes a thread keeps: 512 nodes, 256 days, about 24 KiB.
-const NUTATION_NODES: usize = 512;
+/// How many grid nodes a thread keeps: 2048 nodes, 1024 days, about 96 KiB.
+/// A year's almanac sweeps the year more than once and looks ahead past
+/// it, so a cache shorter than the sweep sums every node again on each
+/// pass: at 512 nodes the year scenario cost 7.7% more instructions than
+/// the series alone.
+const NUTATION_NODES: usize = 2048;
 
 /// [`NUTATION_NODES`] as the node arithmetic reads it.
-const NUTATION_NODES_F64: f64 = 512.0;
+const NUTATION_NODES_F64: f64 = 2048.0;
 
 /// How many instants' nutations a thread keeps, direct-mapped by the
 /// instant's bits. A year's almanac reads the sky at thousands of

@@ -1,6 +1,6 @@
 # Nutation on a grid (SR-120)
 
-**Status:** done in `astro::iau::nutation`. Consumer brief addendum 8, SR-120.
+Status: `implemented`, 2026-12-01, in `astro::iau::nutation`. Consumer brief addendum 8, SR-120.
 
 ## 1. The cost
 
@@ -19,8 +19,9 @@ measured 40% of a month's cells).
 J2000.0 and interpolates between the two nodes either side with a cubic
 Hermite, using the series' own term-by-term rates at each node (both
 nutations' rates are summed with the values). A node is summed once a
-thread and kept direct-mapped by its index (512 nodes, 256 days, about
-24 KiB), so a month's sweeps, which revisit the same sixty nodes, sum each
+thread and kept direct-mapped by its index (2048 nodes, 1024 days, about
+96 KiB, sized to a year's sweeps and their lookahead: at 512 nodes a
+year's almanac cost 7.7% more instructions than the series alone), so a month's sweeps, which revisit the same sixty nodes, sum each
 once and every instant between is a few multiplications.
 
 **Error.** The Hermite remainder is at most h⁴/384 · max|f⁗|. The

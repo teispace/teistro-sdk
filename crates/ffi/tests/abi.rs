@@ -12035,7 +12035,7 @@ fn positions_cross_as_json_as_the_facade_answers_them() {
         .build()
         .unwrap()
         .frame()
-        .positions(&teistro::PositionsRequest::from_json(asked).unwrap())
+        .positions(&teistro::FramePositionsRequest::from_json(asked).unwrap())
         .unwrap();
     assert_eq!(
         crossed,
