@@ -556,8 +556,13 @@ impl<P: EphemerisProvider + ?Sized> Sources for ProviderSources<'_, P> {
         let t = JulianDay::<Ut1>::literal(at.get());
         let mut grahas = [0.0; 9];
         let mut speeds = [0.0; 9];
-        for ((slot, speed), body) in grahas.iter_mut().zip(&mut speeds).zip(&self.bodies) {
-            (*slot, *speed) = sidereal.longitude_and_speed(*body, t)?;
+        // Every graha in one request: the instant's own work (its ΔT,
+        // precession, nutation and the zodiac's offset) is done once
+        // rather than once a graha, to the same bits.
+        let mut read = Vec::with_capacity(self.bodies.len());
+        sidereal.longitudes_and_speeds_at(&self.bodies, t, &mut read)?;
+        for ((slot, speed), (longitude, rate)) in grahas.iter_mut().zip(&mut speeds).zip(read) {
+            (*slot, *speed) = (longitude, rate);
         }
         // Ketu is Rahu's opposite, and moves with it.
         grahas[8] = (grahas[7] + 180.0).rem_euclid(360.0);

@@ -58,6 +58,14 @@ the previous release, not by nobody having looked.
   `nut00b` stays the exact ERFA port. The panchanga scenario runs on half
   the instructions under callgrind (29.8 M to 14.7 M). **Numbers:** every
   apparent and true-basis value moves by under 0.01 mas; no settings hash moves.
+- **A muhurta search asks for its sky in one call (SR-120).**
+  `Longitudes::longitudes_and_speeds_at` gives many bodies at one
+  instant. The provider-backed source answers it in one request, so the
+  instant's ΔT, precession, nutation and sidereal offset are computed
+  once rather than once per graha. Raman's 90-day search makes 22 488
+  provider calls instead of 116 065 (`03-design/muhurta-measured.md`),
+  which is the round trips a hosted provider pays across a binding.
+  **Numbers:** none move; the values are the single-body calls' to the bit.
 - **The wasm module timed against native (SR-120).** `cargo xtask
   measure-wasm-speed` times the app-speed requests through the Node addon
   and the wasm module in one Node. `check-wasm-speed` fails a module median
