@@ -466,6 +466,9 @@ jobs:
       - name: FFI cost page (what each binding pays to cross, every figure held to the results schema)
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: cargo xtask check-ffi-cost
+      - name: Wasm speed page (each request on the wasm module held to a ratio of the Node addon's, every figure held to the results schema)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: cargo xtask check-wasm-speed
       - name: Property register (each of the quality bar's property invariants held by a named test, its boundary generator called)
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: cargo xtask check-properties

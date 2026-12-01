@@ -415,6 +415,7 @@ mod vimshopaka;
 mod vsop;
 mod wasm_binding;
 mod wasm_crates;
+mod wasm_speed;
 mod western_aspects;
 mod western_houses;
 mod wheel;
@@ -518,6 +519,11 @@ const PASSES: &[Pass] = &[
     ("app-speed", app_speed::generate, app_speed::check_generated),
     ("ffi-cost", ffi_cost::generate, ffi_cost::check_generated),
     ("micro", micro::generate, micro::check_generated),
+    (
+        "wasm-speed",
+        wasm_speed::generate,
+        wasm_speed::check_generated,
+    ),
     ("ab", ab::generate, ab::check_generated),
     ("compat", compat::generate, compat::check_generated),
     (
@@ -709,6 +715,7 @@ fn mobile_command(command: &str, args: &[String]) -> Option<i32> {
         )),
         "measure-ffi-cost" => Some(ffi_cost::measure(&repo_root())),
         "measure-micro" => Some(micro::measure(&repo_root())),
+        "measure-wasm-speed" => Some(wasm_speed::measure(&repo_root())),
         "measure-ab" => Some(ab::measure(&repo_root())),
         "app-speed-device" => Some(app_speed_device::run(
             &repo_root(),
@@ -873,7 +880,7 @@ fn usage() -> i32 {
          check-dco BASE HEAD | check-fixtures | check-catalogue | check-calendars | \
          check-time | check-accuracy | check-intl | check-ffi | check-c | check-node | check-asan [node|python] | check-wasm | \
          check-dart | check-flutter [android|ios|ios-simulator|android-emulator] | check-pub [--dist DIR] | check-published VERSION | check-python | check-java | check-rust | check-parity | check-lints | \
-         check-versions | check-packages | zone-pack --from DIR --version V --out FILE | measure-mobile [ROW...] | measure-ffi-cost | measure-micro | measure-ab | app-speed-device ROW | \
+         check-versions | check-packages | zone-pack --from DIR --version V --out FILE | measure-mobile [ROW...] | measure-ffi-cost | measure-micro | measure-wasm-speed | measure-ab | app-speed-device ROW | \
          conformance --from DIR | check-conformance --from DIR | \
          check-package | sizes --from DIR [--why SENTENCE] | sizes --measure | sizes --render | check-sizes [--from DIR] | coverage --from FILE | coverage --bindings DIR | check-coverage [--from FILE] [--bindings DIR] | check-doc-examples | mutants --from DIR | mutants --matrix | check-mutants [--from DIR] | check-abi [--against REF] | check-site | check-guides | check-adapter [--adapter DIR] | relock-adapter [--adapter DIR] | check-properties | check-tag TAG | version [X] | changelog-entry X | \
          package [TARGET] | package wasm | package stage [--partial] | \
