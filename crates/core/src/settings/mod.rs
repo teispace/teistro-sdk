@@ -37,9 +37,9 @@ use crate::error::{Error, Status};
 use crate::quantity::Depth;
 pub use crate::varga_rows::VargaChoice;
 pub use explain::{
-    Knob, KnobDifference, KnobExplained, KnobShape, KnobSource, KnobTier, KnobValue, KnobValues,
-    Layer, Moves, Origin, Origins, SettingsDiff, SettingsDiffQuery, SettingsExplained,
-    SettingsQuery,
+    EffectSize, EffectUnit, KNOB_EFFECTS, KNOB_EFFECTS_MEASURED, Knob, KnobDifference, KnobEffect,
+    KnobExplained, KnobShape, KnobSource, KnobTier, KnobValue, KnobValues, Layer, Moves, Origin,
+    Origins, SettingsDiff, SettingsDiffQuery, SettingsExplained, SettingsQuery,
 };
 pub use knobs::{
     AfterCycle, AmritKalam, AntardashaPlace, AshtakavargaGoodFrom, AshtottariGrouping,

@@ -516,6 +516,125 @@ pub struct KnobExplained {
     /// The coherence rules it takes part in, by id: the combinations
     /// the settings refuse or warn of (`COHERENCE_RULES`, SR-117).
     pub incompatible: Vec<String>,
+    /// Its effect measured, where it is one number with a unit
+    /// ([`KNOB_EFFECTS`], SR-117); none where the note alone says it.
+    pub size: Option<EffectSize>,
+}
+
+/// The unit of a measured effect.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum EffectUnit {
+    /// Seconds of arc.
+    Arcsec,
+    /// Minutes of arc.
+    Arcmin,
+    /// Degrees.
+    Deg,
+    /// Seconds of time.
+    Seconds,
+    /// Minutes of time.
+    Minutes,
+    /// Days.
+    Days,
+}
+
+/// A knob's effect measured: one value against another over a span
+/// (SR-117), what [`KNOB_EFFECTS`] declares and `settings.explain`
+/// carries as a knob's `size`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct KnobEffect {
+    /// `group.knob`.
+    pub knob: &'static str,
+    /// The value measured against, the root's.
+    pub against: &'static str,
+    /// The value measured.
+    pub value: &'static str,
+    /// The unit of `typical` and `largest`.
+    pub unit: EffectUnit,
+    /// The median difference over the span.
+    pub typical: f64,
+    /// The largest difference over the span.
+    pub largest: f64,
+}
+
+/// How each frame knob was measured: the built-in ephemeris over 1900 to
+/// 2100 every 3.1 days, the place-dependent ones from Kathmandu
+/// (`crates/sdk/tests/settings_effects.rs`, which holds each row to its
+/// measurement).
+pub const KNOB_EFFECTS_MEASURED: &str =
+    "built-in ephemeris, 1900 to 2100 every 3.1 days, Kathmandu where a place matters";
+
+/// The knobs whose effect is one number with a unit, measured (SR-117).
+/// A knob with no row has its effect note alone.
+///
+/// ```
+/// use teistro_core::settings::{EffectUnit, KNOB_EFFECTS};
+///
+/// let node = KNOB_EFFECTS.iter().find(|effect| effect.knob == "frame.node").unwrap();
+/// assert_eq!((node.unit, node.largest), (EffectUnit::Arcmin, 117.96));
+/// ```
+pub const KNOB_EFFECTS: &[KnobEffect] = &[
+    // The true node against the mean.
+    KnobEffect {
+        knob: "frame.node",
+        against: "MEAN",
+        value: "TRUE",
+        unit: EffectUnit::Arcmin,
+        typical: 62.68,
+        largest: 117.96,
+    },
+    // The Moon from Kathmandu against the Earth's centre.
+    KnobEffect {
+        knob: "frame.centre",
+        against: "GEOCENTRIC",
+        value: "TOPOCENTRIC",
+        unit: EffectUnit::Arcmin,
+        typical: 33.23,
+        largest: 61.42,
+    },
+    // True places against apparent, Mercury's, the most moved.
+    KnobEffect {
+        knob: "frame.positions",
+        against: "APPARENT",
+        value: "TRUE",
+        unit: EffectUnit::Arcsec,
+        typical: 30.5,
+        largest: 60.7,
+    },
+];
+
+/// A knob's measured effect, as a record writes a [`KnobEffect`].
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct EffectSize {
+    /// The value measured against, the root's.
+    pub against: String,
+    /// The value measured.
+    pub value: String,
+    /// The unit of `typical` and `largest`.
+    pub unit: EffectUnit,
+    /// The median difference over the span.
+    pub typical: f64,
+    /// The largest difference over the span.
+    pub largest: f64,
+    /// How it was measured.
+    pub measured: String,
+}
+
+impl From<&KnobEffect> for EffectSize {
+    fn from(effect: &KnobEffect) -> EffectSize {
+        EffectSize {
+            against: effect.against.to_owned(),
+            value: effect.value.to_owned(),
+            unit: effect.unit,
+            typical: effect.typical,
+            largest: effect.largest,
+            measured: KNOB_EFFECTS_MEASURED.to_owned(),
+        }
+    }
 }
 
 /// What values a knob takes, as a record writes [`KnobShape`].
@@ -682,6 +801,10 @@ impl Resolved {
                     tier: knob.tier,
                     values: knob.shape.into(),
                     incompatible: knob.incompatible(),
+                    size: KNOB_EFFECTS
+                        .iter()
+                        .find(|effect| effect.knob == knob.path())
+                        .map(EffectSize::from),
                 })
             })
             .collect::<Result<Vec<_>, Error>>()?;

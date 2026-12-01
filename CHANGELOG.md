@@ -63,9 +63,15 @@ the previous release, not by nobody having looked.
   screen shows it (`tier`: `BASIC`, `ADVANCED` or `EXPERT`), what values
   it takes (`values`: a closed set's keys, a catalogue kind, a map, a
   structure, a number or a text) and the coherence rules it takes part in
-  (`incompatible`, by id). The rules are declared in one table,
-  `COHERENCE_RULES`, with each rule's severity and knobs. Numbers: no
-  value or hash moves; three fields are added to each explained knob.
+  (`incompatible`, by id), its name in the context's locale (`label`, in
+  en, ne, hi and sa) and, for the frame knobs measured, its effect as
+  numbers (`size`: the typical and the largest difference over 1900 to
+  2100: the true node 62.68′ and 117.96′ from the mean, the Moon from
+  Kathmandu 33.23′ and 61.42′ from the Earth's centre, Mercury's true
+  place 30.5″ and 60.7″ from its apparent one). The rules are declared
+  in one table, `COHERENCE_RULES`, with each rule's severity and knobs.
+  Numbers: no value or hash moves; five fields are added to each
+  explained knob.
 
 - **A month cell's date goes back in unchanged (JavaScript).** Month cells
   handed back a date whose `calendar` and `era` carried serde's spelling

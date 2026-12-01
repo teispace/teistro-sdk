@@ -21,7 +21,28 @@
 
 use teistro::{Context, Ephemeris};
 use teistro_core::quantity::{Altitude, Latitude, Longitude, Place};
+use teistro_core::settings::{KNOB_EFFECTS, KnobEffect};
 use teistro_port_ephemeris::{Body, Centre, Corrections, Frame, PositionRequest, TimeScale};
+
+/// `knob`'s row of the effect table settings.explain reports.
+fn row(knob: &str) -> &'static KnobEffect {
+    KNOB_EFFECTS
+        .iter()
+        .find(|effect| effect.knob == knob)
+        .unwrap_or_else(|| panic!("{knob} has no row in KNOB_EFFECTS"))
+}
+
+/// Whether a measurement is its table row, to a hundredth of the row.
+fn holds(knob: &str, typical: f64, largest: f64) {
+    let effect = row(knob);
+    let near = |measured: f64, declared: f64| (measured - declared).abs() <= declared / 100.0;
+    assert!(
+        near(typical, effect.typical) && near(largest, effect.largest),
+        "{knob}: measured {typical} and {largest}, the table says {} and {}",
+        effect.typical,
+        effect.largest
+    );
+}
 
 /// 1900 to 2100 every `step` days.
 fn instants(step: f64) -> Vec<f64> {
@@ -116,6 +137,7 @@ fn node(step: f64) -> (f64, f64) {
 fn the_true_node_stands_up_to_two_degrees_from_the_mean() {
     let (arcmin, typical) = node(FINE);
     println!("frame.node: largest {arcmin:.2}′ typical {typical:.2}′");
+    holds("frame.node", typical, arcmin);
     assert!(
         (117.0..=118.0).contains(&arcmin),
         "{arcmin}′, the note says up to 1°58′"
@@ -157,6 +179,8 @@ fn apparent_positions_stand_seconds_from_true_ones() {
         .map(|body| typical(&apparent, &true_places, body, bodies.len()) * 3600.0)
         .collect();
     println!("frame.positions: {bodies:?} largest {arcsec:.1?}″ typical {typical:.1?}″");
+    // The table's row is Mercury's, the most moved.
+    holds("frame.positions", typical[2], arcsec[2]);
     assert!((20.5..=21.0).contains(&arcsec[0]), "the Sun {}″", arcsec[0]);
     assert!(arcsec[1] < 1.0, "the Moon {}″", arcsec[1]);
     let worst = arcsec.iter().copied().fold(0.0, f64::max);
@@ -197,6 +221,7 @@ fn centre(step: f64) -> (f64, f64) {
 fn the_place_moves_the_moon_by_up_to_a_degree() {
     let (arcmin, typical) = centre(FINE);
     println!("frame.centre: largest {arcmin:.2}′ typical {typical:.2}′");
+    holds("frame.centre", typical, arcmin);
     assert!(
         (61.0..=62.0).contains(&arcmin),
         "{arcmin}′, the note says up to 61′"
@@ -208,7 +233,13 @@ fn the_place_moves_the_moon_by_up_to_a_degree() {
 #[test]
 fn a_coarse_sample_stays_inside_each_note() {
     let (node, _) = node(COARSE);
-    assert!((90.0..=118.0).contains(&node), "frame.node {node}′");
+    assert!(
+        (90.0..=row("frame.node").largest).contains(&node),
+        "frame.node {node}′"
+    );
     let (centre, _) = centre(COARSE);
-    assert!((40.0..=62.0).contains(&centre), "frame.centre {centre}′");
+    assert!(
+        (40.0..=row("frame.centre").largest).contains(&centre),
+        "frame.centre {centre}′"
+    );
 }
