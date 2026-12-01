@@ -5,11 +5,17 @@ description: "**A consumer profile's document checked** (SR-109, `03-design/sett
 
 **A consumer profile's document checked** (SR-109, `03-design/settings-and-profiles.md` §3.5) over this context's own profiles (`options.profiles_json`), which it may extend, as canonical JSON: `{id, version, hash, canonical, settingsHash, warnings}`. `hash` is what every answer under it is stamped with (the `profile.document` convention), `canonical` the document's canonical text and `settingsHash` the hash of the settings it resolves to. A document with the id of one of this context's replaces it, so a new version is checked against the rest. Nothing is built; a refusal is the one a build would give, named under `profile` (`profile.patch.frame.node` for a value a lock under it holds).
 
+<Tabs items={['C']}>
+<Tab value="C">
+
 ```c
 ts_status ts_context_check_profile(const ts_context * context, const char * profile_json, ts_string * out_json);
 ```
 
-No operation of a context calls this by name. A binding calls it itself, opening the library, freeing what the library handed back or reading an error, or offers it outside a context, as the library's version and the fixed-day arithmetic are.
+</Tab>
+</Tabs>
+
+Reached from `(root).check_profile` on the surface; [the surface](/docs/surface) says how each binding spells a path.
 
 ## Parameters
 
