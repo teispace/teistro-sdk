@@ -848,6 +848,18 @@ mod tests {
     }
 
     #[test]
+    fn a_mean_sky_is_asked_of_the_provider_inside() {
+        // The memo keeps true places only: a mean one goes through.
+        let cached = CachingProvider::new(TestProvider::new());
+        let jds = grid(&[2_451_545.0]);
+        let request = PositionRequest::new(&jds, TimeScale::Ut1, &BODIES, Frame::CANONICAL);
+        assert!(matches!(
+            cached.mean_positions(&request),
+            Err(ProviderError::Unsupported { .. })
+        ));
+    }
+
+    #[test]
     fn an_overlapping_grid_asks_only_for_what_is_missing() {
         // This is the shape a batch actually makes: consecutive days scan
         // windows that share all but their ends, and since the samples are

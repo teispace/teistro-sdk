@@ -1059,4 +1059,91 @@ mod tests {
                 .is_err()
         );
     }
+
+    /// A provider whose mean sky is its true one moved by a degree, so a
+    /// mean answer is told from a true one.
+    struct Madhyama(TestProvider);
+
+    impl EphemerisProvider for Madhyama {
+        fn capabilities(&self) -> Capabilities {
+            self.0.capabilities()
+        }
+
+        fn positions(
+            &self,
+            request: &PositionRequest<'_>,
+        ) -> Result<PositionColumns, ProviderError> {
+            self.0.positions(request)
+        }
+
+        fn mean_positions(
+            &self,
+            request: &PositionRequest<'_>,
+        ) -> Result<PositionColumns, ProviderError> {
+            let mut columns = self.0.positions(request)?;
+            for lon in &mut columns.lon {
+                *lon += 1.0;
+            }
+            Ok(columns)
+        }
+    }
+
+    #[test]
+    fn a_mean_sky_answers_its_planets_mean_and_the_rest_as_the_provider_inside() {
+        let jds = [2_451_545.0];
+        let request = PositionRequest::new(&jds, TimeScale::Ut1, &[Body::Mars], Frame::CANONICAL);
+        let (inside, mean) = (
+            Madhyama(TestProvider::new()),
+            MeanSky(Madhyama(TestProvider::new())),
+        );
+        let lon = |columns: PositionColumns| columns.lon.first().copied().unwrap();
+        let (true_lon, mean_lon) = (
+            lon(inside.positions(&request).unwrap()),
+            lon(mean.positions(&request).unwrap()),
+        );
+        assert!((mean_lon - true_lon - 1.0).abs() < 1e-12);
+        assert_eq!(lon(mean.mean_positions(&request).unwrap()), mean_lon);
+        let conventions = Conventions::STANDARD;
+        let jd = jds[0];
+        let same = |a: &dyn std::fmt::Debug, b: &dyn std::fmt::Debug| {
+            assert_eq!(format!("{a:?}"), format!("{b:?}"));
+        };
+        same(
+            &mean.obliquity(jd, TimeScale::Tt, conventions),
+            &inside.obliquity(jd, TimeScale::Tt, conventions),
+        );
+        same(
+            &mean.delta_t(jd, conventions.delta_t),
+            &inside.delta_t(jd, conventions.delta_t),
+        );
+        same(
+            &mean.ayanamsha_deg(
+                jd,
+                TimeScale::Tt,
+                Ayanamsha::Lahiri,
+                AyanamshaBasis::True,
+                conventions,
+            ),
+            &inside.ayanamsha_deg(
+                jd,
+                TimeScale::Tt,
+                Ayanamsha::Lahiri,
+                AyanamshaBasis::True,
+                conventions,
+            ),
+        );
+        same(&mean.dut1_seconds(jd), &inside.dut1_seconds(jd));
+        let place = Place::new(
+            Latitude::literal(27.7172),
+            Longitude::literal(85.324),
+            Altitude::literal(1400.0),
+        );
+        let angles = AnglesRequest {
+            jd,
+            scale: TimeScale::Ut1,
+            place,
+            conventions,
+        };
+        same(&mean.angles(&angles), &inside.angles(&angles));
+    }
 }

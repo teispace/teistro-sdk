@@ -3258,6 +3258,26 @@ mod tests {
     }
 
     #[test]
+    fn mean_planets_beside_the_true_node_are_warned_of() {
+        let root = shipped(DEFAULT_PROFILE);
+        let warned = |planets: Planets, node: Node| -> Vec<&'static str> {
+            let mut patch = SettingsPatch::default();
+            patch.frame.planets = Some(planets);
+            patch.frame.node = Some(node);
+            root.resolve(&patch)
+                .expect("a warning, not an error")
+                .warnings
+                .iter()
+                .map(|w| w.rule)
+                .filter(|rule| rule.starts_with("planets-"))
+                .collect()
+        };
+        assert_eq!(warned(Planets::Mean, Node::True), ["planets-mean-node"]);
+        assert_eq!(warned(Planets::Mean, Node::Mean), Vec::<&str>::new());
+        assert_eq!(warned(Planets::True, Node::True), Vec::<&str>::new());
+    }
+
+    #[test]
     fn every_horizon_knob_is_held_to_the_same_rules() {
         // SR-102: the moonrise and the eclipse horizon are refused at their
         // own knob for what the sunrise is refused for; each named pair of
