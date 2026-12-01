@@ -61,8 +61,9 @@ fn longitudes(
         .lon
 }
 
-/// The largest separation in longitude, in degrees, between two grids.
-fn largest(a: &[f64], b: &[f64], body: usize, bodies: usize) -> f64 {
+/// Every separation in longitude, in degrees, between two grids, for
+/// one body of `bodies`.
+fn separations(a: &[f64], b: &[f64], body: usize, bodies: usize) -> Vec<f64> {
     a.iter()
         .zip(b)
         .enumerate()
@@ -71,11 +72,26 @@ fn largest(a: &[f64], b: &[f64], body: usize, bodies: usize) -> f64 {
             let d = (x - y).rem_euclid(360.0);
             d.min(360.0 - d)
         })
+        .collect()
+}
+
+/// The largest separation in longitude, in degrees, between two grids.
+fn largest(a: &[f64], b: &[f64], body: usize, bodies: usize) -> f64 {
+    separations(a, b, body, bodies)
+        .into_iter()
         .fold(0.0, f64::max)
 }
 
-/// The true node's distance from the mean one, arcminutes.
-fn node(step: f64) -> f64 {
+/// The typical separation: the median, in degrees (SR-117's `typical`).
+fn typical(a: &[f64], b: &[f64], body: usize, bodies: usize) -> f64 {
+    let mut all = separations(a, b, body, bodies);
+    all.sort_by(f64::total_cmp);
+    all[all.len() / 2]
+}
+
+/// The true node's largest and typical distance from the mean one,
+/// arcminutes.
+fn node(step: f64) -> (f64, f64) {
     let sdk = context();
     let jds = instants(step);
     let both = longitudes(
@@ -87,7 +103,10 @@ fn node(step: f64) -> f64 {
     );
     let mean: Vec<f64> = both.iter().step_by(2).copied().collect();
     let true_node: Vec<f64> = both.iter().skip(1).step_by(2).copied().collect();
-    largest(&mean, &true_node, 0, 1) * 60.0
+    (
+        largest(&mean, &true_node, 0, 1) * 60.0,
+        typical(&mean, &true_node, 0, 1) * 60.0,
+    )
 }
 
 /// `frame.node`: the true node stands up to 1°58′ from the mean one
@@ -95,8 +114,8 @@ fn node(step: f64) -> f64 {
 #[test]
 #[ignore = "a measurement: a minute in a release build"]
 fn the_true_node_stands_up_to_two_degrees_from_the_mean() {
-    let arcmin = node(FINE);
-    println!("frame.node: {arcmin:.2}′");
+    let (arcmin, typical) = node(FINE);
+    println!("frame.node: largest {arcmin:.2}′ typical {typical:.2}′");
     assert!(
         (117.0..=118.0).contains(&arcmin),
         "{arcmin}′, the note says up to 1°58′"
@@ -134,7 +153,10 @@ fn apparent_positions_stand_seconds_from_true_ones() {
     let arcsec: Vec<f64> = (0..bodies.len())
         .map(|body| largest(&apparent, &true_places, body, bodies.len()) * 3600.0)
         .collect();
-    println!("frame.positions: {bodies:?} {arcsec:.1?}″");
+    let typical: Vec<f64> = (0..bodies.len())
+        .map(|body| typical(&apparent, &true_places, body, bodies.len()) * 3600.0)
+        .collect();
+    println!("frame.positions: {bodies:?} largest {arcsec:.1?}″ typical {typical:.1?}″");
     assert!((20.5..=21.0).contains(&arcsec[0]), "the Sun {}″", arcsec[0]);
     assert!(arcsec[1] < 1.0, "the Moon {}″", arcsec[1]);
     let worst = arcsec.iter().copied().fold(0.0, f64::max);
@@ -144,8 +166,9 @@ fn apparent_positions_stand_seconds_from_true_ones() {
     );
 }
 
-/// The Moon from Kathmandu against the Earth's centre, arcminutes.
-fn centre(step: f64) -> f64 {
+/// The Moon from Kathmandu against the Earth's centre, largest and
+/// typical, arcminutes.
+fn centre(step: f64) -> (f64, f64) {
     let sdk = context();
     let jds = instants(step);
     let kathmandu = Place::new(
@@ -161,7 +184,10 @@ fn centre(step: f64) -> f64 {
         Frame::CANONICAL.with_centre(Centre::Topocentric),
         Some(kathmandu),
     );
-    largest(&geocentric, &topocentric, 0, 1) * 60.0
+    (
+        largest(&geocentric, &topocentric, 0, 1) * 60.0,
+        typical(&geocentric, &topocentric, 0, 1) * 60.0,
+    )
 }
 
 /// `frame.centre`: from Kathmandu the Moon stands up to 61′ from where
@@ -169,8 +195,8 @@ fn centre(step: f64) -> f64 {
 #[test]
 #[ignore = "a measurement: a minute in a release build"]
 fn the_place_moves_the_moon_by_up_to_a_degree() {
-    let arcmin = centre(FINE);
-    println!("frame.centre: {arcmin:.2}′");
+    let (arcmin, typical) = centre(FINE);
+    println!("frame.centre: largest {arcmin:.2}′ typical {typical:.2}′");
     assert!(
         (61.0..=62.0).contains(&arcmin),
         "{arcmin}′, the note says up to 61′"
@@ -181,8 +207,8 @@ fn the_place_moves_the_moon_by_up_to_a_degree() {
 /// comes near it.
 #[test]
 fn a_coarse_sample_stays_inside_each_note() {
-    let node = node(COARSE);
+    let (node, _) = node(COARSE);
     assert!((90.0..=118.0).contains(&node), "frame.node {node}′");
-    let centre = centre(COARSE);
+    let (centre, _) = centre(COARSE);
     assert!((40.0..=62.0).contains(&centre), "frame.centre {centre}′");
 }
