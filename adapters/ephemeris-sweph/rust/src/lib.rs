@@ -545,6 +545,7 @@ mod tests {
             observer,
             speeds: true,
             conventions: Conventions::STANDARD.with_delta_t(LIBRARY_DELTA_T),
+            sweep: false,
         }
     }
 

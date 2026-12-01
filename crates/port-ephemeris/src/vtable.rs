@@ -272,7 +272,8 @@ pub enum ProviderCode {
 ///     frame_bits: Frame::CANONICAL.to_bits(),
 ///     speeds: 1,
 ///     has_observer: 0,
-///     reserved: [0; 2],
+///     sweep: 0,
+///     reserved: [0; 1],
 ///     observer: ObserverC { longitude_deg: 0.0, latitude_deg: 0.0, altitude_m: 0.0 },
 ///     jds: jds.as_ptr(),
 ///     jd_count: jds.len(),
@@ -350,7 +351,8 @@ impl ObserverC {
 ///     frame_bits: Frame::CANONICAL.to_bits(),
 ///     speeds: 1,
 ///     has_observer: 0,
-///     reserved: [0; 2],
+///     sweep: 0,
+///     reserved: [0; 1],
 ///     observer: ObserverC { longitude_deg: 0.0, latitude_deg: 0.0, altitude_m: 0.0 },
 ///     jds: jds.as_ptr(),
 ///     jd_count: jds.len(),
@@ -403,8 +405,14 @@ pub struct PositionRequestC {
     /// Whether `observer` is set.
     /// `api: flag`
     pub has_observer: u8,
+    /// Whether the caller is sweeping: it will ask again at nearby
+    /// instants, and a provider may answer from a fit it reuses
+    /// (`PositionRequest::sweep`). Taken from the reserved bytes in ABI 6,
+    /// so the struct keeps its size; a provider may ignore it.
+    /// `api: flag`
+    pub sweep: u8,
     /// Reserved, zero.
-    pub reserved: [u8; 2],
+    pub reserved: [u8; 1],
     /// The observer, which a topocentric frame needs.
     /// `api: present_if=has_observer`
     pub observer: ObserverC,
@@ -437,7 +445,8 @@ pub struct PositionRequestC {
 ///     frame_bits: Frame::CANONICAL.with_centre(Centre::Topocentric).to_bits(),
 ///     speeds: 0,
 ///     has_observer: 1,
-///     reserved: [0; 2],
+///     sweep: 0,
+///     reserved: [0; 1],
 ///     observer: ObserverC { longitude_deg: 85.324, latitude_deg: 27.7172, altitude_m: 1400.0 },
 ///     jds: jds.as_ptr(),
 ///     jd_count: jds.len(),
@@ -467,6 +476,8 @@ pub struct DecodedRequest<'a> {
     pub speeds: bool,
     /// The conventions.
     pub conventions: Conventions,
+    /// Whether the caller is sweeping.
+    pub sweep: bool,
 }
 
 impl DecodedRequest<'_> {
@@ -483,7 +494,8 @@ impl DecodedRequest<'_> {
     ///     frame_bits: Frame::CANONICAL.to_bits(),
     ///     speeds: 1,
     ///     has_observer: 0,
-    ///     reserved: [0; 2],
+    ///     sweep: 0,
+    ///     reserved: [0; 1],
     ///     observer: ObserverC { longitude_deg: 0.0, latitude_deg: 0.0, altitude_m: 0.0 },
     ///     jds: jds.as_ptr(),
     ///     jd_count: jds.len(),
@@ -506,6 +518,7 @@ impl DecodedRequest<'_> {
             observer: self.observer,
             speeds: self.speeds,
             conventions: self.conventions,
+            sweep: self.sweep,
         }
     }
 }
@@ -527,7 +540,8 @@ impl PositionRequestC {
     ///     frame_bits: Frame::CANONICAL.to_bits(),
     ///     speeds: 1,
     ///     has_observer: 0,
-    ///     reserved: [0; 2],
+    ///     sweep: 0,
+    ///     reserved: [0; 1],
     ///     observer: ObserverC { longitude_deg: 0.0, latitude_deg: 0.0, altitude_m: 0.0 },
     ///     jds: jds.as_ptr(),
     ///     jd_count: jds.len(),
@@ -592,6 +606,7 @@ impl PositionRequestC {
             observer,
             speeds: self.speeds != 0,
             conventions,
+            sweep: self.sweep != 0,
         })
     }
 }
@@ -614,7 +629,8 @@ impl PositionRequestC {
 ///     frame_bits: Frame::CANONICAL.to_bits(),
 ///     speeds: 1,
 ///     has_observer: 0,
-///     reserved: [0; 2],
+///     sweep: 0,
+///     reserved: [0; 1],
 ///     observer: ObserverC { longitude_deg: 0.0, latitude_deg: 0.0, altitude_m: 0.0 },
 ///     jds: jds.as_ptr(),
 ///     jd_count: jds.len(),
@@ -1652,7 +1668,8 @@ impl EphemerisProvider for VtableProvider {
             frame_bits: request.frame.to_bits(),
             speeds: u8::from(request.speeds),
             has_observer: u8::from(request.observer.is_some()),
-            reserved: [0; 2],
+            sweep: u8::from(request.sweep),
+            reserved: [0; 1],
             observer: request.observer.map_or(ObserverC::default(), ObserverC::of),
             jds: request.jds.as_ptr(),
             jd_count: request.jds.len(),

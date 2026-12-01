@@ -111,6 +111,9 @@ pub(crate) struct CellKey {
     speeds: bool,
     observer: Option<[u64; 3]>,
     conventions: [u64; 2],
+    /// A sweeping request may be answered from a fit, a few millionths
+    /// of an arcsecond from the sum a single ask gets: two questions.
+    sweep: bool,
 }
 
 /// A cell and the frame it was answered in.
@@ -391,6 +394,7 @@ impl CellKey {
             speeds: request.speeds,
             observer: request.observer.map(place_bits),
             conventions: request.conventions.bits(),
+            sweep: request.sweep,
         }
     }
 }
@@ -857,6 +861,19 @@ mod tests {
             cached.mean_positions(&request),
             Err(ProviderError::Unsupported { .. })
         ));
+    }
+
+    #[test]
+    fn a_sweeping_ask_is_its_own_cell() {
+        // A sweep may be answered from a fit, so a memo must not hand a
+        // chart the sweep's answer, nor the other way round.
+        let counter = CountingProvider::new(TestProvider::new()).watching_repeats();
+        let jds = grid(&[2_451_545.0]);
+        let request = PositionRequest::new(&jds, TimeScale::Ut1, &BODIES, Frame::CANONICAL);
+        counter.positions(&request).unwrap();
+        counter.positions(&request.sweeping()).unwrap();
+        let calls = counter.calls();
+        assert_eq!((calls.cells, calls.distinct_cells), (4, 4));
     }
 
     #[test]

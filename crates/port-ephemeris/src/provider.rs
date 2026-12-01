@@ -51,6 +51,12 @@ pub struct PositionRequest<'a> {
     /// are computed under. An engine answers under these or refuses the
     /// request; it never substitutes its own.
     pub conventions: Conventions,
+    /// Whether the caller is sweeping: it will ask again at nearby
+    /// instants, as a search does. A provider may then answer from a fit
+    /// it reuses across those instants, within the instant's own
+    /// resolution of what it would sum; it may also ignore the hint. A
+    /// chart, a single position or a grid does not set it.
+    pub sweep: bool,
 }
 
 impl<'a> PositionRequest<'a> {
@@ -78,6 +84,7 @@ impl<'a> PositionRequest<'a> {
             observer: None,
             speeds: true,
             conventions: Conventions::STANDARD,
+            sweep: false,
         }
     }
 
@@ -131,6 +138,23 @@ impl<'a> PositionRequest<'a> {
     pub const fn without_speeds(self) -> PositionRequest<'a> {
         PositionRequest {
             speeds: false,
+            ..self
+        }
+    }
+
+    /// The same request from a caller that is sweeping: it will ask
+    /// again at nearby instants.
+    ///
+    /// ```
+    /// use teistro_port_ephemeris::{Body, Frame, PositionRequest, TimeScale};
+    ///
+    /// let request = PositionRequest::new(&[2_451_545.0], TimeScale::Ut1, &[Body::Mars], Frame::CANONICAL);
+    /// assert_eq!((request.sweep, request.sweeping().sweep), (false, true));
+    /// ```
+    #[must_use]
+    pub const fn sweeping(self) -> PositionRequest<'a> {
+        PositionRequest {
+            sweep: true,
             ..self
         }
     }
