@@ -26,7 +26,7 @@ use teistro_core::error::Error;
 use teistro_core::quantity::{JulianDay, Tt, Ut1};
 use teistro_core::settings::{FrameBias, Nutation, OverridePolicy, SiderealTime};
 use teistro_port_ephemeris::{
-    Astronomy, Body, Capabilities, Cell, Centre, Conventions, Coordinates, Corrections,
+    Astronomy, Body, Capabilities, Cell, CellStatus, Centre, Conventions, Coordinates, Corrections,
     DeltaTEstimate, DistanceUnit, EphemerisProvider, Equinox, Frame, HorizonRequest, Models,
     Obliquity, Overrides, PositionColumns, PositionRequest, ProviderError, SpeedModel, TimeScale,
     Zodiac, ask_positions,
@@ -38,7 +38,7 @@ use crate::iau;
 use crate::precession::{self, PrecessionModel};
 use crate::scale::{tt_from_ut1, tt_of, ut1_from_tt};
 use crate::sky::{self, Apparent, ApparentPositions, Spherical};
-use crate::topocentric::Station;
+use crate::topocentric::{self, Station};
 
 /// Who computed a step.
 ///
@@ -1363,9 +1363,29 @@ impl<'p, P: EphemerisProvider + ?Sized> Completion<'p, P> {
         // and the Moon 9.3 from where it is seen.
         let rates =
             request.speeds || (wanted.corrections.light_time && !native.corrections.light_time);
-        if wanted.equinox != native.equinox {
-            self.precess(&mut columns, request, native, rates, &mut steps)?;
-            held.equinox = wanted.equinox;
+        // A J2000 request that is corrected or seen from a place goes by
+        // the equinox of date and comes back: the Earth's vectors the
+        // corrections read and the observer's station are both of date,
+        // so neither may meet J2000 columns (`03-design/frame-knobs.md`
+        // §3.3).
+        let via_date = wanted.equinox == Equinox::J2000
+            && native.equinox == Equinox::J2000
+            && (wanted.corrections != native.corrections || wanted.centre == Centre::Topocentric);
+        let working = if via_date {
+            Equinox::OfDate
+        } else {
+            wanted.equinox
+        };
+        if working == Equinox::OfDate && native.equinox == Equinox::J2000 {
+            self.precess(
+                &mut columns,
+                request,
+                held,
+                Equinox::OfDate,
+                rates,
+                &mut steps,
+            )?;
+            held.equinox = Equinox::OfDate;
         }
         // The corrections next, while the columns are still geocentric:
         // light time, deflection and aberration are all about the path
@@ -1397,6 +1417,17 @@ impl<'p, P: EphemerisProvider + ?Sized> Completion<'p, P> {
         }
         if wanted.centre != native.centre {
             self.recentre(&mut columns, request, held, &mut steps)?;
+        }
+        // Back to the equinox asked for, last of the steps of one epoch.
+        if held.equinox != wanted.equinox {
+            self.precess(
+                &mut columns,
+                request,
+                held,
+                wanted.equinox,
+                rates,
+                &mut steps,
+            )?;
         }
         // The zodiac is a shift of ecliptic longitude, so it is applied
         // while the columns are ecliptic: before a rotation out of the
@@ -1433,10 +1464,12 @@ impl<'p, P: EphemerisProvider + ?Sized> Completion<'p, P> {
     /// The columns carried from the equinox the provider answered in to
     /// the one the request asks for.
     ///
-    /// Only J2000 to the equinox of date is done, which is the direction
-    /// every consumer needs: a theory is stated at a fixed epoch and a
-    /// chart is cast in the equinox of its own moment. The other
-    /// direction is refused by the same name rather than guessed at.
+    /// J2000 to the equinox of date is the direction every chart needs: a
+    /// theory is stated at a fixed epoch and a chart is cast in the
+    /// equinox of its own moment. The mean equinox of date back to J2000
+    /// is its inverse, for a position asked on J2000 (SR-111); columns
+    /// that carry the nutation are refused by the same name, since the
+    /// precession alone would leave it in.
     ///
     /// Precession is defined on the equator, so an ecliptic frame is
     /// turned to the equator of J2000, precessed, and turned back to the
@@ -1447,13 +1480,16 @@ impl<'p, P: EphemerisProvider + ?Sized> Completion<'p, P> {
         &self,
         columns: &mut PositionColumns,
         request: &PositionRequest<'_>,
-        native: Frame,
+        held: Frame,
+        to: Equinox,
         rates: bool,
         steps: &mut Vec<Step>,
     ) -> Result<(), CompletionError> {
-        if native.equinox != Equinox::J2000 || request.frame.equinox != Equinox::OfDate {
-            return Err(CompletionError::Unsupported { step: "equinox" });
-        }
+        let direction = match (held.equinox, to) {
+            (Equinox::J2000, Equinox::OfDate) => Precessing::ToDate,
+            (Equinox::OfDate, Equinox::J2000) if !held.corrections.nutation => Precessing::ToJ2000,
+            _ => return Err(CompletionError::Unsupported { step: "equinox" }),
+        };
         if self.policy == OverridePolicy::NativeOnly {
             return Err(CompletionError::PolicyRefused {
                 step: "equinox",
@@ -1461,11 +1497,8 @@ impl<'p, P: EphemerisProvider + ?Sized> Completion<'p, P> {
             });
         }
         let model = self.sdk_precession()?;
-        let epoch = JulianDay::<Tt>::literal(2_451_545.0);
-        let from_obliquity = precession::mean_obliquity_deg(model, epoch);
         for (jd_index, jd) in request.jds.iter().enumerate() {
             let tt = self.tt_at(*jd, request.scale, steps)?;
-            let to_obliquity = precession::mean_obliquity_deg(model, tt);
             for body_index in 0..columns.body_count {
                 let Some(cell) = columns.at(jd_index, body_index) else {
                     continue;
@@ -1474,14 +1507,7 @@ impl<'p, P: EphemerisProvider + ?Sized> Completion<'p, P> {
                     columns.set_at(
                         jd_index,
                         body_index,
-                        precess_cell(
-                            cell,
-                            model,
-                            tt,
-                            native.coordinates,
-                            (from_obliquity, to_obliquity),
-                            rates,
-                        ),
+                        precess_cell(cell, (model, direction), tt, held.coordinates, rates),
                     );
                 }
             }
@@ -1620,6 +1646,9 @@ impl<'p, P: EphemerisProvider + ?Sized> Completion<'p, P> {
         native: Frame,
         steps: &mut Vec<Step>,
     ) -> Result<(), CompletionError> {
+        if native.centre == Centre::Geocentric && request.frame.centre == Centre::Heliocentric {
+            return self.heliocentre(columns, request, native, steps);
+        }
         if native.centre != Centre::Geocentric || request.frame.centre != Centre::Topocentric {
             return Err(CompletionError::Unsupported { step: "centre" });
         }
@@ -1668,6 +1697,79 @@ impl<'p, P: EphemerisProvider + ?Sized> Completion<'p, P> {
                     body_index,
                     station.seen(cell, *body, native.corrections, request.speeds),
                 );
+            }
+        }
+        push_once(
+            steps,
+            Step {
+                name: "centre",
+                implementation: Implementation::Sdk,
+            },
+        );
+        Ok(())
+    }
+
+    /// Geocentric columns seen from the Sun's centre: each body's place
+    /// less the geocentric Sun's, in the frame the columns hold
+    /// (`03-design/frame-knobs.md` §3.3). Any provider's geocentric sky
+    /// answers it, so no provider needs a heliocentric theory of its own.
+    ///
+    /// Geometric places only: light time, aberration and deflection are
+    /// all about the light reaching the Earth, and a heliocentric place
+    /// corrected by them would mix two observers. The Sun itself and the
+    /// lunar points, which have no heliocentric place, are refused cell by
+    /// cell. The barycentre is refused: no theory here holds the Sun's
+    /// offset from it.
+    fn heliocentre(
+        &self,
+        columns: &mut PositionColumns,
+        request: &PositionRequest<'_>,
+        held: Frame,
+        steps: &mut Vec<Step>,
+    ) -> Result<(), CompletionError> {
+        let corrections = held.corrections;
+        if corrections.light_time || corrections.aberration || corrections.deflection {
+            return Err(CompletionError::Unsupported {
+                step: "heliocentric corrections",
+            });
+        }
+        if self.policy == OverridePolicy::NativeOnly {
+            return Err(CompletionError::PolicyRefused {
+                step: "centre",
+                policy: self.policy,
+            });
+        }
+        // The Sun in the very frame the columns hold, by the same steps.
+        let sun = self.complete(
+            &PositionRequest {
+                bodies: &[Body::Sun],
+                frame: Frame {
+                    centre: Centre::Geocentric,
+                    ..held
+                },
+                observer: None,
+                ..*request
+            },
+            self.capabilities.native_frame,
+        )?;
+        for jd_index in 0..columns.jd_count {
+            let Some(origin) = sun.columns.at(jd_index, 0) else {
+                continue;
+            };
+            for (body_index, body) in request.bodies.iter().enumerate() {
+                let Some(cell) = columns.at(jd_index, body_index) else {
+                    continue;
+                };
+                let seen = if *body == Body::Sun || !body.is_placed() {
+                    Cell::failed(CellStatus::UnsupportedBody)
+                } else if !cell.is_ok() {
+                    cell
+                } else if !origin.is_ok() {
+                    Cell::failed(origin.status)
+                } else {
+                    topocentric::seen_from(cell, origin, request.speeds)
+                };
+                columns.set_at(jd_index, body_index, seen);
             }
         }
         push_once(
@@ -2087,27 +2189,47 @@ fn to_spherical(v: [f64; 3]) -> Spherical {
 /// transform applied a short step either side — so the precession
 /// matrix's own rate is neglected. It turns by about fifty arcseconds a
 /// year, which over the step used here is under a microarcsecond.
+/// Which way the equinox step carries the columns.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Precessing {
+    /// From J2000 to the mean equinox of date.
+    ToDate,
+    /// From the mean equinox of date to J2000.
+    ToJ2000,
+}
+
 fn precess_cell(
     cell: Cell,
-    model: PrecessionModel,
+    (model, direction): (PrecessionModel, Precessing),
     tt: JulianDay<Tt>,
     coordinates: Coordinates,
-    obliquities: (f64, f64),
     speeds: bool,
 ) -> Cell {
-    let (from_obliquity, to_obliquity) = obliquities;
+    // Each end's own mean obliquity: J2000's, and the instant's.
+    let epoch = precession::mean_obliquity_deg(model, JulianDay::<Tt>::literal(2_451_545.0));
+    let obliquities = |at: JulianDay<Tt>| {
+        let of_date = precession::mean_obliquity_deg(model, at);
+        match direction {
+            Precessing::ToDate => (epoch, of_date),
+            Precessing::ToJ2000 => (of_date, epoch),
+        }
+    };
     // The frame of date moves, so a place carried into it is carried with
     // the matrix and the obliquity **of its own instant**: a speed taken
     // through the matrix of the middle instant alone is the speed in a
     // frame that stood still, and lost the precession's own 50 arcseconds
     // a year from every body, which the conformance corpus found as
     // 3.8e-5 degrees a day in each.
-    let carry = |p: Spherical, at: JulianDay<Tt>, to_obliquity: f64| -> Spherical {
+    let carry = |p: Spherical, at: JulianDay<Tt>| -> Spherical {
+        let (from_obliquity, to_obliquity) = obliquities(at);
         let equatorial = match coordinates {
             Coordinates::Ecliptic => sky::ecliptic_to_equatorial(p, from_obliquity),
             Coordinates::Equatorial => p,
         };
-        let moved = precession::to_date(model, at, to_vector(equatorial));
+        let moved = match direction {
+            Precessing::ToDate => precession::to_date(model, at, to_vector(equatorial)),
+            Precessing::ToJ2000 => precession::to_j2000(model, at, to_vector(equatorial)),
+        };
         let of_date = to_spherical(moved);
         match coordinates {
             Coordinates::Ecliptic => sky::equatorial_to_ecliptic(of_date, to_obliquity),
@@ -2120,7 +2242,6 @@ fn precess_cell(
             lat_deg: cell.lat,
         },
         tt,
-        to_obliquity,
     );
     let (lon_speed, lat_speed) = if speeds {
         let h = 1e-3;
@@ -2132,7 +2253,6 @@ fn precess_cell(
                     lat_deg: cell.lat + cell.lat_speed * days,
                 },
                 at,
-                precession::mean_obliquity_deg(model, at),
             )
         };
         let (ahead, behind) = (step(h), step(-h));
@@ -2856,15 +2976,20 @@ mod tests {
         let error: Error = refusal.into();
         assert_eq!(error.field(), Some("observer"));
         assert!(error.to_string().contains("observer stands"));
-        // A centre this step is not about is refused by the same name.
-        for centre in [Centre::Heliocentric, Centre::Barycentric] {
-            let elsewhere = placeless.in_frame(Frame::CANONICAL.with_centre(centre));
-            assert_eq!(
-                completion.positions(&elsewhere).err(),
-                Some(CompletionError::Unsupported { step: "centre" }),
-                "{centre:?}"
-            );
-        }
+        // The barycentre is refused by the same name; the Sun's centre is
+        // taken from geometric places alone (SR-111).
+        let elsewhere = placeless.in_frame(Frame::CANONICAL.with_centre(Centre::Barycentric));
+        assert_eq!(
+            completion.positions(&elsewhere).err(),
+            Some(CompletionError::Unsupported { step: "centre" })
+        );
+        let apparent = placeless.in_frame(Frame::CANONICAL.with_centre(Centre::Heliocentric));
+        assert_eq!(
+            completion.positions(&apparent).err(),
+            Some(CompletionError::Unsupported {
+                step: "heliocentric corrections"
+            })
+        );
         // `native-only` refuses the SDK's own routine, which is the only
         // one left once the provider has said no.
         let native_only = self::completion(OverridePolicy::NativeOnly);
@@ -3011,11 +3136,10 @@ mod tests {
         );
     }
 
-    /// The other direction is still refused, by name. A theory stated at
-    /// J2000 is what the SDK has to carry forward; carrying a chart back
-    /// is a different question and is not guessed at.
+    /// Columns of the true equinox of date are refused J2000, by name:
+    /// the precession alone would leave the nutation in them.
     #[test]
-    fn of_date_to_j2000_is_still_refused() {
+    fn the_true_equinox_of_date_to_j2000_is_refused() {
         let completion = completion(OverridePolicy::PreferNative);
         let jds = [2_460_000.5];
         let request = PositionRequest::new(
@@ -3031,6 +3155,201 @@ mod tests {
             completion.positions(&request).err(),
             Some(CompletionError::Unsupported { step: "equinox" })
         );
+    }
+
+    /// A geometric provider with the Sun at 0° and one astronomical unit,
+    /// Mars at 90° and two, both on the ecliptic.
+    #[derive(Debug)]
+    struct Geometric;
+
+    impl EphemerisProvider for Geometric {
+        fn capabilities(&self) -> Capabilities {
+            Capabilities {
+                native_frame: Frame {
+                    corrections: Corrections::GEOMETRIC,
+                    ..Frame::CANONICAL
+                },
+                ..TestProvider.capabilities()
+            }
+        }
+
+        fn positions(
+            &self,
+            request: &PositionRequest<'_>,
+        ) -> Result<PositionColumns, ProviderError> {
+            let frame = self.capabilities().native_frame;
+            if request.frame != frame {
+                return Err(ProviderError::unsupported("only its own frame"));
+            }
+            let mut columns = PositionColumns::new(request.jds.len(), request.bodies.len(), frame);
+            for jd_index in 0..request.jds.len() {
+                for (body_index, body) in request.bodies.iter().enumerate() {
+                    let (lon, dist, lon_speed) = match body {
+                        Body::Sun => (0.0, 1.0, 1.0),
+                        _ => (90.0, 2.0, 0.5),
+                    };
+                    columns.set_at(
+                        jd_index,
+                        body_index,
+                        Cell {
+                            lon,
+                            dist,
+                            lon_speed,
+                            status: CellStatus::Ok,
+                            ..Cell::EMPTY
+                        },
+                    );
+                }
+            }
+            Ok(columns)
+        }
+    }
+
+    /// SR-111: a heliocentric place is the geocentric one less the
+    /// geocentric Sun; the Sun and the lunar points have none.
+    #[test]
+    fn a_heliocentric_place_is_the_geocentric_one_less_the_sun() {
+        static PROVIDER: Geometric = Geometric;
+        let completion = Completion::new(
+            &PROVIDER,
+            OverridePolicy::PreferNative,
+            DeltaTModel::TableThenModel,
+        );
+        let jds = [2_460_000.5];
+        let frame = Frame {
+            centre: Centre::Heliocentric,
+            ..PROVIDER.capabilities().native_frame
+        };
+        let request = PositionRequest::new(
+            &jds,
+            TimeScale::Tt,
+            &[Body::Mars, Body::Sun, Body::MeanNode],
+            frame,
+        );
+        let done = completion.positions(&request).unwrap();
+        assert!(done.step_keys().iter().any(|key| key == "centre:SDK"));
+        let mars = done.columns.at(0, 0).unwrap();
+        // From (1, 0, 0) to (0, 2, 0).
+        assert!((mars.dist - 5f64.sqrt()).abs() < 1e-12, "{}", mars.dist);
+        assert!(
+            (mars.lon - (180.0 - 2f64.atan().to_degrees())).abs() < 1e-9,
+            "{}",
+            mars.lon
+        );
+        for refused in [1, 2] {
+            assert_eq!(
+                done.columns.at(0, refused).unwrap().status,
+                CellStatus::UnsupportedBody
+            );
+        }
+        // `native-only` refuses the SDK's step.
+        let native_only = Completion::new(
+            &PROVIDER,
+            OverridePolicy::NativeOnly,
+            DeltaTModel::TableThenModel,
+        );
+        assert!(matches!(
+            native_only.positions(&request),
+            Err(CompletionError::PolicyRefused { step: "centre", .. })
+        ));
+    }
+
+    /// A provider answering on the mean equinox of date, light time and
+    /// all but the nutation, with one body fixed on that equinox's sky.
+    #[derive(Debug)]
+    struct AtMeanOfDate;
+
+    impl EphemerisProvider for AtMeanOfDate {
+        fn capabilities(&self) -> Capabilities {
+            Capabilities {
+                native_frame: Frame {
+                    corrections: Corrections {
+                        nutation: false,
+                        ..Corrections::APPARENT
+                    },
+                    ..Frame::CANONICAL
+                },
+                ..TestProvider.capabilities()
+            }
+        }
+
+        fn positions(
+            &self,
+            request: &PositionRequest<'_>,
+        ) -> Result<PositionColumns, ProviderError> {
+            let frame = self.capabilities().native_frame;
+            if request.frame != frame {
+                return Err(ProviderError::unsupported("only its own frame"));
+            }
+            AtJ2000
+                .positions(&request.in_frame(AtJ2000.capabilities().native_frame))
+                .map(|mut columns| {
+                    columns.frame = frame;
+                    columns
+                })
+        }
+    }
+
+    /// SR-111: the mean equinox of date carried back to J2000. A direction
+    /// fixed on the sky of a century after J2000 stands 1.396° less on
+    /// J2000's, the general precession's century, and at J2000 itself
+    /// nothing moves.
+    #[test]
+    fn the_mean_equinox_of_date_is_carried_back_to_j2000() {
+        static PROVIDER: AtMeanOfDate = AtMeanOfDate;
+        let completion = Completion::new(
+            &PROVIDER,
+            OverridePolicy::PreferNative,
+            DeltaTModel::TableThenModel,
+        );
+        let jds = [2_451_545.0, 2_488_070.0];
+        let frame = Frame {
+            equinox: Equinox::J2000,
+            ..PROVIDER.capabilities().native_frame
+        };
+        let request = PositionRequest::new(&jds, TimeScale::Tt, &[Body::Sun], frame);
+        let done = completion.positions(&request).unwrap();
+        assert!(done.step_keys().iter().any(|key| key == "equinox:SDK"));
+        let at = |jd_index| done.columns.at(jd_index, 0).unwrap();
+        assert!((at(0).lon - 100.0).abs() < 1e-6, "{}", at(0).lon);
+        let moved = 100.0 - at(1).lon;
+        assert!((1.39..1.40).contains(&moved), "{moved}");
+    }
+
+    /// The two directions of the equinox step undo each other.
+    #[test]
+    fn the_equinox_step_and_its_inverse_undo_each_other() {
+        let model = PrecessionModel::Iau2006;
+        let cell = Cell {
+            lon: 123.4,
+            lat: -3.2,
+            dist: 1.7,
+            lon_speed: 0.5,
+            lat_speed: 0.01,
+            dist_speed: 0.0,
+            status: teistro_port_ephemeris::CellStatus::Ok,
+            source: teistro_port_ephemeris::Source::UNKNOWN,
+        };
+        let tt = JulianDay::<Tt>::literal(2_470_000.0);
+        for coordinates in [Coordinates::Ecliptic, Coordinates::Equatorial] {
+            let there = precess_cell(cell, (model, Precessing::ToDate), tt, coordinates, true);
+            let back = precess_cell(there, (model, Precessing::ToJ2000), tt, coordinates, true);
+            assert!(
+                (back.lon - cell.lon).abs() < 1e-9,
+                "{coordinates:?} {}",
+                back.lon
+            );
+            assert!(
+                (back.lat - cell.lat).abs() < 1e-9,
+                "{coordinates:?} {}",
+                back.lat
+            );
+            assert!(
+                (back.lon_speed - cell.lon_speed).abs() < 1e-6,
+                "{}",
+                back.lon_speed
+            );
+        }
     }
 
     #[test]
