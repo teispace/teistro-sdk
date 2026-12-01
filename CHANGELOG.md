@@ -58,6 +58,11 @@ the previous release, not by nobody having looked.
   `nut00b` stays the exact ERFA port. The panchanga scenario runs on half
   the instructions under callgrind (29.8 M to 14.7 M). **Numbers:** every
   apparent and true-basis value moves by under 0.01 mas; no settings hash moves.
+- **The wasm module timed against native (SR-120).** `cargo xtask
+  measure-wasm-speed` times the app-speed requests through the Node addon
+  and the wasm module in one Node. `check-wasm-speed` fails a module median
+  past 3× the addon's (`05-testing/wasm-speed-measured.md`; first record
+  1.55× to 2.38×).
 - **Every value of a closed knob named, in four locales (SR-117).**
   `settings.explain` gives a closed knob's values as `choices`, each a
   `key` and its `label` in the context's locale (`MEAN`, "Mean node"),

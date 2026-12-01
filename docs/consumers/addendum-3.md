@@ -240,7 +240,7 @@ is scheduled in the roadmap (`07-roadmap/00-roadmap.md`, "SR-145").
 | SR-117 | P1 | open | rc.8 | Effect sizes and tiers in `settings.describe`. |
 | SR-118 | P1 | done | rc.6, on main | More coherence rules, the basis's among them. |
 | SR-119 | P1 | open | rc.9 | Change-point packs. |
-| SR-120 | P1 | in part | rc.15 | Nutation on a 12-hour grid, within 0.01 mas of IAU 2000B from 1800 to 2400; the panchanga scenario runs on half the instructions (`03-design/nutation-grid.md`). The wasm speed harness and the low-end Android gate are still open. |
+| SR-120 | P1 | in part | rc.15 | Nutation on a 12-hour grid, within 0.01 mas of IAU 2000B from 1800 to 2400; the panchanga scenario runs on half the instructions (`03-design/nutation-grid.md`). The wasm module is timed against the Node addon on every request and held to 3× it (`05-testing/wasm-speed-measured.md`: 1.55× to 2.38×). The low-end Android gate is still open. |
 | SR-121 | P2 | open | rc.9 | Sunrise packs for Nepal's local levels and the world's cities. |
 | SR-122 | P2 | open | rc.9 | The anniversary batch and thread efficiency. |
 
