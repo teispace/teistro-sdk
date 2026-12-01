@@ -10,7 +10,13 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
-## Unreleased
+## 1.0.0-rc.14
+
+The fourteenth release candidate of 1.0.0. Two almanacs compared now say
+why each day, month and festival differs, `settings.explain` gives every
+knob a tier, its values, its rules, a label in four locales and, for the
+frame knobs, a measured size, and Nepal's pack names five more days. It is
+released on GitHub only; no package goes to a registry.
 
 - **Two reckonings compared, with the reason on every row (SR-94).**
   `almanac.disagreements` now answers the lunations two reckonings name or
