@@ -201,8 +201,12 @@ fn requests() -> teistro_idl::records::Requests {
 /// name. Each is checked to have the enum's keys, and a request key set
 /// named like a boundary enum and not listed is refused, so the two never
 /// drift apart unseen.
-const REUSED_ENUMS: [&str; 15] = [
+const REUSED_ENUMS: [&str; 20] = [
     "Balance",
+    "Body",
+    "Centre",
+    "Coordinates",
+    "Equinox",
     "FortuneRule",
     "GocharFrom",
     "HitKind",
@@ -215,6 +219,7 @@ const REUSED_ENUMS: [&str; 15] = [
     "Saham",
     "Scale",
     "SectRule",
+    "TimeScale",
     "Triplicities",
     "WesternAspect",
 ];
