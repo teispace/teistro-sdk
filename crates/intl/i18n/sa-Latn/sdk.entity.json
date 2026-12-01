@@ -3529,6 +3529,11 @@
       "prose": "Bubāko Mukha Herne Dina",
       "iast": "Bubāko mukh herne din"
     },
+    "AAMAKO_MUKH_HERNE_DIN": {
+      "name": "Āmāko Mukha Herne Dina",
+      "prose": "Āmāko Mukha Herne Dina",
+      "iast": "Āmāko mukh herne din"
+    },
     "UDHAULI_PARVA": {
       "name": "Udhaulī Parva",
       "prose": "Udhaulī Parva",
@@ -4382,6 +4387,10 @@
     "PARAMA_EKADASHI": {
       "name": "Paramaikādaśī",
       "prose": "Paramaikādaśī"
+    },
+    "ADHIKA_MASA_ARAMBHA": {
+      "name": "Adhimāsārambha",
+      "prose": "Adhimāsārambha"
     },
     "TOKHA_SAPAN_TIRTHA_SNAN": {
       "name": "Ṭokhā Sapanatīrthasnāna",
@@ -5760,6 +5769,10 @@
       "prose": "Gopūjā",
       "iast": "Gopūjā"
     },
+    "GAI_TIHAR": {
+      "name": "Gāītihāra",
+      "prose": "Gāītihāra"
+    },
     "GORU_PUJA": {
       "name": "Vṛṣabhapūjā",
       "prose": "Vṛṣabhapūjā",
@@ -6021,6 +6034,10 @@
     "WORLD_PNEUMONIA_DAY": {
       "name": "Viśva Nimoniyā Divasa",
       "prose": "Viśva Nimoniyā Divasa"
+    },
+    "WORLD_PHOTOGRAPHY_DAY": {
+      "name": "Viśva Phoṭogrāphī Divasa",
+      "prose": "Viśva Phoṭogrāphī Divasa"
     },
     "WORLD_PHILOSOPHY_DAY": {
       "name": "Viśva Darśanaśāstra Divasa",

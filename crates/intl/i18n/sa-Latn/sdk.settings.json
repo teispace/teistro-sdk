@@ -166,5 +166,195 @@
     "rashifal": {
       "scoreBands": "Ādhārāṅkasya samagraṃ kasyāṃ śreṇyāṃ patati iti cālayati; aṅkaḥ svayaṃ na calati"
     }
+  },
+  "reason": {
+    "monthDecision": {
+      "label": "Māsanirṇayaḥ",
+      "note": "Ubhau cāndramāsaṃ bhinnaṃ niścinutaḥ: ekaḥ adhikaṃ kṣayaṃ vā māsaṃ svīkaroti, aparaḥ na"
+    },
+    "limbAtSunrise": {
+      "label": "Sūryodaye aṅgam",
+      "note": "Dvayoḥ ākāśayoḥ aṅgāntaḥ ekasya eva sūryodayasya pūrvaṃ paścāt ca patati"
+    },
+    "sunrise": {
+      "label": "Sūryodayaḥ",
+      "note": "Sūryodayaḥ eva aṅgāntasya parataḥ calati, ataḥ sūryodaye paṭhitam aṅgaṃ parivartate"
+    },
+    "model": {
+      "label": "Ākāśabhedaḥ",
+      "note": "Dvau ākāśau tathā bhidyete yathā na ko'pi ekaḥ sūryodayaḥ darśayati: ekasmin eva ākāśe kṣayaṃ gatam aṅgam, utsavasya svakālaḥ calitaḥ vā"
+    },
+    "rule": {
+      "label": "Niyamaḥ",
+      "note": "Ākāśaḥ sūryodayaśca samānau, anyena tu niyamena paṭhitau"
+    }
+  },
+  "label": {
+    "frame": {
+      "zodiac": "Rāśicakram",
+      "ayanamsha": "Ayanāṃśaḥ",
+      "ayanamshaBasis": "Ayanāṃśasya ādhāraḥ",
+      "node": "Pātaḥ",
+      "centre": "Ākāśasya kendram",
+      "positions": "Sthitayaḥ",
+      "siddhanta": "Siddhāntaḥ",
+      "nakshatraScheme": "Nakṣatrapaddhatiḥ",
+      "precession": "Purassaraṇapratirūpam",
+      "nutation": "Nuṭeśanapratirūpam",
+      "frameBias": "Phremabāyasaḥ"
+    },
+    "houses": {
+      "placementSystem": "Bhāvapaddhatiḥ",
+      "chalitSystem": "Bhāvacalitapaddhatiḥ",
+      "moduleOverrides": "Khaṇḍānusāraṃ bhāvapaddhatiḥ",
+      "polarPolicy": "Dhruvasamīpe bhāvāḥ"
+    },
+    "day": {
+      "sunrise": "Sūryodayaparipāṭī",
+      "moonrise": "Candrodayaparipāṭī",
+      "dayBoundary": "Dinārambhaḥ",
+      "polarDayPolicy": "Sūryodayarahitadināni",
+      "ghatiReckoning": "Ghaṭīgaṇanā",
+      "horaReckoning": "Horāgaṇanā",
+      "horizon": "Kṣitijapratirūpam"
+    },
+    "panchanga": {
+      "centre": "Pañcāṅgakendram",
+      "moonEvents": "Candraghaṭanāḥ",
+      "muhurtaTables": "Muhūrtasāraṇyaḥ",
+      "panchakaStart": "Pañcakārambhaḥ",
+      "panchakaName": "Pañcakanāma",
+      "shivaVasa": "Śivavāsapāṭhaḥ",
+      "varjyam": "Varjyam",
+      "amritKalam": "Amṛtakālaḥ",
+      "lagnaTable": "Lagnasāraṇī",
+      "durmuhurta": "Durmuhūrtasāraṇī",
+      "punyaKala": "Puṇyakālasāraṇī",
+      "ritu": "Ṛtugaṇanā",
+      "solarMonthStart": "Sauramāsārambhaḥ",
+      "eclipseShadow": "Grahaṇacchāyā",
+      "eclipseHorizon": "Grahaṇakṣitijam",
+      "eclipseVedha": "Grahaṇavedhaḥ"
+    },
+    "time": {
+      "dstGap": "Ḍīesaṭītyaktasamayaḥ",
+      "dstOverlap": "Ḍīesaṭīpunarāvṛttasamayaḥ",
+      "unknownTime": "Ajñātajanmasamayaḥ",
+      "deltaT": "ΔTpratirūpam",
+      "dut1": "UT1 ūna UTC",
+      "siderealTime": "Nākṣatrasamayapratirūpam"
+    },
+    "dasha": {
+      "balance": "Daśāśeṣaḥ",
+      "yearLength": "Daśāvarṣamānam",
+      "depth": "Daśāgāmbhīryam",
+      "seedOverflow": "Cakrātītabījam",
+      "ashtottariGrouping": "Aṣṭottarīsamūhaḥ",
+      "birthPeriod": "Janmadaśā",
+      "afterCycle": "Cakrānantaram",
+      "kalachakraMembership": "Kālacakrasadasyatā",
+      "kalachakraBalance": "Kālacakraśeṣaḥ",
+      "kalachakraAfterNinth": "Navamānantaraṃ kālacakram",
+      "shantaSign": "Śāntarāśiḥ",
+      "dualLord": "Dvisvāmī",
+      "rashiStart": "Rāśidaśārambhaḥ",
+      "releasingSharedSign": "Sādhāraṇarāśitaḥ mocanam",
+      "firdariaNodes": "Phirdāriyāyāṃ pātau",
+      "decennialDivision": "Daśavārṣikavibhāgaḥ",
+      "karakaDivision": "Kārakavibhāgaḥ",
+      "strongestGraha": "Baliṣṭhagrahaḥ",
+      "ayurdayaPlace": "Āyurdāyasthānam",
+      "naisargikaDivision": "Naisargikavibhāgaḥ",
+      "ayurdayaSpan": "Āyurdāyāvadhiḥ",
+      "ayurdayaReadings": "Āyurdāyapāṭhāḥ"
+    },
+    "jaimini": {
+      "charaKarakas": "Carakārakāḥ",
+      "eightKarakaOrder": "Aṣṭakārakakramaḥ",
+      "nodeCoLordship": "Sahasvāmī pātaḥ",
+      "brahma": "Brahmaniyamaḥ",
+      "grahaArudhaException": "Grahārūḍhāpavādaḥ",
+      "sevenKarakaOrder": "Saptakārakakramaḥ"
+    },
+    "gochar": {
+      "nodeVedha": "Pātavedhaḥ",
+      "nodeObstruction": "Pātāvarodhaḥ",
+      "ashtakavargaGoodFrom": "Śubhāṣṭakavargāt",
+      "transitCentre": "Gocarakendram"
+    },
+    "rashifal": {
+      "scoreBands": "Aṅkaśreṇayaḥ"
+    },
+    "kp": {
+      "rulingCount": "Gaṇyāḥ śāsakagrahāḥ",
+      "dayLordDay": "Dinapatidinam",
+      "nodeRulers": "Pātasvāminaḥ",
+      "retrogradeRejection": "Vakraśāsakatyāgaḥ"
+    },
+    "aspect": {
+      "nodeAspects": "Pātadṛṣṭiḥ",
+      "drishtiTable": "Dṛṣṭisāraṇī"
+    },
+    "state": {
+      "combustionOrbs": "Astasīmā",
+      "sayanadiGhatis": "Śayanādighaṭyaḥ",
+      "sayanadiNodes": "Pātaśayanādayaḥ",
+      "pushkaraBhaga": "Puṣkarabhāgaḥ",
+      "maranaSaturn": "Śanimaraṇasthānam",
+      "maranaVenus": "Śukramaraṇasthānam"
+    },
+    "strength": {
+      "balaScheme": "Balapaddhatiḥ",
+      "ekadhipatya": "Ekādhipatyaśodhanam",
+      "shodhana": "Śodhanam",
+      "moonBinduFromJupiter": "Guroḥ candrabinduḥ",
+      "vimshopaka": "Viṃśopakam",
+      "saptavargaja": "Saptavargajabalam",
+      "nathonnatha": "Natonnatabalam",
+      "preDawnNight": "Uṣaḥpūrvarātriḥ",
+      "sunAyana": "Sūryāyanabalam",
+      "moonPaksha": "Candrapakṣabalam",
+      "luminaryCheshta": "Jyotiśceṣṭā",
+      "kranti": "Krāntiḥ",
+      "kaalaLords": "Kālasvāminaḥ",
+      "dig": "Digbalam",
+      "drik": "Dṛgbalam",
+      "naisargika": "Naisargikabalam",
+      "requiredRupas": "Āvaśyakarūpāṇi",
+      "drekkana": "Dreṣkāṇabalam",
+      "benefics": "Śubhagrahāḥ",
+      "cheshta": "Ceṣṭābalam",
+      "yuddha": "Grahayuddham",
+      "ishtaKashta": "Iṣṭakaṣṭe",
+      "bhavaDivision": "Bhāvabalavibhāgaḥ",
+      "bhavaDig": "Bhāvadigbalam",
+      "bhavaDrishti": "Bhāvadṛṣṭibalam",
+      "bhavaSpecialRules": "Bhāvabalaviśeṣaniyamāḥ"
+    },
+    "vargas": {
+      "unattestedDn": "Apramāṇitavargāḥ",
+      "schemes": "Vargapaddhatayaḥ"
+    },
+    "calendars": {
+      "civilCalendar": "Nāgarikapañcāṅgam",
+      "lunarMonth": "Cāndramāsaḥ",
+      "samvatsara": "Saṃvatsaragaṇanā",
+      "eras": "Saṃvatsarāḥ",
+      "marginalMonthMinutes": "Sīmāntamāsanimeṣāḥ",
+      "kiratYele": "Kirātayelesaṃvadārambhaḥ",
+      "hijriCriterion": "Hijarīcandrakalāmānadaṇḍaḥ",
+      "hijriZone": "Hijarīdarśanakṣetram"
+    },
+    "festivals": {
+      "observer": "Utsavadarśakaḥ"
+    },
+    "provider": {
+      "overrides": "Pradātṛparivartanāni",
+      "tier": "Pradātṛstaraḥ",
+      "cacheCells": "Saṅgrahitakoṣṭhāḥ"
+    },
+    "output": {
+      "precision": "Phalapariśuddhatā"
+    }
   }
 }

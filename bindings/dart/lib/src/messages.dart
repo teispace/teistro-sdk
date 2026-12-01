@@ -742,6 +742,7 @@ enum FestivalKey {
   lutoFalneDin('festival.LUTO_FALNE_DIN'),
   rashtriyaEkataDiwas('festival.RASHTRIYA_EKATA_DIWAS'),
   bubakoMukhHerneDin('festival.BUBAKO_MUKH_HERNE_DIN'),
+  aamakoMukhHerneDin('festival.AAMAKO_MUKH_HERNE_DIN'),
   udhauliParva('festival.UDHAULI_PARVA'),
   ghyaChakuSalhu('festival.GHYA_CHAKU_SALHU'),
   biskaJatra('festival.BISKA_JATRA'),
@@ -950,6 +951,7 @@ enum FestivalKey {
   narasimhaJayanti('festival.NARASIMHA_JAYANTI'),
   padminiEkadashi('festival.PADMINI_EKADASHI'),
   paramaEkadashi('festival.PARAMA_EKADASHI'),
+  adhikaMasaArambha('festival.ADHIKA_MASA_ARAMBHA'),
   tokhaSapanTirthaSnan('festival.TOKHA_SAPAN_TIRTHA_SNAN'),
   yosinPatan('festival.YOSIN_PATAN'),
   yosinUtthan('festival.YOSIN_UTTHAN'),
@@ -1285,6 +1287,7 @@ enum FestivalKey {
   siruwaPavani('festival.SIRUWA_PAVANI'),
   bhotoJatra('festival.BHOTO_JATRA'),
   gaiPuja('festival.GAI_PUJA'),
+  gaiTihar('festival.GAI_TIHAR'),
   goruPuja('festival.GORU_PUJA'),
   praushthapadiShraddha('festival.PRAUSHTHAPADI_SHRADDHA'),
   kalaratri('festival.KALARATRI'),
@@ -1345,6 +1348,7 @@ enum FestivalKey {
   intersexAwarenessDay('festival.INTERSEX_AWARENESS_DAY'),
   worldScienceDayForPeaceAndDevelopment('festival.WORLD_SCIENCE_DAY_FOR_PEACE_AND_DEVELOPMENT'),
   worldPneumoniaDay('festival.WORLD_PNEUMONIA_DAY'),
+  worldPhotographyDay('festival.WORLD_PHOTOGRAPHY_DAY'),
   worldPhilosophyDay('festival.WORLD_PHILOSOPHY_DAY'),
   worldMeditationDay('festival.WORLD_MEDITATION_DAY'),
   pashupatinathChhayaDarshan('festival.PASHUPATINATH_CHHAYA_DARSHAN'),
@@ -4106,8 +4110,10 @@ final class MessagesSdkEntityFestival {
 
   final Renderer _r;
 
+  EntityForms get aamakoMukhHerneDin => _r.entity('festival.AAMAKO_MUKH_HERNE_DIN');
   EntityForms get aanpkoMujuraKhaneDin => _r.entity('festival.AANPKO_MUJURA_KHANE_DIN');
   EntityForms get achalaSaptami => _r.entity('festival.ACHALA_SAPTAMI');
+  EntityForms get adhikaMasaArambha => _r.entity('festival.ADHIKA_MASA_ARAMBHA');
   EntityForms get adukhaNavami => _r.entity('festival.ADUKHA_NAVAMI');
   EntityForms get agrasenJayanti => _r.entity('festival.AGRASEN_JAYANTI');
   EntityForms get ajaEkadashi => _r.entity('festival.AJA_EKADASHI');
@@ -4295,6 +4301,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get gaiduPuja => _r.entity('festival.GAIDU_PUJA');
   EntityForms get gaiJatra => _r.entity('festival.GAI_JATRA');
   EntityForms get gaiPuja => _r.entity('festival.GAI_PUJA');
+  EntityForms get gaiTihar => _r.entity('festival.GAI_TIHAR');
   EntityForms get gandhiJayanti => _r.entity('festival.GANDHI_JAYANTI');
   EntityForms get ganeshaChaturthi => _r.entity('festival.GANESHA_CHATURTHI');
   EntityForms get gangaurPujaArambha => _r.entity('festival.GANGAUR_PUJA_ARAMBHA');
@@ -4847,6 +4854,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get worldPatientSafetyDay => _r.entity('festival.WORLD_PATIENT_SAFETY_DAY');
   EntityForms get worldPharmacistsDay => _r.entity('festival.WORLD_PHARMACISTS_DAY');
   EntityForms get worldPhilosophyDay => _r.entity('festival.WORLD_PHILOSOPHY_DAY');
+  EntityForms get worldPhotographyDay => _r.entity('festival.WORLD_PHOTOGRAPHY_DAY');
   EntityForms get worldPhysiotherapyDay => _r.entity('festival.WORLD_PHYSIOTHERAPY_DAY');
   EntityForms get worldPneumoniaDay => _r.entity('festival.WORLD_PNEUMONIA_DAY');
   EntityForms get worldPoetryDay => _r.entity('festival.WORLD_POETRY_DAY');
@@ -7028,6 +7036,287 @@ final class MessagesSdkSettingsEffect {
   MessagesSdkSettingsEffectVargas get vargas => MessagesSdkSettingsEffectVargas(_r);
 }
 
+final class MessagesSdkSettingsLabelAspect {
+  const MessagesSdkSettingsLabelAspect(this._r);
+
+  final Renderer _r;
+
+  String drishtiTable() => _r.render('sdk.settings.label.aspect.drishtiTable');
+  String nodeAspects() => _r.render('sdk.settings.label.aspect.nodeAspects');
+}
+
+final class MessagesSdkSettingsLabelCalendars {
+  const MessagesSdkSettingsLabelCalendars(this._r);
+
+  final Renderer _r;
+
+  String civilCalendar() => _r.render('sdk.settings.label.calendars.civilCalendar');
+  String eras() => _r.render('sdk.settings.label.calendars.eras');
+  String hijriCriterion() => _r.render('sdk.settings.label.calendars.hijriCriterion');
+  String hijriZone() => _r.render('sdk.settings.label.calendars.hijriZone');
+  String kiratYele() => _r.render('sdk.settings.label.calendars.kiratYele');
+  String lunarMonth() => _r.render('sdk.settings.label.calendars.lunarMonth');
+  String marginalMonthMinutes() => _r.render('sdk.settings.label.calendars.marginalMonthMinutes');
+  String samvatsara() => _r.render('sdk.settings.label.calendars.samvatsara');
+}
+
+final class MessagesSdkSettingsLabelDasha {
+  const MessagesSdkSettingsLabelDasha(this._r);
+
+  final Renderer _r;
+
+  String afterCycle() => _r.render('sdk.settings.label.dasha.afterCycle');
+  String ashtottariGrouping() => _r.render('sdk.settings.label.dasha.ashtottariGrouping');
+  String ayurdayaPlace() => _r.render('sdk.settings.label.dasha.ayurdayaPlace');
+  String ayurdayaReadings() => _r.render('sdk.settings.label.dasha.ayurdayaReadings');
+  String ayurdayaSpan() => _r.render('sdk.settings.label.dasha.ayurdayaSpan');
+  String balance() => _r.render('sdk.settings.label.dasha.balance');
+  String birthPeriod() => _r.render('sdk.settings.label.dasha.birthPeriod');
+  String decennialDivision() => _r.render('sdk.settings.label.dasha.decennialDivision');
+  String depth() => _r.render('sdk.settings.label.dasha.depth');
+  String dualLord() => _r.render('sdk.settings.label.dasha.dualLord');
+  String firdariaNodes() => _r.render('sdk.settings.label.dasha.firdariaNodes');
+  String kalachakraAfterNinth() => _r.render('sdk.settings.label.dasha.kalachakraAfterNinth');
+  String kalachakraBalance() => _r.render('sdk.settings.label.dasha.kalachakraBalance');
+  String kalachakraMembership() => _r.render('sdk.settings.label.dasha.kalachakraMembership');
+  String karakaDivision() => _r.render('sdk.settings.label.dasha.karakaDivision');
+  String naisargikaDivision() => _r.render('sdk.settings.label.dasha.naisargikaDivision');
+  String rashiStart() => _r.render('sdk.settings.label.dasha.rashiStart');
+  String releasingSharedSign() => _r.render('sdk.settings.label.dasha.releasingSharedSign');
+  String seedOverflow() => _r.render('sdk.settings.label.dasha.seedOverflow');
+  String shantaSign() => _r.render('sdk.settings.label.dasha.shantaSign');
+  String strongestGraha() => _r.render('sdk.settings.label.dasha.strongestGraha');
+  String yearLength() => _r.render('sdk.settings.label.dasha.yearLength');
+}
+
+final class MessagesSdkSettingsLabelDay {
+  const MessagesSdkSettingsLabelDay(this._r);
+
+  final Renderer _r;
+
+  String dayBoundary() => _r.render('sdk.settings.label.day.dayBoundary');
+  String ghatiReckoning() => _r.render('sdk.settings.label.day.ghatiReckoning');
+  String horaReckoning() => _r.render('sdk.settings.label.day.horaReckoning');
+  String horizon() => _r.render('sdk.settings.label.day.horizon');
+  String moonrise() => _r.render('sdk.settings.label.day.moonrise');
+  String polarDayPolicy() => _r.render('sdk.settings.label.day.polarDayPolicy');
+  String sunrise() => _r.render('sdk.settings.label.day.sunrise');
+}
+
+final class MessagesSdkSettingsLabelFestivals {
+  const MessagesSdkSettingsLabelFestivals(this._r);
+
+  final Renderer _r;
+
+  String observer() => _r.render('sdk.settings.label.festivals.observer');
+}
+
+final class MessagesSdkSettingsLabelFrame {
+  const MessagesSdkSettingsLabelFrame(this._r);
+
+  final Renderer _r;
+
+  String ayanamsha() => _r.render('sdk.settings.label.frame.ayanamsha');
+  String ayanamshaBasis() => _r.render('sdk.settings.label.frame.ayanamshaBasis');
+  String centre() => _r.render('sdk.settings.label.frame.centre');
+  String frameBias() => _r.render('sdk.settings.label.frame.frameBias');
+  String nakshatraScheme() => _r.render('sdk.settings.label.frame.nakshatraScheme');
+  String node() => _r.render('sdk.settings.label.frame.node');
+  String nutation() => _r.render('sdk.settings.label.frame.nutation');
+  String positions() => _r.render('sdk.settings.label.frame.positions');
+  String precession() => _r.render('sdk.settings.label.frame.precession');
+  String siddhanta() => _r.render('sdk.settings.label.frame.siddhanta');
+  String zodiac() => _r.render('sdk.settings.label.frame.zodiac');
+}
+
+final class MessagesSdkSettingsLabelGochar {
+  const MessagesSdkSettingsLabelGochar(this._r);
+
+  final Renderer _r;
+
+  String ashtakavargaGoodFrom() => _r.render('sdk.settings.label.gochar.ashtakavargaGoodFrom');
+  String nodeObstruction() => _r.render('sdk.settings.label.gochar.nodeObstruction');
+  String nodeVedha() => _r.render('sdk.settings.label.gochar.nodeVedha');
+  String transitCentre() => _r.render('sdk.settings.label.gochar.transitCentre');
+}
+
+final class MessagesSdkSettingsLabelHouses {
+  const MessagesSdkSettingsLabelHouses(this._r);
+
+  final Renderer _r;
+
+  String chalitSystem() => _r.render('sdk.settings.label.houses.chalitSystem');
+  String moduleOverrides() => _r.render('sdk.settings.label.houses.moduleOverrides');
+  String placementSystem() => _r.render('sdk.settings.label.houses.placementSystem');
+  String polarPolicy() => _r.render('sdk.settings.label.houses.polarPolicy');
+}
+
+final class MessagesSdkSettingsLabelJaimini {
+  const MessagesSdkSettingsLabelJaimini(this._r);
+
+  final Renderer _r;
+
+  String brahma() => _r.render('sdk.settings.label.jaimini.brahma');
+  String charaKarakas() => _r.render('sdk.settings.label.jaimini.charaKarakas');
+  String eightKarakaOrder() => _r.render('sdk.settings.label.jaimini.eightKarakaOrder');
+  String grahaArudhaException() => _r.render('sdk.settings.label.jaimini.grahaArudhaException');
+  String nodeCoLordship() => _r.render('sdk.settings.label.jaimini.nodeCoLordship');
+  String sevenKarakaOrder() => _r.render('sdk.settings.label.jaimini.sevenKarakaOrder');
+}
+
+final class MessagesSdkSettingsLabelKp {
+  const MessagesSdkSettingsLabelKp(this._r);
+
+  final Renderer _r;
+
+  String dayLordDay() => _r.render('sdk.settings.label.kp.dayLordDay');
+  String nodeRulers() => _r.render('sdk.settings.label.kp.nodeRulers');
+  String retrogradeRejection() => _r.render('sdk.settings.label.kp.retrogradeRejection');
+  String rulingCount() => _r.render('sdk.settings.label.kp.rulingCount');
+}
+
+final class MessagesSdkSettingsLabelOutput {
+  const MessagesSdkSettingsLabelOutput(this._r);
+
+  final Renderer _r;
+
+  String precision() => _r.render('sdk.settings.label.output.precision');
+}
+
+final class MessagesSdkSettingsLabelPanchanga {
+  const MessagesSdkSettingsLabelPanchanga(this._r);
+
+  final Renderer _r;
+
+  String amritKalam() => _r.render('sdk.settings.label.panchanga.amritKalam');
+  String centre() => _r.render('sdk.settings.label.panchanga.centre');
+  String durmuhurta() => _r.render('sdk.settings.label.panchanga.durmuhurta');
+  String eclipseHorizon() => _r.render('sdk.settings.label.panchanga.eclipseHorizon');
+  String eclipseShadow() => _r.render('sdk.settings.label.panchanga.eclipseShadow');
+  String eclipseVedha() => _r.render('sdk.settings.label.panchanga.eclipseVedha');
+  String lagnaTable() => _r.render('sdk.settings.label.panchanga.lagnaTable');
+  String moonEvents() => _r.render('sdk.settings.label.panchanga.moonEvents');
+  String muhurtaTables() => _r.render('sdk.settings.label.panchanga.muhurtaTables');
+  String panchakaName() => _r.render('sdk.settings.label.panchanga.panchakaName');
+  String panchakaStart() => _r.render('sdk.settings.label.panchanga.panchakaStart');
+  String punyaKala() => _r.render('sdk.settings.label.panchanga.punyaKala');
+  String ritu() => _r.render('sdk.settings.label.panchanga.ritu');
+  String shivaVasa() => _r.render('sdk.settings.label.panchanga.shivaVasa');
+  String solarMonthStart() => _r.render('sdk.settings.label.panchanga.solarMonthStart');
+  String varjyam() => _r.render('sdk.settings.label.panchanga.varjyam');
+}
+
+final class MessagesSdkSettingsLabelProvider {
+  const MessagesSdkSettingsLabelProvider(this._r);
+
+  final Renderer _r;
+
+  String cacheCells() => _r.render('sdk.settings.label.provider.cacheCells');
+  String overrides() => _r.render('sdk.settings.label.provider.overrides');
+  String tier() => _r.render('sdk.settings.label.provider.tier');
+}
+
+final class MessagesSdkSettingsLabelRashifal {
+  const MessagesSdkSettingsLabelRashifal(this._r);
+
+  final Renderer _r;
+
+  String scoreBands() => _r.render('sdk.settings.label.rashifal.scoreBands');
+}
+
+final class MessagesSdkSettingsLabelState {
+  const MessagesSdkSettingsLabelState(this._r);
+
+  final Renderer _r;
+
+  String combustionOrbs() => _r.render('sdk.settings.label.state.combustionOrbs');
+  String maranaSaturn() => _r.render('sdk.settings.label.state.maranaSaturn');
+  String maranaVenus() => _r.render('sdk.settings.label.state.maranaVenus');
+  String pushkaraBhaga() => _r.render('sdk.settings.label.state.pushkaraBhaga');
+  String sayanadiGhatis() => _r.render('sdk.settings.label.state.sayanadiGhatis');
+  String sayanadiNodes() => _r.render('sdk.settings.label.state.sayanadiNodes');
+}
+
+final class MessagesSdkSettingsLabelStrength {
+  const MessagesSdkSettingsLabelStrength(this._r);
+
+  final Renderer _r;
+
+  String balaScheme() => _r.render('sdk.settings.label.strength.balaScheme');
+  String benefics() => _r.render('sdk.settings.label.strength.benefics');
+  String bhavaDig() => _r.render('sdk.settings.label.strength.bhavaDig');
+  String bhavaDivision() => _r.render('sdk.settings.label.strength.bhavaDivision');
+  String bhavaDrishti() => _r.render('sdk.settings.label.strength.bhavaDrishti');
+  String bhavaSpecialRules() => _r.render('sdk.settings.label.strength.bhavaSpecialRules');
+  String cheshta() => _r.render('sdk.settings.label.strength.cheshta');
+  String dig() => _r.render('sdk.settings.label.strength.dig');
+  String drekkana() => _r.render('sdk.settings.label.strength.drekkana');
+  String drik() => _r.render('sdk.settings.label.strength.drik');
+  String ekadhipatya() => _r.render('sdk.settings.label.strength.ekadhipatya');
+  String ishtaKashta() => _r.render('sdk.settings.label.strength.ishtaKashta');
+  String kaalaLords() => _r.render('sdk.settings.label.strength.kaalaLords');
+  String kranti() => _r.render('sdk.settings.label.strength.kranti');
+  String luminaryCheshta() => _r.render('sdk.settings.label.strength.luminaryCheshta');
+  String moonBinduFromJupiter() => _r.render('sdk.settings.label.strength.moonBinduFromJupiter');
+  String moonPaksha() => _r.render('sdk.settings.label.strength.moonPaksha');
+  String naisargika() => _r.render('sdk.settings.label.strength.naisargika');
+  String nathonnatha() => _r.render('sdk.settings.label.strength.nathonnatha');
+  String preDawnNight() => _r.render('sdk.settings.label.strength.preDawnNight');
+  String requiredRupas() => _r.render('sdk.settings.label.strength.requiredRupas');
+  String saptavargaja() => _r.render('sdk.settings.label.strength.saptavargaja');
+  String shodhana() => _r.render('sdk.settings.label.strength.shodhana');
+  String sunAyana() => _r.render('sdk.settings.label.strength.sunAyana');
+  String vimshopaka() => _r.render('sdk.settings.label.strength.vimshopaka');
+  String yuddha() => _r.render('sdk.settings.label.strength.yuddha');
+}
+
+final class MessagesSdkSettingsLabelTime {
+  const MessagesSdkSettingsLabelTime(this._r);
+
+  final Renderer _r;
+
+  String deltaT() => _r.render('sdk.settings.label.time.deltaT');
+  String dstGap() => _r.render('sdk.settings.label.time.dstGap');
+  String dstOverlap() => _r.render('sdk.settings.label.time.dstOverlap');
+  String dut1() => _r.render('sdk.settings.label.time.dut1');
+  String siderealTime() => _r.render('sdk.settings.label.time.siderealTime');
+  String unknownTime() => _r.render('sdk.settings.label.time.unknownTime');
+}
+
+final class MessagesSdkSettingsLabelVargas {
+  const MessagesSdkSettingsLabelVargas(this._r);
+
+  final Renderer _r;
+
+  String schemes() => _r.render('sdk.settings.label.vargas.schemes');
+  String unattestedDn() => _r.render('sdk.settings.label.vargas.unattestedDn');
+}
+
+final class MessagesSdkSettingsLabel {
+  const MessagesSdkSettingsLabel(this._r);
+
+  final Renderer _r;
+
+  MessagesSdkSettingsLabelAspect get aspect => MessagesSdkSettingsLabelAspect(_r);
+  MessagesSdkSettingsLabelCalendars get calendars => MessagesSdkSettingsLabelCalendars(_r);
+  MessagesSdkSettingsLabelDasha get dasha => MessagesSdkSettingsLabelDasha(_r);
+  MessagesSdkSettingsLabelDay get day => MessagesSdkSettingsLabelDay(_r);
+  MessagesSdkSettingsLabelFestivals get festivals => MessagesSdkSettingsLabelFestivals(_r);
+  MessagesSdkSettingsLabelFrame get frame => MessagesSdkSettingsLabelFrame(_r);
+  MessagesSdkSettingsLabelGochar get gochar => MessagesSdkSettingsLabelGochar(_r);
+  MessagesSdkSettingsLabelHouses get houses => MessagesSdkSettingsLabelHouses(_r);
+  MessagesSdkSettingsLabelJaimini get jaimini => MessagesSdkSettingsLabelJaimini(_r);
+  MessagesSdkSettingsLabelKp get kp => MessagesSdkSettingsLabelKp(_r);
+  MessagesSdkSettingsLabelOutput get output => MessagesSdkSettingsLabelOutput(_r);
+  MessagesSdkSettingsLabelPanchanga get panchanga => MessagesSdkSettingsLabelPanchanga(_r);
+  MessagesSdkSettingsLabelProvider get provider => MessagesSdkSettingsLabelProvider(_r);
+  MessagesSdkSettingsLabelRashifal get rashifal => MessagesSdkSettingsLabelRashifal(_r);
+  MessagesSdkSettingsLabelState get state => MessagesSdkSettingsLabelState(_r);
+  MessagesSdkSettingsLabelStrength get strength => MessagesSdkSettingsLabelStrength(_r);
+  MessagesSdkSettingsLabelTime get time => MessagesSdkSettingsLabelTime(_r);
+  MessagesSdkSettingsLabelVargas get vargas => MessagesSdkSettingsLabelVargas(_r);
+}
+
 final class MessagesSdkSettingsReasonLimbAtSunrise {
   const MessagesSdkSettingsReasonLimbAtSunrise(this._r);
 
@@ -7091,6 +7380,7 @@ final class MessagesSdkSettings {
   final Renderer _r;
 
   MessagesSdkSettingsEffect get effect => MessagesSdkSettingsEffect(_r);
+  MessagesSdkSettingsLabel get label => MessagesSdkSettingsLabel(_r);
   MessagesSdkSettingsReason get reason => MessagesSdkSettingsReason(_r);
 }
 

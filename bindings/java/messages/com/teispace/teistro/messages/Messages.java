@@ -10054,6 +10054,15 @@ public final class Messages {
                 }
 
                 /**
+                 * The forms of `festival.AAMAKO_MUKH_HERNE_DIN` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms aamakoMukhHerneDin() {
+                    return r.entity("festival.AAMAKO_MUKH_HERNE_DIN");
+                }
+
+                /**
                  * The forms of `festival.AANPKO_MUJURA_KHANE_DIN` in the current locale.
                  *
                  * @return the forms
@@ -10069,6 +10078,15 @@ public final class Messages {
                  */
                 public EntityForms achalaSaptami() {
                     return r.entity("festival.ACHALA_SAPTAMI");
+                }
+
+                /**
+                 * The forms of `festival.ADHIKA_MASA_ARAMBHA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms adhikaMasaArambha() {
+                    return r.entity("festival.ADHIKA_MASA_ARAMBHA");
                 }
 
                 /**
@@ -11752,6 +11770,15 @@ public final class Messages {
                  */
                 public EntityForms gaiPuja() {
                     return r.entity("festival.GAI_PUJA");
+                }
+
+                /**
+                 * The forms of `festival.GAI_TIHAR` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms gaiTihar() {
+                    return r.entity("festival.GAI_TIHAR");
                 }
 
                 /**
@@ -16720,6 +16747,15 @@ public final class Messages {
                  */
                 public EntityForms worldPhilosophyDay() {
                     return r.entity("festival.WORLD_PHILOSOPHY_DAY");
+                }
+
+                /**
+                 * The forms of `festival.WORLD_PHOTOGRAPHY_DAY` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms worldPhotographyDay() {
+                    return r.entity("festival.WORLD_PHOTOGRAPHY_DAY");
                 }
 
                 /**
@@ -30510,6 +30546,1537 @@ public final class Messages {
                      */
                     public String unattestedDn() {
                         return r.render("sdk.settings.effect.vargas.unattestedDn", Map.of());
+                    }
+                }
+
+            }
+
+
+            /**
+             * The messages under `label`.
+             *
+             * @return the group
+             */
+            public SdkSettingsLabel label() {
+                return new SdkSettingsLabel(r);
+            }
+
+            /** The messages under `SdkSettingsLabel`, each rendered by its own key. */
+            public static final class SdkSettingsLabel {
+                private final Renderer r;
+
+                SdkSettingsLabel(Renderer r) {
+                    this.r = r;
+                }
+
+                /**
+                 * The messages under `aspect`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelAspect aspect() {
+                    return new SdkSettingsLabelAspect(r);
+                }
+
+                /** The messages under `SdkSettingsLabelAspect`, each rendered by its own key. */
+                public static final class SdkSettingsLabelAspect {
+                    private final Renderer r;
+
+                    SdkSettingsLabelAspect(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.aspect.drishtiTable`
+                     *
+                     * @return the text
+                     */
+                    public String drishtiTable() {
+                        return r.render("sdk.settings.label.aspect.drishtiTable", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.aspect.nodeAspects`
+                     *
+                     * @return the text
+                     */
+                    public String nodeAspects() {
+                        return r.render("sdk.settings.label.aspect.nodeAspects", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `calendars`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelCalendars calendars() {
+                    return new SdkSettingsLabelCalendars(r);
+                }
+
+                /** The messages under `SdkSettingsLabelCalendars`, each rendered by its own key. */
+                public static final class SdkSettingsLabelCalendars {
+                    private final Renderer r;
+
+                    SdkSettingsLabelCalendars(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.calendars.civilCalendar`
+                     *
+                     * @return the text
+                     */
+                    public String civilCalendar() {
+                        return r.render("sdk.settings.label.calendars.civilCalendar", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.calendars.eras`
+                     *
+                     * @return the text
+                     */
+                    public String eras() {
+                        return r.render("sdk.settings.label.calendars.eras", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.calendars.hijriCriterion`
+                     *
+                     * @return the text
+                     */
+                    public String hijriCriterion() {
+                        return r.render("sdk.settings.label.calendars.hijriCriterion", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.calendars.hijriZone`
+                     *
+                     * @return the text
+                     */
+                    public String hijriZone() {
+                        return r.render("sdk.settings.label.calendars.hijriZone", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.calendars.kiratYele`
+                     *
+                     * @return the text
+                     */
+                    public String kiratYele() {
+                        return r.render("sdk.settings.label.calendars.kiratYele", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.calendars.lunarMonth`
+                     *
+                     * @return the text
+                     */
+                    public String lunarMonth() {
+                        return r.render("sdk.settings.label.calendars.lunarMonth", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.calendars.marginalMonthMinutes`
+                     *
+                     * @return the text
+                     */
+                    public String marginalMonthMinutes() {
+                        return r.render("sdk.settings.label.calendars.marginalMonthMinutes", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.calendars.samvatsara`
+                     *
+                     * @return the text
+                     */
+                    public String samvatsara() {
+                        return r.render("sdk.settings.label.calendars.samvatsara", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `dasha`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelDasha dasha() {
+                    return new SdkSettingsLabelDasha(r);
+                }
+
+                /** The messages under `SdkSettingsLabelDasha`, each rendered by its own key. */
+                public static final class SdkSettingsLabelDasha {
+                    private final Renderer r;
+
+                    SdkSettingsLabelDasha(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.afterCycle`
+                     *
+                     * @return the text
+                     */
+                    public String afterCycle() {
+                        return r.render("sdk.settings.label.dasha.afterCycle", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.ashtottariGrouping`
+                     *
+                     * @return the text
+                     */
+                    public String ashtottariGrouping() {
+                        return r.render("sdk.settings.label.dasha.ashtottariGrouping", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.ayurdayaPlace`
+                     *
+                     * @return the text
+                     */
+                    public String ayurdayaPlace() {
+                        return r.render("sdk.settings.label.dasha.ayurdayaPlace", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.ayurdayaReadings`
+                     *
+                     * @return the text
+                     */
+                    public String ayurdayaReadings() {
+                        return r.render("sdk.settings.label.dasha.ayurdayaReadings", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.ayurdayaSpan`
+                     *
+                     * @return the text
+                     */
+                    public String ayurdayaSpan() {
+                        return r.render("sdk.settings.label.dasha.ayurdayaSpan", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.balance`
+                     *
+                     * @return the text
+                     */
+                    public String balance() {
+                        return r.render("sdk.settings.label.dasha.balance", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.birthPeriod`
+                     *
+                     * @return the text
+                     */
+                    public String birthPeriod() {
+                        return r.render("sdk.settings.label.dasha.birthPeriod", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.decennialDivision`
+                     *
+                     * @return the text
+                     */
+                    public String decennialDivision() {
+                        return r.render("sdk.settings.label.dasha.decennialDivision", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.depth`
+                     *
+                     * @return the text
+                     */
+                    public String depth() {
+                        return r.render("sdk.settings.label.dasha.depth", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.dualLord`
+                     *
+                     * @return the text
+                     */
+                    public String dualLord() {
+                        return r.render("sdk.settings.label.dasha.dualLord", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.firdariaNodes`
+                     *
+                     * @return the text
+                     */
+                    public String firdariaNodes() {
+                        return r.render("sdk.settings.label.dasha.firdariaNodes", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.kalachakraAfterNinth`
+                     *
+                     * @return the text
+                     */
+                    public String kalachakraAfterNinth() {
+                        return r.render("sdk.settings.label.dasha.kalachakraAfterNinth", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.kalachakraBalance`
+                     *
+                     * @return the text
+                     */
+                    public String kalachakraBalance() {
+                        return r.render("sdk.settings.label.dasha.kalachakraBalance", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.kalachakraMembership`
+                     *
+                     * @return the text
+                     */
+                    public String kalachakraMembership() {
+                        return r.render("sdk.settings.label.dasha.kalachakraMembership", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.karakaDivision`
+                     *
+                     * @return the text
+                     */
+                    public String karakaDivision() {
+                        return r.render("sdk.settings.label.dasha.karakaDivision", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.naisargikaDivision`
+                     *
+                     * @return the text
+                     */
+                    public String naisargikaDivision() {
+                        return r.render("sdk.settings.label.dasha.naisargikaDivision", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.rashiStart`
+                     *
+                     * @return the text
+                     */
+                    public String rashiStart() {
+                        return r.render("sdk.settings.label.dasha.rashiStart", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.releasingSharedSign`
+                     *
+                     * @return the text
+                     */
+                    public String releasingSharedSign() {
+                        return r.render("sdk.settings.label.dasha.releasingSharedSign", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.seedOverflow`
+                     *
+                     * @return the text
+                     */
+                    public String seedOverflow() {
+                        return r.render("sdk.settings.label.dasha.seedOverflow", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.shantaSign`
+                     *
+                     * @return the text
+                     */
+                    public String shantaSign() {
+                        return r.render("sdk.settings.label.dasha.shantaSign", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.strongestGraha`
+                     *
+                     * @return the text
+                     */
+                    public String strongestGraha() {
+                        return r.render("sdk.settings.label.dasha.strongestGraha", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.dasha.yearLength`
+                     *
+                     * @return the text
+                     */
+                    public String yearLength() {
+                        return r.render("sdk.settings.label.dasha.yearLength", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `day`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelDay day() {
+                    return new SdkSettingsLabelDay(r);
+                }
+
+                /** The messages under `SdkSettingsLabelDay`, each rendered by its own key. */
+                public static final class SdkSettingsLabelDay {
+                    private final Renderer r;
+
+                    SdkSettingsLabelDay(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.day.dayBoundary`
+                     *
+                     * @return the text
+                     */
+                    public String dayBoundary() {
+                        return r.render("sdk.settings.label.day.dayBoundary", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.day.ghatiReckoning`
+                     *
+                     * @return the text
+                     */
+                    public String ghatiReckoning() {
+                        return r.render("sdk.settings.label.day.ghatiReckoning", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.day.horaReckoning`
+                     *
+                     * @return the text
+                     */
+                    public String horaReckoning() {
+                        return r.render("sdk.settings.label.day.horaReckoning", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.day.horizon`
+                     *
+                     * @return the text
+                     */
+                    public String horizon() {
+                        return r.render("sdk.settings.label.day.horizon", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.day.moonrise`
+                     *
+                     * @return the text
+                     */
+                    public String moonrise() {
+                        return r.render("sdk.settings.label.day.moonrise", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.day.polarDayPolicy`
+                     *
+                     * @return the text
+                     */
+                    public String polarDayPolicy() {
+                        return r.render("sdk.settings.label.day.polarDayPolicy", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.day.sunrise`
+                     *
+                     * @return the text
+                     */
+                    public String sunrise() {
+                        return r.render("sdk.settings.label.day.sunrise", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `festivals`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelFestivals festivals() {
+                    return new SdkSettingsLabelFestivals(r);
+                }
+
+                /** The messages under `SdkSettingsLabelFestivals`, each rendered by its own key. */
+                public static final class SdkSettingsLabelFestivals {
+                    private final Renderer r;
+
+                    SdkSettingsLabelFestivals(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.festivals.observer`
+                     *
+                     * @return the text
+                     */
+                    public String observer() {
+                        return r.render("sdk.settings.label.festivals.observer", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `frame`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelFrame frame() {
+                    return new SdkSettingsLabelFrame(r);
+                }
+
+                /** The messages under `SdkSettingsLabelFrame`, each rendered by its own key. */
+                public static final class SdkSettingsLabelFrame {
+                    private final Renderer r;
+
+                    SdkSettingsLabelFrame(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.frame.ayanamsha`
+                     *
+                     * @return the text
+                     */
+                    public String ayanamsha() {
+                        return r.render("sdk.settings.label.frame.ayanamsha", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.frame.ayanamshaBasis`
+                     *
+                     * @return the text
+                     */
+                    public String ayanamshaBasis() {
+                        return r.render("sdk.settings.label.frame.ayanamshaBasis", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.frame.centre`
+                     *
+                     * @return the text
+                     */
+                    public String centre() {
+                        return r.render("sdk.settings.label.frame.centre", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.frame.frameBias`
+                     *
+                     * @return the text
+                     */
+                    public String frameBias() {
+                        return r.render("sdk.settings.label.frame.frameBias", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.frame.nakshatraScheme`
+                     *
+                     * @return the text
+                     */
+                    public String nakshatraScheme() {
+                        return r.render("sdk.settings.label.frame.nakshatraScheme", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.frame.node`
+                     *
+                     * @return the text
+                     */
+                    public String node() {
+                        return r.render("sdk.settings.label.frame.node", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.frame.nutation`
+                     *
+                     * @return the text
+                     */
+                    public String nutation() {
+                        return r.render("sdk.settings.label.frame.nutation", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.frame.positions`
+                     *
+                     * @return the text
+                     */
+                    public String positions() {
+                        return r.render("sdk.settings.label.frame.positions", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.frame.precession`
+                     *
+                     * @return the text
+                     */
+                    public String precession() {
+                        return r.render("sdk.settings.label.frame.precession", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.frame.siddhanta`
+                     *
+                     * @return the text
+                     */
+                    public String siddhanta() {
+                        return r.render("sdk.settings.label.frame.siddhanta", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.frame.zodiac`
+                     *
+                     * @return the text
+                     */
+                    public String zodiac() {
+                        return r.render("sdk.settings.label.frame.zodiac", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `gochar`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelGochar gochar() {
+                    return new SdkSettingsLabelGochar(r);
+                }
+
+                /** The messages under `SdkSettingsLabelGochar`, each rendered by its own key. */
+                public static final class SdkSettingsLabelGochar {
+                    private final Renderer r;
+
+                    SdkSettingsLabelGochar(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.gochar.ashtakavargaGoodFrom`
+                     *
+                     * @return the text
+                     */
+                    public String ashtakavargaGoodFrom() {
+                        return r.render("sdk.settings.label.gochar.ashtakavargaGoodFrom", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.gochar.nodeObstruction`
+                     *
+                     * @return the text
+                     */
+                    public String nodeObstruction() {
+                        return r.render("sdk.settings.label.gochar.nodeObstruction", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.gochar.nodeVedha`
+                     *
+                     * @return the text
+                     */
+                    public String nodeVedha() {
+                        return r.render("sdk.settings.label.gochar.nodeVedha", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.gochar.transitCentre`
+                     *
+                     * @return the text
+                     */
+                    public String transitCentre() {
+                        return r.render("sdk.settings.label.gochar.transitCentre", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `houses`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelHouses houses() {
+                    return new SdkSettingsLabelHouses(r);
+                }
+
+                /** The messages under `SdkSettingsLabelHouses`, each rendered by its own key. */
+                public static final class SdkSettingsLabelHouses {
+                    private final Renderer r;
+
+                    SdkSettingsLabelHouses(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.houses.chalitSystem`
+                     *
+                     * @return the text
+                     */
+                    public String chalitSystem() {
+                        return r.render("sdk.settings.label.houses.chalitSystem", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.houses.moduleOverrides`
+                     *
+                     * @return the text
+                     */
+                    public String moduleOverrides() {
+                        return r.render("sdk.settings.label.houses.moduleOverrides", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.houses.placementSystem`
+                     *
+                     * @return the text
+                     */
+                    public String placementSystem() {
+                        return r.render("sdk.settings.label.houses.placementSystem", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.houses.polarPolicy`
+                     *
+                     * @return the text
+                     */
+                    public String polarPolicy() {
+                        return r.render("sdk.settings.label.houses.polarPolicy", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `jaimini`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelJaimini jaimini() {
+                    return new SdkSettingsLabelJaimini(r);
+                }
+
+                /** The messages under `SdkSettingsLabelJaimini`, each rendered by its own key. */
+                public static final class SdkSettingsLabelJaimini {
+                    private final Renderer r;
+
+                    SdkSettingsLabelJaimini(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.jaimini.brahma`
+                     *
+                     * @return the text
+                     */
+                    public String brahma() {
+                        return r.render("sdk.settings.label.jaimini.brahma", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.jaimini.charaKarakas`
+                     *
+                     * @return the text
+                     */
+                    public String charaKarakas() {
+                        return r.render("sdk.settings.label.jaimini.charaKarakas", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.jaimini.eightKarakaOrder`
+                     *
+                     * @return the text
+                     */
+                    public String eightKarakaOrder() {
+                        return r.render("sdk.settings.label.jaimini.eightKarakaOrder", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.jaimini.grahaArudhaException`
+                     *
+                     * @return the text
+                     */
+                    public String grahaArudhaException() {
+                        return r.render("sdk.settings.label.jaimini.grahaArudhaException", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.jaimini.nodeCoLordship`
+                     *
+                     * @return the text
+                     */
+                    public String nodeCoLordship() {
+                        return r.render("sdk.settings.label.jaimini.nodeCoLordship", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.jaimini.sevenKarakaOrder`
+                     *
+                     * @return the text
+                     */
+                    public String sevenKarakaOrder() {
+                        return r.render("sdk.settings.label.jaimini.sevenKarakaOrder", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `kp`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelKp kp() {
+                    return new SdkSettingsLabelKp(r);
+                }
+
+                /** The messages under `SdkSettingsLabelKp`, each rendered by its own key. */
+                public static final class SdkSettingsLabelKp {
+                    private final Renderer r;
+
+                    SdkSettingsLabelKp(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.kp.dayLordDay`
+                     *
+                     * @return the text
+                     */
+                    public String dayLordDay() {
+                        return r.render("sdk.settings.label.kp.dayLordDay", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.kp.nodeRulers`
+                     *
+                     * @return the text
+                     */
+                    public String nodeRulers() {
+                        return r.render("sdk.settings.label.kp.nodeRulers", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.kp.retrogradeRejection`
+                     *
+                     * @return the text
+                     */
+                    public String retrogradeRejection() {
+                        return r.render("sdk.settings.label.kp.retrogradeRejection", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.kp.rulingCount`
+                     *
+                     * @return the text
+                     */
+                    public String rulingCount() {
+                        return r.render("sdk.settings.label.kp.rulingCount", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `output`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelOutput output() {
+                    return new SdkSettingsLabelOutput(r);
+                }
+
+                /** The messages under `SdkSettingsLabelOutput`, each rendered by its own key. */
+                public static final class SdkSettingsLabelOutput {
+                    private final Renderer r;
+
+                    SdkSettingsLabelOutput(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.output.precision`
+                     *
+                     * @return the text
+                     */
+                    public String precision() {
+                        return r.render("sdk.settings.label.output.precision", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `panchanga`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelPanchanga panchanga() {
+                    return new SdkSettingsLabelPanchanga(r);
+                }
+
+                /** The messages under `SdkSettingsLabelPanchanga`, each rendered by its own key. */
+                public static final class SdkSettingsLabelPanchanga {
+                    private final Renderer r;
+
+                    SdkSettingsLabelPanchanga(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.amritKalam`
+                     *
+                     * @return the text
+                     */
+                    public String amritKalam() {
+                        return r.render("sdk.settings.label.panchanga.amritKalam", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.centre`
+                     *
+                     * @return the text
+                     */
+                    public String centre() {
+                        return r.render("sdk.settings.label.panchanga.centre", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.durmuhurta`
+                     *
+                     * @return the text
+                     */
+                    public String durmuhurta() {
+                        return r.render("sdk.settings.label.panchanga.durmuhurta", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.eclipseHorizon`
+                     *
+                     * @return the text
+                     */
+                    public String eclipseHorizon() {
+                        return r.render("sdk.settings.label.panchanga.eclipseHorizon", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.eclipseShadow`
+                     *
+                     * @return the text
+                     */
+                    public String eclipseShadow() {
+                        return r.render("sdk.settings.label.panchanga.eclipseShadow", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.eclipseVedha`
+                     *
+                     * @return the text
+                     */
+                    public String eclipseVedha() {
+                        return r.render("sdk.settings.label.panchanga.eclipseVedha", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.lagnaTable`
+                     *
+                     * @return the text
+                     */
+                    public String lagnaTable() {
+                        return r.render("sdk.settings.label.panchanga.lagnaTable", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.moonEvents`
+                     *
+                     * @return the text
+                     */
+                    public String moonEvents() {
+                        return r.render("sdk.settings.label.panchanga.moonEvents", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.muhurtaTables`
+                     *
+                     * @return the text
+                     */
+                    public String muhurtaTables() {
+                        return r.render("sdk.settings.label.panchanga.muhurtaTables", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.panchakaName`
+                     *
+                     * @return the text
+                     */
+                    public String panchakaName() {
+                        return r.render("sdk.settings.label.panchanga.panchakaName", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.panchakaStart`
+                     *
+                     * @return the text
+                     */
+                    public String panchakaStart() {
+                        return r.render("sdk.settings.label.panchanga.panchakaStart", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.punyaKala`
+                     *
+                     * @return the text
+                     */
+                    public String punyaKala() {
+                        return r.render("sdk.settings.label.panchanga.punyaKala", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.ritu`
+                     *
+                     * @return the text
+                     */
+                    public String ritu() {
+                        return r.render("sdk.settings.label.panchanga.ritu", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.shivaVasa`
+                     *
+                     * @return the text
+                     */
+                    public String shivaVasa() {
+                        return r.render("sdk.settings.label.panchanga.shivaVasa", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.solarMonthStart`
+                     *
+                     * @return the text
+                     */
+                    public String solarMonthStart() {
+                        return r.render("sdk.settings.label.panchanga.solarMonthStart", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.panchanga.varjyam`
+                     *
+                     * @return the text
+                     */
+                    public String varjyam() {
+                        return r.render("sdk.settings.label.panchanga.varjyam", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `provider`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelProvider provider() {
+                    return new SdkSettingsLabelProvider(r);
+                }
+
+                /** The messages under `SdkSettingsLabelProvider`, each rendered by its own key. */
+                public static final class SdkSettingsLabelProvider {
+                    private final Renderer r;
+
+                    SdkSettingsLabelProvider(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.provider.cacheCells`
+                     *
+                     * @return the text
+                     */
+                    public String cacheCells() {
+                        return r.render("sdk.settings.label.provider.cacheCells", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.provider.overrides`
+                     *
+                     * @return the text
+                     */
+                    public String overrides() {
+                        return r.render("sdk.settings.label.provider.overrides", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.provider.tier`
+                     *
+                     * @return the text
+                     */
+                    public String tier() {
+                        return r.render("sdk.settings.label.provider.tier", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `rashifal`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelRashifal rashifal() {
+                    return new SdkSettingsLabelRashifal(r);
+                }
+
+                /** The messages under `SdkSettingsLabelRashifal`, each rendered by its own key. */
+                public static final class SdkSettingsLabelRashifal {
+                    private final Renderer r;
+
+                    SdkSettingsLabelRashifal(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.rashifal.scoreBands`
+                     *
+                     * @return the text
+                     */
+                    public String scoreBands() {
+                        return r.render("sdk.settings.label.rashifal.scoreBands", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `state`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelState state() {
+                    return new SdkSettingsLabelState(r);
+                }
+
+                /** The messages under `SdkSettingsLabelState`, each rendered by its own key. */
+                public static final class SdkSettingsLabelState {
+                    private final Renderer r;
+
+                    SdkSettingsLabelState(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.state.combustionOrbs`
+                     *
+                     * @return the text
+                     */
+                    public String combustionOrbs() {
+                        return r.render("sdk.settings.label.state.combustionOrbs", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.state.maranaSaturn`
+                     *
+                     * @return the text
+                     */
+                    public String maranaSaturn() {
+                        return r.render("sdk.settings.label.state.maranaSaturn", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.state.maranaVenus`
+                     *
+                     * @return the text
+                     */
+                    public String maranaVenus() {
+                        return r.render("sdk.settings.label.state.maranaVenus", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.state.pushkaraBhaga`
+                     *
+                     * @return the text
+                     */
+                    public String pushkaraBhaga() {
+                        return r.render("sdk.settings.label.state.pushkaraBhaga", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.state.sayanadiGhatis`
+                     *
+                     * @return the text
+                     */
+                    public String sayanadiGhatis() {
+                        return r.render("sdk.settings.label.state.sayanadiGhatis", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.state.sayanadiNodes`
+                     *
+                     * @return the text
+                     */
+                    public String sayanadiNodes() {
+                        return r.render("sdk.settings.label.state.sayanadiNodes", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `strength`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelStrength strength() {
+                    return new SdkSettingsLabelStrength(r);
+                }
+
+                /** The messages under `SdkSettingsLabelStrength`, each rendered by its own key. */
+                public static final class SdkSettingsLabelStrength {
+                    private final Renderer r;
+
+                    SdkSettingsLabelStrength(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.balaScheme`
+                     *
+                     * @return the text
+                     */
+                    public String balaScheme() {
+                        return r.render("sdk.settings.label.strength.balaScheme", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.benefics`
+                     *
+                     * @return the text
+                     */
+                    public String benefics() {
+                        return r.render("sdk.settings.label.strength.benefics", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.bhavaDig`
+                     *
+                     * @return the text
+                     */
+                    public String bhavaDig() {
+                        return r.render("sdk.settings.label.strength.bhavaDig", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.bhavaDivision`
+                     *
+                     * @return the text
+                     */
+                    public String bhavaDivision() {
+                        return r.render("sdk.settings.label.strength.bhavaDivision", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.bhavaDrishti`
+                     *
+                     * @return the text
+                     */
+                    public String bhavaDrishti() {
+                        return r.render("sdk.settings.label.strength.bhavaDrishti", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.bhavaSpecialRules`
+                     *
+                     * @return the text
+                     */
+                    public String bhavaSpecialRules() {
+                        return r.render("sdk.settings.label.strength.bhavaSpecialRules", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.cheshta`
+                     *
+                     * @return the text
+                     */
+                    public String cheshta() {
+                        return r.render("sdk.settings.label.strength.cheshta", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.dig`
+                     *
+                     * @return the text
+                     */
+                    public String dig() {
+                        return r.render("sdk.settings.label.strength.dig", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.drekkana`
+                     *
+                     * @return the text
+                     */
+                    public String drekkana() {
+                        return r.render("sdk.settings.label.strength.drekkana", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.drik`
+                     *
+                     * @return the text
+                     */
+                    public String drik() {
+                        return r.render("sdk.settings.label.strength.drik", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.ekadhipatya`
+                     *
+                     * @return the text
+                     */
+                    public String ekadhipatya() {
+                        return r.render("sdk.settings.label.strength.ekadhipatya", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.ishtaKashta`
+                     *
+                     * @return the text
+                     */
+                    public String ishtaKashta() {
+                        return r.render("sdk.settings.label.strength.ishtaKashta", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.kaalaLords`
+                     *
+                     * @return the text
+                     */
+                    public String kaalaLords() {
+                        return r.render("sdk.settings.label.strength.kaalaLords", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.kranti`
+                     *
+                     * @return the text
+                     */
+                    public String kranti() {
+                        return r.render("sdk.settings.label.strength.kranti", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.luminaryCheshta`
+                     *
+                     * @return the text
+                     */
+                    public String luminaryCheshta() {
+                        return r.render("sdk.settings.label.strength.luminaryCheshta", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.moonBinduFromJupiter`
+                     *
+                     * @return the text
+                     */
+                    public String moonBinduFromJupiter() {
+                        return r.render("sdk.settings.label.strength.moonBinduFromJupiter", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.moonPaksha`
+                     *
+                     * @return the text
+                     */
+                    public String moonPaksha() {
+                        return r.render("sdk.settings.label.strength.moonPaksha", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.naisargika`
+                     *
+                     * @return the text
+                     */
+                    public String naisargika() {
+                        return r.render("sdk.settings.label.strength.naisargika", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.nathonnatha`
+                     *
+                     * @return the text
+                     */
+                    public String nathonnatha() {
+                        return r.render("sdk.settings.label.strength.nathonnatha", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.preDawnNight`
+                     *
+                     * @return the text
+                     */
+                    public String preDawnNight() {
+                        return r.render("sdk.settings.label.strength.preDawnNight", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.requiredRupas`
+                     *
+                     * @return the text
+                     */
+                    public String requiredRupas() {
+                        return r.render("sdk.settings.label.strength.requiredRupas", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.saptavargaja`
+                     *
+                     * @return the text
+                     */
+                    public String saptavargaja() {
+                        return r.render("sdk.settings.label.strength.saptavargaja", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.shodhana`
+                     *
+                     * @return the text
+                     */
+                    public String shodhana() {
+                        return r.render("sdk.settings.label.strength.shodhana", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.sunAyana`
+                     *
+                     * @return the text
+                     */
+                    public String sunAyana() {
+                        return r.render("sdk.settings.label.strength.sunAyana", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.vimshopaka`
+                     *
+                     * @return the text
+                     */
+                    public String vimshopaka() {
+                        return r.render("sdk.settings.label.strength.vimshopaka", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.strength.yuddha`
+                     *
+                     * @return the text
+                     */
+                    public String yuddha() {
+                        return r.render("sdk.settings.label.strength.yuddha", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `time`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelTime time() {
+                    return new SdkSettingsLabelTime(r);
+                }
+
+                /** The messages under `SdkSettingsLabelTime`, each rendered by its own key. */
+                public static final class SdkSettingsLabelTime {
+                    private final Renderer r;
+
+                    SdkSettingsLabelTime(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.time.deltaT`
+                     *
+                     * @return the text
+                     */
+                    public String deltaT() {
+                        return r.render("sdk.settings.label.time.deltaT", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.time.dstGap`
+                     *
+                     * @return the text
+                     */
+                    public String dstGap() {
+                        return r.render("sdk.settings.label.time.dstGap", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.time.dstOverlap`
+                     *
+                     * @return the text
+                     */
+                    public String dstOverlap() {
+                        return r.render("sdk.settings.label.time.dstOverlap", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.time.dut1`
+                     *
+                     * @return the text
+                     */
+                    public String dut1() {
+                        return r.render("sdk.settings.label.time.dut1", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.time.siderealTime`
+                     *
+                     * @return the text
+                     */
+                    public String siderealTime() {
+                        return r.render("sdk.settings.label.time.siderealTime", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.time.unknownTime`
+                     *
+                     * @return the text
+                     */
+                    public String unknownTime() {
+                        return r.render("sdk.settings.label.time.unknownTime", Map.of());
+                    }
+                }
+
+
+                /**
+                 * The messages under `vargas`.
+                 *
+                 * @return the group
+                 */
+                public SdkSettingsLabelVargas vargas() {
+                    return new SdkSettingsLabelVargas(r);
+                }
+
+                /** The messages under `SdkSettingsLabelVargas`, each rendered by its own key. */
+                public static final class SdkSettingsLabelVargas {
+                    private final Renderer r;
+
+                    SdkSettingsLabelVargas(Renderer r) {
+                        this.r = r;
+                    }
+
+                    /**
+                     * `sdk.settings.label.vargas.schemes`
+                     *
+                     * @return the text
+                     */
+                    public String schemes() {
+                        return r.render("sdk.settings.label.vargas.schemes", Map.of());
+                    }
+
+                    /**
+                     * `sdk.settings.label.vargas.unattestedDn`
+                     *
+                     * @return the text
+                     */
+                    public String unattestedDn() {
+                        return r.render("sdk.settings.label.vargas.unattestedDn", Map.of());
                     }
                 }
 
