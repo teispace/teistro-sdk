@@ -4794,10 +4794,8 @@ final class KnobExplained {
 final class KnobChoice {
   const KnobChoice({required this.key, required this.label});
 
-  factory KnobChoice._of(Map<String, Object?> json) => KnobChoice(
-    key: json['key']! as String,
-    label: json['label']! as String,
-  );
+  factory KnobChoice._of(Map<String, Object?> json) =>
+      KnobChoice(key: json['key']! as String, label: json['label']! as String);
 
   /// The key, as the settings document writes it.
   final String key;

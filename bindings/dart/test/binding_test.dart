@@ -241,7 +241,10 @@ void main() {
       ),
       isTrue,
     );
-    expect(knob('frame.centre').incompatible, contains('siddhanta-topocentric'));
+    expect(
+      knob('frame.centre').incompatible,
+      contains('siddhanta-topocentric'),
+    );
     expect([node.size!.unit, node.size!.value], ['ARCMIN', 'TRUE']);
     expect(node.size!.largest, greaterThan(node.size!.typical));
     expect(knob('output.precision').size, isNull);
