@@ -826,6 +826,74 @@ mod tests {
     }
 
     #[test]
+    fn a_document_is_checked_against_the_profiles_it_would_join() {
+        let ours = profiles(&[doc("a", "nepali-drik", TRUE_NODE)]).unwrap();
+        // A new document over one of ours: its id, version, hashes and
+        // the warnings its settings raise.
+        let checked = ours.check(&doc("b", "a", "")).unwrap();
+        let laid = profiles(&[doc("a", "nepali-drik", TRUE_NODE), doc("b", "a", "")])
+            .unwrap()
+            .resolve("b", &SettingsPatch::default())
+            .unwrap();
+        assert_eq!((checked.id.as_str(), checked.version), ("b", 1));
+        assert_eq!(checked.settings_hash, laid.settings.hash());
+        assert_eq!(
+            checked.hash,
+            ConsumerProfile::from_json(&doc("b", "a", ""))
+                .unwrap()
+                .hash()
+        );
+        assert_eq!(
+            checked.warnings,
+            laid.warnings
+                .iter()
+                .map(|w| w.message.clone())
+                .collect::<Vec<_>>()
+        );
+        // A document with an id already held replaces it, not joins it.
+        let again = ours.check(&doc("a", "nepali-drik", "")).unwrap();
+        assert_ne!(again.hash, ours.get("a").unwrap().hash());
+        // A refusal is named under the document, not its place in a list.
+        let unknown = ours.check(&doc("b", "nowhere", "")).unwrap_err();
+        assert!(
+            unknown.field().is_some_and(|f| f.starts_with("profile")),
+            "{unknown:?}"
+        );
+        assert!(
+            !unknown.field().is_some_and(|f| f.starts_with("profiles[")),
+            "{unknown:?}"
+        );
+    }
+
+    #[test]
+    fn a_citation_is_found_by_its_group_and_knob() {
+        let ours = profiles(&[doc(
+            "a",
+            "nepali-drik",
+            r#""citations": {"frame.ayanamsha": {"text": "the committee's", "reference": "p. 1"}}"#,
+        )])
+        .unwrap();
+        let profile = ours.get("a").unwrap();
+        let cited = profile.citation("frame", "ayanamsha").unwrap();
+        assert_eq!(
+            (&*cited.text, &*cited.reference),
+            ("the committee's", "p. 1")
+        );
+        assert!(profile.citation("frame", "node").is_none());
+        assert!(profile.citation("time", "ayanamsha").is_none());
+        assert_eq!(profile.profile_id().as_str(), "a");
+    }
+
+    #[test]
+    fn no_lock_keeps_anything() {
+        let ours = profiles(&[doc("a", "nepali-drik", TRUE_NODE)]).unwrap();
+        let resolved = ours.resolve("a", &SettingsPatch::default()).unwrap();
+        let mut moved = resolved.settings.clone();
+        moved.frame.node = super::super::Node::Mean;
+        assert!(resolved.locks.kept(&resolved.settings, &moved).is_ok());
+    }
+
+    #[test]
     fn a_shipped_id_resolves_as_it_always_has() {
         let ours = profiles(&[doc("a", "nepali-drik", TRUE_NODE)]).unwrap();
         let here = ours
