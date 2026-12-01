@@ -12015,6 +12015,52 @@ fn the_limbs_angles_cross_as_the_facade_answers_them() {
     assert_eq!(status, Status::InvalidArg);
 }
 
+/// Positions in any frame crossed as JSON: the façade's answer, the frame
+/// asked in the columns, and a record it cannot read refused by name
+/// (`03-design/frame-knobs.md` §4).
+#[test]
+fn positions_cross_as_json_as_the_facade_answers_them() {
+    let asked = r#"{"instants": [2461345.25, 2461360.5], "bodies": ["VENUS", "MARS"], "frame": {"centre": "HELIOCENTRIC", "equinox": "J2000"}}"#;
+    let ctx = Ctx::with_ephemeris(0, TsEphemeris::Builtin, None, None, None).unwrap();
+    let request = CString::new(asked).unwrap();
+    let mut json = TsString::empty();
+    // SAFETY: a live context, a NUL-terminated request and a valid slot.
+    let status = unsafe {
+        teistro_ffi::positions::ts_frame_positions(ctx.handle, request.as_ptr(), &raw mut json)
+    };
+    assert_eq!(status, Status::Ok);
+    let crossed: serde_json::Value = serde_json::from_str(&owned(json)).unwrap();
+    let kernel = teistro::Context::builder()
+        .ephemeris([teistro::Ephemeris::Builtin])
+        .build()
+        .unwrap()
+        .frame()
+        .positions(&teistro::PositionsRequest::from_json(asked).unwrap())
+        .unwrap();
+    assert_eq!(
+        crossed,
+        serde_json::from_str::<serde_json::Value>(&teistro_core::envelope::canonical_json(&kernel))
+            .unwrap()
+    );
+    assert_eq!(
+        crossed["value"]["columns"]["frame"]["centre"],
+        "HELIOCENTRIC"
+    );
+    assert_eq!(
+        crossed["value"]["columns"]["lon"].as_array().map(Vec::len),
+        Some(4)
+    );
+    let twice = CString::new(r#"{"instants": [2461345.25], "bodies": ["SUN", "SUN"]}"#).unwrap();
+    let mut refused = TsString::empty();
+    // SAFETY: as above.
+    let status = unsafe {
+        teistro_ffi::positions::ts_frame_positions(ctx.handle, twice.as_ptr(), &raw mut refused)
+    };
+    // SAFETY: the empty descriptor a refusal leaves.
+    unsafe { ts_string_free(&raw mut refused) };
+    assert_eq!(status, Status::InvalidArg);
+}
+
 /// The season's blackouts crossed: the façade's answer with each kind in
 /// full, and asta refused (`03-design/panchanga-reach.md` §2).
 #[test]

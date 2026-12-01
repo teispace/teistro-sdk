@@ -42,6 +42,13 @@ the previous release, not by nobody having looked.
   beside the true node, and a classical siddhanta's own madhyama is not
   asked yet. **Numbers:** none under the root; every settings hash moves
   once more, the settings gaining `frame.planets`.
+- **Positions in any frame as a record (SR-111 step 4).** `frame.positions`
+  (`sdk.frame().positions`, `ts_frame_positions`, the MCP's
+  `frame.positions` tool) answers a grid of instants and bodies in the
+  frame a request names, part by part (`centre`, `equinox`,
+  `coordinates`, `zodiac`, `corrections`), the rest the profile's
+  (`sdk.frame().profile()`), completed and stamped as `ts_positions`
+  answers.
 - **Every value of a closed knob named, in four locales (SR-117).**
   `settings.explain` gives a closed knob's values as `choices`, each a
   `key` and its `label` in the context's locale (`MEAN`, "Mean node"),

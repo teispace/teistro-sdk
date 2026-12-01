@@ -169,6 +169,7 @@ mod pakshi_request;
 mod partner;
 #[cfg(feature = "chart")]
 mod plan_request;
+mod positions_request;
 #[cfg(feature = "prashna")]
 mod prashna_request;
 #[cfg(feature = "western")]
@@ -337,6 +338,9 @@ pub use teistro_panchanga::limb::LimbAngles;
 // `03-design/panchanga-reach.md` §2): what `sdk.almanac().blackouts` asks
 // and answers with, the rule the muhurta search's season reads.
 pub use crate::blackouts_request::BlackoutsRequest;
+// Positions in any frame as a binding asks them (SR-111 step 4,
+// `03-design/frame-knobs.md` §4): what `sdk.frame().positions` asks.
+pub use crate::positions_request::{FrameAsked, MOST_POSITION_INSTANTS, PositionsRequest};
 pub use teistro_astro::sky_view;
 pub use teistro_panchanga::season::{Blackout, SKY_KINDS};
 // A device's camera pointed at that sky (`03-design/sky-pose.md`).

@@ -167,8 +167,14 @@ holds the two to 1e-9°.
 3. **SR-111c, mean planets**: the port's mean-longitude question
    (vtable), `frame.planets`, Simon's polynomial in `astro` and in
    Teimeris, the printed-value check.
-4. **The positions record**: `sky.positions`, a JSON record over
-   `ts_positions`, so the MCP reaches every frame.
+4. **The positions record** (done): `frame.positions`
+   (`FrameArea::positions`, `ts_frame_positions`), a JSON record over the
+   completion `ts_positions` answers through, so the MCP reaches every
+   frame. A request names the parts of a frame it wants and takes the
+   rest from `sdk.frame().profile()` (the profile's centre, equinox,
+   coordinates and corrections, tropical); the corrections it leaves out
+   drop nutation under J2000 and are geometric from the Sun or the
+   barycentre, the frames the completion computes.
 5. **The frame oracle**: `oracle/frames.json` from DE440 (jplephem plus
    the IAU reductions), 50 instants × 10 bodies per combination, held to
    1 mas on Teimeris in its gate and to the built-in's tier bounds.
