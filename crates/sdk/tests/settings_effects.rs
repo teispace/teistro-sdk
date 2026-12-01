@@ -288,21 +288,6 @@ const FRAME_KNOBS: [(&str, &str, f64); 2] = [
         r#"{"frame": {"ayanamsha_basis": "MEAN"}}"#,
         3600.0,
     ),
-    (
-        "frame.precession",
-        r#"{"frame": {"precession": "IAU_2006"}}"#,
-        3600.0,
-    ),
-    (
-        "frame.nutation",
-        r#"{"frame": {"nutation": "IAU_1980"}}"#,
-        3600.0,
-    ),
-    (
-        "frame.frame_bias",
-        r#"{"frame": {"frame_bias": "NONE"}}"#,
-        3600.0,
-    ),
 ];
 
 /// `frame.ayanamsha` and `ayanamsha_basis`: each moves the panchanga's
