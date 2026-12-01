@@ -177,7 +177,7 @@ fn a_varga_scheme_the_settings_choose_places_the_chart() {
 
 #[test]
 fn a_context_with_every_default_reports_its_settings() {
-    assert_eq!(ts_abi_version(), 3);
+    assert_eq!(ts_abi_version(), 4);
     let ctx = Ctx::defaults();
     let mut profile = TsStr {
         data: ptr::null(),

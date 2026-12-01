@@ -12,10 +12,21 @@ the previous release, not by nobody having looked.
 
 ## 1.0.0-rc.13
 
-The thirteenth release candidate of 1.0.0. Champa shashthi keeps the
-month the committee prints, Chonam gains the Chepang Sangh's own day, and
+The thirteenth release candidate of 1.0.0. 1.0.0-rc.12 was tagged, but its
+release run stopped at the ABI gate, so nothing of it was published and its
+work ships here, with the C ABI at 4. Champa shashthi keeps the month the
+committee prints, Chonam gains the Chepang Sangh's own day, and
 Chasukhel's Chandeshwari jatra ships beside Banepa's. It is released on
 GitHub only; no package goes to a registry.
+
+- **The C ABI is 4.** 1.0.0-rc.12's maha punya kala (SR-160) appended a
+  `maha_punya_kala` column to the `panchanga` blob's per-day `counts`
+  section. A binding generated for ABI 3 reads that section with one
+  column fewer, so every later day's rows would come from the wrong
+  place; `TS_ABI_VERSION` and every binding's generated ABI are 4, and a
+  binding built for 3 refuses the library rather than misread it. The
+  check that found it, `check-abi`, now runs on every pull request, not
+  only in the release. Numbers: no answer moves.
 
 - **Champa shashthi in Margashirsha (C2425).** Nepal's pack kept Champa
   shashthi on Magha's bright sixth, a day the committee prints as Skanda
