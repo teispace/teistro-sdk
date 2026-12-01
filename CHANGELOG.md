@@ -28,6 +28,19 @@ the previous release, not by nobody having looked.
   gives and the day all three calendars published in Nepal print it.
   Numbers: no day moves; one key is added (19 August 2025 and 2026).
 
+- **Guru Gobind Singh Jayanti in Nepal (C2444).** Nepal's pack gains
+  `GURU_GOBIND_SINGH_JAYANTI` on 5 January, 23 Poh of the original
+  Nanakshahi calendar, as the committee and all three calendars published
+  in Nepal print it, in a Sikh group of its own. The India packs keep
+  Pausha's bright 7th. Numbers: no day moves; one key is added to Nepal's
+  pack (5 January 2026 and 2027).
+
+- **The adhika month's first day (C2445).** Nepal's pack gains
+  `ADHIKA_MASA_ARAMBHA` on the day whose sunrise holds an adhika month's
+  bright 1st, whichever month is doubled. Numbers: no day moves; one key
+  is added (18 September 2020, 18 July 2023, 17 May 2026). Eclipses are
+  left to a design (C2446).
+
 ## 1.0.0-rc.13
 
 The thirteenth release candidate of 1.0.0. 1.0.0-rc.12 was tagged, but its

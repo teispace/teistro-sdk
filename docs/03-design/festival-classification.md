@@ -452,8 +452,7 @@ A date in the Bikram Sambat or the Gregorian calendar, fixed by law or by the bo
 
 185 of them ship as dated days in `NEPAL_PANCHANGA`, 38 on a Bikram Sambat date and 147 on a Gregorian one, six of those on a weekday of the month. 41 were searched for on every page of both editions of the committee's print, and ship only where both editions print them on the same date and every day a patro printed in Nepal verified for them agrees. The six national days came first (`LOKTANTRA_DIWAS`, `CONSTITUTION_DAY`, `PRITHVI_JAYANTI`, `EARTHQUAKE_SAFETY_DAY`, `MARTYRS_DAY`, `DEMOCRACY_DAY`); the other 35 are listed with their pages in `crates/panchanga/src/festival/dated.rs` (`SOLAR_DAYS`, `GREGORIAN_DAYS`), and `crates/sdk/tests/festival.rs` holds each to the Gregorian day both editions print.
 
-Five are printed and still not shipped, because no one date holds:
-- `GURU_GOBIND_SINGH_JAYANTI`: Poush 21 in both editions, 5 January, but the verified days fall on 4 and 6 January in two years.
+Four are printed and still not shipped, because no one date holds:
 - `PENSION_DAY`: Bhadra 17 in both editions; the verified day for VS 2082 is Bhadra 27.
 - `WORLD_SOIL_CONSERVATION_DAY`: 8 August in both editions; the verified days include 7 and 9 August.
 - `RASTRIYA_DHARMA_SABHA_DIWAS`: Bhadra 11 in VS 2082 and Bhadra 29 in VS 2083, beside Teej.
@@ -491,6 +490,8 @@ One more ships in `MORE_KEPT_DAYS` beside them: `CHHONAM` on Bhadra 22, the day 
 The other unprinted days wait for a source of their own (C1603): Safer Internet day's kept Tuesdays fit no `civilWeekday` (C1806), and Earthquake memorial, Forest users', Siddhicharan's and UNESCO day lack a source that dates them (C1807 to C1810).
 
 One more ships in `KEEPERS_DAYS`: `WORLD_PHOTOGRAPHY_DAY` on 19 August, the date worldphotographyday.com gives for its next edition (read 2026-12-01, rank 3, the site naming no organiser), and the day all three calendars published in Nepal print it in the years checked, as the consumer keeps it (C2443, which closes C1811).
+
+`GURU_GOBIND_SINGH_JAYANTI` ships in `KEEPERS_DAYS` on 5 January, 23 Poh of the original Nanakshahi calendar (2003), the day the committee prints in both editions (Poush 21) and all three calendars published in Nepal print in the years checked; the consumer's two days on 4 and 6 January, which kept it out, are its own (C2444). Nepal's group is Sikh, `RELIGIOUS_CULTURAL`: no notice gives it a holiday.
 
 | key | name |
 |---|---|

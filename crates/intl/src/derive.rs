@@ -577,7 +577,7 @@ mod tests {
         // (SR-38).
         assert_eq!(derived.files.len(), 2 + DERIVED_MESSAGES.len());
         assert_eq!(
-            derived.entities, 2144,
+            derived.entities, 2145,
             "408 until the 18 dasha systems were named, 426 until the six ritus, \
              432 until the year's six offices, two texts and four rules, 444 until \
              every listed member was named (SR-12), 792 until the round and petalled \
@@ -613,7 +613,8 @@ mod tests {
              2138 until Chhonam and the Chepang community (C2428), \
              2140 until Chasukhel's Chandeshwari jatra (C2429), \
              2141 until Gai Tihar and Aamako Mukh Herne Din (C2440, C2441), \
-             2143 until World Photography Day (C2443)"
+             2143 until World Photography Day (C2443), \
+             2144 until the adhika month's first day (C2445)"
         );
         assert!(derived.stale.is_empty(), "{:?}", derived.stale);
 

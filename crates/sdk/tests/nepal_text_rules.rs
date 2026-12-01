@@ -42,6 +42,30 @@ fn kept(rule: &str, from: (i32, u8, u8), to: (i32, u8, u8)) -> Vec<(i32, u8, u8)
         .collect()
 }
 
+/// The adhika month begins on the day whose sunrise holds its bright 1st:
+/// the doubled Ashvina of 2020, Shravana of 2023 and Jyeshtha of 2026,
+/// whose मलमास the committee announced from Jestha 3, VS 2083 (C177);
+/// 2025 doubles no month (C2445).
+#[test]
+fn the_adhika_month_begins_on_its_bright_firsts_sunrise_day() {
+    assert_eq!(
+        kept("ADHIKA_MASA_ARAMBHA", (2020, 1, 1), (2020, 12, 31)),
+        [(2020, 9, 18)]
+    );
+    assert_eq!(
+        kept("ADHIKA_MASA_ARAMBHA", (2023, 1, 1), (2023, 12, 31)),
+        [(2023, 7, 18)]
+    );
+    assert_eq!(
+        kept("ADHIKA_MASA_ARAMBHA", (2025, 1, 1), (2025, 12, 31)),
+        [] as [(i32, u8, u8); 0]
+    );
+    assert_eq!(
+        kept("ADHIKA_MASA_ARAMBHA", (2026, 1, 1), (2026, 12, 31)),
+        [(2026, 5, 17)]
+    );
+}
+
 #[test]
 fn kalki_jayanti_is_the_later_day_only_when_it_alone_holds_the_sunset() {
     // Dharmasindhu's sunset rule; udaya gave each a day later.
