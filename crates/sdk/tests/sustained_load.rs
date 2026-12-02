@@ -27,6 +27,12 @@ const CELLS: u32 = 4_096;
 /// node included: measured at 269.
 const BYTES_PER_CELL: i128 = 320;
 
+/// What a thread's fixed stores may hold once allocated, in bytes: the
+/// fitted segments of the Earth, the Moon and the planets, and the
+/// nutation's year, each a fixed number of slots filled on the first ask.
+/// Measured at 565 248, the Earth's 1,024 segments most of it.
+const FIXED_BYTES: i128 = 1 << 20;
+
 /// Twenty-eight days of each month of 2026 and 2027, each measured.
 fn months(sdk: &Context) -> Vec<Counts> {
     let place = Place::new(
@@ -53,8 +59,32 @@ fn context(cells: u32) -> Context {
         .unwrap()
 }
 
+/// A month on a context with no memo, which allocates the thread's fixed
+/// stores and keeps nothing else: what it retains is theirs alone.
+fn fixed_stores() -> i128 {
+    let sdk = context(0);
+    let place = Place::new(
+        Latitude::literal(27.7172),
+        Longitude::literal(85.324),
+        Altitude::literal(1400.0),
+    );
+    let clock = UtcOffset::literal(5, 45, 0);
+    let from = CalendarDate::defined(Calendar::Gregorian, 2026, 1, 1);
+    let to = CalendarDate::defined(Calendar::Gregorian, 2026, 1, 28);
+    measure(|| drop(sdk.almanac().of(&from, &to, &place, clock).unwrap()))
+        .1
+        .retained()
+}
+
 #[test]
 fn a_full_memo_keeps_nothing_more_and_holds_what_its_cells_cost() {
+    // The thread's fixed stores first, so the memo is measured alone.
+    let fixed = fixed_stores();
+    println!("the thread's fixed stores hold {fixed} bytes");
+    assert!(
+        fixed <= FIXED_BYTES,
+        "the thread's fixed stores hold {fixed} bytes: their budget is {FIXED_BYTES}"
+    );
     let remembered = months(&context(CELLS));
     let held: i128 = remembered.iter().map(Counts::retained).sum();
     let filled = remembered
