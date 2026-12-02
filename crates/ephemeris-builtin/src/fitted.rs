@@ -241,6 +241,33 @@ pub fn planet(
     PLANETS.with(|stores| stores.get(index)?.borrow_mut().at(jd, theory))
 }
 
+/// Whether a sweep whose instants are `spacing` days apart on average
+/// asks a planet often enough to repay fitting it: a fit sums the theory
+/// at its [`DEGREE`] + 1 nodes, so it pays once that many instants fall in
+/// one segment. A walk across years in steps of days asks Saturn once a
+/// segment and sums it; a bisection, asking at one instant again and
+/// again nearby (`spacing` 0), fits. `false` for a planet with no store
+/// and for a spacing that is not a number.
+///
+/// ```
+/// use teistro_ephemeris_builtin::fitted::repays;
+///
+/// // Saturn's segment is 16 days: nine instants in it repay the nine sums.
+/// assert!(repays("Saturn", 0.0) && repays("Saturn", 16.0 / 9.0));
+/// assert!(!repays("Saturn", 2.0), "eight instants a segment cost more than they save");
+/// assert!(!repays("Mercury", 1.0), "Mercury's 4-day segment wants a quarter day or closer");
+/// assert!(!repays("Earth", 0.0) && !repays("Saturn", f64::NAN));
+/// ```
+#[must_use]
+pub fn repays(name: &str, spacing: f64) -> bool {
+    #[expect(clippy::cast_precision_loss, reason = "nine nodes")]
+    let nodes = NODES as f64;
+    PLANET_SEGMENT_DAYS
+        .iter()
+        .find(|(planet, _)| *planet == name)
+        .is_some_and(|(_, days)| spacing * nodes <= *days)
+}
+
 #[cfg(test)]
 #[cfg_attr(coverage_nightly, coverage(off))]
 mod tests {
