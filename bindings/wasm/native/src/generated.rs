@@ -1113,6 +1113,11 @@ pub struct PositionRequest {
     /// Whether speeds are wanted.
     /// Example: `1`.
     pub speeds: bool,
+    /// Whether the caller is sweeping: it will ask again at nearby
+    /// instants, and a provider may answer from a fit it reuses
+    /// (`PositionRequest::sweep`). Taken from the reserved bytes in ABI 6,
+    /// so the struct keeps its size; a provider may ignore it.
+    pub sweep: bool,
     /// The observer, which a topocentric frame needs.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub observer: Option<Observer>,
@@ -1133,6 +1138,7 @@ pub struct HeldPositionRequest {
     scale: u32,
     frame_bits: u32,
     speeds: u8,
+    sweep: u8,
     observer: Option<HeldObserver>,
     jds: Vec<f64>,
     bodies: Vec<u16>,
@@ -1148,6 +1154,7 @@ impl HeldPositionRequest {
             frame_bits: self.frame_bits,
             speeds: self.speeds,
             has_observer: u8::from(self.observer.is_some()),
+            sweep: self.sweep,
             reserved: Default::default(),
             observer: self.observer.as_ref().map_or_else(
                 // SAFETY: the struct is plain data, so all-zero is a value.
@@ -1170,6 +1177,7 @@ impl PositionRequest {
             scale: time_scale_from_str(&self.scale)?,
             frame_bits: self.frame_bits as u32,
             speeds: u8::from(self.speeds),
+            sweep: u8::from(self.sweep),
             observer: self.observer.as_ref().map(|v| v.read()).transpose()?,
             jds: self.jds.iter().map(|v| *v as f64).collect(),
             bodies: self
@@ -1192,6 +1200,7 @@ impl PositionRequest {
             scale: time_scale_to_str(raw.scale),
             frame_bits: raw.frame_bits as _,
             speeds: raw.speeds != 0,
+            sweep: raw.sweep != 0,
             observer: (raw.has_observer != 0).then(|| unsafe { Observer::write(&raw.observer) }),
             jds: unsafe { slice_or_empty(raw.jds, raw.jd_count) }
                 .iter()

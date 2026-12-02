@@ -46,6 +46,7 @@ A C position request over a grid.
 | `frame_bits` | `uint32_t` | The frame the positions are wanted in, packed; `ts_frame_pack` builds it from a frame's fields and `ts_frame_unpack` reads it back. Example `0`. |
 | `speeds` | `uint8_t` | Whether speeds are wanted. Example `1`. |
 | `has_observer` | `uint8_t` | Whether `observer` is set. |
+| `sweep` | `uint8_t` | Whether the caller is sweeping: it will ask again at nearby instants, and a provider may answer from a fit it reuses (`PositionRequest::sweep`). Taken from the reserved bytes in ABI 6, so the struct keeps its size; a provider may ignore it. |
 | `observer` | `ts_observer` | The observer, which a topocentric frame needs. |
 | `jds` | `const double *` | The instants, on the request's scale. Unit `jd`. |
 | `jd_count` | `size_t` | How many instants. |

@@ -194,8 +194,15 @@ final class PositionRequestStruct extends ffi.Struct {
   @ffi.Uint8()
   external int hasObserver;
 
+  /// Whether the caller is sweeping: it will ask again at nearby
+  /// instants, and a provider may answer from a fit it reuses
+  /// (`PositionRequest::sweep`). Taken from the reserved bytes in ABI 6,
+  /// so the struct keeps its size; a provider may ignore it.
+  @ffi.Uint8()
+  external int sweep;
+
   /// Reserved, zero.
-  @ffi.Array(2)
+  @ffi.Array(1)
   external ffi.Array<ffi.Uint8> reserved;
 
   /// The observer, which a topocentric frame needs.
@@ -4343,7 +4350,7 @@ final class Observer {
 /// A C position request over a grid.
 final class PositionRequest {
   /// A PositionRequest with every field named.
-  const PositionRequest({required this.scale, required this.frameBits, required this.speeds, this.observer, required this.jds, required this.bodies, required this.conventions});
+  const PositionRequest({required this.scale, required this.frameBits, required this.speeds, required this.sweep, this.observer, required this.jds, required this.bodies, required this.conventions});
 
   /// The scale the instants are on.
   /// Enum: TimeScale. Example: 0.
@@ -4357,6 +4364,12 @@ final class PositionRequest {
   /// Whether speeds are wanted.
   /// Example: 1.
   final bool speeds;
+
+  /// Whether the caller is sweeping: it will ask again at nearby
+  /// instants, and a provider may answer from a fit it reuses
+  /// (`PositionRequest::sweep`). Taken from the reserved bytes in ABI 6,
+  /// so the struct keeps its size; a provider may ignore it.
+  final bool sweep;
 
   /// The observer, which a topocentric frame needs.
   final Observer? observer;
@@ -4374,10 +4387,11 @@ final class PositionRequest {
   final Conventions conventions;
 
   /// This value with the fields given replaced, and the rest kept.
-  PositionRequest copyWith({TimeScale? scale, int? frameBits, bool? speeds, Observer? observer, List<double>? jds, List<Body>? bodies, Conventions? conventions}) => PositionRequest(
+  PositionRequest copyWith({TimeScale? scale, int? frameBits, bool? speeds, bool? sweep, Observer? observer, List<double>? jds, List<Body>? bodies, Conventions? conventions}) => PositionRequest(
     scale: scale ?? this.scale,
     frameBits: frameBits ?? this.frameBits,
     speeds: speeds ?? this.speeds,
+    sweep: sweep ?? this.sweep,
     observer: observer ?? this.observer,
     jds: jds ?? this.jds,
     bodies: bodies ?? this.bodies,
@@ -4397,6 +4411,7 @@ final class PositionRequest {
     raw.frameBits = frameBits;
     raw.speeds = speeds ? 1 : 0;
     raw.hasObserver = observer == null ? 0 : 1;
+    raw.sweep = sweep ? 1 : 0;
     observer?.writeInto(raw.observer, arena);
     final jdsBuffer = arena<ffi.Double>(jds.length);
     for (var i = 0; i < jds.length; i++) {
@@ -4421,6 +4436,7 @@ final class PositionRequest {
         scale: TimeScale.byId(raw.scale),
         frameBits: raw.frameBits,
         speeds: raw.speeds != 0,
+        sweep: raw.sweep != 0,
         observer: raw.hasObserver == 0 ? null : Observer.readFrom(raw.observer),
         jds: [
           for (var i = 0; i < raw.jdCount; i++) raw.jds[i],

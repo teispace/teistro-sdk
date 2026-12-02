@@ -69,21 +69,21 @@ a call gets in the binding.
 
 | target | identifiers | members | fields | parameters | calls |
 |---|---|---|---|---|---|
-| Dart | 2361 | 2 | 0 | 0 | 0 |
-| TypeScript | 759 | 0 | 0 | 1 | 0 |
-| Python | 2361 | 0 | 1 | 3 | 0 |
-| Java | 2361 | 0 | 1 | 0 | 0 |
+| Dart | 2362 | 2 | 0 | 0 | 0 |
+| TypeScript | 760 | 0 | 0 | 1 | 0 |
+| Python | 2362 | 0 | 1 | 3 | 0 |
+| Java | 2362 | 0 | 1 | 0 | 0 |
 
 | proposed rule | verdict | measured |
 |---|---|---|
-| no identifier the Dart emitter writes is a reserved word there | **holds** | 2 caught and renamed, 0 left; 2361 looked at |
-| no identifier the TypeScript emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 759 looked at |
-| no identifier the Python emitter writes is a reserved word there | **holds** | 4 caught and renamed, 0 left; 2361 looked at |
-| no identifier the Java emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 2361 looked at |
-| renaming leaves no two names alike in one scope in Dart | **holds** | 0 of 2361 disagree |
-| renaming leaves no two names alike in one scope in TypeScript | **holds** | 0 of 759 disagree |
-| renaming leaves no two names alike in one scope in Python | **holds** | 0 of 2361 disagree |
-| renaming leaves no two names alike in one scope in Java | **holds** | 0 of 2361 disagree |
+| no identifier the Dart emitter writes is a reserved word there | **holds** | 2 caught and renamed, 0 left; 2362 looked at |
+| no identifier the TypeScript emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 760 looked at |
+| no identifier the Python emitter writes is a reserved word there | **holds** | 4 caught and renamed, 0 left; 2362 looked at |
+| no identifier the Java emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 2362 looked at |
+| renaming leaves no two names alike in one scope in Dart | **holds** | 0 of 2362 disagree |
+| renaming leaves no two names alike in one scope in TypeScript | **holds** | 0 of 760 disagree |
+| renaming leaves no two names alike in one scope in Python | **holds** | 0 of 2362 disagree |
+| renaming leaves no two names alike in one scope in Java | **holds** | 0 of 2362 disagree |
 
 What Dart renames:
 
@@ -183,7 +183,7 @@ the class of mistake a generated binding exists to make impossible.
 
 | scalar | `ctypes` | format | at the boundary | in a column |
 |---|---|---|---|---|
-| `u8` | `c_uint8` | `B` | 86 | 530 |
+| `u8` | `c_uint8` | `B` | 87 | 530 |
 | `u16` | `c_uint16` | `H` | 21 | 307 |
 | `u32` | `c_uint32` | `I` | 54 | 87 |
 | `u64` | `c_uint64` | `Q` | 1 | 0 |
@@ -208,7 +208,7 @@ the class of mistake a generated binding exists to make impossible.
 ADR-0023 puts the units, ranges, examples and enum links on the `api:`
 line of the Rust field, so that one sentence written once reaches every
 binding's documentation and every binding's type. What follows is how
-much of that there is to reach for: 257 of 257 visible struct fields
+much of that there is to reach for: 258 of 258 visible struct fields
 carry a doc comment.
 
 | `api:` tag | fields |
@@ -217,7 +217,7 @@ carry a doc comment.
 | `brand` | 4 |
 | `enum` | 27 |
 | `example` | 146 |
-| `flag` | 16 |
+| `flag` | 17 |
 | `len` | 17 |
 | `nullable` | 50 |
 | `present_if` | 2 |
@@ -226,8 +226,8 @@ carry a doc comment.
 
 | proposed rule | verdict | measured |
 |---|---|---|
-| every visible field carries a doc comment | **holds** | 0 of 257 disagree |
-| every floating-point field carries a unit | **holds** | 0 of 257 disagree |
+| every visible field carries a doc comment | **holds** | 0 of 258 disagree |
+| every floating-point field carries a unit | **holds** | 0 of 258 disagree |
 
 Every number that crosses the boundary says what it is measured in, so
 no binding has to document one as a bare `float`.
