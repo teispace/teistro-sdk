@@ -30,7 +30,7 @@ use teistro::{Context, Document, Ephemeris, GocharRequest, SadeSatiRequest};
 
 use crate::births::{Birth, births};
 use crate::generated::{Output, check, write};
-use crate::measure::{Claim, Verdict as Decided, capitalised, count, spelled, table, verdict_of};
+use crate::measure::{Claim, Verdict as Decided, count, spelled, table, verdict_of};
 
 const PAGE: &str = "docs/03-design/sade-sati-measured.md";
 
@@ -492,15 +492,7 @@ fn page(root: &Path) -> Result<String, String> {
          tolerance: the search samples an anchored grid and unwraps each step\n\
          from its own sample (`astro-events-and-crossings.md` §4), so a\n\
          window's start cannot move a bound.",
-        match falsified {
-            0 => format!("None of the {} claims is falsified.", spelled(claims.len())),
-            1 => format!("One of the {} claims is falsified.", spelled(claims.len())),
-            _ => format!(
-                "{} of the {} claims are falsified.",
-                capitalised(&spelled(falsified)),
-                spelled(claims.len())
-            ),
-        },
+        crate::measure::falsified_sentence(falsified, claims.len()),
     );
     Ok(crate::measure::fill(&out))
 }
