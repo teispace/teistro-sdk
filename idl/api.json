@@ -1,7 +1,7 @@
 {
   "schema": "teistro-api/1",
   "abi_version": 5,
-  "sdk_version": "1.0.0-rc.14",
+  "sdk_version": "1.0.0-rc.15",
   "prefix": "ts_",
   "sources": [
     "crates/core/src/error.rs",
