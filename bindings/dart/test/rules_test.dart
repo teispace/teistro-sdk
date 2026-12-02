@@ -242,10 +242,12 @@ Object _named(String name, Object json, String at) {
   }
 }
 
-/// The hand-kept classes whose parameters the wire names otherwise, each
-/// parameter to its wire name. Listed rather than inferred.
+/// The classes whose parameters the wire names otherwise, each parameter to
+/// its wire name: the hand-kept ones, and a port record passed through in
+/// its own snake_case spelling. Listed rather than inferred.
 const Map<String, Map<String, String>> _renamed = {
   'FestivalWindow': {'fromMuhurta': 'from', 'toMuhurta': 'to'},
+  'Corrections': {'lightTime': 'light_time'},
 };
 
 /// The generated classes holding a record laid flat (serde's `flatten`),
@@ -419,6 +421,7 @@ const Map<String, Type> _records = {
   'chart.mundane': MundaneRequest,
   'chart.rashifal': BatchAsked,
   'chart.relocated': RelocationRequest,
+  'frame.positions': FramePositionsRequest,
   'geo.resolve': PlaceRequest,
   'intl.date': DateTextRequest,
   'intl.inWords': InWordsRequest,

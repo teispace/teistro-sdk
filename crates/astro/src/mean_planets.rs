@@ -42,6 +42,19 @@ const ARCSEC_PER_DEG: f64 = 3_600.0;
 /// A body's mean longitude on the mean equinox of date, degrees, and its
 /// rate, degrees a day; `None` for a body with no mean place here (Pluto,
 /// the nodes and the apogees: the nodes keep `frame.node`).
+///
+/// ```
+/// use teistro_astro::mean_planets::mean_longitude;
+/// use teistro_core::quantity::{JulianDay, Tt};
+/// use teistro_port_ephemeris::Body;
+///
+/// // Mercury and Venus keep the mean Sun, 280.46° at J2000, about 0.9856° a day.
+/// let sun = mean_longitude(Body::Sun, JulianDay::<Tt>::J2000).ok_or("a mean place")?;
+/// assert!((sun.0 - 280.46).abs() < 0.01 && (sun.1 - 0.9856).abs() < 1e-4, "{sun:?}");
+/// assert_eq!(mean_longitude(Body::Venus, JulianDay::<Tt>::J2000), Some(sun));
+/// assert_eq!(mean_longitude(Body::Pluto, JulianDay::<Tt>::J2000), None);
+/// # Ok::<(), &str>(())
+/// ```
 #[must_use]
 pub fn mean_longitude(body: Body, tt: JulianDay<Tt>) -> Option<(f64, f64)> {
     let t = (tt.get() - 2_451_545.0) / DAYS_PER_CENTURY;
