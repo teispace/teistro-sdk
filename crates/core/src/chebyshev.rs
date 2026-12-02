@@ -110,7 +110,7 @@ pub fn lobatto<const N: usize, const C: usize>(
     series
 }
 
-/// How many segments a [`Segments`] store holds: enough that a year's
+/// How many segments a [`Segments`] store holds by default: enough that a year's
 /// range, asked in lockstep rounds that sweep every day of it, keeps all
 /// of its segments resident at two days each. At 64 a year's rounds
 /// evicted each other's segments and refitted every one of them each
@@ -123,9 +123,6 @@ pub fn lobatto<const N: usize, const C: usize>(
 /// assert!(SLOTS * 2 >= 366);
 /// ```
 pub const SLOTS: usize = 256;
-
-/// [`SLOTS`] as a segment number's modulus.
-const MODULUS: i64 = 256;
 
 /// A slot that holds no segment yet. No instant numbers its segment so:
 /// a segment number is the days from the origin over the length, and an
@@ -162,8 +159,10 @@ pub struct Segments<const N: usize, const C: usize> {
     origin: f64,
     /// Each segment's length, days.
     length: f64,
+    /// How many segments it holds, at most.
+    capacity: usize,
     /// The segments held, by slot: the segment's number and its series.
-    /// Empty until the first instant is asked, then [`SLOTS`] long.
+    /// Empty until the first instant is asked, then `capacity` long.
     slots: Vec<(i64, [[f64; N]; C])>,
 }
 
@@ -182,9 +181,34 @@ impl<const N: usize, const C: usize> Segments<N, C> {
     /// ```
     #[must_use]
     pub const fn new(origin: f64, length: f64) -> Segments<N, C> {
+        Segments::with_capacity(origin, length, SLOTS)
+    }
+
+    /// An empty store of segments of `length` days from `origin` that holds
+    /// `capacity` of them: more for a quantity asked again and again across
+    /// years, as the Earth's state is by an almanac whose rules look years
+    /// around a day. A capacity of none holds nothing, and every instant is
+    /// the caller's to answer.
+    ///
+    /// ```
+    /// use teistro_core::chebyshev::Segments;
+    ///
+    /// // Two slots: segments 0 and 2 share one, so asking them in turn fits each again.
+    /// let mut store: Segments<3, 1> = Segments::with_capacity(0.0, 2.0, 2);
+    /// let mut fits = 0;
+    /// for jd in [1.0, 5.0, 1.0, 5.0] {
+    ///     store.at(jd, |t| { fits += 1; [t * t] });
+    /// }
+    /// assert_eq!(fits, 4 * 3);
+    /// let mut none: Segments<3, 1> = Segments::with_capacity(0.0, 2.0, 0);
+    /// assert_eq!(none.at(1.0, |t| [t * t]), None);
+    /// ```
+    #[must_use]
+    pub const fn with_capacity(origin: f64, length: f64, capacity: usize) -> Segments<N, C> {
         Segments {
             origin,
             length,
+            capacity,
             slots: Vec::new(),
         }
     }
@@ -245,15 +269,16 @@ impl<const N: usize, const C: usize> Segments<N, C> {
     /// assert_eq!(store.at(f64::NAN, |t| [t * t]), None);
     /// ```
     pub fn at(&mut self, jd: f64, at: impl FnMut(f64) -> [f64; C]) -> Option<([f64; C], [f64; C])> {
+        let modulus = i64::try_from(self.capacity).ok().filter(|m| *m > 0)?;
         if !jd.is_finite() || self.length <= 0.0 {
             return None;
         }
         let segment = self.segment_of(jd);
         let start = self.start_of(segment);
         let length = self.length;
-        let slot = usize::try_from(segment.rem_euclid(MODULUS)).ok()?;
+        let slot = usize::try_from(segment.rem_euclid(modulus)).ok()?;
         if self.slots.is_empty() {
-            self.slots = vec![(EMPTY, [[0.0; N]; C]); SLOTS];
+            self.slots = vec![(EMPTY, [[0.0; N]; C]); self.capacity];
         }
         let held = self.slots.get_mut(slot)?;
         if held.0 != segment {
