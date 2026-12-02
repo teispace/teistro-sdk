@@ -88,28 +88,40 @@ const NODES: usize = DEGREE + 1;
 /// A thread's fitted segments of one body.
 type Store = RefCell<Segments<NODES, 3>>;
 
-/// Each planet's segment length, days: the longest power of two at which
-/// its fit stays within the instant's resolution of its sum, seen from
-/// the Earth at its closest, at every tier (`tests/planet_fits.rs`). The
-/// full tier's short-period terms set Mars, Jupiter and Saturn at 16
-/// days where the standard tier would allow 32 and 64; Neptune's own
-/// set it at 8.
+/// Each planet's segment length, days, on this build's tier: the longest
+/// power of two at which its fit stays at the floor its two-day fit
+/// reaches (within twice its error), seen from the Earth at its closest
+/// (`tests/planet_fits.rs`, run at each tier). The tier is the build's,
+/// so the length is a constant and an instant's answer is the same bits
+/// whoever asks. A tier's short-period terms set how long a segment can
+/// be: the full tier keeps Mars, Jupiter and Saturn at 16 days, the
+/// standard tier lets them take 32, and the compact tier, which drops
+/// most short-period terms, lets the outer planets take 128.
 ///
 /// ```
 /// use teistro_ephemeris_builtin::fitted::PLANET_SEGMENT_DAYS;
 ///
 /// assert!(PLANET_SEGMENT_DAYS.iter().all(|(_, days)| days.log2().fract() == 0.0), "powers of two");
-/// assert_eq!(PLANET_SEGMENT_DAYS[0], ("Mercury", 4.0));
+/// assert_eq!(PLANET_SEGMENT_DAYS[0], ("Mercury", 4.0), "Mercury's period sets 4 days at every tier");
 /// ```
-pub const PLANET_SEGMENT_DAYS: [(&str, f64); 7] = [
-    ("Mercury", 4.0),
-    ("Venus", 16.0),
-    ("Mars", 16.0),
-    ("Jupiter", 16.0),
-    ("Saturn", 16.0),
-    ("Uranus", 16.0),
-    ("Neptune", 8.0),
-];
+pub const PLANET_SEGMENT_DAYS: [(&str, f64); 7] = {
+    #[cfg(feature = "full")]
+    let days = [16.0, 16.0, 16.0, 16.0, 8.0];
+    #[cfg(all(feature = "standard", not(feature = "full")))]
+    let days = [32.0, 32.0, 32.0, 16.0, 8.0];
+    #[cfg(all(feature = "compact", not(feature = "standard"), not(feature = "full")))]
+    let days = [32.0, 128.0, 128.0, 128.0, 128.0];
+    let [mars, jupiter, saturn, uranus, neptune] = days;
+    [
+        ("Mercury", 4.0),
+        ("Venus", 16.0),
+        ("Mars", mars),
+        ("Jupiter", jupiter),
+        ("Saturn", saturn),
+        ("Uranus", uranus),
+        ("Neptune", neptune),
+    ]
+};
 
 /// A planet's store, at its segment length.
 const fn planet_store(days: f64) -> Store {
@@ -239,33 +251,6 @@ pub fn planet(
         .iter()
         .position(|(planet, _)| *planet == name)?;
     PLANETS.with(|stores| stores.get(index)?.borrow_mut().at(jd, theory))
-}
-
-/// Whether a sweep whose instants are `spacing` days apart on average
-/// asks a planet often enough to repay fitting it: a fit sums the theory
-/// at its [`DEGREE`] + 1 nodes, so it pays once that many instants fall in
-/// one segment. A walk across years in steps of days asks Saturn once a
-/// segment and sums it; a bisection, asking at one instant again and
-/// again nearby (`spacing` 0), fits. `false` for a planet with no store
-/// and for a spacing that is not a number.
-///
-/// ```
-/// use teistro_ephemeris_builtin::fitted::repays;
-///
-/// // Saturn's segment is 16 days: nine instants in it repay the nine sums.
-/// assert!(repays("Saturn", 0.0) && repays("Saturn", 16.0 / 9.0));
-/// assert!(!repays("Saturn", 2.0), "eight instants a segment cost more than they save");
-/// assert!(!repays("Mercury", 1.0), "Mercury's 4-day segment wants a quarter day or closer");
-/// assert!(!repays("Earth", 0.0) && !repays("Saturn", f64::NAN));
-/// ```
-#[must_use]
-pub fn repays(name: &str, spacing: f64) -> bool {
-    #[expect(clippy::cast_precision_loss, reason = "nine nodes")]
-    let nodes = NODES as f64;
-    PLANET_SEGMENT_DAYS
-        .iter()
-        .find(|(planet, _)| *planet == name)
-        .is_some_and(|(_, days)| spacing * nodes <= *days)
 }
 
 #[cfg(test)]

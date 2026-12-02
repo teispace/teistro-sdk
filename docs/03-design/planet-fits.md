@@ -38,6 +38,17 @@ largest.
 | Uranus | 16 days | 1.3e-8″ | 9.7e-12 °/day | 32 days: 3.8e-6″ (full) |
 | Neptune | 8 days | 7.0e-9″ | 4.9e-12 °/day | 16 days: 2.3e-7″ (standard) |
 
+The lengths above are the full tier's. The tier is fixed when the crate
+is built, so each tier keeps its own lengths (`fitted::PLANET_SEGMENT_DAYS`):
+the longest at which the worst error stays within twice the two-day
+fit's, which is the instant's floor. Measured at each tier:
+
+| tier | Mercury | Venus | Mars | Jupiter | Saturn | Uranus | Neptune |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| full | 4 | 16 | 16 | 16 | 16 | 16 | 8 |
+| standard | 4 | 16 | 32 | 32 | 32 | 16 | 8 |
+| compact | 4 | 16 | 32 | 128 | 128 | 128 | 128 |
+
 One table serves the three tiers, so each length is the shortest any
 tier needs. The full tier carries short-period terms that the standard
 tier truncates: on the standard tier Mars could take 32 days and
@@ -72,15 +83,11 @@ instants". The C request takes it in one of its two reserved bytes, so
 the struct keeps its size and its offsets.
 
 - **The built-in:** fits the planets under the hint and sums them
-  without it. The Moon and the Earth stay fitted either way. Under the
-  hint a planet is fitted only when the request's instants, spaced
-  evenly from first to last, put its nine nodes' worth in a segment
-  (`fitted::repays`): a request at one instant, as a bisection asks,
-  always does. A sweep is not always dense. Sade Sati walks Saturn
-  across ten years in steps of days, one ask a segment, and fitting
-  there cost the `hits` bench 14% more instructions (Saturn summed:
-  0.641 s to 0.554 s, every planet summed 0.541 s); muhurta keeps
-  Saturn's fit (0.224 s summed, 0.191 s fitted).
+  without it. The Moon and the Earth stay fitted either way. A sweep is
+  not always dense: Sade Sati walks Saturn across ten years in steps of
+  days, about one ask a segment, and at 16 days its fits cost the `hits`
+  bench 14% more instructions. The standard tier's 32-day segments
+  halve them (§2).
 - **Callers:** a search sets the hint (`FrameLongitudes`, the events
   and muhurta paths). A chart, a single position or a grid of instants
   does not.
@@ -92,7 +99,14 @@ is the same bits on every thread, whatever was asked before. A chart and
 a search at the same instant may differ in a planet by under 3e-6″,
 which is the floor in §2.
 
-Two alternatives were rejected:
+Three alternatives were rejected:
+
+- **Fit only where a request's instants are dense.** Fitting a planet
+  when the mean spacing was a ninth of its segment or less recovered
+  the bench, but made an instant's bits depend on its neighbours in the
+  request. The strided crossing scan (`03-design/station-runs-measured.md`)
+  then disagreed with the fine scan on 5 of 140,507 crossings, where the
+  two must agree to the bit.
 
 - **Fit on the second ask in a segment.** A first answer from the sum
   and later ones from the fit would make an instant's bits depend on

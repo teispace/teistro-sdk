@@ -351,16 +351,9 @@ impl Builtin {
     /// Earth that turns a heliocentric vector into a geocentric one is
     /// written once and Pluto cannot drift from the planets it sits
     /// beside. A planet is fitted for a request that sweeps
-    /// ([`fitted::planet`]) when its instants, `spacing` days apart on
-    /// average, are close enough to repay the fit ([`fitted::repays`]),
-    /// unless the theory was asked for at every instant. `spacing` is
-    /// `None` for a request that does not sweep.
-    fn heliocentric_of(
-        self,
-        body: Body,
-        jd: f64,
-        spacing: Option<f64>,
-    ) -> Option<([f64; 3], [f64; 3])> {
+    /// ([`fitted::planet`]), unless the theory was asked for at every
+    /// instant.
+    fn heliocentric_of(self, body: Body, jd: f64, sweep: bool) -> Option<([f64; 3], [f64; 3])> {
         if body == Body::Pluto {
             // Refuses past a day beyond its fit rather than extrapolating:
             // a Chebyshev table does not degrade far past its span, it
@@ -368,7 +361,7 @@ impl Builtin {
             return crate::pluto::PLUTO.at_within(jd, PLUTO_REACH_DAYS);
         }
         let name = series_name(body)?;
-        if self.fitted && spacing.is_some_and(|days| fitted::repays(name, days)) {
+        if sweep && self.fitted {
             let (_, coordinates) = tables::PLANETS.iter().find(|(planet, _)| *planet == name)?;
             let position = |at: f64| {
                 let t = millennia(at);
@@ -675,25 +668,6 @@ fn native_frame() -> Frame {
     }
 }
 
-/// The mean days between a request's instants, first to last; `0` for
-/// one instant or none, which a bisection asks again and again nearby.
-fn mean_spacing(jds: &[f64]) -> f64 {
-    let (low, high) = jds
-        .iter()
-        .fold((f64::INFINITY, f64::NEG_INFINITY), |(low, high), jd| {
-            (low.min(*jd), high.max(*jd))
-        });
-    let Some(gaps) = jds.len().checked_sub(1).filter(|gaps| *gaps > 0) else {
-        return 0.0;
-    };
-    #[expect(
-        clippy::cast_precision_loss,
-        reason = "a count of instants is far below 2^53"
-    )]
-    let gaps = gaps as f64;
-    (high - low) / gaps
-}
-
 /// The VSOP87 name for a body the port names.
 fn series_name(body: Body) -> Option<&'static str> {
     match body {
@@ -755,8 +729,6 @@ impl EphemerisProvider for Builtin {
             tier: Some(Builtin::tier()),
         };
         let mut columns = PositionColumns::new(request.jds.len(), request.bodies.len(), frame);
-        // Read from the request alone, so its answer stays the request's.
-        let spacing = request.sweep.then(|| mean_spacing(request.jds));
         for (jd_index, jd) in request.jds.iter().enumerate() {
             // The scale is converted once an instant, not once a body.
             let dynamical = Builtin::dynamical(*jd, request.scale, request.conventions.delta_t)?;
@@ -827,7 +799,7 @@ impl EphemerisProvider for Builtin {
                         self.osculating_apogee_cell(dynamical, source)
                     }
                     (Some((earth_position, earth_rate)), other) => {
-                        { self.heliocentric_of(*other, dynamical, spacing) }.map_or(
+                        { self.heliocentric_of(*other, dynamical, request.sweep) }.map_or(
                             Cell::failed(CellStatus::UnsupportedBody),
                             |(p, r)| {
                                 let mut position = [0.0; 3];
