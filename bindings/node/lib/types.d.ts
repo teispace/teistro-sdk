@@ -111,6 +111,13 @@ export interface PositionRequest {
    */
   readonly speeds: boolean;
   /**
+   * Whether the caller is sweeping: it will ask again at nearby
+   * instants, and a provider may answer from a fit it reuses
+   * (`PositionRequest::sweep`). Taken from the reserved bytes in ABI 6,
+   * so the struct keeps its size; a provider may ignore it.
+   */
+  readonly sweep: boolean;
+  /**
    * The observer, which a topocentric frame needs.
    */
   readonly observer?: Observer;

@@ -528,7 +528,8 @@ class _PositionRequestStruct(ctypes.Structure):
         ("frame_bits", ctypes.c_uint32),
         ("speeds", ctypes.c_uint8),
         ("has_observer", ctypes.c_uint8),
-        ("reserved", ctypes.c_uint8 * 2),
+        ("sweep", ctypes.c_uint8),
+        ("reserved", ctypes.c_uint8 * 1),
         ("observer", _ObserverStruct),
         ("jds", ctypes.POINTER(ctypes.c_double)),
         ("jd_count", ctypes.c_size_t),
@@ -1522,6 +1523,13 @@ class PositionRequest:
     Example: 1.
     """
 
+    sweep: bool
+    """Whether the caller is sweeping: it will ask again at nearby
+    instants, and a provider may answer from a fit it reuses
+    (`PositionRequest::sweep`). Taken from the reserved bytes in ABI 6,
+    so the struct keeps its size; a provider may ignore it.
+    """
+
     jds: Sequence[float]
     """The instants, on the request's scale.
     Unit: jd.
@@ -1552,6 +1560,7 @@ class PositionRequest:
         raw.frame_bits = _c_value(self.frame_bits)
         raw.speeds = 1 if self.speeds else 0
         raw.has_observer = 0 if self.observer is None else 1
+        raw.sweep = 1 if self.sweep else 0
         if self.observer is not None:
             self.observer._into(raw.observer, owned)
         _jds = (ctypes.c_double * len(self.jds))(
@@ -1586,6 +1595,7 @@ class PositionRequest:
             scale=TimeScale(raw.scale),
             frame_bits=raw.frame_bits,
             speeds=raw.speeds != 0,
+            sweep=raw.sweep != 0,
             observer=Observer._of(raw.observer) if raw.has_observer else None,
             jds=[raw.jds[_i] for _i in range(raw.jd_count)]
             if raw.jds

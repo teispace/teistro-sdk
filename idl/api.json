@@ -12364,6 +12364,17 @@
           }
         },
         {
+          "name": "sweep",
+          "ty": {
+            "kind": "scalar",
+            "scalar": "u8"
+          },
+          "doc": "Whether the caller is sweeping: it will ask again at nearby\ninstants, and a provider may answer from a fit it reuses\n(`PositionRequest::sweep`). Taken from the reserved bytes in ABI 6,\nso the struct keeps its size; a provider may ignore it.",
+          "meta": {
+            "flag": true
+          }
+        },
+        {
           "name": "reserved",
           "ty": {
             "kind": "array",
@@ -12371,7 +12382,7 @@
               "kind": "scalar",
               "scalar": "u8"
             },
-            "len": 2
+            "len": 1
           },
           "doc": "Reserved, zero.",
           "meta": {}

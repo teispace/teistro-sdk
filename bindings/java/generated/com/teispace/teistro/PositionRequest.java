@@ -17,6 +17,7 @@ import com.teispace.teistro.ffi.Native;
  * @param scale The scale the instants are on. Enum: TimeScale. Example: 0.
  * @param frameBits The frame the positions are wanted in, packed; `ts_frame_pack` builds it from a frame's fields and `ts_frame_unpack` reads it back. Example: 0.
  * @param speeds Whether speeds are wanted. Example: 1.
+ * @param sweep Whether the caller is sweeping: it will ask again at nearby instants, and a provider may answer from a fit it reuses (`PositionRequest::sweep`). Taken from the reserved bytes in ABI 6, so the struct keeps its size; a provider may ignore it.
  * @param observer The observer, which a topocentric frame needs.
  * @param jds The instants, on the request's scale. Unit: jd.
  * @param bodies The bodies. Enum: Body.
@@ -27,6 +28,7 @@ public record PositionRequest(
         TimeScale scale,
         long frameBits,
         boolean speeds,
+        boolean sweep,
         Observer observer,
         double[] jds,
         List<Body> bodies,
@@ -58,7 +60,7 @@ public record PositionRequest(
      * @return a copy with {@code scale} replaced
      */
     public PositionRequest withScale(TimeScale value) {
-        return new PositionRequest(value, frameBits, speeds, observer, jds, bodies, conventions);
+        return new PositionRequest(value, frameBits, speeds, sweep, observer, jds, bodies, conventions);
     }
 
     /**
@@ -68,7 +70,7 @@ public record PositionRequest(
      * @return a copy with {@code frameBits} replaced
      */
     public PositionRequest withFrameBits(long value) {
-        return new PositionRequest(scale, value, speeds, observer, jds, bodies, conventions);
+        return new PositionRequest(scale, value, speeds, sweep, observer, jds, bodies, conventions);
     }
 
     /**
@@ -78,7 +80,17 @@ public record PositionRequest(
      * @return a copy with {@code speeds} replaced
      */
     public PositionRequest withSpeeds(boolean value) {
-        return new PositionRequest(scale, frameBits, value, observer, jds, bodies, conventions);
+        return new PositionRequest(scale, frameBits, value, sweep, observer, jds, bodies, conventions);
+    }
+
+    /**
+     * This value with another sweep.
+     *
+     * @param value the sweep
+     * @return a copy with {@code sweep} replaced
+     */
+    public PositionRequest withSweep(boolean value) {
+        return new PositionRequest(scale, frameBits, speeds, value, observer, jds, bodies, conventions);
     }
 
     /**
@@ -88,7 +100,7 @@ public record PositionRequest(
      * @return a copy with {@code observer} replaced
      */
     public PositionRequest withObserver(Observer value) {
-        return new PositionRequest(scale, frameBits, speeds, value, jds, bodies, conventions);
+        return new PositionRequest(scale, frameBits, speeds, sweep, value, jds, bodies, conventions);
     }
 
     /**
@@ -98,7 +110,7 @@ public record PositionRequest(
      * @return a copy with {@code jds} replaced
      */
     public PositionRequest withJds(double[] value) {
-        return new PositionRequest(scale, frameBits, speeds, observer, value, bodies, conventions);
+        return new PositionRequest(scale, frameBits, speeds, sweep, observer, value, bodies, conventions);
     }
 
     /**
@@ -108,7 +120,7 @@ public record PositionRequest(
      * @return a copy with {@code bodies} replaced
      */
     public PositionRequest withBodies(List<Body> value) {
-        return new PositionRequest(scale, frameBits, speeds, observer, jds, value, conventions);
+        return new PositionRequest(scale, frameBits, speeds, sweep, observer, jds, value, conventions);
     }
 
     /**
@@ -118,7 +130,7 @@ public record PositionRequest(
      * @return a copy with {@code conventions} replaced
      */
     public PositionRequest withConventions(Conventions value) {
-        return new PositionRequest(scale, frameBits, speeds, observer, jds, bodies, value);
+        return new PositionRequest(scale, frameBits, speeds, sweep, observer, jds, bodies, value);
     }
 
     /** Writes this value into the C struct at {@code raw}; what it points at is allocated in {@code arena}. */
@@ -128,6 +140,7 @@ public record PositionRequest(
         Native.PositionRequestC.FRAME_BITS.set(raw, 0L, Values.u32("frameBits", frameBits));
         Native.PositionRequestC.SPEEDS.set(raw, 0L, (byte) (speeds ? 1 : 0));
         Native.PositionRequestC.HAS_OBSERVER.set(raw, 0L, (byte) (observer == null ? 0 : 1));
+        Native.PositionRequestC.SWEEP.set(raw, 0L, (byte) (sweep ? 1 : 0));
         if (observer != null) {
             observer.into(raw.asSlice(Native.PositionRequestC.OBSERVER_OFFSET, Native.ObserverC.SIZE), arena);
         }
@@ -151,6 +164,7 @@ public record PositionRequest(
             TimeScale.of((int) Integer.toUnsignedLong((int) Native.PositionRequestC.SCALE.get(raw, 0L))),
             Integer.toUnsignedLong((int) Native.PositionRequestC.FRAME_BITS.get(raw, 0L)),
             ((byte) Native.PositionRequestC.SPEEDS.get(raw, 0L)) != 0,
+            ((byte) Native.PositionRequestC.SWEEP.get(raw, 0L)) != 0,
             ((byte) Native.PositionRequestC.HAS_OBSERVER.get(raw, 0L)) != 0 ? Observer.of(raw.asSlice(Native.PositionRequestC.OBSERVER_OFFSET, Native.ObserverC.SIZE)) : null,
             Values.doubles((MemorySegment) Native.PositionRequestC.JDS.get(raw, 0L), ((long) Native.PositionRequestC.JD_COUNT.get(raw, 0L))),
             Values.u16Members((MemorySegment) Native.PositionRequestC.BODIES.get(raw, 0L), ((long) Native.PositionRequestC.BODY_COUNT.get(raw, 0L)), Body::of),

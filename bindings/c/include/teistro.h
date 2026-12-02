@@ -8441,9 +8441,16 @@ struct ts_position_request {
      */
     uint8_t has_observer;
     /**
+     * Whether the caller is sweeping: it will ask again at nearby
+     * instants, and a provider may answer from a fit it reuses
+     * (`PositionRequest::sweep`). Taken from the reserved bytes in ABI 6,
+     * so the struct keeps its size; a provider may ignore it. Non-zero for true, zero for false.
+     */
+    uint8_t sweep;
+    /**
      * Reserved, zero.
      */
-    uint8_t reserved[2];
+    uint8_t reserved[1];
     /**
      * The observer, which a topocentric frame needs. Read only when `has_observer` is non-zero.
      */

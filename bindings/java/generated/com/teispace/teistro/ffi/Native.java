@@ -472,7 +472,8 @@ public final class Native {
             JAVA_INT.withName("frame_bits"),
             JAVA_BYTE.withName("speeds"),
             JAVA_BYTE.withName("has_observer"),
-            MemoryLayout.sequenceLayout(2, JAVA_BYTE).withName("reserved"),
+            JAVA_BYTE.withName("sweep"),
+            MemoryLayout.sequenceLayout(1, JAVA_BYTE).withName("reserved"),
             ObserverC.LAYOUT.withName("observer"),
             ADDRESS.withName("jds"),
             JAVA_LONG.withName("jd_count"),
@@ -532,9 +533,20 @@ public final class Native {
         public static final VarHandle HAS_OBSERVER = LAYOUT.varHandle(MemoryLayout.PathElement.groupElement("has_observer"));
 
         /**
+         * The offset of `sweep`. Whether the caller is sweeping: it will ask again at nearby
+         * instants, and a provider may answer from a fit it reuses
+         * (`PositionRequest::sweep`). Taken from the reserved bytes in ABI 6,
+         * so the struct keeps its size; a provider may ignore it.
+         */
+        public static final long SWEEP_OFFSET = 14;
+
+        /** The handle that reads and writes `sweep`: coordinates {@code (MemorySegment, long)}. */
+        public static final VarHandle SWEEP = LAYOUT.varHandle(MemoryLayout.PathElement.groupElement("sweep"));
+
+        /**
          * The offset of `reserved`. Reserved, zero.
          */
-        public static final long RESERVED_OFFSET = 14;
+        public static final long RESERVED_OFFSET = 15;
 
         /**
          * The offset of `observer`. The observer, which a topocentric frame needs.
