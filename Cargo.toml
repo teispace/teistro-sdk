@@ -167,6 +167,32 @@ opt-level = 3
 [profile.dev.package.teistro-ephemeris-builtin]
 opt-level = 3
 
+# Every native library a package ships (the C library, the Node addon, the
+# wheels' and jars' copies, the mobile slices) is a release build, and its
+# symbol table was a quarter of it: measured 2026-12-02 on the macOS arm64
+# Node addon, the same sources built four ways:
+#
+# |                                  | raw      | gzip     | full build |
+# |----------------------------------|----------|----------|------------|
+# | release                          | 37.21 MB | 10.76 MB |            |
+# | `strip = "symbols"`              | 28.83 MB |  9.63 MB | 4.5 min    |
+# | thin LTO                         | 37.01 MB | 10.86 MB | 7.5 min    |
+# | fat LTO, one codegen unit        | 28.41 MB | 10.08 MB | 13 min     |
+#
+# (The release build was timed only incrementally; stripping is a link
+# step, so its full build is the stripped one's.)
+#
+# Stripping changes no code, so the bits and the speed are the release
+# build's; fat LTO saves as much on disk, less once compressed, and triples
+# the build every bindings job pays. The exported entry points stay, since
+# a loader finds them in the dynamic symbol table, and so does what
+# cargo-auditable writes, which is a section. A panic still names its file
+# and line; a backtrace loses its function names, so profile with
+# `CARGO_PROFILE_RELEASE_STRIP=none`. An app's build strips its slices
+# again, which `mobile-sizes` measures.
+[profile.release]
+strip = "symbols"
+
 # The wasm module a package ships: built for its size, since a browser
 # downloads it, and measured before it was chosen (2026-09-25, the compact
 # module bound by wasm-bindgen with its name section removed, and a
@@ -188,3 +214,8 @@ inherits = "release"
 opt-level = "s"
 lto = "fat"
 codegen-units = 1
+# Not the release build's strip: wasm-bindgen reads its own custom sections
+# out of the module, and the binding step removes the name section itself.
+# `debuginfo` is what this profile had by default before the release build
+# named one, so the module is unchanged.
+strip = "debuginfo"
