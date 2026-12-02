@@ -105,8 +105,8 @@ pub fn is_visible(field: &FieldDef) -> bool {
 /// let roles = rules::field_roles(&api, request);
 /// // The observer is there when `has_observer` says so; `jd_count` counts `jds`.
 /// assert_eq!(roles[4], FieldRole::Presence { of: "observer".into() });
-/// assert_eq!(roles[6], FieldRole::Optional { flag: "has_observer".into() });
-/// assert_eq!(roles[8], FieldRole::Count { of: "jds".into() });
+/// assert_eq!(roles[7], FieldRole::Optional { flag: "has_observer".into() });
+/// assert_eq!(roles[9], FieldRole::Count { of: "jds".into() });
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -175,8 +175,8 @@ impl FieldRole {
     /// let request = api.struct_named("PositionRequestC").ok_or("declared")?;
     /// // A count is absorbed by its array; the array is shown.
     /// let roles = rules::field_roles(&api, request);
-    /// assert!(!roles[8].is_shown());
-    /// assert!(roles[7].is_shown() && matches!(roles[7], FieldRole::Array { .. }));
+    /// assert!(!roles[9].is_shown());
+    /// assert!(roles[8].is_shown() && matches!(roles[8], FieldRole::Array { .. }));
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     #[must_use]
