@@ -130,8 +130,8 @@ Future<Future<void> Function()?> _collector() async {
 }
 
 /// At least one of [runs] runs of [cycle] grows the bytes in use within
-/// [budget], or a run of four times the cycles grows under twice the least
-/// of them. A failure names every run's growth and that longer run's: a
+/// [budget], or the lesser of two runs of four times the cycles grows under
+/// twice the least of them. A failure names every run's growth: a
 /// leak grows with the cycles, and what the allocator
 /// keeps for itself does not. With [collect], each run is read after a
 /// full collection once the bytes in use stop moving, so what finalisers
@@ -177,15 +177,19 @@ Future<void> givesBack(
   }
   // A leak grows four times over four times the cycles; what the allocator
   // reserves for itself does not, so a longer run under twice the least is
-  // the allocator's (CI read 4 MiB a run and 262 KB over four runs).
-  final longer = await run(4 * cycles);
-  if (longer < 2 * least) {
+  // the allocator's (CI read 4 MiB a run and 262 KB over four runs). The
+  // least of two longer runs is read, as the shorter runs' least is: a leak
+  // grows every run, and the allocator's noise only some (CI read
+  // [910416, 12172592, 100736] and then 1277728 over one longer run).
+  final longer = [for (var at = 0; at < 2; at += 1) await run(4 * cycles)];
+  final leastLonger = longer.reduce((a, b) => a < b ? a : b);
+  if (leastLonger < 2 * least) {
     return;
   }
   fail(
     'the bytes in use grew $grown over $runs runs of $cycles cycles '
-    '(${least ~/ cycles} a cycle at least), and $longer over ${4 * cycles}; '
-    'the budget is $budget',
+    '(${least ~/ cycles} a cycle at least), and $longer over two runs of '
+    '${4 * cycles}; the budget is $budget',
   );
 }
 
