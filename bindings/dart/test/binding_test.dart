@@ -218,7 +218,10 @@ void main() {
     );
     expect(ctx.profile, 'house');
     final node = ctx.explainSettings(knobs: ['frame.node']).knobs.single;
-    expect([node.layer, node.profile, node.value], ['CONSUMER', 'house', 'TRUE']);
+    expect(
+      [node.layer, node.profile, node.value],
+      ['CONSUMER', 'house', 'TRUE'],
+    );
     expect(node.citation?.text, 'our editors');
     expect(
       () => ctx.withSettings({
