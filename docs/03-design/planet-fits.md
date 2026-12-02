@@ -49,12 +49,16 @@ fit's, which is the instant's floor. Measured at each tier:
 | standard | 4 | 16 | 32 | 32 | 32 | 16 | 8 |
 | compact | 4 | 16 | 32 | 128 | 128 | 128 | 128 |
 
-One table serves the three tiers, so each length is the shortest any
-tier needs. The full tier carries short-period terms that the standard
-tier truncates: on the standard tier Mars could take 32 days and
-Jupiter and Saturn 64. A search asks some 250 times a day, so a
-16-day segment is fitted once for thousands of answers, and a longer
-one would save nothing a search can feel.
+The full tier carries short-period terms that the standard tier
+truncates, so its outer planets need shorter segments; the compact
+tier's series is smooth enough that its outer planets hold at 128 days.
+The standard tier stops one step short of what its errors alone would
+suggest at a glance: Jupiter and Saturn at 64 days are 2.3 and 3.0 times
+their two-day error, and the rule is twice. A longer segment matters to
+the sparse caller, not the dense one: a search asks some 250 times a day
+and fits a segment once for thousands of answers, while Sade Sati's
+ten-year Saturn walk asks about once a segment and pays a fit each time
+(§3).
 
 The inner planets have a floor of about 2e-6″ that is the same at 2
 days as at 8. That floor is the instant, not the fit: a Julian day near
