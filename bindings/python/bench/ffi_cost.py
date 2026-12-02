@@ -108,6 +108,7 @@ def main() -> None:
             scale=TimeScale.UT1,
             frame_bits=teistro.pack_frame(teistro.canonical_frame),
             speeds=True,
+            sweep=False,
             jds=year,
             bodies=list(BODIES),
             observer=None,
