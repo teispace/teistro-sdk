@@ -55,8 +55,8 @@ use crate::support::{with_context, write_plain};
 /// let request = PositionRequestC {
 ///     struct_size: u32::try_from(size_of::<PositionRequestC>())?,
 ///     scale: TimeScale::Tt.id(), frame_bits: Frame::CANONICAL.to_bits(),
-///     speeds: 1, has_observer: 0, sweep: 0,
-///     speeds: 1, has_observer: 0, reserved: [0; 1],
+///     speeds: 1, has_observer: 0, sweep: 0, reserved: [0; 1],
+///     observer: ObserverC::default(),
 ///     jds: jds.as_ptr(), jd_count: jds.len(), bodies: bodies.as_ptr(), body_count: bodies.len(),
 ///     conventions: ConventionsC::default(),
 /// };
