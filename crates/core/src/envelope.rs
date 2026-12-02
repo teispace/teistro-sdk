@@ -22,7 +22,7 @@ use sha2::{Digest, Sha256};
 ///
 /// assert!(CALCULATION_VERSION >= 1);
 /// ```
-pub const CALCULATION_VERSION: u32 = 1;
+pub const CALCULATION_VERSION: u32 = 2;
 
 /// The most decimals a **rendering** may ask a number to be written to.
 ///

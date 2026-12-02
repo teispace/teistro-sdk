@@ -10,8 +10,19 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
-## Unreleased
+## 1.0.0-rc.15
 
+The fifteenth release candidate of 1.0.0. The frame knobs reach the port's
+whole frame (heliocentric, J2000, equatorial, mean planets), a consumer can
+bring profiles of its own, and searches run on fitted planets and a
+nutation grid. Because computed numbers move, the calculation version is
+now 2. It is released on GitHub only; no package goes to a registry.
+
+- **The calculation version is 2.** Every answer's provenance names
+  `calculation_version: 2`, which a consumer's cache key carries
+  (ADR-0020). **Numbers:** the moves are the nutation grid's and the
+  fitted planets' below, each under 0.01 mas; a chart's planets do not
+  move. Every receipt moves with the version.
 - **Frame knobs (SR-111a).** `frame.centre` gains `HELIOCENTRIC` and
   `BARYCENTRIC`; `frame.positions` gains `ASTROMETRIC`, `NO_DEFLECTION` and
   `NO_ABERRATION`; two new knobs, `frame.equinox` (`TRUE_OF_DATE`,
@@ -63,12 +74,21 @@ the previous release, not by nobody having looked.
   may answer from a fit it reuses. The C request takes it from its
   reserved bytes, so `PositionRequestC` keeps its size and offsets. The
   built-in answers a sweep's Mercury to Neptune from Chebyshev fits of
-  their VSOP87A sums, on segments of 4 to 16 days measured at every tier
-  (`03-design/planet-fits.md`). A search sets it; a chart, a single
+  their VSOP87A sums, on segments whose length each tier measured for
+  itself: 4 to 16 days at `full`, to 32 at `standard`, to 128 at
+  `compact` (`03-design/planet-fits.md`). The length is a constant of the
+  build, so an instant's value is the same bits whatever else a request
+  asks. A search sets it; a chart, a single
   position and a grid do not, and still sum each planet once.
   **Numbers:** a search's planets move by under 4e-6 arcseconds (the
   instant's own resolution) and their rates by under 2e-8 degrees a day;
   a chart's do not move. No settings hash moves.
+- **The Earth's fitted store holds 1,024 segments.** The almanac's days,
+  festivals and eclipses ask the Earth some 4,500 times across five years,
+  and 256 segments refitted 179 of them on every repeated call: twenty
+  calls take 0.89 s natively rather than 2.01 s, for 440 kB a thread.
+  `teistro_core::chebyshev::Segments::with_capacity` sizes a store.
+  **Numbers:** none move; a refitted segment is the same fit.
 - **A muhurta search asks for its sky in one call (SR-120).**
   `Longitudes::longitudes_and_speeds_at` gives many bodies at one
   instant. The provider-backed source answers it in one request, so the
