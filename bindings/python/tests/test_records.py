@@ -103,6 +103,7 @@ class WhatAProviderIsAsked(unittest.TestCase):
             scale=TimeScale.TT,
             frame_bits=0x0201,
             speeds=True,
+            sweep=True,
             jds=[2_451_545.0, 2_451_546.5],
             bodies=[Body.SUN, Body.MOON],
             conventions=_CONVENTIONS,

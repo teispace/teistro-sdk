@@ -1167,7 +1167,7 @@ public final class BindingTest {
         tests.put("bytes that are not a blob are refused, never misread", () -> {
             try (Context sky = context(teistro)) {
                 PositionRequest request = new PositionRequest(TimeScale.UT1,
-                        teistro.packFrame(teistro.canonicalFrame()), true, null,
+                        teistro.packFrame(teistro.canonicalFrame()), true, false, null,
                         new double[] {2_451_545.0}, List.of(Body.SUN), Context.STANDARD_CONVENTIONS);
                 byte[] raw = sky.locked((lib, handle) -> Calls.positions(lib, handle, request));
                 Positions.decode(raw);

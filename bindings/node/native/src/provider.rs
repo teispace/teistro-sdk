@@ -128,6 +128,7 @@ fn asked(request: &PositionRequest<'_>) -> JsRequest {
         scale: crate::generated::time_scale_to_str(request.scale.id()),
         frame_bits: request.frame.to_bits(),
         speeds: request.speeds,
+        sweep: request.sweep,
         observer: request.observer.map(|place| Observer {
             longitude_deg: place.longitude.get(),
             latitude_deg: place.latitude.get(),

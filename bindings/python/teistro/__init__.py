@@ -6811,6 +6811,7 @@ class Context(RecordCalls):
             scale=scale,
             frame_bits=bits,
             speeds=speeds,
+            sweep=False,
             jds=list(instants),
             bodies=list(bodies),
             observer=observer,

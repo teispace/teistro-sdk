@@ -10189,6 +10189,8 @@ export class Context {
           scale: request.scale ?? 'UT1',
           frameBits: native.framePack(clean(frame)),
           speeds: request.speeds ?? true,
+          // One ask, not a search: a provider sums rather than fits.
+          sweep: false,
           observer: request.observer,
           jds: instants(request.instants, 'instants'),
           bodies: request.bodies,
