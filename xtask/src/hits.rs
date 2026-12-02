@@ -608,15 +608,7 @@ fn page(root: &Path) -> Result<String, String> {
          boundaries and each birth's conjunction and opposition lines — so a\n\
          station missing from the list, or one reported where the graha did\n\
          not turn, breaks it at the next crossing.",
-        match falsified {
-            0 => format!("None of the {} claims is falsified.", spelled(claims.len())),
-            1 => format!("One of the {} claims is falsified.", spelled(claims.len())),
-            _ => format!(
-                "{} of the {} claims are falsified.",
-                capitalised(&spelled(falsified)),
-                spelled(claims.len())
-            ),
-        },
+        crate::measure::falsified_sentence(falsified, claims.len()),
         measured.worst_exact_deg * 3_600.0
     );
     Ok(crate::measure::fill(&out))

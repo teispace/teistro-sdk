@@ -579,15 +579,7 @@ fn page(root: &Path) -> Result<String, String> {
         "{} The first three hold every ordered pair of grahas to one of\n\
          three lists written in this pass and not read back from the code,\n\
          both ways; the fourth is the measurement C140's default rests on.",
-        match falsified {
-            0 => format!("None of the {} claims is falsified.", spelled(claims.len())),
-            1 => format!("One of the {} claims is falsified.", spelled(claims.len())),
-            _ => format!(
-                "{} of the {} claims are falsified.",
-                capitalised(&spelled(falsified)),
-                spelled(claims.len())
-            ),
-        }
+        crate::measure::falsified_sentence(falsified, claims.len())
     );
     Ok(crate::measure::fill(&out))
 }

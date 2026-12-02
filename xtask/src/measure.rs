@@ -201,6 +201,22 @@ pub(crate) fn capitalised(word: &str) -> String {
     })
 }
 
+/// The sentence that opens a pass's verdict on its claims: `None of the six
+/// claims is falsified.`, `One of the six claims is falsified.`, `Two of the
+/// six claims are falsified.` One sentence for every page, so a page's
+/// grammar does not depend on which pass wrote it.
+pub(crate) fn falsified_sentence(falsified: usize, claims: usize) -> String {
+    let of = spelled(claims);
+    match falsified {
+        0 => format!("None of the {of} claims is falsified."),
+        1 => format!("One of the {of} claims is falsified."),
+        _ => format!(
+            "{} of the {of} claims are falsified.",
+            capitalised(&spelled(falsified))
+        ),
+    }
+}
+
 /// A count of occasions: `once`, `twice`, `nine times`.
 pub(crate) fn times(value: usize) -> String {
     match value {

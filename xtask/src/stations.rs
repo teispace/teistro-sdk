@@ -28,7 +28,7 @@ use teistro_ephemeris_builtin::provider::Builtin;
 use teistro_port_ephemeris::{Body, Centre, EphemerisProvider, Frame};
 
 use crate::generated::{Output, check, write};
-use crate::measure::{Claim, Verdict, count, share, spelled, table, verdict_of};
+use crate::measure::{Claim, Verdict, count, share, table, verdict_of};
 
 const PAGE: &str = "docs/03-design/station-runs-measured.md";
 
@@ -515,15 +515,7 @@ fn page() -> Result<String, String> {
         "{} The comparison is bit for bit, not to a tolerance: the strided\n\
          scan refines the same cells of the same anchored grid from the same\n\
          two samples, so any difference would be a crossing it looked past.",
-        if falsified == 0 {
-            format!("None of the {} claims is falsified.", spelled(claims.len()))
-        } else {
-            format!(
-                "{} of the {} claims falsified.",
-                spelled(falsified),
-                spelled(claims.len())
-            )
-        }
+        crate::measure::falsified_sentence(falsified, claims.len())
     );
     Ok(crate::measure::fill(&out))
 }

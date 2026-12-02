@@ -483,15 +483,7 @@ fn decided(out: &mut String, measured: &[Measured]) {
         "{} The read-back founds the chart again rather than trusting the\n\
          rate, so a margin that assumed a steady lagna where it is not\n\
          steady would fail it.",
-        match falsified {
-            0 => format!("None of the {} claims is falsified.", spelled(claims.len())),
-            1 => format!("One of the {} claims is falsified.", spelled(claims.len())),
-            _ => format!(
-                "{} of the {} claims are falsified.",
-                capitalised(&spelled(falsified)),
-                spelled(claims.len())
-            ),
-        }
+        crate::measure::falsified_sentence(falsified, claims.len())
     );
 }
 

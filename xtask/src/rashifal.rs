@@ -497,15 +497,7 @@ fn page() -> Result<String, String> {
         "{} The first holds the façade's own window; each of the others\n\
          is one of the baseline engine's choices, held against the SDK's\n\
          default over the same sky.",
-        match falsified {
-            0 => format!("None of the {} claims is falsified.", spelled(claims.len())),
-            1 => format!("One of the {} claims is falsified.", spelled(claims.len())),
-            _ => format!(
-                "{} of the {} claims are falsified.",
-                capitalised(&spelled(falsified)),
-                spelled(claims.len())
-            ),
-        }
+        crate::measure::falsified_sentence(falsified, claims.len())
     );
     Ok(crate::measure::fill(&out))
 }
