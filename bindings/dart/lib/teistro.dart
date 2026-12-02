@@ -258,7 +258,9 @@ final class Teistro {
       dashas:
           dashaSystems.isEmpty
               ? null
-              : jsonEncode([for (final system in dashaSystems) system.toJson()]),
+              : jsonEncode([
+                for (final system in dashaSystems) system.toJson(),
+              ]),
       profiles: profiles.isEmpty ? null : jsonEncode(profiles),
     );
     // Two ways to answer one question, so both together is a refusal
@@ -318,14 +320,7 @@ final class Teistro {
       // entry, so the refusal is the refusal.
       if (chain.length == 1) {
         return opened(
-          _open(
-            chain.first,
-            profile,
-            settings,
-            locale,
-            rows,
-            hosts,
-          ),
+          _open(chain.first, profile, settings, locale, rows, hosts),
         );
       }
       // With more than one, every refusal is kept and reported together,
@@ -355,16 +350,7 @@ final class Teistro {
           }
         }
         try {
-          return opened(
-            _open(
-              entry,
-              profile,
-              settings,
-              locale,
-              rows,
-              hosts,
-            ),
-          );
+          return opened(_open(entry, profile, settings, locale, rows, hosts));
         } on Object catch (refusal) {
           refusals.add('${_names(entry)}: $refusal');
         }
