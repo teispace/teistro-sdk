@@ -783,7 +783,7 @@ public final class Context implements AutoCloseable {
         }
         java.util.Objects.requireNonNull(frame, "frame");
         long bits = Calls.framePack(lib, frame);
-        return positions(new PositionRequest(TimeScale.UT1, bits, true, null, instants, bodies, STANDARD_CONVENTIONS));
+        return positions(new PositionRequest(TimeScale.UT1, bits, true, false, null, instants, bodies, STANDARD_CONVENTIONS));
     }
 
     /**

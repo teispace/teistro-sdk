@@ -4559,6 +4559,7 @@ final class Context {
             scale: scale,
             frameBits: bits,
             speeds: speeds,
+            sweep: false,
             observer: observer,
             jds: instants,
             bodies: bodies,
