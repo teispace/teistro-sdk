@@ -89,15 +89,15 @@ function rendered(message: IntlRender): string {
 const conventions: Conventions = { deltaTModel: 0, models: 0, deltaTSeconds: 0 };
 
 function request(instants: readonly number[], bodies: readonly Body[]): PositionRequest {
-  return { scale: 'UT1', frameBits: 0, speeds: true, jds: instants, bodies, conventions };
+  return { scale: 'UT1', frameBits: 0, speeds: true, sweep: false, jds: instants, bodies, conventions };
 }
 
 // @ts-expect-error `jdCount` is the boundary's bookkeeping, not a field
-const withCount: PositionRequest = { scale: 'UT1', frameBits: 0, speeds: true, jds: [], bodies: [], jdCount: 0, conventions };
+const withCount: PositionRequest = { scale: 'UT1', frameBits: 0, speeds: true, sweep: false, jds: [], bodies: [], jdCount: 0, conventions };
 // @ts-expect-error a body is named by its key, not its id
-const byId: PositionRequest = { scale: 'UT1', frameBits: 0, speeds: true, jds: [], bodies: [0], conventions };
+const byId: PositionRequest = { scale: 'UT1', frameBits: 0, speeds: true, sweep: false, jds: [], bodies: [0], conventions };
 // @ts-expect-error `speeds` is a boolean, not the integer the C struct holds
-const byInteger: PositionRequest = { scale: 'UT1', frameBits: 0, speeds: 1, jds: [], bodies: [], conventions };
+const byInteger: PositionRequest = { scale: 'UT1', frameBits: 0, speeds: 1, sweep: false, jds: [], bodies: [], conventions };
 
 export {
   abbreviation,
