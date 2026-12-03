@@ -31,7 +31,7 @@ use std::process::Command;
 use serde_json::Value;
 
 use crate::generated::{Output, check, write};
-use crate::measure::{Claim, Verdict, count, fill, spelled, table, verdict_of};
+use crate::measure::{Claim, Verdict, count, falsified_sentence, fill, table, verdict_of};
 
 const PAGE: &str = "docs/03-design/batch-and-parallelism-measured.md";
 
@@ -641,21 +641,27 @@ fn text(
 
     let _ = writeln!(out, "## 7. What this pass decides\n");
     let _ = writeln!(out, "{}", table(claims));
+    let falsified = claims
+        .iter()
+        .filter(|claim| claim.verdict == Verdict::Falsified)
+        .count();
+    let _ = write!(out, "{}", falsified_sentence(falsified, claims.len()));
+    if falsified > 0 {
+        let _ = write!(
+            out,
+            " They are falsified in an order that matters. Threads would\n\
+             multiply the work rather than reduce it while more than half of a\n\
+             range's cells are asked for twice; the design fixes the arithmetic\n\
+             first and spends hardware last,"
+        );
+    } else {
+        let _ = write!(out, " The design fixed the arithmetic first,");
+    }
     let _ = writeln!(
         out,
-        "{} of the {} claims are falsified, and they are falsified in an\n\
-         order that matters. Threads would multiply the work rather than\n\
-         reduce it while more than half of a range's cells are asked for\n\
-         twice; the design fixes the arithmetic first and spends hardware\n\
-         last, and the numbers on this page move as each step of it lands\n\
-         ([`../07-roadmap/02-plan-performance-and-passthrough.md`](../07-roadmap/02-plan-performance-and-passthrough.md)).\n",
-        spelled(
-            claims
-                .iter()
-                .filter(|claim| claim.verdict == Verdict::Falsified)
-                .count()
-        ),
-        spelled(claims.len())
+        " and the numbers on this page\n\
+         move as each step of it lands\n\
+         ([`../07-roadmap/02-plan-performance-and-passthrough.md`](../07-roadmap/02-plan-performance-and-passthrough.md)).\n"
     );
     out
 }
