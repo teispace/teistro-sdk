@@ -16,8 +16,13 @@ and at least one measured run must leave the bytes in use within
 the interpreter allocates for itself moves them a little, and now and
 then once. A context is about two megabytes, so one kept a cycle
 overruns the budget at once; a leak of 150 bytes a cycle overruns it
-over the cycles of one run. Where the allocator cannot be read
-(Windows, musl), the test is skipped.
+over the cycles of one run. Where the allocator also counts its blocks
+(macOS), a run leaving fewer than one new block in `BLOCKS_PER` cycles
+passes as well: a leak leaves at least one block every cycle, while the
+interpreter and the allocator warming up leave a few large ones (Node's
+test read 79 to 103 KB a run on a CI runner in 80 blocks at most). A
+control cycle that allocates and frees nothing must fail. Where the
+allocator cannot be read (Windows, musl), the test is skipped.
 
 It is skipped on Intel macOS too, where the zones' `size_in_use` is not
 the bytes live. There it climbed about 1.5 MB every 2000 positions calls
@@ -39,7 +44,7 @@ import os
 import platform
 import sys
 import unittest
-from typing import Callable, Optional
+from typing import Callable, List, NamedTuple, Optional
 
 from teistro import Altitude, Body, Ephemeris, Latitude, Longitude, Observer
 from tests.support import LOCALE, PROFILE, WithLibrary
@@ -52,6 +57,9 @@ CYCLES = 500
 
 #: The measured runs of each family.
 RUNS = 3
+
+#: The cycles a run may spend per new block, where blocks are counted.
+BLOCKS_PER = 4
 
 
 class _ZoneStatistics(ctypes.Structure):
@@ -85,11 +93,22 @@ class _Mallinfo2(ctypes.Structure):
     ]
 
 
-def _reader() -> Optional[Callable[[], int]]:
-    """How to read the bytes in use, where the allocator says."""
-    if sys.platform == "win32":
+class Counts(NamedTuple):
+    """The allocator's bytes in use, and its blocks where it counts them."""
+
+    bytes: int
+    blocks: Optional[int]
+
+
+#: The C library, whose `malloc` and `free` the control cycle calls.
+LIBC = None if sys.platform == "win32" else ctypes.CDLL(None)
+
+
+def _reader() -> Optional[Callable[[], Counts]]:
+    """How to read the allocator, where it says."""
+    libc = LIBC
+    if libc is None:
         return None
-    libc = ctypes.CDLL(None)
     if sys.platform == "darwin":
         if platform.machine() == "x86_64":
             return None
@@ -97,10 +116,10 @@ def _reader() -> Optional[Callable[[], int]]:
         statistics.argtypes = [ctypes.c_void_p, ctypes.POINTER(_ZoneStatistics)]
         statistics.restype = None
 
-        def zones() -> int:
+        def zones() -> Counts:
             stats = _ZoneStatistics()
             statistics(None, ctypes.byref(stats))
-            return int(stats.size_in_use)
+            return Counts(int(stats.size_in_use), int(stats.blocks_in_use))
 
         return zones
     mallinfo2 = getattr(libc, "mallinfo2", None)
@@ -109,10 +128,11 @@ def _reader() -> Optional[Callable[[], int]]:
     mallinfo2.argtypes = []
     mallinfo2.restype = _Mallinfo2
 
-    def arenas() -> int:
+    def arenas() -> Counts:
         info = mallinfo2()
-        # The small blocks in use and the large ones mapped on their own.
-        return int(info.uordblks + info.hblkhd)
+        # The small blocks in use and the large ones mapped on their own;
+        # glibc counts the free chunks, not the blocks in use.
+        return Counts(int(info.uordblks + info.hblkhd), None)
 
     return arenas
 
@@ -129,30 +149,61 @@ class NothingIsKept(WithLibrary):
     def assert_gives_back(self, cycle: Callable[[], None]) -> None:
         """At least one of `RUNS` runs grows the bytes in use within `BUDGET`.
 
-        A failure names every run's growth and one run's over four times the
-        cycles: a leak grows with the cycles, and what the allocator keeps
-        for itself does not.
+        Or, where blocks are counted, leaves fewer than one new block in
+        `BLOCKS_PER` cycles. A failure names every run's growth and one
+        run's over four times the cycles: a leak grows with the cycles, and
+        what the allocator keeps for itself does not.
         """
         assert IN_USE is not None
+        read = IN_USE
 
-        def run(cycles: int) -> int:
+        def run(cycles: int) -> Counts:
             gc.collect()
-            before = IN_USE()
+            before = read()
             for _ in range(cycles):
                 cycle()
             gc.collect()
-            return IN_USE() - before
+            after = read()
+            blocks = None if before.blocks is None or after.blocks is None else after.blocks - before.blocks
+            return Counts(after.bytes - before.bytes, blocks)
+
+        def counted(one: Counts) -> str:
+            return f"{one.bytes}" if one.blocks is None else f"{one.bytes} ({one.blocks} blocks)"
 
         run(CYCLES)
         grown = [run(CYCLES) for _ in range(RUNS)]
-        if min(grown) <= BUDGET:
+        least = min(one.bytes for one in grown)
+        if least <= BUDGET:
+            return
+        blocks = [one.blocks for one in grown]
+        fewest = None if None in blocks else min(b for b in blocks if b is not None)
+        if fewest is not None and fewest * BLOCKS_PER < CYCLES:
             return
         longer = run(4 * CYCLES)
         self.fail(
-            f"the bytes in use grew {grown} over {RUNS} runs of {CYCLES} cycles "
-            f"({min(grown) / CYCLES:.0f} a cycle at least), and {longer} over "
-            f"{4 * CYCLES}; the budget is {BUDGET}"
+            f"the bytes in use grew {', '.join(counted(one) for one in grown)} over {RUNS} runs "
+            f"of {CYCLES} cycles ({least / CYCLES:.0f} a cycle at least), and {counted(longer)} "
+            f"over {4 * CYCLES}; the budget is {BUDGET}"
+            + ("" if fewest is None else f", or fewer than one new block in {BLOCKS_PER} cycles")
         )
+
+    def test_a_cycle_that_frees_nothing_is_a_leak(self) -> None:
+        # The control: 256 bytes a cycle grows every run past the budget and
+        # leaves a block a cycle, so the gate must refuse it.
+        assert LIBC is not None
+        malloc = LIBC.malloc
+        malloc.argtypes = [ctypes.c_size_t]
+        malloc.restype = ctypes.c_void_p
+        free = LIBC.free
+        free.argtypes = [ctypes.c_void_p]
+        free.restype = None
+        kept: List[Optional[int]] = []
+        try:
+            with self.assertRaisesRegex(AssertionError, "the bytes in use grew"):
+                self.assert_gives_back(lambda: kept.append(malloc(256)))
+        finally:
+            for block in kept:
+                free(block)
 
     def test_a_context_closed_or_dropped_gives_back_its_memory(self) -> None:
         def closed() -> None:
