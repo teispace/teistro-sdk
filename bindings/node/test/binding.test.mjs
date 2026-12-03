@@ -652,7 +652,7 @@ test('positions come back in the frame asked for, decoded on first use', () => {
 
   assert.ok(positions.steps.every((step) => typeof step.name === 'string'));
   assert.equal(positions.provenance.profile, 'nepali-drik');
-  assert.equal(positions.provenance.calculationVersion, 2);
+  assert.equal(positions.provenance.calculationVersion, 3);
   assert.equal(positions.provenance.settingsHash, ctx.settingsHash);
   assert.equal(
     positions.provenance.provider.frame,

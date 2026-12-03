@@ -1,5 +1,6 @@
 //! The Moon and the Earth from fitted series: each theory evaluated at
-//! nine instants of a two-day segment, and every instant inside the
+//! nine instants of a segment, two days for the Moon and four or eight
+//! for the Earth ([`EARTH_SEGMENT_DAYS`]), and every instant inside the
 //! segment answered from the Chebyshev series through them
 //! ([`teistro_core::chebyshev::Segments`]).
 //!
@@ -10,7 +11,7 @@
 //! search. Each answer from a theory is hundreds to a thousand terms with
 //! a sine each, and almost all of the built-in's time went there (P2-6
 //! of the consumer brief: 80% in the sine, the cosine and their argument
-//! reduction, in ELP2000-82B). Over two days either body is a smooth arc
+//! reduction, in ELP2000-82B). Over a segment either body is a smooth arc
 //! that nine values pin: a segment costs nine evaluations of the theory
 //! and then answers any number of instants for about thirty
 //! multiplications each.
@@ -47,7 +48,7 @@
 //!
 //! # Determinism
 //!
-//! The segments are a fixed grid, two days from J2000, so an instant's
+//! The segments are a fixed grid from J2000, so an instant's
 //! answer depends on the instant alone: never on what was asked before
 //! it, nor on which segments a thread happens to hold. The segments are a
 //! thread's own, so threads share nothing and take no lock, and a segment
@@ -61,8 +62,9 @@ use crate::elp;
 use crate::series::J2000;
 use crate::tables;
 
-/// A segment's length, days: a power of two, so an instant's place in
-/// its segment is exact.
+/// The Moon's segment length, days: a power of two, so an instant's
+/// place in its segment is exact. Four days is 60 times the two-day
+/// fit's error (`03-design/planet-fits.md` §2), so the Moon keeps two.
 ///
 /// ```
 /// use teistro_ephemeris_builtin::fitted::SEGMENT_DAYS;
@@ -71,13 +73,33 @@ use crate::tables;
 /// ```
 pub const SEGMENT_DAYS: f64 = 2.0;
 
+/// The Earth's segment length on this build's tier, days: the longest at
+/// which the Sun's place stays within twice the two-day fit's error,
+/// measured at each tier as the planets' are (`03-design/planet-fits.md`
+/// §2). Eight days is 5.7 and 9.5 times it at the standard and full
+/// tiers, and 1.3 times it at the compact tier, whose series drops the
+/// short-period terms. Each fit sums the Earth's series nine times, so a
+/// segment twice as long halves what an almanac pays for the Sun.
+///
+/// ```
+/// use teistro_ephemeris_builtin::fitted::{EARTH_SEGMENT_DAYS, SEGMENT_DAYS};
+///
+/// assert_eq!(EARTH_SEGMENT_DAYS.log2().fract(), 0.0, "a power of two");
+/// assert!(EARTH_SEGMENT_DAYS >= 2.0 * SEGMENT_DAYS);
+/// ```
+pub const EARTH_SEGMENT_DAYS: f64 = if cfg!(any(feature = "standard", feature = "full")) {
+    4.0
+} else {
+    8.0
+};
+
 /// The series' degree; a segment is fitted through one more value than
 /// this.
 ///
 /// ```
 /// use teistro_ephemeris_builtin::fitted::{DEGREE, SEGMENT_DAYS};
 ///
-/// // Nine values to a two-day segment.
+/// // Nine values to a segment of the Moon's two days.
 /// assert_eq!((DEGREE + 1, SEGMENT_DAYS), (9, 2.0));
 /// ```
 pub const DEGREE: usize = 8;
@@ -132,7 +154,7 @@ thread_local! {
     /// The Moon's segments this thread has fitted, from J2000.
     static MOON: Store = const { RefCell::new(Segments::new(J2000, SEGMENT_DAYS)) };
     /// The Earth's segments this thread has fitted, from J2000.
-    static EARTH: Store = const { RefCell::new(Segments::new(J2000, SEGMENT_DAYS)) };
+    static EARTH: Store = const { RefCell::new(Segments::new(J2000, EARTH_SEGMENT_DAYS)) };
     /// Each planet's segments this thread has fitted, in the order of
     /// [`PLANET_SEGMENT_DAYS`].
     static PLANETS: [Store; 7] = const {
