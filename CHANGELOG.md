@@ -22,6 +22,13 @@ the previous release, not by nobody having looked.
   the built-in series, the aberration by under 1e-8″ on any provider;
   every content hash and receipt moves with the version. The Moon stays
   at two days, where four would be sixty times its error.
+- **Fitted stores grow on demand.** The Moon's, the Earth's and the
+  Earth state's segment stores start at 256 segments and double, up to
+  2,048 (1,024 for the Earth state), whenever a segment would evict
+  another (`teistro_core::chebyshev::Segments::growing`). Fifty people's
+  anniversaries over a decade on the built-in series fall from 2.44 s to
+  1.82 s; a thread asking a year holds 227 KB, where it held 554 KB.
+  **Numbers:** none; a grown store answers the same bits.
 
 ## 1.0.0-rc.15
 

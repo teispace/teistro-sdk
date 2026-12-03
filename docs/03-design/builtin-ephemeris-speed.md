@@ -51,6 +51,17 @@ answered from that series (`teistro_core::chebyshev`).
   the range, refitted every segment each round and took 8.0 s, twice its
   time with no fit. About 57 KB a thread for the Moon and the Earth each,
   113 KB for the Earth's state.
+- **A store grows when it would evict.** The Moon's, the Earth's and the
+  Earth state's stores start at 256 segments and double whenever a
+  segment would evict another, up to 2,048 for the Moon and the Earth and
+  1,024 for the Earth state (`Segments::growing`). Fifty people's
+  anniversaries over a decade ask the Moon across the decade in each of
+  several passes, and at 256 slots every pass fitted the decade again:
+  growing took that request from 2.44 s to 1.82 s on the built-in series,
+  with the four-day Earth (`planet-fits.md` §2a) from 3.94 s. A thread
+  asking a day or a year never grows, and keeps 227 KB where the Earth
+  state's fixed 1,024 slots made it 554 KB; one that sweeps a decade
+  holds at most 1.4 MB. A grown store answers the same bits.
 - **Only where a theory is summed.** The fitted Earth state is used by the
   completion's geometric-to-apparent step, which runs only for a provider
   that answers geometric positions; Teimeris answers apparent ones, and

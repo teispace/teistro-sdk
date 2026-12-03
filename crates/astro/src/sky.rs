@@ -334,14 +334,16 @@ const EARTH_SEGMENT_DAYS: f64 = 4.0;
 /// The values a segment of [`earth_at_fitted`] is fitted through.
 const EARTH_NODES: usize = 9;
 
-/// How many of the Earth's segments a thread keeps: 4,096 days, eleven
-/// years. An almanac's rules look years around the days asked
+/// How many of the Earth's segments a thread's store grows to hold
+/// ([`teistro_core::chebyshev::Segments::growing`]): 4,096 days,
+/// eleven years. An almanac's rules look years around the days asked
 /// (a year's festivals, its eras, the next eclipse), and a call over a
-/// few days in 2026 asks the Earth from 2023 to 2027. At the default 256
+/// few days in 2026 asks the Earth from 2023 to 2027. At a fixed 256
 /// slots each call evicted half of the last one's segments and fitted
 /// them again: twenty calls took 2.01 s natively, and 0.89 s at 1,024
-/// slots. The cost is 440 kB a thread that asks, and nothing for one that
-/// does not.
+/// slots. The store starts at 256 and grows only when a segment would
+/// evict another, so the most, 440 kB, is paid by a thread that asks
+/// across years.
 const EARTH_SLOTS: usize = 1_024;
 
 thread_local! {
@@ -349,11 +351,14 @@ thread_local! {
     /// J2000: the velocity, then the heliocentric position.
     static EARTH: core::cell::RefCell<teistro_core::chebyshev::Segments<EARTH_NODES, 6>> =
         const {
-            core::cell::RefCell::new(teistro_core::chebyshev::Segments::with_capacity(
-                2_451_545.0,
-                EARTH_SEGMENT_DAYS,
-                EARTH_SLOTS,
-            ))
+            core::cell::RefCell::new(
+                teistro_core::chebyshev::Segments::growing(
+                    2_451_545.0,
+                    EARTH_SEGMENT_DAYS,
+                    teistro_core::chebyshev::SLOTS,
+                    EARTH_SLOTS,
+                ),
+            )
         };
 }
 
