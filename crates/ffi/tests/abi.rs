@@ -862,7 +862,7 @@ fn positions_come_back_as_a_blob_with_steps_and_provenance() {
     );
     let provenance: serde_json::Value =
         serde_json::from_str(reader.text("provenance_json").unwrap()).unwrap();
-    assert_eq!(provenance["calculation_version"], 1);
+    assert_eq!(provenance["calculation_version"], 2);
     assert_eq!(provenance["profile"], "parashari-classical");
     assert_eq!(provenance["settings_hash"].as_str().unwrap().len(), 64);
     assert_eq!(provenance["provider"]["frame"], frame.key());

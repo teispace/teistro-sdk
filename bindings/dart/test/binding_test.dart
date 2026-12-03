@@ -1375,7 +1375,7 @@ void main() {
     expect(() => positions.at(2, 0), throwsRangeError);
 
     expect(positions.provenance.profile, 'nepali-drik');
-    expect(positions.provenance.calculationVersion, 1);
+    expect(positions.provenance.calculationVersion, 2);
     expect(positions.provenance.settingsHash, ctx.settingsHash);
     expect(
       positions.provenance.provider.frame,
