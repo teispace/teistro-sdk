@@ -434,7 +434,14 @@ public final class BindingTest {
 
         // The leak checks print their skip, since a run where the allocator
         // cannot be read proves nothing (BytesInUse).
-        java.util.Optional<java.util.function.LongSupplier> inUse = BytesInUse.reader();
+        java.util.Optional<java.util.function.Supplier<BytesInUse.Counts>> inUse = BytesInUse.reader();
+        tests.put("a cycle that frees nothing is a leak", () -> {
+            if (inUse.isEmpty()) {
+                System.out.println("skip  the allocator's bytes in use cannot be read faithfully here");
+                return;
+            }
+            BytesInUse.refusesAKeptBlock(inUse.get());
+        });
         tests.put("a context closed or dropped gives back its native memory", () -> {
             if (inUse.isEmpty()) {
                 System.out.println("skip  the allocator's bytes in use cannot be read faithfully here");

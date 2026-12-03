@@ -8,7 +8,11 @@
 // Each family runs its cycles once to settle, then `runs` times measured, and
 // at least one measured run must leave the bytes in use within `budget` of
 // where it began: a leak grows them in every run, while what the VM allocates
-// for itself moves them a little, and now and then once. Unread on Windows,
+// for itself moves them a little, and now and then once. Where the allocator
+// also counts its blocks (macOS), a run leaving fewer than one new block in
+// `blocksPer` cycles passes as well: a leak leaves at least one block every
+// cycle, while the VM warming up leaves a few large ones. A control cycle
+// that allocates and frees nothing must fail. Unread on Windows,
 // on musl, and on Intel macOS, whose zones' `size_in_use` is not the bytes
 // live (the Python test says why).
 //
@@ -39,6 +43,12 @@ const cycles = 500;
 
 /// The measured runs of each family.
 const runs = 3;
+
+/// The cycles a run may spend per new block, where blocks are counted.
+const blocksPer = 4;
+
+/// The allocator's bytes in use, and its blocks where it counts them.
+typedef Counts = ({int bytes, int? blocks});
 
 /// macOS's `malloc_statistics_t`.
 final class _ZoneStatistics extends Struct {
@@ -76,8 +86,8 @@ final class _Mallinfo2 extends Struct {
   external int keepcost;
 }
 
-/// How to read the bytes in use, where the allocator says.
-int Function()? _reader() {
+/// How to read the allocator, where it says.
+Counts Function()? _reader() {
   final process = DynamicLibrary.process();
   switch (Abi.current()) {
     case Abi.macosArm64:
@@ -89,7 +99,7 @@ int Function()? _reader() {
       final stats = calloc<_ZoneStatistics>();
       return () {
         statistics(nullptr, stats);
-        return stats.ref.sizeInUse;
+        return (bytes: stats.ref.sizeInUse, blocks: stats.ref.blocksInUse);
       };
     case Abi.linuxX64 || Abi.linuxArm64:
       if (!process.providesSymbol('mallinfo2')) {
@@ -101,15 +111,16 @@ int Function()? _reader() {
           );
       return () {
         final info = mallinfo2();
-        // The small blocks in use and the large ones mapped on their own.
-        return info.uordblks + info.hblkhd;
+        // The small blocks in use and the large ones mapped on their own;
+        // glibc counts the free chunks, not the blocks in use.
+        return (bytes: info.uordblks + info.hblkhd, blocks: null);
       };
     default:
       return null;
   }
 }
 
-final int Function()? inUse = _reader();
+final Counts Function()? inUse = _reader();
 
 /// A full collection through the VM's service, or null when the service
 /// will not start.
@@ -130,7 +141,8 @@ Future<Future<void> Function()?> _collector() async {
 }
 
 /// At least one of [runs] runs of [cycle] grows the bytes in use within
-/// [budget], or the lesser of two runs of four times the cycles grows under
+/// [budget], or, where blocks are counted, leaves fewer than one new block
+/// in [blocksPer] cycles, or the lesser of two runs of four times the cycles grows under
 /// twice the least of them. A failure names every run's growth: a
 /// leak grows with the cycles, and what the allocator
 /// keeps for itself does not. With [collect], each run is read after a
@@ -143,36 +155,54 @@ Future<void> givesBack(
   final read = inUse!;
   // A finaliser runs on its own schedule, so a read after one collection
   // is a guess about the machine: collect until two reads agree.
-  Future<int> settled() async {
+  Future<Counts> settled() async {
     final collector = collect;
     if (collector == null) {
       return read();
     }
-    var last = -1;
+    Counts? last;
     for (var pass = 0; pass < 100; pass += 1) {
       await collector();
       await Future<void>.delayed(const Duration(milliseconds: 10));
       final now = read();
-      if (last >= 0 && (now - last).abs() <= 4096) {
+      if (last != null && (now.bytes - last.bytes).abs() <= 4096) {
         return now;
       }
       last = now;
     }
-    return last;
+    return last!;
   }
 
-  Future<int> run(int count) async {
+  Future<Counts> run(int count) async {
     final before = await settled();
     for (var at = 0; at < count; at += 1) {
       cycle();
     }
-    return await settled() - before;
+    final after = await settled();
+    final (was, now) = (before.blocks, after.blocks);
+    return (
+      bytes: after.bytes - before.bytes,
+      blocks: was == null || now == null ? null : now - was,
+    );
   }
+
+  String counted(Counts one) =>
+      one.blocks == null
+          ? '${one.bytes}'
+          : '${one.bytes} (${one.blocks} blocks)';
 
   await run(cycles);
   final grown = [for (var at = 0; at < runs; at += 1) await run(cycles)];
-  final least = grown.reduce((a, b) => a < b ? a : b);
+  final least = grown.map((one) => one.bytes).reduce((a, b) => a < b ? a : b);
   if (least <= budget) {
+    return;
+  }
+  final blocks = [for (final one in grown) one.blocks];
+  final fewest =
+      blocks.contains(null)
+          ? null
+          : blocks.whereType<int>().reduce((a, b) => a < b ? a : b);
+  if (fewest != null && fewest * blocksPer < cycles) {
     return;
   }
   // A leak grows four times over four times the cycles; what the allocator
@@ -182,14 +212,18 @@ Future<void> givesBack(
   // grows every run, and the allocator's noise only some (CI read
   // [910416, 12172592, 100736] and then 1277728 over one longer run).
   final longer = [for (var at = 0; at < 2; at += 1) await run(4 * cycles)];
-  final leastLonger = longer.reduce((a, b) => a < b ? a : b);
+  final leastLonger = longer
+      .map((one) => one.bytes)
+      .reduce((a, b) => a < b ? a : b);
   if (leastLonger < 2 * least) {
     return;
   }
   fail(
-    'the bytes in use grew $grown over $runs runs of $cycles cycles '
-    '(${least ~/ cycles} a cycle at least), and $longer over two runs of '
-    '${4 * cycles}; the budget is $budget',
+    'the bytes in use grew ${grown.map(counted).join(', ')} over $runs runs '
+    'of $cycles cycles (${least ~/ cycles} a cycle at least), and '
+    '${longer.map(counted).join(', ')} over two runs of ${4 * cycles}; the '
+    'budget is $budget'
+    '${fewest == null ? '' : ', or fewer than one new block in $blocksPer cycles'}',
   );
 }
 
@@ -199,6 +233,26 @@ void main() {
       inUse == null
           ? "the allocator's bytes in use cannot be read faithfully here"
           : null;
+
+  test('a cycle that frees nothing is a leak', skip: skip, () async {
+    // The control: 256 bytes a cycle grows every run past the budget and
+    // leaves a block a cycle, so the gate must refuse it.
+    final kept = <Pointer<Uint8>>[];
+    try {
+      await expectLater(
+        givesBack(() => kept.add(malloc<Uint8>(256))),
+        throwsA(
+          isA<TestFailure>().having(
+            (TestFailure failure) => failure.message,
+            'message',
+            contains('the bytes in use grew'),
+          ),
+        ),
+      );
+    } finally {
+      kept.forEach(malloc.free);
+    }
+  });
 
   test('a context disposed gives back its native memory', skip: skip, () async {
     await givesBack(() {
