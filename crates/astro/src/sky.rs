@@ -323,14 +323,19 @@ pub fn earth_at(tt: JulianDay<Tt>) -> EarthAt {
     }
 }
 
-/// The length of a segment [`earth_at_fitted`] fits, days.
-const EARTH_SEGMENT_DAYS: f64 = 2.0;
+/// The length of a segment [`earth_at_fitted`] fits, days: the longest
+/// whose fit stays within the instant's own resolution, 1e-11 of the
+/// velocity and the position (`tests`). Two days fit within 3.3e-12, four
+/// within 7.1e-12, eight 1.9e-9 (`03-design/planet-fits.md` §2). Each
+/// fit sums `eraEpv00` nine times, and in an almanac over the built-in
+/// series that was a quarter of the time.
+const EARTH_SEGMENT_DAYS: f64 = 4.0;
 
 /// The values a segment of [`earth_at_fitted`] is fitted through.
 const EARTH_NODES: usize = 9;
 
-/// How many of the Earth's segments a thread keeps: 2,048 days, five
-/// and a half years. An almanac's rules look years around the days asked
+/// How many of the Earth's segments a thread keeps: 4,096 days, eleven
+/// years. An almanac's rules look years around the days asked
 /// (a year's festivals, its eras, the next eclipse), and a call over a
 /// few days in 2026 asks the Earth from 2023 to 2027. At the default 256
 /// slots each call evicted half of the last one's segments and fitted
@@ -353,13 +358,13 @@ thread_local! {
 }
 
 /// [`earth_at`], answered from a Chebyshev series fitted through nine of
-/// its values over a two-day segment
+/// its values over a four-day segment
 /// ([`teistro_core::chebyshev::Segments`]).
 ///
 /// `eraEpv00` is hundreds of terms with a cosine each, and the
 /// completion asks for it at every instant it turns from geometric to
 /// apparent: with a series provider that was most of an almanac's time.
-/// The state is a smooth arc over two days — its shortest periods are the
+/// The state is a smooth arc over four days — its shortest periods are the
 /// Moon's pull on the Earth, a month, and the nutation's, five and a half
 /// days — so the fit is within 1e-11 of the velocity and of the position,
 /// measured in `tests`, which is the resolution of the instant itself and
@@ -804,6 +809,39 @@ mod tests {
         }
         assert!(velocity < 1e-11, "the velocity, {velocity}");
         assert!(position < 1e-11, "the position, {position}");
+    }
+
+    /// How long the Earth's segments can be: the fit of [`earth_at`] on
+    /// segments of 2 to 32 days against the series, as the test above
+    /// measures it. A measurement for `03-design/planet-fits.md`, run with
+    /// `--ignored --nocapture`.
+    #[test]
+    #[ignore = "a measurement for the design page, not a check"]
+    #[expect(clippy::print_stdout, reason = "it prints the table the page records")]
+    fn the_earth_against_segment_length() {
+        for length in [2.0, 4.0, 8.0, 16.0, 32.0] {
+            let mut store: teistro_core::chebyshev::Segments<EARTH_NODES, 6> =
+                teistro_core::chebyshev::Segments::new(2_451_545.0, length);
+            let (mut velocity, mut position) = (0.0_f64, 0.0_f64);
+            for i in 0..8_000 {
+                let jd = 2_378_497.0 + f64::from(i) * 27.394_561;
+                let exact = earth_at(JulianDay::<Tt>::literal(jd));
+                let ([vx, vy, vz, hx, hy, hz], _) = store
+                    .at(jd, |at| {
+                        let e = earth_at(JulianDay::<Tt>::literal(at));
+                        let ([vx, vy, vz], [hx, hy, hz]) =
+                            (e.velocity_au_per_day, e.heliocentric_au);
+                        [vx, vy, vz, hx, hy, hz]
+                    })
+                    .unwrap();
+                let off = |a: Vector3, b: Vector3| {
+                    iau::vector::pm(&[a[0] - b[0], a[1] - b[1], a[2] - b[2]]) / iau::vector::pm(&a)
+                };
+                velocity = velocity.max(off(exact.velocity_au_per_day, [vx, vy, vz]));
+                position = position.max(off(exact.heliocentric_au, [hx, hy, hz]));
+            }
+            println!("| {length} | {velocity:.1e} | {position:.1e} |");
+        }
     }
 
     #[test]

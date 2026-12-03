@@ -71,6 +71,34 @@ suggests, at every tier: its series carries short-period terms. Every
 length above is still a thousand times under the standard tier's own
 truncation.
 
+### 2a. The Earth and the Moon
+
+The same measurement taken for the two bodies fitted for every request,
+not only a sweep: `the_earth_and_the_moon_against_segment_length` in
+`tests/planet_fits.rs`, 6,000 instants over 1800–2400, the Sun's place
+seen from 0.983 au and the Moon's from its least distance, 356,400 km;
+and `the_earth_against_segment_length` in `astro::sky`, the completion's
+Earth state (`eraEpv00` turned to date) as the largest share of itself
+any of its six components is off, at 8,000 instants.
+
+| body, tier | 2 days | 4 days | 8 days | 16 days |
+|---|---:|---:|---:|---:|
+| Sun, standard | 7.2e-7″ | 8.2e-7″ | 4.1e-6″ | 1.2e-3″ |
+| Sun, full | 7.2e-7″ | 8.2e-7″ | 6.9e-6″ | 1.7e-3″ |
+| Sun, compact | 7.3e-7″ | 8.2e-7″ | 9.8e-7″ | 3.1e-5″ |
+| Moon, standard | 1.2e-5″ | 7.6e-4″ | 3.1e-1″ | 6.7e1″ |
+| Earth state, velocity | 3.3e-12 | 7.1e-12 | 1.9e-9 | 4.1e-7 |
+| Earth state, position | 3.4e-12 | 3.8e-12 | 2.0e-10 | 3.8e-8 |
+
+By §2's rule the Sun takes four days at the standard and full tiers and
+eight at the compact (`fitted::EARTH_SEGMENT_DAYS`), and the Moon keeps
+two. The Earth state is held to its own test's bound instead, 1e-11 of
+itself, which is the instant's resolution: four days is inside it, and
+its velocity at 2.2 times its two-day error is a ten-millionth of a
+milliarcsecond of aberration. In a profile of fifty people's
+anniversaries over a decade on the built-in series, `eraEpv00` alone
+was 28% of the time.
+
 ## 3. Who pays for the fit
 
 The standard tier sums 15,000 terms for the seven planets at an

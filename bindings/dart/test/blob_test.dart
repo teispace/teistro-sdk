@@ -63,7 +63,7 @@ void main() {
     }
     final provenance = positions.provenance;
     expect(provenance.profile, 'nepali-drik');
-    expect(provenance.calculationVersion, 2);
+    expect(provenance.calculationVersion, 3);
     expect(provenance.settingsHash.length, 64);
     expect(
       provenance.provider.frame,
