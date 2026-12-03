@@ -1499,16 +1499,13 @@ impl<'p, P: EphemerisProvider + ?Sized> Completion<'p, P> {
         let model = self.sdk_precession()?;
         for (jd_index, jd) in request.jds.iter().enumerate() {
             let tt = self.tt_at(*jd, request.scale, steps)?;
+            let carrier = Carrier::new((model, direction), tt, held.coordinates, rates);
             for body_index in 0..columns.body_count {
                 let Some(cell) = columns.at(jd_index, body_index) else {
                     continue;
                 };
                 if cell.is_ok() {
-                    columns.set_at(
-                        jd_index,
-                        body_index,
-                        precess_cell(cell, (model, direction), tt, held.coordinates, rates),
-                    );
+                    columns.set_at(jd_index, body_index, precess_cell(cell, &carrier));
                 }
             }
         }
@@ -2198,64 +2195,110 @@ enum Precessing {
     ToJ2000,
 }
 
-fn precess_cell(
-    cell: Cell,
-    (model, direction): (PrecessionModel, Precessing),
-    tt: JulianDay<Tt>,
+/// The change of equinox at one instant, built once for every body asked
+/// at it: the precession matrix and each end's mean obliquity at the
+/// instant and, for a speed, a step either side of it. A cell carried
+/// through it is the same bits as one that built its own, and the Sun and
+/// the Moon of one instant no longer build the matrix twice each.
+struct Carrier {
+    direction: Precessing,
     coordinates: Coordinates,
+    /// At the instant, then `PRECESSION_STEP_DAYS` ahead and behind when
+    /// speeds are asked: the matrix, and the obliquity carried from and
+    /// to, degrees.
+    frames: [(iau::vector::Matrix3, f64, f64); 3],
+    /// Whether `frames` holds the two steps.
     speeds: bool,
-) -> Cell {
-    // Each end's own mean obliquity: J2000's, and the instant's.
-    let epoch = precession::mean_obliquity_deg(model, JulianDay::<Tt>::literal(2_451_545.0));
-    let obliquities = |at: JulianDay<Tt>| {
-        let of_date = precession::mean_obliquity_deg(model, at);
-        match direction {
-            Precessing::ToDate => (epoch, of_date),
-            Precessing::ToJ2000 => (of_date, epoch),
+}
+
+/// The half-width a precessed speed is differenced across, days.
+const PRECESSION_STEP_DAYS: f64 = 1e-3;
+
+impl Carrier {
+    fn new(
+        (model, direction): (PrecessionModel, Precessing),
+        tt: JulianDay<Tt>,
+        coordinates: Coordinates,
+        speeds: bool,
+    ) -> Carrier {
+        // Each end's own mean obliquity: J2000's, and the instant's.
+        let epoch = precession::mean_obliquity_deg(model, JulianDay::<Tt>::literal(2_451_545.0));
+        let frame = |at: JulianDay<Tt>| {
+            let of_date = precession::mean_obliquity_deg(model, at);
+            let (from, to) = match direction {
+                Precessing::ToDate => (epoch, of_date),
+                Precessing::ToJ2000 => (of_date, epoch),
+            };
+            (precession::matrix(model, at), from, to)
+        };
+        let here = frame(tt);
+        let frames = if speeds {
+            let step = |days: f64| frame(JulianDay::<Tt>::literal(tt.get() + days));
+            [
+                here,
+                step(PRECESSION_STEP_DAYS),
+                step(-PRECESSION_STEP_DAYS),
+            ]
+        } else {
+            [here; 3]
+        };
+        Carrier {
+            direction,
+            coordinates,
+            frames,
+            speeds,
         }
-    };
+    }
+
+    /// A place carried through the frame `which` (0 the instant, 1 ahead,
+    /// 2 behind).
+    fn carry(&self, which: usize, p: Spherical) -> Spherical {
+        let Some(&(matrix, from_obliquity, to_obliquity)) = self.frames.get(which) else {
+            return p;
+        };
+        let equatorial = match self.coordinates {
+            Coordinates::Ecliptic => sky::ecliptic_to_equatorial(p, from_obliquity),
+            Coordinates::Equatorial => p,
+        };
+        let v = to_vector(equatorial);
+        let moved = match self.direction {
+            Precessing::ToDate => iau::vector::rxp(&matrix, &v),
+            Precessing::ToJ2000 => iau::vector::trxp(&matrix, &v),
+        };
+        let of_date = to_spherical(moved);
+        match self.coordinates {
+            Coordinates::Ecliptic => sky::equatorial_to_ecliptic(of_date, to_obliquity),
+            Coordinates::Equatorial => of_date,
+        }
+    }
+}
+
+fn precess_cell(cell: Cell, carrier: &Carrier) -> Cell {
     // The frame of date moves, so a place carried into it is carried with
     // the matrix and the obliquity **of its own instant**: a speed taken
     // through the matrix of the middle instant alone is the speed in a
     // frame that stood still, and lost the precession's own 50 arcseconds
     // a year from every body, which the conformance corpus found as
     // 3.8e-5 degrees a day in each.
-    let carry = |p: Spherical, at: JulianDay<Tt>| -> Spherical {
-        let (from_obliquity, to_obliquity) = obliquities(at);
-        let equatorial = match coordinates {
-            Coordinates::Ecliptic => sky::ecliptic_to_equatorial(p, from_obliquity),
-            Coordinates::Equatorial => p,
-        };
-        let moved = match direction {
-            Precessing::ToDate => precession::to_date(model, at, to_vector(equatorial)),
-            Precessing::ToJ2000 => precession::to_j2000(model, at, to_vector(equatorial)),
-        };
-        let of_date = to_spherical(moved);
-        match coordinates {
-            Coordinates::Ecliptic => sky::equatorial_to_ecliptic(of_date, to_obliquity),
-            Coordinates::Equatorial => of_date,
-        }
-    };
-    let here = carry(
+    let here = carrier.carry(
+        0,
         Spherical {
             lon_deg: cell.lon,
             lat_deg: cell.lat,
         },
-        tt,
     );
-    let (lon_speed, lat_speed) = if speeds {
-        let h = 1e-3;
-        let step = |days: f64| {
-            let at = JulianDay::<Tt>::literal(tt.get() + days);
-            carry(
+    let (lon_speed, lat_speed) = if carrier.speeds {
+        let h = PRECESSION_STEP_DAYS;
+        let step = |which: usize, days: f64| {
+            carrier.carry(
+                which,
                 Spherical {
                     lon_deg: cell.lon + cell.lon_speed * days,
                     lat_deg: cell.lat + cell.lat_speed * days,
                 },
-                at,
             )
         };
-        let (ahead, behind) = (step(h), step(-h));
+        let (ahead, behind) = (step(1, h), step(2, -h));
         (
             difference_deg(ahead.lon_deg, behind.lon_deg) / (2.0 * h),
             (ahead.lat_deg - behind.lat_deg) / (2.0 * h),
@@ -3332,8 +3375,10 @@ mod tests {
         };
         let tt = JulianDay::<Tt>::literal(2_470_000.0);
         for coordinates in [Coordinates::Ecliptic, Coordinates::Equatorial] {
-            let there = precess_cell(cell, (model, Precessing::ToDate), tt, coordinates, true);
-            let back = precess_cell(there, (model, Precessing::ToJ2000), tt, coordinates, true);
+            let to_date = Carrier::new((model, Precessing::ToDate), tt, coordinates, true);
+            let there = precess_cell(cell, &to_date);
+            let to_j2000 = Carrier::new((model, Precessing::ToJ2000), tt, coordinates, true);
+            let back = precess_cell(there, &to_j2000);
             assert!(
                 (back.lon - cell.lon).abs() < 1e-9,
                 "{coordinates:?} {}",
