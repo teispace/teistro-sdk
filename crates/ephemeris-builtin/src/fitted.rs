@@ -1,7 +1,7 @@
 //! The Moon and the Earth from fitted series: each theory evaluated at
-//! nine instants of a segment, two days for the Moon and four or eight
-//! for the Earth ([`EARTH_SEGMENT_DAYS`]), and every instant inside the
-//! segment answered from the Chebyshev series through them
+//! nine instants of a segment, two days for the Moon and four for the
+//! Earth ([`EARTH_SEGMENT_DAYS`]), and every instant inside the segment
+//! answered from the Chebyshev series through them
 //! ([`teistro_core::chebyshev::Segments`]).
 //!
 //! # Why
@@ -73,25 +73,23 @@ use crate::tables;
 /// ```
 pub const SEGMENT_DAYS: f64 = 2.0;
 
-/// The Earth's segment length on this build's tier, days: the longest at
-/// which the Sun's place stays within twice the two-day fit's error,
-/// measured at each tier as the planets' are (`03-design/planet-fits.md`
-/// §2). Eight days is 5.7 and 9.5 times it at the standard and full
-/// tiers, and 1.3 times it at the compact tier, whose series drops the
-/// short-period terms. Each fit sums the Earth's series nine times, so a
-/// segment twice as long halves what an almanac pays for the Sun.
+/// The Earth's segment length, days: the longest at which the Sun's
+/// place stays within twice the two-day fit's error at every tier,
+/// measured as the planets' are (`03-design/planet-fits.md` §2a). Eight
+/// days is 5.7 and 9.5 times it at the standard and full tiers. At the
+/// compact tier the Sun holds at eight, but every planet's place carries
+/// the Earth's, and seen from Venus at 0.26 au that error is four times
+/// the Sun's: Mars and Venus left `tests/fitted.rs`'s bounds. Each fit
+/// sums the Earth's series nine times, so a segment twice as long halves
+/// what an almanac pays for the Sun.
 ///
 /// ```
 /// use teistro_ephemeris_builtin::fitted::{EARTH_SEGMENT_DAYS, SEGMENT_DAYS};
 ///
 /// assert_eq!(EARTH_SEGMENT_DAYS.log2().fract(), 0.0, "a power of two");
-/// assert!(EARTH_SEGMENT_DAYS >= 2.0 * SEGMENT_DAYS);
+/// assert_eq!(EARTH_SEGMENT_DAYS, 2.0 * SEGMENT_DAYS);
 /// ```
-pub const EARTH_SEGMENT_DAYS: f64 = if cfg!(any(feature = "standard", feature = "full")) {
-    4.0
-} else {
-    8.0
-};
+pub const EARTH_SEGMENT_DAYS: f64 = 4.0;
 
 /// The series' degree; a segment is fitted through one more value than
 /// this.

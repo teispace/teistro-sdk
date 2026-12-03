@@ -90,9 +90,13 @@ any of its six components is off, at 8,000 instants.
 | Earth state, velocity | 3.3e-12 | 7.1e-12 | 1.9e-9 | 4.1e-7 |
 | Earth state, position | 3.4e-12 | 3.8e-12 | 2.0e-10 | 3.8e-8 |
 
-By §2's rule the Sun takes four days at the standard and full tiers and
-eight at the compact (`fitted::EARTH_SEGMENT_DAYS`), and the Moon keeps
-two. The Earth state is held to its own test's bound instead, 1e-11 of
+By §2's rule the Sun takes four days at every tier
+(`fitted::EARTH_SEGMENT_DAYS`), and the Moon keeps two. The compact
+tier's Sun holds at eight, but the rule judged the Earth from the Sun's
+distance, and every planet's place carries the Earth's: seen from
+Venus at 0.26 au the error is four times larger, and eight days put Mars
+at 2.2e-6″ and Venus's distance at 1.1e-11 of itself, past
+`tests/fitted.rs`'s 2e-6″ and 1e-11. So the compact tier keeps four too. The Earth state is held to its own test's bound instead, 1e-11 of
 itself, which is the instant's resolution: four days is inside it, and
 its velocity at 2.2 times its two-day error is a ten-millionth of a
 milliarcsecond of aberration. In a profile of fifty people's

@@ -124,6 +124,21 @@ pub fn lobatto<const N: usize, const C: usize>(
 /// ```
 pub const SLOTS: usize = 256;
 
+/// The slot a segment maps to in a store of `capacity`; `None` in a
+/// store of none.
+fn slot_of(segment: i64, capacity: usize) -> Option<usize> {
+    let modulus = i64::try_from(capacity).ok()?;
+    usize::try_from(segment.checked_rem_euclid(modulus)?).ok()
+}
+
+/// Whether a store of `capacity` growing to `most` doubles rather than
+/// let `segment` evict the segment `held` in its slot. Apart from the
+/// generic store, so that the decision is one function whatever the
+/// store holds.
+const fn grows(capacity: usize, most: usize, held: i64, segment: i64) -> bool {
+    capacity.saturating_mul(2) <= most && held != EMPTY && held != segment
+}
+
 /// A slot that holds no segment yet. No instant numbers its segment so:
 /// a segment number is the days from the origin over the length, and an
 /// `f64` Julian day cannot reach `i64::MIN` segments away.
@@ -218,9 +233,12 @@ impl<const N: usize, const C: usize> Segments<N, C> {
         }
     }
 
-    /// An empty store of `capacity` segments, doubling its slots up to
-    /// `most` whenever a segment would evict another, rather than
-    /// evicting it. A thread asking a
+    /// An empty store of `capacity` segments, doubling its slots whenever
+    /// a segment would evict another, rather than evicting it, while the
+    /// doubled count stays within `most`. A store that doubles lets go of
+    /// what it held and fits it again when asked, to the same bits: it
+    /// doubles a few times in a thread's life, and rehashing would be
+    /// code every store carries for that. A thread asking a
     /// month keeps the first slots; one whose rules look across a decade,
     /// as fifty people's anniversaries do, grows until the decade is
     /// resident and fits each segment once. A store never shrinks, so
@@ -230,13 +248,14 @@ impl<const N: usize, const C: usize> Segments<N, C> {
     /// ```
     /// use teistro_core::chebyshev::Segments;
     ///
-    /// // Two slots growing to four: segments 0 and 2 then both stay held.
+    /// // Two slots growing to four: segment 2 would evict segment 0, so the
+    /// // store doubles, fits 0 again once, and then holds both.
     /// let mut store: Segments<3, 1> = Segments::growing(0.0, 2.0, 2, 4);
     /// let mut fits = 0;
     /// for jd in [1.0, 5.0, 1.0, 5.0] {
     ///     store.at(jd, |t| { fits += 1; [t * t] });
     /// }
-    /// assert_eq!(fits, 2 * 3);
+    /// assert_eq!(fits, 3 * 3);
     /// ```
     #[must_use]
     pub const fn growing(origin: f64, length: f64, capacity: usize, most: usize) -> Segments<N, C> {
@@ -244,34 +263,9 @@ impl<const N: usize, const C: usize> Segments<N, C> {
             origin,
             length,
             capacity,
-            most: if most > capacity { most } else { capacity },
+            most,
             slots: Vec::new(),
         }
-    }
-
-    /// Doubles the slots, up to the most, and places each held segment
-    /// in its slot of the larger store. Two that land in one slot keep
-    /// the first; the other is fitted again when asked, to the same bits.
-    fn grow(&mut self) {
-        let capacity = self.capacity.saturating_mul(2).min(self.most);
-        let Ok(modulus) = i64::try_from(capacity) else {
-            return;
-        };
-        let mut slots = vec![(EMPTY, [[0.0; N]; C]); capacity];
-        for held in core::mem::take(&mut self.slots) {
-            if held.0 == EMPTY {
-                continue;
-            }
-            let slot = usize::try_from(held.0.rem_euclid(modulus)).ok();
-            if let Some(free) = slot
-                .and_then(|slot| slots.get_mut(slot))
-                .filter(|free| free.0 == EMPTY)
-            {
-                *free = held;
-            }
-        }
-        self.capacity = capacity;
-        self.slots = slots;
     }
 
     /// The number of the segment an instant falls in: the one that
@@ -330,30 +324,20 @@ impl<const N: usize, const C: usize> Segments<N, C> {
     /// assert_eq!(store.at(f64::NAN, |t| [t * t]), None);
     /// ```
     pub fn at(&mut self, jd: f64, at: impl FnMut(f64) -> [f64; C]) -> Option<([f64; C], [f64; C])> {
-        if self.capacity == 0 || !jd.is_finite() || self.length <= 0.0 {
+        if !jd.is_finite() || self.length <= 0.0 {
             return None;
         }
         let segment = self.segment_of(jd);
         let start = self.start_of(segment);
         let length = self.length;
-        if self.slots.is_empty() {
+        let held = slot_of(segment, self.capacity)
+            .and_then(|slot| self.slots.get(slot))
+            .map_or(EMPTY, |held| held.0);
+        self.capacity <<= usize::from(grows(self.capacity, self.most, held, segment));
+        if self.slots.len() != self.capacity {
             self.slots = vec![(EMPTY, [[0.0; N]; C]); self.capacity];
         }
-        let slot_of = |capacity: usize| {
-            let modulus = i64::try_from(capacity).ok()?;
-            usize::try_from(segment.rem_euclid(modulus)).ok()
-        };
-        let mut slot = slot_of(self.capacity)?;
-        while self.capacity < self.most
-            && self
-                .slots
-                .get(slot)
-                .is_some_and(|held| held.0 != EMPTY && held.0 != segment)
-        {
-            self.grow();
-            slot = slot_of(self.capacity)?;
-        }
-        let held = self.slots.get_mut(slot)?;
+        let held = self.slots.get_mut(slot_of(segment, self.capacity)?)?;
         if held.0 != segment {
             *held = (segment, lobatto::<N, C>(at, start, length));
         }
@@ -463,7 +447,8 @@ mod tests {
     }
 
     /// A growing store answers the bits a fixed one does, grows only to
-    /// its most, and once grown fits a range that thrashed it only once.
+    /// its most, and once grown no longer thrashes on a range that
+    /// thrashed it.
     #[test]
     fn a_growing_store_answers_alike_and_stops_at_its_most() {
         let quantity = |t: f64| [(0.1 * t).cos(), t.sqrt()];
@@ -482,14 +467,45 @@ mod tests {
                     .unwrap();
                 assert_eq!(got, expected, "at {t}");
             }
-            // 36 days are 18 segments, two past the most: later rounds fit
-            // again only the four that share two slots.
-            if round > 0 {
+            // 36 days are 18 segments, two past the most. The first round
+            // grows the store, letting go of what it held each time, and
+            // the second fits that again; later rounds fit again only the
+            // four that share two slots.
+            if round > 1 {
                 assert!(fits <= 4 * 9, "round {round} fitted {fits} values");
             }
         }
         assert_eq!(growing.capacity, 16);
         assert_eq!(growing.slots.len(), 16);
+    }
+
+    /// A store of no slots answers nothing, and the instant is the
+    /// caller's.
+    #[test]
+    fn a_store_of_no_slots_answers_nothing() {
+        let mut none = Segments::<3, 1>::with_capacity(0.0, 2.0, 0);
+        assert!(none.at(1.0, |t| [t * t]).is_none());
+        let mut growing = Segments::<3, 1>::growing(0.0, 2.0, 0, 8);
+        assert!(growing.at(1.0, |t| [t * t]).is_none());
+    }
+
+    /// A store grows rather than evict: two slots, segments 0 and 2
+    /// sharing one, become four, with both held after segment 0 is
+    /// fitted once more.
+    #[test]
+    fn a_store_grows_past_its_empty_slots() {
+        let mut store = Segments::<3, 1>::growing(0.0, 2.0, 2, 4);
+        let mut fits = 0;
+        for jd in [1.0, 5.0, 1.0, 5.0] {
+            let _ = store.at(jd, |t| {
+                fits += 1;
+                [t * t]
+            });
+        }
+        assert_eq!(fits, 3 * 3);
+        assert_eq!(store.capacity, 4);
+        let held: Vec<i64> = store.slots.iter().map(|slot| slot.0).collect();
+        assert_eq!(held, [0, super::EMPTY, 2, super::EMPTY]);
     }
 
     /// An instant belongs to the segment that starts at or before it,
