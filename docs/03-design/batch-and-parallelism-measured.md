@@ -168,10 +168,10 @@ might wrap.
 | a memo answers a repeated cell without touching the engine | **holds** | 156 of the 276 cells a range of 50 days asks for again are answered from memory, and the other 120 are refusals it remembers; 2.7% of all its cells: 5591 asked of the engine instead of 8413 |
 | a consumer can reach what their engine offers beyond the port | **holds** | the port names 8 and an engine's own manifest is read through it; the provider measured here declares 2 beyond them |
 
-four of the eight claims are falsified, and they are falsified in an
-order that matters. Threads would multiply the work rather than reduce
-it while more than half of a range's cells are asked for twice; the
-design fixes the arithmetic first and spends hardware last, and the
-numbers on this page move as each step of it lands
+Four of the eight claims are falsified. They are falsified in an order
+that matters. Threads would multiply the work rather than reduce it
+while more than half of a range's cells are asked for twice; the design
+fixes the arithmetic first and spends hardware last, and the numbers on
+this page move as each step of it lands
 ([`../07-roadmap/02-plan-performance-and-passthrough.md`](../07-roadmap/02-plan-performance-and-passthrough.md)).
 
