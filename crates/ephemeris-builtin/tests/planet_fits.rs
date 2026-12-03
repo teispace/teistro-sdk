@@ -76,3 +76,51 @@ fn worst_error_against_segment_length() {
         }
     }
 }
+
+/// The Earth's and the Moon's fits measured as the planets' are: the
+/// Earth's heliocentric position as the Sun's direction from 0.983 au,
+/// the Moon's geocentric position from its least distance, 356,400 km.
+#[test]
+#[ignore = "a measurement for the design page, not a check"]
+fn the_earth_and_the_moon_against_segment_length() {
+    use teistro_ephemeris_builtin::{elp, tables};
+    let golden = 0.5 * (5.0_f64.sqrt() - 1.0);
+    let earth = PLANETS.iter().find(|(name, _)| *name == "Earth").unwrap().1;
+    println!("| body | segment, days | position, arcsec | rate, deg/day |");
+    println!("|---|---:|---:|---:|");
+    for length in &LENGTHS[..5] {
+        let mut sun: Segments<9, 3> = Segments::new(J2000, *length);
+        let mut moon: Segments<9, 3> = Segments::new(J2000, *length);
+        let (mut sp, mut sr, mut mp, mut mr) = (0.0_f64, 0.0_f64, 0.0_f64, 0.0_f64);
+        for k in 0..INSTANTS * 4 {
+            let fraction = (f64::from(k) * golden).fract();
+            let jd = (SPAN.1 - SPAN.0).mul_add(fraction, SPAN.0);
+            let (fitted, fitted_rate) = sun
+                .at(jd, |at| earth.map(|series| sum(series, millennia(at))))
+                .unwrap();
+            let exact = earth.map(|series| sum_and_rate(series, millennia(jd)));
+            sp = sp.max(norm([0, 1, 2].map(|i| fitted[i] - exact[i].0)));
+            sr = sr.max(norm(
+                [0, 1, 2].map(|i| fitted_rate[i] - exact[i].1 / DAYS_PER_MILLENNIUM),
+            ));
+            let (fitted, fitted_rate) = moon
+                .at(jd, |at| {
+                    elp::position_from(&tables::MOON_MAIN, &tables::MOON_PERTURBATIONS, at)
+                })
+                .unwrap();
+            let (exact, exact_rate) =
+                elp::position_and_rate_from(&tables::MOON_MAIN, &tables::MOON_PERTURBATIONS, jd);
+            mp = mp.max(norm([0, 1, 2].map(|i| fitted[i] - exact[i])));
+            mr = mr.max(norm([0, 1, 2].map(|i| fitted_rate[i] - exact_rate[i])));
+        }
+        let row = |body: &str, p: f64, r: f64, d: f64| {
+            println!(
+                "| {body} | {length} | {:.1e} | {:.1e} |",
+                (p / d).to_degrees() * 3600.0,
+                (r / d).to_degrees()
+            );
+        };
+        row("Sun", sp, sr, 0.983);
+        row("Moon", mp, mr, 356_400.0);
+    }
+}

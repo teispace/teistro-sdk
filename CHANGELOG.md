@@ -10,6 +10,19 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
+## Unreleased
+
+- **The calculation version is 3.** The Earth's fitted segments are four
+  days long, where they were two: the completion's Earth state
+  (`eraEpv00`, for aberration) at every tier, and the built-in series'
+  Earth, which is the Sun, at the standard and full tiers, with eight
+  days at the compact tier (`03-design/planet-fits.md` §2a). Each was
+  measured at each tier as the planets' segments were, and holds within
+  twice its two-day error. **Numbers:** the Sun moves by under 1e-6″ on
+  the built-in series, the aberration by under 1e-8″ on any provider;
+  every content hash and receipt moves with the version. The Moon stays
+  at two days, where four would be sixty times its error.
+
 ## 1.0.0-rc.15
 
 The fifteenth release candidate of 1.0.0. The frame knobs reach the port's

@@ -21,7 +21,8 @@ rest in VSOP87A's Earth, which is the Sun.
 ## What was done
 
 Each of the three is answered from a **fitted segment**: the quantity
-evaluated at the nine Chebyshev–Lobatto points of a two-day segment, the
+evaluated at the nine Chebyshev–Lobatto points of a segment (two days
+for the Moon, four for the Earth since `03-design/planet-fits.md` §2a), the
 interpolating series through them, and every instant inside the segment
 answered from that series (`teistro_core::chebyshev`).
 
