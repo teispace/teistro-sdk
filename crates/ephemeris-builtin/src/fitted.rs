@@ -56,7 +56,7 @@
 
 use std::cell::RefCell;
 
-use teistro_core::chebyshev::Segments;
+use teistro_core::chebyshev::{SLOTS, Segments};
 
 use crate::elp;
 use crate::series::J2000;
@@ -145,6 +145,23 @@ pub const PLANET_SEGMENT_DAYS: [(&str, f64); 7] = {
     ]
 };
 
+/// The most segments the Moon's and the Earth's stores grow to hold
+/// ([`Segments::growing`]): 4,096 days of the Moon, eleven years,
+/// and more of the Earth, whose segments are longer. Fifty people's
+/// anniversaries over a decade ask the Moon across the decade in each of
+/// several passes; at the 256 slots a store starts with, every pass
+/// fitted the decade again. A thread that asks less never grows past
+/// what it asked. At the most the Moon's store is 459 kB and the
+/// Earth's the same.
+///
+/// ```
+/// use teistro_ephemeris_builtin::fitted::{MOST_SEGMENTS, SEGMENT_DAYS};
+///
+/// // The Moon over a decade and the month around it stays resident.
+/// assert!(MOST_SEGMENTS as f64 * SEGMENT_DAYS >= 3_653.0 + 35.0);
+/// ```
+pub const MOST_SEGMENTS: usize = 2_048;
+
 /// A planet's store, at its segment length.
 const fn planet_store(days: f64) -> Store {
     RefCell::new(Segments::new(J2000, days))
@@ -152,9 +169,11 @@ const fn planet_store(days: f64) -> Store {
 
 thread_local! {
     /// The Moon's segments this thread has fitted, from J2000.
-    static MOON: Store = const { RefCell::new(Segments::new(J2000, SEGMENT_DAYS)) };
+    static MOON: Store =
+        const { RefCell::new(Segments::growing(J2000, SEGMENT_DAYS, SLOTS, MOST_SEGMENTS)) };
     /// The Earth's segments this thread has fitted, from J2000.
-    static EARTH: Store = const { RefCell::new(Segments::new(J2000, EARTH_SEGMENT_DAYS)) };
+    static EARTH: Store =
+        const { RefCell::new(Segments::growing(J2000, EARTH_SEGMENT_DAYS, SLOTS, MOST_SEGMENTS)) };
     /// Each planet's segments this thread has fitted, in the order of
     /// [`PLANET_SEGMENT_DAYS`].
     static PLANETS: [Store; 7] = const {
