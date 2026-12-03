@@ -29,6 +29,11 @@ the previous release, not by nobody having looked.
   anniversaries over a decade on the built-in series fall from 2.44 s to
   1.82 s; a thread asking a year holds 227 KB, where it held 554 KB.
   **Numbers:** none; a grown store answers the same bits.
+- **The equinox step builds an instant's precession once.** The matrix
+  and mean obliquities at an instant, and a step either side for a
+  speed, are built once for every body asked at it, where each body
+  built its own. A built-in day falls from 1.51 ms to 1.13 ms and a
+  year's festivals from 71.6 ms to 64.6 ms. **Numbers:** none.
 
 ## 1.0.0-rc.15
 
