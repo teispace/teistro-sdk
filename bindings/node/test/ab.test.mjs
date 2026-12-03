@@ -238,7 +238,10 @@ test('worker threads each open their own side and are measured together', async 
     .slice(0, 2)
     .map((input) => input.id);
   const pair = [0, 1].map(() => threadAgent('sdk', 'chart', ids, 'BUILTIN'));
-  const { rps, reason } = await measured(pair, 2, 0.2);
+  // A trial counts only the answers finished inside it, so it lasts long
+  // enough for a slow runner's worker to finish one: at 0.2 s a Windows
+  // runner's worker finished none.
+  const { rps, reason } = await measured(pair, 2, 1);
   assert.equal(reason, undefined);
   assert.equal(rps.length, 2);
   assert.ok(rps.every((n) => n > 0));
