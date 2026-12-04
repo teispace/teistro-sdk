@@ -246,13 +246,6 @@ pub(crate) fn check(root: &Path) -> i32 {
                 if select == "-x" {
                     suite.args(&measuring);
                 }
-                if select == "-t" {
-                    // glibc's `mallinfo2` reads the main arena alone, and an
-                    // isolate runs on a pool thread that may be handed
-                    // another, so the checks would miss what it allocates:
-                    // one arena holds every thread's blocks.
-                    suite.env("GLIBC_TUNABLES", "glibc.malloc.arena_max=1");
-                }
                 step(
                     suite
                         .env("TEISTRO_LIBRARY", &library)
