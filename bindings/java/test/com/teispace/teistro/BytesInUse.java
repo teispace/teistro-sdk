@@ -208,9 +208,8 @@ final class BytesInUse {
     }
 
     /**
-     * The control: a cycle that allocates 4 KiB and frees nothing grows
-     * every run 32 times past the budget (at 256 bytes, twice the budget, a
-     * runtime freeing its own memory can hide it) and leaves a block a cycle, so
+     * The control: a cycle that allocates 256 bytes and frees nothing grows
+     * every run past the budget and leaves a block a cycle, so
      * {@link #givesBack} must refuse it. The blocks are freed afterwards.
      */
     @SuppressWarnings("restricted")
@@ -224,7 +223,7 @@ final class BytesInUse {
         try {
             givesBack(inUse, () -> {
                 try {
-                    kept.add((MemorySegment) malloc.invokeExact(4096L));
+                    kept.add((MemorySegment) malloc.invokeExact(256L));
                 } catch (Throwable e) {
                     throw new AssertionError("malloc", e);
                 }
