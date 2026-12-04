@@ -108,6 +108,7 @@ Counts Function()? _reader() {
       };
     case Abi.linuxX64 || Abi.linuxArm64:
       if (process.providesSymbol(_tcmallocProperty)) {
+        print('leaks: reading tcmalloc');
         final property = process.lookupFunction<
           Int Function(Pointer<Utf8>, Pointer<Size>),
           int Function(Pointer<Utf8>, Pointer<Size>)
@@ -125,6 +126,7 @@ Counts Function()? _reader() {
       if (!process.providesSymbol('mallinfo2')) {
         return null;
       }
+      print('leaks: reading mallinfo2');
       final mallinfo2 = process
           .lookupFunction<_Mallinfo2 Function(), _Mallinfo2 Function()>(
             'mallinfo2',
@@ -273,12 +275,15 @@ void main() {
           : null;
 
   test('a cycle that frees nothing is a leak', skip: skip, () async {
-    // The control: 256 bytes a cycle grows every run past the budget and
-    // leaves a block a cycle, so the gate must refuse it.
+    // The control: 4 KiB a cycle grows every run 32 times past the budget
+    // and leaves a block a cycle, so the gate must refuse it. At 256 bytes
+    // the VM's own noise in all three short runs could exceed the leak, and
+    // the longer runs' rule then passed it (linux-arm64, 2026-12-04); the
+    // binding's contexts and answers hold kilobytes, not a few hundred bytes.
     final kept = <Pointer<Uint8>>[];
     try {
       await expectLater(
-        givesBack(() => kept.add(malloc<Uint8>(256))),
+        givesBack(() => kept.add(malloc<Uint8>(4096))),
         throwsA(
           isA<TestFailure>().having(
             (TestFailure failure) => failure.message,
