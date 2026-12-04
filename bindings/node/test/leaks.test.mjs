@@ -172,15 +172,14 @@ async function givesBack(cycle) {
 }
 
 test('a cycle that allocates and frees nothing is a leak', { skip }, async () => {
-  // The control: 4 KiB a cycle grows every run 32 times past the budget, and
-  // leaves a block a cycle, so the gate must refuse it; at 256 bytes (twice
-  // the budget a run) a runtime freeing its own memory can hide it.
+  // The control: 256 bytes a cycle grows every run past the budget, and
+  // leaves a block a cycle, so the gate must refuse it.
   const malloc = allocator.lib.func('malloc', 'void *', ['size_t']);
   const free = allocator.lib.func('free', 'void', ['void *']);
   const kept = [];
   try {
     await assert.rejects(
-      givesBack(() => kept.push(malloc(4096))),
+      givesBack(() => kept.push(malloc(256))),
       /the bytes in use grew/,
     );
   } finally {

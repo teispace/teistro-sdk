@@ -235,14 +235,12 @@ void main() {
           : null;
 
   test('a cycle that frees nothing is a leak', skip: skip, () async {
-    // The control: 4 KiB a cycle grows every run 32 times past the budget
-    // and leaves a block a cycle, so the gate must refuse it. At 256 bytes a
-    // cycle (twice the budget a run) the VM freeing its own memory once hid
-    // it on linux-arm64.
+    // The control: 256 bytes a cycle grows every run past the budget and
+    // leaves a block a cycle, so the gate must refuse it.
     final kept = <Pointer<Uint8>>[];
     try {
       await expectLater(
-        givesBack(() => kept.add(malloc<Uint8>(4096))),
+        givesBack(() => kept.add(malloc<Uint8>(256))),
         throwsA(
           isA<TestFailure>().having(
             (TestFailure failure) => failure.message,
