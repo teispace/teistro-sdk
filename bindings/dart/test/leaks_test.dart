@@ -3,7 +3,11 @@
 // the Python binding's `tests/test_leaks.py` reads it: the C allocator's own
 // count of the bytes in use, `malloc_zone_statistics` on macOS and glibc's
 // `mallinfo2` on Linux. The resident set will not do, since macOS compresses
-// idle pages and a process keeping its contexts shrinks.
+// idle pages and a process keeping its contexts shrinks. `mallinfo2` reads
+// glibc's main arena alone and an isolate runs on a pool thread, so on Linux
+// the file runs with `GLIBC_TUNABLES=glibc.malloc.arena_max=1` (set by
+// `cargo xtask check-dart`): without it a thread handed another arena hid
+// even the control's leak on linux-arm64.
 //
 // Each family runs its cycles once to settle, then `runs` times measured, and
 // at least one measured run must leave the bytes in use within `budget` of
