@@ -3,11 +3,12 @@
 // the Python binding's `tests/test_leaks.py` reads it: the C allocator's own
 // count of the bytes in use, `malloc_zone_statistics` on macOS and glibc's
 // `mallinfo2` on Linux. The resident set will not do, since macOS compresses
-// idle pages and a process keeping its contexts shrinks. `mallinfo2` reads
-// glibc's main arena alone and an isolate runs on a pool thread, so on Linux
-// the file runs with `GLIBC_TUNABLES=glibc.malloc.arena_max=1` (set by
-// `cargo xtask check-dart`): without it a thread handed another arena hid
-// even the control's leak on linux-arm64.
+// idle pages and a process keeping its contexts shrinks. Where the process
+// carries gperftools' tcmalloc, which can take `malloc` from glibc, its own
+// count of the bytes allocated is read instead. Whichever counter is read must
+// see a mebibyte this file allocates before it is trusted, or the file skips:
+// a counter that cannot see the process's `malloc` passes every leak (on Linux
+// the control's leak went unseen in verify, 2026-12-03).
 //
 // Each family runs its cycles once to settle, then `runs` times measured, and
 // at least one measured run must leave the bytes in use within `budget` of
@@ -106,6 +107,21 @@ Counts Function()? _reader() {
         return (bytes: stats.ref.sizeInUse, blocks: stats.ref.blocksInUse);
       };
     case Abi.linuxX64 || Abi.linuxArm64:
+      if (process.providesSymbol(_tcmallocProperty)) {
+        final property = process.lookupFunction<
+          Int Function(Pointer<Utf8>, Pointer<Size>),
+          int Function(Pointer<Utf8>, Pointer<Size>)
+        >(_tcmallocProperty);
+        // Allocated once, so reading allocates nothing it then counts.
+        final name = 'generic.current_allocated_bytes'.toNativeUtf8();
+        final value = calloc<Size>();
+        return () {
+          if (property(name, value) == 0) {
+            throw StateError('tcmalloc has no $name');
+          }
+          return (bytes: value.value, blocks: null);
+        };
+      }
       if (!process.providesSymbol('mallinfo2')) {
         return null;
       }
@@ -124,7 +140,24 @@ Counts Function()? _reader() {
   }
 }
 
-final Counts Function()? inUse = _reader();
+/// gperftools' C entry to its counters, where the process carries tcmalloc.
+const _tcmallocProperty = 'MallocExtension_GetNumericProperty';
+
+/// [read] when it sees a mebibyte allocated through `malloc`, in blocks as
+/// small as the binding's, and null when it does not.
+Counts Function()? _seeing(Counts Function()? read) {
+  if (read == null) {
+    return null;
+  }
+  const blocks = 1024;
+  final before = read().bytes;
+  final held = [for (var at = 0; at < blocks; at += 1) malloc<Uint8>(1024)];
+  final grown = read().bytes - before;
+  held.forEach(malloc.free);
+  return grown >= blocks * 1024 ~/ 2 ? read : null;
+}
+
+final Counts Function()? inUse = _seeing(_reader());
 
 /// A full collection through the VM's service, or null when the service
 /// will not start.
@@ -235,7 +268,8 @@ void main() {
   final teistro = Teistro.open();
   final skip =
       inUse == null
-          ? "the allocator's bytes in use cannot be read faithfully here"
+          ? "the allocator's bytes in use cannot be read faithfully here, "
+              "or the counter read does not see this process's malloc"
           : null;
 
   test('a cycle that frees nothing is a leak', skip: skip, () async {
