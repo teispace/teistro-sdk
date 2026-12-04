@@ -188,8 +188,9 @@ class NothingIsKept(WithLibrary):
         )
 
     def test_a_cycle_that_frees_nothing_is_a_leak(self) -> None:
-        # The control: 256 bytes a cycle grows every run past the budget and
-        # leaves a block a cycle, so the gate must refuse it.
+        # The control: 4 KiB a cycle grows every run 32 times past the budget
+        # and leaves a block a cycle, so the gate must refuse it; at 256 bytes
+        # (twice the budget a run) a runtime freeing its own memory can hide it.
         assert LIBC is not None
         malloc = LIBC.malloc
         malloc.argtypes = [ctypes.c_size_t]
@@ -200,7 +201,7 @@ class NothingIsKept(WithLibrary):
         kept: List[Optional[int]] = []
         try:
             with self.assertRaisesRegex(AssertionError, "the bytes in use grew"):
-                self.assert_gives_back(lambda: kept.append(malloc(256)))
+                self.assert_gives_back(lambda: kept.append(malloc(4096)))
         finally:
             for block in kept:
                 free(block)
