@@ -59,9 +59,12 @@ lessons behind the gates, which were kept outside the repository until the hando
 - Every rule cites its source. A disputed choice gets a crux in
   `01-research/feature-universe/19-verification-cruxes.md`; the last one used is C2446.
 
-**Locally (the maintainer's Mac).** The maintainer drove the gates with scripts outside this
-repository (a job queue, batch merging, cleanup). Nothing in this repository depends on them,
-and CI on GitHub is the source of truth. Local builds are heavy (the `target/` directory grows
+**Outside this repository.** Everything that lived only on the maintainer's Mac is in the
+private repository `teispace/teistro-private`. That covers the gate scripts and their full
+working log (`gates/HANDOFF.md`), research notes and sources, the committee's private corpus,
+research downloads, the assistant's memory notes and the unpublished conformance branches.
+Its README also says where to download the large public data (DE440, Teimeris's `data/ext`),
+with checksums. Nothing in this repository depends on it, and CI on GitHub is the source of truth. Local builds are heavy (the `target/` directory grows
 past 50 GB), so run one at a time and clear `target/` afterwards.
 
 **Project phase:** the work is on the **completion plan**
