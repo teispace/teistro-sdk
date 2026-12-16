@@ -46,6 +46,9 @@ To release, follow `06-cicd/03-release-process.md`: the version through
 `regen.yml -f version=…`, a green verify, `verified.sh`, then a signed tag. After that, re-pin and
 gate Teimeris (`06-cicd/adapter-gate.md`) and tell the consumer the tag.
 
+**Read next:** `09-guidelines/09-working-rules.md`, the maintainer's standing decisions and the
+lessons behind the gates, which were kept outside the repository until the handover.
+
 **Rules that hold:**
 - Nothing is published to a package registry without the maintainer's approval. Signed
   `v*` tags are allowed.
