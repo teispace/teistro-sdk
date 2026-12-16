@@ -154,7 +154,7 @@ only as a black box under `CLEAN_ROOM.md`.
 
 ## 7. What is not in the repository
 
-These stay with the maintainer; ask before you need them:
+These are in the private repository `teispace/teistro-private`, never in a public one:
 
 - the committee's printed panchanga as a measured corpus (private, used for aggregate
   agreement only);
