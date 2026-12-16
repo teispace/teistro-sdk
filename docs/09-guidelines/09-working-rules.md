@@ -158,6 +158,9 @@ These are in the private repository `teispace/teistro-private`, never in a publi
 
 - the committee's printed panchanga as a measured corpus (private, used for aggregate
   agreement only);
-- the JPL DE440 file used for the limb-time oracle (`05-testing/`);
+- where to download the JPL DE440 file used for the limb-time oracle, with its checksum (the
+  file itself is public and too large to store);
 - the maintainer's purchased in-copyright translations;
-- the unpublished conformance-corpus exports not yet released.
+- the unpublished conformance-corpus exports, as a git bundle;
+- the gate scripts and their working log, the research notes and downloads, and the
+  assistant's memory notes.
