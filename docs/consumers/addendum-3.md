@@ -214,7 +214,7 @@ is scheduled in the roadmap (`07-roadmap/00-roadmap.md`, "SR-145").
 |---|---|---|---|---|
 | SR-92 | P0 | done | rc.6, on main | Each lunar month carries its decision, its margin and the reason. |
 | SR-93 | P0 | done | rc.6, PR #494 | `festival-malamasa.md`: a kshaya lunation is both months it joins, and an observance a month rule placed carries `malamasa` (C2040–C2045). |
-| SR-94 | P0 | open | rc.8 | `almanac.compare` is not built. It reads `SKY` as a model, so it follows SR-113. |
+| SR-94 | P0 | done | rc.14 | `almanac.compare` says why two reckonings differ, with month rows (C2430, C2431). |
 | SR-95 | P0 | done | rc.6, on main | Each limb span carries its margin to the nearest sunrise. |
 | SR-96 | P1 | done | rc.6, on main | `calendars.kirat_yele` and the era `KIRAT_YELE`, named in every shipped locale. |
 | SR-97 | P1 | done | rc.6, on main | The full Nepal Sambat date, in Nepal Bhasa month names. |
@@ -229,7 +229,7 @@ is scheduled in the roadmap (`07-roadmap/00-roadmap.md`, "SR-145").
 | SR-106 | P1 | done | rc.6, PR #494 | The local eclipse's largest phase seen. |
 | SR-107 | P1 | done | rc.6, PR #494 | The four disputed Bikram Sambat rows, sourced. |
 | SR-108 | P2 | done | rc.6, PR #494 | Observer height and the horizon, documented. |
-| SR-109 | P1 | open | rc.8 | Consumer profiles as documents. |
+| SR-109 | P1 | done | rc.15 | Consumer profiles as documents, in core, the C boundary (ABI 5), every binding and the MCP server. |
 | SR-110 | P1 | done | rc.6, PR #494 | `settings.explain` and `settings.diff`, priced on CI. |
 | SR-111 | P2 | done | rc.15 | `frame.centre` gains heliocentric (computed from any provider's geometric sky) and barycentric (refused); `frame.positions` gains astrometric and the single-correction states; new `frame.equinox` (true or mean of date, J2000 both ways) and `frame.coordinates` (ecliptic, equatorial); `frame.planets` puts a chart's grahas at their mean longitudes (IERS 2003, Simon et al. 1994) or, under the Surya Siddhanta, the text's own madhyama. The `frame.positions` record reaches every frame from every binding and the MCP. A DE440 frame oracle follows (`03-design/frame-knobs.md`). |
 | SR-112 | P1 | done | rc.6, batch B | Custom ayanamshas beyond linear, through `ayanamsha_coherence`. |
@@ -237,12 +237,12 @@ is scheduled in the roadmap (`07-roadmap/00-roadmap.md`, "SR-145").
 | SR-114 | P1 | done | rc.6, PR #494 | Varga schemes selectable. |
 | SR-115 | P2 | done | rc.6, PR #494 | Karaka schemes, seven-karaka namings among them. |
 | SR-116 | P1 | done | rc.6, batch B | `festivals.observer` (`FestivalObserver`): whose reading a festival keeps. |
-| SR-117 | P1 | open | rc.8 | Effect sizes and tiers in `settings.describe`. |
+| SR-117 | P1 | done | rc.15 | Every closed value named and three more knobs measured in `settings.describe`. |
 | SR-118 | P1 | done | rc.6, on main | More coherence rules, the basis's among them. |
-| SR-119 | P1 | open | rc.9 | Change-point packs. |
-| SR-120 | P1 | in part | rc.15 | Nutation on a 12-hour grid, within 0.01 mas of IAU 2000B from 1800 to 2400; the panchanga scenario runs on half the instructions (`03-design/nutation-grid.md`). The wasm module is timed against the Node addon on every request and held to 3× it (`05-testing/wasm-speed-measured.md`: 1.55× to 2.38×). The low-end Android gate is still open. |
-| SR-121 | P2 | open | rc.9 | Sunrise packs for Nepal's local levels and the world's cities. |
-| SR-122 | P2 | open | rc.9 | The anniversary batch and thread efficiency. |
+| SR-119 | P1 | open | [#539](https://github.com/teispace/teistro-sdk/issues/539) | Change-point packs. |
+| SR-120 | P1 | in part | rc.15 | Nutation on a 12-hour grid, within 0.01 mas of IAU 2000B from 1800 to 2400; the panchanga scenario runs on half the instructions (`03-design/nutation-grid.md`). The wasm module is timed against the Node addon on every request and held to 3× it (`05-testing/wasm-speed-measured.md`: 1.55× to 2.38×). The low-end Android gate and the next speed levers are open: [#541](https://github.com/teispace/teistro-sdk/issues/541). |
+| SR-121 | P2 | open | [#540](https://github.com/teispace/teistro-sdk/issues/540) | Sunrise packs for Nepal's local levels and the world's cities. |
+| SR-122 | P2 | done | on main, next release | Fifty people's anniversaries over a decade on the built-in series fall from 3.94 s to 1.85 s (four-day Earth, growing stores, precession once per instant). Threads keep at least 0.91 of linear speed up to four on the maintainer's Mac. |
 
 ## 15. Addendum 9's requests (2026-11-17)
 
@@ -276,7 +276,7 @@ panchanga reach). They are folded into one batch for rc.7.
 | SR-142 | P0 | done | rc.7, lane | The adapter on teigeodata 1.1.0, wasm32 too. |
 | SR-143 | P1 | done | rc.7, lane | A city list ranked by population. |
 | SR-144 | P2 | done | rc.7, lane | The ocean zone where no area holds a point. |
-| SR-145 | P0 | in progress | rc.7 to rc.10 | Every day named (rc.7), text rules and the year-by-year evidence (rc.8), coverage (rc.9, with Nepal's gazetted holidays of every year from VS 2076, `nepal-gazette-holidays.md`), four languages and the gist (rc.10); `nepal-festival-names.md`, `00-roadmap.md` "SR-145". |
+| SR-145 | P0 | in progress | rc.7 to rc.10 | Every day named (rc.7), text rules and the year-by-year evidence (rc.8), coverage (rc.9, with Nepal's gazetted holidays of every year from VS 2076, `nepal-gazette-holidays.md`), four languages and the gist (rc.10); `nepal-festival-names.md`, `00-roadmap.md` "SR-145".  Open steps: [#537](https://github.com/teispace/teistro-sdk/issues/537) (text rules and evidence), [#538](https://github.com/teispace/teistro-sdk/issues/538) (coverage); the four languages continue as SR-165 ([#530](https://github.com/teispace/teistro-sdk/issues/530)). |
 
 ## 17. Addendum 12's requests (2026-11-23)
 
@@ -285,4 +285,34 @@ Batch 1 is the first three.
 
 | SR | Wave | Status | Where | Note |
 |---|---|---|---|---|
-| SR-151 | P2 | in progress | lane | Batch 1 built: a score independent of the events reported (C2331), the signs named as Nepal's English press names them in `en-Latn-NP` (C2332), the rashifal's four lines in `sa-Deva`, derived to `sa-Latn` (C2333). Sade Sati over a span and a yearly score are batches to come. |
+| SR-151 | P2 | in progress | lane | Batch 1 built: a score independent of the events reported (C2331), the signs named as Nepal's English press names them in `en-Latn-NP` (C2332), the rashifal's four lines in `sa-Deva`, derived to `sa-Latn` (C2333). Sade Sati over a span and a yearly score are batches to come.  Batches 2 and 3: [#542](https://github.com/teispace/teistro-sdk/issues/542). |
+
+## 18. Requests from 2026-11-24 onward: tracked as issues
+
+From 2026-12-16 the consumer's requests are GitHub issues on this repository, one per request,
+titled `SR-NNN (Pn): …`. An issue is closed with the version that ships it. This table records the
+rows that shipped before the change, and points to the open ones.
+
+| SR | Wave | Status | Where | Note |
+|---|---|---|---|---|
+| SR-146 | P1 | open | [#528](https://github.com/teispace/teistro-sdk/issues/528) | One Bala Chaturdashi. |
+| SR-148 | P2 | open | [#529](https://github.com/teispace/teistro-sdk/issues/529) | The blackouts each rite heeds, by Nepal's practice. |
+| SR-149 | P0 | done | Teimeris | A Teimeris commit gated against a release; the consumer pairs Teimeris with rc.13. |
+| SR-150 | P1 | done | rc.8 | A build chooses its locales; a release ships each as a bundle. |
+| SR-152 | P1 | done | rc.10 to rc.12 | The rashifal's reading voice (S1, S2), in Hindi and Sanskrit (S3). |
+| SR-153 | P1 | done | rc.12 | What a festival is, how it is kept and who keeps it where; every festival's acts named. |
+| SR-154 | P1 | done | rc.12 | The muhurta says why a window is good. |
+| SR-155 | P1 | done | rc.12 | The seven choghadiya in plain words. |
+| SR-156 to SR-158 | P1 | done | rc.12 | A rashi's western sign; the gazette years' Gaura parva and Indra Jatra; Nepal Sambat in a doubled Kartika. |
+| SR-159 | P1 | done | rc.12 | One reader that keeps its own path. |
+| SR-160 | P1 | done | rc.13 | The maha punya kala of a sankranti. |
+| SR-161 | P1 | done | rc.12 | Hijri months and era in Nepali Devanagari. |
+| SR-162, SR-163 | P1 | done | rc.12 | A score band named for its period; a holiday notice's clauses, changes, documents and rest days. |
+| SR-164 | P1 | done | rc.12 | A place's id line, on teigeodata 1.3. |
+| SR-165 | P1 | open | [#530](https://github.com/teispace/teistro-sdk/issues/530) | Festival descriptions in Hindi and Sanskrit, with reader-facing sources. |
+| SR-166 | P1 | open | [#531](https://github.com/teispace/teistro-sdk/issues/531) | A rashifal area's score pinned to its floor. |
+| SR-167 | P1 | open | [#532](https://github.com/teispace/teistro-sdk/issues/532) | The ephemeris kit leaves teistro's features to its consumer (Teimeris's half: teimeris#7). |
+| SR-168 | P1 | open | [#533](https://github.com/teispace/teistro-sdk/issues/533) | Barbela, kaalbela and kaalratri. |
+| SR-169 | P2 | open | [#534](https://github.com/teispace/teistro-sdk/issues/534) | A nature for each choghadiya and kaala. |
+| SR-170 | P1 | open | [#535](https://github.com/teispace/teistro-sdk/issues/535) | Since when each holiday has been kept. |
+| SR-171 | P1 | open | [#536](https://github.com/teispace/teistro-sdk/issues/536) | What the geo port can't ask yet. |
