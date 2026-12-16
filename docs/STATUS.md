@@ -4,6 +4,63 @@ The living tracker. Read this first in any session; update it before ending
 one. It answers four questions: what is done, what is being done now, what
 comes next, and what happened in each session.
 
+## Read this first: the handover of 2026-12-16
+
+This block supersedes the "Last updated" header, "How to resume", "Now" and "Next" below
+where they disagree. Those sections are kept as history.
+
+**Where it stands.** `main` is green. The last release is **v1.0.0-rc.15** (2026-12-03).
+Since rc.15, `main` carries SR-122 (anniversaries over a decade fall from 3.94 s to 1.85 s; a
+built-in day from 1.51 ms to 1.13 ms) and the Dart leak gate's fix; both are under
+"Unreleased" in `CHANGELOG.md`. There are no open pull requests. Every branch is merged
+except one, `parked/india-rajasthan` ([#544](https://github.com/teispace/teistro-sdk/issues/544)). Teimeris's `main` is pinned to and gated on rc.15.
+The conformance corpus is the `fixtures/` submodule at v0.12.1.
+
+**The work queue is GitHub issues.** Each request from the consumer (Tithipatra) is an
+issue titled `SR-NNN (Pn): …`. Close it with the version that ships it.
+`consumers/addendum-3.md` keeps the older requests' rows and points to the open issues (§18).
+In priority order:
+
+1. **P0, Nepal's festivals (SR-145):** [#537](https://github.com/teispace/teistro-sdk/issues/537) text rules and year-by-year evidence,
+   [#538](https://github.com/teispace/teistro-sdk/issues/538) coverage; the four languages continue as SR-165, [#530](https://github.com/teispace/teistro-sdk/issues/530). Plan:
+   `07-roadmap/00-roadmap.md`, "SR-145".
+2. **P1 consumer requests:** [#528](https://github.com/teispace/teistro-sdk/issues/528) SR-146, [#530](https://github.com/teispace/teistro-sdk/issues/530) SR-165, [#531](https://github.com/teispace/teistro-sdk/issues/531) SR-166,
+   [#532](https://github.com/teispace/teistro-sdk/issues/532) SR-167 (with teimeris#7), [#533](https://github.com/teispace/teistro-sdk/issues/533) SR-168, [#535](https://github.com/teispace/teistro-sdk/issues/535) SR-170,
+   [#536](https://github.com/teispace/teistro-sdk/issues/536) SR-171, [#539](https://github.com/teispace/teistro-sdk/issues/539) SR-119, [#541](https://github.com/teispace/teistro-sdk/issues/541) SR-120.
+3. **P2:** [#529](https://github.com/teispace/teistro-sdk/issues/529) SR-148, [#534](https://github.com/teispace/teistro-sdk/issues/534) SR-169, [#540](https://github.com/teispace/teistro-sdk/issues/540) SR-121,
+   [#542](https://github.com/teispace/teistro-sdk/issues/542) SR-151 batches 2 and 3.
+4. **Planned:** [#543](https://github.com/teispace/teistro-sdk/issues/543) Ketaki K2 onward; [#544](https://github.com/teispace/teistro-sdk/issues/544) Rajasthan's holidays (parked).
+5. **Release:** [#545](https://github.com/teispace/teistro-sdk/issues/545), the v1.0.0 checklist.
+
+**How work lands.** This is the routine every release so far followed:
+1. Branch from `main`, and open a pull request. `fast-check` and `dco` must pass (commits
+   need `git commit -s`).
+2. If the change touches generated files, run `gh workflow run regen.yml --ref <branch>`
+   rather than regenerating by hand.
+3. For a change that reaches the bindings or the sizes, dispatch `verify.yml` on the branch.
+   If only the `sizes` job is red, commit the run's `sizes-record` artefact as it is
+   (`cargo xtask sizes --from DIR --why`) and do not dispatch verify again.
+4. Merge with `gh pr merge N --rebase --match-head-commit SHA`.
+
+To release, follow `06-cicd/03-release-process.md`: the version through
+`regen.yml -f version=…`, a green verify, `verified.sh`, then a signed tag. After that, re-pin and
+gate Teimeris (`06-cicd/adapter-gate.md`) and tell the consumer the tag.
+
+**Rules that hold:**
+- Nothing is published to a package registry without the maintainer's approval. Signed
+  `v*` tags are allowed.
+- The committee's printed panchanga and the published calendars measured against it stay out
+  of the public repository. Publish their agreement in aggregate only, and never name the
+  calendars.
+- Translations still in copyright are cited and paraphrased, never copied.
+- Every rule cites its source. A disputed choice gets a crux in
+  `01-research/feature-universe/19-verification-cruxes.md`; the last one used is C2446.
+
+**Locally (the maintainer's Mac).** The maintainer drove the gates with scripts outside this
+repository (a job queue, batch merging, cleanup). Nothing in this repository depends on them,
+and CI on GitHub is the source of truth. Local builds are heavy (the `target/` directory grows
+past 50 GB), so run one at a time and clear `target/` afterwards.
+
 **Project phase:** the work is on the **completion plan**
 (`07-roadmap/00-roadmap.md`, "The plan to the release candidate"): Phase 9's
 release engineering, Phase 8's applications and the research tracks run
@@ -4404,3 +4461,4 @@ kept here: the session log records them.
 
 | 2026-11-22 | **The header of 2026-10-31, kept whole.** It had grown to one sentence of every session since 2026-10-12; it is replaced by a short one, and kept here: 2026-10-31 (SR-63, **the day's sky**: the Sun's and the Moon's tracks with exact rises, transits and sets and the Moon's lit shape, on a flag in every binding, held to JPL Horizons, `03-design/day-sky.md`; addendum 5 answered in `consumers/addendum-3.md` §11, SR-63 to SR-76; the addenda's first wave is in PR #423 after #422; **the release candidate is cut**, PR #420: the version is 1.0.0-rc.1 in every manifest, Python's 1.0.0rc1 as PEP 440 spells it, with the changelog headed by it; the bindings' coverage floors raised to verify 40963744540, idl and the ephemeris kit over 90% of branches, the muhurta ranking decided otherwise in part; `release.yml` rehearsed by dispatch, which publishes nothing. The tag and every publication wait on the maintainer; next is the addendum 3 and 4 P0 wave, `07-roadmap/00-roadmap.md`, "Addendum 3"); before it, 2026-10-29 (#418, #419: the shim's items 8 to 10, the Western and Hellenistic oracle, intl's coverage, sphuta and rashi drishti in the A/B, and the consumer's addenda 3 and 4 answered); before them, 2026-10-27, late (**request unions and a docs sweep**, PR #405 open: festival rules and muhurta rules typed in every binding, an or-named union holding several records picked by their keys, the hand copies they replaced gone; and every design page, the roadmap and this page read against the code, their stale claims corrected and the remaining work re-estimated in `07-roadmap/00-roadmap.md`, "Estimate"); before them, 2026-10-27 (#403, #404): Python's `LifeEvent` is the generated record, `check-java` builds the javadoc with every doclint an error, a tagged variant wrapping a record carries its fields, eleven more request-record copies are gone, and a schema keyword the reader does not model is refused; before them, PR #402 (**hardening and one name per request**, stacked as #398 to #401: a pack's checksum covers its whole file (format 3) and a frame's ayanamsha bits are refused without the sidereal bit, both found by the C ABI's refusal tests; leak, thread and TSan tests at the C ABI and over the agent server; a deep request example of every record held to its tool's schema and read back by Java, Python and Dart, which found Dart writing an optional raw part as `null`; the C smoke test founds a chart from its struct; Node workers and Dart isolates answer as the main thread does; every request the app-speed gate times has a budget, and each binding's round trip is held within 1.5× Rust's; the instruction-count scenario counts a chart's judgements and the Sade Sati it had read by the wrong name; and seventeen key sets and seventeen records the schema named by a bare word carry the layers' clearer names, their 56 hand copies gone, a hand key set copying a generated one under another name refused by `check-lints`; before them, 2026-10-26's **the almanac app's v2 gaps**, PRs #369 to #377: published override packs, festival saits, the agni vasa and Rahu's walk, the punya kala, an eclipse's sutak, eight more of Raman's elections with the hours a rite keeps and the journey's shool, the Kuja dosha's lifts as clauses (C755), the Moon's stay with the bhayat and bhabhoga (C756), the Kali year (C757) and the ghata chakra as muhurta clauses and in the avakahada (C758); the A/B re-measured, yogas now 0.55× the baseline's time and the Vimshottari start gap traced to mean against true ayanamsha; before them, 2026-10-25's **hardening**: every crate but the two spikes carries a run example on every public item rustdoc counts, 46 crates held by `check-doc-examples`, and the quality bar's documentation row is enforced; teistro-idl's example found its validator corpus key-sorted when the crate was built alone, `preserve_order` having reached it only through a neighbour; the kernels, the FFI cost of every binding, the parity chart and a day's rectification are held to the performance page's budgets, and the SDK is timed interleaved against the baseline engine (`05-testing/ab-measured.md`); Vaikuntha chaturdashi's arunodaya measured and not built (`festival-rule-language.md` §4 row 25); before them, 2026-10-23's **hardening**: verify, the fuzzer and the first PR-level mutants found an untested lattice in `vargas`, an MF2 digit option that aborted, a weekly mutants workflow that had never run and a fuzz harness reading a section out of its place, each fixed; before them, **the graha dashas**: K-graha, a dasha whose lords and years the chart gives, with a share table for BPHS ch. 51 vv. 13 to 16, runs the Karaka, Tara, ayurdaya (`AAYU`, `ASHTAKAVARGA`) and Naisargika dashas, and the Sudarshana chakra recurs on K-rashi: 37 of 45 dasha systems computed, the 8 left blocked on text (`03-design/dasha-coverage-measured.md`); the MCP server asks a batch in parts so a cancel lands within one; on PR #358 with GitHub CI back on for the public repository; before them, 2026-10-19, **the month's dasha** (v. 14, C477): the Hudda lords of the stronger of the Muntha's lord's and the month lagna's lord's sign run each month on the Sun's degrees, in every binding; **six classical texts' chapters join the rules**: Phaladeepika ch. 6 and 7, Brihat Jataka ch. 11 and 23, Saravali chs. 13 to 19 and 35, Jataka Parijata chs. 3, 5A, 6, 7, 8 and 9, Brihat Jataka chs. 5, 12, 13, 15, 22, 24 and 25, Phaladeepika chs. 10, 12 and 27, Uttara Kalamrita's yogas, BPHS chs. 12 to 24, 30, 33 and 80, Saravali chs. 20, 38, 39 and 44 to 46, Phaladeepika ch. 16 and Jataka Parijata ch. 3 to v. 79, 4,396 shipped, a graha within a degree of its exaltation now deeply exalted, every figure the computed sky misses given a fixture through `cofiring-probe` or a reason it cannot be seen; before them, 2026-10-18's **the Tajika month and day are read from their own charts**: the month's and the day's chart, the Masesha and the Dinesha, and the month's and the day's results, *Tajika Nilakanthi* Varsha Tantra vv. 1–33 but for vv. 22–25, across the boundary in every binding; **the Western aspect configurations ship**; and, before them, 2026-10-12's **the C boundary is fuzzed**, and the unused |
 | 2026-11-23 | **The header of 2026-11-22, kept whole.** **v1.0.0-rc.4 is published** (2026-11-13). In flight for the next candidate: PR #494, batch A (SR-106, SR-107, SR-93, SR-104 and SR-108, SR-110, the varga schemes, SR-128, SR-127); batch B (SR-125, SR-112, Ketaki K1, SR-116, SR-126, and the fix for tithipatra-core#168, a festival asked alone); and PR #492, the Moon's own horizon. Next is SR-145, Nepal's festivals named, ruled from the texts and evidenced over VS 2076 to 2083 against the committee's books (`03-design/nepal-festival-names.md`): rc.7 names, rc.8 text rules and evidence, rc.9 coverage and speed (SR-119 to SR-122), rc.10 four-language names and the year's gist. The header written before this one is the session log's row of this date. |
+| 2026-12-16 | **Handover to the team.** Every local branch checked against `main` by its commits' subjects and crux ids: all merged except Rajasthan's holidays, pushed as `parked/india-rajasthan`. The remaining backlog opened as issues #537 to #545, beside the consumer's #528 to #536. `consumers/addendum-3.md` marks SR-94, SR-109, SR-117 and SR-122 done and gains §18. The "Read this first" block at the top of this page is the entry point. |

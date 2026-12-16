@@ -11,11 +11,13 @@ is lost.
 | `docs/STATUS.md` | done, now, next, session log | at the start and end of every session; whenever a milestone moves |
 | `docs/QUESTIONS.md` | open questions with recommendations; decisions log | whenever a question is raised or answered |
 | `docs/08-decisions/` | accepted decisions as ADRs | when a question is decided |
+| GitHub issues | the work queue: one issue per consumer request (`SR-NNN (Pn): …`) or planned piece | when work is asked for, started or shipped (closed with its version) |
 
 ## At the start of a session
 
-1. Read `STATUS.md` (where are we), then `QUESTIONS.md` (what is
-   undecided), then the pages the "Now" section names.
+1. Read `STATUS.md` (where are we; its "Read this first" block), then the open
+   issues (`gh issue list`), then `QUESTIONS.md` (what is undecided), then the pages
+   the issue you take names.
 2. Do not re-open a decided question; a new record supersedes an old one
    only with new evidence.
 
