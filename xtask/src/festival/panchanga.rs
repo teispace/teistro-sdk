@@ -15,6 +15,7 @@ use std::fmt::Write as _;
 
 use std::collections::BTreeMap;
 
+use teistro::catalogue::RuleBasis;
 use teistro::festival::{Observance, Observances, PUBLISHED_FORMAT, PublishedEntry, PublishedSet};
 use teistro::{CalendarDay, FestivalPack, FestivalRequest, PublishedCause};
 
@@ -2134,9 +2135,11 @@ pub(super) fn render(out: &mut String, rows: &[Row]) {
          `NEPAL_PANCHANGA` pack adds to `NEPAL` (`festival-rules.md` §10), at\n\
          Kathmandu on Nepal's clock, beside the day the pack gives over the\n\
          committee's own sky (`nepali-committee`), each parting named with its\n\
-         cause, and over the modern sky (`nepali-drik`). Each rule is fitted:\n\
-         its window and table were chosen to give these days, so the agreement\n\
-         measures the fit and not a text (C600).\n\n",
+         cause, and over the modern sky (`nepali-drik`). Each rule says what\n\
+         its day rests on (`basis`, `festival-rules.md` §10.8): a fitted rule's\n\
+         window and table were chosen to give these days, so its agreement\n\
+         measures the fit and not a text (C600); a text's rule is measured\n\
+         against the print it was not chosen to meet.\n\n",
     );
     out.push_str(
         "| VS | rule | printed | where | committee sky | modern sky |\n\
@@ -2177,6 +2180,8 @@ pub(super) fn render(out: &mut String, rows: &[Row]) {
         .with_note("the sky decides these: a tithi's end moves the day where the two skies part"),
     ]));
     out.push('\n');
+    out.push_str(&by_basis(rows));
+    out.push('\n');
     out.push_str("Where the pack over the committee's sky parts from the print, and why:\n\n");
     for (year, rule, given, why) in PARTS {
         let given = given.map_or_else(
@@ -2185,6 +2190,54 @@ pub(super) fn render(out: &mut String, rows: &[Row]) {
         );
         let _ = writeln!(out, "- VS {year} {rule} ({given}): {why}");
     }
+}
+
+/// §6's rows by what each rule's day rests on (#537): how many of each
+/// basis fall on the printed day over each sky.
+fn by_basis(rows: &[Row]) -> String {
+    let pack = FestivalPack::NepalPanchanga;
+    let bases: BTreeMap<String, RuleBasis> = pack
+        .rules()
+        .into_iter()
+        .filter_map(|rule| Some((rule.key, rule.basis?)))
+        .chain(
+            pack.following()
+                .into_iter()
+                .filter_map(|rule| Some((rule.key, rule.basis?))),
+        )
+        .collect();
+    let mut out = String::from(
+        "By what each rule's day rests on:\n\n\
+         | basis | printed rows | on the print, committee sky | on the print, modern sky |\n\
+         |---|---:|---:|---:|\n",
+    );
+    let kinds = [
+        Some(RuleBasis::Text),
+        Some(RuleBasis::Fitted),
+        Some(RuleBasis::PublishedOnly),
+        None,
+    ];
+    for kind in kinds {
+        let of: Vec<&Row> = rows
+            .iter()
+            .filter(|row| bases.get(row.rule).copied() == kind)
+            .collect();
+        if of.is_empty() && kind.is_none() {
+            continue;
+        }
+        let held = |pick: fn(&Row) -> Option<&Observance>| {
+            of.iter().filter(|row| on(pick(row), row.printed)).count()
+        };
+        let _ = writeln!(
+            out,
+            "| {} | {} | {} | {} |",
+            kind.map_or("none", RuleBasis::key),
+            of.len(),
+            held(|row| row.committee.as_ref()),
+            held(|row| row.modern.as_ref()),
+        );
+    }
+    out
 }
 
 /// The print laid over the modern sky as a published set
