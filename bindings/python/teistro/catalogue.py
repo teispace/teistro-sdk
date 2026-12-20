@@ -348,6 +348,12 @@ class Kind(Member):
     holiday_scope = 167
     """Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause."""
 
+    panchanga_term = 173
+    """A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts."""
+
+    saturn_spell = 174
+    """A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T."""
+
 
 class Graha(Catalogued):
     """The nine grahas of the Parashari tradition and the three outer planets. Members are the catalogue's ids; the full key id is `(TS_KIND_GRAHA << 16) | member`."""
@@ -4210,6 +4216,75 @@ class HolidayScope(Catalogued):
     """
 
 
+class PanchangaTerm(Catalogued):
+    """A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts. Members are the catalogue's ids; the full key id is `(TS_KIND_PANCHANGA_TERM << 16) | member`."""
+
+    TITHI = 0
+    """Tithi, the limb counting the lunar day; its members are the `tithi` kind"""
+
+    NAKSHATRA = 1
+    """Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind"""
+
+    YOGA = 2
+    """Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind"""
+
+    KARANA = 3
+    """Karana, the limb counting the half tithi; its members are the `karana` kind"""
+
+    VARA = 4
+    """Vara, the weekday limb; its members are the `vara` kind"""
+
+    PAKSHA = 5
+    """Paksha, the lunar fortnight; its members are the `paksha` kind"""
+
+    BRAHMA_MUHURTA = 6
+    """Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise"""
+
+    ABHIJIT_MUHURTA = 7
+    """Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays"""
+
+    CHOGHADIYA = 8
+    """Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind"""
+
+    PUNYA_KAALA = 9
+    """Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit"""
+
+    UNKNOWN = -1
+    """A member this build does not know: from a newer library, or
+    registered at run time.
+    """
+
+
+class SaturnSpell(Catalogued):
+    """A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T. Members are the catalogue's ids; the full key id is `(TS_KIND_SATURN_SPELL << 16) | member`."""
+
+    SADE_SATI = 0
+    """Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon"""
+
+    SADE_SATI_RISING = 1
+    """The rising phase of Sade Sati, Saturn in the 12th from the natal Moon"""
+
+    SADE_SATI_PEAK = 2
+    """The peak phase of Sade Sati, Saturn in the natal Moon's own sign"""
+
+    SADE_SATI_SETTING = 3
+    """The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon"""
+
+    DHAIYA = 4
+    """Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon"""
+
+    KANTAKA_SHANI = 5
+    """Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon"""
+
+    ASHTAMA_SHANI = 6
+    """Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon"""
+
+    UNKNOWN = -1
+    """A member this build does not know: from a newer library, or
+    registered at run time.
+    """
+
+
 class Status(Member):
     """The status of a call, with the code it has at the C boundary."""
 
@@ -6527,6 +6602,8 @@ _KEYS: dict[str, dict[int, str]] = {
         165: "gochar_verdict",
         166: "score_band",
         167: "holiday_scope",
+        173: "panchanga_term",
+        174: "saturn_spell",
     },
     "Graha": {
         0: "SUN",
@@ -7815,6 +7892,29 @@ _KEYS: dict[str, dict[int, str]] = {
         9: "OFFICES_AND_SCHOOLS",
         -1: "UNKNOWN",
     },
+    "PanchangaTerm": {
+        0: "TITHI",
+        1: "NAKSHATRA",
+        2: "YOGA",
+        3: "KARANA",
+        4: "VARA",
+        5: "PAKSHA",
+        6: "BRAHMA_MUHURTA",
+        7: "ABHIJIT_MUHURTA",
+        8: "CHOGHADIYA",
+        9: "PUNYA_KAALA",
+        -1: "UNKNOWN",
+    },
+    "SaturnSpell": {
+        0: "SADE_SATI",
+        1: "SADE_SATI_RISING",
+        2: "SADE_SATI_PEAK",
+        3: "SADE_SATI_SETTING",
+        4: "DHAIYA",
+        5: "KANTAKA_SHANI",
+        6: "ASHTAMA_SHANI",
+        -1: "UNKNOWN",
+    },
     "Status": {
         0: "OK",
         -1: "INVALID_ARG",
@@ -8605,4 +8705,6 @@ _KINDS: dict[str, str] = {
     "GocharVerdict": "gochar_verdict",
     "ScoreBand": "score_band",
     "HolidayScope": "holiday_scope",
+    "PanchangaTerm": "panchanga_term",
+    "SaturnSpell": "saturn_spell",
 }

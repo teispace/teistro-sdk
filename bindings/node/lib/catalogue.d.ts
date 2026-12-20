@@ -337,7 +337,9 @@ export type Kind =
   | 'colour'
   | 'gochar_verdict'
   | 'score_band'
-  | 'holiday_scope';
+  | 'holiday_scope'
+  | 'panchanga_term'
+  | 'saturn_spell';
 
 /** Every Kind by name; the values are the strings the union accepts. */
 export declare const Kind: {
@@ -701,6 +703,14 @@ export declare const Kind: {
    * Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause.
    */
   readonly HolidayScope: 'holiday_scope';
+  /**
+   * A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.
+   */
+  readonly PanchangaTerm: 'panchanga_term';
+  /**
+   * A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.
+   */
+  readonly SaturnSpell: 'saturn_spell';
 };
 
 /**
@@ -7051,6 +7061,123 @@ export declare const HolidayScope: {
  * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
  */
 export declare const HolidayScopeById: ReadonlyMap<number, HolidayScope>;
+
+/**
+ * A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts. Members are the catalogue's ids; the full key id is `(TS_KIND_PANCHANGA_TERM << 16) | member`.
+ */
+export type PanchangaTerm =
+  | 'panchanga_term.TITHI'
+  | 'panchanga_term.NAKSHATRA'
+  | 'panchanga_term.YOGA'
+  | 'panchanga_term.KARANA'
+  | 'panchanga_term.VARA'
+  | 'panchanga_term.PAKSHA'
+  | 'panchanga_term.BRAHMA_MUHURTA'
+  | 'panchanga_term.ABHIJIT_MUHURTA'
+  | 'panchanga_term.CHOGHADIYA'
+  | 'panchanga_term.PUNYA_KAALA'
+  | 'unknown';
+
+/** Every PanchangaTerm by name; the values are the strings the union accepts. */
+export declare const PanchangaTerm: {
+  /**
+   * Tithi, the limb counting the lunar day; its members are the `tithi` kind
+   */
+  readonly Tithi: 'panchanga_term.TITHI';
+  /**
+   * Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind
+   */
+  readonly Nakshatra: 'panchanga_term.NAKSHATRA';
+  /**
+   * Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind
+   */
+  readonly Yoga: 'panchanga_term.YOGA';
+  /**
+   * Karana, the limb counting the half tithi; its members are the `karana` kind
+   */
+  readonly Karana: 'panchanga_term.KARANA';
+  /**
+   * Vara, the weekday limb; its members are the `vara` kind
+   */
+  readonly Vara: 'panchanga_term.VARA';
+  /**
+   * Paksha, the lunar fortnight; its members are the `paksha` kind
+   */
+  readonly Paksha: 'panchanga_term.PAKSHA';
+  /**
+   * Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise
+   */
+  readonly BrahmaMuhurta: 'panchanga_term.BRAHMA_MUHURTA';
+  /**
+   * Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays
+   */
+  readonly AbhijitMuhurta: 'panchanga_term.ABHIJIT_MUHURTA';
+  /**
+   * Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind
+   */
+  readonly Choghadiya: 'panchanga_term.CHOGHADIYA';
+  /**
+   * Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit
+   */
+  readonly PunyaKaala: 'panchanga_term.PUNYA_KAALA';
+};
+
+/**
+ * Every PanchangaTerm by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export declare const PanchangaTermById: ReadonlyMap<number, PanchangaTerm>;
+
+/**
+ * A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T. Members are the catalogue's ids; the full key id is `(TS_KIND_SATURN_SPELL << 16) | member`.
+ */
+export type SaturnSpell =
+  | 'saturn_spell.SADE_SATI'
+  | 'saturn_spell.SADE_SATI_RISING'
+  | 'saturn_spell.SADE_SATI_PEAK'
+  | 'saturn_spell.SADE_SATI_SETTING'
+  | 'saturn_spell.DHAIYA'
+  | 'saturn_spell.KANTAKA_SHANI'
+  | 'saturn_spell.ASHTAMA_SHANI'
+  | 'unknown';
+
+/** Every SaturnSpell by name; the values are the strings the union accepts. */
+export declare const SaturnSpell: {
+  /**
+   * Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon
+   */
+  readonly SadeSati: 'saturn_spell.SADE_SATI';
+  /**
+   * The rising phase of Sade Sati, Saturn in the 12th from the natal Moon
+   */
+  readonly SadeSatiRising: 'saturn_spell.SADE_SATI_RISING';
+  /**
+   * The peak phase of Sade Sati, Saturn in the natal Moon's own sign
+   */
+  readonly SadeSatiPeak: 'saturn_spell.SADE_SATI_PEAK';
+  /**
+   * The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon
+   */
+  readonly SadeSatiSetting: 'saturn_spell.SADE_SATI_SETTING';
+  /**
+   * Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon
+   */
+  readonly Dhaiya: 'saturn_spell.DHAIYA';
+  /**
+   * Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon
+   */
+  readonly KantakaShani: 'saturn_spell.KANTAKA_SHANI';
+  /**
+   * Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon
+   */
+  readonly AshtamaShani: 'saturn_spell.ASHTAMA_SHANI';
+};
+
+/**
+ * Every SaturnSpell by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export declare const SaturnSpellById: ReadonlyMap<number, SaturnSpell>;
 
 /**
  * The status of a call, with the code it has at the C boundary.

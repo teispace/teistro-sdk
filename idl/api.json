@@ -806,6 +806,18 @@
           "value": 167,
           "doc": "Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause.",
           "key": "holiday_scope"
+        },
+        {
+          "name": "PanchangaTerm",
+          "value": 173,
+          "doc": "A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.",
+          "key": "panchanga_term"
+        },
+        {
+          "name": "SaturnSpell",
+          "value": 174,
+          "doc": "A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.",
+          "key": "saturn_spell"
         }
       ],
       "source": "catalogue/catalogue.json"
@@ -7718,6 +7730,126 @@
           "value": 9,
           "doc": "A holiday only for government offices and educational institutions: Nepal's Sunday rest day from Chaitra 23, 2082",
           "key": "OFFICES_AND_SCHOOLS"
+        }
+      ],
+      "source": "catalogue/catalogue.json"
+    },
+    {
+      "name": "PanchangaTerm",
+      "doc": "A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts. Members are the catalogue's ids; the full key id is `(TS_KIND_PANCHANGA_TERM << 16) | member`.",
+      "repr": "u16",
+      "kind": "panchanga_term",
+      "values": [
+        {
+          "name": "Tithi",
+          "value": 0,
+          "doc": "Tithi, the limb counting the lunar day; its members are the `tithi` kind",
+          "key": "TITHI"
+        },
+        {
+          "name": "Nakshatra",
+          "value": 1,
+          "doc": "Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind",
+          "key": "NAKSHATRA"
+        },
+        {
+          "name": "Yoga",
+          "value": 2,
+          "doc": "Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind",
+          "key": "YOGA"
+        },
+        {
+          "name": "Karana",
+          "value": 3,
+          "doc": "Karana, the limb counting the half tithi; its members are the `karana` kind",
+          "key": "KARANA"
+        },
+        {
+          "name": "Vara",
+          "value": 4,
+          "doc": "Vara, the weekday limb; its members are the `vara` kind",
+          "key": "VARA"
+        },
+        {
+          "name": "Paksha",
+          "value": 5,
+          "doc": "Paksha, the lunar fortnight; its members are the `paksha` kind",
+          "key": "PAKSHA"
+        },
+        {
+          "name": "BrahmaMuhurta",
+          "value": 6,
+          "doc": "Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise",
+          "key": "BRAHMA_MUHURTA"
+        },
+        {
+          "name": "AbhijitMuhurta",
+          "value": 7,
+          "doc": "Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays",
+          "key": "ABHIJIT_MUHURTA"
+        },
+        {
+          "name": "Choghadiya",
+          "value": 8,
+          "doc": "Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind",
+          "key": "CHOGHADIYA"
+        },
+        {
+          "name": "PunyaKaala",
+          "value": 9,
+          "doc": "Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit",
+          "key": "PUNYA_KAALA"
+        }
+      ],
+      "source": "catalogue/catalogue.json"
+    },
+    {
+      "name": "SaturnSpell",
+      "doc": "A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T. Members are the catalogue's ids; the full key id is `(TS_KIND_SATURN_SPELL << 16) | member`.",
+      "repr": "u16",
+      "kind": "saturn_spell",
+      "values": [
+        {
+          "name": "SadeSati",
+          "value": 0,
+          "doc": "Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon",
+          "key": "SADE_SATI"
+        },
+        {
+          "name": "SadeSatiRising",
+          "value": 1,
+          "doc": "The rising phase of Sade Sati, Saturn in the 12th from the natal Moon",
+          "key": "SADE_SATI_RISING"
+        },
+        {
+          "name": "SadeSatiPeak",
+          "value": 2,
+          "doc": "The peak phase of Sade Sati, Saturn in the natal Moon's own sign",
+          "key": "SADE_SATI_PEAK"
+        },
+        {
+          "name": "SadeSatiSetting",
+          "value": 3,
+          "doc": "The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon",
+          "key": "SADE_SATI_SETTING"
+        },
+        {
+          "name": "Dhaiya",
+          "value": 4,
+          "doc": "Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon",
+          "key": "DHAIYA"
+        },
+        {
+          "name": "KantakaShani",
+          "value": 5,
+          "doc": "Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon",
+          "key": "KANTAKA_SHANI"
+        },
+        {
+          "name": "AshtamaShani",
+          "value": 6,
+          "doc": "Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon",
+          "key": "ASHTAMA_SHANI"
         }
       ],
       "source": "catalogue/catalogue.json"

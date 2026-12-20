@@ -1265,9 +1265,25 @@
     "OFFICES_OPEN": {},
     "OFFICES_AND_SCHOOLS": {}
   },
-  "period_nature": {
-    "GOOD": {},
-    "NEUTRAL": {},
-    "BAD": {}
+  "panchanga_term": {
+    "TITHI": {},
+    "NAKSHATRA": {},
+    "YOGA": {},
+    "KARANA": {},
+    "VARA": {},
+    "PAKSHA": {},
+    "BRAHMA_MUHURTA": {},
+    "ABHIJIT_MUHURTA": {},
+    "CHOGHADIYA": {},
+    "PUNYA_KAALA": {}
+  },
+  "saturn_spell": {
+    "SADE_SATI": {},
+    "SADE_SATI_RISING": {},
+    "SADE_SATI_PEAK": {},
+    "SADE_SATI_SETTING": {},
+    "DHAIYA": {},
+    "KANTAKA_SHANI": {},
+    "ASHTAMA_SHANI": {}
   }
 }

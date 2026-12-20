@@ -117,8 +117,9 @@ class TheCatalogue(unittest.TestCase):
         # `HolidayScope`; 191 since a rashifal's words became catalogue
         # kinds (SR-124), `LifeArea`, `Colour`, `ScoreBand` and
         # `GocharVerdict`, the last in place of the boundary's own; 192
-        # since Delta T's `DeltaTBand`.
-        self.assertEqual(len(every_enum()), 192)
+        # since Delta T's `DeltaTBand`; 194 since the panchanga's words'
+        # `PanchangaTerm` and Saturn's spells' `SaturnSpell` (#550).
+        self.assertEqual(len(every_enum()), 194)
         self.assertEqual(
             sum(len(list(found)) for found in every_enum()),
             946 + 73 + 8 + 2 + 4 + 2 + 31 + 1 + 4 + 1 + 3 + 7 + 5 + 4 + 16 + 5 + 41 + 12 + 5 + 5 + 4 + 3 + 1 + 2 + 4 + 2 + 2 + 3 + 3 + 4 + 2 + 8 + 3 + 4 + 2 + 3 + 2 + 4 + 1 + 13 + 4 + 5 + 3 + 2 + 4 + 5 + 2 + 24 + 2 + 2 + 2 + 3 + 14 + 5 + 2 + 2 + 5 + 3 + 3 + 3 + 7 + 9 + 4 + 3 + 7 + 4 + 11 + 5 + 3 + 2 + 8 + 3 + 4 + 5 + 4 + 3 + 13 + 5 + 2 + 1 + 2 + 1 + 3
@@ -198,7 +199,10 @@ class TheCatalogue(unittest.TestCase):
             # `Calendar`'s `HIJRI_SIGHTED`, the moon-sighted months.
             + 1
             # `HolidayScope`'s `OFFICES_AND_SCHOOLS` (SR-163).
-            + 1,
+            + 1
+            # `PanchangaTerm`'s ten and `SaturnSpell`'s seven, each with its
+            # UNKNOWN and its member of `Kind` (#550).
+            + 12 + 9,
         )
 
     def test_every_member_is_an_int_with_a_key(self) -> None:

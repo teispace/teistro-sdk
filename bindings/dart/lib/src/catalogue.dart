@@ -377,7 +377,11 @@ enum Kind {
   /// A rashifal score's band: the overall score read against the three descending thresholds of `rashifal.score_bands`, 75, 50 and 30 by default. No text bands a score; the bands and their defaults are Tithipatra's design (`03-design/rashifal.md`).
   scoreBand(166, 'score_band'),
   /// Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause.
-  holidayScope(167, 'holiday_scope');
+  holidayScope(167, 'holiday_scope'),
+  /// A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.
+  panchangaTerm(173, 'panchanga_term'),
+  /// A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.
+  saturnSpell(174, 'saturn_spell');
 
   const Kind(this.id, this.key);
 
@@ -5762,6 +5766,114 @@ enum HolidayScope implements KeyOf<HolidayScope> {
 
   /// The member with a key, or `null` for one this build does not know.
   static HolidayScope? byKey(String key) {
+    final wanted = key.contains('.') ? key.split('.').last : key;
+    for (final member in values) {
+      if (member.key == wanted) return member;
+    }
+    return null;
+  }
+}
+
+/// A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts. Members are the catalogue's ids; the full key id is `(TS_KIND_PANCHANGA_TERM << 16) | member`.
+enum PanchangaTerm implements KeyOf<PanchangaTerm> {
+  /// Tithi, the limb counting the lunar day; its members are the `tithi` kind
+  tithi(0, 'TITHI'),
+  /// Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind
+  nakshatra(1, 'NAKSHATRA'),
+  /// Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind
+  yoga(2, 'YOGA'),
+  /// Karana, the limb counting the half tithi; its members are the `karana` kind
+  karana(3, 'KARANA'),
+  /// Vara, the weekday limb; its members are the `vara` kind
+  vara(4, 'VARA'),
+  /// Paksha, the lunar fortnight; its members are the `paksha` kind
+  paksha(5, 'PAKSHA'),
+  /// Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise
+  brahmaMuhurta(6, 'BRAHMA_MUHURTA'),
+  /// Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays
+  abhijitMuhurta(7, 'ABHIJIT_MUHURTA'),
+  /// Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind
+  choghadiya(8, 'CHOGHADIYA'),
+  /// Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit
+  punyaKaala(9, 'PUNYA_KAALA'),
+
+  /// A member this build does not know: from a newer library, or
+  /// registered at run time.
+  unknown(-1, 'UNKNOWN');
+
+  const PanchangaTerm(this.id, this.key);
+
+  /// The id the C boundary carries.
+  final int id;
+
+  /// The key every pack, fixture and serialised result spells it with.
+  final String key;
+
+  /// The full key, as every pack and fixture spells it.
+  @override
+  String get fullKey => 'panchanga_term.$key';
+
+  /// A member a context registered under `key`, bare (`ACME_KERALA`).
+  static Registered<PanchangaTerm> registered(String key) => Registered._('panchanga_term.$key');
+
+  /// The member with an id; one this build does not know is
+  /// [unknown], so a `switch` over the result stays exhaustive.
+  static PanchangaTerm byId(int id) =>
+      values.firstWhere((member) => member.id == id, orElse: () => PanchangaTerm.unknown);
+
+  /// The member with a key, or `null` for one this build does not know.
+  static PanchangaTerm? byKey(String key) {
+    final wanted = key.contains('.') ? key.split('.').last : key;
+    for (final member in values) {
+      if (member.key == wanted) return member;
+    }
+    return null;
+  }
+}
+
+/// A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T. Members are the catalogue's ids; the full key id is `(TS_KIND_SATURN_SPELL << 16) | member`.
+enum SaturnSpell implements KeyOf<SaturnSpell> {
+  /// Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon
+  sadeSati(0, 'SADE_SATI'),
+  /// The rising phase of Sade Sati, Saturn in the 12th from the natal Moon
+  sadeSatiRising(1, 'SADE_SATI_RISING'),
+  /// The peak phase of Sade Sati, Saturn in the natal Moon's own sign
+  sadeSatiPeak(2, 'SADE_SATI_PEAK'),
+  /// The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon
+  sadeSatiSetting(3, 'SADE_SATI_SETTING'),
+  /// Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon
+  dhaiya(4, 'DHAIYA'),
+  /// Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon
+  kantakaShani(5, 'KANTAKA_SHANI'),
+  /// Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon
+  ashtamaShani(6, 'ASHTAMA_SHANI'),
+
+  /// A member this build does not know: from a newer library, or
+  /// registered at run time.
+  unknown(-1, 'UNKNOWN');
+
+  const SaturnSpell(this.id, this.key);
+
+  /// The id the C boundary carries.
+  final int id;
+
+  /// The key every pack, fixture and serialised result spells it with.
+  final String key;
+
+  /// The full key, as every pack and fixture spells it.
+  @override
+  String get fullKey => 'saturn_spell.$key';
+
+  /// A member a context registered under `key`, bare (`ACME_KERALA`).
+  static Registered<SaturnSpell> registered(String key) => Registered._('saturn_spell.$key');
+
+  /// The member with an id; one this build does not know is
+  /// [unknown], so a `switch` over the result stays exhaustive.
+  static SaturnSpell byId(int id) =>
+      values.firstWhere((member) => member.id == id, orElse: () => SaturnSpell.unknown);
+
+  /// The member with a key, or `null` for one this build does not know.
+  static SaturnSpell? byKey(String key) {
     final wanted = key.contains('.') ? key.split('.').last : key;
     for (final member in values) {
       if (member.key == wanted) return member;
