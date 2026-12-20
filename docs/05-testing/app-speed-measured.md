@@ -14,6 +14,8 @@ cargo xtask app-speed
 
 Every gated median is inside 2× its budget, and every thread count answers alike and keeps its floor.
 
+**Low-end Android:** not recorded yet. On a Cortex-A53 or A55 phone that `adb` reaches, `cargo xtask app-speed-device android-arm64` records it; the harness reads the device's cores and names the record `low-end` when every one is a Cortex-A53, A55 or A35.
+
 ## `android-arm64-android-emulator-sdk-gphone64-arm64`
 
 Android emulator, `sdk_gphone64_arm64` (Android 15, API 35, aarch64), commit `cfa50116`, Teimeris 0.1.0, its data built in. Memo: cold: a fresh context every run.
