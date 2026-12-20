@@ -12018,6 +12018,57 @@ fn the_limbs_angles_cross_as_the_facade_answers_them() {
     assert_eq!(status, Status::InvalidArg);
 }
 
+/// The Sun's crossings crossed: the façade's answer, and an altitude out
+/// of the sky refused by name (#547).
+#[test]
+fn the_suns_crossings_cross_as_the_facade_answers_them() {
+    let asked = r#"{"first": {"year": 2026, "month": 12, "day": 13}, "last": {"year": 2026, "month": 12, "day": 14}, "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "altitudeM": 1400, "zone": {"kind": "IANA", "zone": "Asia/Kathmandu"}, "altitudesDeg": [-18, -6, 6]}"#;
+    let ctx =
+        Ctx::with_ephemeris(0, TsEphemeris::Builtin, Some("nepali-drik"), None, None).unwrap();
+    let request = CString::new(asked).unwrap();
+    let mut json = TsString::empty();
+    // SAFETY: a live context, a NUL-terminated request and a valid slot.
+    let status = unsafe {
+        teistro_ffi::panchanga::ts_almanac_sun_crossings(
+            ctx.handle,
+            request.as_ptr(),
+            &raw mut json,
+        )
+    };
+    assert_eq!(status, Status::Ok);
+    let crossed: serde_json::Value = serde_json::from_str(&owned(json)).unwrap();
+    let kernel = teistro::Context::builder()
+        .profile("nepali-drik")
+        .ephemeris([teistro::Ephemeris::Builtin])
+        .build()
+        .unwrap()
+        .almanac()
+        .sun_crossings(&teistro::SunCrossingsRequest::from_json(asked).unwrap())
+        .unwrap();
+    assert_eq!(
+        crossed,
+        serde_json::from_str::<serde_json::Value>(&teistro_core::envelope::canonical_json(&kernel))
+            .unwrap()
+    );
+    assert_eq!(crossed["value"].as_array().map(Vec::len), Some(2));
+    let high = CString::new(
+        r#"{"first": {"year": 2026, "month": 12, "day": 14}, "latitudeDeg": 0, "longitudeDeg": 0, "utcOffsetSeconds": 0, "altitudesDeg": [91]}"#,
+    )
+    .unwrap();
+    let mut refused = TsString::empty();
+    // SAFETY: as above.
+    let status = unsafe {
+        teistro_ffi::panchanga::ts_almanac_sun_crossings(
+            ctx.handle,
+            high.as_ptr(),
+            &raw mut refused,
+        )
+    };
+    // SAFETY: the empty descriptor a refusal leaves.
+    unsafe { ts_string_free(&raw mut refused) };
+    assert_eq!(status, Status::InvalidArg);
+}
+
 /// Positions in any frame crossed as JSON: the façade's answer, the frame
 /// asked in the columns, and a record it cannot read refused by name
 /// (`03-design/frame-knobs.md` §4).

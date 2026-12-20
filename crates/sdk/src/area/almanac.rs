@@ -87,6 +87,7 @@ mod changes;
 mod day_plan;
 mod digest;
 mod disagreement;
+mod sun_crossings;
 // The finders (A2-1): an election search, an observance under each
 // tradition, and a day for many people.
 #[cfg(feature = "muhurta")]
@@ -157,6 +158,9 @@ pub use sankalpa_words::{
 #[cfg(feature = "schema")]
 pub(crate) use sentences::SentencesAsked;
 pub use sentences::{DaySentence, DaySentences, SentencesRequest};
+#[cfg(feature = "schema")]
+pub(crate) use sun_crossings::SunCrossingsAsked;
+pub use sun_crossings::SunCrossingsRequest;
 
 impl<'a> AlmanacArea<'a> {
     pub(crate) fn of_context(context: &'a Context) -> AlmanacArea<'a> {
