@@ -304,7 +304,9 @@ pub struct TsPanchangaRequest {
     /// vinchudo, in the `markers` span section; `TS_PANCHANGA_GOWRI` (256)
     /// each day's Gowri panchangam, in the `gowri` section;
     /// `TS_PANCHANGA_UNCERTAINTY` (512) each day's times' ± band from
-    /// Delta T, in the `uncertainty` section.
+    /// Delta T, in the `uncertainty` section; `TS_PANCHANGA_VELAS` (1024)
+    /// each day's vara vela, kaala vela and kaala ratri, in the `velas`
+    /// section.
     /// Zero for the days alone, which is what every
     /// caller compiled against an earlier header passes, since this was a
     /// reserved field it wrote zero to.
@@ -588,6 +590,22 @@ fn month_margin(margin: Option<MonthMargin>) -> [FixedValue; 7] {
 /// ```
 pub const TS_PANCHANGA_UNCERTAINTY: u32 = 512;
 
+/// `TS_PANCHANGA_VELAS`, the bit a caller sets in a panchanga request's
+/// `sections` for each day's vara vela, kaala vela and kaala ratri, in
+/// the `velas` section (#533, crux C2448). A request that does not set it
+/// pays nothing.
+///
+/// `api: constant`
+///
+/// ```
+/// use teistro_ffi::panchanga::{TS_PANCHANGA_GOWRI, TS_PANCHANGA_VELAS};
+///
+/// // One bit of a request's `sections`, OR-ed with the others asked for.
+/// assert_eq!(TS_PANCHANGA_VELAS, 1 << 10);
+/// assert_eq!((TS_PANCHANGA_VELAS | TS_PANCHANGA_GOWRI) & TS_PANCHANGA_VELAS, TS_PANCHANGA_VELAS);
+/// ```
+pub const TS_PANCHANGA_VELAS: u32 = 1024;
+
 /// A day's own values, in the order `days` declares them.
 #[must_use]
 fn day_row(day: &Panchanga, stated: Option<&ClockReading>) -> Vec<FixedValue> {
@@ -660,6 +678,7 @@ fn count_row(day: &Panchanga) -> Vec<FixedValue> {
         day.gowri.len(),
         usize::from(day.uncertainty.is_some()),
         usize::from(maha_punya_kala(day).is_some()),
+        day.velas.len(),
     ]
     .into_iter()
     .map(|count| u64::try_from(count).unwrap_or(u64::MAX).into())
@@ -931,6 +950,7 @@ struct RaggedRows {
     gowri: Vec<Vec<FixedValue>>,
     uncertainty: Vec<Vec<FixedValue>>,
     maha_punya_kala: Vec<Vec<FixedValue>>,
+    velas: Vec<Vec<FixedValue>>,
 }
 
 impl RaggedRows {
@@ -979,6 +999,16 @@ impl RaggedRows {
                 .flat_map(|day| day.gowri.iter())
                 .map(|part| {
                     let mut row = vec![u64::from(part.gowri.id()).into()];
+                    row.extend(interval(part.at));
+                    row.push(flag(part.is_daytime));
+                    row
+                })
+                .collect(),
+            velas: days
+                .iter()
+                .flat_map(|day| day.velas.iter())
+                .map(|part| {
+                    let mut row = vec![u64::from(part.vela.id()).into()];
                     row.extend(interval(part.at));
                     row.push(flag(part.is_daytime));
                     row
@@ -1155,6 +1185,7 @@ pub fn encode(
         writer.rows("gowri", &ragged.gowri)?;
         writer.rows("uncertainty", &ragged.uncertainty)?;
         writer.rows("maha_punya_kala", &ragged.maha_punya_kala)?;
+        writer.rows("velas", &ragged.velas)?;
         writer.finish()
     };
     write().map_err(|error| {
@@ -1192,7 +1223,7 @@ fn with_sky(
 /// day's sky, which also reads its step.
 fn with_sections(mut beside: teistro::AlmanacRequest, sections: u32) -> teistro::AlmanacRequest {
     type Ask = fn(teistro::AlmanacRequest) -> teistro::AlmanacRequest;
-    let asks: [(u32, Ask); 9] = [
+    let asks: [(u32, Ask); 10] = [
         (TS_PANCHANGA_YEARS, teistro::AlmanacRequest::with_years),
         (
             TS_PANCHANGA_ECLIPSES,
@@ -1209,6 +1240,7 @@ fn with_sections(mut beside: teistro::AlmanacRequest, sections: u32) -> teistro:
         ),
         (TS_PANCHANGA_MARKERS, teistro::AlmanacRequest::with_markers),
         (TS_PANCHANGA_GOWRI, teistro::AlmanacRequest::with_gowri),
+        (TS_PANCHANGA_VELAS, teistro::AlmanacRequest::with_velas),
         (
             TS_PANCHANGA_UNCERTAINTY,
             teistro::AlmanacRequest::with_uncertainty,

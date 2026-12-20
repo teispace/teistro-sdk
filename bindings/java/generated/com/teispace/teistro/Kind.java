@@ -460,14 +460,9 @@ public enum Kind implements Member {
     HOLIDAY_SCOPE(167, "holiday_scope"),
 
     /**
-     * A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.
+     * The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.
      */
-    PANCHANGA_TERM(173, "panchanga_term"),
-
-    /**
-     * A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.
-     */
-    SATURN_SPELL(174, "saturn_spell");
+    VELA(175, "vela");
 
     private static final Kind[] MEMBERS = values();
 

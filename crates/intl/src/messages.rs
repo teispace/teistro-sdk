@@ -5656,6 +5656,10 @@ pub mod sdk {
         pub mod vastu_yoni {
         }
 
+        /// The `vela` group.
+        pub mod vela {
+        }
+
         /// The `vyaya_kind` group.
         pub mod vyaya_kind {
         }

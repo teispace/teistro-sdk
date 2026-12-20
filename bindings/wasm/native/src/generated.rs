@@ -3992,7 +3992,9 @@ pub struct PanchangaRequest {
     /// vinchudo, in the `markers` span section; `TS_PANCHANGA_GOWRI` (256)
     /// each day's Gowri panchangam, in the `gowri` section;
     /// `TS_PANCHANGA_UNCERTAINTY` (512) each day's times' ± band from
-    /// Delta T, in the `uncertainty` section.
+    /// Delta T, in the `uncertainty` section; `TS_PANCHANGA_VELAS` (1024)
+    /// each day's vara vela, kaala vela and kaala ratri, in the `velas`
+    /// section.
     /// Zero for the days alone, which is what every
     /// caller compiled against an earlier header passes, since this was a
     /// reserved field it wrote zero to.

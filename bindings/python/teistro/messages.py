@@ -2657,6 +2657,14 @@ class VastuYoniKey(enum.StrEnum):
     KAKA = "vastu_yoni.KAKA"
 
 
+class VelaKey(enum.StrEnum):
+    """A `vela` as a message names it: the full catalogue key."""
+
+    VARA_VELA = "vela.VARA_VELA"
+    KAALA_VELA = "vela.KAALA_VELA"
+    KAALA_RATRI = "vela.KAALA_RATRI"
+
+
 class VyayaKindKey(enum.StrEnum):
     """A `vyaya_kind` as a message names it: the full catalogue key."""
 
@@ -10225,6 +10233,11 @@ class MessagesSdkEntity:
         return MessagesSdkEntityVastuYoni(self._r)
 
     @property
+    def vela(self) -> MessagesSdkEntityVela:
+        """The messages under `vela`."""
+        return MessagesSdkEntityVela(self._r)
+
+    @property
     def vyaya_kind(self) -> MessagesSdkEntityVyayaKind:
         """The messages under `vyaya_kind`."""
         return MessagesSdkEntityVyayaKind(self._r)
@@ -10540,6 +10553,29 @@ class MessagesSdkEntityVyayaKind:
     def yaksha(self) -> EntityForms:
         """The forms of `vyaya_kind.YAKSHA` in the current locale."""
         return self._r.entity("vyaya_kind.YAKSHA")
+
+
+class MessagesSdkEntityVela:
+    """The messages under `MessagesSdkEntityVela`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    @property
+    def kaala_ratri(self) -> EntityForms:
+        """The forms of `vela.KAALA_RATRI` in the current locale."""
+        return self._r.entity("vela.KAALA_RATRI")
+
+    @property
+    def kaala_vela(self) -> EntityForms:
+        """The forms of `vela.KAALA_VELA` in the current locale."""
+        return self._r.entity("vela.KAALA_VELA")
+
+    @property
+    def vara_vela(self) -> EntityForms:
+        """The forms of `vela.VARA_VELA` in the current locale."""
+        return self._r.entity("vela.VARA_VELA")
 
 
 class MessagesSdkEntityVastuYoni:

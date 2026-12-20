@@ -301,3 +301,109 @@ fn gowri_divides_the_day_and_night_and_visham_is_rahu_kaala() {
     .unwrap();
     assert!(json.beside.gowri());
 }
+
+/// #533 (crux C2448): a week of vara vela, kaala vela and kaala ratri at
+/// New Delhi against Drik Panchang's choghadiya page for 20–26 December
+/// 2026: each stretch in the eighth the page marks, and each start within
+/// three minutes of the page's clock time (its sunrise convention is not
+/// ours to the minute). A day not asked carries none.
+#[test]
+fn velas_fall_where_the_almanac_marks_them_over_a_week() {
+    use teistro::catalogue::Vela;
+    let sdk = context("{}");
+    let delhi = Place::new(
+        Latitude::literal(28.6139),
+        Longitude::literal(77.209),
+        Altitude::literal(216.0),
+    );
+    let offset = UtcOffset::literal(5, 30, 0);
+    let ask = |request: &AlmanacRequest| {
+        sdk.almanac()
+            .asked(&date(12, 20), &date(12, 26), &delhi, offset, request)
+            .unwrap()
+            .days
+            .value
+    };
+    let (plain, asked) = (
+        ask(&AlmanacRequest::new()),
+        ask(&AlmanacRequest::new().with_velas()),
+    );
+    assert!(plain.iter().all(|day| day.velas.is_empty()));
+    assert!(
+        serde_json::to_value(&plain[0])
+            .unwrap()
+            .get("velas")
+            .is_none()
+    );
+    // Per day from Sunday: (vela, daytime, eighth from 1, the page's start
+    // as minutes past local midnight, past 1440 after midnight).
+    let (vv, kv, kr) = (Vela::VaraVela, Vela::KaalaVela, Vela::KaalaRatri);
+    let drik: [&[(Vela, bool, u8, u32)]; 7] = [
+        &[
+            (vv, true, 4, 661),
+            (kv, true, 5, 739),
+            (kr, false, 6, 1440 + 122),
+        ],
+        &[(kv, true, 2, 507), (vv, true, 7, 894), (kr, false, 4, 1357)],
+        &[(vv, true, 2, 507), (kv, true, 6, 817), (kr, false, 2, 1152)],
+        &[
+            (kv, true, 3, 585),
+            (vv, true, 5, 740),
+            (kr, false, 7, 1440 + 226),
+        ],
+        &[
+            (kv, true, 7, 896),
+            (vv, true, 8, 973),
+            (kr, false, 5, 1440 + 21),
+        ],
+        &[(vv, true, 3, 586), (kv, true, 4, 664), (kr, false, 3, 1256)],
+        &[
+            (kv, true, 1, 432),
+            (vv, true, 6, 819),
+            (kv, true, 8, 974),
+            (kr, false, 1, 1051),
+            (kr, false, 8, 1440 + 330),
+        ],
+    ];
+    let minutes = |jd: f64| {
+        // Minutes past the local midnight before the day's sunrise.
+        let local = jd + 0.5 + 5.5 / 24.0;
+        (local - local.floor()) * 1440.0
+    };
+    for (day, expected) in asked.iter().zip(drik) {
+        let sunrise = day.day.sunrise.get();
+        let (daylight, night) = (
+            day.day.sunset.get() - sunrise,
+            day.day.next_sunrise.get() - day.day.sunset.get(),
+        );
+        assert_eq!(day.velas.len(), expected.len(), "{:?}", day.day.date);
+        for (part, &(vela, daytime, eighth, start)) in day.velas.iter().zip(expected) {
+            assert_eq!(
+                (part.vela, part.is_daytime),
+                (vela, daytime),
+                "{:?}",
+                day.day.date
+            );
+            let (origin, arc) = if daytime {
+                (sunrise, daylight)
+            } else {
+                (day.day.sunset.get(), night)
+            };
+            let at = ((part.at.from.get() - origin) / (arc / 8.0)).round() + 1.0;
+            assert!(
+                (at - f64::from(eighth)).abs() < 1e-9,
+                "{:?} {vela:?}",
+                day.day.date
+            );
+            let mut ours = minutes(part.at.from.get());
+            if ours < minutes(sunrise) - 1.0 {
+                ours += 1440.0;
+            }
+            assert!(
+                (ours - f64::from(start)).abs() <= 3.0,
+                "{:?} {vela:?}: {ours:.1} against the page's {start}",
+                day.day.date
+            );
+        }
+    }
+}

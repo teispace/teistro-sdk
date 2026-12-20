@@ -251,6 +251,14 @@ extern "C" {
 #define TS_PANCHANGA_UNCERTAINTY ((uint32_t)512)
 
 /**
+ * `TS_PANCHANGA_VELAS`, the bit a caller sets in a panchanga request's
+ * `sections` for each day's vara vela, kaala vela and kaala ratri, in
+ * the `velas` section (#533, crux C2448). A request that does not set it
+ * pays nothing.
+ */
+#define TS_PANCHANGA_VELAS ((uint32_t)1024)
+
+/**
  * A kind: a family of entities sharing one key type. The number is the high half of every packed key id.
  */
 typedef enum ts_kind {
@@ -615,13 +623,9 @@ typedef enum ts_kind {
      */
     TS_KIND_HOLIDAY_SCOPE = 167,
     /**
-     * A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.
+     * The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.
      */
-    TS_KIND_PANCHANGA_TERM = 173,
-    /**
-     * A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.
-     */
-    TS_KIND_SATURN_SPELL = 174,
+    TS_KIND_VELA = 175,
 } ts_kind;
 
 /**
@@ -5413,88 +5417,24 @@ typedef enum ts_holiday_scope {
 } ts_holiday_scope;
 
 /**
- * A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts. Members are the catalogue's ids; the full key id is `(TS_KIND_PANCHANGA_TERM << 16) | member`.
+ * The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun. Members are the catalogue's ids; the full key id is `(TS_KIND_VELA << 16) | member`.
  */
-typedef enum ts_panchanga_term {
+typedef enum ts_vela {
     /**
-     * Tithi, the limb counting the lunar day; its members are the `tithi` kind
+     * Vara vela (barbela): an eighth of the daylight fixed by the vara, the fourth on Sunday, the seventh on Monday, the second on Tuesday, the fifth on Wednesday, the eighth on Thursday, the third on Friday and the sixth on Saturday
      */
-    TS_PANCHANGA_TERM_TITHI = 0,
+    TS_VELA_VARA_VELA = 0,
     /**
-     * Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind
+     * Kaala vela (kaalbela): the daylight's eighth ruled by Saturn, the Kaal choghadiya, both of them on a Saturday, whose first and last eighths are Saturn's
      */
-    TS_PANCHANGA_TERM_NAKSHATRA = 1,
+    TS_VELA_KAALA_VELA = 1,
     /**
-     * Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind
+     * Kaala ratri (kaalratri): the night's eighth ruled by Mercury, the Laabh choghadiya of the night, both of them on a Saturday night, whose first and last eighths are Mercury's
      */
-    TS_PANCHANGA_TERM_YOGA = 2,
-    /**
-     * Karana, the limb counting the half tithi; its members are the `karana` kind
-     */
-    TS_PANCHANGA_TERM_KARANA = 3,
-    /**
-     * Vara, the weekday limb; its members are the `vara` kind
-     */
-    TS_PANCHANGA_TERM_VARA = 4,
-    /**
-     * Paksha, the lunar fortnight; its members are the `paksha` kind
-     */
-    TS_PANCHANGA_TERM_PAKSHA = 5,
-    /**
-     * Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise
-     */
-    TS_PANCHANGA_TERM_BRAHMA_MUHURTA = 6,
-    /**
-     * Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays
-     */
-    TS_PANCHANGA_TERM_ABHIJIT_MUHURTA = 7,
-    /**
-     * Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind
-     */
-    TS_PANCHANGA_TERM_CHOGHADIYA = 8,
-    /**
-     * Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit
-     */
-    TS_PANCHANGA_TERM_PUNYA_KAALA = 9,
+    TS_VELA_KAALA_RATRI = 2,
     /** A member this build does not know: from a newer library or a runtime registration. */
-    TS_PANCHANGA_TERM_UNKNOWN = -1,
-} ts_panchanga_term;
-
-/**
- * A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T. Members are the catalogue's ids; the full key id is `(TS_KIND_SATURN_SPELL << 16) | member`.
- */
-typedef enum ts_saturn_spell {
-    /**
-     * Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon
-     */
-    TS_SATURN_SPELL_SADE_SATI = 0,
-    /**
-     * The rising phase of Sade Sati, Saturn in the 12th from the natal Moon
-     */
-    TS_SATURN_SPELL_SADE_SATI_RISING = 1,
-    /**
-     * The peak phase of Sade Sati, Saturn in the natal Moon's own sign
-     */
-    TS_SATURN_SPELL_SADE_SATI_PEAK = 2,
-    /**
-     * The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon
-     */
-    TS_SATURN_SPELL_SADE_SATI_SETTING = 3,
-    /**
-     * Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon
-     */
-    TS_SATURN_SPELL_DHAIYA = 4,
-    /**
-     * Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon
-     */
-    TS_SATURN_SPELL_KANTAKA_SHANI = 5,
-    /**
-     * Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon
-     */
-    TS_SATURN_SPELL_ASHTAMA_SHANI = 6,
-    /** A member this build does not know: from a newer library or a runtime registration. */
-    TS_SATURN_SPELL_UNKNOWN = -1,
-} ts_saturn_spell;
+    TS_VELA_UNKNOWN = -1,
+} ts_vela;
 
 /**
  * The status of a call, with the code it has at the C boundary.
@@ -10503,7 +10443,9 @@ struct ts_panchanga_request {
      * vinchudo, in the `markers` span section; `TS_PANCHANGA_GOWRI` (256)
      * each day's Gowri panchangam, in the `gowri` section;
      * `TS_PANCHANGA_UNCERTAINTY` (512) each day's times' ± band from
-     * Delta T, in the `uncertainty` section.
+     * Delta T, in the `uncertainty` section; `TS_PANCHANGA_VELAS` (1024)
+     * each day's vara vela, kaala vela and kaala ratri, in the `velas`
+     * section.
      * Zero for the days alone, which is what every
      * caller compiled against an earlier header passes, since this was a
      * reserved field it wrote zero to.

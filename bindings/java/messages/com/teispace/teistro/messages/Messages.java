@@ -3770,6 +3770,31 @@ public final class Messages {
         }
     }
 
+    /** A `vela` as a message names it: the full catalogue key. */
+    public enum VelaKey {
+        /** `vela.VARA_VELA`. */
+        VARA_VELA("vela.VARA_VELA"),
+        /** `vela.KAALA_VELA`. */
+        KAALA_VELA("vela.KAALA_VELA"),
+        /** `vela.KAALA_RATRI`. */
+        KAALA_RATRI("vela.KAALA_RATRI");
+
+        private final String value;
+
+        VelaKey(String value) {
+            this.value = value;
+        }
+
+        /**
+         * The value as the engine writes it.
+         *
+         * @return the value
+         */
+        public String value() {
+            return value;
+        }
+    }
+
     /** A `vyaya_kind` as a message names it: the full catalogue key. */
     public enum VyayaKindKey {
         /** `vyaya_kind.PISHACHA`. */
@@ -27702,6 +27727,52 @@ public final class Messages {
                  */
                 public EntityForms vrisha() {
                     return r.entity("vastu_yoni.VRISHA");
+                }
+            }
+
+
+            /**
+             * The messages under `vela`.
+             *
+             * @return the group
+             */
+            public SdkEntityVela vela() {
+                return new SdkEntityVela(r);
+            }
+
+            /** The messages under `SdkEntityVela`, each rendered by its own key. */
+            public static final class SdkEntityVela {
+                private final Renderer r;
+
+                SdkEntityVela(Renderer r) {
+                    this.r = r;
+                }
+
+                /**
+                 * The forms of `vela.KAALA_RATRI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms kaalaRatri() {
+                    return r.entity("vela.KAALA_RATRI");
+                }
+
+                /**
+                 * The forms of `vela.KAALA_VELA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms kaalaVela() {
+                    return r.entity("vela.KAALA_VELA");
+                }
+
+                /**
+                 * The forms of `vela.VARA_VELA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms varaVela() {
+                    return r.entity("vela.VARA_VELA");
                 }
             }
 

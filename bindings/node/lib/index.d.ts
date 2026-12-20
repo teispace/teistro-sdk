@@ -19,6 +19,7 @@ import type {
   BhadraVasa,
   DayMarker,
   Gowri,
+  Vela,
   DeltaTBand,
   ShivaVasa,
   AvasthaDeeptadi,
@@ -5906,6 +5907,14 @@ export interface GowriPeriod extends Interval {
   readonly daytime: boolean;
 }
 
+/** One of a day's vara vela, kaala vela and kaala ratri (#533). */
+export interface VelaPeriod extends Interval {
+  /** Which stretch. */
+  readonly vela: Vela | 'unknown';
+  /** Whether it is an eighth of the daylight. */
+  readonly daytime: boolean;
+}
+
 export interface ChoghadiyaPeriod extends Interval {
   /** Which choghadiya. */
   readonly choghadiya: Choghadiya | 'unknown';
@@ -6227,6 +6236,11 @@ export declare class AlmanacDay {
    */
   readonly gowri: readonly GowriPeriod[];
   /**
+   * The vara vela, kaala vela and kaala ratri, when the request asked with `velas: true` (#533, crux C2448), in
+   * the order they run: each an eighth of the daylight or of the night. Empty when not asked for.
+   */
+  readonly velas: readonly VelaPeriod[];
+  /**
    * The day's times' ± band from Delta T, when the request asked with `uncertainty: true` (SR-104): a limb's end
    * takes on Delta T's whole uncertainty, a sunrise a 365th of it. `null` when not asked for.
    */
@@ -6271,6 +6285,8 @@ export interface AlmanacRequest {
   readonly markers?: boolean;
   /** Whether to give each day its Gowri panchangam, as `AlmanacDay.gowri`; `false` by default, which costs nothing. */
   readonly gowri?: boolean;
+  /** Whether to give each day its vara vela, kaala vela and kaala ratri, as `AlmanacDay.velas`; `false` by default, which costs nothing. */
+  readonly velas?: boolean;
   /** Whether to give each day its times' ± band from Delta T, as `AlmanacDay.uncertainty`; `false` by default, which costs nothing. */
   readonly uncertainty?: boolean;
   /** Whether to answer each day's sky, as `Almanac.sky`; `false` by default, which costs nothing. */
@@ -8503,7 +8519,7 @@ export declare class AlmanacArea {
    * its day can change.
    */
   festivals(
-    request: Omit<AlmanacRequest, 'festivals' | 'muhurta' | 'nepalSambat' | 'lagnas' | 'homaAhuti' | 'markers' | 'gowri' | 'uncertainty' | 'sky' | 'skyStepMinutes' | 'days'> & {
+    request: Omit<AlmanacRequest, 'festivals' | 'muhurta' | 'nepalSambat' | 'lagnas' | 'homaAhuti' | 'markers' | 'gowri' | 'velas' | 'uncertainty' | 'sky' | 'skyStepMinutes' | 'days'> & {
       readonly festivals: FestivalRequest;
     },
   ): FestivalAnswer;

@@ -497,6 +497,19 @@ public final class AlmanacDay {
     }
 
     /**
+     * The vara vela, kaala vela and kaala ratri, when the request asked for them (#533, crux C2448), in the order
+     * they run: each an eighth of the daylight or of the night, in which nothing auspicious is begun. Empty when
+     * not asked for.
+     *
+     * @return the stretches
+     */
+    public List<VelaPeriod> velas() {
+        Panchanga.Velas c = batch.decoded().velas();
+        return rows("velas", i -> new VelaPeriod(Vela.of(c.vela(i)), new Interval(c.from(i), c.to(i)),
+                c.daytime(i) != 0));
+    }
+
+    /**
      * The day's times' ± band from Delta T, when the request asked for it (SR-104,
      * {@code 03-design/time-and-timezone.md} §3.5): a limb's end takes on Delta T's whole uncertainty, a sunrise a
      * 365th of it and a moonrise a 26th. Empty when not asked for.

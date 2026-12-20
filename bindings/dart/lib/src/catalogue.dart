@@ -169,6 +169,12 @@ const int panchangaGowri = 256;
 /// that does not set it pays nothing.
 const int panchangaUncertainty = 512;
 
+/// `TS_PANCHANGA_VELAS`, the bit a caller sets in a panchanga request's
+/// `sections` for each day's vara vela, kaala vela and kaala ratri, in
+/// the `velas` section (#533, crux C2448). A request that does not set it
+/// pays nothing.
+const int panchangaVelas = 1024;
+
 /// A key of one kind: a member this build catalogues, or one a context
 /// registered at run time.
 abstract interface class KeyOf<K> {
@@ -378,10 +384,8 @@ enum Kind {
   scoreBand(166, 'score_band'),
   /// Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause.
   holidayScope(167, 'holiday_scope'),
-  /// A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.
-  panchangaTerm(173, 'panchanga_term'),
-  /// A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.
-  saturnSpell(174, 'saturn_spell');
+  /// The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.
+  vela(175, 'vela');
 
   const Kind(this.id, this.key);
 
@@ -5774,34 +5778,20 @@ enum HolidayScope implements KeyOf<HolidayScope> {
   }
 }
 
-/// A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts. Members are the catalogue's ids; the full key id is `(TS_KIND_PANCHANGA_TERM << 16) | member`.
-enum PanchangaTerm implements KeyOf<PanchangaTerm> {
-  /// Tithi, the limb counting the lunar day; its members are the `tithi` kind
-  tithi(0, 'TITHI'),
-  /// Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind
-  nakshatra(1, 'NAKSHATRA'),
-  /// Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind
-  yoga(2, 'YOGA'),
-  /// Karana, the limb counting the half tithi; its members are the `karana` kind
-  karana(3, 'KARANA'),
-  /// Vara, the weekday limb; its members are the `vara` kind
-  vara(4, 'VARA'),
-  /// Paksha, the lunar fortnight; its members are the `paksha` kind
-  paksha(5, 'PAKSHA'),
-  /// Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise
-  brahmaMuhurta(6, 'BRAHMA_MUHURTA'),
-  /// Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays
-  abhijitMuhurta(7, 'ABHIJIT_MUHURTA'),
-  /// Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind
-  choghadiya(8, 'CHOGHADIYA'),
-  /// Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit
-  punyaKaala(9, 'PUNYA_KAALA'),
+/// The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun. Members are the catalogue's ids; the full key id is `(TS_KIND_VELA << 16) | member`.
+enum Vela implements KeyOf<Vela> {
+  /// Vara vela (barbela): an eighth of the daylight fixed by the vara, the fourth on Sunday, the seventh on Monday, the second on Tuesday, the fifth on Wednesday, the eighth on Thursday, the third on Friday and the sixth on Saturday
+  varaVela(0, 'VARA_VELA'),
+  /// Kaala vela (kaalbela): the daylight's eighth ruled by Saturn, the Kaal choghadiya, both of them on a Saturday, whose first and last eighths are Saturn's
+  kaalaVela(1, 'KAALA_VELA'),
+  /// Kaala ratri (kaalratri): the night's eighth ruled by Mercury, the Laabh choghadiya of the night, both of them on a Saturday night, whose first and last eighths are Mercury's
+  kaalaRatri(2, 'KAALA_RATRI'),
 
   /// A member this build does not know: from a newer library, or
   /// registered at run time.
   unknown(-1, 'UNKNOWN');
 
-  const PanchangaTerm(this.id, this.key);
+  const Vela(this.id, this.key);
 
   /// The id the C boundary carries.
   final int id;
@@ -5811,69 +5801,18 @@ enum PanchangaTerm implements KeyOf<PanchangaTerm> {
 
   /// The full key, as every pack and fixture spells it.
   @override
-  String get fullKey => 'panchanga_term.$key';
+  String get fullKey => 'vela.$key';
 
   /// A member a context registered under `key`, bare (`ACME_KERALA`).
-  static Registered<PanchangaTerm> registered(String key) => Registered._('panchanga_term.$key');
+  static Registered<Vela> registered(String key) => Registered._('vela.$key');
 
   /// The member with an id; one this build does not know is
   /// [unknown], so a `switch` over the result stays exhaustive.
-  static PanchangaTerm byId(int id) =>
-      values.firstWhere((member) => member.id == id, orElse: () => PanchangaTerm.unknown);
+  static Vela byId(int id) =>
+      values.firstWhere((member) => member.id == id, orElse: () => Vela.unknown);
 
   /// The member with a key, or `null` for one this build does not know.
-  static PanchangaTerm? byKey(String key) {
-    final wanted = key.contains('.') ? key.split('.').last : key;
-    for (final member in values) {
-      if (member.key == wanted) return member;
-    }
-    return null;
-  }
-}
-
-/// A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T. Members are the catalogue's ids; the full key id is `(TS_KIND_SATURN_SPELL << 16) | member`.
-enum SaturnSpell implements KeyOf<SaturnSpell> {
-  /// Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon
-  sadeSati(0, 'SADE_SATI'),
-  /// The rising phase of Sade Sati, Saturn in the 12th from the natal Moon
-  sadeSatiRising(1, 'SADE_SATI_RISING'),
-  /// The peak phase of Sade Sati, Saturn in the natal Moon's own sign
-  sadeSatiPeak(2, 'SADE_SATI_PEAK'),
-  /// The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon
-  sadeSatiSetting(3, 'SADE_SATI_SETTING'),
-  /// Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon
-  dhaiya(4, 'DHAIYA'),
-  /// Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon
-  kantakaShani(5, 'KANTAKA_SHANI'),
-  /// Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon
-  ashtamaShani(6, 'ASHTAMA_SHANI'),
-
-  /// A member this build does not know: from a newer library, or
-  /// registered at run time.
-  unknown(-1, 'UNKNOWN');
-
-  const SaturnSpell(this.id, this.key);
-
-  /// The id the C boundary carries.
-  final int id;
-
-  /// The key every pack, fixture and serialised result spells it with.
-  final String key;
-
-  /// The full key, as every pack and fixture spells it.
-  @override
-  String get fullKey => 'saturn_spell.$key';
-
-  /// A member a context registered under `key`, bare (`ACME_KERALA`).
-  static Registered<SaturnSpell> registered(String key) => Registered._('saturn_spell.$key');
-
-  /// The member with an id; one this build does not know is
-  /// [unknown], so a `switch` over the result stays exhaustive.
-  static SaturnSpell byId(int id) =>
-      values.firstWhere((member) => member.id == id, orElse: () => SaturnSpell.unknown);
-
-  /// The member with a key, or `null` for one this build does not know.
-  static SaturnSpell? byKey(String key) {
+  static Vela? byKey(String key) {
     final wanted = key.contains('.') ? key.split('.').last : key;
     for (final member in values) {
       if (member.key == wanted) return member;

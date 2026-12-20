@@ -1265,6 +1265,11 @@ impl<'a> AlmanacArea<'a> {
                 day.divide_gowri()?;
             }
         }
+        if request.velas {
+            for day in days.iter_mut() {
+                day.divide_velas()?;
+            }
+        }
         if request.uncertainty {
             self.with_almanac(calendar, offset, |almanac| almanac.uncertainty(days))?;
         }
@@ -1824,6 +1829,7 @@ pub struct AlmanacRequest {
     homa_ahuti: bool,
     markers: bool,
     gowri: bool,
+    velas: bool,
     uncertainty: bool,
     sky: Option<SkyStep>,
     visible: Option<HorizonProfile>,
@@ -1950,6 +1956,23 @@ impl AlmanacRequest {
     #[must_use]
     pub fn with_gowri(mut self) -> AlmanacRequest {
         self.gowri = true;
+        self
+    }
+
+    /// With each day's vara vela, kaala vela and kaala ratri
+    /// ([`Panchanga::velas`], #533, crux C2448): the stretches an almanac
+    /// marks beside the choghadiya, in which nothing auspicious is begun.
+    /// Asked so that a day's answer grows only for a caller who wants it.
+    ///
+    /// ```
+    /// use teistro::AlmanacRequest;
+    ///
+    /// assert!(AlmanacRequest::new().with_velas().velas());
+    /// assert!(!AlmanacRequest::new().velas());
+    /// ```
+    #[must_use]
+    pub fn with_velas(mut self) -> AlmanacRequest {
+        self.velas = true;
         self
     }
 
@@ -2108,6 +2131,12 @@ impl AlmanacRequest {
     #[must_use]
     pub fn gowri(&self) -> bool {
         self.gowri
+    }
+
+    /// Whether the days' vara vela, kaala vela and kaala ratri were asked.
+    #[must_use]
+    pub fn velas(&self) -> bool {
+        self.velas
     }
 
     /// Whether the days' ± band from Delta T was asked.

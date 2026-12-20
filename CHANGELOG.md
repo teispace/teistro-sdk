@@ -84,6 +84,23 @@ the previous release, not by nobody having looked.
   then and at Kathmandu on 14 December 2026, with Meeus's and NOAA's
   reckonings of the altitudes and azimuths to within 0.1°.
   **Numbers:** none; a new answer.
+- **A day's vara vela, kaala vela and kaala ratri (barbela, kaalbela,
+  kaalratri) on asking (#533).** The new `vela` kind is named in every
+  locale. `AlmanacRequest::with_velas`, the days request's `velas` and
+  the FFI's `TS_PANCHANGA_VELAS` section give each day the stretches an
+  almanac marks beside the choghadiya, in the order they run, with a
+  `velas` option in every binding:
+  - **Vara vela:** the daylight's eighth the vara fixes: 4, 7, 2, 5, 8, 3
+    and 6 from Sunday.
+  - **Kaala vela:** every daylight eighth Saturn rules (the Kaal
+    choghadiya).
+  - **Kaala ratri:** every night eighth Mercury rules (the night's Laabh
+    choghadiya).
+
+  On Saturday the kaala vela and kaala ratri each come twice. Drik
+  Panchang's choghadiya page for a week at New Delhi is the reference:
+  every eighth matches, and every start is within three minutes (crux
+  C2448). A day not asked hashes as before. **Numbers:** none.
 - **The calculation version is 3.** The Earth's fitted segments are four
   days long, where they were two: the completion's Earth state
   (`eraEpv00`, for aberration), and the built-in series' Earth, which is

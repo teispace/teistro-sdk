@@ -24357,478 +24357,79 @@
       ]
     },
     {
-      "kind": "rite",
-      "number": 172,
+      "kind": "vela",
+      "number": 175,
       "version": 1,
-      "doc": "A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name.",
+      "doc": "The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.",
       "types": {},
       "attributes": {
-        "activities": "list<str>"
+        "is_daytime": "bool"
       },
       "members": [
         {
-          "key": "VIVAHA",
+          "key": "VARA_VELA",
           "id": 0,
-          "doc": "Marriage, vivaha",
+          "doc": "Vara vela (barbela): an eighth of the daylight fixed by the vara, the fourth on Sunday, the seventh on Monday, the second on Tuesday, the fifth on Wednesday, the eighth on Thursday, the third on Friday and the sixth on Saturday",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
           "attributes": {
-            "activities": [
-              "RAMAN_MARRIAGE",
-              "BASELINE_MARRIAGE",
-              "CHINTAMANI_VIVAHA"
-            ]
+            "is_daytime": true
           },
           "sources": [
             {
-              "text": "Muhurta Chintamani",
-              "ref": "Vivaha-prakarana, ch. VI vv. 13 and 55"
+              "text": "drikpanchang",
+              "ref": "choghadiya page, New Delhi, 20-26 December 2026: the vaar vela slot of every weekday"
             },
             {
-              "text": "Raman, Muhurtha or Electional Astrology (1948)",
-              "ref": "ch. IX"
+              "text": "verification-cruxes",
+              "ref": "C2448"
             }
           ],
           "mark": "V",
           "unverified": []
         },
         {
-          "key": "UPANAYANA",
+          "key": "KAALA_VELA",
           "id": 1,
-          "doc": "The thread ceremony, upanayana; Nepal's bratabandha",
+          "doc": "Kaala vela (kaalbela): the daylight's eighth ruled by Saturn, the Kaal choghadiya, both of them on a Saturday, whose first and last eighths are Saturn's",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
           "attributes": {
-            "activities": [
-              "RAMAN_UPANAYANA",
-              "CHINTAMANI_UPANAYANA"
-            ]
+            "is_daytime": true
           },
           "sources": [
             {
-              "text": "Muhurta Chintamani",
-              "ref": "Samskara-prakarana, ch. V vv. 40–42, 48, 54 and 55"
+              "text": "drikpanchang",
+              "ref": "choghadiya page, New Delhi, 20-26 December 2026: the kaal vela on the Kaal choghadiya, both on Saturday"
             },
             {
-              "text": "Raman, Muhurtha or Electional Astrology (1948)",
-              "ref": "ch. VIII, pp. 64–65"
+              "text": "verification-cruxes",
+              "ref": "C2448"
             }
           ],
           "mark": "V",
           "unverified": []
         },
         {
-          "key": "ANNAPRASHANA",
+          "key": "KAALA_RATRI",
           "id": 2,
-          "doc": "The first feeding on rice, annaprashana; Nepal's pasni",
+          "doc": "Kaala ratri (kaalratri): the night's eighth ruled by Mercury, the Laabh choghadiya of the night, both of them on a Saturday night, whose first and last eighths are Mercury's",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
           "attributes": {
-            "activities": [
-              "RAMAN_ANNAPRASANA"
-            ]
+            "is_daytime": false
           },
           "sources": [
             {
-              "text": "Raman, Muhurtha or Electional Astrology (1948)",
-              "ref": "ch. VIII, pp. 59–60"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "NAMAKARANA",
-          "id": 3,
-          "doc": "Naming the child, namakarana; Nepal's nwaran",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "RAMAN_NAMAKARANA"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Raman, Muhurtha or Electional Astrology (1948)",
-              "ref": "ch. VIII, pp. 58–59"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "KARNAVEDHA",
-          "id": 4,
-          "doc": "Piercing the ears, karnavedha",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "RAMAN_KARNAVEDHA"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Raman, Muhurtha or Electional Astrology (1948)",
-              "ref": "ch. VIII, p. 60"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "CHUDAKARANA",
-          "id": 5,
-          "doc": "The first tonsure, chudakarana; Nepal's chhewar",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "RAMAN_CHUDAKARANA"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Raman, Muhurtha or Electional Astrology (1948)",
-              "ref": "ch. VIII, pp. 60–61"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "VIDYARAMBHA",
-          "id": 6,
-          "doc": "Beginning education, vidyarambha",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "RAMAN_VIDYARAMBHA"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Raman, Muhurtha or Electional Astrology (1948)",
-              "ref": "ch. XI, pp. 114–117"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "GRIHA_PRAVESHA",
-          "id": 7,
-          "doc": "Entering a new house, griha pravesha; Nepal's griha pravesh",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "RAMAN_GRIHA_PRAVESHA"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Muhurta Chintamani",
-              "ref": "Grihapravesha-prakarana, ch. XIII vv. 3–4"
+              "text": "drikpanchang",
+              "ref": "choghadiya page, New Delhi, 20-26 December 2026: the kaal ratri on the night's Labh choghadiya, both on Saturday"
             },
             {
-              "text": "Raman, Muhurtha or Electional Astrology (1948)",
-              "ref": "ch. XII, pp. 134–136"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "GRIHARAMBHA",
-          "id": 8,
-          "doc": "Beginning a house, griharambha: laying its foundation, Nepal's shilanyas",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "CHINTAMANI_GRIHARAMBHA"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Muhurta Chintamani",
-              "ref": "Vastu-prakarana, ch. XII vv. 13–18"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "BHUMI_PUJA",
-          "id": 9,
-          "doc": "The ground's worship before digging, bhumi puja",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "CHINTAMANI_BHUMI_PUJA"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Muhurta Chintamani",
-              "ref": "Vastu-prakarana, ch. XII vv. 13–19"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "VASTU_SHANTI",
-          "id": 10,
-          "doc": "The house's propitiation before entering, vastu shanti",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "CHINTAMANI_VASTU_SHANTI"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Muhurta Chintamani",
-              "ref": "Grihapravesha-prakarana, ch. XIII v. 3"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "VIPANI",
-          "id": 11,
-          "doc": "Opening a shop or a business, vipani",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "CHINTAMANI_VIPANI"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Muhurta Chintamani",
-              "ref": "Nakshatra-prakarana, ch. II v. 17, its second half"
-            },
-            {
-              "text": "baseline-engine",
-              "ref": "the muhurta activities' names (`fixtures/baseline/names.json`, MUHURTA_ACTIVITY): business"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "YATRA",
-          "id": 12,
-          "doc": "A journey, yatra",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "RAMAN_YATRA"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Muhurta Chintamani",
-              "ref": "Yatra-prakarana, ch. XI"
-            },
-            {
-              "text": "Raman, Muhurtha or Electional Astrology (1948)",
-              "ref": "ch. XIV, pp. 156–159"
-            },
-            {
-              "text": "baseline-engine",
-              "ref": "the muhurta activities' names (`fixtures/baseline/names.json`, MUHURTA_ACTIVITY): travel"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "KRAYA",
-          "id": 13,
-          "doc": "Buying for business, kraya",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "RAMAN_TRADE_PURCHASE"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Raman, Muhurtha or Electional Astrology (1948)",
-              "ref": "ch. X, p. 112"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "VIKRAYA",
-          "id": 14,
-          "doc": "Selling for profit, vikraya",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "RAMAN_SELLING"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Raman, Muhurtha or Electional Astrology (1948)",
-              "ref": "ch. X, p. 112"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "NAVA_VASTRA",
-          "id": 15,
-          "doc": "Wearing new clothes, nava vastra dharana",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "RAMAN_NEW_CLOTHES"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Raman, Muhurtha or Electional Astrology (1948)",
-              "ref": "ch. X, p. 105"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "VAHANA",
-          "id": 16,
-          "doc": "Acquiring a vehicle, vahana",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": [
-              "RAMAN_VEHICLE"
-            ]
-          },
-          "sources": [
-            {
-              "text": "Raman, Muhurtha or Electional Astrology (1948)",
-              "ref": "ch. IV, p. 26"
-            },
-            {
-              "text": "baseline-engine",
-              "ref": "the muhurta activities' names (`fixtures/baseline/names.json`, MUHURTA_ACTIVITY): vehicle"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "NAVANNA",
-          "id": 17,
-          "doc": "Eating the new harvest, navanna prashana; Nepal's nwagi",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": []
-          },
-          "sources": [
-            {
-              "text": "baseline-engine",
-              "ref": "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): NAVANNAPRASHANA"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "DHANYA_CHHEDANA",
-          "id": 18,
-          "doc": "The first cutting of the harvest, dhanya chhedana",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": []
-          },
-          "sources": [
-            {
-              "text": "baseline-engine",
-              "ref": "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): DHANYACCHEDAN"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "RUDRI",
-          "id": 19,
-          "doc": "A Rudri recitation, the Rudrashtadhyayi recited to Shiva, for which an almanac prints the shiva vasa",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": []
-          },
-          "sources": [
-            {
-              "text": "baseline-engine",
-              "ref": "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): RUDRI"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "AGNI_KARYA",
-          "id": 20,
-          "doc": "A fire ritual, agni karya: a homa, for which an almanac prints the agni vasa",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": {
-            "activities": []
-          },
-          "sources": [
-            {
-              "text": "Muhurta Chintamani",
-              "ref": "Nakshatra-prakarana, ch. II v. 36: the agni vasa asked of a homa"
-            },
-            {
-              "text": "baseline-engine",
-              "ref": "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): AGNI"
+              "text": "verification-cruxes",
+              "ref": "C2448"
             }
           ],
           "mark": "V",

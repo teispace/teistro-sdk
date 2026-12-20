@@ -7861,6 +7861,7 @@ fn markers(report: &mut Report, place: &Place, offset: UtcOffset) {
             &AlmanacRequest::new()
                 .with_markers()
                 .with_gowri()
+                .with_velas()
                 .with_uncertainty(),
         )
         .expect("the built-in sky's markers");
@@ -7885,6 +7886,16 @@ fn markers(report: &mut Report, place: &Place, offset: UtcOffset) {
         day.gowri
             .iter()
             .map(|part| part.gowri.full_key())
+            .collect::<Vec<_>>()
+            .join(" "),
+    );
+    // And its vara vela, kaala vela and kaala ratri (#533).
+    put(
+        report,
+        "velas",
+        day.velas
+            .iter()
+            .map(|part| part.vela.full_key())
             .collect::<Vec<_>>()
             .join(" "),
     );

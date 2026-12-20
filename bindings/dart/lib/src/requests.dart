@@ -389,6 +389,7 @@ final class AlmanacDaysRequest extends _Request {
     this.skyStepMinutes,
     this.uncertainty = false,
     this.utcOffsetSeconds,
+    this.velas = false,
     this.years = false,
     this.zone,
   });
@@ -438,6 +439,9 @@ final class AlmanacDaysRequest extends _Request {
 
   final int? utcOffsetSeconds;
 
+  /// Each day's vara vela, kaala vela and kaala ratri (#533).
+  final bool velas;
+
   final bool years;
 
   /// The zone, in place of `utcOffsetSeconds`.
@@ -465,12 +469,13 @@ final class AlmanacDaysRequest extends _Request {
     if (skyStepMinutes case final skyStepMinutesValue?) 'skyStepMinutes': skyStepMinutesValue,
     'uncertainty': uncertainty,
     if (utcOffsetSeconds case final utcOffsetSecondsValue?) 'utcOffsetSeconds': utcOffsetSecondsValue,
+    'velas': velas,
     'years': years,
     if (zone case final zoneValue?) 'zone': zoneValue,
   };
 
   @override
-  List<Object?> get _fields => [altitudeM, calendar, eclipses, festivals, first, gowri, homaAhuti, horizonProfile, lagnas, last, latitudeDeg, longitudeDeg, markers, muhurta, nepalSambat, place, sky, skyStepMinutes, uncertainty, utcOffsetSeconds, years, zone];
+  List<Object?> get _fields => [altitudeM, calendar, eclipses, festivals, first, gowri, homaAhuti, horizonProfile, lagnas, last, latitudeDeg, longitudeDeg, markers, muhurta, nepalSambat, place, sky, skyStepMinutes, uncertainty, utcOffsetSeconds, velas, years, zone];
 }
 
 /// The query as a binding writes it.

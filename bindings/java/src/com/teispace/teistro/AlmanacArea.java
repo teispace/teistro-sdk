@@ -278,6 +278,51 @@ public final class AlmanacArea {
     }
 
     /**
+     * {@link #of(CalendarDate, CalendarDate, Observer, int, com.teispace.teistro.request.MuhurtaRequest,
+     * com.teispace.teistro.request.FestivalRequest, boolean, boolean, boolean, boolean, boolean, boolean, int,
+     * boolean, boolean, boolean)} and, when {@code velas} asks, each day's vara vela, kaala vela and kaala ratri,
+     * as {@link AlmanacDay#velas()} (#533).
+     *
+     * @param fromDate the first day; its calendar is the range's
+     * @param toDate the last day
+     * @param place where
+     * @param utcOffsetSeconds the local clock's offset from UTC, east positive
+     * @param muhurta a muhurta search over the same days, or null
+     * @param festivals festival rules to reckon over the same days, or null
+     * @param years whether to answer the lunar years the days fall in
+     * @param eclipses whether to answer the eclipses of the days
+     * @param nepalSambat whether to answer each day's Nepal Sambat date
+     * @param lagnas whether to give each day its lagna table
+     * @param homaAhuti whether to give each day its homa ahuti
+     * @param sky whether to answer each day's sky
+     * @param skyStepMinutes the step of its paths, 1 to 240, zero for ten
+     * @param markers whether to give each day its markers
+     * @param gowri whether to give each day its Gowri panchangam
+     * @param uncertainty whether to give each day its times' band from Delta T
+     * @param velas whether to give each day its vara vela, kaala vela and kaala ratri
+     * @return the almanac
+     */
+    public Almanac of(CalendarDate fromDate, CalendarDate toDate, Observer place, int utcOffsetSeconds,
+            com.teispace.teistro.request.MuhurtaRequest muhurta,
+            com.teispace.teistro.request.FestivalRequest festivals,
+            boolean years, boolean eclipses, boolean nepalSambat, boolean lagnas, boolean homaAhuti,
+            boolean sky, int skyStepMinutes, boolean markers, boolean gowri, boolean uncertainty,
+            boolean velas) {
+        return asked(fromDate, toDate, place, utcOffsetSeconds, null, muhurta, festivals,
+                (years ? Native.TS_PANCHANGA_YEARS : 0)
+                        | (eclipses ? Native.TS_PANCHANGA_ECLIPSES : 0)
+                        | (nepalSambat ? Native.TS_PANCHANGA_NEPAL_SAMBAT : 0)
+                        | (lagnas ? Native.TS_PANCHANGA_LAGNAS : 0)
+                        | (homaAhuti ? Native.TS_PANCHANGA_HOMA_AHUTI : 0)
+                        | (sky ? Native.TS_PANCHANGA_SKY : 0)
+                        | (markers ? Native.TS_PANCHANGA_MARKERS : 0)
+                        | (gowri ? Native.TS_PANCHANGA_GOWRI : 0)
+                        | (uncertainty ? Native.TS_PANCHANGA_UNCERTAINTY : 0)
+                        | (velas ? Native.TS_PANCHANGA_VELAS : 0),
+                skyStepMinutes);
+    }
+
+    /**
      * The days a set of festival rules falls on in a range, at one place
      * ({@code 03-design/festival-rules.md} §7.5), <b>without the days</b>:
      * each day founded as only what the rules read, so a year costs a

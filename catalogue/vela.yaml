@@ -1,0 +1,36 @@
+kind: vela
+number: 175
+version: 1
+doc: "The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun."
+attributes: { is_daytime: bool }
+members:
+  - key: VARA_VELA
+    id: 0
+    doc: "Vara vela (barbela): an eighth of the daylight fixed by the vara, the fourth on Sunday, the seventh on Monday, the second on Tuesday, the fifth on Wednesday, the eighth on Thursday, the third on Friday and the sixth on Saturday"
+    attributes: { is_daytime: true }
+    sources:
+      - text: "drikpanchang"
+        ref: "choghadiya page, New Delhi, 20-26 December 2026: the vaar vela slot of every weekday"
+      - text: "verification-cruxes"
+        ref: "C2448"
+    mark: V
+  - key: KAALA_VELA
+    id: 1
+    doc: "Kaala vela (kaalbela): the daylight's eighth ruled by Saturn, the Kaal choghadiya, both of them on a Saturday, whose first and last eighths are Saturn's"
+    attributes: { is_daytime: true }
+    sources:
+      - text: "drikpanchang"
+        ref: "choghadiya page, New Delhi, 20-26 December 2026: the kaal vela on the Kaal choghadiya, both on Saturday"
+      - text: "verification-cruxes"
+        ref: "C2448"
+    mark: V
+  - key: KAALA_RATRI
+    id: 2
+    doc: "Kaala ratri (kaalratri): the night's eighth ruled by Mercury, the Laabh choghadiya of the night, both of them on a Saturday night, whose first and last eighths are Mercury's"
+    attributes: { is_daytime: false }
+    sources:
+      - text: "drikpanchang"
+        ref: "choghadiya page, New Delhi, 20-26 December 2026: the kaal ratri on the night's Labh choghadiya, both on Saturday"
+      - text: "verification-cruxes"
+        ref: "C2448"
+    mark: V

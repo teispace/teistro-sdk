@@ -10346,5 +10346,22 @@
       "prose": "fire ritual",
       "iast": "Agnikārya"
     }
+  },
+  "vela": {
+    "VARA_VELA": {
+      "name": "Vara vela",
+      "prose": "the vara vela",
+      "iast": "Vāra-velā"
+    },
+    "KAALA_VELA": {
+      "name": "Kaala vela",
+      "prose": "the kaala vela",
+      "iast": "Kāla-velā"
+    },
+    "KAALA_RATRI": {
+      "name": "Kaala ratri",
+      "prose": "the kaala ratri",
+      "iast": "Kāla-rātri"
+    }
   }
 }

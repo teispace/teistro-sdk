@@ -2574,6 +2574,11 @@ export function messages(r) {
           simha: () => r.entity('vastu_yoni.SIMHA'),
           vrisha: () => r.entity('vastu_yoni.VRISHA'),
         },
+        vela: {
+          kaalaRatri: () => r.entity('vela.KAALA_RATRI'),
+          kaalaVela: () => r.entity('vela.KAALA_VELA'),
+          varaVela: () => r.entity('vela.VARA_VELA'),
+        },
         vyayaKind: {
           pishacha: () => r.entity('vyaya_kind.PISHACHA'),
           rakshasa: () => r.entity('vyaya_kind.RAKSHASA'),

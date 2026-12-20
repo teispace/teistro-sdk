@@ -77,6 +77,7 @@ from ._ffi import (
     PANCHANGA_ECLIPSES,
     PANCHANGA_GOWRI,
     PANCHANGA_UNCERTAINTY,
+    PANCHANGA_VELAS,
     PANCHANGA_HOMA_AHUTI,
     PANCHANGA_LAGNAS,
     PANCHANGA_MARKERS,
@@ -1014,6 +1015,7 @@ from .catalogue import (
     ChartFrame,
     Choghadiya,
     Gowri,
+    Vela,
     DashaSystem,
     DayPart,
     Direction,
@@ -1203,6 +1205,7 @@ __all__ = [
     "Longitude",
     "ChoghadiyaPeriod",
     "GowriPeriod",
+    "VelaPeriod",
     "TimesUncertainty",
     "HeldYoga",
     "Hora",
@@ -2323,6 +2326,7 @@ __all__ = [
     "CharaKaraka",
     "Choghadiya",
     "Gowri",
+    "Vela",
     "DashaFamily",
     "DayPart",
     "Degeneracy",
@@ -4385,6 +4389,7 @@ class AlmanacArea(_Area):
         homa_ahuti: bool = False,
         markers: bool = False,
         gowri: bool = False,
+        velas: bool = False,
         uncertainty: bool = False,
         sky: bool = False,
         sky_step_minutes: int = 0,
@@ -4414,6 +4419,8 @@ class AlmanacArea(_Area):
         not otherwise make, so only on asking. `markers=True` gives each
         day its ganda mula, gandanta and vinchudo, as `AlmanacDay.markers`,
         and `gowri=True` its Gowri panchangam, as `AlmanacDay.gowri`.
+        `velas=True` gives each day its vara vela, kaala vela and kaala
+        ratri, as `AlmanacDay.velas` (#533).
         `uncertainty=True` gives each day its times' ± band from Delta T,
         as `AlmanacDay.uncertainty` (SR-104).
         `days=False` leaves the days out
@@ -4436,6 +4443,7 @@ class AlmanacArea(_Area):
             | (PANCHANGA_HOMA_AHUTI if homa_ahuti else 0)
             | (PANCHANGA_MARKERS if markers else 0)
             | (PANCHANGA_GOWRI if gowri else 0)
+            | (PANCHANGA_VELAS if velas else 0)
             | (PANCHANGA_UNCERTAINTY if uncertainty else 0)
             | (PANCHANGA_SKY if sky else 0)
             | (0 if days else PANCHANGA_WITHOUT_DAYS),
@@ -4458,6 +4466,7 @@ class AlmanacArea(_Area):
         homa_ahuti: bool = False,
         markers: bool = False,
         gowri: bool = False,
+        velas: bool = False,
         uncertainty: bool = False,
         sky: bool = False,
         sky_step_minutes: int = 0,
@@ -4483,6 +4492,7 @@ class AlmanacArea(_Area):
             | (PANCHANGA_HOMA_AHUTI if homa_ahuti else 0)
             | (PANCHANGA_MARKERS if markers else 0)
             | (PANCHANGA_GOWRI if gowri else 0)
+            | (PANCHANGA_VELAS if velas else 0)
             | (PANCHANGA_UNCERTAINTY if uncertainty else 0)
             | (PANCHANGA_SKY if sky else 0)
             | (0 if days else PANCHANGA_WITHOUT_DAYS),
@@ -24186,6 +24196,20 @@ class GowriPeriod:
 
 
 @dataclass(frozen=True)
+class VelaPeriod:
+    """One of a day's vara vela, kaala vela and kaala ratri (#533)."""
+
+    vela: Vela
+    """Which stretch."""
+
+    at: Interval
+    """When it runs: an eighth of the daylight or of the night."""
+
+    daytime: bool
+    """Whether it is an eighth of the daylight."""
+
+
+@dataclass(frozen=True)
 class ChoghadiyaPeriod:
     """One choghadiya, of the daylight or of the night."""
 
@@ -24646,6 +24670,23 @@ class AlmanacDay:
         )
 
     @property
+    def velas(self) -> list[VelaPeriod]:
+        """The vara vela, kaala vela and kaala ratri, when `velas=True`
+        asked for them (#533, crux C2448), in the order they run: each an
+        eighth of the daylight or of the night, in which nothing auspicious
+        is begun. Empty when not asked for.
+        """
+        columns = self.batch.decoded.velas
+        return self._rows(
+            "velas",
+            lambda i: VelaPeriod(
+                vela=Vela(columns.vela[i]),
+                at=Interval(columns.from_[i], columns.to[i]),
+                daytime=bool(columns.daytime[i]),
+            ),
+        )
+
+    @property
     def horas(self) -> list[Hora]:
         """The twenty-four horas, from sunrise."""
         columns = self.batch.decoded.horas
@@ -24770,6 +24811,7 @@ class Almanac:
             "gowri",
             "uncertainty",
             "maha_punya_kala",
+            "velas",
         ):
             column = getattr(counts, name)
             starts = [0] * (len(column) + 1)

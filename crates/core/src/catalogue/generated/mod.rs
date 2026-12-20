@@ -92,7 +92,7 @@ mod colour;
 mod gochar_verdict;
 mod score_band;
 mod holiday_scope;
-mod rite;
+mod vela;
 
 pub use kinds::Kind;
 pub use graha::*;
@@ -185,7 +185,7 @@ pub use colour::*;
 pub use gochar_verdict::*;
 pub use score_band::*;
 pub use holiday_scope::*;
-pub use rite::*;
+pub use vela::*;
 
 use crate::key::KeyId;
 
@@ -292,7 +292,7 @@ pub fn resolve(kind: Kind, key: &str) -> Option<KeyId> {
         Kind::GocharVerdict => GocharVerdict::from_key(key).map(GocharVerdict::key_id),
         Kind::ScoreBand => ScoreBand::from_key(key).map(ScoreBand::key_id),
         Kind::HolidayScope => HolidayScope::from_key(key).map(HolidayScope::key_id),
-        Kind::Rite => Rite::from_key(key).map(Rite::key_id),
+        Kind::Vela => Vela::from_key(key).map(Vela::key_id),
         _ => None,
     }
 }
@@ -397,7 +397,7 @@ pub fn key_of(id: KeyId) -> Option<&'static str> {
         Kind::GocharVerdict => GocharVerdict::from_id(id.id()).map(GocharVerdict::key),
         Kind::ScoreBand => ScoreBand::from_id(id.id()).map(ScoreBand::key),
         Kind::HolidayScope => HolidayScope::from_id(id.id()).map(HolidayScope::key),
-        Kind::Rite => Rite::from_id(id.id()).map(Rite::key),
+        Kind::Vela => Vela::from_id(id.id()).map(Vela::key),
         _ => None,
     }
 }

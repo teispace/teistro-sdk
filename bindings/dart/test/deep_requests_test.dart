@@ -658,6 +658,7 @@ void main() {
         skyStepMinutes: 1,
         uncertainty: true,
         utcOffsetSeconds: 1,
+        velas: true,
         years: true,
         zone: <String, Object?>{'kind': 'IANA', 'zone': 'x'},
       ).toJson(),

@@ -31,10 +31,11 @@ import java.util.Objects;
  * @param skyStepMinutes The sky's step, minutes; ten when left out. Null leaves the SDK's default.
  * @param uncertainty Each day's times' ± band from Delta T (SR-104). Null leaves the SDK's default.
  * @param utcOffsetSeconds The {@code utcOffsetSeconds} field. Null leaves the SDK's default.
+ * @param velas Each day's vara vela, kaala vela and kaala ratri (#533). Null leaves the SDK's default.
  * @param years The {@code years} field. Null leaves the SDK's default.
  * @param zone The zone, in place of `utcOffsetSeconds`. Null leaves the SDK's default.
  */
-public record AlmanacDaysRequest(Double altitudeM, com.teispace.teistro.Calendar calendar, Boolean eclipses, FestivalRequest festivals, DayAsked first, Boolean gowri, Boolean homaAhuti, List<HorizonSample> horizonProfile, Boolean lagnas, DayAsked last, Double latitudeDeg, Double longitudeDeg, Boolean markers, MuhurtaRequest muhurta, Boolean nepalSambat, ResolvedPlace place, Boolean sky, Integer skyStepMinutes, Boolean uncertainty, Integer utcOffsetSeconds, Boolean years, ZoneSpec zone) implements RequestJson {
+public record AlmanacDaysRequest(Double altitudeM, com.teispace.teistro.Calendar calendar, Boolean eclipses, FestivalRequest festivals, DayAsked first, Boolean gowri, Boolean homaAhuti, List<HorizonSample> horizonProfile, Boolean lagnas, DayAsked last, Double latitudeDeg, Double longitudeDeg, Boolean markers, MuhurtaRequest muhurta, Boolean nepalSambat, ResolvedPlace place, Boolean sky, Integer skyStepMinutes, Boolean uncertainty, Integer utcOffsetSeconds, Boolean velas, Boolean years, ZoneSpec zone) implements RequestJson {
     /**
      * Checks a required field is present and a whole number fits its width, and
      * copies a list or a map so the record's own cannot change.
@@ -57,7 +58,7 @@ public record AlmanacDaysRequest(Double altitudeM, com.teispace.teistro.Calendar
      * @param first A civil day as a request names it.
      */
     public AlmanacDaysRequest(DayAsked first) {
-        this(null, null, null, null, first, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+        this(null, null, null, null, first, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
     }
 
     /**
@@ -92,6 +93,7 @@ public record AlmanacDaysRequest(Double altitudeM, com.teispace.teistro.Calendar
         private Integer skyStepMinutes;
         private Boolean uncertainty;
         private Integer utcOffsetSeconds;
+        private Boolean velas;
         private Boolean years;
         private ZoneSpec zone;
 
@@ -318,6 +320,17 @@ public record AlmanacDaysRequest(Double altitudeM, com.teispace.teistro.Calendar
         }
 
         /**
+         * Sets {@code velas}.
+         *
+         * @param velas Each day's vara vela, kaala vela and kaala ratri (#533). Null leaves the SDK's default.
+         * @return this builder
+         */
+        public Builder velas(boolean velas) {
+            this.velas = velas;
+            return this;
+        }
+
+        /**
          * Sets {@code years}.
          *
          * @param years The {@code years} field. Null leaves the SDK's default.
@@ -346,7 +359,7 @@ public record AlmanacDaysRequest(Double altitudeM, com.teispace.teistro.Calendar
          * @throws NullPointerException naming a required field left unset
          */
         public AlmanacDaysRequest build() {
-            return new AlmanacDaysRequest(altitudeM, calendar, eclipses, festivals, first, gowri, homaAhuti, horizonProfile, lagnas, last, latitudeDeg, longitudeDeg, markers, muhurta, nepalSambat, place, sky, skyStepMinutes, uncertainty, utcOffsetSeconds, years, zone);
+            return new AlmanacDaysRequest(altitudeM, calendar, eclipses, festivals, first, gowri, homaAhuti, horizonProfile, lagnas, last, latitudeDeg, longitudeDeg, markers, muhurta, nepalSambat, place, sky, skyStepMinutes, uncertainty, utcOffsetSeconds, velas, years, zone);
         }
     }
 
@@ -380,6 +393,7 @@ public record AlmanacDaysRequest(Double altitudeM, com.teispace.teistro.Calendar
             Read.orNull(json.get("skyStepMinutes"), present -> Read.int32(present, "AlmanacDaysRequest.skyStepMinutes")),
             Read.orNull(json.get("uncertainty"), present -> Read.bool(present, "AlmanacDaysRequest.uncertainty")),
             Read.orNull(json.get("utcOffsetSeconds"), present -> Read.int32(present, "AlmanacDaysRequest.utcOffsetSeconds")),
+            Read.orNull(json.get("velas"), present -> Read.bool(present, "AlmanacDaysRequest.velas")),
             Read.orNull(json.get("years"), present -> Read.bool(present, "AlmanacDaysRequest.years")),
             Read.orNull(json.get("zone"), present -> ZoneSpec.of(present)));
     }
@@ -444,6 +458,9 @@ public record AlmanacDaysRequest(Double altitudeM, com.teispace.teistro.Calendar
         }
         if (utcOffsetSeconds != null) {
             json.put("utcOffsetSeconds", utcOffsetSeconds);
+        }
+        if (velas != null) {
+            json.put("velas", velas);
         }
         if (years != null) {
             json.put("years", years);

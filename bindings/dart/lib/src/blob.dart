@@ -7860,6 +7860,7 @@ final class PanchangaCounts {
     required this.gowri,
     required this.uncertainty,
     required this.mahaPunyaKala,
+    required this.velas,
     required this.length,
   });
 
@@ -7955,6 +7956,9 @@ final class PanchangaCounts {
 
   /// How many rows of `maha_punya_kala` belong to this day.
   final Uint32List mahaPunyaKala;
+
+  /// How many rows of `velas` belong to this day.
+  final Uint32List velas;
 
   /// The number of rows every column holds.
   final int length;
@@ -9423,6 +9427,35 @@ final class PanchangaMahaPunyaKala {
   final int length;
 }
 
+/// The `velas` section of a Panchanga blob: one typed list per column, each a
+/// view over the blob's bytes rather than a copy.
+///
+/// The vara vela, kaala vela and kaala ratri, when `sections` asked for `TS_PANCHANGA_VELAS` (#533, crux C2448), in the order they run: the vara vela the daylight's eighth the vara fixes (Sunday the fourth, Monday the seventh, Tuesday the second, Wednesday the fifth, Thursday the eighth, Friday the third, Saturday the sixth), the kaala vela each eighth of the daylight Saturn rules (the Kaal choghadiya), the kaala ratri each eighth of the night Mercury rules (the night's Laabh choghadiya), both twice on a Saturday. A half with no arc has none.
+final class PanchangaVelas {
+  const PanchangaVelas({
+    required this.vela,
+    required this.from,
+    required this.to,
+    required this.daytime,
+    required this.length,
+  });
+
+  /// Which stretch.
+  final Uint16List vela;
+
+  /// When it begins, as a Julian day (UTC).
+  final Float64List from;
+
+  /// When it ends, as a Julian day (UTC).
+  final Float64List to;
+
+  /// 1 when it is an eighth of the daylight, 0 of the night.
+  final Uint8List daytime;
+
+  /// The number of rows every column holds.
+  final int length;
+}
+
 /// A decoded Panchanga blob.
 ///
 /// A batch of daily panchangas at one place: the day, the four moving limbs, the periods, the lunar month, what the Moon and the Sun did, and what the day is said to be. Every per-day list is concatenated across the batch, with `counts` saying how many rows are each day's.
@@ -9477,6 +9510,7 @@ final class Panchanga {
     required this.gowri,
     required this.uncertainty,
     required this.mahaPunyaKala,
+    required this.velas,
   });
 
   /// How many days the batch holds, and how many rows the `days`, `counts` and `day` sections each hold.
@@ -9626,6 +9660,9 @@ final class Panchanga {
   /// The maha punya kala inside `punya_kala`, on the same day (Dharmasindhu, the Pausha chapter, crux C2421): the five ghatis of the window nearest the sankranti, after it for a window that follows the entry, before it for one that precedes it, around it at the equinoxes, the morning's first five or the afternoon's last for an entry at night; the whole window when it is shorter. `whole` and `inside` are both the five ghatis. Empty when `punya_kala` is.
   final PanchangaMahaPunyaKala mahaPunyaKala;
 
+  /// The vara vela, kaala vela and kaala ratri, when `sections` asked for `TS_PANCHANGA_VELAS` (#533, crux C2448), in the order they run: the vara vela the daylight's eighth the vara fixes (Sunday the fourth, Monday the seventh, Tuesday the second, Wednesday the fifth, Thursday the eighth, Friday the third, Saturday the sixth), the kaala vela each eighth of the daylight Saturn rules (the Kaal choghadiya), the kaala ratri each eighth of the night Mercury rules (the night's Laabh choghadiya), both twice on a Saturday. A half with no arc has none.
+  final PanchangaVelas velas;
+
 }
 
 /// Decodes a Panchanga blob. The columns are views over `bytes`, so the
@@ -9677,6 +9714,7 @@ Panchanga decodePanchanga(Uint8List bytes) {
   final atGowri = blob.section(42, 'gowri');
   final atUncertainty = blob.section(43, 'uncertainty');
   final atMahaPunyaKala = blob.section(44, 'maha_punya_kala');
+  final atVelas = blob.section(45, 'velas');
   return Panchanga(
     dayCount: blob.data.getUint32(atSummary.offset + 0, Endian.little),
     latitudeDeg: blob.data.getFloat64(atSummary.offset + 8, Endian.little),
@@ -9748,6 +9786,7 @@ Panchanga decodePanchanga(Uint8List bytes) {
       gowri: blob.column(atCounts, 28, 4, Uint32List.sublistView),
       uncertainty: blob.column(atCounts, 29, 4, Uint32List.sublistView),
       mahaPunyaKala: blob.column(atCounts, 30, 4, Uint32List.sublistView),
+      velas: blob.column(atCounts, 31, 4, Uint32List.sublistView),
       length: atCounts.count,
     ),
     day: Day(
@@ -10139,6 +10178,13 @@ Panchanga decodePanchanga(Uint8List bytes) {
       endsVipala: blob.column(atMahaPunyaKala, 8, 1, Uint8List.sublistView),
       marginMinutes: blob.column(atMahaPunyaKala, 9, 8, Float64List.sublistView),
       length: atMahaPunyaKala.count,
+    ),
+    velas: PanchangaVelas(
+      vela: blob.column(atVelas, 0, 2, Uint16List.sublistView),
+      from: blob.column(atVelas, 1, 8, Float64List.sublistView),
+      to: blob.column(atVelas, 2, 8, Float64List.sublistView),
+      daytime: blob.column(atVelas, 3, 1, Uint8List.sublistView),
+      length: atVelas.count,
     ),
   );
 }

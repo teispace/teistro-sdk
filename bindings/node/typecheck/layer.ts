@@ -324,6 +324,7 @@ import type {
   DayMarker,
   DeltaTBand,
   Gowri,
+  Vela,
   Panchaka,
   ShivaVasa,
   ChainEnd,
@@ -803,6 +804,7 @@ function almanac(): string {
   const shunned: AshubhaYoga | undefined = day.ashubhaYogas[0]?.member;
   const bhadra: BhadraVasa | undefined = day.bhadraVasa[0]?.member;
   const gowri: Gowri | 'unknown' | undefined = ctx.almanac.of({ from, to, place, utcOffsetSeconds: 20700, gowri: true }).at(0).gowri[0]?.gowri;
+  const vela: Vela | 'unknown' | undefined = ctx.almanac.of({ from, to, place, utcOffsetSeconds: 20700, velas: true }).at(0).velas[0]?.vela;
   const banded = ctx.almanac.of({ from, to, place, utcOffsetSeconds: 20700, uncertainty: true }).at(0).uncertainty;
   const band: DeltaTBand | 'unknown' | undefined = banded?.band;
   const limbs: number | null | undefined = banded?.limbsSeconds;

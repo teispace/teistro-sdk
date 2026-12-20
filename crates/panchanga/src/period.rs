@@ -18,7 +18,7 @@
 //! SDK already has.
 
 use serde::{Deserialize, Serialize};
-use teistro_core::catalogue::{Choghadiya, Gowri, Graha, Kaala, Vara};
+use teistro_core::catalogue::{Choghadiya, Gowri, Graha, Kaala, Vara, Vela};
 use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Utc};
@@ -573,6 +573,86 @@ pub struct GowriPart {
     pub at: Interval,
     /// Whether it is one of the eight of the daylight.
     pub is_daytime: bool,
+}
+
+/// The eighth of the daylight the vara vela takes, counted from one as an
+/// almanac prints it, by the vara from Sunday (#533, crux C2448).
+const VARA_VELA_EIGHTH: [u8; 7] = [4, 7, 2, 5, 8, 3, 6];
+
+/// One of a day's censured stretches beside the choghadiya: the vara vela
+/// or a kaala vela of the daylight, or a kaala ratri of the night
+/// ([`velas`], #533).
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct VelaPart {
+    /// Which stretch.
+    pub vela: Vela,
+    /// When it runs: an eighth of the daylight or of the night.
+    pub at: Interval,
+    /// Whether it is an eighth of the daylight.
+    pub is_daytime: bool,
+}
+
+/// A day's vara vela, kaala vela and kaala ratri, in the order they run
+/// (#533, crux C2448). The vara vela is the daylight's eighth the vara
+/// fixes (the fourth on Sunday, the seventh on Monday, the second on
+/// Tuesday, the fifth on Wednesday, the eighth on Thursday, the third on
+/// Friday, the sixth on Saturday); the kaala vela every eighth of the
+/// daylight Saturn rules, the Kaal choghadiya; the kaala ratri every
+/// eighth of the night Mercury rules, the night's Laabh choghadiya. On a
+/// Saturday both rule the first and the last eighth of their half, so
+/// each comes twice. A half with no arc has none.
+///
+/// ```
+/// use teistro_core::catalogue::{Vara, Vela};
+/// use teistro_core::interval::Interval;
+/// use teistro_panchanga::period::velas;
+///
+/// // A Monday's daylight of twelve hours, 6 a.m. to 6 p.m., and its night.
+/// let (daylight, night) = (Interval::literal(100.25, 100.75), Interval::literal(100.75, 101.25));
+/// let eighth = |arc: Interval, n: u16| arc.part(n - 1, 8);
+/// let monday = velas(daylight, night, Vara::Somavara);
+/// let at = |vela| monday.iter().filter(move |part| part.vela == vela).map(|part| part.at);
+/// assert_eq!(at(Vela::VaraVela).collect::<Vec<_>>(), vec![eighth(daylight, 7)?]);
+/// assert_eq!(at(Vela::KaalaVela).collect::<Vec<_>>(), vec![eighth(daylight, 2)?]);
+/// assert_eq!(at(Vela::KaalaRatri).collect::<Vec<_>>(), vec![eighth(night, 4)?]);
+/// // A Saturday's kaala vela and kaala ratri each come twice.
+/// assert_eq!(velas(daylight, night, Vara::Shanivara).len(), 5);
+/// # Ok::<(), teistro_core::error::Error>(())
+/// ```
+#[must_use]
+pub fn velas(daylight: Interval, night: Interval, vara: Vara) -> Vec<VelaPart> {
+    let vara_vela = VARA_VELA_EIGHTH
+        .get(usize::from(vara.attributes().weekday))
+        .and_then(|eighth| {
+            daylight
+                .part(u16::from(*eighth).checked_sub(1)?, EIGHTHS)
+                .ok()
+        })
+        .filter(|_| !daylight.is_empty())
+        .map(|at| VelaPart {
+            vela: Vela::VaraVela,
+            at,
+            is_daytime: true,
+        });
+    let mut parts: Vec<VelaPart> = choghadiya(daylight, night, vara)
+        .into_iter()
+        .filter_map(|part| {
+            let vela = match (part.is_daytime, part.choghadiya) {
+                (true, Choghadiya::Kaal) => Vela::KaalaVela,
+                (false, Choghadiya::Laabh) => Vela::KaalaRatri,
+                _ => return None,
+            };
+            Some(VelaPart {
+                vela,
+                at: part.at,
+                is_daytime: part.is_daytime,
+            })
+        })
+        .chain(vara_vela)
+        .collect();
+    parts.sort_by(|a, b| a.at.from.get().total_cmp(&b.at.from.get()));
+    parts
 }
 
 /// The Gowri a graha gives its name to.

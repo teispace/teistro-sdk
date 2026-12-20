@@ -1901,7 +1901,8 @@ final class AlmanacArea extends _Area {
   /// a day does not otherwise make, so only on asking. [markers] gives
   /// each day its ganda mula, gandanta and vinchudo, as
   /// [AlmanacDay.markers], and [gowri] its Gowri panchangam, as
-  /// [AlmanacDay.gowri]. [uncertainty] gives each day its times' ± band
+  /// [AlmanacDay.gowri]. [velas] gives each day its vara vela, kaala vela
+  /// and kaala ratri, as [AlmanacDay.velas] (#533). [uncertainty] gives each day its times' ± band
   /// from Delta T, as [AlmanacDay.uncertainty] (SR-104). [days] `false` leaves the days out and answers only what is asked beside them;
   /// festivals alone are then founded as only what their rules read, which
   /// is what [festivals] asks.
@@ -1919,6 +1920,7 @@ final class AlmanacArea extends _Area {
     bool homaAhuti = false,
     bool markers = false,
     bool gowri = false,
+    bool velas = false,
     bool uncertainty = false,
     bool sky = false,
     int skyStepMinutes = 0,
@@ -1938,6 +1940,7 @@ final class AlmanacArea extends _Area {
         (homaAhuti ? panchangaHomaAhuti : 0) |
         (markers ? panchangaMarkers : 0) |
         (gowri ? panchangaGowri : 0) |
+        (velas ? panchangaVelas : 0) |
         (uncertainty ? panchangaUncertainty : 0) |
         (sky ? panchangaSky : 0) |
         (days ? 0 : panchangaWithoutDays),
@@ -1963,6 +1966,7 @@ final class AlmanacArea extends _Area {
     bool homaAhuti = false,
     bool markers = false,
     bool gowri = false,
+    bool velas = false,
     bool uncertainty = false,
     bool sky = false,
     int skyStepMinutes = 0,
@@ -1982,6 +1986,7 @@ final class AlmanacArea extends _Area {
         (homaAhuti ? panchangaHomaAhuti : 0) |
         (markers ? panchangaMarkers : 0) |
         (gowri ? panchangaGowri : 0) |
+        (velas ? panchangaVelas : 0) |
         (uncertainty ? panchangaUncertainty : 0) |
         (sky ? panchangaSky : 0) |
         (days ? 0 : panchangaWithoutDays),
@@ -35866,6 +35871,24 @@ final class GowriPeriod {
   final bool daytime;
 }
 
+/// One of a day's vara vela, kaala vela and kaala ratri (#533).
+final class VelaPeriod {
+  const VelaPeriod({
+    required this.vela,
+    required this.at,
+    required this.daytime,
+  });
+
+  /// Which stretch.
+  final Vela vela;
+
+  /// When it runs: an eighth of the daylight or of the night.
+  final Interval at;
+
+  /// Whether it is an eighth of the daylight.
+  final bool daytime;
+}
+
 /// One hora, from sunrise.
 final class Hora {
   const Hora({
@@ -36093,6 +36116,7 @@ final class Almanac {
       'gowri': counts.gowri,
       'uncertainty': counts.uncertainty,
       'mahaPunyaKala': counts.mahaPunyaKala,
+      'velas': counts.velas,
     };
     return columns.map((name, column) {
       final starts = Uint32List(column.length + 1);
@@ -36656,6 +36680,22 @@ final class AlmanacDay {
       'gowri',
       (i) => GowriPeriod(
         gowri: Gowri.byId(c.gowri[i]),
+        at: Interval(from: c.from[i], to: c.to[i]),
+        daytime: c.daytime[i] == 1,
+      ),
+    );
+  }
+
+  /// The vara vela, kaala vela and kaala ratri, when the request asked with
+  /// `velas: true` (#533, crux C2448), in the order they run: each an
+  /// eighth of the daylight or of the night, in which nothing auspicious is
+  /// begun. Empty when not asked for.
+  List<VelaPeriod> get velas {
+    final c = batch.decoded.velas;
+    return _rows(
+      'velas',
+      (i) => VelaPeriod(
+        vela: Vela.byId(c.vela[i]),
         at: Interval(from: c.from[i], to: c.to[i]),
         daytime: c.daytime[i] == 1,
       ),
