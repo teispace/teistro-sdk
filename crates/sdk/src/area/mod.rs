@@ -133,6 +133,10 @@ pub use almanac::{
     DigestRequest, DigestSpan, digest_schema,
 };
 pub use almanac::{DaySentence, DaySentences, SentencesRequest};
+// The sky state at a place and some instants (#558).
+#[cfg(feature = "schema")]
+pub(crate) use almanac::SkyStateAsked;
+pub use almanac::SkyStateRequest;
 pub use almanac::{FestivalAbout, PackForm, PackListing, PackRequest, PackRow};
 pub use almanac::{
     HIMAVATKHANDE, Pitris, SANKALPA_TRADITIONS, SankalpaFor, SankalpaWords, sankalpa_params,

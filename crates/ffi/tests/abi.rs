@@ -12156,6 +12156,51 @@ fn the_blackouts_cross_as_the_facade_answers_them() {
     assert_eq!(status, Status::InvalidArg);
 }
 
+/// The sky state crossed: the façade's answer, each instant on the zone's
+/// offset, and more instants than one call reads refused by name (#558).
+#[test]
+fn the_sky_state_crosses_as_the_facade_answers_it() {
+    let asked = r#"{"instants": [2461388.25, 2461388.75], "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "altitudeM": 1400, "zone": {"kind": "IANA", "zone": "Asia/Kathmandu"}}"#;
+    let ctx =
+        Ctx::with_ephemeris(0, TsEphemeris::Builtin, Some("nepali-drik"), None, None).unwrap();
+    let request = CString::new(asked).unwrap();
+    let mut json = TsString::empty();
+    // SAFETY: a live context, a NUL-terminated request and a valid slot.
+    let status = unsafe {
+        teistro_ffi::panchanga::ts_almanac_sky_state(ctx.handle, request.as_ptr(), &raw mut json)
+    };
+    assert_eq!(status, Status::Ok);
+    let crossed: serde_json::Value = serde_json::from_str(&owned(json)).unwrap();
+    let kernel = teistro::Context::builder()
+        .profile("nepali-drik")
+        .ephemeris([teistro::Ephemeris::Builtin])
+        .build()
+        .unwrap()
+        .almanac()
+        .sky_state(&teistro::SkyStateRequest::from_json(asked).unwrap())
+        .unwrap();
+    assert_eq!(
+        crossed,
+        serde_json::from_str::<serde_json::Value>(&teistro_core::envelope::canonical_json(&kernel))
+            .unwrap()
+    );
+    assert_eq!(crossed["value"].as_array().map(Vec::len), Some(2));
+    assert_eq!(crossed["value"][1]["utcOffsetSeconds"], 20_700);
+    let instants = vec!["2461388.25"; 65].join(", ");
+    let many = CString::new(format!(
+        r#"{{"instants": [{instants}], "latitudeDeg": 0, "longitudeDeg": 0, "utcOffsetSeconds": 0}}"#
+    ))
+    .unwrap();
+    let mut refused = TsString::empty();
+    // SAFETY: as above.
+    let status = unsafe {
+        teistro_ffi::panchanga::ts_almanac_sky_state(ctx.handle, many.as_ptr(), &raw mut refused)
+    };
+    // SAFETY: the empty descriptor a refusal leaves.
+    unsafe { ts_string_free(&raw mut refused) };
+    assert_eq!(status, Status::InvalidArg);
+}
+
 /// A finder's answer crossed: `entry` called on a context (and, for the
 /// observance finder, an other), the JSON owned.
 fn finder_json(
