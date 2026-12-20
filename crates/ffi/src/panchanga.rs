@@ -3210,6 +3210,74 @@ pub unsafe extern "C" fn ts_almanac_sky_state(
     })
 }
 
+/// A day's full series from sunrise to sunrise (#556), answered with
+/// `{value, provenance}` as canonical JSON.
+///
+/// `value` is `{date, sunrise, sunset, nextSunrise, windows}`: each window
+/// `{kind, member?, number?, from, to, daytime, nature?, counted?}` in the
+/// order they begin, `kind` one of `CHOGHADIYA`, `MUHURTA`, `RAHU_KAALA`,
+/// `YAMAGHANDA`, `GULIKA_KAALA`, `ABHIJIT`, `BRAHMA_MUHURTA`,
+/// `DURMUHURTA`, `VARJYAM`, `AMRIT_KALAM`, `HORA`, `VARA_VELA`,
+/// `KAALA_VELA`, `KAALA_RATRI`, `AGNI_VASA`, `SHIVA_VASA`, `CHANDRA_VASA`,
+/// `RAHU_VASA` and `BHADRA_VASA`; `member` a catalogue full key, `nature`
+/// a `period_nature` key and `counted` how a vasa is counted.
+///
+/// `request_json` is `{"date", "calendar"?, "latitudeDeg", "longitudeDeg",
+/// "altitudeM", "utcOffsetSeconds" | "zone"}`. A refusal is `INVALID_ARG`
+/// named under `daySeries`; a context without an ephemeris is
+/// `CAPABILITY`.
+///
+/// ```
+/// # #[cfg(feature = "builtin-ephemeris")] {
+/// # use teistro_ffi::context::{OptionTexts, TsContext};
+/// #
+/// # let ctx = TsContext::build(&OptionTexts::default(), teistro::Ephemeris::Builtin)?;
+/// # fn owned(mut out: teistro_ffi::string::TsString) -> String {
+/// #     // SAFETY: the library wrote `len` bytes of UTF-8 at `data`.
+/// #     let text = String::from_utf8_lossy(unsafe { core::slice::from_raw_parts(out.data, out.len) }).into_owned();
+/// #     // SAFETY: a descriptor the library wrote, freed once.
+/// #     unsafe { teistro_ffi::string::ts_string_free(&raw mut out) };
+/// #     text
+/// # }
+/// use teistro_core::Status;
+/// use teistro_ffi::panchanga::ts_almanac_day_series;
+/// use teistro_ffi::string::TsString;
+///
+/// let request = c"{\"date\": {\"year\": 2026, \"month\": 12, \"day\": 14}, \"latitudeDeg\": 27.7172, \"longitudeDeg\": 85.324, \"utcOffsetSeconds\": 20700}";
+/// let mut out = TsString::empty();
+/// // SAFETY: a live context, a NUL-terminated request and a writable slot.
+/// let status = unsafe { ts_almanac_day_series(&raw const ctx, request.as_ptr(), &raw mut out) };
+/// assert_eq!(status, Status::Ok);
+/// let answer: serde_json::Value = serde_json::from_str(&owned(out))?;
+/// let windows = answer["value"]["windows"].as_array().ok_or("windows")?;
+/// // Twenty-four horas among them.
+/// assert_eq!(windows.iter().filter(|w| w["kind"] == "HORA").count(), 24);
+/// # }
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+///
+/// # Safety
+///
+/// `context` must be a live handle; `request_json` NUL-terminated;
+/// `out_json` valid for a write.
+#[cfg_attr(not(test), unsafe(no_mangle))]
+pub unsafe extern "C" fn ts_almanac_day_series(
+    context: *const TsContext,
+    request_json: *const c_char,
+    out_json: *mut TsString,
+) -> Status {
+    with_context(context, |ctx| {
+        // SAFETY: the entry point's contract.
+        let asked = teistro::DaySeriesRequest::from_json(unsafe {
+            crate::support::text(request_json, "request_json")
+        }?)?;
+        let answer = ctx.sdk().almanac().day_series(&asked)?;
+        let json = TsString::from_string(teistro_core::envelope::canonical_json(&answer));
+        // SAFETY: the entry point's contract.
+        unsafe { write_plain(out_json, "out_json", json) }
+    })
+}
+
 #[cfg(test)]
 #[cfg_attr(coverage_nightly, coverage(off))]
 mod tests {

@@ -929,6 +929,7 @@ pub fn records() -> Vec<Record> {
     all.push(sky_view_record());
     all.push(sky_pose_record());
     all.push(sky_state_record());
+    all.push(day_series_record());
     all.extend(reach_records());
     all.extend(ashauch_records());
     all.extend(almanac_lookup_records());
@@ -1814,6 +1815,24 @@ fn sky_state_record() -> Record {
         compares: None,
         brief: Brief::Whole,
         schemas: schemas!(crate::area::SkyStateAsked => Vec<crate::SkyMoment>),
+    }
+}
+
+/// A day's full series from sunrise to sunrise (#556): every window the
+/// day holds, in the order they begin.
+fn day_series_record() -> Record {
+    Record {
+        name: "almanac.daySeries",
+        boundary: "ts_almanac_day_series",
+        title: "A day's full series from sunrise to sunrise: choghadiya, muhurtas, kaalas, Abhijit, Brahma muhurta, durmuhurtas, varjyam, amrit kalam, horas, velas and vasas, each with its kind, member, start, end and nature",
+        reads: None,
+        run: |context, json| {
+            let asked = crate::DaySeriesRequest::from_json(json)?;
+            Answered::sealed(context.almanac().day_series(&asked)?)
+        },
+        compares: None,
+        brief: Brief::Whole,
+        schemas: schemas!(crate::area::DaySeriesAsked => crate::DaySeries),
     }
 }
 

@@ -12,6 +12,24 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **A day's full series from sunrise to sunrise in one answer (#556).**
+  `almanac.daySeries` (`ts_almanac_day_series`,
+  `sdk.almanac().day_series`) takes one date, the place and the clock
+  (`utcOffsetSeconds` or a `zone`) and answers the day's sunrise, sunset
+  and next sunrise with every window it holds, in the order they begin:
+  the sixteen choghadiya and thirty muhurtas, Rahu kaala, Yamaghanda and
+  Gulika kaala, Abhijit (left out on a Wednesday, when it is not
+  effective) and Brahma muhurta, the durmuhurtas, varjyam and amrit
+  kalam, the twenty-four horas, the vara vela, kaala vela and kaala
+  ratri, and the agni, Shiva, chandra, Rahu and Bhadra vasas. Each window
+  has its `kind`, its `member` as a catalogue full key, its `number` in
+  its half, `from` and `to`, `daytime`, its `nature` where the catalogue
+  gives one (a choghadiya's and a kaala's) and, for a vasa, `counted`,
+  how it is counted. Every window is read off the day's own answer, so
+  the two never disagree; a test holds each to the day of 14 December
+  2026 at Kathmandu. Godhuli is not in it: the SDK does not reckon it
+  yet. A muhurta carries no member or nature, since the catalogue has
+  none for the fifteen. **Numbers:** none.
 - **A limb's next member, a member's ordinal, and the distance between
   two places (#548).** `Catalogued::ordinal` and `from_ordinal` give
   every catalogued member's place in its kind counted from 1 (Purnima 15,

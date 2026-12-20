@@ -107,6 +107,8 @@ mod sankalpa_words;
 mod sentences;
 // The sky state at a place and some instants (#558).
 mod sky_state;
+// A day's full series from sunrise to sunrise (#556).
+mod day_series;
 
 pub use about::FestivalAbout;
 #[cfg(feature = "schema")]
@@ -167,6 +169,10 @@ pub use sun_crossings::SunCrossingsRequest;
 #[cfg(feature = "schema")]
 pub(crate) use sky_state::SkyStateAsked;
 pub use sky_state::SkyStateRequest;
+// A day's full series from sunrise to sunrise (#556).
+#[cfg(feature = "schema")]
+pub(crate) use day_series::DaySeriesAsked;
+pub use day_series::DaySeriesRequest;
 
 impl<'a> AlmanacArea<'a> {
     pub(crate) fn of_context(context: &'a Context) -> AlmanacArea<'a> {

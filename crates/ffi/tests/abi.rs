@@ -12207,6 +12207,55 @@ fn the_sky_state_crosses_as_the_facade_answers_it() {
     assert_eq!(status, Status::InvalidArg);
 }
 
+/// A day's series crossed: the façade's answer, the day on the zone's
+/// offset, and a request with both clocks refused by name (#556).
+#[test]
+fn the_day_series_crosses_as_the_facade_answers_it() {
+    let asked = r#"{"date": {"year": 2026, "month": 12, "day": 14}, "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "altitudeM": 1400, "zone": {"kind": "IANA", "zone": "Asia/Kathmandu"}}"#;
+    let ctx =
+        Ctx::with_ephemeris(0, TsEphemeris::Builtin, Some("nepali-drik"), None, None).unwrap();
+    let request = CString::new(asked).unwrap();
+    let mut json = TsString::empty();
+    // SAFETY: a live context, a NUL-terminated request and a valid slot.
+    let status = unsafe {
+        teistro_ffi::panchanga::ts_almanac_day_series(ctx.handle, request.as_ptr(), &raw mut json)
+    };
+    assert_eq!(status, Status::Ok);
+    let crossed: serde_json::Value = serde_json::from_str(&owned(json)).unwrap();
+    let kernel = teistro::Context::builder()
+        .profile("nepali-drik")
+        .ephemeris([teistro::Ephemeris::Builtin])
+        .build()
+        .unwrap()
+        .almanac()
+        .day_series(&teistro::DaySeriesRequest::from_json(asked).unwrap())
+        .unwrap();
+    assert_eq!(
+        crossed,
+        serde_json::from_str::<serde_json::Value>(&teistro_core::envelope::canonical_json(&kernel))
+            .unwrap()
+    );
+    let windows = crossed["value"]["windows"].as_array().unwrap();
+    let count = |kind: &str| windows.iter().filter(|w| w["kind"] == kind).count();
+    assert_eq!(
+        (count("CHOGHADIYA"), count("MUHURTA"), count("HORA")),
+        (16, 30, 24)
+    );
+    assert_eq!(windows[0]["kind"], "BRAHMA_MUHURTA");
+    let both = CString::new(
+        r#"{"date": {"year": 2026, "month": 12, "day": 14}, "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "utcOffsetSeconds": 20700, "zone": {"kind": "IANA", "zone": "Asia/Kathmandu"}}"#,
+    )
+    .unwrap();
+    let mut refused = TsString::empty();
+    // SAFETY: as above.
+    let status = unsafe {
+        teistro_ffi::panchanga::ts_almanac_day_series(ctx.handle, both.as_ptr(), &raw mut refused)
+    };
+    // SAFETY: the empty descriptor a refusal leaves.
+    unsafe { ts_string_free(&raw mut refused) };
+    assert_eq!(status, Status::InvalidArg);
+}
+
 /// A finder's answer crossed: `entry` called on a context (and, for the
 /// observance finder, an other), the JSON owned.
 fn finder_json(
