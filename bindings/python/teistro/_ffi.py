@@ -137,6 +137,7 @@ from .catalogue import (
     Parity,
     Partile,
     Paya,
+    PeriodNature,
     PlaceReading,
     Point,
     PointFamily,

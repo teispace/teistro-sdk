@@ -337,6 +337,7 @@ export const Kind = /* @__PURE__ */ Object.freeze({
   GocharVerdict: 'gochar_verdict',
   ScoreBand: 'score_band',
   HolidayScope: 'holiday_scope',
+  PeriodNature: 'period_nature',
 });
 
 /**
@@ -434,6 +435,7 @@ export const KindById = /* @__PURE__ */ new Map([
   [165, 'gochar_verdict'],
   [166, 'score_band'],
   [167, 'holiday_scope'],
+  [171, 'period_nature'],
 ]);
 
 /** Every Graha by name. */
@@ -3458,6 +3460,23 @@ export const HolidayScopeById = /* @__PURE__ */ new Map([
   [7, 'holiday_scope.DISABILITY'],
   [8, 'holiday_scope.OFFICES_OPEN'],
   [9, 'holiday_scope.OFFICES_AND_SCHOOLS'],
+]);
+
+/** Every PeriodNature by name. */
+export const PeriodNature = /* @__PURE__ */ Object.freeze({
+  Good: 'period_nature.GOOD',
+  Neutral: 'period_nature.NEUTRAL',
+  Bad: 'period_nature.BAD',
+});
+
+/**
+ * Every PeriodNature by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export const PeriodNatureById = /* @__PURE__ */ new Map([
+  [0, 'period_nature.GOOD'],
+  [1, 'period_nature.NEUTRAL'],
+  [2, 'period_nature.BAD'],
 ]);
 
 /** Every Status by name. */

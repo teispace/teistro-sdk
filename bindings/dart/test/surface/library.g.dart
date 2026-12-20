@@ -118,6 +118,7 @@ final List<Catalogued<Enum>> catalogue = [
   Catalogued<c.GocharVerdict>('GocharVerdict', c.GocharVerdict.values, c.GocharVerdict.byId, c.GocharVerdict.byKey, (m) => m.id, (m) => m.key, c.GocharVerdict.registered),
   Catalogued<c.ScoreBand>('ScoreBand', c.ScoreBand.values, c.ScoreBand.byId, c.ScoreBand.byKey, (m) => m.id, (m) => m.key, c.ScoreBand.registered),
   Catalogued<c.HolidayScope>('HolidayScope', c.HolidayScope.values, c.HolidayScope.byId, c.HolidayScope.byKey, (m) => m.id, (m) => m.key, c.HolidayScope.registered),
+  Catalogued<c.PeriodNature>('PeriodNature', c.PeriodNature.values, c.PeriodNature.byId, c.PeriodNature.byKey, (m) => m.id, (m) => m.key, c.PeriodNature.registered),
   Catalogued<c.Status>('Status', c.Status.values, c.Status.byId, c.Status.byKey, (m) => m.id, (m) => m.key),
   Catalogued<c.Body>('Body', c.Body.values, c.Body.byId, c.Body.byKey, (m) => m.id, (m) => m.key),
   Catalogued<c.TimeScale>('TimeScale', c.TimeScale.values, c.TimeScale.byId, c.TimeScale.byKey, (m) => m.id, (m) => m.key),

@@ -457,7 +457,12 @@ public enum Kind implements Member {
     /**
      * Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause.
      */
-    HOLIDAY_SCOPE(167, "holiday_scope");
+    HOLIDAY_SCOPE(167, "holiday_scope"),
+
+    /**
+     * The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral.
+     */
+    PERIOD_NATURE(171, "period_nature");
 
     private static final Kind[] MEMBERS = values();
 

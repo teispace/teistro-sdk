@@ -348,6 +348,9 @@ class Kind(Member):
     holiday_scope = 167
     """Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause."""
 
+    period_nature = 171
+    """The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral."""
+
 
 class Graha(Catalogued):
     """The nine grahas of the Parashari tradition and the three outer planets. Members are the catalogue's ids; the full key id is `(TS_KIND_GRAHA << 16) | member`."""
@@ -4210,6 +4213,24 @@ class HolidayScope(Catalogued):
     """
 
 
+class PeriodNature(Catalogued):
+    """The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral. Members are the catalogue's ids; the full key id is `(TS_KIND_PERIOD_NATURE << 16) | member`."""
+
+    GOOD = 0
+    """Good: a period to begin in"""
+
+    NEUTRAL = 1
+    """Neutral: neither sought nor avoided, as Char is printed"""
+
+    BAD = 2
+    """Bad: a period to avoid beginning in"""
+
+    UNKNOWN = -1
+    """A member this build does not know: from a newer library, or
+    registered at run time.
+    """
+
+
 class Status(Member):
     """The status of a call, with the code it has at the C boundary."""
 
@@ -6527,6 +6548,7 @@ _KEYS: dict[str, dict[int, str]] = {
         165: "gochar_verdict",
         166: "score_band",
         167: "holiday_scope",
+        171: "period_nature",
     },
     "Graha": {
         0: "SUN",
@@ -7815,6 +7837,12 @@ _KEYS: dict[str, dict[int, str]] = {
         9: "OFFICES_AND_SCHOOLS",
         -1: "UNKNOWN",
     },
+    "PeriodNature": {
+        0: "GOOD",
+        1: "NEUTRAL",
+        2: "BAD",
+        -1: "UNKNOWN",
+    },
     "Status": {
         0: "OK",
         -1: "INVALID_ARG",
@@ -8605,4 +8633,5 @@ _KINDS: dict[str, str] = {
     "GocharVerdict": "gochar_verdict",
     "ScoreBand": "score_band",
     "HolidayScope": "holiday_scope",
+    "PeriodNature": "period_nature",
 }

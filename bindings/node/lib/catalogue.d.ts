@@ -337,7 +337,8 @@ export type Kind =
   | 'colour'
   | 'gochar_verdict'
   | 'score_band'
-  | 'holiday_scope';
+  | 'holiday_scope'
+  | 'period_nature';
 
 /** Every Kind by name; the values are the strings the union accepts. */
 export declare const Kind: {
@@ -701,6 +702,10 @@ export declare const Kind: {
    * Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause.
    */
   readonly HolidayScope: 'holiday_scope';
+  /**
+   * The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral.
+   */
+  readonly PeriodNature: 'period_nature';
 };
 
 /**
@@ -7051,6 +7056,33 @@ export declare const HolidayScope: {
  * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
  */
 export declare const HolidayScopeById: ReadonlyMap<number, HolidayScope>;
+
+/**
+ * The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral. Members are the catalogue's ids; the full key id is `(TS_KIND_PERIOD_NATURE << 16) | member`.
+ */
+export type PeriodNature = 'period_nature.GOOD' | 'period_nature.NEUTRAL' | 'period_nature.BAD' | 'unknown';
+
+/** Every PeriodNature by name; the values are the strings the union accepts. */
+export declare const PeriodNature: {
+  /**
+   * Good: a period to begin in
+   */
+  readonly Good: 'period_nature.GOOD';
+  /**
+   * Neutral: neither sought nor avoided, as Char is printed
+   */
+  readonly Neutral: 'period_nature.NEUTRAL';
+  /**
+   * Bad: a period to avoid beginning in
+   */
+  readonly Bad: 'period_nature.BAD';
+};
+
+/**
+ * Every PeriodNature by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export declare const PeriodNatureById: ReadonlyMap<number, PeriodNature>;
 
 /**
  * The status of a call, with the code it has at the C boundary.

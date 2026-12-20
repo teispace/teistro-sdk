@@ -614,6 +614,10 @@ typedef enum ts_kind {
      * Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause.
      */
     TS_KIND_HOLIDAY_SCOPE = 167,
+    /**
+     * The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral.
+     */
+    TS_KIND_PERIOD_NATURE = 171,
 } ts_kind;
 
 /**
@@ -5403,6 +5407,26 @@ typedef enum ts_holiday_scope {
     /** A member this build does not know: from a newer library or a runtime registration. */
     TS_HOLIDAY_SCOPE_UNKNOWN = -1,
 } ts_holiday_scope;
+
+/**
+ * The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral. Members are the catalogue's ids; the full key id is `(TS_KIND_PERIOD_NATURE << 16) | member`.
+ */
+typedef enum ts_period_nature {
+    /**
+     * Good: a period to begin in
+     */
+    TS_PERIOD_NATURE_GOOD = 0,
+    /**
+     * Neutral: neither sought nor avoided, as Char is printed
+     */
+    TS_PERIOD_NATURE_NEUTRAL = 1,
+    /**
+     * Bad: a period to avoid beginning in
+     */
+    TS_PERIOD_NATURE_BAD = 2,
+    /** A member this build does not know: from a newer library or a runtime registration. */
+    TS_PERIOD_NATURE_UNKNOWN = -1,
+} ts_period_nature;
 
 /**
  * The status of a call, with the code it has at the C boundary.

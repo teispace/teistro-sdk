@@ -101,6 +101,7 @@ A kind: a family of entities sharing one key type. The number is the high half o
 | `TS_KIND_GOCHAR_VERDICT` | 165 | What a graha's transit comes to, counted from the natal Moon (Phaladeepika ch. 26 vv. 2 to 8; `03-design/gochar.md`). |
 | `TS_KIND_SCORE_BAND` | 166 | A rashifal score's band: the overall score read against the three descending thresholds of `rashifal.score_bands`, 75, 50 and 30 by default. No text bands a score; the bands and their defaults are Tithipatra's design (`03-design/rashifal.md`). |
 | `TS_KIND_HOLIDAY_SCOPE` | 167 | Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause. |
+| `TS_KIND_PERIOD_NATURE` | 171 | The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral. |
 
 ## ts_graha
 
@@ -1748,6 +1749,16 @@ Whom a government's holiday is for, as its notice's clause says: the whole count
 | `TS_HOLIDAY_SCOPE_DISABILITY` | 7 | A holiday only for employees with disabilities |
 | `TS_HOLIDAY_SCOPE_OFFICES_OPEN` | 8 | Not a holiday: a day kept nationally on which offices open |
 | `TS_HOLIDAY_SCOPE_OFFICES_AND_SCHOOLS` | 9 | A holiday only for government offices and educational institutions: Nepal's Sunday rest day from Chaitra 23, 2082 |
+
+## ts_period_nature
+
+The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral. Members are the catalogue's ids; the full key id is `(TS_KIND_PERIOD_NATURE << 16) | member`.
+
+| member | value | what it is |
+|---|---|---|
+| `TS_PERIOD_NATURE_GOOD` | 0 | Good: a period to begin in |
+| `TS_PERIOD_NATURE_NEUTRAL` | 1 | Neutral: neither sought nor avoided, as Char is printed |
+| `TS_PERIOD_NATURE_BAD` | 2 | Bad: a period to avoid beginning in |
 
 ## ts_status
 

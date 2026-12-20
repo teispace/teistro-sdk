@@ -806,6 +806,12 @@
           "value": 167,
           "doc": "Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause.",
           "key": "holiday_scope"
+        },
+        {
+          "name": "PeriodNature",
+          "value": 171,
+          "doc": "The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral.",
+          "key": "period_nature"
         }
       ],
       "source": "catalogue/catalogue.json"
@@ -7718,6 +7724,33 @@
           "value": 9,
           "doc": "A holiday only for government offices and educational institutions: Nepal's Sunday rest day from Chaitra 23, 2082",
           "key": "OFFICES_AND_SCHOOLS"
+        }
+      ],
+      "source": "catalogue/catalogue.json"
+    },
+    {
+      "name": "PeriodNature",
+      "doc": "The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral. Members are the catalogue's ids; the full key id is `(TS_KIND_PERIOD_NATURE << 16) | member`.",
+      "repr": "u16",
+      "kind": "period_nature",
+      "values": [
+        {
+          "name": "Good",
+          "value": 0,
+          "doc": "Good: a period to begin in",
+          "key": "GOOD"
+        },
+        {
+          "name": "Neutral",
+          "value": 1,
+          "doc": "Neutral: neither sought nor avoided, as Char is printed",
+          "key": "NEUTRAL"
+        },
+        {
+          "name": "Bad",
+          "value": 2,
+          "doc": "Bad: a period to avoid beginning in",
+          "key": "BAD"
         }
       ],
       "source": "catalogue/catalogue.json"

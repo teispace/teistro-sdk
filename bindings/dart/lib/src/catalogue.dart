@@ -377,7 +377,9 @@ enum Kind {
   /// A rashifal score's band: the overall score read against the three descending thresholds of `rashifal.score_bands`, 75, 50 and 30 by default. No text bands a score; the bands and their defaults are Tithipatra's design (`03-design/rashifal.md`).
   scoreBand(166, 'score_band'),
   /// Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause.
-  holidayScope(167, 'holiday_scope');
+  holidayScope(167, 'holiday_scope'),
+  /// The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral.
+  periodNature(171, 'period_nature');
 
   const Kind(this.id, this.key);
 
@@ -5762,6 +5764,49 @@ enum HolidayScope implements KeyOf<HolidayScope> {
 
   /// The member with a key, or `null` for one this build does not know.
   static HolidayScope? byKey(String key) {
+    final wanted = key.contains('.') ? key.split('.').last : key;
+    for (final member in values) {
+      if (member.key == wanted) return member;
+    }
+    return null;
+  }
+}
+
+/// The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral. Members are the catalogue's ids; the full key id is `(TS_KIND_PERIOD_NATURE << 16) | member`.
+enum PeriodNature implements KeyOf<PeriodNature> {
+  /// Good: a period to begin in
+  good(0, 'GOOD'),
+  /// Neutral: neither sought nor avoided, as Char is printed
+  neutral(1, 'NEUTRAL'),
+  /// Bad: a period to avoid beginning in
+  bad(2, 'BAD'),
+
+  /// A member this build does not know: from a newer library, or
+  /// registered at run time.
+  unknown(-1, 'UNKNOWN');
+
+  const PeriodNature(this.id, this.key);
+
+  /// The id the C boundary carries.
+  final int id;
+
+  /// The key every pack, fixture and serialised result spells it with.
+  final String key;
+
+  /// The full key, as every pack and fixture spells it.
+  @override
+  String get fullKey => 'period_nature.$key';
+
+  /// A member a context registered under `key`, bare (`ACME_KERALA`).
+  static Registered<PeriodNature> registered(String key) => Registered._('period_nature.$key');
+
+  /// The member with an id; one this build does not know is
+  /// [unknown], so a `switch` over the result stays exhaustive.
+  static PeriodNature byId(int id) =>
+      values.firstWhere((member) => member.id == id, orElse: () => PeriodNature.unknown);
+
+  /// The member with a key, or `null` for one this build does not know.
+  static PeriodNature? byKey(String key) {
     final wanted = key.contains('.') ? key.split('.').last : key;
     for (final member in values) {
       if (member.key == wanted) return member;
