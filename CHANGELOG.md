@@ -10,7 +10,21 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
-## Unreleased
+## 1.0.0-rc.16
+
+The sixteenth release candidate of 1.0.0, the consumer's W0 and W1:
+- a day's every window in one answer, with each one's nature;
+- the velas;
+- the Sun's crossings of any altitude, and the sky state at a place now;
+- each limb explained, and a range's spans by kind;
+- the rites a muhurta is sought for, named;
+- what the geo port can ask;
+- a provider kit that leaves teistro's features to its consumer.
+
+A year of almanac days runs on 10% fewer instructions, since Vondrák's
+precession and the equinoxes' complementary terms are read on grids.
+Because computed numbers move, the calculation version is now 3. It is
+released on GitHub only; no package goes to a registry.
 
 - **A low-end Android phone has a gate of its own (#541).**
   `cargo xtask app-speed-device` reads an Android device's cores from
@@ -215,7 +229,9 @@ the previous release, not by nobody having looked.
   twice its two-day error. **Numbers:** the Sun moves by under 1e-6″ on
   the built-in series, the aberration by under 1e-8″ on any provider;
   every content hash and receipt moves with the version. The Moon stays
-  at two days, where four would be sixty times its error.
+  at two days, where four would be sixty times its error. Vondrák's
+  precession and the equinoxes' complementary terms on grids (below)
+  move numbers under the same version.
 - **Fitted stores grow on demand.** The Moon's, the Earth's and the
   Earth state's segment stores start at 256 segments and double, up to
   2,048 (1,024 for the Earth state), whenever a segment would evict
