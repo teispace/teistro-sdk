@@ -238,9 +238,11 @@ The days the committee printed for VS 2082 and 2083 that the
 `NEPAL_PANCHANGA` pack adds to `NEPAL` (`festival-rules.md` §10), at
 Kathmandu on Nepal's clock, beside the day the pack gives over the
 committee's own sky (`nepali-committee`), each parting named with its
-cause, and over the modern sky (`nepali-drik`). Each rule is fitted:
-its window and table were chosen to give these days, so the agreement
-measures the fit and not a text (C600).
+cause, and over the modern sky (`nepali-drik`). Each rule says what
+its day rests on (`basis`, `festival-rules.md` §10.8): a fitted rule's
+window and table were chosen to give these days, so its agreement
+measures the fit and not a text (C600); a text's rule is measured
+against the print it was not chosen to meet.
 
 | VS | rule | printed | where | committee sky | modern sky |
 |---:|---|---|---|---|---|
@@ -883,6 +885,14 @@ measures the fit and not a text (C600).
 |---|---|---|
 | the `NEPAL_PANCHANGA` pack over the committee's sky falls on the printed day | falsified | 3 of 634 disagree; each parting is named below with its cause |
 | the same over the modern sky falls on the printed day | falsified | 61 of 634 disagree; the sky decides these: a tithi's end moves the day where the two skies part |
+
+By what each rule's day rests on:
+
+| basis | printed rows | on the print, committee sky | on the print, modern sky |
+|---|---:|---:|---:|
+| TEXT | 51 | 50 | 46 |
+| FITTED | 583 | 581 | 527 |
+| PUBLISHED_ONLY | 0 | 0 | 0 |
 
 Where the pack over the committee's sky parts from the print, and why:
 
