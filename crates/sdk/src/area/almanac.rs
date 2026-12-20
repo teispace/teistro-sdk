@@ -87,6 +87,7 @@ mod changes;
 mod day_plan;
 mod digest;
 mod disagreement;
+mod range_spans;
 mod sun_crossings;
 // The finders (A2-1): an election search, an observance under each
 // tradition, and a day for many people.
@@ -163,6 +164,10 @@ pub use sentences::{DaySentence, DaySentences, SentencesRequest};
 #[cfg(feature = "schema")]
 pub(crate) use sun_crossings::SunCrossingsAsked;
 pub use sun_crossings::SunCrossingsRequest;
+// The spans of a range of days, by kind (#555).
+#[cfg(feature = "schema")]
+pub(crate) use range_spans::RangeSpansAsked;
+pub use range_spans::RangeSpansRequest;
 // The sky state at a place and some instants (#558).
 #[cfg(feature = "schema")]
 pub(crate) use sky_state::SkyStateAsked;

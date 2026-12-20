@@ -12075,6 +12075,59 @@ fn the_suns_crossings_cross_as_the_facade_answers_them() {
     assert_eq!(status, Status::InvalidArg);
 }
 
+/// A range's spans crossed: the façade's answer, and a kind the request
+/// does not know refused by name (#555).
+#[test]
+fn a_ranges_spans_cross_as_the_facade_answers_them() {
+    let asked = r#"{"first": {"year": 2026, "month": 12, "day": 1}, "last": {"year": 2026, "month": 12, "day": 31}, "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "altitudeM": 1400, "zone": {"kind": "IANA", "zone": "Asia/Kathmandu"}, "kinds": ["PANCHAKA", "BHADRA", "RIKTA"]}"#;
+    let ctx =
+        Ctx::with_ephemeris(0, TsEphemeris::Builtin, Some("nepali-drik"), None, None).unwrap();
+    let request = CString::new(asked).unwrap();
+    let mut json = TsString::empty();
+    // SAFETY: a live context, a NUL-terminated request and a valid slot.
+    let status = unsafe {
+        teistro_ffi::panchanga::ts_almanac_range_spans(ctx.handle, request.as_ptr(), &raw mut json)
+    };
+    assert_eq!(status, Status::Ok);
+    let crossed: serde_json::Value = serde_json::from_str(&owned(json)).unwrap();
+    let kernel = teistro::Context::builder()
+        .profile("nepali-drik")
+        .ephemeris([teistro::Ephemeris::Builtin])
+        .build()
+        .unwrap()
+        .almanac()
+        .range_spans(&teistro::RangeSpansRequest::from_json(asked).unwrap())
+        .unwrap();
+    assert_eq!(
+        crossed,
+        serde_json::from_str::<serde_json::Value>(&teistro_core::envelope::canonical_json(&kernel))
+            .unwrap()
+    );
+    let kinds: Vec<&str> = crossed["value"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|span| span["kind"].as_str())
+        .collect();
+    assert!(kinds.contains(&"PANCHAKA") && kinds.contains(&"BHADRA") && kinds.contains(&"RIKTA"));
+    let unknown = CString::new(
+        r#"{"first": {"year": 2026, "month": 12, "day": 1}, "latitudeDeg": 0, "longitudeDeg": 0, "utcOffsetSeconds": 0, "kinds": ["WEDDING_DAYS"]}"#,
+    )
+    .unwrap();
+    let mut refused = TsString::empty();
+    // SAFETY: as above.
+    let status = unsafe {
+        teistro_ffi::panchanga::ts_almanac_range_spans(
+            ctx.handle,
+            unknown.as_ptr(),
+            &raw mut refused,
+        )
+    };
+    // SAFETY: the empty descriptor a refusal leaves.
+    unsafe { ts_string_free(&raw mut refused) };
+    assert_eq!(status, Status::InvalidArg);
+}
+
 /// Positions in any frame crossed as JSON: the façade's answer, the frame
 /// asked in the columns, and a record it cannot read refused by name
 /// (`03-design/frame-knobs.md` §4).

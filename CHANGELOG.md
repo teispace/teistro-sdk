@@ -12,6 +12,20 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **A range's spans by kind, in one call (#555).** `almanac.rangeSpans`
+  (`ts_almanac_range_spans`, `sdk.almanac().range_spans`) answers, over
+  up to 366 dates, the spans of each kind asked as `{kind, member, from,
+  to}`, joined across the days' boundaries and clipped to the range:
+  `PANCHAKA` one span a run, its member the run's name under
+  `panchanga.panchaka_name` and absent under `NONE`; `BHADRA`, the vishti
+  karana; `KHARMAS`, the Sun in Sagittarius or Pisces; `MALMAS`, the
+  adhika month, new moon to new moon; and `RIKTA`, the fourth, ninth and
+  fourteenth tithis. The spans are assembled from the days `almanac.days`
+  answers, so each covers exactly the parts of those days it joins; a
+  month view's bands are one call where they were a call a day. The
+  wedding days the issue also asks for are not among the kinds: a day open
+  for a marriage is the muhurta search's verdict under a rule set, not a
+  part of the day. **Numbers:** none.
 - **A limb's next member, a member's ordinal, and the distance between
   two places (#548).** `Catalogued::ordinal` and `from_ordinal` give
   every catalogued member's place in its kind counted from 1 (Purnima 15,

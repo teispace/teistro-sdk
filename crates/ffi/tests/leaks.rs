@@ -468,18 +468,23 @@ fn the_rites_and_the_comparisons_give_back_their_answers() {
     });
 }
 
-/// The Sun's crossings (#547), the limbs' angles, the season's blackouts
-/// (`03-design/panchanga-reach.md`), positions in any frame
-/// (`03-design/frame-knobs.md` §4) and the sky state (#558): each answer
-/// and each refusal's record given back.
+/// The Sun's crossings (#547), a range's spans (#555), the limbs' angles,
+/// the season's blackouts (`03-design/panchanga-reach.md`), positions in
+/// any frame (`03-design/frame-knobs.md` §4) and the sky state (#558):
+/// each answer and each refusal's record given back.
 #[test]
 fn the_panchangas_reach_gives_back_its_answers() {
     let ctx = builtin();
-    let reach: [(&str, JsonEntry, &str); 5] = [
+    let reach: [(&str, JsonEntry, &str); 6] = [
         (
             "the Sun's crossings",
             teistro_ffi::panchanga::ts_almanac_sun_crossings,
             r#"{"first": {"year": 2026, "month": 12, "day": 14}, "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "utcOffsetSeconds": 20700, "altitudesDeg": [-6, 6]}"#,
+        ),
+        (
+            "a range's spans",
+            teistro_ffi::panchanga::ts_almanac_range_spans,
+            r#"{"first": {"year": 2026, "month": 12, "day": 1}, "last": {"year": 2026, "month": 12, "day": 3}, "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "utcOffsetSeconds": 20700, "kinds": ["PANCHAKA", "RIKTA"]}"#,
         ),
         (
             "the limbs' angles",

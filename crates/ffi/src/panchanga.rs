@@ -3070,6 +3070,80 @@ pub unsafe extern "C" fn ts_almanac_sun_crossings(
     })
 }
 
+/// The spans of a range of days by kind (#555), answered with `{value,
+/// provenance}` as canonical JSON.
+///
+/// `value` is a list of `{kind, member, from, to}`, each kind's spans in
+/// the order the kinds were asked and each kind's in the order they
+/// begin: UTC Julian days, joined across the days' boundaries where the
+/// same member runs on and clipped to the range, from the first day's
+/// opening to the last day's close. `kind` is `PANCHAKA` (one span a run,
+/// `member` its name under `panchanga.panchaka_name`, left out when
+/// unnamed or under `NONE`), `BHADRA` (the vishti karana, no member),
+/// `KHARMAS` (the Sun in Sagittarius or Pisces, `member` the sign),
+/// `MALMAS` (the adhika month, `member` its amanta name) or `RIKTA`
+/// (`member` the tithi); a member is a full catalogue key.
+///
+/// `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+/// "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone", "kinds"}`:
+/// dates as `{year, month, day}` in `calendar` (Gregorian when left out),
+/// `last` the first when left out, at most 366 dates, and at least one
+/// kind. A refusal is `INVALID_ARG` named under `rangeSpans`, or
+/// `OUT_OF_RANGE` on `to`; a context without an ephemeris is
+/// `CAPABILITY`.
+///
+/// ```
+/// # #[cfg(feature = "builtin-ephemeris")] {
+/// # use teistro_ffi::context::{OptionTexts, TsContext};
+/// #
+/// # let ctx = TsContext::build(&OptionTexts::default(), teistro::Ephemeris::Builtin)?;
+/// # fn owned(mut out: teistro_ffi::string::TsString) -> String {
+/// #     // SAFETY: the library wrote `len` bytes of UTF-8 at `data`.
+/// #     let text = String::from_utf8_lossy(unsafe { core::slice::from_raw_parts(out.data, out.len) }).into_owned();
+/// #     // SAFETY: a descriptor the library wrote, freed once.
+/// #     unsafe { teistro_ffi::string::ts_string_free(&raw mut out) };
+/// #     text
+/// # }
+/// use teistro_core::Status;
+/// use teistro_ffi::panchanga::ts_almanac_range_spans;
+/// use teistro_ffi::string::TsString;
+///
+/// let request = c"{\"first\": {\"year\": 2026, \"month\": 12, \"day\": 1}, \"last\": {\"year\": 2026, \"month\": 12, \"day\": 7}, \"latitudeDeg\": 27.7172, \"longitudeDeg\": 85.324, \"utcOffsetSeconds\": 20700, \"kinds\": [\"RIKTA\"]}";
+/// let mut out = TsString::empty();
+/// // SAFETY: a live context, a NUL-terminated request and a writable slot.
+/// let status = unsafe { ts_almanac_range_spans(&raw const ctx, request.as_ptr(), &raw mut out) };
+/// assert_eq!(status, Status::Ok);
+/// let answer: serde_json::Value = serde_json::from_str(&owned(out))?;
+/// // A week holds a rikta tithi, named by its full key.
+/// let first = &answer["value"][0];
+/// assert_eq!(first["kind"], "RIKTA");
+/// assert!(first["member"].as_str().is_some_and(|key| key.starts_with("tithi.")));
+/// # }
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+///
+/// # Safety
+///
+/// `context` must be a live handle; `request_json` NUL-terminated;
+/// `out_json` valid for a write.
+#[cfg_attr(not(test), unsafe(no_mangle))]
+pub unsafe extern "C" fn ts_almanac_range_spans(
+    context: *const TsContext,
+    request_json: *const c_char,
+    out_json: *mut TsString,
+) -> Status {
+    with_context(context, |ctx| {
+        // SAFETY: the entry point's contract.
+        let asked = teistro::RangeSpansRequest::from_json(unsafe {
+            crate::support::text(request_json, "request_json")
+        }?)?;
+        let answer = ctx.sdk().almanac().range_spans(&asked)?;
+        let json = TsString::from_string(teistro_core::envelope::canonical_json(&answer));
+        // SAFETY: the entry point's contract.
+        unsafe { write_plain(out_json, "out_json", json) }
+    })
+}
+
 /// The blackouts the Sun and the Moon make over a range of civil days by
 /// the context's profile (SR-138, `03-design/panchanga-reach.md` §2),
 /// answered with `{value, provenance}` as canonical JSON.
