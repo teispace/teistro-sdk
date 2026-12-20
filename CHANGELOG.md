@@ -78,6 +78,23 @@ the previous release, not by nobody having looked.
   2026 at Kathmandu. Godhuli is not in it: the SDK does not reckon it
   yet. A muhurta carries no member or nature, since the catalogue has
   none for the fifteen. **Numbers:** none.
+- **What the geo port can now ask (#536).** A saved place's id is looked
+  up within its own id line: `PlaceLookup` and `PlaceNamesRequest` take an
+  optional `line`, and the teigeodata adapter then asks only the packs
+  whose licence names it, so an id the other line numbers is not found
+  and a retired id is followed within the line (`LookedUpPlace.moved`).
+  The SDK refuses, as `PROVIDER` on `place.line`, a place answered from
+  another line. `PlaceSearch` takes `strict` for teigeodata's tier order:
+  exact names first, then prefixes, then the rest. `NamedPlace` carries
+  `elevationM`, the place's own height from its pack, so a city with no
+  terrain under it still has one; the adapter's new `elevation` feature
+  reads it, and `terrain` turns it on. `GeoSource` carries
+  `attributions`, each pack's credit once, for an About screen; a place
+  table's source may state them too. Every new field is left out when
+  unset, so earlier answers and their hashes are unchanged; a Rust
+  caller that builds these records field by field adds the new fields.
+  The adapter's teigeodata dependencies name `version = "=1.3.0"` beside
+  their tag, so cargo-deny reads a pin, not a wildcard. **Numbers:** none.
 - **A limb's next member, a member's ordinal, and the distance between
   two places (#548).** `Catalogued::ordinal` and `from_ordinal` give
   every catalogued member's place in its kind counted from 1 (Purnima 15,

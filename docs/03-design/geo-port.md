@@ -93,7 +93,7 @@ camel-cased, as every request record is, and `JsonSchema` under `schema`.
 | type | fields | checked |
 |---|---|---|
 | `GeoPoint` | `latitude: Latitude`, `longitude: Longitude` (core's quantities) | by their constructors |
-| `GeoSource` | `name`, `version` (the provider's code), `dataVersion` (its data's release), `tzdb` (the release `zone_at`'s names come from, or `null`) | `name` and `dataVersion` not empty |
+| `GeoSource` | `name`, `version` (the provider's code), `dataVersion` (its data's release), `tzdb` (the release `zone_at`'s names come from, or `null`), `attributions` (the credits the data asks to be shown with it, each pack's notice once; left out for none, SR-171) | `name`, `dataVersion` and each credit not empty |
 | `GroundHeight` | `metres`, `source` (which dataset, as the provider names it: `SRTM GL1`, `the test table`), `resolutionM` (the data's horizontal step in metres), `datum` (the vertical datum: `EGM2008`, `EGM96`, `WGS84` for the ellipsoid) | `metres` an `Altitude`, `resolutionM` finite and positive, `source` and `datum` not empty |
 | `AdminUnit` | `level` (0 a country, then coarse to fine), `code` (ISO 3166-1 alpha-2 at level 0, ISO 3166-2 below; `null` for a unit with none, a district), `name` (the provider's, or `null`) | the code's shape, and that a subdivision's code starts with its country's |
 | `ResolvedPlace` | `latitudeDeg`, `longitudeDeg`, `zone`, `height`, `admin`, `source` | as its parts |
@@ -415,10 +415,10 @@ them as JSON unchanged:
 
 | request | fields |
 |---|---|
-| `PlaceSearch` | `query` (the text as typed; `"Name, Parent"` names a parent), `focus` (`{latitudeDeg, longitudeDeg, scaleM}` or `null`; `scaleM` defaults to 50 km), `limit` (1 to 100, default 10), `lang` (or `null`) |
+| `PlaceSearch` | `query` (the text as typed; `"Name, Parent"` names a parent), `focus` (`{latitudeDeg, longitudeDeg, scaleM}` or `null`; `scaleM` defaults to 50 km), `limit` (1 to 100, default 10), `lang` (or `null`), `strict` (rank in tiers, exact then prefix then the rest; written only when true, SR-171) |
 | `PlaceReverse` | `latitudeDeg`, `longitudeDeg`, `limit` (1 to 100, default 5), `lang` |
-| `PlaceNamesRequest` | `id`, `langs` (the languages to pick a name in; empty for none) |
-| `PlaceLookup` | `id` (as an answer gave it), `lang` (or `null`): a saved place read back (§12.9) |
+| `PlaceNamesRequest` | `id`, `langs` (the languages to pick a name in; empty for none), `line` (the id's line, left out for any; §12.9) |
+| `PlaceLookup` | `id` (as an answer gave it), `lang` (or `null`), `line` (the id's line, left out for any): a saved place read back (§12.9) |
 | `PlaceListing` | `within` (a place's id or an ISO 3166 code: `NP`, `NP-P3`), `level` (an admin level, or `null`), `kinds` (empty for every kind), `depth` (how far below `within`: 1 its children, `null` any depth; default 1), `limit` (1 to 1,000, default 100), `lang` |
 
 The SDK checks what a provider cannot be trusted to: a limit out of range
@@ -445,6 +445,7 @@ A **`NamedPlace`** is one place of the catalogue:
 | `line` | the id line the id belongs to where a provider numbers more than one (teigeodata's `odbl` main and `cc-by-4.0` lite, its D-368), `null` otherwise (§12.9) |
 | `zone` | its IANA zone (`Asia/Kathmandu`), from its own timezone area, `null` where the data gives none: a clock needs no second question |
 | `class` | what a landmark is (`temple`, `palace`, `airport`), the provider's word, `null` for any other place |
+| `elevationM` | the place's own height in metres above the geoid, as its data states it (teigeodata's per-place `elevation` component, whole metres above EGM2008), left out where none: a city abroad of every DEM still has one (SR-171) |
 
 `search` answers `FoundPlace {place, score}`, best first; `score` is the
 provider's and compares within one query only. `reverse` answers
@@ -621,6 +622,16 @@ reads it with the shapes it already has.
 1.3.0: `odbl` for a main build, `cc-by-4.0` for a lite one, and `null` for
 a pack whose manifest carries none.
 
+A caller that stored the line asks with it (SR-171): `PlaceLookup.line`
+and `PlaceNamesRequest.line` keep the question to that line's data. The
+teigeodata adapter asks a snapshot of its engine holding only the packs
+whose licence names the line, so an id the other line numbers is not
+found (`place: null`, names none) and a retired id is followed within the
+line; a pack with no licence answers only when no line is asked. The SDK
+refuses, as `PROVIDER` on `place.line`, a place answered from another line
+than the one asked; a provider with one line answers `line: null` and is
+taken at its word.
+
 ## 13. Over teigeodata's store, and on the web (SR-142)
 
 ### 13.1 teigeodata 1.1.0, then 1.2.0 and 1.3.0
@@ -685,7 +696,8 @@ shipped packs, and the web build, carry no HTTP or TLS stack.
 | (always) | `admin`, `admin-index`, `names`, `timezone`, `timezone-index`, `extra`, `shared` | the zone, the admin units, reverse, names, listings, population |
 | `mmap` | `mmap` | `open`: pack files mapped (native only) |
 | `search` | `search`, `substring` | `search` across scripts; without it a search is `CAPABILITY` on `search` (C2207) |
-| `terrain` | `dem`, `dem-coarse` | `height_at`; without it no height |
+| `terrain` | `dem`, `dem-coarse`, and the adapter's `elevation` | `height_at` and each place's own height; without it no height |
+| `elevation` | `elevation` | a place's `elevationM` alone, without the DEM readers (SR-171); without it none |
 | `zone-rules` | `tz-rules` | `time_zones()`; without it none |
 
 The default is every feature. **Lookup-only** is no `mmap` and no
@@ -719,7 +731,9 @@ LTO, one codegen unit, `panic = "abort"`, stripped) by rustc 1.100 on
 Search is the heaviest part, about 230 KB as built (118 KB gzipped)
 natively and 236 KB (109 KB) on wasm32: the fold and phonetic tables
 and the trigram matcher. `mmap` adds nothing measurable natively; it is
-not offered on wasm32.
+not offered on wasm32. The sizes predate `elevation` joining `terrain`
+(SR-171), which adds the engine's per-place height reader to lookup-only
+and the default; not yet measured.
 
 ## 14. Left for later
 

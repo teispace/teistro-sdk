@@ -167,6 +167,11 @@ pub struct NamedPlace {
     /// own word, or `null`.
     #[serde(default)]
     pub class: Option<String>,
+    /// The place's own height, in metres above the geoid, as its data
+    /// states it (a city's, read where the provider holds no terrain
+    /// there); left out where the data gives none (SR-171).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub elevation_m: Option<f64>,
 }
 
 /// A place a search found, and its score.
@@ -266,7 +271,7 @@ impl PlaceNames {
     /// ```
     /// use teistro_port_geo::{PlaceNames, PlaceNamesRequest};
     ///
-    /// let none = PlaceNames::none(&PlaceNamesRequest { id: "x".into(), langs: vec!["ne".into()] });
+    /// let none = PlaceNames::none(&PlaceNamesRequest { id: "x".into(), langs: vec!["ne".into()], line: None });
     /// assert!(none.all.is_empty() && none.best[0].name.is_none());
     /// ```
     #[must_use]
@@ -327,6 +332,12 @@ pub struct PlaceSearch {
     /// for its canonical name.
     #[serde(default)]
     pub lang: Option<String>,
+    /// Rank in strict tiers (SR-171): every exact name first, then every
+    /// prefix, then the rest, each tier ranked within itself, rather than
+    /// by one score across them; written only when true, and a provider
+    /// without tiers ranks as it always does.
+    #[serde(default, skip_serializing_if = "core::ops::Not::not")]
+    pub strict: bool,
 }
 
 /// A point to its nearest places and its units: what `geo.reverse` reads.
@@ -357,6 +368,11 @@ pub struct PlaceNamesRequest {
     /// for none.
     #[serde(default)]
     pub langs: Vec<String>,
+    /// The id line `id` belongs to (`NamedPlace::line`, SR-171): only
+    /// data of that line answers, and an id another line numbers is not
+    /// found; left out for any line.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub line: Option<String>,
 }
 
 /// A place by its id: what `geo.place` reads (SR-164). A provider follows
@@ -379,6 +395,11 @@ pub struct PlaceLookup {
     /// The language to name it in, or `null`.
     #[serde(default)]
     pub lang: Option<String>,
+    /// The id line `id` belongs to (`NamedPlace::line`, SR-171): only
+    /// data of that line answers, and an id another line numbers is not
+    /// found; left out for any line.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub line: Option<String>,
 }
 
 /// What `geo.place` answers: the place an id names, and whether the id
@@ -398,13 +419,15 @@ pub struct LookedUpPlace {
 }
 
 impl PlaceLookup {
-    /// The request checked: an id, and the language a tag.
+    /// The request checked: an id, a line when asked, and the language a
+    /// tag.
     ///
     /// # Errors
     ///
     /// `INVALID_ARG` named by the field.
     pub fn checked(&self) -> Result<(), Error> {
         written(&self.id, "id", "a place's id")?;
+        lined(self.line.as_deref())?;
         tagged(self.lang.as_deref(), "lang")
     }
 }
@@ -552,6 +575,11 @@ fn tagged(lang: Option<&str>, field: &str) -> Result<(), Error> {
     }
 }
 
+/// An id line refused when it is asked and blank.
+fn lined(line: Option<&str>) -> Result<(), Error> {
+    line.map_or(Ok(()), |line| written(line, "line", "an id line"))
+}
+
 /// `text` refused when it is empty or blank.
 fn written(text: &str, field: &str, what: &str) -> Result<(), Error> {
     if text.trim().is_empty() {
@@ -604,13 +632,15 @@ impl PlaceReverse {
 }
 
 impl PlaceNamesRequest {
-    /// The request checked: an id, and each language a tag.
+    /// The request checked: an id, a line when asked, and each language a
+    /// tag.
     ///
     /// # Errors
     ///
     /// `INVALID_ARG` named by the field.
     pub fn checked(&self) -> Result<(), Error> {
         written(&self.id, "id", "a place's id")?;
+        lined(self.line.as_deref())?;
         for (at, lang) in self.langs.iter().enumerate() {
             tagged(Some(lang), &format!("langs[{at}]"))?;
         }
@@ -695,6 +725,12 @@ impl NamedPlace {
             let field = at(why.field().unwrap_or("latitudeDeg"));
             why.with_field(field)
         })?;
+        if let Some(metres) = self.elevation_m.filter(|metres| !metres.is_finite()) {
+            return Err(
+                Error::invalid_arg(format!("a height of {metres} m is not a number"))
+                    .with_field(at("elevationM")),
+            );
+        }
         if self.kind.is_unit() != self.level.is_some() {
             return Err(Error::invalid_arg(
                 "a country or unit has an admin level, and no other place has one",
@@ -761,7 +797,7 @@ fn check_near(near: &NearPlace, root: &str) -> Result<(), Error> {
 ///
 /// let table = GeoTable::from_json(r#"{"source": {"name": "t", "version": "1", "dataVersion": "1", "tzdb": null}, "areas": []}"#)?;
 /// // A provider with no catalogue finds nothing.
-/// let asked = PlaceSearch { query: "Kathmandu".into(), focus: None, limit: 5, lang: None };
+/// let asked = PlaceSearch { query: "Kathmandu".into(), focus: None, limit: 5, lang: None, strict: false };
 /// assert!(search(&table, &asked)?.is_empty());
 /// # Ok::<(), teistro_core::error::Error>(())
 /// ```
@@ -847,11 +883,14 @@ pub fn names(provider: &dyn GeoProvider, asked: &PlaceNamesRequest) -> Result<Pl
 
 /// The place an id names, as `provider` holds it, a retired id followed to
 /// its survivor: the request checked, the answer checked, and `moved` when
-/// the place answered is under another id.
+/// the place answered is under another id. With a `line` asked, a place the
+/// provider answers from another line is its failure: a provider with one
+/// line answers none (`null`) and is taken at its word.
 ///
 /// # Errors
 ///
-/// As [`search`].
+/// As [`search`]; `PROVIDER` on `place.line` for a place of another line
+/// than the one asked.
 pub fn place(provider: &dyn GeoProvider, asked: &PlaceLookup) -> Result<LookedUpPlace, Error> {
     asked.checked()?;
     let found = provider.place(asked)?;
@@ -859,6 +898,15 @@ pub fn place(provider: &dyn GeoProvider, asked: &PlaceLookup) -> Result<LookedUp
         found
             .check("place")
             .map_err(|why| restated(why, Status::Provider))?;
+        if let (Some(line), Some(answered)) = (asked.line.as_deref(), found.line.as_deref()) {
+            if line != answered {
+                return Err(Error::new(
+                Status::Provider,
+                format!("asked a place of the `{line}` line, the provider answered one of `{answered}`"),
+            )
+            .with_field("place.line"));
+            }
+        }
     }
     Ok(LookedUpPlace {
         asked: asked.id.clone(),
@@ -943,6 +991,7 @@ mod tests {
                 version: "1".into(),
                 data_version: "1".into(),
                 tzdb: None,
+                attributions: Vec::new(),
             }
         }
 
@@ -1010,6 +1059,7 @@ mod tests {
             line: None,
             zone: Some("Asia/Kathmandu".into()),
             class: None,
+            elevation_m: None,
         }
     }
 
@@ -1042,6 +1092,7 @@ mod tests {
             focus: None,
             limit: 10,
             lang: None,
+            strict: false,
         }
     }
 
@@ -1094,6 +1145,7 @@ mod tests {
             let asked = PlaceNamesRequest {
                 id: "p1".into(),
                 langs: vec!["ne".into()],
+                line: None,
             };
             let at = GeoPoint::new(
                 teistro_core::quantity::Latitude::literal(28.2),
@@ -1114,7 +1166,8 @@ mod tests {
             bare.2,
             PlaceNames::none(&PlaceNamesRequest {
                 id: "p1".into(),
-                langs: vec!["ne".into()]
+                langs: vec!["ne".into()],
+                line: None,
             })
         );
         assert!(!bare.4);
@@ -1526,6 +1579,7 @@ mod tests {
         let asked = PlaceNamesRequest {
             id: "p1".into(),
             langs: vec!["ne".into(), "en".into()],
+            line: None,
         };
         // A provider holding no names answers none for each language.
         let none = names(&Canned::default(), &asked).unwrap();
@@ -1591,6 +1645,7 @@ mod tests {
             &PlaceNamesRequest {
                 id: " ".into(),
                 langs: Vec::new(),
+                line: None,
             },
         )
         .unwrap_err();
@@ -1600,6 +1655,7 @@ mod tests {
             &PlaceNamesRequest {
                 id: "p1".into(),
                 langs: vec!["ne".into(), "??".into()],
+                line: None,
             },
         )
         .unwrap_err();
@@ -1617,6 +1673,7 @@ mod tests {
                 PlaceLookup {
                     id: " ".into(),
                     lang: None,
+                    line: None,
                 },
                 "id",
             ),
@@ -1624,6 +1681,7 @@ mod tests {
                 PlaceLookup {
                     id: "p0".into(),
                     lang: Some("1".into()),
+                    line: None,
                 },
                 "lang",
             ),
@@ -1634,6 +1692,7 @@ mod tests {
         let asked = PlaceLookup {
             id: "p0".into(),
             lang: None,
+            line: None,
         };
         let unknown = place(&none, &asked).unwrap();
         assert_eq!((unknown.place, unknown.moved), (None, false));
@@ -1651,6 +1710,7 @@ mod tests {
         let kept = PlaceLookup {
             id: "p1".into(),
             lang: None,
+            line: None,
         };
         assert!(!place(&survivor, &kept).unwrap().moved);
         let malformed = Canned {
@@ -1665,6 +1725,132 @@ mod tests {
             (why.status, why.field()),
             (Status::Provider, Some("place.name"))
         );
+    }
+
+    /// A lookup kept to one id line (SR-171): a blank line refused, the
+    /// provider's place of the line asked taken, one of another line its
+    /// failure, and a provider with one line (`null`) taken at its word.
+    #[test]
+    fn a_lookup_of_one_line_answers_that_line() {
+        let asked = |line: &str| PlaceLookup {
+            id: "p1".into(),
+            lang: None,
+            line: Some(line.into()),
+        };
+        let none = Canned::default();
+        assert_eq!(
+            refusal(&place(&none, &asked(" ")).unwrap_err()),
+            (Status::InvalidArg, Some("line"))
+        );
+        let blank_names = PlaceNamesRequest {
+            id: "p1".into(),
+            langs: Vec::new(),
+            line: Some(String::new()),
+        };
+        assert_eq!(
+            refusal(&names(&none, &blank_names).unwrap_err()),
+            (Status::InvalidArg, Some("line"))
+        );
+        let lite = Canned {
+            looked_up: Some(NamedPlace {
+                line: Some("cc-by-4.0".into()),
+                ..pokhara()
+            }),
+            ..Canned::default()
+        };
+        let found = place(&lite, &asked("cc-by-4.0")).unwrap();
+        assert_eq!(
+            (found.place.unwrap().line.as_deref(), found.moved),
+            (Some("cc-by-4.0"), false)
+        );
+        assert_eq!(
+            refusal(&place(&lite, &asked("odbl")).unwrap_err()),
+            (Status::Provider, Some("place.line"))
+        );
+        let one_line = Canned {
+            looked_up: Some(pokhara()),
+            ..Canned::default()
+        };
+        assert!(place(&one_line, &asked("odbl")).unwrap().place.is_some());
+    }
+
+    /// The fields SR-171 added read back as written, and are left out of an
+    /// answer that has none, so a record written before them reads and
+    /// writes as it did.
+    #[test]
+    fn the_new_fields_round_trip_and_are_left_out_when_unset() {
+        let lookup: PlaceLookup =
+            serde_json::from_str(r#"{"id": "tgd:np/54s", "line": "odbl"}"#).unwrap();
+        assert_eq!(lookup.line.as_deref(), Some("odbl"));
+        assert_eq!(
+            serde_json::to_value(&lookup).unwrap(),
+            serde_json::json!({"id": "tgd:np/54s", "lang": null, "line": "odbl"})
+        );
+        let unlined = PlaceLookup {
+            line: None,
+            ..lookup
+        };
+        assert!(
+            serde_json::to_value(&unlined)
+                .unwrap()
+                .get("line")
+                .is_none()
+        );
+        let request: PlaceNamesRequest =
+            serde_json::from_str(r#"{"id": "x", "line": "cc-by-4.0"}"#).unwrap();
+        assert_eq!(
+            serde_json::from_value::<PlaceNamesRequest>(serde_json::to_value(&request).unwrap())
+                .unwrap(),
+            request
+        );
+        let strict: PlaceSearch =
+            serde_json::from_str(r#"{"query": "Pokhara", "strict": true}"#).unwrap();
+        assert!(strict.strict);
+        assert_eq!(serde_json::to_value(&strict).unwrap()["strict"], true);
+        let loose = search_for("Pokhara");
+        assert!(!loose.strict);
+        assert!(
+            serde_json::to_value(&loose)
+                .unwrap()
+                .get("strict")
+                .is_none()
+        );
+        let high = NamedPlace {
+            elevation_m: Some(822.0),
+            ..pokhara()
+        };
+        let json = serde_json::to_value(&high).unwrap();
+        assert_eq!(json["elevationM"], 822.0);
+        assert_eq!(serde_json::from_value::<NamedPlace>(json).unwrap(), high);
+        assert!(
+            serde_json::to_value(pokhara())
+                .unwrap()
+                .get("elevationM")
+                .is_none()
+        );
+        let source = GeoSource {
+            attributions: vec!["© the sources".into()],
+            ..Canned::default().source()
+        };
+        let json = serde_json::to_value(&source).unwrap();
+        assert_eq!(json["attributions"], serde_json::json!(["© the sources"]));
+        assert_eq!(serde_json::from_value::<GeoSource>(json).unwrap(), source);
+        assert!(
+            serde_json::to_value(Canned::default().source())
+                .unwrap()
+                .get("attributions")
+                .is_none()
+        );
+    }
+
+    /// A place's height that is not a number is the provider's failure.
+    #[test]
+    fn a_place_height_is_a_number() {
+        let why = malformed(NamedPlace {
+            elevation_m: Some(f64::NAN),
+            ..pokhara()
+        });
+        assert_eq!(refusal(&why), (Status::Provider, Some("[1].elevationM")));
     }
 
     #[test]

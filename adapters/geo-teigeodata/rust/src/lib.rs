@@ -330,8 +330,9 @@ pub(crate) fn failed(why: &teigeodata_engine::Error, field: &str) -> Error {
 }
 
 impl GeoProvider for TeigeodataGeo {
-    /// teigeodata, its version, and the packs of the snapshot now current,
-    /// highest precedence first, joined by ` + `.
+    /// teigeodata, its version, the packs of the snapshot now current,
+    /// highest precedence first, joined by ` + `, and their sources'
+    /// notices (`Layer::attribution`), each pack's once, in the same order.
     fn source(&self) -> GeoSource {
         let engine = self.shared.load();
         let data_version = engine
@@ -348,6 +349,7 @@ impl GeoProvider for TeigeodataGeo {
                 data_version
             },
             tzdb: tz_version(&engine),
+            attributions: attributions(&engine),
         }
     }
 
@@ -492,6 +494,21 @@ impl GeoProvider for TeigeodataGeo {
     fn list(&self, asked: &PlaceListing) -> Result<Vec<NamedPlace>, Error> {
         catalogue::list(&self.shared.load(), asked)
     }
+}
+
+/// The notices of the sources the engine's packs were built from, each
+/// pack's text once, highest precedence first: a country pack and the
+/// baseline built from the same sources share one; a pack built before
+/// manifests carried them, or with a blank one, adds none.
+fn attributions(engine: &Engine) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for text in engine.layers().filter_map(Layer::attribution) {
+        let text = text.trim();
+        if !text.is_empty() && !out.iter().any(|seen| seen == text) {
+            out.push(text.to_owned());
+        }
+    }
+    out
 }
 
 /// The tzdb release the engine's zone rules state, `None` without rules
