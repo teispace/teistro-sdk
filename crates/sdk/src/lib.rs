@@ -341,6 +341,10 @@ pub use teistro_panchanga::limb::{Cycle, LimbsThen, karana_after, karana_index};
 // The Sun's crossings of any altitude over a range of dates (#547): what
 // `sdk.almanac().sun_crossings` answers with.
 pub use teistro_panchanga::almanac::{CrossingState, SunCrossing, SunCrossingDay};
+// The sky state at a place and some instants (#558): what
+// `sdk.almanac().sky_state` asks and answers with.
+pub use area::SkyStateRequest;
+pub use teistro_panchanga::almanac::{MOST_SKY_INSTANTS, MoonLight, SkyBody, SkyMoment};
 // The season the Sun and the Moon make, in every build (SR-138,
 // `03-design/panchanga-reach.md` §2): what `sdk.almanac().blackouts` asks
 // and answers with, the rule the muhurta search's season reads.
