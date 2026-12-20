@@ -16,7 +16,7 @@
 /// from both sides; where it is required, the generated records below it
 /// are held instead.
 ///
-/// The cases compare 693 of the examples' 708 members.
+/// The cases compare 694 of the examples' 709 members.
 library;
 
 import 'dart:convert';
@@ -2619,6 +2619,25 @@ void main() {
         instants: [1.5],
         latitudeDeg: 1.5,
         longitudeDeg: 1.5,
+      ).toJson(),
+    );
+  });
+
+  test('almanac.limbDetails: LimbDetailsRequest', () {
+    _holds(
+      'almanac.limbDetails',
+      path: [],
+      dropping: [],
+      members: 1,
+      written: LimbDetailsRequest(
+        altitudeM: 1.5,
+        calendar: Calendar.julian,
+        first: DayAsked(day: 1, month: 1, year: 1),
+        last: DayAsked(day: 1, month: 1, year: 1),
+        latitudeDeg: 1.5,
+        longitudeDeg: 1.5,
+        utcOffsetSeconds: 1,
+        zone: <String, Object?>{'kind': 'IANA', 'zone': 'Asia/Kathmandu'},
       ).toJson(),
     );
   });

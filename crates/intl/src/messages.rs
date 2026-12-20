@@ -5504,6 +5504,10 @@ pub mod sdk {
         pub mod nakshatra {
         }
 
+        /// The `nakshatra_symbol` group.
+        pub mod nakshatra_symbol {
+        }
+
         /// The `nature` group.
         pub mod nature {
         }

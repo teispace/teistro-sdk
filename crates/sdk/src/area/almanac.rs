@@ -87,6 +87,7 @@ mod changes;
 mod day_plan;
 mod digest;
 mod disagreement;
+mod limb_details;
 mod sun_crossings;
 // The finders (A2-1): an election search, an observance under each
 // tradition, and a day for many people.
@@ -163,6 +164,10 @@ pub use sentences::{DaySentence, DaySentences, SentencesRequest};
 #[cfg(feature = "schema")]
 pub(crate) use sun_crossings::SunCrossingsAsked;
 pub use sun_crossings::SunCrossingsRequest;
+// Each day's limbs explained over a range (#557).
+#[cfg(feature = "schema")]
+pub(crate) use limb_details::LimbDetailsAsked;
+pub use limb_details::LimbDetailsRequest;
 // The sky state at a place and some instants (#558).
 #[cfg(feature = "schema")]
 pub(crate) use sky_state::SkyStateAsked;

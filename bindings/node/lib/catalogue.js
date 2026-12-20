@@ -350,6 +350,7 @@ export const Kind = /* @__PURE__ */ Object.freeze({
   PanchangaTerm: 'panchanga_term',
   SaturnSpell: 'saturn_spell',
   Vela: 'vela',
+  NakshatraSymbol: 'nakshatra_symbol',
 });
 
 /**
@@ -452,6 +453,7 @@ export const KindById = /* @__PURE__ */ new Map([
   [173, 'panchanga_term'],
   [174, 'saturn_spell'],
   [175, 'vela'],
+  [176, 'nakshatra_symbol'],
 ]);
 
 /** Every Graha by name. */
@@ -3619,6 +3621,61 @@ export const VelaById = /* @__PURE__ */ new Map([
   [0, 'vela.VARA_VELA'],
   [1, 'vela.KAALA_VELA'],
   [2, 'vela.KAALA_RATRI'],
+]);
+
+/** Every NakshatraSymbol by name. */
+export const NakshatraSymbol = /* @__PURE__ */ Object.freeze({
+  HorseHead: 'nakshatra_symbol.HORSE_HEAD',
+  Yoni: 'nakshatra_symbol.YONI',
+  Razor: 'nakshatra_symbol.RAZOR',
+  Cart: 'nakshatra_symbol.CART',
+  AntelopeHead: 'nakshatra_symbol.ANTELOPE_HEAD',
+  Gem: 'nakshatra_symbol.GEM',
+  House: 'nakshatra_symbol.HOUSE',
+  Arrow: 'nakshatra_symbol.ARROW',
+  Wheel: 'nakshatra_symbol.WHEEL',
+  Bed: 'nakshatra_symbol.BED',
+  Hand: 'nakshatra_symbol.HAND',
+  Pearl: 'nakshatra_symbol.PEARL',
+  CoralBead: 'nakshatra_symbol.CORAL_BEAD',
+  Gateway: 'nakshatra_symbol.GATEWAY',
+  RowOfOblations: 'nakshatra_symbol.ROW_OF_OBLATIONS',
+  Earring: 'nakshatra_symbol.EARRING',
+  LionTail: 'nakshatra_symbol.LION_TAIL',
+  ElephantTusk: 'nakshatra_symbol.ELEPHANT_TUSK',
+  ThreeFootprints: 'nakshatra_symbol.THREE_FOOTPRINTS',
+  Drum: 'nakshatra_symbol.DRUM',
+  Circle: 'nakshatra_symbol.CIRCLE',
+  Twins: 'nakshatra_symbol.TWINS',
+});
+
+/**
+ * Every NakshatraSymbol by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export const NakshatraSymbolById = /* @__PURE__ */ new Map([
+  [0, 'nakshatra_symbol.HORSE_HEAD'],
+  [1, 'nakshatra_symbol.YONI'],
+  [2, 'nakshatra_symbol.RAZOR'],
+  [3, 'nakshatra_symbol.CART'],
+  [4, 'nakshatra_symbol.ANTELOPE_HEAD'],
+  [5, 'nakshatra_symbol.GEM'],
+  [6, 'nakshatra_symbol.HOUSE'],
+  [7, 'nakshatra_symbol.ARROW'],
+  [8, 'nakshatra_symbol.WHEEL'],
+  [9, 'nakshatra_symbol.BED'],
+  [10, 'nakshatra_symbol.HAND'],
+  [11, 'nakshatra_symbol.PEARL'],
+  [12, 'nakshatra_symbol.CORAL_BEAD'],
+  [13, 'nakshatra_symbol.GATEWAY'],
+  [14, 'nakshatra_symbol.ROW_OF_OBLATIONS'],
+  [15, 'nakshatra_symbol.EARRING'],
+  [16, 'nakshatra_symbol.LION_TAIL'],
+  [17, 'nakshatra_symbol.ELEPHANT_TUSK'],
+  [18, 'nakshatra_symbol.THREE_FOOTPRINTS'],
+  [19, 'nakshatra_symbol.DRUM'],
+  [20, 'nakshatra_symbol.CIRCLE'],
+  [21, 'nakshatra_symbol.TWINS'],
 ]);
 
 /** Every Status by name. */

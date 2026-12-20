@@ -1111,7 +1111,9 @@ test('every catalogue enum has a complete id table', () => {
   // 1651 since a period's nature, `period_nature`'s three (#534), the
   // rites, `muhurta_rite`'s twenty-one (#549), and the velas, `vela`'s three
   // (#533), each with its member of `TsKind`.
-  assert.equal(entries, 1651, 'every member of every enum is in a table');
+  // 1674 since the nakshatras' figures, `nakshatra_symbol`'s twenty-two,
+  // with its member of `TsKind` (#557).
+  assert.equal(entries, 1674, 'every member of every enum is in a table');
 });
 
 test('a birth with no time is refused, or reported, but never guessed', () => {

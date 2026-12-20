@@ -128,6 +128,7 @@ from .catalogue import (
     MundaneKind,
     Nadi,
     Nakshatra,
+    NakshatraSymbol,
     NameVarga,
     Nature,
     NodeObstruction,
@@ -4998,6 +4999,13 @@ class TeistroLibrary:
             ctypes.POINTER(_StringStruct),
         ]
         self.ts_almanac_sun_crossings.restype = ctypes.c_int32
+        self.ts_almanac_limb_details: Any = library.ts_almanac_limb_details
+        self.ts_almanac_limb_details.argtypes = [
+            ctypes.POINTER(_Context),
+            ctypes.c_char_p,
+            ctypes.POINTER(_StringStruct),
+        ]
+        self.ts_almanac_limb_details.restype = ctypes.c_int32
         self.ts_almanac_blackouts: Any = library.ts_almanac_blackouts
         self.ts_almanac_blackouts.argtypes = [
             ctypes.POINTER(_Context),
@@ -7578,6 +7586,46 @@ class TeistroContext:
             owned.append(_request_json)
             _out_json = _StringStruct()
             status = Status(self._lib.ts_almanac_sun_crossings(
+                self._raw,
+                _request_json,
+                ctypes.byref(_out_json),
+            ))
+            if status != Status.OK:
+                self._raise(status)
+            owned.clear()
+            json = _take_string(self._lib, _out_json)
+            return json
+
+    def almanac_limb_details(self, request_json: str) -> str:
+        """Each day's limbs explained over a range of dates (#557), answered with
+        `{value, provenance}` as canonical JSON.
+
+        `value` is one record a date, in order: `date`, `sunrise` and
+        `nextSunrise` (UTC Julian days), `atSunrise` (the Sun's and the Moon's
+        sidereal longitudes then, with the elongation and the yoga's sum, in
+        degrees), and `tithi`, `nakshatra`, `yoga` and `karana`, each a list of
+        the members the day holds in order. A member is `{member, index, count,
+        fromDeg, toDeg, whole, inside, sunrises}`: its place in its cycle from
+        1 (a karana's half-tithi of the month, 1 to 60), the cycle's length,
+        the arc of the angle it stands for, when it ran and the part inside the
+        day, and which of the day's two sunrises it held (`OPENING`, `NEXT`,
+        `BOTH` a vriddhi, `NEITHER` a kshaya). A nakshatra adds `padas`, four
+        `{pada, sign, fromDeg, toDeg, at}`: the navamsha sign and when the Moon
+        was in it.
+
+        `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+        "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone"}`: dates as
+        `{year, month, day}` in `calendar` (Gregorian when left out), `last`
+        the first when left out, at most 366 dates. A refusal is `INVALID_ARG`
+        named under `limbDetails`, or `OUT_OF_RANGE` on `to`; a context without
+        an ephemeris is `CAPABILITY`.
+        """
+        with self._lock:
+            owned: list[Any] = []
+            _request_json = request_json.encode("utf-8")
+            owned.append(_request_json)
+            _out_json = _StringStruct()
+            status = Status(self._lib.ts_almanac_limb_details(
                 self._raw,
                 _request_json,
                 ctypes.byref(_out_json),

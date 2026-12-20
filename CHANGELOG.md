@@ -12,6 +12,26 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **Each day's limbs explained (#557).** `almanac.limbDetails` answers,
+  for every date of a range, the Sun's and the Moon's sidereal longitudes
+  at the sunrise with the elongation and the yoga's sum, and each tithi,
+  nakshatra, yoga and karana the day holds with its place in its cycle
+  (a karana's half-tithi of the month, 1 to 60, so the repeating karanas
+  are told apart), the arc of the angle it stands for, when it ran, and
+  which of the day's two sunrises it held: `BOTH` is a vriddhi, `NEITHER`
+  a kshaya. Each nakshatra carries its four padas with their times and
+  navamsha signs. The members and times are the day's own, read in the
+  same sky; a test holds two months at Kathmandu to the days' answers
+  and finds a vriddhi and a kshaya in them. The reference facts beside
+  them are catalogue attributes: the new `nakshatra_symbol` kind (number
+  176) gives each nakshatra its figure, from Burgess's notes to the
+  Surya-Siddhanta (1860), named in all five locales; Shatabhisha's circle
+  is marked unverified, since the sentence giving it is illegible in both
+  scans read. A tithi's deity and class, a nakshatra's lord, deity, gana
+  and pada syllables, a yoga's lord and auspiciousness and a karana's
+  deity and motion were already there. Every binding reads the record
+  through its generated JSON entry; no hand-written binding code.
+  **Numbers:** none.
 - **A limb's next member, a member's ordinal, and the distance between
   two places (#548).** `Catalogued::ordinal` and `from_ordinal` give
   every catalogued member's place in its kind counted from 1 (Purnima 15,

@@ -10363,5 +10363,117 @@
       "prose": "कालरात्रि",
       "iast": "Kāla-rātri"
     }
+  },
+  "nakshatra_symbol": {
+    "HORSE_HEAD": {
+      "name": "घोडाको टाउको",
+      "prose": "घोडाको टाउको",
+      "iast": "turagamukham"
+    },
+    "YONI": {
+      "name": "योनि",
+      "prose": "योनि",
+      "iast": "yoniḥ"
+    },
+    "RAZOR": {
+      "name": "छुरा",
+      "prose": "छुरा",
+      "iast": "kṣuraḥ"
+    },
+    "CART": {
+      "name": "गाडा",
+      "prose": "गाडा",
+      "iast": "śakaṭam"
+    },
+    "ANTELOPE_HEAD": {
+      "name": "मृगको टाउको",
+      "prose": "मृगको टाउको",
+      "iast": "mṛgaśiraḥ"
+    },
+    "GEM": {
+      "name": "मणि",
+      "prose": "मणि",
+      "iast": "maṇiḥ"
+    },
+    "HOUSE": {
+      "name": "घर",
+      "prose": "घर",
+      "iast": "gṛham"
+    },
+    "ARROW": {
+      "name": "बाण",
+      "prose": "बाण",
+      "iast": "śaraḥ"
+    },
+    "WHEEL": {
+      "name": "चक्र",
+      "prose": "चक्र",
+      "iast": "cakram"
+    },
+    "BED": {
+      "name": "खाट",
+      "prose": "खाट",
+      "iast": "khaṭvā"
+    },
+    "HAND": {
+      "name": "हात",
+      "prose": "हात",
+      "iast": "hastaḥ"
+    },
+    "PEARL": {
+      "name": "मोती",
+      "prose": "मोती",
+      "iast": "muktā"
+    },
+    "CORAL_BEAD": {
+      "name": "मुगा",
+      "prose": "मुगा",
+      "iast": "pravālam"
+    },
+    "GATEWAY": {
+      "name": "तोरण",
+      "prose": "तोरण",
+      "iast": "toraṇam"
+    },
+    "ROW_OF_OBLATIONS": {
+      "name": "बलि",
+      "prose": "बलि",
+      "iast": "baliḥ"
+    },
+    "EARRING": {
+      "name": "कुण्डल",
+      "prose": "कुण्डल",
+      "iast": "kuṇḍalam"
+    },
+    "LION_TAIL": {
+      "name": "सिंहको पुच्छर",
+      "prose": "सिंहको पुच्छर",
+      "iast": "siṃhapuccham"
+    },
+    "ELEPHANT_TUSK": {
+      "name": "हात्तीको दाँत",
+      "prose": "हात्तीको दाँत",
+      "iast": "gajadantaḥ"
+    },
+    "THREE_FOOTPRINTS": {
+      "name": "तीन पाइला",
+      "prose": "तीन पाइला",
+      "iast": "tripadam"
+    },
+    "DRUM": {
+      "name": "मृदङ्ग",
+      "prose": "मृदङ्ग",
+      "iast": "mṛdaṅgaḥ"
+    },
+    "CIRCLE": {
+      "name": "वृत्त",
+      "prose": "वृत्त",
+      "iast": "vṛttam"
+    },
+    "TWINS": {
+      "name": "जुम्ल्याहा",
+      "prose": "जुम्ल्याहा",
+      "iast": "yamalam"
+    }
   }
 }

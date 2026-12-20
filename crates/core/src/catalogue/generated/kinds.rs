@@ -220,9 +220,11 @@ pub enum Kind {
     SaturnSpell = 174,
     /// The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.
     Vela = 175,
+    /// The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member.
+    NakshatraSymbol = 176,
 }
 
-const BY_NAME: [(&str, Kind); 102] = [
+const BY_NAME: [(&str, Kind); 103] = [
     ("agni_vasa", Kind::AgniVasa),
     ("ashubha_yoga", Kind::AshubhaYoga),
     ("auspiciousness", Kind::Auspiciousness),
@@ -281,6 +283,7 @@ const BY_NAME: [(&str, Kind); 102] = [
     ("mundane_kind", Kind::MundaneKind),
     ("nadi", Kind::Nadi),
     ("nakshatra", Kind::Nakshatra),
+    ("nakshatra_symbol", Kind::NakshatraSymbol),
     ("nature", Kind::Nature),
     ("observance", Kind::Observance),
     ("paksha", Kind::Paksha),
@@ -329,7 +332,7 @@ const BY_NAME: [(&str, Kind); 102] = [
 
 impl Kind {
     /// Every kind, by number.
-    pub const ALL: [Kind; 102] = [
+    pub const ALL: [Kind; 103] = [
         Kind::Graha,
         Kind::Rashi,
         Kind::Nakshatra,
@@ -432,6 +435,7 @@ impl Kind {
         Kind::PanchangaTerm,
         Kind::SaturnSpell,
         Kind::Vela,
+        Kind::NakshatraSymbol,
     ];
 
     /// The kind's name, the first segment of its members' full keys.
@@ -546,6 +550,7 @@ impl Kind {
             Kind::PanchangaTerm => "panchanga_term",
             Kind::SaturnSpell => "saturn_spell",
             Kind::Vela => "vela",
+            Kind::NakshatraSymbol => "nakshatra_symbol",
         }
     }
 
@@ -674,6 +679,7 @@ impl Kind {
             Kind::PanchangaTerm => 10,
             Kind::SaturnSpell => 7,
             Kind::Vela => 3,
+            Kind::NakshatraSymbol => 22,
         }
     }
 

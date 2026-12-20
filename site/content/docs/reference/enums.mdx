@@ -106,6 +106,7 @@ A kind: a family of entities sharing one key type. The number is the high half o
 | `TS_KIND_PANCHANGA_TERM` | 173 | A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts. |
 | `TS_KIND_SATURN_SPELL` | 174 | A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T. |
 | `TS_KIND_VELA` | 175 | The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun. |
+| `TS_KIND_NAKSHATRA_SYMBOL` | 176 | The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member. |
 
 ## ts_graha
 
@@ -1832,6 +1833,35 @@ The three censured stretches an almanac marks beside the choghadiya (#533): the 
 | `TS_VELA_VARA_VELA` | 0 | Vara vela (barbela): an eighth of the daylight fixed by the vara, the fourth on Sunday, the seventh on Monday, the second on Tuesday, the fifth on Wednesday, the eighth on Thursday, the third on Friday and the sixth on Saturday |
 | `TS_VELA_KAALA_VELA` | 1 | Kaala vela (kaalbela): the daylight's eighth ruled by Saturn, the Kaal choghadiya, both of them on a Saturday, whose first and last eighths are Saturn's |
 | `TS_VELA_KAALA_RATRI` | 2 | Kaala ratri (kaalratri): the night's eighth ruled by Mercury, the Laabh choghadiya of the night, both of them on a Saturday night, whose first and last eighths are Mercury's |
+
+## ts_nakshatra_symbol
+
+The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member. Members are the catalogue's ids; the full key id is `(TS_KIND_NAKSHATRA_SYMBOL << 16) | member`.
+
+| member | value | what it is |
+|---|---|---|
+| `TS_NAKSHATRA_SYMBOL_HORSE_HEAD` | 0 | A horse's head |
+| `TS_NAKSHATRA_SYMBOL_YONI` | 1 | The yoni |
+| `TS_NAKSHATRA_SYMBOL_RAZOR` | 2 | A razor |
+| `TS_NAKSHATRA_SYMBOL_CART` | 3 | A wain or cart |
+| `TS_NAKSHATRA_SYMBOL_ANTELOPE_HEAD` | 4 | An antelope's head |
+| `TS_NAKSHATRA_SYMBOL_GEM` | 5 | A gem |
+| `TS_NAKSHATRA_SYMBOL_HOUSE` | 6 | A house |
+| `TS_NAKSHATRA_SYMBOL_ARROW` | 7 | An arrow |
+| `TS_NAKSHATRA_SYMBOL_WHEEL` | 8 | A wheel |
+| `TS_NAKSHATRA_SYMBOL_BED` | 9 | A bed or couch |
+| `TS_NAKSHATRA_SYMBOL_HAND` | 10 | A hand |
+| `TS_NAKSHATRA_SYMBOL_PEARL` | 11 | A pearl |
+| `TS_NAKSHATRA_SYMBOL_CORAL_BEAD` | 12 | A coral bead |
+| `TS_NAKSHATRA_SYMBOL_GATEWAY` | 13 | A decorated gateway (torana) |
+| `TS_NAKSHATRA_SYMBOL_ROW_OF_OBLATIONS` | 14 | A row of oblations (bali) |
+| `TS_NAKSHATRA_SYMBOL_EARRING` | 15 | An ear-ring |
+| `TS_NAKSHATRA_SYMBOL_LION_TAIL` | 16 | A lion's tail |
+| `TS_NAKSHATRA_SYMBOL_ELEPHANT_TUSK` | 17 | An elephant's tusk |
+| `TS_NAKSHATRA_SYMBOL_THREE_FOOTPRINTS` | 18 | Three footprints |
+| `TS_NAKSHATRA_SYMBOL_DRUM` | 19 | A drum or tabor |
+| `TS_NAKSHATRA_SYMBOL_CIRCLE` | 20 | A circle |
+| `TS_NAKSHATRA_SYMBOL_TWINS` | 21 | Twins |
 
 ## ts_status
 

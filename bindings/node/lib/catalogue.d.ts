@@ -350,7 +350,8 @@ export type Kind =
   | 'muhurta_rite'
   | 'panchanga_term'
   | 'saturn_spell'
-  | 'vela';
+  | 'vela'
+  | 'nakshatra_symbol';
 
 /** Every Kind by name; the values are the strings the union accepts. */
 export declare const Kind: {
@@ -734,6 +735,10 @@ export declare const Kind: {
    * The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.
    */
   readonly Vela: 'vela';
+  /**
+   * The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member.
+   */
+  readonly NakshatraSymbol: 'nakshatra_symbol';
 };
 
 /**
@@ -7376,6 +7381,132 @@ export declare const Vela: {
  * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
  */
 export declare const VelaById: ReadonlyMap<number, Vela>;
+
+/**
+ * The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member. Members are the catalogue's ids; the full key id is `(TS_KIND_NAKSHATRA_SYMBOL << 16) | member`.
+ */
+export type NakshatraSymbol =
+  | 'nakshatra_symbol.HORSE_HEAD'
+  | 'nakshatra_symbol.YONI'
+  | 'nakshatra_symbol.RAZOR'
+  | 'nakshatra_symbol.CART'
+  | 'nakshatra_symbol.ANTELOPE_HEAD'
+  | 'nakshatra_symbol.GEM'
+  | 'nakshatra_symbol.HOUSE'
+  | 'nakshatra_symbol.ARROW'
+  | 'nakshatra_symbol.WHEEL'
+  | 'nakshatra_symbol.BED'
+  | 'nakshatra_symbol.HAND'
+  | 'nakshatra_symbol.PEARL'
+  | 'nakshatra_symbol.CORAL_BEAD'
+  | 'nakshatra_symbol.GATEWAY'
+  | 'nakshatra_symbol.ROW_OF_OBLATIONS'
+  | 'nakshatra_symbol.EARRING'
+  | 'nakshatra_symbol.LION_TAIL'
+  | 'nakshatra_symbol.ELEPHANT_TUSK'
+  | 'nakshatra_symbol.THREE_FOOTPRINTS'
+  | 'nakshatra_symbol.DRUM'
+  | 'nakshatra_symbol.CIRCLE'
+  | 'nakshatra_symbol.TWINS'
+  | 'unknown';
+
+/** Every NakshatraSymbol by name; the values are the strings the union accepts. */
+export declare const NakshatraSymbol: {
+  /**
+   * A horse's head
+   */
+  readonly HorseHead: 'nakshatra_symbol.HORSE_HEAD';
+  /**
+   * The yoni
+   */
+  readonly Yoni: 'nakshatra_symbol.YONI';
+  /**
+   * A razor
+   */
+  readonly Razor: 'nakshatra_symbol.RAZOR';
+  /**
+   * A wain or cart
+   */
+  readonly Cart: 'nakshatra_symbol.CART';
+  /**
+   * An antelope's head
+   */
+  readonly AntelopeHead: 'nakshatra_symbol.ANTELOPE_HEAD';
+  /**
+   * A gem
+   */
+  readonly Gem: 'nakshatra_symbol.GEM';
+  /**
+   * A house
+   */
+  readonly House: 'nakshatra_symbol.HOUSE';
+  /**
+   * An arrow
+   */
+  readonly Arrow: 'nakshatra_symbol.ARROW';
+  /**
+   * A wheel
+   */
+  readonly Wheel: 'nakshatra_symbol.WHEEL';
+  /**
+   * A bed or couch
+   */
+  readonly Bed: 'nakshatra_symbol.BED';
+  /**
+   * A hand
+   */
+  readonly Hand: 'nakshatra_symbol.HAND';
+  /**
+   * A pearl
+   */
+  readonly Pearl: 'nakshatra_symbol.PEARL';
+  /**
+   * A coral bead
+   */
+  readonly CoralBead: 'nakshatra_symbol.CORAL_BEAD';
+  /**
+   * A decorated gateway (torana)
+   */
+  readonly Gateway: 'nakshatra_symbol.GATEWAY';
+  /**
+   * A row of oblations (bali)
+   */
+  readonly RowOfOblations: 'nakshatra_symbol.ROW_OF_OBLATIONS';
+  /**
+   * An ear-ring
+   */
+  readonly Earring: 'nakshatra_symbol.EARRING';
+  /**
+   * A lion's tail
+   */
+  readonly LionTail: 'nakshatra_symbol.LION_TAIL';
+  /**
+   * An elephant's tusk
+   */
+  readonly ElephantTusk: 'nakshatra_symbol.ELEPHANT_TUSK';
+  /**
+   * Three footprints
+   */
+  readonly ThreeFootprints: 'nakshatra_symbol.THREE_FOOTPRINTS';
+  /**
+   * A drum or tabor
+   */
+  readonly Drum: 'nakshatra_symbol.DRUM';
+  /**
+   * A circle
+   */
+  readonly Circle: 'nakshatra_symbol.CIRCLE';
+  /**
+   * Twins
+   */
+  readonly Twins: 'nakshatra_symbol.TWINS';
+};
+
+/**
+ * Every NakshatraSymbol by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export declare const NakshatraSymbolById: ReadonlyMap<number, NakshatraSymbol>;
 
 /**
  * The status of a call, with the code it has at the C boundary.

@@ -1318,5 +1318,29 @@
     "VARA_VELA": {},
     "KAALA_VELA": {},
     "KAALA_RATRI": {}
+  },
+  "nakshatra_symbol": {
+    "HORSE_HEAD": {},
+    "YONI": {},
+    "RAZOR": {},
+    "CART": {},
+    "ANTELOPE_HEAD": {},
+    "GEM": {},
+    "HOUSE": {},
+    "ARROW": {},
+    "WHEEL": {},
+    "BED": {},
+    "HAND": {},
+    "PEARL": {},
+    "CORAL_BEAD": {},
+    "GATEWAY": {},
+    "ROW_OF_OBLATIONS": {},
+    "EARRING": {},
+    "LION_TAIL": {},
+    "ELEPHANT_TUSK": {},
+    "THREE_FOOTPRINTS": {},
+    "DRUM": {},
+    "CIRCLE": {},
+    "TWINS": {}
   }
 }

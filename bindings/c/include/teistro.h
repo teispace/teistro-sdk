@@ -642,6 +642,10 @@ typedef enum ts_kind {
      * The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.
      */
     TS_KIND_VELA = 175,
+    /**
+     * The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member.
+     */
+    TS_KIND_NAKSHATRA_SYMBOL = 176,
 } ts_kind;
 
 /**
@@ -5647,6 +5651,102 @@ typedef enum ts_vela {
     /** A member this build does not know: from a newer library or a runtime registration. */
     TS_VELA_UNKNOWN = -1,
 } ts_vela;
+
+/**
+ * The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member. Members are the catalogue's ids; the full key id is `(TS_KIND_NAKSHATRA_SYMBOL << 16) | member`.
+ */
+typedef enum ts_nakshatra_symbol {
+    /**
+     * A horse's head
+     */
+    TS_NAKSHATRA_SYMBOL_HORSE_HEAD = 0,
+    /**
+     * The yoni
+     */
+    TS_NAKSHATRA_SYMBOL_YONI = 1,
+    /**
+     * A razor
+     */
+    TS_NAKSHATRA_SYMBOL_RAZOR = 2,
+    /**
+     * A wain or cart
+     */
+    TS_NAKSHATRA_SYMBOL_CART = 3,
+    /**
+     * An antelope's head
+     */
+    TS_NAKSHATRA_SYMBOL_ANTELOPE_HEAD = 4,
+    /**
+     * A gem
+     */
+    TS_NAKSHATRA_SYMBOL_GEM = 5,
+    /**
+     * A house
+     */
+    TS_NAKSHATRA_SYMBOL_HOUSE = 6,
+    /**
+     * An arrow
+     */
+    TS_NAKSHATRA_SYMBOL_ARROW = 7,
+    /**
+     * A wheel
+     */
+    TS_NAKSHATRA_SYMBOL_WHEEL = 8,
+    /**
+     * A bed or couch
+     */
+    TS_NAKSHATRA_SYMBOL_BED = 9,
+    /**
+     * A hand
+     */
+    TS_NAKSHATRA_SYMBOL_HAND = 10,
+    /**
+     * A pearl
+     */
+    TS_NAKSHATRA_SYMBOL_PEARL = 11,
+    /**
+     * A coral bead
+     */
+    TS_NAKSHATRA_SYMBOL_CORAL_BEAD = 12,
+    /**
+     * A decorated gateway (torana)
+     */
+    TS_NAKSHATRA_SYMBOL_GATEWAY = 13,
+    /**
+     * A row of oblations (bali)
+     */
+    TS_NAKSHATRA_SYMBOL_ROW_OF_OBLATIONS = 14,
+    /**
+     * An ear-ring
+     */
+    TS_NAKSHATRA_SYMBOL_EARRING = 15,
+    /**
+     * A lion's tail
+     */
+    TS_NAKSHATRA_SYMBOL_LION_TAIL = 16,
+    /**
+     * An elephant's tusk
+     */
+    TS_NAKSHATRA_SYMBOL_ELEPHANT_TUSK = 17,
+    /**
+     * Three footprints
+     */
+    TS_NAKSHATRA_SYMBOL_THREE_FOOTPRINTS = 18,
+    /**
+     * A drum or tabor
+     */
+    TS_NAKSHATRA_SYMBOL_DRUM = 19,
+    /**
+     * A circle
+     */
+    TS_NAKSHATRA_SYMBOL_CIRCLE = 20,
+    /**
+     * Twins
+     */
+    TS_NAKSHATRA_SYMBOL_TWINS = 21,
+    /** A member this build does not know: from a newer library or a runtime registration. */
+    TS_NAKSHATRA_SYMBOL_UNKNOWN = -1,
+} ts_nakshatra_symbol;
 
 /**
  * The status of a call, with the code it has at the C boundary.
@@ -12188,6 +12288,34 @@ ts_status ts_almanac_limb_angles(const ts_context * context, const char * reques
  * `out_json` valid for a write.
  */
 ts_status ts_almanac_sun_crossings(const ts_context * context, const char * request_json, ts_string * out_json);
+
+/**
+ * Each day's limbs explained over a range of dates (#557), answered with
+ * `{value, provenance}` as canonical JSON.
+ *
+ * `value` is one record a date, in order: `date`, `sunrise` and
+ * `nextSunrise` (UTC Julian days), `atSunrise` (the Sun's and the Moon's
+ * sidereal longitudes then, with the elongation and the yoga's sum, in
+ * degrees), and `tithi`, `nakshatra`, `yoga` and `karana`, each a list of
+ * the members the day holds in order. A member is `{member, index, count,
+ * fromDeg, toDeg, whole, inside, sunrises}`: its place in its cycle from
+ * 1 (a karana's half-tithi of the month, 1 to 60), the cycle's length,
+ * the arc of the angle it stands for, when it ran and the part inside the
+ * day, and which of the day's two sunrises it held (`OPENING`, `NEXT`,
+ * `BOTH` a vriddhi, `NEITHER` a kshaya). A nakshatra adds `padas`, four
+ * `{pada, sign, fromDeg, toDeg, at}`: the navamsha sign and when the Moon
+ * was in it.
+ *
+ * `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+ * "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone"}`: dates as
+ * `{year, month, day}` in `calendar` (Gregorian when left out), `last`
+ * the first when left out, at most 366 dates. A refusal is `INVALID_ARG`
+ * named under `limbDetails`, or `OUT_OF_RANGE` on `to`; a context without
+ * an ephemeris is `CAPABILITY`.
+ * Safety: `context` must be a live handle; `request_json` NUL-terminated;
+ * `out_json` valid for a write.
+ */
+ts_status ts_almanac_limb_details(const ts_context * context, const char * request_json, ts_string * out_json);
 
 /**
  * The blackouts the Sun and the Moon make over a range of civil days by

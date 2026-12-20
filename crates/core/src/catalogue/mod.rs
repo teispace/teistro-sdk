@@ -521,6 +521,42 @@ mod tests {
 
     use super::*;
 
+    /// Each nakshatra is drawn as Burgess's notes to the Surya-Siddhanta
+    /// give its figure (#557); a figure two share is one member.
+    #[test]
+    fn every_nakshatra_has_its_figure() {
+        assert_eq!(
+            Nakshatra::Ashwini.attributes().symbol,
+            NakshatraSymbol::HorseHead
+        );
+        assert_eq!(
+            Nakshatra::Krittika.attributes().symbol,
+            NakshatraSymbol::Razor
+        );
+        assert_eq!(
+            Nakshatra::Shravana.attributes().symbol,
+            NakshatraSymbol::ThreeFootprints
+        );
+        // Punarvasu and Magha are both houses; Dhanishtha and Revati both drums.
+        assert_eq!(
+            Nakshatra::Punarvasu.attributes().symbol,
+            Nakshatra::Magha.attributes().symbol
+        );
+        assert_eq!(
+            Nakshatra::Dhanishtha.attributes().symbol,
+            Nakshatra::Revati.attributes().symbol
+        );
+        // Every figure is some nakshatra's.
+        for symbol in NakshatraSymbol::ALL {
+            assert!(
+                Nakshatra::ALL
+                    .iter()
+                    .any(|star| star.attributes().symbol == symbol),
+                "{symbol:?}"
+            );
+        }
+    }
+
     #[test]
     fn a_choghadiya_and_a_kaala_read_three_natures() {
         // C2447 (#534): Char and Gulika are printed neutral, not good or bad.
