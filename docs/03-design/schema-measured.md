@@ -123,7 +123,7 @@ A null here is a real answer and not a missing one — no war, no
 sankranti that day, no combustion orbs for a body that cannot be combust
 — which is why the field is written rather than skipped.
 
-## 7. The layer reads back, and 16 types do not derive it
+## 7. The layer reads back, and 17 types do not derive it
 
 A schema's most valuable consumer is the SDK itself: a stored document
 is worth validating precisely because something will try to read it
@@ -133,13 +133,13 @@ later. Counting the derives over the layer's own source:
 |---|---|---|
 | `serial` | 7 | 6 |
 | `chart` | 19 | 16 |
-| `panchanga` | 205 | 199 |
+| `panchanga` | 206 | 199 |
 | `vargas` | 9 | 5 |
 | `state` | 12 | 12 |
 | `aspect` | 10 | 8 |
 | `points` | 5 | 5 |
 | `houses` | 5 | 5 |
-| **total** | **272** | **256** |
+| **total** | **273** | **256** |
 
 Each type that serialises without a derived reader, found where its
 derive names `Serialize` and not `Deserialize`, with how it is read
@@ -157,6 +157,7 @@ instead:
 | `panchanga` | `HouseholdInput` | private, only hashed |
 | `panchanga` | `DeathTimeInput` | private, only hashed |
 | `panchanga` | `FirstYearInput` | private, only hashed |
+| `panchanga` | `LimbsThen` | no reader |
 | `vargas` | `Map` | read inside its owner |
 | `vargas` | `Spans` | read inside its owner |
 | `vargas` | `Group` | read inside its owner |
@@ -187,8 +188,8 @@ check.
 A type read inside its owner is a part of one of those values (a
 scheme's map, spans and groups) and comes back when its owner does. A
 private one is what an answer's `input_hash` is cut from: it is written
-only to be hashed and no document holds it. That leaves 1 with no reader
-at all: `ChartAngles`.
+only to be hashed and no document holds it. That leaves 2 with no reader
+at all: `ChartAngles`, `LimbsThen`.
 
 `serial-measured.md` found the opposite end of this shape —
 `ChartFoundation` derived no `Serialize`, so the SDK could not publish a
