@@ -87,6 +87,7 @@ mod changes;
 mod day_plan;
 mod digest;
 mod disagreement;
+mod range_spans;
 mod limb_details;
 mod sun_crossings;
 // The finders (A2-1): an election search, an observance under each
@@ -166,6 +167,10 @@ pub use sentences::{DaySentence, DaySentences, SentencesRequest};
 #[cfg(feature = "schema")]
 pub(crate) use sun_crossings::SunCrossingsAsked;
 pub use sun_crossings::SunCrossingsRequest;
+// The spans of a range of days, by kind (#555).
+#[cfg(feature = "schema")]
+pub(crate) use range_spans::RangeSpansAsked;
+pub use range_spans::RangeSpansRequest;
 // Each day's limbs explained over a range (#557).
 #[cfg(feature = "schema")]
 pub(crate) use limb_details::LimbDetailsAsked;
