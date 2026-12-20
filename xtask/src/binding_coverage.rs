@@ -460,18 +460,25 @@ pub(crate) fn raised(
 /// and minor version. A patch release fixes the tool, not what it counts,
 /// and an exact match turned the nightly matrix red on Node 22.23.4 to
 /// 22.23.5 and Dart 3.14.0 to 3.14.1 with nothing measured differently.
+///
+/// Node counts with V8, and a Node line keeps one V8 for its whole life,
+/// so for Node the major version is the counter: the minor rises every
+/// month or so, and 22.23 to 22.24 kept the nightly matrix red from
+/// 2026-12-17 with the same V8 counting.
 fn same_counter(a: &str, b: &str) -> bool {
-    fn minor(tool: &str) -> &str {
+    fn counter(tool: &str) -> &str {
         let Some((name, version)) = tool.rsplit_once(' ') else {
             return tool;
         };
-        let mut dots = version.match_indices('.').map(|(at, _)| at);
-        match (dots.next(), dots.next()) {
-            (Some(_), Some(second)) => tool.get(..name.len() + 1 + second).unwrap_or(tool),
-            _ => tool,
-        }
+        let kept = if name == "node" { 1 } else { 2 };
+        let end = version
+            .match_indices('.')
+            .map(|(at, _)| at)
+            .nth(kept - 1)
+            .unwrap_or(version.len());
+        tool.get(..name.len() + 1 + end).unwrap_or(tool)
     }
-    minor(a) == minor(b)
+    counter(a) == counter(b)
 }
 
 /// What a run says against the floors: a binding under either, a floored
@@ -567,7 +574,15 @@ mod tests {
         assert!(same_counter("node 22.23.4", "node 22.23.5"));
         assert!(same_counter("dart 3.14.0", "dart 3.14.1"));
         assert!(same_counter("jacoco 2", "jacoco 2"));
-        assert!(!same_counter("node 22.23.4", "node 22.24.0"));
+        assert!(!same_counter("dart 3.14.1", "dart 3.15.0"));
+        assert!(!same_counter("coverage.py 7.6.1", "coverage.py 7.7.0"));
+    }
+
+    #[test]
+    fn node_counts_alike_across_a_line_and_not_across_lines() {
+        assert!(same_counter("node 22.23.4", "node 22.24.0"));
+        assert!(same_counter("node 22", "node 22"));
+        assert!(!same_counter("node 22.24.0", "node 24.1.0"));
         assert!(!same_counter("node 22.23.4", "dart 22.23.4"));
         assert!(!same_counter("jacoco 2", "jacoco 3"));
     }

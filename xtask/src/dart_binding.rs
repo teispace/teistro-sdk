@@ -245,6 +245,14 @@ pub(crate) fn check(root: &Path) -> i32 {
                 // The layer's coverage is the suite's, not the leak checks'.
                 if select == "-x" {
                     suite.args(&measuring);
+                } else {
+                    // glibc's `mallinfo2`, which the leak checks read on
+                    // Linux, counts the main arena alone: a `malloc` from
+                    // one of the VM's threads lands in another arena, and
+                    // the control's 4 KiB a cycle went unseen on most
+                    // nights of December 2026 (verify, linux-arm64 and
+                    // x64). One arena makes every allocation one it counts.
+                    suite.env("MALLOC_ARENA_MAX", "1");
                 }
                 step(
                     suite
