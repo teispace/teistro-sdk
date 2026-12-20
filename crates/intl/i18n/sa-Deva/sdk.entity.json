@@ -10017,5 +10017,117 @@
       "prose": "अष्टमशनि",
       "iast": "Aṣṭama Śani"
     }
+  },
+  "rite": {
+    "VIVAHA": {
+      "name": "विवाह",
+      "prose": "विवाह",
+      "iast": "Vivāha"
+    },
+    "UPANAYANA": {
+      "name": "उपनयन",
+      "prose": "उपनयन",
+      "iast": "Upanayana"
+    },
+    "ANNAPRASHANA": {
+      "name": "अन्नप्राशन",
+      "prose": "अन्नप्राशन",
+      "iast": "Annaprāśana"
+    },
+    "NAMAKARANA": {
+      "name": "नामकरण",
+      "prose": "नामकरण",
+      "iast": "Nāmakaraṇa"
+    },
+    "KARNAVEDHA": {
+      "name": "कर्णवेध",
+      "prose": "कर्णवेध",
+      "iast": "Karṇavedha"
+    },
+    "CHUDAKARANA": {
+      "name": "चूडाकरण",
+      "prose": "चूडाकरण",
+      "iast": "Cūḍākaraṇa"
+    },
+    "VIDYARAMBHA": {
+      "name": "विद्यारम्भ",
+      "prose": "विद्यारम्भ",
+      "iast": "Vidyārambha"
+    },
+    "GRIHA_PRAVESHA": {
+      "name": "गृहप्रवेश",
+      "prose": "गृहप्रवेश",
+      "iast": "Gṛhapraveśa"
+    },
+    "GRIHARAMBHA": {
+      "name": "गृहारम्भ",
+      "prose": "गृहारम्भ",
+      "iast": "Gṛhārambha"
+    },
+    "BHUMI_PUJA": {
+      "name": "भूमिपूजा",
+      "prose": "भूमिपूजा",
+      "iast": "Bhūmipūjā"
+    },
+    "VASTU_SHANTI": {
+      "name": "वास्तुशान्ति",
+      "prose": "वास्तुशान्ति",
+      "iast": "Vāstuśānti"
+    },
+    "VIPANI": {
+      "name": "विपणि",
+      "prose": "विपणि",
+      "iast": "Vipaṇi"
+    },
+    "YATRA": {
+      "name": "यात्रा",
+      "prose": "यात्रा",
+      "iast": "Yātrā"
+    },
+    "KRAYA": {
+      "name": "क्रय",
+      "prose": "क्रय",
+      "iast": "Kraya"
+    },
+    "VIKRAYA": {
+      "name": "विक्रय",
+      "prose": "विक्रय",
+      "iast": "Vikraya"
+    },
+    "NAVA_VASTRA": {
+      "short": "नववस्त्र",
+      "name": "नववस्त्रधारण",
+      "prose": "नववस्त्रधारण",
+      "iast": "Navavastradhāraṇa"
+    },
+    "VAHANA": {
+      "short": "वाहन",
+      "name": "वाहनक्रय",
+      "prose": "वाहनक्रय",
+      "iast": "Vāhana"
+    },
+    "NAVANNA": {
+      "short": "नवान्न",
+      "name": "नवान्नप्राशन",
+      "prose": "नवान्नप्राशन",
+      "iast": "Navānnaprāśana"
+    },
+    "DHANYA_CHHEDANA": {
+      "name": "धान्यच्छेदन",
+      "prose": "धान्यच्छेदन",
+      "iast": "Dhānyacchedana"
+    },
+    "RUDRI": {
+      "short": "रुद्री",
+      "name": "रुद्रीपाठ",
+      "prose": "रुद्रीपाठ",
+      "iast": "Rudrīpāṭha"
+    },
+    "AGNI_KARYA": {
+      "short": "होम",
+      "name": "अग्निकार्य",
+      "prose": "अग्निकार्य",
+      "iast": "Agnikārya"
+    }
   }
 }

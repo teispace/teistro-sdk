@@ -24357,342 +24357,481 @@
       ]
     },
     {
-      "kind": "panchanga_term",
-      "number": 173,
+      "kind": "rite",
+      "number": 172,
       "version": 1,
-      "doc": "A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.",
+      "doc": "A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name.",
       "types": {},
-      "attributes": {},
+      "attributes": {
+        "activities": "list<str>"
+      },
       "members": [
         {
-          "key": "TITHI",
+          "key": "VIVAHA",
           "id": 0,
-          "doc": "Tithi, the limb counting the lunar day; its members are the `tithi` kind",
+          "doc": "Marriage, vivaha",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "RAMAN_MARRIAGE",
+              "BASELINE_MARRIAGE",
+              "CHINTAMANI_VIVAHA"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/panchanga-day.md`",
-              "ref": "§4: a limb is a span"
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha-prakarana, ch. VI vv. 13 and 55"
             },
             {
-              "text": "catalogue/tithi.yaml",
-              "ref": "kind 4"
+              "text": "Raman, Muhurtha or Electional Astrology (1948)",
+              "ref": "ch. IX"
             }
           ],
           "mark": "V",
           "unverified": []
         },
         {
-          "key": "NAKSHATRA",
+          "key": "UPANAYANA",
           "id": 1,
-          "doc": "Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind",
+          "doc": "The thread ceremony, upanayana; Nepal's bratabandha",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "RAMAN_UPANAYANA",
+              "CHINTAMANI_UPANAYANA"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/panchanga-day.md`",
-              "ref": "§4: a limb is a span"
+              "text": "Muhurta Chintamani",
+              "ref": "Samskara-prakarana, ch. V vv. 40–42, 48, 54 and 55"
             },
             {
-              "text": "catalogue/nakshatra.yaml",
-              "ref": "kind 3"
+              "text": "Raman, Muhurtha or Electional Astrology (1948)",
+              "ref": "ch. VIII, pp. 64–65"
             }
           ],
           "mark": "V",
           "unverified": []
         },
         {
-          "key": "YOGA",
+          "key": "ANNAPRASHANA",
           "id": 2,
-          "doc": "Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind",
+          "doc": "The first feeding on rice, annaprashana; Nepal's pasni",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "RAMAN_ANNAPRASANA"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/panchanga-day.md`",
-              "ref": "§4: a limb is a span"
-            },
-            {
-              "text": "catalogue/yoga.yaml",
-              "ref": "kind 6"
+              "text": "Raman, Muhurtha or Electional Astrology (1948)",
+              "ref": "ch. VIII, pp. 59–60"
             }
           ],
           "mark": "V",
           "unverified": []
         },
         {
-          "key": "KARANA",
+          "key": "NAMAKARANA",
           "id": 3,
-          "doc": "Karana, the limb counting the half tithi; its members are the `karana` kind",
+          "doc": "Naming the child, namakarana; Nepal's nwaran",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "RAMAN_NAMAKARANA"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/panchanga-day.md`",
-              "ref": "§4: a limb is a span"
-            },
-            {
-              "text": "catalogue/karana.yaml",
-              "ref": "kind 5"
+              "text": "Raman, Muhurtha or Electional Astrology (1948)",
+              "ref": "ch. VIII, pp. 58–59"
             }
           ],
           "mark": "V",
           "unverified": []
         },
         {
-          "key": "VARA",
+          "key": "KARNAVEDHA",
           "id": 4,
-          "doc": "Vara, the weekday limb; its members are the `vara` kind",
+          "doc": "Piercing the ears, karnavedha",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "RAMAN_KARNAVEDHA"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/panchanga-day.md`",
-              "ref": "§4: a limb is a span"
-            },
-            {
-              "text": "catalogue/vara.yaml",
-              "ref": "kind 7"
+              "text": "Raman, Muhurtha or Electional Astrology (1948)",
+              "ref": "ch. VIII, p. 60"
             }
           ],
           "mark": "V",
           "unverified": []
         },
         {
-          "key": "PAKSHA",
+          "key": "CHUDAKARANA",
           "id": 5,
-          "doc": "Paksha, the lunar fortnight; its members are the `paksha` kind",
+          "doc": "The first tonsure, chudakarana; Nepal's chhewar",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "RAMAN_CHUDAKARANA"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/panchanga-day.md`",
-              "ref": "§8: the lunar month"
-            },
-            {
-              "text": "catalogue/paksha.yaml",
-              "ref": "kind 11"
+              "text": "Raman, Muhurtha or Electional Astrology (1948)",
+              "ref": "ch. VIII, pp. 60–61"
             }
           ],
           "mark": "V",
           "unverified": []
         },
         {
-          "key": "BRAHMA_MUHURTA",
+          "key": "VIDYARAMBHA",
           "id": 6,
-          "doc": "Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise",
+          "doc": "Beginning education, vidyarambha",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "RAMAN_VIDYARAMBHA"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/panchanga-day.md`",
-              "ref": "§7: the muhurtas"
-            },
-            {
-              "text": "Manusmriti",
-              "ref": "4.92"
+              "text": "Raman, Muhurtha or Electional Astrology (1948)",
+              "ref": "ch. XI, pp. 114–117"
             }
           ],
           "mark": "V",
           "unverified": []
         },
         {
-          "key": "ABHIJIT_MUHURTA",
+          "key": "GRIHA_PRAVESHA",
           "id": 7,
-          "doc": "Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays",
+          "doc": "Entering a new house, griha pravesha; Nepal's griha pravesh",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "RAMAN_GRIHA_PRAVESHA"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/panchanga-day.md`",
-              "ref": "§7: the muhurtas"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "CHOGHADIYA",
-          "id": 8,
-          "doc": "Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": null,
-          "sources": [
-            {
-              "text": "`03-design/panchanga-day.md`",
-              "ref": "§6: the choghadiya is the hora's walk"
-            }
-          ],
-          "mark": "V",
-          "unverified": []
-        },
-        {
-          "key": "PUNYA_KAALA",
-          "id": 9,
-          "doc": "Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit",
-          "glyph": null,
-          "aliases": [],
-          "deprecated": false,
-          "attributes": null,
-          "sources": [
-            {
-              "text": "`03-design/panchanga-day.md`",
-              "ref": "§21.5: the punya kala of a sankranti"
+              "text": "Muhurta Chintamani",
+              "ref": "Grihapravesha-prakarana, ch. XIII vv. 3–4"
             },
             {
-              "text": "Dharmasindhu",
-              "ref": "pp. 2-3"
+              "text": "Raman, Muhurtha or Electional Astrology (1948)",
+              "ref": "ch. XII, pp. 134–136"
             }
           ],
           "mark": "V",
           "unverified": []
-        }
-      ]
-    },
-    {
-      "kind": "saturn_spell",
-      "number": 174,
-      "version": 1,
-      "doc": "A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.",
-      "types": {},
-      "attributes": {},
-      "members": [
+        },
         {
-          "key": "SADE_SATI",
-          "id": 0,
-          "doc": "Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon",
+          "key": "GRIHARAMBHA",
+          "id": 8,
+          "doc": "Beginning a house, griharambha: laying its foundation, Nepal's shilanyas",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "CHINTAMANI_GRIHARAMBHA"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/sade-sati.md`",
-              "ref": "§1: what the sources say"
+              "text": "Muhurta Chintamani",
+              "ref": "Vastu-prakarana, ch. XII vv. 13–18"
             }
           ],
-          "mark": "T",
+          "mark": "V",
           "unverified": []
         },
         {
-          "key": "SADE_SATI_RISING",
-          "id": 1,
-          "doc": "The rising phase of Sade Sati, Saturn in the 12th from the natal Moon",
+          "key": "BHUMI_PUJA",
+          "id": 9,
+          "doc": "The ground's worship before digging, bhumi puja",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "CHINTAMANI_BHUMI_PUJA"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/sade-sati.md`",
-              "ref": "§1: the phases"
+              "text": "Muhurta Chintamani",
+              "ref": "Vastu-prakarana, ch. XII vv. 13–19"
             }
           ],
-          "mark": "T",
+          "mark": "V",
           "unverified": []
         },
         {
-          "key": "SADE_SATI_PEAK",
-          "id": 2,
-          "doc": "The peak phase of Sade Sati, Saturn in the natal Moon's own sign",
+          "key": "VASTU_SHANTI",
+          "id": 10,
+          "doc": "The house's propitiation before entering, vastu shanti",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "CHINTAMANI_VASTU_SHANTI"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/sade-sati.md`",
-              "ref": "§1: the phases"
+              "text": "Muhurta Chintamani",
+              "ref": "Grihapravesha-prakarana, ch. XIII v. 3"
             }
           ],
-          "mark": "T",
+          "mark": "V",
           "unverified": []
         },
         {
-          "key": "SADE_SATI_SETTING",
-          "id": 3,
-          "doc": "The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon",
+          "key": "VIPANI",
+          "id": 11,
+          "doc": "Opening a shop or a business, vipani",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "CHINTAMANI_VIPANI"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/sade-sati.md`",
-              "ref": "§1: the phases"
+              "text": "Muhurta Chintamani",
+              "ref": "Nakshatra-prakarana, ch. II v. 17, its second half"
+            },
+            {
+              "text": "baseline-engine",
+              "ref": "the muhurta activities' names (`fixtures/baseline/names.json`, MUHURTA_ACTIVITY): business"
             }
           ],
-          "mark": "T",
+          "mark": "V",
           "unverified": []
         },
         {
-          "key": "DHAIYA",
-          "id": 4,
-          "doc": "Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon",
+          "key": "YATRA",
+          "id": 12,
+          "doc": "A journey, yatra",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "RAMAN_YATRA"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/sade-sati.md`",
-              "ref": "§1: the smaller spells"
+              "text": "Muhurta Chintamani",
+              "ref": "Yatra-prakarana, ch. XI"
+            },
+            {
+              "text": "Raman, Muhurtha or Electional Astrology (1948)",
+              "ref": "ch. XIV, pp. 156–159"
+            },
+            {
+              "text": "baseline-engine",
+              "ref": "the muhurta activities' names (`fixtures/baseline/names.json`, MUHURTA_ACTIVITY): travel"
             }
           ],
-          "mark": "T",
+          "mark": "V",
           "unverified": []
         },
         {
-          "key": "KANTAKA_SHANI",
-          "id": 5,
-          "doc": "Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon",
+          "key": "KRAYA",
+          "id": 13,
+          "doc": "Buying for business, kraya",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "RAMAN_TRADE_PURCHASE"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/sade-sati.md`",
-              "ref": "§1: the smaller spells"
+              "text": "Raman, Muhurtha or Electional Astrology (1948)",
+              "ref": "ch. X, p. 112"
             }
           ],
-          "mark": "T",
+          "mark": "V",
           "unverified": []
         },
         {
-          "key": "ASHTAMA_SHANI",
-          "id": 6,
-          "doc": "Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon",
+          "key": "VIKRAYA",
+          "id": 14,
+          "doc": "Selling for profit, vikraya",
           "glyph": null,
           "aliases": [],
           "deprecated": false,
-          "attributes": null,
+          "attributes": {
+            "activities": [
+              "RAMAN_SELLING"
+            ]
+          },
           "sources": [
             {
-              "text": "`03-design/sade-sati.md`",
-              "ref": "§1: the smaller spells"
+              "text": "Raman, Muhurtha or Electional Astrology (1948)",
+              "ref": "ch. X, p. 112"
             }
           ],
-          "mark": "T",
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "NAVA_VASTRA",
+          "id": 15,
+          "doc": "Wearing new clothes, nava vastra dharana",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "activities": [
+              "RAMAN_NEW_CLOTHES"
+            ]
+          },
+          "sources": [
+            {
+              "text": "Raman, Muhurtha or Electional Astrology (1948)",
+              "ref": "ch. X, p. 105"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "VAHANA",
+          "id": 16,
+          "doc": "Acquiring a vehicle, vahana",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "activities": [
+              "RAMAN_VEHICLE"
+            ]
+          },
+          "sources": [
+            {
+              "text": "Raman, Muhurtha or Electional Astrology (1948)",
+              "ref": "ch. IV, p. 26"
+            },
+            {
+              "text": "baseline-engine",
+              "ref": "the muhurta activities' names (`fixtures/baseline/names.json`, MUHURTA_ACTIVITY): vehicle"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "NAVANNA",
+          "id": 17,
+          "doc": "Eating the new harvest, navanna prashana; Nepal's nwagi",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "activities": []
+          },
+          "sources": [
+            {
+              "text": "baseline-engine",
+              "ref": "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): NAVANNAPRASHANA"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "DHANYA_CHHEDANA",
+          "id": 18,
+          "doc": "The first cutting of the harvest, dhanya chhedana",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "activities": []
+          },
+          "sources": [
+            {
+              "text": "baseline-engine",
+              "ref": "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): DHANYACCHEDAN"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "RUDRI",
+          "id": 19,
+          "doc": "A Rudri recitation, the Rudrashtadhyayi recited to Shiva, for which an almanac prints the shiva vasa",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "activities": []
+          },
+          "sources": [
+            {
+              "text": "baseline-engine",
+              "ref": "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): RUDRI"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "AGNI_KARYA",
+          "id": 20,
+          "doc": "A fire ritual, agni karya: a homa, for which an almanac prints the agni vasa",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "activities": []
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Nakshatra-prakarana, ch. II v. 36: the agni vasa asked of a homa"
+            },
+            {
+              "text": "baseline-engine",
+              "ref": "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): AGNI"
+            }
+          ],
+          "mark": "V",
           "unverified": []
         }
       ]

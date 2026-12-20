@@ -667,6 +667,52 @@ mod tests {
         assert_eq!(intl.render("sdk.ui.a", &params([])).text, "A");
     }
 
+    /// Every rite a muhurta is sought for is named in every locale, in the
+    /// locale's own script (#549); Nepali says its everyday names.
+    #[test]
+    fn every_rite_is_named_in_every_locale_in_its_own_script() {
+        use teistro_core::catalogue::Rite;
+
+        let intl = engine("en-Latn");
+        for (tag, devanagari) in [
+            ("en-Latn", false),
+            ("ne-Deva-NP", true),
+            ("hi-Deva-IN", true),
+            ("sa-Deva", true),
+            ("sa-Latn", false),
+        ] {
+            let locale = intl.locales.source(tag).unwrap();
+            for rite in Rite::ALL {
+                let key = format!("rite.{}", rite.key());
+                let entity = locale.entity(&key).unwrap_or_else(|| panic!("{tag} {key}"));
+                for form in ["name", "prose", "iast"] {
+                    assert!(entity.form(form).is_some(), "{tag} {key} {form}");
+                }
+                let in_devanagari = entity
+                    .name()
+                    .chars()
+                    .any(|c| ('\u{0900}'..='\u{097F}').contains(&c));
+                assert_eq!(in_devanagari, devanagari, "{tag} {key}");
+            }
+        }
+        let name = |tag: &str, key: &str| {
+            intl.entity_from(tag, &format!("rite.{key}"))
+                .unwrap()
+                .name()
+                .to_owned()
+        };
+        assert_eq!(name("en-Latn", "UPANAYANA"), "Thread Ceremony");
+        assert_eq!(name("ne-Deva-NP", "UPANAYANA"), "व्रतबन्ध");
+        assert_eq!(name("hi-Deva-IN", "UPANAYANA"), "उपनयन");
+        assert_eq!(name("sa-Deva", "VIVAHA"), "विवाह");
+        assert_eq!(name("sa-Latn", "GRIHA_PRAVESHA"), "Gṛhapraveśa");
+        let pasni = intl.entity_from("ne-Deva-NP", "rite.ANNAPRASHANA").unwrap();
+        assert_eq!(
+            (pasni.name(), pasni.form("short")),
+            ("अन्नप्राशन", Some("पास्नी"))
+        );
+    }
+
     /// A record's forms are an open set, so a pack carrying one form adds
     /// that form: the alternative loses every form the file did not carry,
     /// and two corpora could then never describe the same subject
