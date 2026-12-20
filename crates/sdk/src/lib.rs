@@ -349,6 +349,10 @@ pub use teistro_panchanga::almanac::{LimbDetail, LimbDetailDay, PadaDetail};
 // `sdk.almanac().sky_state` asks and answers with.
 pub use area::SkyStateRequest;
 pub use teistro_panchanga::almanac::{MOST_SKY_INSTANTS, MoonLight, SkyBody, SkyMoment};
+// A day's full series from sunrise to sunrise (#556): what
+// `sdk.almanac().day_series` asks and answers with.
+pub use area::DaySeriesRequest;
+pub use teistro_panchanga::almanac::{DaySeries, DayWindow, VasaCount, WindowKind};
 // The season the Sun and the Moon make, in every build (SR-138,
 // `03-design/panchanga-reach.md` §2): what `sdk.almanac().blackouts` asks
 // and answers with, the rule the muhurta search's season reads.
