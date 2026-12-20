@@ -2966,6 +2966,78 @@ pub unsafe extern "C" fn ts_almanac_limb_angles(
     })
 }
 
+/// The Sun's crossings of any altitudes on every date of a range (#547),
+/// answered with `{value, provenance}` as canonical JSON.
+///
+/// `value` is one `{date, altitudes}` a date, in order; each of
+/// `altitudes` is `{altitudeDeg, rises, sets, state}` in the order the
+/// altitudes were asked: the UTC Julian days the Sun's centre rises and
+/// sets through that altitude in the date's civil day, and `state`,
+/// `CROSSES`, `ALWAYS_ABOVE` or `ALWAYS_BELOW`. The altitude is geometric,
+/// of the disc's centre, without refraction: −6, −12 and −18 for the
+/// civil, nautical and astronomical twilights, +6 for the golden hour's
+/// edge. The day's own sunrise is not moved.
+///
+/// `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+/// "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone",
+/// "altitudesDeg"}`: dates as `{year, month, day}` in `calendar`
+/// (Gregorian when left out), `last` the first when left out, at most 366
+/// dates, and one to 16 altitudes between −90 and 90. A refusal is
+/// `INVALID_ARG` named under `sunCrossings`, or `OUT_OF_RANGE` on `to`; a
+/// context without an ephemeris is `CAPABILITY`.
+///
+/// ```
+/// # #[cfg(feature = "builtin-ephemeris")] {
+/// # use teistro_ffi::context::{OptionTexts, TsContext};
+/// #
+/// # let ctx = TsContext::build(&OptionTexts::default(), teistro::Ephemeris::Builtin)?;
+/// # fn owned(mut out: teistro_ffi::string::TsString) -> String {
+/// #     // SAFETY: the library wrote `len` bytes of UTF-8 at `data`.
+/// #     let text = String::from_utf8_lossy(unsafe { core::slice::from_raw_parts(out.data, out.len) }).into_owned();
+/// #     // SAFETY: a descriptor the library wrote, freed once.
+/// #     unsafe { teistro_ffi::string::ts_string_free(&raw mut out) };
+/// #     text
+/// # }
+/// use teistro_core::Status;
+/// use teistro_ffi::panchanga::ts_almanac_sun_crossings;
+/// use teistro_ffi::string::TsString;
+///
+/// let request = c"{\"first\": {\"year\": 2026, \"month\": 12, \"day\": 14}, \"latitudeDeg\": 27.7172, \"longitudeDeg\": 85.324, \"utcOffsetSeconds\": 20700, \"altitudesDeg\": [-6, 6]}";
+/// let mut out = TsString::empty();
+/// // SAFETY: a live context, a NUL-terminated request and a writable slot.
+/// let status = unsafe { ts_almanac_sun_crossings(&raw const ctx, request.as_ptr(), &raw mut out) };
+/// assert_eq!(status, Status::Ok);
+/// let answer: serde_json::Value = serde_json::from_str(&owned(out))?;
+/// // One date, and civil dawn before the Sun clears six degrees.
+/// let [dusk, golden] = &answer["value"][0]["altitudes"].as_array().ok_or("a list")?[..] else { panic!("two") };
+/// assert_eq!(dusk["state"], "CROSSES");
+/// assert!(dusk["rises"][0].as_f64() < golden["rises"][0].as_f64());
+/// # }
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+///
+/// # Safety
+///
+/// `context` must be a live handle; `request_json` NUL-terminated;
+/// `out_json` valid for a write.
+#[cfg_attr(not(test), unsafe(no_mangle))]
+pub unsafe extern "C" fn ts_almanac_sun_crossings(
+    context: *const TsContext,
+    request_json: *const c_char,
+    out_json: *mut TsString,
+) -> Status {
+    with_context(context, |ctx| {
+        // SAFETY: the entry point's contract.
+        let asked = teistro::SunCrossingsRequest::from_json(unsafe {
+            crate::support::text(request_json, "request_json")
+        }?)?;
+        let answer = ctx.sdk().almanac().sun_crossings(&asked)?;
+        let json = TsString::from_string(teistro_core::envelope::canonical_json(&answer));
+        // SAFETY: the entry point's contract.
+        unsafe { write_plain(out_json, "out_json", json) }
+    })
+}
+
 /// The blackouts the Sun and the Moon make over a range of civil days by
 /// the context's profile (SR-138, `03-design/panchanga-reach.md` §2),
 /// answered with `{value, provenance}` as canonical JSON.

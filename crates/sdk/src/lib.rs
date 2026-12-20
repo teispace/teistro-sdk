@@ -79,7 +79,7 @@ pub use area::{
 pub use area::{
     AnniversariesRequest, CellsRequest, ChangesRequest, DayCells, DayClock, MOST_ANNIVERSARIES,
     MOST_OCCURRENCE_YEARS, MOST_YEARS, NextOccurrence, NextRequest, NextTarget, OccurrenceDay,
-    OccurrenceYear, Occurrences, OccurrencesRequest,
+    OccurrenceYear, Occurrences, OccurrencesRequest, SunCrossingsRequest,
 };
 #[cfg(feature = "chart")]
 pub use area::{Answers, ChartArea, InterpretArea, Interpreted, MatchingArea, NamingArea, Plans};
@@ -334,6 +334,9 @@ pub use crate::sky_view_request::{SkyPoseRequest, SkyViewRequest};
 // asks and answers with.
 pub use crate::limb_angles_request::LimbAnglesRequest;
 pub use teistro_panchanga::limb::LimbAngles;
+// The Sun's crossings of any altitude over a range of dates (#547): what
+// `sdk.almanac().sun_crossings` answers with.
+pub use teistro_panchanga::almanac::{CrossingState, SunCrossing, SunCrossingDay};
 // The season the Sun and the Moon make, in every build (SR-138,
 // `03-design/panchanga-reach.md` §2): what `sdk.almanac().blackouts` asks
 // and answers with, the rule the muhurta search's season reads.
