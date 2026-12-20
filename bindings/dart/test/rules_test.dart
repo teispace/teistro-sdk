@@ -405,6 +405,8 @@ const Map<String, Type> _records = {
   'almanac.next': NextRequest,
   'almanac.occurrences': OccurrencesRequest,
   'almanac.sentences': SentencesRequest,
+  'almanac.skyState': SkyStateRequest,
+  'almanac.sunCrossings': SunCrossingsRequest,
   'almanac.pakshi': PakshiRequest,
   'almanac.publishedReasons': PublishedReasonsRequest,
   'almanac.sankalpa': SankalpaRequest,
