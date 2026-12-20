@@ -385,3 +385,128 @@ fn every_seen_eclipse_carries_its_vedha_in_every_build() {
         assert!(vedha.from.get() < first && first - vedha.from.get() < 1.0);
     }
 }
+
+/// The sky state against independent reckonings (#558), with the
+/// tolerances the issue sets: the lit fraction within 0.005, the bright
+/// limb within 1°, the altitudes and azimuths within 0.1°.
+///
+/// The Moon's light is Meeus's worked examples 48.a and 48.b
+/// (*Astronomical Algorithms*, 1992 April 12 at 0h TD: k = 0.6786,
+/// χ = 285.0°). The places at Palomar at that instant are reckoned in
+/// Python from Meeus's own apparent places of the Sun and the Moon then
+/// (examples 47.a and 48.a), with his sidereal time (12.4), nutation,
+/// parallax (ch. 40) and transformation (13.5, 13.6). The Sun at
+/// Kathmandu on 14 December 2026 is NOAA's solar equations'.
+#[test]
+fn the_sky_state_matches_meeus_and_noaa() {
+    use teistro::SkyStateRequest;
+    let sdk = context("nepali-drik", None);
+    let state = |instants: &str, place: &str| {
+        let asked = SkyStateRequest::from_json(&format!(
+            r#"{{"instants": [{instants}], {place}, "utcOffsetSeconds": 0}}"#
+        ))
+        .unwrap();
+        sdk.almanac().sky_state(&asked).unwrap().value
+    };
+    let near = |found: f64, reference: f64, within: f64, what: &str| {
+        let off = (found - reference + 540.0).rem_euclid(360.0) - 180.0;
+        assert!(off.abs() < within, "{what}: {found} against {reference}");
+    };
+    // 1992 April 12, 0h TD, less Delta T's 59 s.
+    let at = 2_448_724.5 - 59.0 / 86_400.0;
+    let palomar = r#""latitudeDeg": 33.356111, "longitudeDeg": -116.8625, "altitudeM": 1706"#;
+    let meeus = state(&at.to_string(), palomar)[0];
+    let light = meeus.moon_light;
+    assert!(
+        (light.lit_fraction - 0.6786).abs() < 0.005,
+        "{}",
+        light.lit_fraction
+    );
+    near(light.bright_limb_deg, 285.0, 1.0, "the bright limb");
+    near(light.phase_angle_deg, 69.0756, 0.6, "the phase angle");
+    near(
+        meeus.sun.altitude_deg,
+        27.519_813,
+        0.1,
+        "the Sun's altitude",
+    );
+    near(meeus.sun.azimuth_deg, 262.016_811, 0.1, "the Sun's azimuth");
+    near(
+        meeus.moon.altitude_deg,
+        38.836_582,
+        0.1,
+        "the Moon's altitude",
+    );
+    near(
+        meeus.moon.azimuth_deg,
+        100.068_645,
+        0.1,
+        "the Moon's azimuth",
+    );
+    assert!(meeus.sun.refracted_altitude_deg > meeus.sun.altitude_deg);
+    // NOAA's equations at Kathmandu: 08:09, 11:45 and 14:09 local time.
+    let kathmandu = r#""latitudeDeg": 27.7172, "longitudeDeg": 85.324, "altitudeM": 1400"#;
+    let noaa = [
+        (2_461_388.6, 14.857_317, 126.856_450),
+        (2_461_388.75, 38.971_639, 176.085_284),
+        (2_461_388.85, 30.095_755, 214.994_547),
+    ];
+    let instants = noaa.map(|(at, _, _)| at.to_string()).join(", ");
+    for (moment, (at, altitude, azimuth)) in state(&instants, kathmandu).iter().zip(noaa) {
+        near(
+            moment.sun.altitude_deg,
+            altitude,
+            0.1,
+            &format!("{at} altitude"),
+        );
+        near(
+            moment.sun.azimuth_deg,
+            azimuth,
+            0.1,
+            &format!("{at} azimuth"),
+        );
+    }
+}
+
+/// The Moon's light follows the month: nearly whole at a full Moon and
+/// nearly dark at a new one, its bright limb to the west while it waxes
+/// and to the east while it wanes (#558).
+#[test]
+fn the_moons_light_follows_the_month() {
+    use teistro::SkyStateRequest;
+    let sdk = context("nepali-drik", None);
+    // The mean lunation's phases from the new Moon of 6 January 2000
+    // (JD 2451550.26, 29.530589 days): a last quarter, a new Moon, a first
+    // quarter and a full Moon of December 2026 and January 2027. A true
+    // phase falls within some fourteen hours of the mean one.
+    let asked = SkyStateRequest::from_json(
+        r#"{"instants": [2461376.56, 2461383.95, 2461391.33, 2461398.71],
+            "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "utcOffsetSeconds": 20700}"#,
+    )
+    .unwrap();
+    let light: Vec<_> = sdk
+        .almanac()
+        .sky_state(&asked)
+        .unwrap()
+        .value
+        .iter()
+        .map(|moment| moment.moon_light)
+        .collect();
+    let (last_quarter, new, first_quarter, full) = (light[0], light[1], light[2], light[3]);
+    assert!(
+        new.lit_fraction < 0.01 && full.lit_fraction > 0.97,
+        "{light:?}"
+    );
+    for quarter in [last_quarter, first_quarter] {
+        assert!((0.3..0.7).contains(&quarter.lit_fraction), "{quarter:?}");
+    }
+    // Waxing, the bright limb faces west; waning, east.
+    assert!(
+        (180.0..360.0).contains(&first_quarter.bright_limb_deg),
+        "{first_quarter:?}"
+    );
+    assert!(
+        (0.0..180.0).contains(&last_quarter.bright_limb_deg),
+        "{last_quarter:?}"
+    );
+}

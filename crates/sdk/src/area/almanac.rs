@@ -104,6 +104,8 @@ mod reasons;
 mod sait;
 mod sankalpa_words;
 mod sentences;
+// The sky state at a place and some instants (#558).
+mod sky_state;
 
 pub use about::FestivalAbout;
 #[cfg(feature = "schema")]
@@ -157,6 +159,10 @@ pub use sankalpa_words::{
 #[cfg(feature = "schema")]
 pub(crate) use sentences::SentencesAsked;
 pub use sentences::{DaySentence, DaySentences, SentencesRequest};
+// The sky state at a place and some instants (#558).
+#[cfg(feature = "schema")]
+pub(crate) use sky_state::SkyStateAsked;
+pub use sky_state::SkyStateRequest;
 
 impl<'a> AlmanacArea<'a> {
     pub(crate) fn of_context(context: &'a Context) -> AlmanacArea<'a> {

@@ -334,6 +334,10 @@ pub use crate::sky_view_request::{SkyPoseRequest, SkyViewRequest};
 // asks and answers with.
 pub use crate::limb_angles_request::LimbAnglesRequest;
 pub use teistro_panchanga::limb::LimbAngles;
+// The sky state at a place and some instants (#558): what
+// `sdk.almanac().sky_state` asks and answers with.
+pub use area::SkyStateRequest;
+pub use teistro_panchanga::almanac::{MOST_SKY_INSTANTS, MoonLight, SkyBody, SkyMoment};
 // The season the Sun and the Moon make, in every build (SR-138,
 // `03-design/panchanga-reach.md` §2): what `sdk.almanac().blackouts` asks
 // and answers with, the rule the muhurta search's season reads.

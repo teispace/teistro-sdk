@@ -12,6 +12,19 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **The sky state at a place now (#558).** `almanac.skyState`
+  (`ts_almanac_sky_state`, `sdk.almanac().sky_state`) answers, at each of
+  up to 64 instants and a place, the Sun's and the Moon's topocentric
+  altitude (airless and refracted) and azimuth from north through east,
+  and the Moon's phase angle, lit fraction, the position angle of its
+  bright limb and its parallactic angle, with the clock's offset at each
+  instant (`utcOffsetSeconds` or a `zone`). The places are the sky
+  view's; the Moon's light is geocentric, as Meeus's *Astronomical
+  Algorithms* ch. 48 and an almanac give it. It agrees with Meeus's
+  worked examples 48.a and 48.b (k = 0.6786, χ = 285.0°) and, at Palomar
+  then and at Kathmandu on 14 December 2026, with Meeus's and NOAA's
+  reckonings of the altitudes and azimuths to within 0.1°.
+  **Numbers:** none; a new answer.
 - **The calculation version is 3.** The Earth's fitted segments are four
   days long, where they were two: the completion's Earth state
   (`eraEpv00`, for aberration), and the built-in series' Earth, which is

@@ -1327,6 +1327,10 @@ struct AnglesInput {
 /// ```
 pub const MOST_ANGLE_INSTANTS: usize = 4_096;
 
+// The sky state at a place and some instants (#558).
+mod sky_state;
+pub use sky_state::{MOST_SKY_INSTANTS, MoonLight, SkyBody, SkyMoment, check_sky_instants};
+
 /// What a sankalpa's answer is a function of.
 #[derive(Serialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]

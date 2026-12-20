@@ -928,6 +928,7 @@ pub fn records() -> Vec<Record> {
     all.push(cells_record());
     all.push(sky_view_record());
     all.push(sky_pose_record());
+    all.push(sky_state_record());
     all.extend(reach_records());
     all.extend(ashauch_records());
     all.extend(almanac_lookup_records());
@@ -1795,6 +1796,24 @@ fn sky_pose_record() -> Record {
             "screen.stars",
         ]),
         schemas: schemas!(fn crate::sky_view_request::pose_schema => crate::sky_pose::SkyPose, parts: []),
+    }
+}
+
+/// The sky state at a place and some instants (#558): the Sun's and the
+/// Moon's altitude and azimuth, and the Moon's light.
+fn sky_state_record() -> Record {
+    Record {
+        name: "almanac.skyState",
+        boundary: "ts_almanac_sky_state",
+        title: "The sky at a place at instants: the Sun's and the Moon's altitude and azimuth, and the Moon's phase angle, lit fraction and bright limb",
+        reads: None,
+        run: |context, json| {
+            let asked = crate::SkyStateRequest::from_json(json)?;
+            Answered::sealed(context.almanac().sky_state(&asked)?)
+        },
+        compares: None,
+        brief: Brief::Whole,
+        schemas: schemas!(crate::area::SkyStateAsked => Vec<crate::SkyMoment>),
     }
 }
 
