@@ -31,21 +31,23 @@ jobs:
   # but the tests and the measured pages, which run in the jobs beside it.
   # Every step runs whatever failed before it, so one run names every
   # failure rather than the first.
-  checks:
-    name: checks
+  # The lints on a runner of their own, beside the checks below: together
+  # they were the longest job of the fast check once the page shards
+  # stopped paying `cargo run` per step.
+  lint:
+    name: lint
     runs-on: ubuntu-latest
     steps:
-      # The whole history, so `check-abi` finds the last `v*` tag; a
-      # shallow clone finds none and compares with nothing.
       - uses: actions/checkout@v5
         with:
           submodules: recursive
-          fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
+        with:
+          key: lint
       - name: Format
         if: ${{ !cancelled() }}
         run: cargo fmt --all --check
@@ -61,6 +63,19 @@ jobs:
       - name: Lint for wasm32 (every library but the napi addon)
         if: ${{ !cancelled() }}
         run: cargo clippy --workspace --lib --target wasm32-unknown-unknown --exclude teistro-node -- -D warnings
+
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    steps:
+      # The whole history, so `check-abi` finds the last `v*` tag; a
+      # shallow clone finds none and compares with nothing.
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
       - name: Dependency policy (licence allow list, bans, advisories, sources)
         if: ${{ !cancelled() }}
         uses: EmbarkStudios/cargo-deny-action@v2
@@ -86,6 +101,9 @@ jobs:
         run: cargo doc --workspace --no-deps --keep-going
         env:
           RUSTDOCFLAGS: -D warnings
+      - name: Build the tasks
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/xtask
       # The release's gate ran this alone, so rc.12's appended `counts`
       # column was first seen after its tag (2026-12-01).
       - name: The C ABI keeps what the last release described, or its version rose
@@ -123,8 +141,13 @@ jobs:
               cargo test -p teistro-mcp -p teistro-ffi --no-fail-fast || status=1
               cargo test -p teistro --doc --no-fail-fast || status=1
               exit $status
+          # Nextest runs every test binary at once where `cargo test` runs
+          # them one after another, and the doctests (a third of this shard
+          # on run 50537692573) compile and run beside it on their own runner.
           - name: kernel
-            run: cargo test --workspace --exclude teistro --exclude teistro-mcp --exclude teistro-ffi --no-fail-fast
+            run: cargo nextest run --workspace --exclude teistro --exclude teistro-mcp --exclude teistro-ffi --no-fail-fast
+          - name: kernel doctests
+            run: cargo test --workspace --exclude teistro --exclude teistro-mcp --exclude teistro-ffi --doc --no-fail-fast
     steps:
       - uses: actions/checkout@v5
         with:
@@ -133,6 +156,9 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: tests-${{ matrix.shard.name }}
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
       - name: Unit tests
         run: ${{ matrix.shard.run }}
 
@@ -207,7 +233,7 @@ jobs:
       # and a build that fails does not repeat in every step.
       - name: Build the tasks
         id: build
-        run: cargo build -p xtask
+        uses: ./.github/actions/xtask
       - name: FFI gate (the boundary crates reproduce the checked-in API description and C header)
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: cargo xtask check-ffi
@@ -282,7 +308,7 @@ jobs:
       # and a build that fails does not repeat in every step.
       - name: Build the tasks
         id: build
-        run: cargo build -p xtask
+        uses: ./.github/actions/xtask
       - name: Catalogue gate
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: cargo xtask check-catalogue
@@ -357,7 +383,7 @@ jobs:
       # and a build that fails does not repeat in every step.
       - name: Build the tasks
         id: build
-        run: cargo build -p xtask
+        uses: ./.github/actions/xtask
       - name: Calendar tables gate (the official rows and the engine reproduce the checked-in table)
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: cargo xtask check-calendars
@@ -432,7 +458,7 @@ jobs:
       # and a build that fails does not repeat in every step.
       - name: Build the tasks
         id: build
-        run: cargo build -p xtask
+        uses: ./.github/actions/xtask
       - name: Lunar accuracy gate (the catalogued rates reproduce the checked-in page)
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: cargo xtask check-moon
@@ -513,7 +539,7 @@ jobs:
       # and a build that fails does not repeat in every step.
       - name: Build the tasks
         id: build
-        run: cargo build -p xtask
+        uses: ./.github/actions/xtask
       - name: Golden-vector corpus (schema, manifest, settings hashes, forbidden terms)
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: cargo xtask check-fixtures
@@ -645,7 +671,7 @@ jobs:
   fast-check:
     name: fast-check
     if: always()
-    needs: [checks, tests, families, pages-1, pages-2, pages-3, pages-4, pages-5]
+    needs: [lint, checks, tests, families, pages-1, pages-2, pages-3, pages-4, pages-5]
     runs-on: ubuntu-latest
     steps:
       - name: Every job of the fast check passed

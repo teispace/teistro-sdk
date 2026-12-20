@@ -28,13 +28,16 @@ Format, `clippy -D warnings`, `cargo deny check`, `cargo vet --locked`,
 `check-time`, `check-accuracy`, `check-intl`, `check-ffi`, `check-lints`,
 `check-versions`.
 
-It runs as parallel jobs. `checks` runs the format, the lints, the
-dependency policy and the documentation, and `tests` the workspace's
-tests beside it in three shards: `sdk` (the façade's suite, 280 s of
-one binary), `boundary` (the MCP server, the C boundary and the façade's
-doctests) and `kernel` (the workspace less those packages, so a new
-package is tested without an edit). One job ran all 275 test binaries one
-after another, 14 minutes after a 3-minute build (2026-11-24). `families` builds
+It runs as parallel jobs. `lint` runs the format and the lints,
+`checks` the dependency policy and the documentation beside it, and
+`tests` the workspace's tests in four shards: `sdk` (the façade's suite,
+280 s of one binary), `boundary` (the MCP server, the C boundary and the
+façade's doctests), `kernel` (the workspace less those packages, so a new
+package is tested without an edit, under nextest, which runs the test
+binaries at once) and `kernel doctests` (the same packages' doctests,
+which were a third of `kernel` on 2026-12-19). One job ran all 275 test
+binaries one after another, 14 minutes after a 3-minute build
+(2026-11-24). `families` builds
 the façade, the boundary, its tests and the wasm module with no module
 family, which is the wasm `panchanga` profile. It runs the family test
 there, and again with the chart area alone, where each family read off a
@@ -51,7 +54,14 @@ shortest shard.
 A step that fails does not stop the steps after it: each job builds what
 its steps share once, and every step after runs unless the run was
 cancelled or that build failed, so one run names every failing gate
-rather than the first (a fix used to take a round per gate). A push to
+rather than the first (a fix used to take a round per gate). That build
+is [`.github/actions/xtask`](../../.github/actions/xtask/action.yml): it
+builds `xtask` once and puts a `cargo` first on the path that runs
+`cargo xtask ...` as the built binary. `cargo xtask` is `cargo run`,
+which checks the whole graph before each call, and on run 50537692573 a
+page step cost 25 to 30 s of that whatever the page: about 49 of the five
+shards' 78 minutes. The steps still spell `cargo xtask check-...`, which
+is what the `gate-has-a-runner` lint reads. A push to
 a pull request cancels the run of its previous head, whose answer no
 longer counts; main's runs are each kept, since they seed the caches.
 
