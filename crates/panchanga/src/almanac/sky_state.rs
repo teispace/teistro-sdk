@@ -291,6 +291,7 @@ fn parallactic_deg(sidereal_deg: f64, seen: &Seen, latitude_deg: f64) -> f64 {
 }
 
 #[cfg(test)]
+#[cfg_attr(coverage_nightly, coverage(off))]
 mod tests {
     use teistro_astro::sky::Apparent;
 
