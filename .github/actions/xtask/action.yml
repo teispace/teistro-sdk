@@ -1,0 +1,29 @@
+name: Build the tasks once
+description: >
+  Builds `xtask` and puts a `cargo` in front of the toolchain's that runs
+  `cargo xtask ...` as the built binary and hands everything else to cargo.
+  `cargo xtask` is `cargo run`, which checks the whole graph's fingerprints
+  before every call: measured on fast-check run 50537692573, a gate that
+  takes 0.01 s as a binary took 25 to 30 s as a step, and the five page
+  shards spent about 49 of their 78 runner minutes on it. The workflow
+  keeps spelling `cargo xtask check-...`, which is what the
+  `gate-has-a-runner` lint and the local `check.sh` read.
+runs:
+  using: composite
+  steps:
+    - name: Build the tasks
+      shell: bash
+      run: cargo build -p xtask
+    - name: Run `cargo xtask` as the built binary
+      shell: bash
+      run: |
+        real=$(command -v cargo)
+        bin="$RUNNER_TEMP/xtask-shim"
+        mkdir -p "$bin"
+        {
+          echo '#!/usr/bin/env bash'
+          echo "if [ \"\${1:-}\" = xtask ]; then shift; exec \"$GITHUB_WORKSPACE/target/debug/xtask\" \"\$@\"; fi"
+          echo "exec \"$real\" \"\$@\""
+        } > "$bin/cargo"
+        chmod +x "$bin/cargo"
+        echo "$bin" >> "$GITHUB_PATH"
