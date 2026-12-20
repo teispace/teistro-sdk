@@ -5568,6 +5568,10 @@ pub mod sdk {
         pub mod ritu {
         }
 
+        /// The `rule_basis` group.
+        pub mod rule_basis {
+        }
+
         /// The `ruler_day_rule` group.
         pub mod ruler_day_rule {
         }

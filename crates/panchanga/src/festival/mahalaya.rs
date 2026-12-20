@@ -80,6 +80,7 @@ impl FestivalRule {
         let rule = |key: &str, occurs: Occurs, at: Window, source: String| {
             let (decide, otherwise) = by_share();
             FestivalRule {
+                basis: None,
                 in_month: None,
                 barred: None,
                 key: key.to_owned(),

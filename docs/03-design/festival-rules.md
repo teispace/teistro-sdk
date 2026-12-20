@@ -1526,3 +1526,56 @@ The design:
   sunrise for six) it moves two days over 2019 to 2027: Papmochani on
   2019-04-01 and Mokshada on 2019-12-08, both pure with both tithis in
   excess (S5), and every calendar prints Mokshada's.
+
+### 10.8 What each rule rests on (#537)
+
+Every rule of the Nepal packs, and of *Dharmasindhu*'s, says what its day
+rests on in a typed field, `basis`, a member of kind 177, `rule_basis`:
+
+- **`TEXT`**: a source states the rule the day is decided by. That is a
+  nibandha's kala rule (*Dharmasindhu*, *Nirnayasindhu*), or a
+  community's own rule as its ethnography gives it, and the rule's
+  `source` cites it.
+- **`FITTED`**: the window and the choice between two days give the
+  printed days in every year measured, and no text in hand states them.
+- **`PUBLISHED_ONLY`**: no text rules the day, and the printed days
+  disagree or are too few to fit. The rule keeps the day the calendars
+  print most, and is never guessed past them.
+
+How the field is set:
+
+- **`nepal()`:** a rule kept as *Dharmasindhu* decides it is `TEXT`, and
+  a rite of the daylight read at sunrise (`udaya()`, C197) is `FITTED`.
+  The Holika fire by Narada's reading is `TEXT` (C199), and the
+  full-moon fast (C200) is `FITTED`.
+- **`nepal_panchanga()`, by table:**
+  - The by-text tables are `TEXT`.
+  - The fitted tables and the Ekadashi table are `FITTED`. The Ekadashi
+    table departs from *Dharmasindhu* pp. 11–12 in S2 to follow the
+    print (C2322).
+  - A row whose own printed source says published-only is
+    `PUBLISHED_ONLY`.
+  - 17 rows of the fitted table are `TEXT`: the fits the rc.8 audit
+    (§10.6) took from a cited kala rule.
+  - The rows that cite a text only for their month or occasion stay
+    `FITTED`. These are the two Dashaharas (C606), Champa shashthi
+    (C2425), Dvapara yugadi (the texts give another day), the three
+    weekday conjunctions of every month, and Sarasvati's invocation on
+    Mula (C2350).
+- **Following rules:** a counted day is `FITTED` where the print counts
+  it, `TEXT` where a text does (Terai Holi, *Dharmasindhu* p. 95's
+  morning after), and `PUBLISHED_ONLY` where its source says so.
+
+Counted: 35 `TEXT`, 266 `FITTED` and 3 `PUBLISHED_ONLY` karmakala rules,
+and 1, 39 and 2 counted days.
+
+Two kinds of rule carry no basis:
+- A `DatedRule`'s day is its date, with nothing to decide.
+- The pack's Ekadashis are *Dharmasindhu*'s own table (§8).
+
+A pack that borrows a rule (the India packs' `kept_from`) keeps its
+basis, and its `source` names the pack it was borrowed from. Another
+pack's own rules leave the field out until they are audited. A rule
+without one serialises as before, so only the packs that carry it hash
+anew: Nepal's, *Dharmasindhu*'s and the India packs that borrow from
+them.

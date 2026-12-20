@@ -591,6 +591,7 @@ impl FollowingRule {
     #[must_use]
     pub fn india_central() -> Vec<FollowingRule> {
         vec![FollowingRule {
+            basis: None,
             key: "HOLI".to_owned(),
             source: format!(
                 "{OPTIONAL}: Holi; Dharmasindhu p. 95: the morning after the fire, on the pratipada"

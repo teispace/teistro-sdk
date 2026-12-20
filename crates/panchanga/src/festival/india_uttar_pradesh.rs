@@ -503,7 +503,7 @@ impl FollowingRule {
                 ..rule
             })
             .collect();
-        rules.push(FollowingRule {
+        rules.push(FollowingRule { basis: None,
             key: "NARAK_CHATURDASHI".to_owned(),
             source: format!(
                 "{NOTICE}: the restricted list's Narak Chaturdashi (कार्तिक कृष्ण 14), the day before Deepawali in six of the eight notifications (C1528)"
@@ -512,7 +512,7 @@ impl FollowingRule {
             days: -1,
             meta: listed(Some(Tradition::Hindu), true),
         });
-        rules.push(FollowingRule {
+        rules.push(FollowingRule { basis: None,
             key: "HOLI_SECOND_DAY".to_owned(),
             source: format!(
                 "{NOTICE}: the restricted list's Holi, the day after the public list's (चैत्र कृष्ण 02), two days after the Holika fire"

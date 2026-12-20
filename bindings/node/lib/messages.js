@@ -2179,6 +2179,11 @@ export function messages(r) {
           varsha: () => r.entity('ritu.VARSHA'),
           vasanta: () => r.entity('ritu.VASANTA'),
         },
+        ruleBasis: {
+          fitted: () => r.entity('rule_basis.FITTED'),
+          publishedOnly: () => r.entity('rule_basis.PUBLISHED_ONLY'),
+          text: () => r.entity('rule_basis.TEXT'),
+        },
         rulerDayRule: {
           daylight: () => r.entity('ruler_day_rule.DAYLIGHT'),
           garga: () => r.entity('ruler_day_rule.GARGA'),

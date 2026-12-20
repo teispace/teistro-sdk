@@ -1342,5 +1342,10 @@
     "DRUM": {},
     "CIRCLE": {},
     "TWINS": {}
+  },
+  "rule_basis": {
+    "TEXT": {},
+    "FITTED": {},
+    "PUBLISHED_ONLY": {}
   }
 }

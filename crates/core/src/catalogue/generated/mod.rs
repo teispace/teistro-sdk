@@ -98,6 +98,7 @@ mod panchanga_term;
 mod saturn_spell;
 mod vela;
 mod nakshatra_symbol;
+mod rule_basis;
 
 pub use kinds::Kind;
 pub use graha::*;
@@ -196,6 +197,7 @@ pub use panchanga_term::*;
 pub use saturn_spell::*;
 pub use vela::*;
 pub use nakshatra_symbol::*;
+pub use rule_basis::*;
 
 use crate::key::KeyId;
 
@@ -308,6 +310,7 @@ pub fn resolve(kind: Kind, key: &str) -> Option<KeyId> {
         Kind::SaturnSpell => SaturnSpell::from_key(key).map(SaturnSpell::key_id),
         Kind::Vela => Vela::from_key(key).map(Vela::key_id),
         Kind::NakshatraSymbol => NakshatraSymbol::from_key(key).map(NakshatraSymbol::key_id),
+        Kind::RuleBasis => RuleBasis::from_key(key).map(RuleBasis::key_id),
         _ => None,
     }
 }
@@ -418,6 +421,7 @@ pub fn key_of(id: KeyId) -> Option<&'static str> {
         Kind::SaturnSpell => SaturnSpell::from_id(id.id()).map(SaturnSpell::key),
         Kind::Vela => Vela::from_id(id.id()).map(Vela::key),
         Kind::NakshatraSymbol => NakshatraSymbol::from_id(id.id()).map(NakshatraSymbol::key),
+        Kind::RuleBasis => RuleBasis::from_id(id.id()).map(RuleBasis::key),
         _ => None,
     }
 }

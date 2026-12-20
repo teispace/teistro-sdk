@@ -47,6 +47,23 @@ released on GitHub only; no package goes to a registry.
   exact ports. **Numbers:** values read through the precession and the
   sidereal time move in their last bits; the speed is the benchmarks
   workflow's.
+- **Every Nepal rule says what its day rests on (#537).** Kind 177,
+  `rule_basis`, names three members in five locales:
+  - `TEXT`: a source states the rule (a nibandha's kala rule, or a
+    community's own rule as its ethnography gives it);
+  - `FITTED`: the window and tie were chosen to give the printed days in
+    every year measured;
+  - `PUBLISHED_ONLY`: the printed days alone.
+
+  `FestivalRule.basis` and `FollowingRule.basis` carry the member.
+  Every rule of `NEPAL`, `NEPAL_PANCHANGA` and `DHARMASINDHU` has one,
+  and a pack that borrows a rule keeps it. The counts are 35 text, 266
+  fitted and 3 published-only karmakala rules, and 1, 39 and 2 counted
+  days. 17 rows of the fitted table are text-ruled: the fits the rc.8
+  audit took from a cited kala rule (`03-design/festival-rules.md`
+  §10.8). **Numbers:** no day moves. The packs that carry the field hash
+  anew: Nepal's, *Dharmasindhu*'s and the India packs that borrow from
+  them.
 - **A range's spans by kind, in one call (#555).** `almanac.rangeSpans`
   (`ts_almanac_range_spans`, `sdk.almanac().range_spans`) answers, over
   up to 366 dates, the spans of each kind asked as `{kind, member, from,

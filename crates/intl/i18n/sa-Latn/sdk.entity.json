@@ -10258,5 +10258,19 @@
       "prose": "Yamalam",
       "iast": "yamalam"
     }
+  },
+  "rule_basis": {
+    "TEXT": {
+      "name": "Śāstroktam",
+      "prose": "Śāstroktaniyamena"
+    },
+    "FITTED": {
+      "name": "Mudritānusṛtam",
+      "prose": "Mudritadinānusṛtam"
+    },
+    "PUBLISHED_ONLY": {
+      "name": "Mudritamātram",
+      "prose": "Mudritamātreṇa"
+    }
   }
 }

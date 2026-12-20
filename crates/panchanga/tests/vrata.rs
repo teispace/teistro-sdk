@@ -269,6 +269,7 @@ fn a_rule_counted_from_a_vrata_does_not_break_its_fast_again() {
     let found = observances(&[shipped("SHIVARATRI")], &days).unwrap();
     assert_eq!(found.observances[0].parana.len(), 2);
     let rules = [0, 1].map(|days| FollowingRule {
+        basis: None,
         key: format!("COUNTED_{days}"),
         source: "a test".to_owned(),
         after: "SHIVARATRI".to_owned(),

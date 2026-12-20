@@ -150,6 +150,7 @@ fn the_yugma_verse_pairs_what_it_names_and_nothing_else() {
 
 fn a_rule(tithi: Tithi, decide: Vec<Guard>, otherwise: Choice) -> FestivalRule {
     FestivalRule {
+        basis: None,
         in_month: None,
         barred: None,
         key: "TEST".to_owned(),

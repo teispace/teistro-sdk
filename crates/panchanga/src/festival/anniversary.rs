@@ -569,6 +569,7 @@ impl Anniversary {
             by_share()
         };
         FestivalRule {
+            basis: None,
             in_month: None,
             barred: None,
             key: self.key.clone(),
