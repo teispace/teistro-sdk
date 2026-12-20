@@ -22,15 +22,15 @@ pays each figure twice.
 | every brief that keeps fields belongs to a record whose answer states a schema | **holds** | 0 of 21 disagree |
 | every record set aside here is a record, and refuses its example over the built-in ephemeris | **holds** | 0 of 2 disagree |
 
-## Over 71 records
+## Over 73 records
 
 | | full | brief | brief against full |
 |---|---|---|---|
-| the envelope | 387 874 | 128 762 | 33.2% |
-| the value | 362 156 | 124 666 | 34.4% |
-| the provenance | 24 990 | 3038 | 12.2% |
+| the envelope | 390 445 | 130 170 | 33.3% |
+| the value | 363 331 | 125 841 | 34.6% |
+| the provenance | 26 358 | 3223 | 12.2% |
 
-21 of the 71 records answered keep fields in brief; the rest answer their whole value, and every one writes the brief provenance (`Brief::PROVENANCE`).
+21 of the 73 records answered keep fields in brief; the rest answer their whole value, and every one writes the brief provenance (`Brief::PROVENANCE`).
 
 40 of the 286 paths run into a value its schema leaves open, a section the answer carries as any JSON; what lies below is the section's own, unchecked here: `almanac.days` `muhurta.value.windows.at`, `almanac.days` `muhurta.value.windows.barredBy`, `almanac.days` `muhurta.value.windows.score`, `almanac.days` `muhurta.value.closed`, `almanac.days` `muhurta.value.daysJudged`, `almanac.days` `muhurta.value.daysCut`, `almanac.days` `muhurta.value.windowsBlackedOut`, `almanac.days` `muhurta.value.ranking`, `almanac.days` `muhurta.value.unjudged`, `almanac.days` `sky.value.from`, `almanac.days` `sky.value.to`, `almanac.days` `sky.value.sun.state`, `almanac.days` `sky.value.moon.state`, `almanac.disagreements` `days.value.otherProfile`, `almanac.disagreements` `days.value.compared`, `almanac.disagreements` `days.value.months.first`, `almanac.disagreements` `days.value.months.last`, `almanac.disagreements` `days.value.months.official.amanta`, `almanac.disagreements` `days.value.months.official.kind`, `almanac.disagreements` `days.value.months.other.amanta`, `almanac.disagreements` `days.value.months.other.kind`, `almanac.disagreements` `days.value.months.reason`, `almanac.disagreements` `days.value.months.marginMinutes`, `almanac.disagreements` `days.value.days.date`, `almanac.disagreements` `days.value.days.tithi.official.member`, `almanac.disagreements` `days.value.days.tithi.other.member`, `almanac.disagreements` `days.value.days.tithi.reason`, `almanac.disagreements` `days.value.days.tithi.marginMinutes`, `almanac.disagreements` `festivals.value.otherProfile`, `almanac.disagreements` `festivals.value.compared`, `almanac.disagreements` `festivals.value.observances.rule`, `almanac.disagreements` `festivals.value.observances.official.day`, `almanac.disagreements` `festivals.value.observances.other.day`, `almanac.disagreements` `festivals.value.observances.reason`, `almanac.disagreements` `festivals.value.observances.marginMinutes`, `almanac.disagreements` `festivals.value.ekadashis.rule`, `almanac.disagreements` `festivals.value.ekadashis.official.day`, `almanac.disagreements` `festivals.value.ekadashis.other.day`, `almanac.disagreements` `festivals.value.ekadashis.reason`, `almanac.disagreements` `festivals.value.ekadashis.marginMinutes`.
 
@@ -75,7 +75,9 @@ value.
 | `almanac.sankalpaWords` | 1856 | 1291 | 69.6% | the whole value |
 | `almanac.sentences` | 3702 | 1014 | 27.4% | `sentences.text`, `locale`, `withheld`, `draft` |
 | `almanac.skyPose` | 5695 | 785 | 13.8% | `pose`, `sky.at`, `sky.grahas`, `sky.stars`, `screen.grahas`, `screen.stars` |
+| `almanac.skyState` | 1278 | 699 | 54.7% | the whole value |
 | `almanac.skyView` | 3749 | 617 | 16.5% | `at`, `grahas`, `stars` |
+| `almanac.sunCrossings` | 1293 | 709 | 54.8% | the whole value |
 | `calendar.add` | 149 | 149 | 100.0% | the whole value |
 | `calendar.between` | 28 | 28 | 100.0% | the whole value |
 | `calendar.convert` | 149 | 149 | 100.0% | the whole value |
@@ -128,7 +130,7 @@ names it.
 
 - `almanac.anniversaries`: `added`, `anniversaries.count`, `anniversaries.dayRule`, `anniversaries.monthBy`, `anniversaries.observance.barred`, `anniversaries.observance.beginsAfterSunrise`, `anniversaries.observance.decidedBy`, `anniversaries.observance.extents`, `anniversaries.observance.malamasa`, `anniversaries.observance.marginSeconds`, `anniversaries.observance.moonrise`, `anniversaries.observance.parana`, `anniversaries.observance.published`, `anniversaries.observance.sait`, `applied`, `dated`, `groups`, `unplaced`.
 - `almanac.ashauch`: `clause`, `dayOne`, `dayOneBy`, `lastDay`, `overlap`, `ritesFrom`, `sex`, `table`.
-- `almanac.days`: `dayHashes`, `days.choghadiya`, `days.clock`, `days.ghati_reckoning`, `days.gowri`, `days.homa_ahuti`, `days.horas`, `days.lagnas`, `days.markers`, `days.muhurtas`, `days.named_panchaka`, `days.punya_kala`, `days.shiva_vasa`, `days.uncertainty`, `days.window`, `eclipses.provenance`, `festivals.provenance`, `muhurta.provenance`, `nepalSambat.provenance`, `sky.provenance`, `visible.provenance`, `years.provenance`.
+- `almanac.days`: `dayHashes`, `days.choghadiya`, `days.clock`, `days.ghati_reckoning`, `days.gowri`, `days.homa_ahuti`, `days.horas`, `days.lagnas`, `days.markers`, `days.muhurtas`, `days.named_panchaka`, `days.punya_kala`, `days.shiva_vasa`, `days.uncertainty`, `days.velas`, `days.window`, `eclipses.provenance`, `festivals.provenance`, `muhurta.provenance`, `nepalSambat.provenance`, `sky.provenance`, `visible.provenance`, `years.provenance`.
 - `almanac.digest`: `base64`.
 - `almanac.disagreements`: `days.provenance`, `festivals.provenance`.
 - `almanac.elect`: `windows.fails.at`, `windows.fails.by`, `windows.fails.choghadiya`, `windows.fails.count`, `windows.fails.grade`, `windows.fails.grahas`, `windows.fails.holds`, `windows.fails.house`, `windows.fails.kaala`, `windows.fails.karana`, `windows.fails.lord`, `windows.fails.masa`, `windows.fails.nakshatra`, `windows.fails.navamsa`, `windows.fails.pada`, `windows.fails.panchaka`, `windows.fails.reading`, `windows.fails.row`, `windows.fails.second`, `windows.fails.sign`, `windows.fails.tithi`, `windows.fails.twelfth`, `windows.fails.vara`, `windows.fails.with`, `windows.fails.yoga`, `windows.holds.at`, `windows.holds.by`, `windows.holds.choghadiya`, `windows.holds.count`, `windows.holds.grahas`, `windows.holds.holds`, `windows.holds.house`, `windows.holds.kaala`, `windows.holds.karana`, `windows.holds.lord`, `windows.holds.masa`, `windows.holds.nakshatra`, `windows.holds.navamsa`, `windows.holds.pada`, `windows.holds.panchaka`, `windows.holds.reading`, `windows.holds.row`, `windows.holds.second`, `windows.holds.sign`, `windows.holds.tithi`, `windows.holds.twelfth`, `windows.holds.vara`, `windows.holds.with`, `windows.holds.yoga`, `windows.reasons`, `windows.score`.
@@ -182,7 +184,9 @@ marked.
 - `almanac.sankalpaWords`: `text` 691 (kept), `params` 450 (kept), `tradition` 17 (kept), `locale` 10 (kept).
 - `almanac.sentences`: `sentences` 2833 (kept), `locale` 12 (kept), `draft` 7 (kept), `withheld` 7 (kept).
 - `almanac.skyPose`: `sky` 2984 (kept), `screen` 1832 (kept), `pose` 48 (kept), `verticalFovDeg` 14.
+- `almanac.skyState`: `moonLight` 206 (kept), `moon` 151 (kept), `sun` 151 (kept), `at` 27 (kept), `utcOffsetSeconds` 27 (kept).
 - `almanac.skyView`: `ecliptic` 1696, `horizon` 794, `grahas` 261 (kept), `stars` 227 (kept), `atmosphere` 26, `siderealTimeDeg` 14, `obliquityDeg` 13, `at` 9 (kept), `eclipticStepDeg` 8, `horizonStepDeg` 8.
+- `almanac.sunCrossings`: `altitudes` 428 (kept), `date` 154 (kept).
 - `chart.astrocartography`: `lines` 3490 (kept), `greenwichRamcDeg` 14 (kept), `obliquityDeg` 13 (kept), `projection` 12 (kept), `instant` 10 (kept), `toleranceDeg` 10 (kept), `latitudeLimitDeg` 8 (kept), `stepDeg` 6 (kept).
 - `chart.disagreements`: `dashas` 387 (kept), `yogas` 157 (kept), `lagna` 96 (kept), `nakshatra` 83 (kept), `otherSettingsHash` 46, `otherProfile` 15 (kept), `at` 9 (kept), `grahas` 7 (kept), `compared` 6 (kept).
 - `chart.found`: `charts` 12 024 (kept), `kp` 10 476 (kept), `fortitudes` 6980 (kept), `lots` 1720 (kept), `western` 932 (kept), `varsha` 251 (kept), `hashes` 83, `tithi_pravesha` 10 (kept), `considerations` 9 (kept), `masa_pravesha` 9 (kept), `rectification` 9 (kept), `sarvatobhadra` 9 (kept), `dignities` 8 (kept), `matchings` 8 (kept), `perfections` 8 (kept), `sade_sati` 8 (kept), `dossier` 7 (kept), `gochar` 7 (kept), `lalkitab` 7 (kept), `plans` 7 (kept), `prashna` 7 (kept), `readings` 7 (kept), `remedies` 7 (kept), `hits` 6 (kept), `svgs` 6 (kept).

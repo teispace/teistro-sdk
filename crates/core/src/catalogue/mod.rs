@@ -563,7 +563,10 @@ mod tests {
             MuhurtaRite::Griharambha.attributes().activities,
             ["CHINTAMANI_GRIHARAMBHA"]
         );
-        assert_eq!(MuhurtaRite::Vipani.attributes().activities, ["CHINTAMANI_VIPANI"]);
+        assert_eq!(
+            MuhurtaRite::Vipani.attributes().activities,
+            ["CHINTAMANI_VIPANI"]
+        );
         for named_only in [
             MuhurtaRite::Navanna,
             MuhurtaRite::DhanyaChhedana,
@@ -575,7 +578,10 @@ mod tests {
                 "{named_only:?}"
             );
         }
-        assert_eq!("muhurta_rite.GRIHA_PRAVESHA".parse(), Ok(MuhurtaRite::GrihaPravesha));
+        assert_eq!(
+            "muhurta_rite.GRIHA_PRAVESHA".parse(),
+            Ok(MuhurtaRite::GrihaPravesha)
+        );
         assert_eq!(MuhurtaRite::from_id(18), Some(MuhurtaRite::DhanyaChhedana));
     }
 

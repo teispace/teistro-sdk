@@ -6217,6 +6217,13 @@
           ],
           "description": "The day's times with a ± band from Delta T: the Delta T the day was reckoned under, its band, and how much of its uncertainty the limbs' ends and the rises take on (`crate::uncertainty::TimesUncertainty`, SR-104). **Left out unless asked for** (the façade's `AlmanacRequest::with_uncertainty`), and then out of the day's document, so a day not asked hashes as it did before."
         },
+        "velas": {
+          "description": "The day's vara vela, kaala vela and kaala ratri, in the order they run (`Panchanga::divide_velas`, `period::velas`, #533, crux C2448). **Empty unless asked for** (the façade's `AlmanacRequest::with_velas`), and left out of the day's document when empty.",
+          "items": {
+            "$ref": "#/$defs/VelaPart"
+          },
+          "type": "array"
+        },
         "window": {
           "$ref": "#/$defs/Interval",
           "description": "What the limb spans are clipped to: the arc under a sunrise boundary, the civil day under a midnight one."
@@ -9334,6 +9341,54 @@
       ],
       "description": "A key of the `varna` catalogue, bare or full.",
       "x-teistro-kind": "varna"
+    },
+    "Vela": {
+      "anyOf": [
+        {
+          "description": "A key of the `vela` catalogue, as a document writes it.",
+          "enum": [
+            "VARA_VELA",
+            "KAALA_VELA",
+            "KAALA_RATRI"
+          ],
+          "type": "string"
+        },
+        {
+          "description": "A `vela` member's full key, which a request may send and no document writes.",
+          "enum": [
+            "vela.VARA_VELA",
+            "vela.KAALA_VELA",
+            "vela.KAALA_RATRI"
+          ],
+          "type": "string",
+          "writeOnly": true
+        }
+      ],
+      "description": "A key of the `vela` catalogue, bare or full.",
+      "x-teistro-kind": "vela"
+    },
+    "VelaPart": {
+      "description": "One of a day's censured stretches beside the choghadiya: the vara vela or a kaala vela of the daylight, or a kaala ratri of the night (`velas`, #533).",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/Interval",
+          "description": "When it runs: an eighth of the daylight or of the night."
+        },
+        "is_daytime": {
+          "description": "Whether it is an eighth of the daylight.",
+          "type": "boolean"
+        },
+        "vela": {
+          "$ref": "#/$defs/Vela",
+          "description": "Which stretch."
+        }
+      },
+      "required": [
+        "vela",
+        "at",
+        "is_daytime"
+      ],
+      "type": "object"
     },
     "Version": {
       "description": "A semantic version, with its pre-release label as written.",

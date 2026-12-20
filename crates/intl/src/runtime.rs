@@ -706,7 +706,9 @@ mod tests {
         assert_eq!(name("hi-Deva-IN", "UPANAYANA"), "उपनयन");
         assert_eq!(name("sa-Deva", "VIVAHA"), "विवाह");
         assert_eq!(name("sa-Latn", "GRIHA_PRAVESHA"), "Gṛhapraveśa");
-        let pasni = intl.entity_from("ne-Deva-NP", "muhurta_rite.ANNAPRASHANA").unwrap();
+        let pasni = intl
+            .entity_from("ne-Deva-NP", "muhurta_rite.ANNAPRASHANA")
+            .unwrap();
         assert_eq!(
             (pasni.name(), pasni.form("short")),
             ("अन्नप्राशन", Some("पास्नी"))
