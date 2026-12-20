@@ -2,12 +2,12 @@ kind: kaala
 number: 59
 version: 1
 doc: "The three inauspicious eighths of the daylight, each taking a different eighth on each day of the week."
-attributes: { eighth_by_vara: "array<u8,7>" }
+attributes: { eighth_by_vara: "array<u8,7>", nature: key:period_nature }
 members:
   - key: RAHU_KAALA
     id: 0
     doc: "Rahu kaala. The eighth by vara, Sunday first, counted from one; the one row of the three that is not arithmetic."
-    attributes: { eighth_by_vara: [8, 2, 7, 5, 6, 4, 3] }
+    attributes: { eighth_by_vara: [8, 2, 7, 5, 6, 4, 3], nature: BAD }
     sources:
       - text: "baseline-engine"
         ref: "panchanga_day.rahu_kaal, measured on all 55 days"
@@ -15,7 +15,7 @@ members:
   - key: YAMAGHANDA
     id: 1
     doc: "Yamaghanda. The third eighth counted backwards from the vara, modulo seven."
-    attributes: { eighth_by_vara: [5, 4, 3, 2, 1, 7, 6] }
+    attributes: { eighth_by_vara: [5, 4, 3, 2, 1, 7, 6], nature: BAD }
     sources:
       - text: "baseline-engine"
         ref: "panchanga_day.yamaghanda, measured on all 55 days"
@@ -23,8 +23,10 @@ members:
   - key: GULIKA_KAALA
     id: 2
     doc: "Gulika kaala. The fifth eighth counted backwards from the vara, modulo seven."
-    attributes: { eighth_by_vara: [7, 6, 5, 4, 3, 2, 1] }
+    attributes: { eighth_by_vara: [7, 6, 5, 4, 3, 2, 1], nature: NEUTRAL }
     sources:
       - text: "baseline-engine"
         ref: "panchanga_day.gulika_kaal, measured on all 55 days"
+      - text: "verification-cruxes"
+        ref: "C2447: the nature NEUTRAL, a printed convention; sources split"
     mark: V

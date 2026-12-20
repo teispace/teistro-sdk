@@ -2082,6 +2082,16 @@ enum PayaKey {
   final String key;
 }
 
+enum PeriodNatureKey {
+  good('period_nature.GOOD'),
+  neutral('period_nature.NEUTRAL'),
+  bad('period_nature.BAD');
+
+  const PeriodNatureKey(this.key);
+
+  final String key;
+}
+
 enum PointKey {
   lagna('point.LAGNA'),
   dhuma('point.DHUMA'),
@@ -5588,6 +5598,16 @@ final class MessagesSdkEntityPaya {
   EntityForms get tamra => _r.entity('paya.TAMRA');
 }
 
+final class MessagesSdkEntityPeriodNature {
+  const MessagesSdkEntityPeriodNature(this._r);
+
+  final Renderer _r;
+
+  EntityForms get bad => _r.entity('period_nature.BAD');
+  EntityForms get good => _r.entity('period_nature.GOOD');
+  EntityForms get neutral => _r.entity('period_nature.NEUTRAL');
+}
+
 final class MessagesSdkEntityPoint {
   const MessagesSdkEntityPoint(this._r);
 
@@ -6427,6 +6447,7 @@ final class MessagesSdkEntity {
   MessagesSdkEntityPanchaka get panchaka => MessagesSdkEntityPanchaka(_r);
   MessagesSdkEntityParity get parity => MessagesSdkEntityParity(_r);
   MessagesSdkEntityPaya get paya => MessagesSdkEntityPaya(_r);
+  MessagesSdkEntityPeriodNature get periodNature => MessagesSdkEntityPeriodNature(_r);
   MessagesSdkEntityPoint get point => MessagesSdkEntityPoint(_r);
   MessagesSdkEntityPointFamily get pointFamily => MessagesSdkEntityPointFamily(_r);
   MessagesSdkEntityRashi get rashi => MessagesSdkEntityRashi(_r);

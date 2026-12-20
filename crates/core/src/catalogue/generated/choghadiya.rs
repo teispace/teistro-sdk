@@ -4,7 +4,7 @@
 
 use crate::catalogue::{Catalogued, Mark, Source, UnknownKey};
 use crate::key::{Kind, KeyId};
-use super::{Graha};
+use super::{Graha, PeriodNature};
 
 /// The seven choghadiya: the eighths of the daylight and of the night, each named for the graha that rules it.
 ///
@@ -50,6 +50,7 @@ pub enum Choghadiya {
 ///     &ChoghadiyaAttributes {
 ///         lord: Graha::Sun,
 ///         auspicious: false,
+///         nature: PeriodNature::Bad,
 ///     }
 /// );
 /// ```
@@ -59,16 +60,18 @@ pub struct ChoghadiyaAttributes {
     pub lord: Graha,
     /// `auspicious`.
     pub auspicious: bool,
+    /// `nature`.
+    pub nature: PeriodNature,
 }
 
 static ATTRIBUTES: [ChoghadiyaAttributes; 7] = [
-    ChoghadiyaAttributes { lord: Graha::Sun, auspicious: false, },
-    ChoghadiyaAttributes { lord: Graha::Venus, auspicious: true, },
-    ChoghadiyaAttributes { lord: Graha::Mercury, auspicious: true, },
-    ChoghadiyaAttributes { lord: Graha::Moon, auspicious: true, },
-    ChoghadiyaAttributes { lord: Graha::Saturn, auspicious: false, },
-    ChoghadiyaAttributes { lord: Graha::Jupiter, auspicious: true, },
-    ChoghadiyaAttributes { lord: Graha::Mars, auspicious: false, },
+    ChoghadiyaAttributes { lord: Graha::Sun, auspicious: false, nature: PeriodNature::Bad, },
+    ChoghadiyaAttributes { lord: Graha::Venus, auspicious: true, nature: PeriodNature::Neutral, },
+    ChoghadiyaAttributes { lord: Graha::Mercury, auspicious: true, nature: PeriodNature::Good, },
+    ChoghadiyaAttributes { lord: Graha::Moon, auspicious: true, nature: PeriodNature::Good, },
+    ChoghadiyaAttributes { lord: Graha::Saturn, auspicious: false, nature: PeriodNature::Bad, },
+    ChoghadiyaAttributes { lord: Graha::Jupiter, auspicious: true, nature: PeriodNature::Good, },
+    ChoghadiyaAttributes { lord: Graha::Mars, auspicious: false, nature: PeriodNature::Bad, },
 ];
 
 const BY_KEY: [(&str, Choghadiya); 7] = [
@@ -230,13 +233,13 @@ impl Choghadiya {
     #[must_use]
     pub const fn sources(self) -> &'static [Source] {
         match self {
-            Choghadiya::Udveg => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }],
-            Choghadiya::Char => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }],
-            Choghadiya::Laabh => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }],
-            Choghadiya::Amrit => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }],
-            Choghadiya::Kaal => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }],
-            Choghadiya::Shubha => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }],
-            Choghadiya::Rog => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }],
+            Choghadiya::Udveg => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }, Source { text: "drikpanchang", reference: "choghadiya table, the nature (#534)" }],
+            Choghadiya::Char => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }, Source { text: "drikpanchang", reference: "choghadiya table, the nature (#534)" }],
+            Choghadiya::Laabh => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }, Source { text: "drikpanchang", reference: "choghadiya table, the nature (#534)" }],
+            Choghadiya::Amrit => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }, Source { text: "drikpanchang", reference: "choghadiya table, the nature (#534)" }],
+            Choghadiya::Kaal => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }, Source { text: "drikpanchang", reference: "choghadiya table, the nature (#534)" }],
+            Choghadiya::Shubha => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }, Source { text: "drikpanchang", reference: "choghadiya table, the nature (#534)" }],
+            Choghadiya::Rog => &[Source { text: "baseline-engine", reference: "panchanga_day.day_choghadiya, measured over 880 eighths" }, Source { text: "drikpanchang", reference: "choghadiya table, the nature (#534)" }],
         }
     }
 
@@ -331,6 +334,7 @@ impl Choghadiya {
     ///     &ChoghadiyaAttributes {
     ///         lord: Graha::Sun,
     ///         auspicious: false,
+    ///         nature: PeriodNature::Bad,
     ///     }
     /// );
     /// ```

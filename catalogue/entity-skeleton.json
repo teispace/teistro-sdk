@@ -1264,5 +1264,10 @@
     "DISABILITY": {},
     "OFFICES_OPEN": {},
     "OFFICES_AND_SCHOOLS": {}
+  },
+  "period_nature": {
+    "GOOD": {},
+    "NEUTRAL": {},
+    "BAD": {}
   }
 }
