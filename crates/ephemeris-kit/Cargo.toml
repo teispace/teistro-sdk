@@ -24,9 +24,12 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # The façade, for the two checks that found a chart. Without its default
 # features, so a kit run never brings a built-in tier with it: the tier a
-# test measures is the one that test compiled. With every module family,
-# since the checks found charts and a tier build compiles this crate alone.
-teistro = { path = "../sdk", version = "=1.0.0-rc.15", default-features = false, features = ["full"] }
+# test measures is the one that test compiled. With the `chart` family
+# alone, since the checks found charts and a tier build compiles this crate
+# alone; every other family, locale and text switch is the consumer's to
+# name, as cargo unifies features (SR-167, the `providers-leave-switches`
+# lint).
+teistro = { path = "../sdk", version = "=1.0.0-rc.15", default-features = false, features = ["chart"] }
 teistro-astro = { path = "../astro", version = "=1.0.0-rc.15" }
 teistro-core = { path = "../core", version = "=1.0.0-rc.15" }
 teistro-port-ephemeris = { path = "../port-ephemeris", version = "=1.0.0-rc.15" }

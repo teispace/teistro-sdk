@@ -12,6 +12,20 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **The provider kit leaves teistro's features to its consumer (#532).**
+  `teistro-ephemeris-kit` took `teistro` with `full`, and cargo unifies
+  features, so any build linking a provider adapter on the kit got every
+  module family and every text switch, whatever the consumer named. The
+  kit now takes `teistro` without its defaults and with `chart` alone,
+  the one family its chart checks call. A consumer that links an adapter
+  must now name every family, locale and text switch it uses
+  (`festival-about`, `muhurta-reasons`, `rashifal-reading` or `texts`)
+  on its own `teistro` line; one that relied on the adapter to bring
+  them in loses them in its native builds as it already had in the
+  browser build. A new lint, `providers-leave-switches`, refuses `full`,
+  a group or a switch on the kit's or an adapter's own `teistro` line.
+  **Numbers:** none.
+
 - **A limb's next member, a member's ordinal, and the distance between
   two places (#548).** `Catalogued::ordinal` and `from_ordinal` give
   every catalogued member's place in its kind counted from 1 (Purnima 15,

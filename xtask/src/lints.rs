@@ -2429,6 +2429,110 @@ fn dependents_name_their_families(root: &Path, families: &[String], outcome: &mu
     }
 }
 
+/// That the provider kit and each adapter leave the façade's switches to
+/// their consumer (SR-167).
+///
+/// Cargo unifies features, so a switch a provider's library turns on is on
+/// in every build that links the provider. The kit once took `full`, and
+/// with it every family and every text: a consumer that named its families
+/// shipped all of them in each native library, and a text it forgot
+/// (`festival-about`) was missing only in the browser build, which has no
+/// native provider. So the kit's and each adapter's own lines take the
+/// façade without its defaults and without `full`, a group (`texts`,
+/// `locales`) or any switch either names. A test may take more, in
+/// `[dev-dependencies]`, since that line never reaches a consumer.
+fn providers_leave_switches(root: &Path, outcome: &mut Outcome) {
+    const RULE: &str = "providers-leave-switches";
+    const KIT: &str = "crates/ephemeris-kit/Cargo.toml";
+    let Some(sdk) = Manifest::read(root, "crates/sdk") else {
+        outcome.failures.push(Finding {
+            file: String::from("crates/sdk/Cargo.toml"),
+            line: 0,
+            text: String::from("the façade's `[features]` table could not be read"),
+            rule: RULE,
+        });
+        return;
+    };
+    let refused: Vec<String> = ["full", "texts", "locales"]
+        .into_iter()
+        .map(String::from)
+        .chain(sdk.list("texts"))
+        .chain(sdk.list("locales"))
+        .collect();
+    let mut manifests: Vec<PathBuf> = std::fs::read_dir(root.join("adapters"))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|entry| entry.path().join("rust/Cargo.toml"))
+        .filter(|path| path.is_file())
+        .collect();
+    manifests.sort();
+    manifests.insert(0, root.join(KIT));
+    for path in manifests {
+        let shown = path
+            .strip_prefix(root)
+            .unwrap_or(&path)
+            .display()
+            .to_string()
+            .replace('\\', "/");
+        let Some((text, parsed)) = std::fs::read_to_string(&path).ok().and_then(|text| {
+            let parsed = text.parse::<toml::Table>().ok()?;
+            Some((text, parsed))
+        }) else {
+            outcome.failures.push(Finding {
+                file: shown,
+                line: 0,
+                text: String::from("the manifest could not be read"),
+                rule: RULE,
+            });
+            continue;
+        };
+        for table in ["dependencies", "build-dependencies"] {
+            let Some(line) = parsed
+                .get(table)
+                .and_then(toml::Value::as_table)
+                .and_then(|dependencies| dependencies.get("teistro"))
+            else {
+                continue;
+            };
+            for problem in switches_taken(line, &refused) {
+                outcome.failures.push(Finding {
+                    file: shown.clone(),
+                    line: line_of(&text, "teistro = "),
+                    text: format!(
+                        "`[{table}]` {problem}, which every consumer of this crate then gets; name only the families its own code uses and leave the switches to the consumer"
+                    ),
+                    rule: RULE,
+                });
+            }
+        }
+    }
+}
+
+/// What a dependency line on the façade turns on that a provider must
+/// leave to its consumer: its defaults, or a refused feature it names.
+fn switches_taken(line: &toml::Value, refused: &[String]) -> Vec<String> {
+    const DEFAULTS: &str = "takes `teistro` with its default features (`full`)";
+    let Some(entry) = line.as_table() else {
+        return vec![String::from(DEFAULTS)];
+    };
+    let mut taken = Vec::new();
+    if entry.get("default-features").and_then(toml::Value::as_bool) != Some(false) {
+        taken.push(String::from(DEFAULTS));
+    }
+    taken.extend(
+        entry
+            .get("features")
+            .and_then(toml::Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(toml::Value::as_str)
+            .filter(|feature| refused.iter().any(|name| name == feature))
+            .map(|feature| format!("turns on `teistro/{feature}`")),
+    );
+    taken
+}
+
 /// A crate's manifest, kept as text for line numbers and parsed for its
 /// `[features]` table.
 struct Manifest {
@@ -3962,6 +4066,7 @@ pub(crate) fn check(root: &Path) -> i32 {
     workflows_parse(root, &mut outcome);
     tiers_turn_on_their_base(root, &mut outcome);
     families_are_forwarded(root, &mut outcome);
+    providers_leave_switches(root, &mut outcome);
     entry_points_reachable(root, &mut outcome);
     gate_runners(root, &mut outcome);
     python_in_utf8(root, &mut outcome);
@@ -4019,8 +4124,39 @@ mod tests {
     use super::{
         NEXT, Outcome, REGISTER, RESUME, SHAPES, declaration_of, dispatches, gate_declared_by,
         gate_run_by, names_private_engine, names_question, open_questions_are_named, section_of,
-        shapes,
+        shapes, switches_taken,
     };
+
+    #[test]
+    fn a_provider_line_taking_defaults_full_or_a_switch_is_refused() {
+        let refused: Vec<String> = ["full", "texts", "festival-about"]
+            .into_iter()
+            .map(String::from)
+            .collect();
+        let taken = |line: &str| {
+            let table: toml::Table = format!("teistro = {line}").parse().unwrap_or_default();
+            table
+                .get("teistro")
+                .map(|value| switches_taken(value, &refused).len())
+        };
+        assert_eq!(taken("\"1\""), Some(1));
+        assert_eq!(taken("{ path = \"x\" }"), Some(1));
+        assert_eq!(
+            taken("{ path = \"x\", default-features = false, features = [\"full\"] }"),
+            Some(1)
+        );
+        assert_eq!(
+            taken(
+                "{ default-features = false, features = [\"chart\", \"texts\", \"festival-about\"] }"
+            ),
+            Some(2)
+        );
+        assert_eq!(
+            taken("{ path = \"x\", default-features = false, features = [\"chart\"] }"),
+            Some(0)
+        );
+        assert_eq!(taken("{ path = \"x\", default-features = false }"), Some(0));
+    }
 
     #[test]
     fn a_module_is_gated_by_the_attributes_above_its_declaration() {
