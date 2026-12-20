@@ -366,6 +366,51 @@ final class ChangesRequest extends _Request {
   List<Object?> get _fields => [altitudeM, calendar, first, kinds, last, latitudeDeg, longitudeDeg, utcOffsetSeconds, zone];
 }
 
+/// The request as a binding writes it.
+final class DaySeriesRequest extends _Request {
+  const DaySeriesRequest({
+    this.altitudeM = 0.0,
+    this.calendar,
+    required this.date,
+    required this.latitudeDeg,
+    required this.longitudeDeg,
+    this.utcOffsetSeconds,
+    this.zone,
+  });
+
+  final double altitudeM;
+
+  /// The calendar `date` is written in; Gregorian when left out.
+  final Calendar? calendar;
+
+  /// The day.
+  final DayAsked date;
+
+  final double latitudeDeg;
+
+  final double longitudeDeg;
+
+  /// The clock's offset; or `zone`, not both.
+  final int? utcOffsetSeconds;
+
+  /// The zone, the day on its offset then; or `utcOffsetSeconds`, not both.
+  final Object? zone;
+
+  @override
+  Map<String, Object?> get _wire => <String, Object?>{
+    'altitudeM': altitudeM,
+    if (calendar case final calendarValue?) 'calendar': calendarValue.key,
+    'date': date._wire,
+    'latitudeDeg': latitudeDeg,
+    'longitudeDeg': longitudeDeg,
+    if (utcOffsetSeconds case final utcOffsetSecondsValue?) 'utcOffsetSeconds': utcOffsetSecondsValue,
+    if (zone case final zoneValue?) 'zone': zoneValue,
+  };
+
+  @override
+  List<Object?> get _fields => [altitudeM, calendar, date, latitudeDeg, longitudeDeg, utcOffsetSeconds, zone];
+}
+
 /// The request as a binding writes it, the records taken out.
 final class AlmanacDaysRequest extends _Request {
   const AlmanacDaysRequest({
@@ -1392,6 +1437,60 @@ final class PublishedReasonsRequest extends _Request {
 
   @override
   List<Object?> get _fields => [altitudeM, calendar, festivals, first, last, latitudeDeg, longitudeDeg, places, utcOffsetSeconds, zone];
+}
+
+/// The request as a binding writes it.
+final class RangeSpansRequest extends _Request {
+  const RangeSpansRequest({
+    this.altitudeM = 0.0,
+    this.calendar,
+    required this.first,
+    required this.kinds,
+    this.last,
+    required this.latitudeDeg,
+    required this.longitudeDeg,
+    this.utcOffsetSeconds,
+    this.zone,
+  });
+
+  final double altitudeM;
+
+  /// The calendar the dates are written in; Gregorian when left out.
+  final Calendar? calendar;
+
+  final DayAsked first;
+
+  /// The kinds of span to answer, in the order answered: `PANCHAKA`, `BHADRA`, `KHARMAS`, `MALMAS`, `RIKTA`. At least one; a kind named twice is answered once.
+  final List<RangeSpanKind> kinds;
+
+  /// The last date; the first when left out. At most 366 dates in all.
+  final DayAsked? last;
+
+  final double latitudeDeg;
+
+  final double longitudeDeg;
+
+  /// The clock's offset; or `zone`, not both.
+  final int? utcOffsetSeconds;
+
+  /// The zone, each date on its own offset; or `utcOffsetSeconds`, not both.
+  final Object? zone;
+
+  @override
+  Map<String, Object?> get _wire => <String, Object?>{
+    'altitudeM': altitudeM,
+    if (calendar case final calendarValue?) 'calendar': calendarValue.key,
+    'first': first._wire,
+    'kinds': [for (final e0 in kinds) e0.key],
+    if (last case final lastValue?) 'last': lastValue._wire,
+    'latitudeDeg': latitudeDeg,
+    'longitudeDeg': longitudeDeg,
+    if (utcOffsetSeconds case final utcOffsetSecondsValue?) 'utcOffsetSeconds': utcOffsetSecondsValue,
+    if (zone case final zoneValue?) 'zone': zoneValue,
+  };
+
+  @override
+  List<Object?> get _fields => [altitudeM, calendar, first, kinds, last, latitudeDeg, longitudeDeg, utcOffsetSeconds, zone];
 }
 
 /// The request as a binding writes it.
@@ -2429,6 +2528,7 @@ final class PlaceNamesRequest extends _Request {
   const PlaceNamesRequest({
     required this.id,
     this.langs = const [],
+    this.line,
   });
 
   /// The place's id, as an answer gave it.
@@ -2437,14 +2537,18 @@ final class PlaceNamesRequest extends _Request {
   /// The languages to choose a name in (`ne`, `en`, `hi`, `sa`); empty for none.
   final List<String> langs;
 
+  /// The id line `id` belongs to (`NamedPlace::line`, SR-171): only data of that line answers, and an id another line numbers is not found; left out for any line.
+  final String? line;
+
   @override
   Map<String, Object?> get _wire => <String, Object?>{
     'id': id,
     'langs': langs,
+    if (line case final lineValue?) 'line': lineValue,
   };
 
   @override
-  List<Object?> get _fields => [id, langs];
+  List<Object?> get _fields => [id, langs, line];
 }
 
 /// A place by its id: what `geo.place` reads (SR-164). A provider follows a retired id to the place that replaced it, so the answer's `id` is the survivor's: a caller that saved `id` stores the answer's instead.
@@ -2452,6 +2556,7 @@ final class PlaceLookup extends _Request {
   const PlaceLookup({
     required this.id,
     this.lang,
+    this.line,
   });
 
   /// The place's id, as an answer gave it.
@@ -2460,14 +2565,18 @@ final class PlaceLookup extends _Request {
   /// The language to name it in, or `null`.
   final String? lang;
 
+  /// The id line `id` belongs to (`NamedPlace::line`, SR-171): only data of that line answers, and an id another line numbers is not found; left out for any line.
+  final String? line;
+
   @override
   Map<String, Object?> get _wire => <String, Object?>{
     'id': id,
     if (lang case final langValue?) 'lang': langValue,
+    if (line case final lineValue?) 'line': lineValue,
   };
 
   @override
-  List<Object?> get _fields => [id, lang];
+  List<Object?> get _fields => [id, lang, line];
 }
 
 /// A place to resolve, as `geo.resolve` reads it.
@@ -2533,6 +2642,7 @@ final class PlaceSearch extends _Request {
     this.lang,
     this.limit = 10,
     required this.query,
+    this.strict,
   });
 
   /// Prefer places near this point, or `null`.
@@ -2547,16 +2657,20 @@ final class PlaceSearch extends _Request {
   /// The text as typed, in any script; after a comma it names a parent (`Kathmandu, Bagmati`).
   final String query;
 
+  /// Rank in strict tiers (SR-171): every exact name first, then every prefix, then the rest, each tier ranked within itself, rather than by one score across them; written only when true, and a provider without tiers ranks as it always does.
+  final bool? strict;
+
   @override
   Map<String, Object?> get _wire => <String, Object?>{
     if (focus case final focusValue?) 'focus': focusValue._wire,
     if (lang case final langValue?) 'lang': langValue,
     'limit': limit,
     'query': query,
+    if (strict case final strictValue?) 'strict': strictValue,
   };
 
   @override
-  List<Object?> get _fields => [focus, lang, limit, query];
+  List<Object?> get _fields => [focus, lang, limit, query, strict];
 }
 
 /// What a caller asks to be written: a date in any calendar, and how.
@@ -4237,6 +4351,26 @@ final class PeoplePerson extends _Request {
 
   @override
   List<Object?> get _fields => [altitudeM, instant, latitudeDeg, longitudeDeg, name, utcOffsetSeconds, zone];
+}
+
+/// Which span a range answers, written in a request by its key (`PANCHAKA`, `BHADRA`, `KHARMAS`, `MALMAS`, `RIKTA`).
+enum RangeSpanKind implements _Keyed {
+  /// The panchaka, one span for each run of the Moon through the last five nakshatras (from Dhanishtha, or from its entry into Aquarius, under `panchanga.panchaka_start`). The member is the run's name under `panchanga.panchaka_name` (`panchaka.MRITYU`, …), a printed convention (crux C821); absent for a run begun on a Wednesday or a Thursday, which the almanacs leave unnamed, and under `NONE`.
+  panchaka('PANCHAKA'),
+  /// Bhadra: the vishti karana, one span for each. No member.
+  bhadra('BHADRA'),
+  /// Kharmas: the Sun in sidereal Sagittarius or Pisces, from the Dhanu or Meena sankranti to the next; the season's own reading of the blackout (`season::blackouts`, `blackout_kind.KHARMAS`, crux C177). The member is the sign (`rashi.SAGITTARIUS`, `rashi.PISCES`).
+  kharmas('KHARMAS'),
+  /// Malmas: the adhika (intercalary) lunar month, new moon to new moon, as each day's lunar month marks it (crux C177). The member is the month's amanta name (`masa.JYESHTHA`, …), which the nija month after it shares.
+  malmas('MALMAS'),
+  /// The rikta tithis, the fourth, ninth and fourteenth of either paksha (`tithi_class.RIKTA`). The member is the tithi (`tithi.SHUKLA_CHATURTHI`, …).
+  rikta('RIKTA');
+
+  const RangeSpanKind(this.key);
+
+  /// The key the wire spells it with.
+  @override
+  final String key;
 }
 
 /// How the half of the year is reckoned.
@@ -7385,11 +7519,15 @@ final class GroundHeight extends _Request {
 /// Who answers a resolution, and from which data.
 final class GeoSource extends _Request {
   const GeoSource({
+    this.attributions,
     required this.dataVersion,
     required this.name,
     this.tzdb,
     required this.version,
   });
+
+  /// The credits its data asks to be shown wherever the data is (an About screen): each pack's or dataset's notice, highest precedence first, a notice two packs share given once; left out where the data asks none (SR-171).
+  final List<String>? attributions;
 
   /// The release of the data it answered from (`2026.11.0`).
   final String dataVersion;
@@ -7405,6 +7543,7 @@ final class GeoSource extends _Request {
 
   @override
   Map<String, Object?> get _wire => <String, Object?>{
+    if (attributions case final attributionsValue?) 'attributions': attributionsValue,
     'dataVersion': dataVersion,
     'name': name,
     if (tzdb case final tzdbValue?) 'tzdb': tzdbValue,
@@ -7412,7 +7551,7 @@ final class GeoSource extends _Request {
   };
 
   @override
-  List<Object?> get _fields => [dataVersion, name, tzdb, version];
+  List<Object?> get _fields => [attributions, dataVersion, name, tzdb, version];
 }
 
 /// How a feed's event came to be, which a [`FeedSelector`] can name.
@@ -17125,6 +17264,9 @@ abstract final class Records {
   /// `almanac.changes`, whose request is [ChangesRequest].
   static const almanacChanges = RecordOf<ChangesRequest>._('almanac.changes');
 
+  /// `almanac.daySeries`, whose request is [DaySeriesRequest].
+  static const almanacDaySeries = RecordOf<DaySeriesRequest>._('almanac.daySeries');
+
   /// `almanac.days`, whose request is [AlmanacDaysRequest].
   static const almanacDays = RecordOf<AlmanacDaysRequest>._('almanac.days');
 
@@ -17178,6 +17320,9 @@ abstract final class Records {
 
   /// `almanac.publishedReasons`, whose request is [PublishedReasonsRequest].
   static const almanacPublishedReasons = RecordOf<PublishedReasonsRequest>._('almanac.publishedReasons');
+
+  /// `almanac.rangeSpans`, whose request is [RangeSpansRequest].
+  static const almanacRangeSpans = RecordOf<RangeSpansRequest>._('almanac.rangeSpans');
 
   /// `almanac.sankalpa`, whose request is [SankalpaRequest].
   static const almanacSankalpa = RecordOf<SankalpaRequest>._('almanac.sankalpa');
@@ -17333,6 +17478,7 @@ abstract final class Records {
     almanacBlackouts,
     almanacCells,
     almanacChanges,
+    almanacDaySeries,
     almanacDays,
     almanacDeathTime,
     almanacDigest,
@@ -17351,6 +17497,7 @@ abstract final class Records {
     almanacPakshi,
     almanacPeople,
     almanacPublishedReasons,
+    almanacRangeSpans,
     almanacSankalpa,
     almanacSankalpaWords,
     almanacSentences,

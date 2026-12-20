@@ -297,6 +297,15 @@ final List<Surface> requests = [
     Param('utcOffsetSeconds', Scalar('int')),
     Param('zone', Scalar('Object')),
   ], fields: (v) => [v.altitudeM, v.calendar, v.first, v.kinds, v.last, v.latitudeDeg, v.longitudeDeg, v.utcOffsetSeconds, v.zone]),
+  Built<DaySeriesRequest>('DaySeriesRequest', DaySeriesRequest.new, [
+    Param('altitudeM', Scalar('double')),
+    Param('calendar', Named('Calendar')),
+    Param('date', Named('DayAsked')),
+    Param('latitudeDeg', Scalar('double')),
+    Param('longitudeDeg', Scalar('double')),
+    Param('utcOffsetSeconds', Scalar('int')),
+    Param('zone', Scalar('Object')),
+  ], fields: (v) => [v.altitudeM, v.calendar, v.date, v.latitudeDeg, v.longitudeDeg, v.utcOffsetSeconds, v.zone]),
   Built<AlmanacDaysRequest>('AlmanacDaysRequest', AlmanacDaysRequest.new, [
     Param('altitudeM', Scalar('double')),
     Param('calendar', Named('Calendar')),
@@ -504,6 +513,17 @@ final List<Surface> requests = [
     Param('utcOffsetSeconds', Scalar('int')),
     Param('zone', Scalar('Object')),
   ], fields: (v) => [v.altitudeM, v.calendar, v.festivals, v.first, v.last, v.latitudeDeg, v.longitudeDeg, v.places, v.utcOffsetSeconds, v.zone]),
+  Built<RangeSpansRequest>('RangeSpansRequest', RangeSpansRequest.new, [
+    Param('altitudeM', Scalar('double')),
+    Param('calendar', Named('Calendar')),
+    Param('first', Named('DayAsked')),
+    Param('kinds', ListOf(Named('RangeSpanKind'), (items) => List<RangeSpanKind>.from(items))),
+    Param('last', Named('DayAsked')),
+    Param('latitudeDeg', Scalar('double')),
+    Param('longitudeDeg', Scalar('double')),
+    Param('utcOffsetSeconds', Scalar('int')),
+    Param('zone', Scalar('Object')),
+  ], fields: (v) => [v.altitudeM, v.calendar, v.first, v.kinds, v.last, v.latitudeDeg, v.longitudeDeg, v.utcOffsetSeconds, v.zone]),
   Built<SankalpaRequest>('SankalpaRequest', SankalpaRequest.new, [
     Param('altitudeM', Scalar('double')),
     Param('at', Scalar('double')),
@@ -718,11 +738,13 @@ final List<Surface> requests = [
   Built<PlaceNamesRequest>('PlaceNamesRequest', PlaceNamesRequest.new, [
     Param('id', Scalar('String')),
     Param('langs', ListOf(Scalar('String'), (items) => List<String>.from(items))),
-  ], fields: (v) => [v.id, v.langs]),
+    Param('line', Scalar('String')),
+  ], fields: (v) => [v.id, v.langs, v.line]),
   Built<PlaceLookup>('PlaceLookup', PlaceLookup.new, [
     Param('id', Scalar('String')),
     Param('lang', Scalar('String')),
-  ], fields: (v) => [v.id, v.lang]),
+    Param('line', Scalar('String')),
+  ], fields: (v) => [v.id, v.lang, v.line]),
   Built<PlaceRequest>('PlaceRequest', PlaceRequest.new, [
     Param('latitudeDeg', Scalar('double')),
     Param('longitudeDeg', Scalar('double')),
@@ -738,7 +760,8 @@ final List<Surface> requests = [
     Param('lang', Scalar('String')),
     Param('limit', Scalar('int')),
     Param('query', Scalar('String')),
-  ], fields: (v) => [v.focus, v.lang, v.limit, v.query]),
+    Param('strict', Scalar('bool')),
+  ], fields: (v) => [v.focus, v.lang, v.limit, v.query, v.strict]),
   Built<DateTextRequest>('DateTextRequest', DateTextRequest.new, [
     Param('at', Named('CalendarDay')),
     Param('digits', Named('WordsDigits')),
@@ -1042,6 +1065,7 @@ final List<Surface> requests = [
     Param('utcOffsetSeconds', Scalar('int')),
     Param('zone', Scalar('Object')),
   ], fields: (v) => [v.altitudeM, v.instant, v.latitudeDeg, v.longitudeDeg, v.name, v.utcOffsetSeconds, v.zone]),
+  KeySet<RangeSpanKind>('RangeSpanKind', RangeSpanKind.values, (m) => m.key),
   KeySet<AyanaReckoning>('AyanaReckoning', AyanaReckoning.values, (m) => m.key),
   Built<SankalpaFor>('SankalpaFor', SankalpaFor.new, [
     Param('gotra', Scalar('String')),
@@ -1513,11 +1537,12 @@ final List<Surface> requests = [
     Param('source', Scalar('String')),
   ], fields: (v) => [v.datum, v.metres, v.resolutionM, v.source]),
   Built<GeoSource>('GeoSource', GeoSource.new, [
+    Param('attributions', ListOf(Scalar('String'), (items) => List<String>.from(items))),
     Param('dataVersion', Scalar('String')),
     Param('name', Scalar('String')),
     Param('tzdb', Scalar('String')),
     Param('version', Scalar('String')),
-  ], fields: (v) => [v.dataVersion, v.name, v.tzdb, v.version]),
+  ], fields: (v) => [v.attributions, v.dataVersion, v.name, v.tzdb, v.version]),
   KeySet<FeedForm>('FeedForm', FeedForm.values, (m) => m.key),
   KeySet<FirstAbdika>('FirstAbdika', FirstAbdika.values, (m) => m.key),
   KeySet<SapindanaAt>('SapindanaAt', SapindanaAt.values, (m) => m.key),

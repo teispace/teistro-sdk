@@ -231,6 +231,31 @@ export interface ChangesRequest {
 }
 
 /**
+ * The request as a binding writes it.
+ */
+export interface DaySeriesRequest {
+  readonly altitudeM?: number;
+  /**
+   * The calendar `date` is written in; Gregorian when left out.
+   */
+  readonly calendar?: Member<catalogue.Calendar> | null;
+  /**
+   * The day.
+   */
+  readonly date: DayAsked;
+  readonly latitudeDeg: number;
+  readonly longitudeDeg: number;
+  /**
+   * The clock's offset; or `zone`, not both.
+   */
+  readonly utcOffsetSeconds?: number | null;
+  /**
+   * The zone, the day on its offset then; or `utcOffsetSeconds`, not both.
+   */
+  readonly zone?: ZoneSpec | null;
+}
+
+/**
  * The request as a binding writes it, the records taken out.
  */
 export interface AlmanacDaysRequest {
@@ -842,6 +867,36 @@ export interface PublishedReasonsRequest {
 /**
  * The request as a binding writes it.
  */
+export interface RangeSpansRequest {
+  readonly altitudeM?: number;
+  /**
+   * The calendar the dates are written in; Gregorian when left out.
+   */
+  readonly calendar?: Member<catalogue.Calendar> | null;
+  readonly first: DayAsked;
+  /**
+   * The kinds of span to answer, in the order answered: `PANCHAKA`, `BHADRA`, `KHARMAS`, `MALMAS`, `RIKTA`. At least one; a kind named twice is answered once.
+   */
+  readonly kinds: readonly RangeSpanKind[];
+  /**
+   * The last date; the first when left out. At most 366 dates in all.
+   */
+  readonly last?: DayAsked | null;
+  readonly latitudeDeg: number;
+  readonly longitudeDeg: number;
+  /**
+   * The clock's offset; or `zone`, not both.
+   */
+  readonly utcOffsetSeconds?: number | null;
+  /**
+   * The zone, each date on its own offset; or `utcOffsetSeconds`, not both.
+   */
+  readonly zone?: ZoneSpec | null;
+}
+
+/**
+ * The request as a binding writes it.
+ */
 export interface SankalpaRequest {
   /**
    * The place's height above sea level in metres, 0 when left out.
@@ -1411,6 +1466,10 @@ export interface PlaceNamesRequest {
    * The languages to choose a name in (`ne`, `en`, `hi`, `sa`); empty for none.
    */
   readonly langs?: readonly string[];
+  /**
+   * The id line `id` belongs to (`NamedPlace::line`, SR-171): only data of that line answers, and an id another line numbers is not found; left out for any line.
+   */
+  readonly line?: string | null;
 }
 
 /**
@@ -1425,6 +1484,10 @@ export interface PlaceLookup {
    * The language to name it in, or `null`.
    */
   readonly lang?: string | null;
+  /**
+   * The id line `id` belongs to (`NamedPlace::line`, SR-171): only data of that line answers, and an id another line numbers is not found; left out for any line.
+   */
+  readonly line?: string | null;
 }
 
 /**
@@ -1483,6 +1546,10 @@ export interface PlaceSearch {
    * The text as typed, in any script; after a comma it names a parent (`Kathmandu, Bagmati`).
    */
   readonly query: string;
+  /**
+   * Rank in strict tiers (SR-171): every exact name first, then every prefix, then the rest, each tier ranked within itself, rather than by one score across them; written only when true, and a provider without tiers ranks as it always does.
+   */
+  readonly strict?: boolean;
 }
 
 /**
@@ -2683,6 +2750,17 @@ export interface ReckonedPlace {
    */
   readonly zone?: ZoneSpec | null;
 }
+
+/**
+ * Which span a range answers, written in a request by its key (`PANCHAKA`, `BHADRA`, `KHARMAS`, `MALMAS`, `RIKTA`).
+ *
+ * `PANCHAKA`: The panchaka, one span for each run of the Moon through the last five nakshatras (from Dhanishtha, or from its entry into Aquarius, under `panchanga.panchaka_start`). The member is the run's name under `panchanga.panchaka_name` (`panchaka.MRITYU`, …), a printed convention (crux C821); absent for a run begun on a Wednesday or a Thursday, which the almanacs leave unnamed, and under `NONE`.
+ * `BHADRA`: Bhadra: the vishti karana, one span for each. No member.
+ * `KHARMAS`: Kharmas: the Sun in sidereal Sagittarius or Pisces, from the Dhanu or Meena sankranti to the next; the season's own reading of the blackout (`season::blackouts`, `blackout_kind.KHARMAS`, crux C177). The member is the sign (`rashi.SAGITTARIUS`, `rashi.PISCES`).
+ * `MALMAS`: Malmas: the adhika (intercalary) lunar month, new moon to new moon, as each day's lunar month marks it (crux C177). The member is the month's amanta name (`masa.JYESHTHA`, …), which the nija month after it shares.
+ * `RIKTA`: The rikta tithis, the fourth, ninth and fourteenth of either paksha (`tithi_class.RIKTA`). The member is the tithi (`tithi.SHUKLA_CHATURTHI`, …).
+ */
+export type RangeSpanKind = 'PANCHAKA' | 'BHADRA' | 'KHARMAS' | 'MALMAS' | 'RIKTA';
 
 /**
  * How the half of the year is reckoned.
@@ -4775,6 +4853,10 @@ export interface GroundHeight {
  * Who answers a resolution, and from which data.
  */
 export interface GeoSource {
+  /**
+   * The credits its data asks to be shown wherever the data is (an About screen): each pack's or dataset's notice, highest precedence first, a notice two packs share given once; left out where the data asks none (SR-171).
+   */
+  readonly attributions?: readonly string[];
   /**
    * The release of the data it answered from (`2026.11.0`).
    */
@@ -11473,6 +11555,7 @@ export interface RecordRequests {
   readonly 'almanac.blackouts': BlackoutsRequest;
   readonly 'almanac.cells': CellsRequest;
   readonly 'almanac.changes': ChangesRequest;
+  readonly 'almanac.daySeries': DaySeriesRequest;
   readonly 'almanac.days': AlmanacDaysRequest;
   readonly 'almanac.deathTime': DeathTimeQuery;
   readonly 'almanac.digest': DigestRequest;
@@ -11491,6 +11574,7 @@ export interface RecordRequests {
   readonly 'almanac.pakshi': PakshiRequest;
   readonly 'almanac.people': PeopleRequest;
   readonly 'almanac.publishedReasons': PublishedReasonsRequest;
+  readonly 'almanac.rangeSpans': RangeSpansRequest;
   readonly 'almanac.sankalpa': SankalpaRequest;
   readonly 'almanac.sankalpaWords': SankalpaWordsRequest;
   readonly 'almanac.sentences': SentencesRequest;

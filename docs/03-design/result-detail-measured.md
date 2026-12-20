@@ -22,15 +22,15 @@ pays each figure twice.
 | every brief that keeps fields belongs to a record whose answer states a schema | **holds** | 0 of 21 disagree |
 | every record set aside here is a record, and refuses its example over the built-in ephemeris | **holds** | 0 of 2 disagree |
 
-## Over 73 records
+## Over 76 records
 
 | | full | brief | brief against full |
 |---|---|---|---|
-| the envelope | 390 445 | 130 170 | 33.3% |
-| the value | 363 331 | 125 841 | 34.6% |
-| the provenance | 26 358 | 3223 | 12.2% |
+| the envelope | 403 187 | 140 942 | 35.0% |
+| the value | 373 751 | 136 261 | 36.5% |
+| the provenance | 28 638 | 3503 | 12.2% |
 
-21 of the 73 records answered keep fields in brief; the rest answer their whole value, and every one writes the brief provenance (`Brief::PROVENANCE`).
+21 of the 76 records answered keep fields in brief; the rest answer their whole value, and every one writes the brief provenance (`Brief::PROVENANCE`).
 
 40 of the 286 paths run into a value its schema leaves open, a section the answer carries as any JSON; what lies below is the section's own, unchecked here: `almanac.days` `muhurta.value.windows.at`, `almanac.days` `muhurta.value.windows.barredBy`, `almanac.days` `muhurta.value.windows.score`, `almanac.days` `muhurta.value.closed`, `almanac.days` `muhurta.value.daysJudged`, `almanac.days` `muhurta.value.daysCut`, `almanac.days` `muhurta.value.windowsBlackedOut`, `almanac.days` `muhurta.value.ranking`, `almanac.days` `muhurta.value.unjudged`, `almanac.days` `sky.value.from`, `almanac.days` `sky.value.to`, `almanac.days` `sky.value.sun.state`, `almanac.days` `sky.value.moon.state`, `almanac.disagreements` `days.value.otherProfile`, `almanac.disagreements` `days.value.compared`, `almanac.disagreements` `days.value.months.first`, `almanac.disagreements` `days.value.months.last`, `almanac.disagreements` `days.value.months.official.amanta`, `almanac.disagreements` `days.value.months.official.kind`, `almanac.disagreements` `days.value.months.other.amanta`, `almanac.disagreements` `days.value.months.other.kind`, `almanac.disagreements` `days.value.months.reason`, `almanac.disagreements` `days.value.months.marginMinutes`, `almanac.disagreements` `days.value.days.date`, `almanac.disagreements` `days.value.days.tithi.official.member`, `almanac.disagreements` `days.value.days.tithi.other.member`, `almanac.disagreements` `days.value.days.tithi.reason`, `almanac.disagreements` `days.value.days.tithi.marginMinutes`, `almanac.disagreements` `festivals.value.otherProfile`, `almanac.disagreements` `festivals.value.compared`, `almanac.disagreements` `festivals.value.observances.rule`, `almanac.disagreements` `festivals.value.observances.official.day`, `almanac.disagreements` `festivals.value.observances.other.day`, `almanac.disagreements` `festivals.value.observances.reason`, `almanac.disagreements` `festivals.value.observances.marginMinutes`, `almanac.disagreements` `festivals.value.ekadashis.rule`, `almanac.disagreements` `festivals.value.ekadashis.official.day`, `almanac.disagreements` `festivals.value.ekadashis.other.day`, `almanac.disagreements` `festivals.value.ekadashis.reason`, `almanac.disagreements` `festivals.value.ekadashis.marginMinutes`.
 
@@ -54,6 +54,7 @@ value.
 | `almanac.blackouts` | 907 | 261 | 28.8% | the whole value |
 | `almanac.cells` | 14 138 | 13 561 | 95.9% | the whole value |
 | `almanac.changes` | 835 | 251 | 30.1% | the whole value |
+| `almanac.daySeries` | 6877 | 6141 | 89.3% | the whole value |
 | `almanac.days` | 153 234 | 12 563 | 8.2% | `days.day`, `days.limbs`, `days.kaalas`, `days.durmuhurtas`, `days.month`, `days.moon`, `days.sun`, `days.omens`, `festivals.value`, `years.value`, `eclipses.value`, `nepalSambat.value`, `muhurta.value.windows.at`, `muhurta.value.windows.barredBy`, `muhurta.value.windows.score`, `muhurta.value.closed`, `muhurta.value.daysJudged`, `muhurta.value.daysCut`, `muhurta.value.windowsBlackedOut`, `muhurta.value.ranking`, `muhurta.value.unjudged`, `sky.value.from`, `sky.value.to`, `sky.value.sun.state`, `sky.value.moon.state`, `visible.value` |
 | `almanac.deathTime` | 877 | 310 | 35.3% | the whole value |
 | `almanac.digest` | 3584 | 177 | 4.9% | `format`, `days`, `size`, `seal` |
@@ -64,6 +65,7 @@ value.
 | `almanac.firstYear` | 12 562 | 4196 | 33.4% | `key`, `origin`, `dayOne`, `eleventhDay`, `sapindana`, `rites.rite`, `rites.place`, `rites.month`, `rites.adhika`, `rites.day`, `rites.form`, `rites.year`, `rites.observance.day` |
 | `almanac.household` | 1446 | 308 | 21.3% | `observers.key`, `observers.pureAt`, `observers.periods.key`, `observers.periods.kind`, `observers.periods.relation`, `observers.periods.start`, `observers.periods.end`, `observers.periods.length`, `observers.periods.days` |
 | `almanac.limbAngles` | 820 | 248 | 30.2% | the whole value |
+| `almanac.limbDetails` | 4330 | 3753 | 86.7% | the whole value |
 | `almanac.navatara` | 1221 | 1221 | 100.0% | the whole value |
 | `almanac.next` | 1645 | 487 | 29.6% | `day`, `keys`, `from`, `searchedDays`, `festivals.observances.rule`, `festivals.observances.day`, `festivals.observances.tithi`, `festivals.observances.month`, `festivals.observances.choice`, `festivals.ekadashis`, `festivals.unjudged` |
 | `almanac.observance` | 36 029 | 18 128 | 50.3% | `traditions.name`, `traditions.rule`, `traditions.reckoning`, `traditions.profile`, `occurrences.month`, `occurrences.adhika`, `occurrences.kept.tradition`, `occurrences.kept.day`, `occurrences.kept.fast.rule`, `occurrences.kept.fast.tithi`, `occurrences.kept.fast.month`, `occurrences.kept.fast.adhika`, `occurrences.kept.fast.choice`, `occurrences.kept.fast.day`, `occurrences.kept.fast.parana.day`, `occurrences.kept.fast.parana.kept.span`, `occurrences.agree`, `occurrences.differs`, `occurrences.reason`, `unjudged`, `parted` |
@@ -71,6 +73,7 @@ value.
 | `almanac.pakshi` | 14 021 | 2728 | 19.5% | `date`, `reading.day`, `reading.bird`, `reading.deathBird`, `reading.deadToday`, `reading.eaters`, `reading.yamas.half`, `reading.yamas.yama`, `reading.yamas.span`, `reading.yamas.activity`, `reading.yamas.quality` |
 | `almanac.people` | 3815 | 1742 | 45.7% | `day`, `sunrise`, `nextSunrise`, `nakshatra`, `moonSign`, `dasha`, `people.name`, `people.birthStar`, `people.moonSign`, `people.lagna`, `people.dasha`, `people.tara`, `people.chandraHouse`, `people.chandrashtama`, `people.sadeSati`, `people.transits.graha`, `people.transits.house`, `people.transits.verdict`, `people.hits` |
 | `almanac.publishedReasons` | 880 | 127 | 14.4% | the whole value |
+| `almanac.rangeSpans` | 1535 | 878 | 57.2% | the whole value |
 | `almanac.sankalpa` | 1387 | 822 | 59.3% | the whole value |
 | `almanac.sankalpaWords` | 1856 | 1291 | 69.6% | the whole value |
 | `almanac.sentences` | 3702 | 1014 | 27.4% | `sentences.text`, `locale`, `withheld`, `draft` |
@@ -163,6 +166,7 @@ marked.
 - `almanac.blackouts`: `at` 91 (kept), `kind` 42 (kept).
 - `almanac.cells`: `cells` 13 439 (kept).
 - `almanac.changes`: `points` 101 (kept), `window` 32 (kept).
+- `almanac.daySeries`: `windows` 5902 (kept), `date` 77 (kept), `nextSunrise` 14 (kept), `sunset` 13 (kept), `sunrise` 12 (kept).
 - `almanac.days`: `sky` 96 792 (kept), `muhurta` 33 890 (kept), `days` 16 025 (kept), `years` 2515 (kept), `festivals` 1357 (kept), `nepalSambat` 974 (kept), `eclipses` 703 (kept), `dayHashes` 126.
 - `almanac.deathTime`: `death` 88 (kept), `cremation` 86 (kept), `table` 10 (kept), `rites` 7 (kept).
 - `almanac.digest`: `base64` 2684, `seal` 38 (kept), `format` 6 (kept), `size` 6 (kept), `days` 5 (kept).
@@ -173,6 +177,7 @@ marked.
 - `almanac.firstYear`: `rites` 11 522 (kept), `origin` 87 (kept), `eleventhDay` 84 (kept), `sapindana` 84 (kept), `dayOne` 83 (kept), `dayOneBy` 15, `key` 9 (kept).
 - `almanac.household`: `observers` 767 (kept).
 - `almanac.limbAngles`: `elongationDeg` 28 (kept), `moonDeg` 24 (kept), `sunDeg` 24 (kept), `yogaDeg` 24 (kept), `at` 18 (kept).
+- `almanac.limbDetails`: `nakshatra` 1687 (kept), `karana` 586 (kept), `yoga` 505 (kept), `tithi` 484 (kept), `date` 154 (kept), `atSunrise` 147 (kept), `nextSunrise` 27 (kept), `sunrise` 25 (kept).
 - `almanac.navatara`: `nakshatra` 293 (kept), `tara` 225 (kept), `special` 182 (kept), `count` 162 (kept), `cycle` 162 (kept).
 - `almanac.next`: `festivals` 493 (kept), `day` 82 (kept), `from` 82 (kept), `keys` 13 (kept), `limitDays` 7, `searchedDays` 7 (kept).
 - `almanac.observance`: `occurrences` 34 700 (kept), `traditions` 447 (kept), `unjudged` 7 (kept), `parted` 6 (kept).
@@ -180,6 +185,7 @@ marked.
 - `almanac.pakshi`: `reading` 12 945 (kept), `date` 231 (kept).
 - `almanac.people`: `people` 2856 (kept), `day` 59 (kept), `nextSunrise` 13 (kept), `sunrise` 13 (kept), `dasha` 10 (kept), `nakshatra` 10 (kept), `moonSign` 9 (kept).
 - `almanac.publishedReasons`: `reasons` 7 (kept).
+- `almanac.rangeSpans`: `from` 198 (kept), `to` 198 (kept), `kind` 136 (kept), `member` 133 (kept).
 - `almanac.sankalpa`: `year` 226 (kept), `month` 186 (kept), `date` 82 (kept), `tithi` 15 (kept), `nakshatra` 14 (kept), `ayana` 13 (kept), `nextSunrise` 13 (kept), `sunrise` 13 (kept), `jupiter` 12 (kept), `karana` 12 (kept), `paksha` 12 (kept), `sun` 12 (kept), `ayanaReckoning` 11 (kept), `moon` 11 (kept), `rituReckoning` 11 (kept), `at` 10 (kept), `ritu` 10 (kept), `vara` 10 (kept), `yoga` 10 (kept).
 - `almanac.sankalpaWords`: `text` 691 (kept), `params` 450 (kept), `tradition` 17 (kept), `locale` 10 (kept).
 - `almanac.sentences`: `sentences` 2833 (kept), `locale` 12 (kept), `draft` 7 (kept), `withheld` 7 (kept).

@@ -26,6 +26,7 @@ __all__ = [
     "BlackoutsRequest",
     "CellsRequest",
     "ChangesRequest",
+    "DaySeriesRequest",
     "AlmanacDaysRequest",
     "DeathTimeQuery",
     "DigestRequest",
@@ -44,6 +45,7 @@ __all__ = [
     "PakshiRequest",
     "PeopleRequest",
     "PublishedReasonsRequest",
+    "RangeSpansRequest",
     "SankalpaRequest",
     "SankalpaWordsRequest",
     "SentencesRequest",
@@ -125,6 +127,7 @@ __all__ = [
     "PakshiRules",
     "PeoplePerson",
     "ReckonedPlace",
+    "RangeSpanKind",
     "AyanaReckoning",
     "SankalpaFor",
     "DevicePose",
@@ -997,6 +1000,28 @@ class ChangesRequest(TypedDict, total=False):
     """The zone; or `utcOffsetSeconds`, not both."""
 
 
+class DaySeriesRequest(TypedDict, total=False):
+    """The request as a binding writes it."""
+
+    altitudeM: float
+
+    calendar: Optional[Union[_catalogue.Calendar, str]]
+    """The calendar `date` is written in; Gregorian when left out."""
+
+    date: Required[DayAsked]
+    """The day."""
+
+    latitudeDeg: Required[float]
+
+    longitudeDeg: Required[float]
+
+    utcOffsetSeconds: Optional[int]
+    """The clock's offset; or `zone`, not both."""
+
+    zone: Optional[ZoneSpec]
+    """The zone, the day on its offset then; or `utcOffsetSeconds`, not both."""
+
+
 class AlmanacDaysRequest(TypedDict, total=False):
     """The request as a binding writes it, the records taken out."""
 
@@ -1521,6 +1546,33 @@ class PublishedReasonsRequest(TypedDict, total=False):
     """The zone each instant is read on, at its offset then; or `utcOffsetSeconds`, not both."""
 
 
+class RangeSpansRequest(TypedDict, total=False):
+    """The request as a binding writes it."""
+
+    altitudeM: float
+
+    calendar: Optional[Union[_catalogue.Calendar, str]]
+    """The calendar the dates are written in; Gregorian when left out."""
+
+    first: Required[DayAsked]
+
+    kinds: Required[Sequence[RangeSpanKind]]
+    """The kinds of span to answer, in the order answered: `PANCHAKA`, `BHADRA`, `KHARMAS`, `MALMAS`, `RIKTA`. At least one; a kind named twice is answered once."""
+
+    last: Optional[DayAsked]
+    """The last date; the first when left out. At most 366 dates in all."""
+
+    latitudeDeg: Required[float]
+
+    longitudeDeg: Required[float]
+
+    utcOffsetSeconds: Optional[int]
+    """The clock's offset; or `zone`, not both."""
+
+    zone: Optional[ZoneSpec]
+    """The zone, each date on its own offset; or `utcOffsetSeconds`, not both."""
+
+
 class SankalpaRequest(TypedDict, total=False):
     """The request as a binding writes it."""
 
@@ -2039,6 +2091,9 @@ class PlaceNamesRequest(TypedDict, total=False):
     langs: Sequence[str]
     """The languages to choose a name in (`ne`, `en`, `hi`, `sa`); empty for none."""
 
+    line: Optional[str]
+    """The id line `id` belongs to (`NamedPlace::line`, SR-171): only data of that line answers, and an id another line numbers is not found; left out for any line."""
+
 
 class PlaceLookup(TypedDict, total=False):
     """A place by its id: what `geo.place` reads (SR-164). A provider follows a retired id to the place that replaced it, so the answer's `id` is the survivor's: a caller that saved `id` stores the answer's instead."""
@@ -2048,6 +2103,9 @@ class PlaceLookup(TypedDict, total=False):
 
     lang: Optional[str]
     """The language to name it in, or `null`."""
+
+    line: Optional[str]
+    """The id line `id` belongs to (`NamedPlace::line`, SR-171): only data of that line answers, and an id another line numbers is not found; left out for any line."""
 
 
 class PlaceRequest(TypedDict, total=False):
@@ -2090,6 +2148,9 @@ class PlaceSearch(TypedDict, total=False):
 
     query: Required[str]
     """The text as typed, in any script; after a comma it names a parent (`Kathmandu, Bagmati`)."""
+
+    strict: bool
+    """Rank in strict tiers (SR-171): every exact name first, then every prefix, then the rest, each tier ranked within itself, rather than by one score across them; written only when true, and a provider without tiers ranks as it always does."""
 
 
 class DateTextRequest(TypedDict, total=False):
@@ -3039,6 +3100,17 @@ class ReckonedPlace(TypedDict, total=False):
 
     zone: Optional[ZoneSpec]
     """The zone each instant is read on, at its offset then; or `utcOffsetSeconds`, not both."""
+
+
+RangeSpanKind: TypeAlias = Literal['PANCHAKA', 'BHADRA', 'KHARMAS', 'MALMAS', 'RIKTA']
+"""Which span a range answers, written in a request by its key (`PANCHAKA`, `BHADRA`, `KHARMAS`, `MALMAS`, `RIKTA`).
+
+`PANCHAKA`: The panchaka, one span for each run of the Moon through the last five nakshatras (from Dhanishtha, or from its entry into Aquarius, under `panchanga.panchaka_start`). The member is the run's name under `panchanga.panchaka_name` (`panchaka.MRITYU`, …), a printed convention (crux C821); absent for a run begun on a Wednesday or a Thursday, which the almanacs leave unnamed, and under `NONE`.
+`BHADRA`: Bhadra: the vishti karana, one span for each. No member.
+`KHARMAS`: Kharmas: the Sun in sidereal Sagittarius or Pisces, from the Dhanu or Meena sankranti to the next; the season's own reading of the blackout (`season::blackouts`, `blackout_kind.KHARMAS`, crux C177). The member is the sign (`rashi.SAGITTARIUS`, `rashi.PISCES`).
+`MALMAS`: Malmas: the adhika (intercalary) lunar month, new moon to new moon, as each day's lunar month marks it (crux C177). The member is the month's amanta name (`masa.JYESHTHA`, …), which the nija month after it shares.
+`RIKTA`: The rikta tithis, the fourth, ninth and fourteenth of either paksha (`tithi_class.RIKTA`). The member is the tithi (`tithi.SHUKLA_CHATURTHI`, …).
+"""
 
 
 AyanaReckoning: TypeAlias = Literal['SIDEREAL', 'TROPICAL']
@@ -4742,6 +4814,9 @@ class GroundHeight(TypedDict, total=False):
 
 class GeoSource(TypedDict, total=False):
     """Who answers a resolution, and from which data."""
+
+    attributions: Sequence[str]
+    """The credits its data asks to be shown wherever the data is (an About screen): each pack's or dataset's notice, highest precedence first, a notice two packs share given once; left out where the data asks none (SR-171)."""
 
     dataVersion: Required[str]
     """The release of the data it answered from (`2026.11.0`)."""
@@ -11352,7 +11427,7 @@ Tara: TypeAlias = Literal['JANMA', 'SAMPAT', 'VIPAT', 'KSHEMA', 'PRATYAK', 'SADH
 """
 
 
-RecordName: TypeAlias = Literal['almanac.aayadi', 'almanac.anniversaries', 'almanac.ashauch', 'almanac.ashauchKin', 'almanac.ashauchRite', 'almanac.blackouts', 'almanac.cells', 'almanac.changes', 'almanac.days', 'almanac.deathTime', 'almanac.digest', 'almanac.disagreements', 'almanac.elect', 'almanac.festivalPack', 'almanac.festival_calendar', 'almanac.firstYear', 'almanac.household', 'almanac.limbAngles', 'almanac.limbDetails', 'almanac.navatara', 'almanac.next', 'almanac.observance', 'almanac.occurrences', 'almanac.pakshi', 'almanac.people', 'almanac.publishedReasons', 'almanac.sankalpa', 'almanac.sankalpaWords', 'almanac.sentences', 'almanac.skyPose', 'almanac.skyState', 'almanac.skyView', 'almanac.sunCrossings', 'calendar.add', 'calendar.between', 'calendar.convert', 'calendar.in_era', 'chart.astrocartography', 'chart.disagreements', 'chart.found', 'chart.mundane', 'chart.rashifal', 'chart.relocated', 'frame.positions', 'geo.list', 'geo.names', 'geo.place', 'geo.resolve', 'geo.reverse', 'geo.search', 'intl.date', 'intl.dates', 'intl.inWords', 'intl.lexicon', 'intl.lookup', 'intl.render', 'intl.time', 'matching.band', 'matching.naam', 'naming.check', 'naming.of', 'naming.read', 'naming.suggest', 'naming.syllables', 'numerology.profile', 'research.study', 'settings.diff', 'settings.explain', 'time.civil', 'time.convert', 'time.resolve', 'verify.claims', 'verify.issue', 'verify.receipt']
+RecordName: TypeAlias = Literal['almanac.aayadi', 'almanac.anniversaries', 'almanac.ashauch', 'almanac.ashauchKin', 'almanac.ashauchRite', 'almanac.blackouts', 'almanac.cells', 'almanac.changes', 'almanac.daySeries', 'almanac.days', 'almanac.deathTime', 'almanac.digest', 'almanac.disagreements', 'almanac.elect', 'almanac.festivalPack', 'almanac.festival_calendar', 'almanac.firstYear', 'almanac.household', 'almanac.limbAngles', 'almanac.limbDetails', 'almanac.navatara', 'almanac.next', 'almanac.observance', 'almanac.occurrences', 'almanac.pakshi', 'almanac.people', 'almanac.publishedReasons', 'almanac.rangeSpans', 'almanac.sankalpa', 'almanac.sankalpaWords', 'almanac.sentences', 'almanac.skyPose', 'almanac.skyState', 'almanac.skyView', 'almanac.sunCrossings', 'calendar.add', 'calendar.between', 'calendar.convert', 'calendar.in_era', 'chart.astrocartography', 'chart.disagreements', 'chart.found', 'chart.mundane', 'chart.rashifal', 'chart.relocated', 'frame.positions', 'geo.list', 'geo.names', 'geo.place', 'geo.resolve', 'geo.reverse', 'geo.search', 'intl.date', 'intl.dates', 'intl.inWords', 'intl.lexicon', 'intl.lookup', 'intl.render', 'intl.time', 'matching.band', 'matching.naam', 'naming.check', 'naming.of', 'naming.read', 'naming.suggest', 'naming.syllables', 'numerology.profile', 'research.study', 'settings.diff', 'settings.explain', 'time.civil', 'time.convert', 'time.resolve', 'verify.claims', 'verify.issue', 'verify.receipt']
 """A record entry point's name, `area.operation`, whose request is typed."""
 
 
@@ -11382,6 +11457,9 @@ class RecordCalls:
 
     @overload
     def record(self, name: Literal['almanac.changes'], request: ChangesRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
+
+    @overload
+    def record(self, name: Literal['almanac.daySeries'], request: DaySeriesRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
 
     @overload
     def record(self, name: Literal['almanac.days'], request: AlmanacDaysRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
@@ -11436,6 +11514,9 @@ class RecordCalls:
 
     @overload
     def record(self, name: Literal['almanac.publishedReasons'], request: PublishedReasonsRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
+
+    @overload
+    def record(self, name: Literal['almanac.rangeSpans'], request: RangeSpansRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
 
     @overload
     def record(self, name: Literal['almanac.sankalpa'], request: SankalpaRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...

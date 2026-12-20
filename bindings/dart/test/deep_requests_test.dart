@@ -16,7 +16,7 @@
 /// from both sides; where it is required, the generated records below it
 /// are held instead.
 ///
-/// The cases compare 694 of the examples' 709 members.
+/// The cases compare 696 of the examples' 711 members.
 library;
 
 import 'dart:convert';
@@ -625,6 +625,24 @@ void main() {
     );
   });
 
+  test('almanac.daySeries: DaySeriesRequest', () {
+    _holds(
+      'almanac.daySeries',
+      path: [],
+      dropping: [],
+      members: 1,
+      written: DaySeriesRequest(
+        altitudeM: 1.5,
+        calendar: Calendar.julian,
+        date: DayAsked(day: 1, month: 1, year: 1),
+        latitudeDeg: 1.5,
+        longitudeDeg: 1.5,
+        utcOffsetSeconds: 1,
+        zone: <String, Object?>{'kind': 'IANA', 'zone': 'Asia/Kathmandu'},
+      ).toJson(),
+    );
+  });
+
   test('almanac.days: AlmanacDaysRequest', () {
     _holds(
       'almanac.days',
@@ -651,7 +669,13 @@ void main() {
           latitudeDeg: 1.5,
           longitudeDeg: 1.5,
           nautical: true,
-          source: GeoSource(dataVersion: 'x', name: 'x', tzdb: 'x', version: 'x'),
+          source: GeoSource(
+            attributions: ['x'],
+            dataVersion: 'x',
+            name: 'x',
+            tzdb: 'x',
+            version: 'x',
+          ),
           zone: 'x',
         ),
         sky: true,
@@ -4241,6 +4265,26 @@ void main() {
     );
   });
 
+  test('almanac.rangeSpans: RangeSpansRequest', () {
+    _holds(
+      'almanac.rangeSpans',
+      path: [],
+      dropping: [],
+      members: 1,
+      written: RangeSpansRequest(
+        altitudeM: 1.5,
+        calendar: Calendar.julian,
+        first: DayAsked(day: 1, month: 1, year: 1),
+        kinds: [RangeSpanKind.bhadra],
+        last: DayAsked(day: 1, month: 1, year: 1),
+        latitudeDeg: 1.5,
+        longitudeDeg: 1.5,
+        utcOffsetSeconds: 1,
+        zone: <String, Object?>{'kind': 'IANA', 'zone': 'Asia/Kathmandu'},
+      ).toJson(),
+    );
+  });
+
   test('almanac.sankalpa: SankalpaRequest', () {
     _holds(
       'almanac.sankalpa',
@@ -4543,7 +4587,13 @@ void main() {
           latitudeDeg: 1.5,
           longitudeDeg: 1.5,
           nautical: true,
-          source: GeoSource(dataVersion: 'x', name: 'x', tzdb: 'x', version: 'x'),
+          source: GeoSource(
+            attributions: ['x'],
+            dataVersion: 'x',
+            name: 'x',
+            tzdb: 'x',
+            version: 'x',
+          ),
           zone: 'x',
         ),
         points: true,
@@ -5290,7 +5340,7 @@ void main() {
       path: [],
       dropping: [],
       members: 0,
-      written: PlaceNamesRequest(id: 'np-ktm', langs: ['ne']).toJson(),
+      written: PlaceNamesRequest(id: 'np-ktm', langs: ['ne'], line: 'x').toJson(),
     );
   });
 
@@ -5300,7 +5350,7 @@ void main() {
       path: [],
       dropping: [],
       members: 0,
-      written: PlaceLookup(id: 'np-ktm', lang: 'ne').toJson(),
+      written: PlaceLookup(id: 'np-ktm', lang: 'ne', line: 'x').toJson(),
     );
   });
 
@@ -5335,6 +5385,7 @@ void main() {
         lang: 'en',
         limit: 1,
         query: 'काठमाडौं',
+        strict: true,
       ).toJson(),
     );
   });

@@ -18,6 +18,7 @@ public final class Requests {
             Map.entry("almanac.blackouts", BlackoutsRequest::of),
             Map.entry("almanac.cells", CellsRequest::of),
             Map.entry("almanac.changes", ChangesRequest::of),
+            Map.entry("almanac.daySeries", DaySeriesRequest::of),
             Map.entry("almanac.days", AlmanacDaysRequest::of),
             Map.entry("almanac.deathTime", DeathTimeQuery::of),
             Map.entry("almanac.digest", DigestRequest::of),
@@ -36,6 +37,7 @@ public final class Requests {
             Map.entry("almanac.pakshi", PakshiRequest::of),
             Map.entry("almanac.people", PeopleRequest::of),
             Map.entry("almanac.publishedReasons", PublishedReasonsRequest::of),
+            Map.entry("almanac.rangeSpans", RangeSpansRequest::of),
             Map.entry("almanac.sankalpa", SankalpaRequest::of),
             Map.entry("almanac.sankalpaWords", SankalpaWordsRequest::of),
             Map.entry("almanac.sentences", SentencesRequest::of),
@@ -109,6 +111,9 @@ public final class Requests {
     /** {@code almanac.changes}, whose request is {@link ChangesRequest}. */
     public static final RecordOf<ChangesRequest> ALMANAC_CHANGES = new RecordOf<>("almanac.changes");
 
+    /** {@code almanac.daySeries}, whose request is {@link DaySeriesRequest}. */
+    public static final RecordOf<DaySeriesRequest> ALMANAC_DAY_SERIES = new RecordOf<>("almanac.daySeries");
+
     /** {@code almanac.days}, whose request is {@link AlmanacDaysRequest}. */
     public static final RecordOf<AlmanacDaysRequest> ALMANAC_DAYS = new RecordOf<>("almanac.days");
 
@@ -162,6 +167,9 @@ public final class Requests {
 
     /** {@code almanac.publishedReasons}, whose request is {@link PublishedReasonsRequest}. */
     public static final RecordOf<PublishedReasonsRequest> ALMANAC_PUBLISHED_REASONS = new RecordOf<>("almanac.publishedReasons");
+
+    /** {@code almanac.rangeSpans}, whose request is {@link RangeSpansRequest}. */
+    public static final RecordOf<RangeSpansRequest> ALMANAC_RANGE_SPANS = new RecordOf<>("almanac.rangeSpans");
 
     /** {@code almanac.sankalpa}, whose request is {@link SankalpaRequest}. */
     public static final RecordOf<SankalpaRequest> ALMANAC_SANKALPA = new RecordOf<>("almanac.sankalpa");
