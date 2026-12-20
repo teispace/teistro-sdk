@@ -26,9 +26,9 @@ pays each figure twice.
 
 | | full | brief | brief against full |
 |---|---|---|---|
-| the envelope | 403 187 | 140 942 | 35.0% |
-| the value | 373 751 | 136 261 | 36.5% |
-| the provenance | 28 638 | 3503 | 12.2% |
+| the envelope | 403 184 | 140 941 | 35.0% |
+| the value | 373 752 | 136 261 | 36.5% |
+| the provenance | 28 634 | 3502 | 12.2% |
 
 21 of the 76 records answered keep fields in brief; the rest answer their whole value, and every one writes the brief provenance (`Brief::PROVENANCE`).
 
@@ -55,10 +55,10 @@ value.
 | `almanac.cells` | 14 138 | 13 561 | 95.9% | the whole value |
 | `almanac.changes` | 835 | 251 | 30.1% | the whole value |
 | `almanac.daySeries` | 6877 | 6141 | 89.3% | the whole value |
-| `almanac.days` | 153 234 | 12 563 | 8.2% | `days.day`, `days.limbs`, `days.kaalas`, `days.durmuhurtas`, `days.month`, `days.moon`, `days.sun`, `days.omens`, `festivals.value`, `years.value`, `eclipses.value`, `nepalSambat.value`, `muhurta.value.windows.at`, `muhurta.value.windows.barredBy`, `muhurta.value.windows.score`, `muhurta.value.closed`, `muhurta.value.daysJudged`, `muhurta.value.daysCut`, `muhurta.value.windowsBlackedOut`, `muhurta.value.ranking`, `muhurta.value.unjudged`, `sky.value.from`, `sky.value.to`, `sky.value.sun.state`, `sky.value.moon.state`, `visible.value` |
+| `almanac.days` | 153 239 | 12 563 | 8.2% | `days.day`, `days.limbs`, `days.kaalas`, `days.durmuhurtas`, `days.month`, `days.moon`, `days.sun`, `days.omens`, `festivals.value`, `years.value`, `eclipses.value`, `nepalSambat.value`, `muhurta.value.windows.at`, `muhurta.value.windows.barredBy`, `muhurta.value.windows.score`, `muhurta.value.closed`, `muhurta.value.daysJudged`, `muhurta.value.daysCut`, `muhurta.value.windowsBlackedOut`, `muhurta.value.ranking`, `muhurta.value.unjudged`, `sky.value.from`, `sky.value.to`, `sky.value.sun.state`, `sky.value.moon.state`, `visible.value` |
 | `almanac.deathTime` | 877 | 310 | 35.3% | the whole value |
 | `almanac.digest` | 3584 | 177 | 4.9% | `format`, `days`, `size`, `seal` |
-| `almanac.disagreements` | 1885 | 115 | 6.1% | `days.value.otherProfile`, `days.value.compared`, `days.value.months.first`, `days.value.months.last`, `days.value.months.official.amanta`, `days.value.months.official.kind`, `days.value.months.other.amanta`, `days.value.months.other.kind`, `days.value.months.reason`, `days.value.months.marginMinutes`, `days.value.days.date`, `days.value.days.tithi.official.member`, `days.value.days.tithi.other.member`, `days.value.days.tithi.reason`, `days.value.days.tithi.marginMinutes`, `festivals.value.otherProfile`, `festivals.value.compared`, `festivals.value.observances.rule`, `festivals.value.observances.official.day`, `festivals.value.observances.other.day`, `festivals.value.observances.reason`, `festivals.value.observances.marginMinutes`, `festivals.value.ekadashis.rule`, `festivals.value.ekadashis.official.day`, `festivals.value.ekadashis.other.day`, `festivals.value.ekadashis.reason`, `festivals.value.ekadashis.marginMinutes` |
+| `almanac.disagreements` | 1881 | 115 | 6.1% | `days.value.otherProfile`, `days.value.compared`, `days.value.months.first`, `days.value.months.last`, `days.value.months.official.amanta`, `days.value.months.official.kind`, `days.value.months.other.amanta`, `days.value.months.other.kind`, `days.value.months.reason`, `days.value.months.marginMinutes`, `days.value.days.date`, `days.value.days.tithi.official.member`, `days.value.days.tithi.other.member`, `days.value.days.tithi.reason`, `days.value.days.tithi.marginMinutes`, `festivals.value.otherProfile`, `festivals.value.compared`, `festivals.value.observances.rule`, `festivals.value.observances.official.day`, `festivals.value.observances.other.day`, `festivals.value.observances.reason`, `festivals.value.observances.marginMinutes`, `festivals.value.ekadashis.rule`, `festivals.value.ekadashis.official.day`, `festivals.value.ekadashis.other.day`, `festivals.value.ekadashis.reason`, `festivals.value.ekadashis.marginMinutes` |
 | `almanac.elect` | 2639 | 879 | 33.3% | `windows.rank`, `windows.at`, `windows.open`, `windows.holds.clause`, `windows.holds.grade`, `windows.fails.clause`, `windows.barredBy`, `closed`, `daysJudged`, `daysCut`, `windowsBlackedOut`, `ranking`, `unjudged` |
 | `almanac.festivalPack` | 3520 | 1644 | 46.7% | `pack`, `rules.key`, `rules.form`, `rules.meta`, `rules.subjectTo`, `rules.lastYear` |
 | `almanac.festival_calendar` | 6624 | 5881 | 88.8% | the whole value |
@@ -67,12 +67,12 @@ value.
 | `almanac.limbAngles` | 820 | 248 | 30.2% | the whole value |
 | `almanac.limbDetails` | 4330 | 3753 | 86.7% | the whole value |
 | `almanac.navatara` | 1221 | 1221 | 100.0% | the whole value |
-| `almanac.next` | 1645 | 487 | 29.6% | `day`, `keys`, `from`, `searchedDays`, `festivals.observances.rule`, `festivals.observances.day`, `festivals.observances.tithi`, `festivals.observances.month`, `festivals.observances.choice`, `festivals.ekadashis`, `festivals.unjudged` |
+| `almanac.next` | 1648 | 487 | 29.6% | `day`, `keys`, `from`, `searchedDays`, `festivals.observances.rule`, `festivals.observances.day`, `festivals.observances.tithi`, `festivals.observances.month`, `festivals.observances.choice`, `festivals.ekadashis`, `festivals.unjudged` |
 | `almanac.observance` | 36 029 | 18 128 | 50.3% | `traditions.name`, `traditions.rule`, `traditions.reckoning`, `traditions.profile`, `occurrences.month`, `occurrences.adhika`, `occurrences.kept.tradition`, `occurrences.kept.day`, `occurrences.kept.fast.rule`, `occurrences.kept.fast.tithi`, `occurrences.kept.fast.month`, `occurrences.kept.fast.adhika`, `occurrences.kept.fast.choice`, `occurrences.kept.fast.day`, `occurrences.kept.fast.parana.day`, `occurrences.kept.fast.parana.kept.span`, `occurrences.agree`, `occurrences.differs`, `occurrences.reason`, `unjudged`, `parted` |
-| `almanac.occurrences` | 4087 | 1315 | 32.2% | `keys`, `years.year`, `years.days`, `years.festivals.observances.rule`, `years.festivals.observances.day`, `years.festivals.observances.tithi`, `years.festivals.observances.month`, `years.festivals.ekadashis`, `years.festivals.unjudged` |
+| `almanac.occurrences` | 4090 | 1319 | 32.2% | `keys`, `years.year`, `years.days`, `years.festivals.observances.rule`, `years.festivals.observances.day`, `years.festivals.observances.tithi`, `years.festivals.observances.month`, `years.festivals.ekadashis`, `years.festivals.unjudged` |
 | `almanac.pakshi` | 14 021 | 2728 | 19.5% | `date`, `reading.day`, `reading.bird`, `reading.deathBird`, `reading.deadToday`, `reading.eaters`, `reading.yamas.half`, `reading.yamas.yama`, `reading.yamas.span`, `reading.yamas.activity`, `reading.yamas.quality` |
 | `almanac.people` | 3815 | 1742 | 45.7% | `day`, `sunrise`, `nextSunrise`, `nakshatra`, `moonSign`, `dasha`, `people.name`, `people.birthStar`, `people.moonSign`, `people.lagna`, `people.dasha`, `people.tara`, `people.chandraHouse`, `people.chandrashtama`, `people.sadeSati`, `people.transits.graha`, `people.transits.house`, `people.transits.verdict`, `people.hits` |
-| `almanac.publishedReasons` | 880 | 127 | 14.4% | the whole value |
+| `almanac.publishedReasons` | 870 | 122 | 14.0% | the whole value |
 | `almanac.rangeSpans` | 1535 | 878 | 57.2% | the whole value |
 | `almanac.sankalpa` | 1387 | 822 | 59.3% | the whole value |
 | `almanac.sankalpaWords` | 1856 | 1291 | 69.6% | the whole value |
@@ -167,10 +167,10 @@ marked.
 - `almanac.cells`: `cells` 13 439 (kept).
 - `almanac.changes`: `points` 101 (kept), `window` 32 (kept).
 - `almanac.daySeries`: `windows` 5902 (kept), `date` 77 (kept), `nextSunrise` 14 (kept), `sunset` 13 (kept), `sunrise` 12 (kept).
-- `almanac.days`: `sky` 96 792 (kept), `muhurta` 33 890 (kept), `days` 16 025 (kept), `years` 2515 (kept), `festivals` 1357 (kept), `nepalSambat` 974 (kept), `eclipses` 703 (kept), `dayHashes` 126.
+- `almanac.days`: `sky` 96 792 (kept), `muhurta` 33 890 (kept), `days` 16 025 (kept), `years` 2515 (kept), `festivals` 1362 (kept), `nepalSambat` 974 (kept), `eclipses` 703 (kept), `dayHashes` 126.
 - `almanac.deathTime`: `death` 88 (kept), `cremation` 86 (kept), `table` 10 (kept), `rites` 7 (kept).
 - `almanac.digest`: `base64` 2684, `seal` 38 (kept), `format` 6 (kept), `size` 6 (kept), `days` 5 (kept).
-- `almanac.disagreements`: `festivals` 955 (kept), `days` 920 (kept).
+- `almanac.disagreements`: `festivals` 951 (kept), `days` 920 (kept).
 - `almanac.elect`: `windows` 1467 (kept), `unjudged` 122 (kept), `ranking` 9 (kept), `windowsBlackedOut` 9 (kept), `closed` 7 (kept), `daysJudged` 7 (kept), `daysCut` 6 (kept).
 - `almanac.festivalPack`: `rules` 3499 (kept), `pack` 11 (kept).
 - `almanac.festival_calendar`: .

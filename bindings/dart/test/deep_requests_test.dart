@@ -16,7 +16,7 @@
 /// from both sides; where it is required, the generated records below it
 /// are held instead.
 ///
-/// The cases compare 696 of the examples' 711 members.
+/// The cases compare 714 of the examples' 729 members.
 library;
 
 import 'dart:convert';
@@ -357,7 +357,7 @@ void main() {
       'almanac.cells',
       path: ['festivals', 'rules'],
       dropping: [],
-      members: 37,
+      members: 39,
       written: FestivalRulesValue([
         FestivalRuleItemSaitRule(SaitRule(
           choose: SaitChoice.latest,
@@ -446,6 +446,7 @@ void main() {
         )),
         FestivalRuleItemFollowingRule(FollowingRule(
           after: 'x',
+          basis: RuleBasis.fitted,
           days: 1,
           key: 'x',
           meta: FestivalMeta(
@@ -537,6 +538,7 @@ void main() {
             instead: Tithi.shuklaDvitiya,
             month: 1,
           ),
+          basis: RuleBasis.fitted,
           convention: LunarMonth.purnimanta,
           dayOfPaksha: 1,
           decide: [
@@ -802,7 +804,7 @@ void main() {
       'almanac.days',
       path: ['festivals', 'rules'],
       dropping: [],
-      members: 37,
+      members: 39,
       written: FestivalRulesValue([
         FestivalRuleItemSaitRule(SaitRule(
           choose: SaitChoice.latest,
@@ -891,6 +893,7 @@ void main() {
         )),
         FestivalRuleItemFollowingRule(FollowingRule(
           after: 'x',
+          basis: RuleBasis.fitted,
           days: 1,
           key: 'x',
           meta: FestivalMeta(
@@ -982,6 +985,7 @@ void main() {
             instead: Tithi.shuklaDvitiya,
             month: 1,
           ),
+          basis: RuleBasis.fitted,
           convention: LunarMonth.purnimanta,
           dayOfPaksha: 1,
           decide: [
@@ -1324,7 +1328,7 @@ void main() {
       'almanac.digest',
       path: ['festivals', 'rules'],
       dropping: [],
-      members: 37,
+      members: 39,
       written: FestivalRulesValue([
         FestivalRuleItemSaitRule(SaitRule(
           choose: SaitChoice.latest,
@@ -1413,6 +1417,7 @@ void main() {
         )),
         FestivalRuleItemFollowingRule(FollowingRule(
           after: 'x',
+          basis: RuleBasis.fitted,
           days: 1,
           key: 'x',
           meta: FestivalMeta(
@@ -1504,6 +1509,7 @@ void main() {
             instead: Tithi.shuklaDvitiya,
             month: 1,
           ),
+          basis: RuleBasis.fitted,
           convention: LunarMonth.purnimanta,
           dayOfPaksha: 1,
           decide: [
@@ -1705,7 +1711,7 @@ void main() {
       'almanac.disagreements',
       path: ['festivals', 'rules'],
       dropping: [],
-      members: 37,
+      members: 39,
       written: FestivalRulesValue([
         FestivalRuleItemSaitRule(SaitRule(
           choose: SaitChoice.latest,
@@ -1794,6 +1800,7 @@ void main() {
         )),
         FestivalRuleItemFollowingRule(FollowingRule(
           after: 'x',
+          basis: RuleBasis.fitted,
           days: 1,
           key: 'x',
           meta: FestivalMeta(
@@ -1885,6 +1892,7 @@ void main() {
             instead: Tithi.shuklaDvitiya,
             month: 1,
           ),
+          basis: RuleBasis.fitted,
           convention: LunarMonth.purnimanta,
           dayOfPaksha: 1,
           decide: [
@@ -2244,7 +2252,7 @@ void main() {
       'almanac.festival_calendar',
       path: ['festivals', 'rules'],
       dropping: [],
-      members: 37,
+      members: 39,
       written: FestivalRulesValue([
         FestivalRuleItemSaitRule(SaitRule(
           choose: SaitChoice.latest,
@@ -2333,6 +2341,7 @@ void main() {
         )),
         FestivalRuleItemFollowingRule(FollowingRule(
           after: 'x',
+          basis: RuleBasis.fitted,
           days: 1,
           key: 'x',
           meta: FestivalMeta(
@@ -2424,6 +2433,7 @@ void main() {
             instead: Tithi.shuklaDvitiya,
             month: 1,
           ),
+          basis: RuleBasis.fitted,
           convention: LunarMonth.purnimanta,
           dayOfPaksha: 1,
           decide: [
@@ -2811,7 +2821,7 @@ void main() {
       'almanac.next',
       path: ['festivals', 'rules'],
       dropping: [],
-      members: 37,
+      members: 39,
       written: FestivalRulesValue([
         FestivalRuleItemSaitRule(SaitRule(
           choose: SaitChoice.latest,
@@ -2900,6 +2910,7 @@ void main() {
         )),
         FestivalRuleItemFollowingRule(FollowingRule(
           after: 'x',
+          basis: RuleBasis.fitted,
           days: 1,
           key: 'x',
           meta: FestivalMeta(
@@ -2991,6 +3002,7 @@ void main() {
             instead: Tithi.shuklaDvitiya,
             month: 1,
           ),
+          basis: RuleBasis.fitted,
           convention: LunarMonth.purnimanta,
           dayOfPaksha: 1,
           decide: [
@@ -3192,7 +3204,7 @@ void main() {
       'almanac.observance',
       path: ['traditions', 0, 'festivals', 'rules'],
       dropping: [],
-      members: 37,
+      members: 39,
       written: FestivalRulesValue([
         FestivalRuleItemSaitRule(SaitRule(
           choose: SaitChoice.latest,
@@ -3281,6 +3293,7 @@ void main() {
         )),
         FestivalRuleItemFollowingRule(FollowingRule(
           after: 'x',
+          basis: RuleBasis.fitted,
           days: 1,
           key: 'x',
           meta: FestivalMeta(
@@ -3372,6 +3385,7 @@ void main() {
             instead: Tithi.shuklaDvitiya,
             month: 1,
           ),
+          basis: RuleBasis.fitted,
           convention: LunarMonth.purnimanta,
           dayOfPaksha: 1,
           decide: [
@@ -3575,7 +3589,7 @@ void main() {
       'almanac.occurrences',
       path: ['festivals', 'rules'],
       dropping: [],
-      members: 37,
+      members: 39,
       written: FestivalRulesValue([
         FestivalRuleItemSaitRule(SaitRule(
           choose: SaitChoice.latest,
@@ -3664,6 +3678,7 @@ void main() {
         )),
         FestivalRuleItemFollowingRule(FollowingRule(
           after: 'x',
+          basis: RuleBasis.fitted,
           days: 1,
           key: 'x',
           meta: FestivalMeta(
@@ -3755,6 +3770,7 @@ void main() {
             instead: Tithi.shuklaDvitiya,
             month: 1,
           ),
+          basis: RuleBasis.fitted,
           convention: LunarMonth.purnimanta,
           dayOfPaksha: 1,
           decide: [
@@ -3997,7 +4013,7 @@ void main() {
       'almanac.publishedReasons',
       path: ['festivals', 'rules'],
       dropping: [],
-      members: 37,
+      members: 39,
       written: FestivalRulesValue([
         FestivalRuleItemSaitRule(SaitRule(
           choose: SaitChoice.latest,
@@ -4086,6 +4102,7 @@ void main() {
         )),
         FestivalRuleItemFollowingRule(FollowingRule(
           after: 'x',
+          basis: RuleBasis.fitted,
           days: 1,
           key: 'x',
           meta: FestivalMeta(
@@ -4177,6 +4194,7 @@ void main() {
             instead: Tithi.shuklaDvitiya,
             month: 1,
           ),
+          basis: RuleBasis.fitted,
           convention: LunarMonth.purnimanta,
           dayOfPaksha: 1,
           decide: [

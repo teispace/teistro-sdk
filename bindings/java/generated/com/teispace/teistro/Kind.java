@@ -487,7 +487,12 @@ public enum Kind implements Member {
     /**
      * The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member.
      */
-    NAKSHATRA_SYMBOL(176, "nakshatra_symbol");
+    NAKSHATRA_SYMBOL(176, "nakshatra_symbol"),
+
+    /**
+     * What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited.
+     */
+    RULE_BASIS(177, "rule_basis");
 
     private static final Kind[] MEMBERS = values();
 

@@ -351,7 +351,8 @@ export type Kind =
   | 'panchanga_term'
   | 'saturn_spell'
   | 'vela'
-  | 'nakshatra_symbol';
+  | 'nakshatra_symbol'
+  | 'rule_basis';
 
 /** Every Kind by name; the values are the strings the union accepts. */
 export declare const Kind: {
@@ -739,6 +740,10 @@ export declare const Kind: {
    * The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member.
    */
   readonly NakshatraSymbol: 'nakshatra_symbol';
+  /**
+   * What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited.
+   */
+  readonly RuleBasis: 'rule_basis';
 };
 
 /**
@@ -7507,6 +7512,33 @@ export declare const NakshatraSymbol: {
  * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
  */
 export declare const NakshatraSymbolById: ReadonlyMap<number, NakshatraSymbol>;
+
+/**
+ * What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited. Members are the catalogue's ids; the full key id is `(TS_KIND_RULE_BASIS << 16) | member`.
+ */
+export type RuleBasis = 'rule_basis.TEXT' | 'rule_basis.FITTED' | 'rule_basis.PUBLISHED_ONLY' | 'unknown';
+
+/** Every RuleBasis by name; the values are the strings the union accepts. */
+export declare const RuleBasis: {
+  /**
+   * By the text: the day is decided by the rule a source states, the kala rule of a nibandha (Dharmasindhu, Nirnayasindhu) or a community's own rule as its ethnography gives it, cited in the rule's source
+   */
+  readonly Text: 'rule_basis.TEXT';
+  /**
+   * Fitted: the window and the choice between two days were chosen because they give the printed days in every year measured, and no text in hand states them so
+   */
+  readonly Fitted: 'rule_basis.FITTED';
+  /**
+   * Published only: no text rules the day, and the printed days disagree or are too few to fit, so the rule keeps the day the calendars print most and says so; it is never guessed past them
+   */
+  readonly PublishedOnly: 'rule_basis.PUBLISHED_ONLY';
+};
+
+/**
+ * Every RuleBasis by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export declare const RuleBasisById: ReadonlyMap<number, RuleBasis>;
 
 /**
  * The status of a call, with the code it has at the C boundary.

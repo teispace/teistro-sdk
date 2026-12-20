@@ -124,6 +124,7 @@ final List<Catalogued<Enum>> catalogue = [
   Catalogued<c.SaturnSpell>('SaturnSpell', c.SaturnSpell.values, c.SaturnSpell.byId, c.SaturnSpell.byKey, (m) => m.id, (m) => m.key, c.SaturnSpell.registered),
   Catalogued<c.Vela>('Vela', c.Vela.values, c.Vela.byId, c.Vela.byKey, (m) => m.id, (m) => m.key, c.Vela.registered),
   Catalogued<c.NakshatraSymbol>('NakshatraSymbol', c.NakshatraSymbol.values, c.NakshatraSymbol.byId, c.NakshatraSymbol.byKey, (m) => m.id, (m) => m.key, c.NakshatraSymbol.registered),
+  Catalogued<c.RuleBasis>('RuleBasis', c.RuleBasis.values, c.RuleBasis.byId, c.RuleBasis.byKey, (m) => m.id, (m) => m.key, c.RuleBasis.registered),
   Catalogued<c.Status>('Status', c.Status.values, c.Status.byId, c.Status.byKey, (m) => m.id, (m) => m.key),
   Catalogued<c.Body>('Body', c.Body.values, c.Body.byId, c.Body.byKey, (m) => m.id, (m) => m.key),
   Catalogued<c.TimeScale>('TimeScale', c.TimeScale.values, c.TimeScale.byId, c.TimeScale.byKey, (m) => m.id, (m) => m.key),
@@ -2390,11 +2391,12 @@ final List<Surface> requests = [
   ], fields: (v) => [v.key, v.mahadvadashi, v.meta, v.parana, v.source, v.table, v.vedha]),
   Built<FollowingRule>('FollowingRule', FollowingRule.new, [
     Param('after', Scalar('String')),
+    Param('basis', Named('RuleBasis')),
     Param('days', Scalar('int')),
     Param('key', Scalar('String')),
     Param('meta', Named('FestivalMeta')),
     Param('source', Scalar('String')),
-  ], fields: (v) => [v.after, v.days, v.key, v.meta, v.source]),
+  ], fields: (v) => [v.after, v.basis, v.days, v.key, v.meta, v.source]),
   Built<DatedRule>('DatedRule', DatedRule.new, [
     Param('civilDate', Named('DatedRuleCivilDate')),
     Param('civilWeekday', Named('DatedRuleCivilWeekday')),
@@ -2409,6 +2411,7 @@ final List<Surface> requests = [
   Built<FestivalRule>('FestivalRule', FestivalRule.new, [
     Param('at', Named('Window')),
     Param('barred', Named('Barred')),
+    Param('basis', Named('RuleBasis')),
     Param('convention', Named('LunarMonth')),
     Param('dayOfPaksha', Scalar('int')),
     Param('decide', ListOf(Named('Guard'), (items) => List<Guard>.from(items))),
@@ -2424,7 +2427,7 @@ final List<Surface> requests = [
     Param('parana', ListOf(Named('VrataParana'), (items) => List<VrataParana>.from(items))),
     Param('source', Scalar('String')),
     Param('tithi', Named('Tithi')),
-  ], fields: (v) => [v.at, v.barred, v.convention, v.dayOfPaksha, v.decide, v.ekadashi, v.inAdhika, v.inMonth, v.key, v.meta, v.month, v.nakshatra, v.otherwise, v.paksha, v.parana, v.source, v.tithi]),
+  ], fields: (v) => [v.at, v.barred, v.basis, v.convention, v.dayOfPaksha, v.decide, v.ekadashi, v.inAdhika, v.inMonth, v.key, v.meta, v.month, v.nakshatra, v.otherwise, v.paksha, v.parana, v.source, v.tithi]),
   Sealed('Thresholds'),
   Built<ThresholdsSuryaSiddhanta>('ThresholdsSuryaSiddhanta', ThresholdsSuryaSiddhanta.new, const [], parent: 'Thresholds', fields: (_) => const []),
   Built<ThresholdsPtolemy>('ThresholdsPtolemy', ThresholdsPtolemy.new, const [], parent: 'Thresholds', fields: (_) => const []),

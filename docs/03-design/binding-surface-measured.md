@@ -7,7 +7,7 @@ design written from it is [`python-binding.md`](python-binding.md).
 
 ## 1. What a binding must marshal
 
-The description carries 30 exported constants, 198 enums of 1674 members
+The description carries 30 exported constants, 199 enums of 1678 members
 in all, 2 opaque handle types, 10 callback types, 30 structs, 129 entry
 points and 6 result-blob schemas, extracted from 37 source files. A
 binding's mechanical layer is a rule per **role**, not a rule per entry
@@ -69,21 +69,21 @@ a call gets in the binding.
 
 | target | identifiers | members | fields | parameters | calls |
 |---|---|---|---|---|---|
-| Dart | 2454 | 2 | 0 | 0 | 0 |
+| Dart | 2458 | 2 | 0 | 0 | 0 |
 | TypeScript | 780 | 0 | 0 | 1 | 0 |
-| Python | 2454 | 0 | 1 | 3 | 0 |
-| Java | 2454 | 0 | 1 | 0 | 0 |
+| Python | 2458 | 0 | 1 | 3 | 0 |
+| Java | 2458 | 0 | 1 | 0 | 0 |
 
 | proposed rule | verdict | measured |
 |---|---|---|
-| no identifier the Dart emitter writes is a reserved word there | **holds** | 2 caught and renamed, 0 left; 2454 looked at |
+| no identifier the Dart emitter writes is a reserved word there | **holds** | 2 caught and renamed, 0 left; 2458 looked at |
 | no identifier the TypeScript emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 780 looked at |
-| no identifier the Python emitter writes is a reserved word there | **holds** | 4 caught and renamed, 0 left; 2454 looked at |
-| no identifier the Java emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 2454 looked at |
-| renaming leaves no two names alike in one scope in Dart | **holds** | 0 of 2454 disagree |
+| no identifier the Python emitter writes is a reserved word there | **holds** | 4 caught and renamed, 0 left; 2458 looked at |
+| no identifier the Java emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 2458 looked at |
+| renaming leaves no two names alike in one scope in Dart | **holds** | 0 of 2458 disagree |
 | renaming leaves no two names alike in one scope in TypeScript | **holds** | 0 of 780 disagree |
-| renaming leaves no two names alike in one scope in Python | **holds** | 0 of 2454 disagree |
-| renaming leaves no two names alike in one scope in Java | **holds** | 0 of 2454 disagree |
+| renaming leaves no two names alike in one scope in Python | **holds** | 0 of 2458 disagree |
+| renaming leaves no two names alike in one scope in Java | **holds** | 0 of 2458 disagree |
 
 What Dart renames:
 

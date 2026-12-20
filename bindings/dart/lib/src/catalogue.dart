@@ -395,7 +395,9 @@ enum Kind {
   /// The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.
   vela(175, 'vela'),
   /// The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member.
-  nakshatraSymbol(176, 'nakshatra_symbol');
+  nakshatraSymbol(176, 'nakshatra_symbol'),
+  /// What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited.
+  ruleBasis(177, 'rule_basis');
 
   const Kind(this.id, this.key);
 
@@ -6134,6 +6136,49 @@ enum NakshatraSymbol implements KeyOf<NakshatraSymbol> {
 
   /// The member with a key, or `null` for one this build does not know.
   static NakshatraSymbol? byKey(String key) {
+    final wanted = key.contains('.') ? key.split('.').last : key;
+    for (final member in values) {
+      if (member.key == wanted) return member;
+    }
+    return null;
+  }
+}
+
+/// What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited. Members are the catalogue's ids; the full key id is `(TS_KIND_RULE_BASIS << 16) | member`.
+enum RuleBasis implements KeyOf<RuleBasis> {
+  /// By the text: the day is decided by the rule a source states, the kala rule of a nibandha (Dharmasindhu, Nirnayasindhu) or a community's own rule as its ethnography gives it, cited in the rule's source
+  text(0, 'TEXT'),
+  /// Fitted: the window and the choice between two days were chosen because they give the printed days in every year measured, and no text in hand states them so
+  fitted(1, 'FITTED'),
+  /// Published only: no text rules the day, and the printed days disagree or are too few to fit, so the rule keeps the day the calendars print most and says so; it is never guessed past them
+  publishedOnly(2, 'PUBLISHED_ONLY'),
+
+  /// A member this build does not know: from a newer library, or
+  /// registered at run time.
+  unknown(-1, 'UNKNOWN');
+
+  const RuleBasis(this.id, this.key);
+
+  /// The id the C boundary carries.
+  final int id;
+
+  /// The key every pack, fixture and serialised result spells it with.
+  final String key;
+
+  /// The full key, as every pack and fixture spells it.
+  @override
+  String get fullKey => 'rule_basis.$key';
+
+  /// A member a context registered under `key`, bare (`ACME_KERALA`).
+  static Registered<RuleBasis> registered(String key) => Registered._('rule_basis.$key');
+
+  /// The member with an id; one this build does not know is
+  /// [unknown], so a `switch` over the result stays exhaustive.
+  static RuleBasis byId(int id) =>
+      values.firstWhere((member) => member.id == id, orElse: () => RuleBasis.unknown);
+
+  /// The member with a key, or `null` for one this build does not know.
+  static RuleBasis? byKey(String key) {
     final wanted = key.contains('.') ? key.split('.').last : key;
     for (final member in values) {
       if (member.key == wanted) return member;
