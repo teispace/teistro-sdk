@@ -12,12 +12,13 @@ import java.util.Objects;
  * An observance on the day a number of civil days after another rule's, or before it.
  *
  * @param after The key of the karmakala rule whose day it counts from.
+ * @param basis What the rule's day rests on (#537), as `FestivalRule::basis` says: a counted day rests on the print that counts it, or on a text that does. Null leaves the SDK's default.
  * @param days How many civil days after that day, 0 for the same day and a negative count for the days before it, at most `FollowingRule::MOST_DAYS` either way.
  * @param key The rule's key in its pack, `"HOLI_TERAI"`.
  * @param meta What the rule's festival is, as sourced (`03-design/festival-metadata.md`); a field no source gives stays unset, and a rule with none leaves it out. Null leaves the SDK's default.
  * @param source Where the rule is stated.
  */
-public record FollowingRule(String after, int days, String key, FestivalMeta meta, String source) implements RequestJson {
+public record FollowingRule(String after, com.teispace.teistro.RuleBasis basis, int days, String key, FestivalMeta meta, String source) implements RequestJson {
     /**
      * Checks a required field is present and a whole number fits its width, and
      * copies a list or a map so the record's own cannot change.
@@ -42,7 +43,7 @@ public record FollowingRule(String after, int days, String key, FestivalMeta met
      * @param source Where the rule is stated.
      */
     public FollowingRule(String after, int days, String key, String source) {
-        this(after, days, key, null, source);
+        this(after, null, days, key, null, source);
     }
 
     /**
@@ -58,6 +59,7 @@ public record FollowingRule(String after, int days, String key, FestivalMeta met
     /** Builds a {@link FollowingRule} a field at a time. */
     public static final class Builder {
         private String after;
+        private com.teispace.teistro.RuleBasis basis;
         private Integer days;
         private String key;
         private FestivalMeta meta;
@@ -73,6 +75,17 @@ public record FollowingRule(String after, int days, String key, FestivalMeta met
          */
         public Builder after(String after) {
             this.after = after;
+            return this;
+        }
+
+        /**
+         * Sets {@code basis}.
+         *
+         * @param basis What the rule's day rests on (#537), as `FestivalRule::basis` says: a counted day rests on the print that counts it, or on a text that does. Null leaves the SDK's default.
+         * @return this builder
+         */
+        public Builder basis(com.teispace.teistro.RuleBasis basis) {
+            this.basis = basis;
             return this;
         }
 
@@ -127,7 +140,7 @@ public record FollowingRule(String after, int days, String key, FestivalMeta met
          * @throws NullPointerException naming a required field left unset
          */
         public FollowingRule build() {
-            return new FollowingRule(after, Objects.requireNonNull(days, "`FollowingRule.days` is required"), key, meta, source);
+            return new FollowingRule(after, basis, Objects.requireNonNull(days, "`FollowingRule.days` is required"), key, meta, source);
         }
     }
 
@@ -142,6 +155,7 @@ public record FollowingRule(String after, int days, String key, FestivalMeta met
         Map<String, Object> json = Read.object(raw, "FollowingRule");
         return new FollowingRule(
             Read.text(Read.required(json.get("after"), "FollowingRule.after"), "FollowingRule.after"),
+            Read.orNull(json.get("basis"), present -> Read.member(present, "FollowingRule.basis", com.teispace.teistro.RuleBasis::byKey)),
             Read.int32(Read.required(json.get("days"), "FollowingRule.days"), "FollowingRule.days"),
             Read.text(Read.required(json.get("key"), "FollowingRule.key"), "FollowingRule.key"),
             Read.orNull(json.get("meta"), present -> FestivalMeta.of(present)),
@@ -152,6 +166,9 @@ public record FollowingRule(String after, int days, String key, FestivalMeta met
     public Object toJson() {
         Map<String, Object> json = new LinkedHashMap<>();
         json.put("after", after);
+        if (basis != null) {
+            json.put("basis", basis.fullKey());
+        }
         json.put("days", days);
         json.put("key", key);
         if (meta != null) {
