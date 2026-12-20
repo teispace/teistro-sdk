@@ -123,7 +123,7 @@ A null here is a real answer and not a missing one — no war, no
 sankranti that day, no combustion orbs for a body that cannot be combust
 — which is why the field is written rather than skipped.
 
-## 7. The layer reads back, and 17 types do not derive it
+## 7. The layer reads back, and 25 types do not derive it
 
 A schema's most valuable consumer is the SDK itself: a stored document
 is worth validating precisely because something will try to read it
@@ -133,13 +133,13 @@ later. Counting the derives over the layer's own source:
 |---|---|---|
 | `serial` | 7 | 6 |
 | `chart` | 19 | 16 |
-| `panchanga` | 206 | 199 |
+| `panchanga` | 215 | 200 |
 | `vargas` | 9 | 5 |
 | `state` | 12 | 12 |
 | `aspect` | 10 | 8 |
 | `points` | 5 | 5 |
 | `houses` | 5 | 5 |
-| **total** | **273** | **256** |
+| **total** | **282** | **257** |
 
 Each type that serialises without a derived reader, found where its
 derive names `Serialize` and not `Deserialize`, with how it is read
@@ -151,6 +151,14 @@ instead:
 | `chart` | `ChartAngles` | no reader |
 | `chart` | `Input` | private, only hashed |
 | `chart` | `BatchInput` | private, only hashed |
+| `panchanga` | `SkyMoment` | no reader |
+| `panchanga` | `SkyBody` | no reader |
+| `panchanga` | `MoonLight` | no reader |
+| `panchanga` | `SkyStateInput` | private, only hashed |
+| `panchanga` | `SunCrossingDay` | no reader |
+| `panchanga` | `SunCrossing` | no reader |
+| `panchanga` | `CrossingState` | no reader |
+| `panchanga` | `CrossingsInput` | private, only hashed |
 | `panchanga` | `AnglesInput` | private, only hashed |
 | `panchanga` | `SankalpaInput` | private, only hashed |
 | `panchanga` | `AshauchInput` | private, only hashed |
@@ -188,8 +196,9 @@ check.
 A type read inside its owner is a part of one of those values (a
 scheme's map, spans and groups) and comes back when its owner does. A
 private one is what an answer's `input_hash` is cut from: it is written
-only to be hashed and no document holds it. That leaves 2 with no reader
-at all: `ChartAngles`, `LimbsThen`.
+only to be hashed and no document holds it. That leaves 8 with no reader
+at all: `ChartAngles`, `SkyMoment`, `SkyBody`, `MoonLight`,
+`SunCrossingDay`, `SunCrossing`, `CrossingState`, `LimbsThen`.
 
 `serial-measured.md` found the opposite end of this shape —
 `ChartFoundation` derived no `Serialize`, so the SDK could not publish a
@@ -200,18 +209,18 @@ chart at all. It can now publish one and read it back.
 A schema's `enum` has to spell a member the way the document really
 writes it. Reading every `enum` and `const` in the document's own schema
 — a closed enum's members and a tagged union's tags, from whichever
-crate holds the value — 857 words are written:
+crate holds the value — 860 words are written:
 
 | spelt | words |
 |---|---|
-| as a key, `[A-Z][A-Z0-9_]*` | 857 |
+| as a key, `[A-Z][A-Z0-9_]*` | 860 |
 | otherwise | 0 |
 
 **Every one is a key**, so a consumer reading a document meets one
 spelling of a member everywhere, the spelling a request takes and every
 binding reads back.
 
-The schema says the reader takes 673 more, which no document writes and
+The schema says the reader takes 676 more, which no document writes and
 which it marks `writeOnly`: **every one is a catalogue member's full
 key** (`graha.SUN`), the spelling every binding reads a member back as,
 so a request may hand back what it was given.
@@ -270,7 +279,7 @@ for, and that is where a fixed count of decimals ran out.
 |---|---|---|
 | the schema can be derived from the documents | falsified | 45 of 185 numeric paths are ambiguous |
 | a sample gives a string field its full member list | falsified | a sample proves a member exists, never that one does not |
-| the layer's types read back, so a round trip can gate the schema | **holds** | 256 types that serialise also derive `Deserialize` |
+| the layer's types read back, so a round trip can gate the schema | **holds** | 257 types that serialise also derive `Deserialize` |
 | every word a document writes is spelt as a key | **holds** | 0 of the schema's words are not |
 | every number the form writes reads back as the same double | **holds** | 0 of 5604 move under a correct parser |
 | this build's parser reproduces a stored document's hash | **holds** | it moves 0 of 5604 |
