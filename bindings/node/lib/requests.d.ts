@@ -1009,6 +1009,36 @@ export interface SkyViewRequest {
 }
 
 /**
+ * The request as a binding writes it.
+ */
+export interface SunCrossingsRequest {
+  readonly altitudeM?: number;
+  /**
+   * The altitudes of the Sun's centre, degrees, geometric and without refraction: −6, −12 and −18 for the civil, nautical and astronomical twilights, +6 for the golden hour's edge. One to 16.
+   */
+  readonly altitudesDeg: readonly number[];
+  /**
+   * The calendar the dates are written in; Gregorian when left out.
+   */
+  readonly calendar?: Member<catalogue.Calendar> | null;
+  readonly first: DayAsked;
+  /**
+   * The last date; the first when left out. At most 366 dates in all.
+   */
+  readonly last?: DayAsked | null;
+  readonly latitudeDeg: number;
+  readonly longitudeDeg: number;
+  /**
+   * The clock's offset; or `zone`, not both.
+   */
+  readonly utcOffsetSeconds?: number | null;
+  /**
+   * The zone, each date on its own offset; or `utcOffsetSeconds`, not both.
+   */
+  readonly zone?: ZoneSpec | null;
+}
+
+/**
  * An add request as a binding writes it.
  */
 export interface AddAsked {
@@ -11405,6 +11435,7 @@ export interface RecordRequests {
   readonly 'almanac.sentences': SentencesRequest;
   readonly 'almanac.skyPose': AlmanacSkyPoseRequest;
   readonly 'almanac.skyView': SkyViewRequest;
+  readonly 'almanac.sunCrossings': SunCrossingsRequest;
   readonly 'calendar.add': AddAsked;
   readonly 'calendar.between': BetweenAsked;
   readonly 'calendar.convert': CalendarAsked;

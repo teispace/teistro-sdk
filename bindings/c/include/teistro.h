@@ -11919,6 +11919,31 @@ ts_status ts_almanac_sky_pose(const ts_context * context, const char * request_j
 ts_status ts_almanac_limb_angles(const ts_context * context, const char * request_json, ts_string * out_json);
 
 /**
+ * The Sun's crossings of any altitudes on every date of a range (#547),
+ * answered with `{value, provenance}` as canonical JSON.
+ *
+ * `value` is one `{date, altitudes}` a date, in order; each of
+ * `altitudes` is `{altitudeDeg, rises, sets, state}` in the order the
+ * altitudes were asked: the UTC Julian days the Sun's centre rises and
+ * sets through that altitude in the date's civil day, and `state`,
+ * `CROSSES`, `ALWAYS_ABOVE` or `ALWAYS_BELOW`. The altitude is geometric,
+ * of the disc's centre, without refraction: −6, −12 and −18 for the
+ * civil, nautical and astronomical twilights, +6 for the golden hour's
+ * edge. The day's own sunrise is not moved.
+ *
+ * `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+ * "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone",
+ * "altitudesDeg"}`: dates as `{year, month, day}` in `calendar`
+ * (Gregorian when left out), `last` the first when left out, at most 366
+ * dates, and one to 16 altitudes between −90 and 90. A refusal is
+ * `INVALID_ARG` named under `sunCrossings`, or `OUT_OF_RANGE` on `to`; a
+ * context without an ephemeris is `CAPABILITY`.
+ * Safety: `context` must be a live handle; `request_json` NUL-terminated;
+ * `out_json` valid for a write.
+ */
+ts_status ts_almanac_sun_crossings(const ts_context * context, const char * request_json, ts_string * out_json);
+
+/**
  * The blackouts the Sun and the Moon make over a range of civil days by
  * the context's profile (SR-138, `03-design/panchanga-reach.md` §2),
  * answered with `{value, provenance}` as canonical JSON.

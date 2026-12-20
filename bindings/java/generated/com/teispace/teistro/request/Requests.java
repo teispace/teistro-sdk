@@ -40,6 +40,7 @@ public final class Requests {
             Map.entry("almanac.sentences", SentencesRequest::of),
             Map.entry("almanac.skyPose", AlmanacSkyPoseRequest::of),
             Map.entry("almanac.skyView", SkyViewRequest::of),
+            Map.entry("almanac.sunCrossings", SunCrossingsRequest::of),
             Map.entry("calendar.add", AddAsked::of),
             Map.entry("calendar.between", BetweenAsked::of),
             Map.entry("calendar.convert", CalendarAsked::of),
@@ -171,6 +172,9 @@ public final class Requests {
 
     /** {@code almanac.skyView}, whose request is {@link SkyViewRequest}. */
     public static final RecordOf<SkyViewRequest> ALMANAC_SKY_VIEW = new RecordOf<>("almanac.skyView");
+
+    /** {@code almanac.sunCrossings}, whose request is {@link SunCrossingsRequest}. */
+    public static final RecordOf<SunCrossingsRequest> ALMANAC_SUN_CROSSINGS = new RecordOf<>("almanac.sunCrossings");
 
     /** {@code calendar.add}, whose request is {@link AddAsked}. */
     public static final RecordOf<AddAsked> CALENDAR_ADD = new RecordOf<>("calendar.add");

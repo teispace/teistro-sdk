@@ -543,6 +543,17 @@ final List<Surface> requests = [
     Param('stars', ListOf(Named('Star'), (items) => List<Star>.from(items))),
     Param('temperatureC', Scalar('double')),
   ], fields: (v) => [v.altitudeM, v.at, v.eclipticStepDeg, v.grahas, v.horizonStepDeg, v.latitudeDeg, v.longitudeDeg, v.pressureHpa, v.stars, v.temperatureC]),
+  Built<SunCrossingsRequest>('SunCrossingsRequest', SunCrossingsRequest.new, [
+    Param('altitudeM', Scalar('double')),
+    Param('altitudesDeg', ListOf(Scalar('double'), (items) => List<double>.from(items))),
+    Param('calendar', Named('Calendar')),
+    Param('first', Named('DayAsked')),
+    Param('last', Named('DayAsked')),
+    Param('latitudeDeg', Scalar('double')),
+    Param('longitudeDeg', Scalar('double')),
+    Param('utcOffsetSeconds', Scalar('int')),
+    Param('zone', Scalar('Object')),
+  ], fields: (v) => [v.altitudeM, v.altitudesDeg, v.calendar, v.first, v.last, v.latitudeDeg, v.longitudeDeg, v.utcOffsetSeconds, v.zone]),
   Built<AddAsked>('AddAsked', AddAsked.new, [
     Param('calendar', Named('Calendar')),
     Param('date', Named('DayAsked')),

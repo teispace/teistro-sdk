@@ -4486,6 +4486,7 @@ public final class Native {
         "ts_almanac_sky_view",
         "ts_almanac_sky_pose",
         "ts_almanac_limb_angles",
+        "ts_almanac_sun_crossings",
         "ts_almanac_blackouts",
         "ts_naam_milan",
         "ts_matching_band",
@@ -5782,6 +5783,29 @@ public final class Native {
     public final MethodHandle ts_almanac_limb_angles;
 
     /**
+     * The Sun's crossings of any altitudes on every date of a range (#547),
+     * answered with `{value, provenance}` as canonical JSON.
+     *
+     * `value` is one `{date, altitudes}` a date, in order; each of
+     * `altitudes` is `{altitudeDeg, rises, sets, state}` in the order the
+     * altitudes were asked: the UTC Julian days the Sun's centre rises and
+     * sets through that altitude in the date's civil day, and `state`,
+     * `CROSSES`, `ALWAYS_ABOVE` or `ALWAYS_BELOW`. The altitude is geometric,
+     * of the disc's centre, without refraction: −6, −12 and −18 for the
+     * civil, nautical and astronomical twilights, +6 for the golden hour's
+     * edge. The day's own sunrise is not moved.
+     *
+     * `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+     * "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone",
+     * "altitudesDeg"}`: dates as `{year, month, day}` in `calendar`
+     * (Gregorian when left out), `last` the first when left out, at most 366
+     * dates, and one to 16 altitudes between −90 and 90. A refusal is
+     * `INVALID_ARG` named under `sunCrossings`, or `OUT_OF_RANGE` on `to`; a
+     * context without an ephemeris is `CAPABILITY`.
+     */
+    public final MethodHandle ts_almanac_sun_crossings;
+
+    /**
      * The blackouts the Sun and the Moon make over a range of civil days by
      * the context's profile (SR-138, `03-design/panchanga-reach.md` §2),
      * answered with `{value, provenance}` as canonical JSON.
@@ -6521,6 +6545,7 @@ public final class Native {
         ts_almanac_sky_view = linker.downcallHandle(symbols.find("ts_almanac_sky_view").orElseThrow(() -> missing("ts_almanac_sky_view")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         ts_almanac_sky_pose = linker.downcallHandle(symbols.find("ts_almanac_sky_pose").orElseThrow(() -> missing("ts_almanac_sky_pose")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         ts_almanac_limb_angles = linker.downcallHandle(symbols.find("ts_almanac_limb_angles").orElseThrow(() -> missing("ts_almanac_limb_angles")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
+        ts_almanac_sun_crossings = linker.downcallHandle(symbols.find("ts_almanac_sun_crossings").orElseThrow(() -> missing("ts_almanac_sun_crossings")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         ts_almanac_blackouts = linker.downcallHandle(symbols.find("ts_almanac_blackouts").orElseThrow(() -> missing("ts_almanac_blackouts")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         ts_naam_milan = linker.downcallHandle(symbols.find("ts_naam_milan").orElseThrow(() -> missing("ts_naam_milan")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         ts_matching_band = linker.downcallHandle(symbols.find("ts_matching_band").orElseThrow(() -> missing("ts_matching_band")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));

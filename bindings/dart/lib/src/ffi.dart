@@ -2260,6 +2260,8 @@ typedef TsAlmanacSkyPoseNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Po
 typedef TsAlmanacSkyPoseDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsAlmanacLimbAnglesNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsAlmanacLimbAnglesDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
+typedef TsAlmanacSunCrossingsNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
+typedef TsAlmanacSunCrossingsDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsAlmanacBlackoutsNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsAlmanacBlackoutsDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsNaamMilanNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<BlobStruct>);
@@ -2422,6 +2424,7 @@ final class TeistroLibrary {
         ts_almanac_sky_view = library.lookupFunction<TsAlmanacSkyViewNative, TsAlmanacSkyViewDart>('ts_almanac_sky_view'),
         ts_almanac_sky_pose = library.lookupFunction<TsAlmanacSkyPoseNative, TsAlmanacSkyPoseDart>('ts_almanac_sky_pose'),
         ts_almanac_limb_angles = library.lookupFunction<TsAlmanacLimbAnglesNative, TsAlmanacLimbAnglesDart>('ts_almanac_limb_angles'),
+        ts_almanac_sun_crossings = library.lookupFunction<TsAlmanacSunCrossingsNative, TsAlmanacSunCrossingsDart>('ts_almanac_sun_crossings'),
         ts_almanac_blackouts = library.lookupFunction<TsAlmanacBlackoutsNative, TsAlmanacBlackoutsDart>('ts_almanac_blackouts'),
         ts_naam_milan = library.lookupFunction<TsNaamMilanNative, TsNaamMilanDart>('ts_naam_milan'),
         ts_matching_band = library.lookupFunction<TsMatchingBandNative, TsMatchingBandDart>('ts_matching_band'),
@@ -3534,6 +3537,27 @@ final class TeistroLibrary {
   /// range is `INVALID_ARG`, named under `limbAngles`; a context without an
   /// ephemeris is `CAPABILITY`.
   final TsAlmanacLimbAnglesDart ts_almanac_limb_angles;
+
+  /// The Sun's crossings of any altitudes on every date of a range (#547),
+  /// answered with `{value, provenance}` as canonical JSON.
+  ///
+  /// `value` is one `{date, altitudes}` a date, in order; each of
+  /// `altitudes` is `{altitudeDeg, rises, sets, state}` in the order the
+  /// altitudes were asked: the UTC Julian days the Sun's centre rises and
+  /// sets through that altitude in the date's civil day, and `state`,
+  /// `CROSSES`, `ALWAYS_ABOVE` or `ALWAYS_BELOW`. The altitude is geometric,
+  /// of the disc's centre, without refraction: −6, −12 and −18 for the
+  /// civil, nautical and astronomical twilights, +6 for the golden hour's
+  /// edge. The day's own sunrise is not moved.
+  ///
+  /// `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+  /// "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone",
+  /// "altitudesDeg"}`: dates as `{year, month, day}` in `calendar`
+  /// (Gregorian when left out), `last` the first when left out, at most 366
+  /// dates, and one to 16 altitudes between −90 and 90. A refusal is
+  /// `INVALID_ARG` named under `sunCrossings`, or `OUT_OF_RANGE` on `to`; a
+  /// context without an ephemeris is `CAPABILITY`.
+  final TsAlmanacSunCrossingsDart ts_almanac_sun_crossings;
 
   /// The blackouts the Sun and the Moon make over a range of civil days by
   /// the context's profile (SR-138, `03-design/panchanga-reach.md` §2),
@@ -8882,6 +8906,36 @@ final class TeistroContext implements ffi.Finalizable {
         final rawrequestJson = requestJson.toNativeUtf8(allocator: arena).cast<ffi.Char>();
         final outJson = arena<StringStruct>();
         final status = _lib.ts_almanac_limb_angles(_handle, rawrequestJson, outJson);
+        if (status != 0) _fail(status);
+        return _takeString(_lib, outJson);
+    });
+  }
+
+  /// The Sun's crossings of any altitudes on every date of a range (#547),
+  /// answered with `{value, provenance}` as canonical JSON.
+  ///
+  /// `value` is one `{date, altitudes}` a date, in order; each of
+  /// `altitudes` is `{altitudeDeg, rises, sets, state}` in the order the
+  /// altitudes were asked: the UTC Julian days the Sun's centre rises and
+  /// sets through that altitude in the date's civil day, and `state`,
+  /// `CROSSES`, `ALWAYS_ABOVE` or `ALWAYS_BELOW`. The altitude is geometric,
+  /// of the disc's centre, without refraction: −6, −12 and −18 for the
+  /// civil, nautical and astronomical twilights, +6 for the golden hour's
+  /// edge. The day's own sunrise is not moved.
+  ///
+  /// `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+  /// "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone",
+  /// "altitudesDeg"}`: dates as `{year, month, day}` in `calendar`
+  /// (Gregorian when left out), `last` the first when left out, at most 366
+  /// dates, and one to 16 altitudes between −90 and 90. A refusal is
+  /// `INVALID_ARG` named under `sunCrossings`, or `OUT_OF_RANGE` on `to`; a
+  /// context without an ephemeris is `CAPABILITY`.
+  String almanacSunCrossings(String requestJson) {
+    _alive();
+    return pkg_ffi.using((arena) {
+        final rawrequestJson = requestJson.toNativeUtf8(allocator: arena).cast<ffi.Char>();
+        final outJson = arena<StringStruct>();
+        final status = _lib.ts_almanac_sun_crossings(_handle, rawrequestJson, outJson);
         if (status != 0) _fail(status);
         return _takeString(_lib, outJson);
     });

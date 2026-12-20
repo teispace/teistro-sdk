@@ -22,15 +22,15 @@ pays each figure twice.
 | every brief that keeps fields belongs to a record whose answer states a schema | **holds** | 0 of 21 disagree |
 | every record set aside here is a record, and refuses its example over the built-in ephemeris | **holds** | 0 of 2 disagree |
 
-## Over 71 records
+## Over 72 records
 
 | | full | brief | brief against full |
 |---|---|---|---|
-| the envelope | 387 874 | 128 762 | 33.2% |
-| the value | 362 156 | 124 666 | 34.4% |
-| the provenance | 24 990 | 3038 | 12.2% |
+| the envelope | 389 167 | 129 471 | 33.3% |
+| the value | 362 747 | 125 257 | 34.5% |
+| the provenance | 25 678 | 3132 | 12.2% |
 
-21 of the 71 records answered keep fields in brief; the rest answer their whole value, and every one writes the brief provenance (`Brief::PROVENANCE`).
+21 of the 72 records answered keep fields in brief; the rest answer their whole value, and every one writes the brief provenance (`Brief::PROVENANCE`).
 
 40 of the 286 paths run into a value its schema leaves open, a section the answer carries as any JSON; what lies below is the section's own, unchecked here: `almanac.days` `muhurta.value.windows.at`, `almanac.days` `muhurta.value.windows.barredBy`, `almanac.days` `muhurta.value.windows.score`, `almanac.days` `muhurta.value.closed`, `almanac.days` `muhurta.value.daysJudged`, `almanac.days` `muhurta.value.daysCut`, `almanac.days` `muhurta.value.windowsBlackedOut`, `almanac.days` `muhurta.value.ranking`, `almanac.days` `muhurta.value.unjudged`, `almanac.days` `sky.value.from`, `almanac.days` `sky.value.to`, `almanac.days` `sky.value.sun.state`, `almanac.days` `sky.value.moon.state`, `almanac.disagreements` `days.value.otherProfile`, `almanac.disagreements` `days.value.compared`, `almanac.disagreements` `days.value.months.first`, `almanac.disagreements` `days.value.months.last`, `almanac.disagreements` `days.value.months.official.amanta`, `almanac.disagreements` `days.value.months.official.kind`, `almanac.disagreements` `days.value.months.other.amanta`, `almanac.disagreements` `days.value.months.other.kind`, `almanac.disagreements` `days.value.months.reason`, `almanac.disagreements` `days.value.months.marginMinutes`, `almanac.disagreements` `days.value.days.date`, `almanac.disagreements` `days.value.days.tithi.official.member`, `almanac.disagreements` `days.value.days.tithi.other.member`, `almanac.disagreements` `days.value.days.tithi.reason`, `almanac.disagreements` `days.value.days.tithi.marginMinutes`, `almanac.disagreements` `festivals.value.otherProfile`, `almanac.disagreements` `festivals.value.compared`, `almanac.disagreements` `festivals.value.observances.rule`, `almanac.disagreements` `festivals.value.observances.official.day`, `almanac.disagreements` `festivals.value.observances.other.day`, `almanac.disagreements` `festivals.value.observances.reason`, `almanac.disagreements` `festivals.value.observances.marginMinutes`, `almanac.disagreements` `festivals.value.ekadashis.rule`, `almanac.disagreements` `festivals.value.ekadashis.official.day`, `almanac.disagreements` `festivals.value.ekadashis.other.day`, `almanac.disagreements` `festivals.value.ekadashis.reason`, `almanac.disagreements` `festivals.value.ekadashis.marginMinutes`.
 
@@ -76,6 +76,7 @@ value.
 | `almanac.sentences` | 3702 | 1014 | 27.4% | `sentences.text`, `locale`, `withheld`, `draft` |
 | `almanac.skyPose` | 5695 | 785 | 13.8% | `pose`, `sky.at`, `sky.grahas`, `sky.stars`, `screen.grahas`, `screen.stars` |
 | `almanac.skyView` | 3749 | 617 | 16.5% | `at`, `grahas`, `stars` |
+| `almanac.sunCrossings` | 1293 | 709 | 54.8% | the whole value |
 | `calendar.add` | 149 | 149 | 100.0% | the whole value |
 | `calendar.between` | 28 | 28 | 100.0% | the whole value |
 | `calendar.convert` | 149 | 149 | 100.0% | the whole value |
@@ -183,6 +184,7 @@ marked.
 - `almanac.sentences`: `sentences` 2833 (kept), `locale` 12 (kept), `draft` 7 (kept), `withheld` 7 (kept).
 - `almanac.skyPose`: `sky` 2984 (kept), `screen` 1832 (kept), `pose` 48 (kept), `verticalFovDeg` 14.
 - `almanac.skyView`: `ecliptic` 1696, `horizon` 794, `grahas` 261 (kept), `stars` 227 (kept), `atmosphere` 26, `siderealTimeDeg` 14, `obliquityDeg` 13, `at` 9 (kept), `eclipticStepDeg` 8, `horizonStepDeg` 8.
+- `almanac.sunCrossings`: `altitudes` 428 (kept), `date` 154 (kept).
 - `chart.astrocartography`: `lines` 3490 (kept), `greenwichRamcDeg` 14 (kept), `obliquityDeg` 13 (kept), `projection` 12 (kept), `instant` 10 (kept), `toleranceDeg` 10 (kept), `latitudeLimitDeg` 8 (kept), `stepDeg` 6 (kept).
 - `chart.disagreements`: `dashas` 387 (kept), `yogas` 157 (kept), `lagna` 96 (kept), `nakshatra` 83 (kept), `otherSettingsHash` 46, `otherProfile` 15 (kept), `at` 9 (kept), `grahas` 7 (kept), `compared` 6 (kept).
 - `chart.found`: `charts` 12 024 (kept), `kp` 10 476 (kept), `fortitudes` 6980 (kept), `lots` 1720 (kept), `western` 932 (kept), `varsha` 251 (kept), `hashes` 83, `tithi_pravesha` 10 (kept), `considerations` 9 (kept), `masa_pravesha` 9 (kept), `rectification` 9 (kept), `sarvatobhadra` 9 (kept), `dignities` 8 (kept), `matchings` 8 (kept), `perfections` 8 (kept), `sade_sati` 8 (kept), `dossier` 7 (kept), `gochar` 7 (kept), `lalkitab` 7 (kept), `plans` 7 (kept), `prashna` 7 (kept), `readings` 7 (kept), `remedies` 7 (kept), `hits` 6 (kept), `svgs` 6 (kept).

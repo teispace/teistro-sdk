@@ -4978,6 +4978,13 @@ class TeistroLibrary:
             ctypes.POINTER(_StringStruct),
         ]
         self.ts_almanac_limb_angles.restype = ctypes.c_int32
+        self.ts_almanac_sun_crossings: Any = library.ts_almanac_sun_crossings
+        self.ts_almanac_sun_crossings.argtypes = [
+            ctypes.POINTER(_Context),
+            ctypes.c_char_p,
+            ctypes.POINTER(_StringStruct),
+        ]
+        self.ts_almanac_sun_crossings.restype = ctypes.c_int32
         self.ts_almanac_blackouts: Any = library.ts_almanac_blackouts
         self.ts_almanac_blackouts.argtypes = [
             ctypes.POINTER(_Context),
@@ -7514,6 +7521,43 @@ class TeistroContext:
             owned.append(_request_json)
             _out_json = _StringStruct()
             status = Status(self._lib.ts_almanac_limb_angles(
+                self._raw,
+                _request_json,
+                ctypes.byref(_out_json),
+            ))
+            if status != Status.OK:
+                self._raise(status)
+            owned.clear()
+            json = _take_string(self._lib, _out_json)
+            return json
+
+    def almanac_sun_crossings(self, request_json: str) -> str:
+        """The Sun's crossings of any altitudes on every date of a range (#547),
+        answered with `{value, provenance}` as canonical JSON.
+
+        `value` is one `{date, altitudes}` a date, in order; each of
+        `altitudes` is `{altitudeDeg, rises, sets, state}` in the order the
+        altitudes were asked: the UTC Julian days the Sun's centre rises and
+        sets through that altitude in the date's civil day, and `state`,
+        `CROSSES`, `ALWAYS_ABOVE` or `ALWAYS_BELOW`. The altitude is geometric,
+        of the disc's centre, without refraction: −6, −12 and −18 for the
+        civil, nautical and astronomical twilights, +6 for the golden hour's
+        edge. The day's own sunrise is not moved.
+
+        `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+        "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone",
+        "altitudesDeg"}`: dates as `{year, month, day}` in `calendar`
+        (Gregorian when left out), `last` the first when left out, at most 366
+        dates, and one to 16 altitudes between −90 and 90. A refusal is
+        `INVALID_ARG` named under `sunCrossings`, or `OUT_OF_RANGE` on `to`; a
+        context without an ephemeris is `CAPABILITY`.
+        """
+        with self._lock:
+            owned: list[Any] = []
+            _request_json = request_json.encode("utf-8")
+            owned.append(_request_json)
+            _out_json = _StringStruct()
+            status = Status(self._lib.ts_almanac_sun_crossings(
                 self._raw,
                 _request_json,
                 ctypes.byref(_out_json),
