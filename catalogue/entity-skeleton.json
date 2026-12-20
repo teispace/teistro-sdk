@@ -1265,6 +1265,55 @@
     "OFFICES_OPEN": {},
     "OFFICES_AND_SCHOOLS": {}
   },
+  "period_nature": {
+    "GOOD": {},
+    "NEUTRAL": {},
+    "BAD": {}
+  },
+  "muhurta_rite": {
+    "VIVAHA": {},
+    "UPANAYANA": {},
+    "ANNAPRASHANA": {},
+    "NAMAKARANA": {},
+    "KARNAVEDHA": {},
+    "CHUDAKARANA": {},
+    "VIDYARAMBHA": {},
+    "GRIHA_PRAVESHA": {},
+    "GRIHARAMBHA": {},
+    "BHUMI_PUJA": {},
+    "VASTU_SHANTI": {},
+    "VIPANI": {},
+    "YATRA": {},
+    "KRAYA": {},
+    "VIKRAYA": {},
+    "NAVA_VASTRA": {},
+    "VAHANA": {},
+    "NAVANNA": {},
+    "DHANYA_CHHEDANA": {},
+    "RUDRI": {},
+    "AGNI_KARYA": {}
+  },
+  "panchanga_term": {
+    "TITHI": {},
+    "NAKSHATRA": {},
+    "YOGA": {},
+    "KARANA": {},
+    "VARA": {},
+    "PAKSHA": {},
+    "BRAHMA_MUHURTA": {},
+    "ABHIJIT_MUHURTA": {},
+    "CHOGHADIYA": {},
+    "PUNYA_KAALA": {}
+  },
+  "saturn_spell": {
+    "SADE_SATI": {},
+    "SADE_SATI_RISING": {},
+    "SADE_SATI_PEAK": {},
+    "SADE_SATI_SETTING": {},
+    "DHAIYA": {},
+    "KANTAKA_SHANI": {},
+    "ASHTAMA_SHANI": {}
+  },
   "vela": {
     "VARA_VELA": {},
     "KAALA_VELA": {},

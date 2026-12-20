@@ -345,6 +345,10 @@ export const Kind = /* @__PURE__ */ Object.freeze({
   GocharVerdict: 'gochar_verdict',
   ScoreBand: 'score_band',
   HolidayScope: 'holiday_scope',
+  PeriodNature: 'period_nature',
+  MuhurtaRite: 'muhurta_rite',
+  PanchangaTerm: 'panchanga_term',
+  SaturnSpell: 'saturn_spell',
   Vela: 'vela',
 });
 
@@ -443,6 +447,10 @@ export const KindById = /* @__PURE__ */ new Map([
   [165, 'gochar_verdict'],
   [166, 'score_band'],
   [167, 'holiday_scope'],
+  [171, 'period_nature'],
+  [172, 'muhurta_rite'],
+  [173, 'panchanga_term'],
+  [174, 'saturn_spell'],
   [175, 'vela'],
 ]);
 
@@ -3468,6 +3476,132 @@ export const HolidayScopeById = /* @__PURE__ */ new Map([
   [7, 'holiday_scope.DISABILITY'],
   [8, 'holiday_scope.OFFICES_OPEN'],
   [9, 'holiday_scope.OFFICES_AND_SCHOOLS'],
+]);
+
+/** Every PeriodNature by name. */
+export const PeriodNature = /* @__PURE__ */ Object.freeze({
+  Good: 'period_nature.GOOD',
+  Neutral: 'period_nature.NEUTRAL',
+  Bad: 'period_nature.BAD',
+});
+
+/**
+ * Every PeriodNature by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export const PeriodNatureById = /* @__PURE__ */ new Map([
+  [0, 'period_nature.GOOD'],
+  [1, 'period_nature.NEUTRAL'],
+  [2, 'period_nature.BAD'],
+]);
+
+/** Every MuhurtaRite by name. */
+export const MuhurtaRite = /* @__PURE__ */ Object.freeze({
+  Vivaha: 'muhurta_rite.VIVAHA',
+  Upanayana: 'muhurta_rite.UPANAYANA',
+  Annaprashana: 'muhurta_rite.ANNAPRASHANA',
+  Namakarana: 'muhurta_rite.NAMAKARANA',
+  Karnavedha: 'muhurta_rite.KARNAVEDHA',
+  Chudakarana: 'muhurta_rite.CHUDAKARANA',
+  Vidyarambha: 'muhurta_rite.VIDYARAMBHA',
+  GrihaPravesha: 'muhurta_rite.GRIHA_PRAVESHA',
+  Griharambha: 'muhurta_rite.GRIHARAMBHA',
+  BhumiPuja: 'muhurta_rite.BHUMI_PUJA',
+  VastuShanti: 'muhurta_rite.VASTU_SHANTI',
+  Vipani: 'muhurta_rite.VIPANI',
+  Yatra: 'muhurta_rite.YATRA',
+  Kraya: 'muhurta_rite.KRAYA',
+  Vikraya: 'muhurta_rite.VIKRAYA',
+  NavaVastra: 'muhurta_rite.NAVA_VASTRA',
+  Vahana: 'muhurta_rite.VAHANA',
+  Navanna: 'muhurta_rite.NAVANNA',
+  DhanyaChhedana: 'muhurta_rite.DHANYA_CHHEDANA',
+  Rudri: 'muhurta_rite.RUDRI',
+  AgniKarya: 'muhurta_rite.AGNI_KARYA',
+});
+
+/**
+ * Every MuhurtaRite by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export const MuhurtaRiteById = /* @__PURE__ */ new Map([
+  [0, 'muhurta_rite.VIVAHA'],
+  [1, 'muhurta_rite.UPANAYANA'],
+  [2, 'muhurta_rite.ANNAPRASHANA'],
+  [3, 'muhurta_rite.NAMAKARANA'],
+  [4, 'muhurta_rite.KARNAVEDHA'],
+  [5, 'muhurta_rite.CHUDAKARANA'],
+  [6, 'muhurta_rite.VIDYARAMBHA'],
+  [7, 'muhurta_rite.GRIHA_PRAVESHA'],
+  [8, 'muhurta_rite.GRIHARAMBHA'],
+  [9, 'muhurta_rite.BHUMI_PUJA'],
+  [10, 'muhurta_rite.VASTU_SHANTI'],
+  [11, 'muhurta_rite.VIPANI'],
+  [12, 'muhurta_rite.YATRA'],
+  [13, 'muhurta_rite.KRAYA'],
+  [14, 'muhurta_rite.VIKRAYA'],
+  [15, 'muhurta_rite.NAVA_VASTRA'],
+  [16, 'muhurta_rite.VAHANA'],
+  [17, 'muhurta_rite.NAVANNA'],
+  [18, 'muhurta_rite.DHANYA_CHHEDANA'],
+  [19, 'muhurta_rite.RUDRI'],
+  [20, 'muhurta_rite.AGNI_KARYA'],
+]);
+
+/** Every PanchangaTerm by name. */
+export const PanchangaTerm = /* @__PURE__ */ Object.freeze({
+  Tithi: 'panchanga_term.TITHI',
+  Nakshatra: 'panchanga_term.NAKSHATRA',
+  Yoga: 'panchanga_term.YOGA',
+  Karana: 'panchanga_term.KARANA',
+  Vara: 'panchanga_term.VARA',
+  Paksha: 'panchanga_term.PAKSHA',
+  BrahmaMuhurta: 'panchanga_term.BRAHMA_MUHURTA',
+  AbhijitMuhurta: 'panchanga_term.ABHIJIT_MUHURTA',
+  Choghadiya: 'panchanga_term.CHOGHADIYA',
+  PunyaKaala: 'panchanga_term.PUNYA_KAALA',
+});
+
+/**
+ * Every PanchangaTerm by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export const PanchangaTermById = /* @__PURE__ */ new Map([
+  [0, 'panchanga_term.TITHI'],
+  [1, 'panchanga_term.NAKSHATRA'],
+  [2, 'panchanga_term.YOGA'],
+  [3, 'panchanga_term.KARANA'],
+  [4, 'panchanga_term.VARA'],
+  [5, 'panchanga_term.PAKSHA'],
+  [6, 'panchanga_term.BRAHMA_MUHURTA'],
+  [7, 'panchanga_term.ABHIJIT_MUHURTA'],
+  [8, 'panchanga_term.CHOGHADIYA'],
+  [9, 'panchanga_term.PUNYA_KAALA'],
+]);
+
+/** Every SaturnSpell by name. */
+export const SaturnSpell = /* @__PURE__ */ Object.freeze({
+  SadeSati: 'saturn_spell.SADE_SATI',
+  SadeSatiRising: 'saturn_spell.SADE_SATI_RISING',
+  SadeSatiPeak: 'saturn_spell.SADE_SATI_PEAK',
+  SadeSatiSetting: 'saturn_spell.SADE_SATI_SETTING',
+  Dhaiya: 'saturn_spell.DHAIYA',
+  KantakaShani: 'saturn_spell.KANTAKA_SHANI',
+  AshtamaShani: 'saturn_spell.ASHTAMA_SHANI',
+});
+
+/**
+ * Every SaturnSpell by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export const SaturnSpellById = /* @__PURE__ */ new Map([
+  [0, 'saturn_spell.SADE_SATI'],
+  [1, 'saturn_spell.SADE_SATI_RISING'],
+  [2, 'saturn_spell.SADE_SATI_PEAK'],
+  [3, 'saturn_spell.SADE_SATI_SETTING'],
+  [4, 'saturn_spell.DHAIYA'],
+  [5, 'saturn_spell.KANTAKA_SHANI'],
+  [6, 'saturn_spell.ASHTAMA_SHANI'],
 ]);
 
 /** Every Vela by name. */

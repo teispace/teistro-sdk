@@ -1879,6 +1879,67 @@ public final class Messages {
         }
     }
 
+    /** A `muhurta_rite` as a message names it: the full catalogue key. */
+    public enum MuhurtaRiteKey {
+        /** `muhurta_rite.VIVAHA`. */
+        VIVAHA("muhurta_rite.VIVAHA"),
+        /** `muhurta_rite.UPANAYANA`. */
+        UPANAYANA("muhurta_rite.UPANAYANA"),
+        /** `muhurta_rite.ANNAPRASHANA`. */
+        ANNAPRASHANA("muhurta_rite.ANNAPRASHANA"),
+        /** `muhurta_rite.NAMAKARANA`. */
+        NAMAKARANA("muhurta_rite.NAMAKARANA"),
+        /** `muhurta_rite.KARNAVEDHA`. */
+        KARNAVEDHA("muhurta_rite.KARNAVEDHA"),
+        /** `muhurta_rite.CHUDAKARANA`. */
+        CHUDAKARANA("muhurta_rite.CHUDAKARANA"),
+        /** `muhurta_rite.VIDYARAMBHA`. */
+        VIDYARAMBHA("muhurta_rite.VIDYARAMBHA"),
+        /** `muhurta_rite.GRIHA_PRAVESHA`. */
+        GRIHA_PRAVESHA("muhurta_rite.GRIHA_PRAVESHA"),
+        /** `muhurta_rite.GRIHARAMBHA`. */
+        GRIHARAMBHA("muhurta_rite.GRIHARAMBHA"),
+        /** `muhurta_rite.BHUMI_PUJA`. */
+        BHUMI_PUJA("muhurta_rite.BHUMI_PUJA"),
+        /** `muhurta_rite.VASTU_SHANTI`. */
+        VASTU_SHANTI("muhurta_rite.VASTU_SHANTI"),
+        /** `muhurta_rite.VIPANI`. */
+        VIPANI("muhurta_rite.VIPANI"),
+        /** `muhurta_rite.YATRA`. */
+        YATRA("muhurta_rite.YATRA"),
+        /** `muhurta_rite.KRAYA`. */
+        KRAYA("muhurta_rite.KRAYA"),
+        /** `muhurta_rite.VIKRAYA`. */
+        VIKRAYA("muhurta_rite.VIKRAYA"),
+        /** `muhurta_rite.NAVA_VASTRA`. */
+        NAVA_VASTRA("muhurta_rite.NAVA_VASTRA"),
+        /** `muhurta_rite.VAHANA`. */
+        VAHANA("muhurta_rite.VAHANA"),
+        /** `muhurta_rite.NAVANNA`. */
+        NAVANNA("muhurta_rite.NAVANNA"),
+        /** `muhurta_rite.DHANYA_CHHEDANA`. */
+        DHANYA_CHHEDANA("muhurta_rite.DHANYA_CHHEDANA"),
+        /** `muhurta_rite.RUDRI`. */
+        RUDRI("muhurta_rite.RUDRI"),
+        /** `muhurta_rite.AGNI_KARYA`. */
+        AGNI_KARYA("muhurta_rite.AGNI_KARYA");
+
+        private final String value;
+
+        MuhurtaRiteKey(String value) {
+            this.value = value;
+        }
+
+        /**
+         * The value as the engine writes it.
+         *
+         * @return the value
+         */
+        public String value() {
+            return value;
+        }
+    }
+
     /** A `muhurta_yoga` as a message names it: the full catalogue key. */
     public enum MuhurtaYogaKey {
         /** `muhurta_yoga.AMRIT_SIDDHI`. */
@@ -2482,67 +2543,6 @@ public final class Messages {
         private final String value;
 
         RisingKey(String value) {
-            this.value = value;
-        }
-
-        /**
-         * The value as the engine writes it.
-         *
-         * @return the value
-         */
-        public String value() {
-            return value;
-        }
-    }
-
-    /** A `rite` as a message names it: the full catalogue key. */
-    public enum RiteKey {
-        /** `rite.VIVAHA`. */
-        VIVAHA("rite.VIVAHA"),
-        /** `rite.UPANAYANA`. */
-        UPANAYANA("rite.UPANAYANA"),
-        /** `rite.ANNAPRASHANA`. */
-        ANNAPRASHANA("rite.ANNAPRASHANA"),
-        /** `rite.NAMAKARANA`. */
-        NAMAKARANA("rite.NAMAKARANA"),
-        /** `rite.KARNAVEDHA`. */
-        KARNAVEDHA("rite.KARNAVEDHA"),
-        /** `rite.CHUDAKARANA`. */
-        CHUDAKARANA("rite.CHUDAKARANA"),
-        /** `rite.VIDYARAMBHA`. */
-        VIDYARAMBHA("rite.VIDYARAMBHA"),
-        /** `rite.GRIHA_PRAVESHA`. */
-        GRIHA_PRAVESHA("rite.GRIHA_PRAVESHA"),
-        /** `rite.GRIHARAMBHA`. */
-        GRIHARAMBHA("rite.GRIHARAMBHA"),
-        /** `rite.BHUMI_PUJA`. */
-        BHUMI_PUJA("rite.BHUMI_PUJA"),
-        /** `rite.VASTU_SHANTI`. */
-        VASTU_SHANTI("rite.VASTU_SHANTI"),
-        /** `rite.VIPANI`. */
-        VIPANI("rite.VIPANI"),
-        /** `rite.YATRA`. */
-        YATRA("rite.YATRA"),
-        /** `rite.KRAYA`. */
-        KRAYA("rite.KRAYA"),
-        /** `rite.VIKRAYA`. */
-        VIKRAYA("rite.VIKRAYA"),
-        /** `rite.NAVA_VASTRA`. */
-        NAVA_VASTRA("rite.NAVA_VASTRA"),
-        /** `rite.VAHANA`. */
-        VAHANA("rite.VAHANA"),
-        /** `rite.NAVANNA`. */
-        NAVANNA("rite.NAVANNA"),
-        /** `rite.DHANYA_CHHEDANA`. */
-        DHANYA_CHHEDANA("rite.DHANYA_CHHEDANA"),
-        /** `rite.RUDRI`. */
-        RUDRI("rite.RUDRI"),
-        /** `rite.AGNI_KARYA`. */
-        AGNI_KARYA("rite.AGNI_KARYA");
-
-        private final String value;
-
-        RiteKey(String value) {
             this.value = value;
         }
 
@@ -18761,6 +18761,214 @@ public final class Messages {
 
 
             /**
+             * The messages under `muhurta_rite`.
+             *
+             * @return the group
+             */
+            public SdkEntityMuhurtaRite muhurtaRite() {
+                return new SdkEntityMuhurtaRite(r);
+            }
+
+            /** The messages under `SdkEntityMuhurtaRite`, each rendered by its own key. */
+            public static final class SdkEntityMuhurtaRite {
+                private final Renderer r;
+
+                SdkEntityMuhurtaRite(Renderer r) {
+                    this.r = r;
+                }
+
+                /**
+                 * The forms of `muhurta_rite.AGNI_KARYA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms agniKarya() {
+                    return r.entity("muhurta_rite.AGNI_KARYA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.ANNAPRASHANA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms annaprashana() {
+                    return r.entity("muhurta_rite.ANNAPRASHANA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.BHUMI_PUJA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms bhumiPuja() {
+                    return r.entity("muhurta_rite.BHUMI_PUJA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.CHUDAKARANA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms chudakarana() {
+                    return r.entity("muhurta_rite.CHUDAKARANA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.DHANYA_CHHEDANA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms dhanyaChhedana() {
+                    return r.entity("muhurta_rite.DHANYA_CHHEDANA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.GRIHARAMBHA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms griharambha() {
+                    return r.entity("muhurta_rite.GRIHARAMBHA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.GRIHA_PRAVESHA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms grihaPravesha() {
+                    return r.entity("muhurta_rite.GRIHA_PRAVESHA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.KARNAVEDHA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms karnavedha() {
+                    return r.entity("muhurta_rite.KARNAVEDHA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.KRAYA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms kraya() {
+                    return r.entity("muhurta_rite.KRAYA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.NAMAKARANA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms namakarana() {
+                    return r.entity("muhurta_rite.NAMAKARANA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.NAVANNA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms navanna() {
+                    return r.entity("muhurta_rite.NAVANNA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.NAVA_VASTRA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms navaVastra() {
+                    return r.entity("muhurta_rite.NAVA_VASTRA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.RUDRI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms rudri() {
+                    return r.entity("muhurta_rite.RUDRI");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.UPANAYANA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms upanayana() {
+                    return r.entity("muhurta_rite.UPANAYANA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.VAHANA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vahana() {
+                    return r.entity("muhurta_rite.VAHANA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.VASTU_SHANTI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vastuShanti() {
+                    return r.entity("muhurta_rite.VASTU_SHANTI");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.VIDYARAMBHA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vidyarambha() {
+                    return r.entity("muhurta_rite.VIDYARAMBHA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.VIKRAYA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vikraya() {
+                    return r.entity("muhurta_rite.VIKRAYA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.VIPANI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vipani() {
+                    return r.entity("muhurta_rite.VIPANI");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.VIVAHA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vivaha() {
+                    return r.entity("muhurta_rite.VIVAHA");
+                }
+
+                /**
+                 * The forms of `muhurta_rite.YATRA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms yatra() {
+                    return r.entity("muhurta_rite.YATRA");
+                }
+            }
+
+
+            /**
              * The messages under `muhurta_yoga`.
              *
              * @return the group
@@ -23652,214 +23860,6 @@ public final class Messages {
                  */
                 public EntityForms ubhayodaya() {
                     return r.entity("rising.UBHAYODAYA");
-                }
-            }
-
-
-            /**
-             * The messages under `rite`.
-             *
-             * @return the group
-             */
-            public SdkEntityRite rite() {
-                return new SdkEntityRite(r);
-            }
-
-            /** The messages under `SdkEntityRite`, each rendered by its own key. */
-            public static final class SdkEntityRite {
-                private final Renderer r;
-
-                SdkEntityRite(Renderer r) {
-                    this.r = r;
-                }
-
-                /**
-                 * The forms of `rite.AGNI_KARYA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms agniKarya() {
-                    return r.entity("rite.AGNI_KARYA");
-                }
-
-                /**
-                 * The forms of `rite.ANNAPRASHANA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms annaprashana() {
-                    return r.entity("rite.ANNAPRASHANA");
-                }
-
-                /**
-                 * The forms of `rite.BHUMI_PUJA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms bhumiPuja() {
-                    return r.entity("rite.BHUMI_PUJA");
-                }
-
-                /**
-                 * The forms of `rite.CHUDAKARANA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms chudakarana() {
-                    return r.entity("rite.CHUDAKARANA");
-                }
-
-                /**
-                 * The forms of `rite.DHANYA_CHHEDANA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms dhanyaChhedana() {
-                    return r.entity("rite.DHANYA_CHHEDANA");
-                }
-
-                /**
-                 * The forms of `rite.GRIHARAMBHA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms griharambha() {
-                    return r.entity("rite.GRIHARAMBHA");
-                }
-
-                /**
-                 * The forms of `rite.GRIHA_PRAVESHA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms grihaPravesha() {
-                    return r.entity("rite.GRIHA_PRAVESHA");
-                }
-
-                /**
-                 * The forms of `rite.KARNAVEDHA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms karnavedha() {
-                    return r.entity("rite.KARNAVEDHA");
-                }
-
-                /**
-                 * The forms of `rite.KRAYA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms kraya() {
-                    return r.entity("rite.KRAYA");
-                }
-
-                /**
-                 * The forms of `rite.NAMAKARANA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms namakarana() {
-                    return r.entity("rite.NAMAKARANA");
-                }
-
-                /**
-                 * The forms of `rite.NAVANNA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms navanna() {
-                    return r.entity("rite.NAVANNA");
-                }
-
-                /**
-                 * The forms of `rite.NAVA_VASTRA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms navaVastra() {
-                    return r.entity("rite.NAVA_VASTRA");
-                }
-
-                /**
-                 * The forms of `rite.RUDRI` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms rudri() {
-                    return r.entity("rite.RUDRI");
-                }
-
-                /**
-                 * The forms of `rite.UPANAYANA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms upanayana() {
-                    return r.entity("rite.UPANAYANA");
-                }
-
-                /**
-                 * The forms of `rite.VAHANA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms vahana() {
-                    return r.entity("rite.VAHANA");
-                }
-
-                /**
-                 * The forms of `rite.VASTU_SHANTI` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms vastuShanti() {
-                    return r.entity("rite.VASTU_SHANTI");
-                }
-
-                /**
-                 * The forms of `rite.VIDYARAMBHA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms vidyarambha() {
-                    return r.entity("rite.VIDYARAMBHA");
-                }
-
-                /**
-                 * The forms of `rite.VIKRAYA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms vikraya() {
-                    return r.entity("rite.VIKRAYA");
-                }
-
-                /**
-                 * The forms of `rite.VIPANI` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms vipani() {
-                    return r.entity("rite.VIPANI");
-                }
-
-                /**
-                 * The forms of `rite.VIVAHA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms vivaha() {
-                    return r.entity("rite.VIVAHA");
-                }
-
-                /**
-                 * The forms of `rite.YATRA` in the current locale.
-                 *
-                 * @return the forms
-                 */
-                public EntityForms yatra() {
-                    return r.entity("rite.YATRA");
                 }
             }
 

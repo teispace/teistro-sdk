@@ -450,8 +450,10 @@ mod tests {
         );
         assert!(exported.units > 300);
         assert_eq!(
-            exported.untranslated, 8,
-            "the eight `short` forms the Nepali locale does not abbreviate"
+            exported.untranslated, 10,
+            "the ten `short` forms the Nepali locale does not abbreviate: the \
+             chara karakas' eight, and two rites whose Nepali name is already \
+             short, विद्यारम्भ and रुद्री (#549)"
         );
 
         // A locale whose messages are untranslated says so.

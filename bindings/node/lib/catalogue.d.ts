@@ -346,6 +346,10 @@ export type Kind =
   | 'gochar_verdict'
   | 'score_band'
   | 'holiday_scope'
+  | 'period_nature'
+  | 'muhurta_rite'
+  | 'panchanga_term'
+  | 'saturn_spell'
   | 'vela';
 
 /** Every Kind by name; the values are the strings the union accepts. */
@@ -710,6 +714,22 @@ export declare const Kind: {
    * Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause.
    */
   readonly HolidayScope: 'holiday_scope';
+  /**
+   * The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral.
+   */
+  readonly PeriodNature: 'period_nature';
+  /**
+   * A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name.
+   */
+  readonly MuhurtaRite: 'muhurta_rite';
+  /**
+   * A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.
+   */
+  readonly PanchangaTerm: 'panchanga_term';
+  /**
+   * A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.
+   */
+  readonly SaturnSpell: 'saturn_spell';
   /**
    * The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.
    */
@@ -7064,6 +7084,271 @@ export declare const HolidayScope: {
  * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
  */
 export declare const HolidayScopeById: ReadonlyMap<number, HolidayScope>;
+
+/**
+ * The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral. Members are the catalogue's ids; the full key id is `(TS_KIND_PERIOD_NATURE << 16) | member`.
+ */
+export type PeriodNature = 'period_nature.GOOD' | 'period_nature.NEUTRAL' | 'period_nature.BAD' | 'unknown';
+
+/** Every PeriodNature by name; the values are the strings the union accepts. */
+export declare const PeriodNature: {
+  /**
+   * Good: a period to begin in
+   */
+  readonly Good: 'period_nature.GOOD';
+  /**
+   * Neutral: neither sought nor avoided, as Char is printed
+   */
+  readonly Neutral: 'period_nature.NEUTRAL';
+  /**
+   * Bad: a period to avoid beginning in
+   */
+  readonly Bad: 'period_nature.BAD';
+};
+
+/**
+ * Every PeriodNature by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export declare const PeriodNatureById: ReadonlyMap<number, PeriodNature>;
+
+/**
+ * A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name. Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA_RITE << 16) | member`.
+ */
+export type MuhurtaRite =
+  | 'muhurta_rite.VIVAHA'
+  | 'muhurta_rite.UPANAYANA'
+  | 'muhurta_rite.ANNAPRASHANA'
+  | 'muhurta_rite.NAMAKARANA'
+  | 'muhurta_rite.KARNAVEDHA'
+  | 'muhurta_rite.CHUDAKARANA'
+  | 'muhurta_rite.VIDYARAMBHA'
+  | 'muhurta_rite.GRIHA_PRAVESHA'
+  | 'muhurta_rite.GRIHARAMBHA'
+  | 'muhurta_rite.BHUMI_PUJA'
+  | 'muhurta_rite.VASTU_SHANTI'
+  | 'muhurta_rite.VIPANI'
+  | 'muhurta_rite.YATRA'
+  | 'muhurta_rite.KRAYA'
+  | 'muhurta_rite.VIKRAYA'
+  | 'muhurta_rite.NAVA_VASTRA'
+  | 'muhurta_rite.VAHANA'
+  | 'muhurta_rite.NAVANNA'
+  | 'muhurta_rite.DHANYA_CHHEDANA'
+  | 'muhurta_rite.RUDRI'
+  | 'muhurta_rite.AGNI_KARYA'
+  | 'unknown';
+
+/** Every MuhurtaRite by name; the values are the strings the union accepts. */
+export declare const MuhurtaRite: {
+  /**
+   * Marriage, vivaha
+   */
+  readonly Vivaha: 'muhurta_rite.VIVAHA';
+  /**
+   * The thread ceremony, upanayana; Nepal's bratabandha
+   */
+  readonly Upanayana: 'muhurta_rite.UPANAYANA';
+  /**
+   * The first feeding on rice, annaprashana; Nepal's pasni
+   */
+  readonly Annaprashana: 'muhurta_rite.ANNAPRASHANA';
+  /**
+   * Naming the child, namakarana; Nepal's nwaran
+   */
+  readonly Namakarana: 'muhurta_rite.NAMAKARANA';
+  /**
+   * Piercing the ears, karnavedha
+   */
+  readonly Karnavedha: 'muhurta_rite.KARNAVEDHA';
+  /**
+   * The first tonsure, chudakarana; Nepal's chhewar
+   */
+  readonly Chudakarana: 'muhurta_rite.CHUDAKARANA';
+  /**
+   * Beginning education, vidyarambha
+   */
+  readonly Vidyarambha: 'muhurta_rite.VIDYARAMBHA';
+  /**
+   * Entering a new house, griha pravesha; Nepal's griha pravesh
+   */
+  readonly GrihaPravesha: 'muhurta_rite.GRIHA_PRAVESHA';
+  /**
+   * Beginning a house, griharambha: laying its foundation, Nepal's shilanyas
+   */
+  readonly Griharambha: 'muhurta_rite.GRIHARAMBHA';
+  /**
+   * The ground's worship before digging, bhumi puja
+   */
+  readonly BhumiPuja: 'muhurta_rite.BHUMI_PUJA';
+  /**
+   * The house's propitiation before entering, vastu shanti
+   */
+  readonly VastuShanti: 'muhurta_rite.VASTU_SHANTI';
+  /**
+   * Opening a shop or a business, vipani
+   */
+  readonly Vipani: 'muhurta_rite.VIPANI';
+  /**
+   * A journey, yatra
+   */
+  readonly Yatra: 'muhurta_rite.YATRA';
+  /**
+   * Buying for business, kraya
+   */
+  readonly Kraya: 'muhurta_rite.KRAYA';
+  /**
+   * Selling for profit, vikraya
+   */
+  readonly Vikraya: 'muhurta_rite.VIKRAYA';
+  /**
+   * Wearing new clothes, nava vastra dharana
+   */
+  readonly NavaVastra: 'muhurta_rite.NAVA_VASTRA';
+  /**
+   * Acquiring a vehicle, vahana
+   */
+  readonly Vahana: 'muhurta_rite.VAHANA';
+  /**
+   * Eating the new harvest, navanna prashana; Nepal's nwagi
+   */
+  readonly Navanna: 'muhurta_rite.NAVANNA';
+  /**
+   * The first cutting of the harvest, dhanya chhedana
+   */
+  readonly DhanyaChhedana: 'muhurta_rite.DHANYA_CHHEDANA';
+  /**
+   * A Rudri recitation, the Rudrashtadhyayi recited to Shiva, for which an almanac prints the shiva vasa
+   */
+  readonly Rudri: 'muhurta_rite.RUDRI';
+  /**
+   * A fire ritual, agni karya: a homa, for which an almanac prints the agni vasa
+   */
+  readonly AgniKarya: 'muhurta_rite.AGNI_KARYA';
+};
+
+/**
+ * Every MuhurtaRite by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export declare const MuhurtaRiteById: ReadonlyMap<number, MuhurtaRite>;
+
+/**
+ * A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts. Members are the catalogue's ids; the full key id is `(TS_KIND_PANCHANGA_TERM << 16) | member`.
+ */
+export type PanchangaTerm =
+  | 'panchanga_term.TITHI'
+  | 'panchanga_term.NAKSHATRA'
+  | 'panchanga_term.YOGA'
+  | 'panchanga_term.KARANA'
+  | 'panchanga_term.VARA'
+  | 'panchanga_term.PAKSHA'
+  | 'panchanga_term.BRAHMA_MUHURTA'
+  | 'panchanga_term.ABHIJIT_MUHURTA'
+  | 'panchanga_term.CHOGHADIYA'
+  | 'panchanga_term.PUNYA_KAALA'
+  | 'unknown';
+
+/** Every PanchangaTerm by name; the values are the strings the union accepts. */
+export declare const PanchangaTerm: {
+  /**
+   * Tithi, the limb counting the lunar day; its members are the `tithi` kind
+   */
+  readonly Tithi: 'panchanga_term.TITHI';
+  /**
+   * Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind
+   */
+  readonly Nakshatra: 'panchanga_term.NAKSHATRA';
+  /**
+   * Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind
+   */
+  readonly Yoga: 'panchanga_term.YOGA';
+  /**
+   * Karana, the limb counting the half tithi; its members are the `karana` kind
+   */
+  readonly Karana: 'panchanga_term.KARANA';
+  /**
+   * Vara, the weekday limb; its members are the `vara` kind
+   */
+  readonly Vara: 'panchanga_term.VARA';
+  /**
+   * Paksha, the lunar fortnight; its members are the `paksha` kind
+   */
+  readonly Paksha: 'panchanga_term.PAKSHA';
+  /**
+   * Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise
+   */
+  readonly BrahmaMuhurta: 'panchanga_term.BRAHMA_MUHURTA';
+  /**
+   * Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays
+   */
+  readonly AbhijitMuhurta: 'panchanga_term.ABHIJIT_MUHURTA';
+  /**
+   * Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind
+   */
+  readonly Choghadiya: 'panchanga_term.CHOGHADIYA';
+  /**
+   * Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit
+   */
+  readonly PunyaKaala: 'panchanga_term.PUNYA_KAALA';
+};
+
+/**
+ * Every PanchangaTerm by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export declare const PanchangaTermById: ReadonlyMap<number, PanchangaTerm>;
+
+/**
+ * A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T. Members are the catalogue's ids; the full key id is `(TS_KIND_SATURN_SPELL << 16) | member`.
+ */
+export type SaturnSpell =
+  | 'saturn_spell.SADE_SATI'
+  | 'saturn_spell.SADE_SATI_RISING'
+  | 'saturn_spell.SADE_SATI_PEAK'
+  | 'saturn_spell.SADE_SATI_SETTING'
+  | 'saturn_spell.DHAIYA'
+  | 'saturn_spell.KANTAKA_SHANI'
+  | 'saturn_spell.ASHTAMA_SHANI'
+  | 'unknown';
+
+/** Every SaturnSpell by name; the values are the strings the union accepts. */
+export declare const SaturnSpell: {
+  /**
+   * Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon
+   */
+  readonly SadeSati: 'saturn_spell.SADE_SATI';
+  /**
+   * The rising phase of Sade Sati, Saturn in the 12th from the natal Moon
+   */
+  readonly SadeSatiRising: 'saturn_spell.SADE_SATI_RISING';
+  /**
+   * The peak phase of Sade Sati, Saturn in the natal Moon's own sign
+   */
+  readonly SadeSatiPeak: 'saturn_spell.SADE_SATI_PEAK';
+  /**
+   * The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon
+   */
+  readonly SadeSatiSetting: 'saturn_spell.SADE_SATI_SETTING';
+  /**
+   * Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon
+   */
+  readonly Dhaiya: 'saturn_spell.DHAIYA';
+  /**
+   * Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon
+   */
+  readonly KantakaShani: 'saturn_spell.KANTAKA_SHANI';
+  /**
+   * Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon
+   */
+  readonly AshtamaShani: 'saturn_spell.ASHTAMA_SHANI';
+};
+
+/**
+ * Every SaturnSpell by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export declare const SaturnSpellById: ReadonlyMap<number, SaturnSpell>;
 
 /**
  * The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun. Members are the catalogue's ids; the full key id is `(TS_KIND_VELA << 16) | member`.

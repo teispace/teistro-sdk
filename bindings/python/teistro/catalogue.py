@@ -348,6 +348,18 @@ class Kind(Member):
     holiday_scope = 167
     """Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause."""
 
+    period_nature = 171
+    """The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral."""
+
+    muhurta_rite = 172
+    """A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name."""
+
+    panchanga_term = 173
+    """A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts."""
+
+    saturn_spell = 174
+    """A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T."""
+
     vela = 175
     """The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun."""
 
@@ -4213,6 +4225,165 @@ class HolidayScope(Catalogued):
     """
 
 
+class PeriodNature(Catalogued):
+    """The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral. Members are the catalogue's ids; the full key id is `(TS_KIND_PERIOD_NATURE << 16) | member`."""
+
+    GOOD = 0
+    """Good: a period to begin in"""
+
+    NEUTRAL = 1
+    """Neutral: neither sought nor avoided, as Char is printed"""
+
+    BAD = 2
+    """Bad: a period to avoid beginning in"""
+
+    UNKNOWN = -1
+    """A member this build does not know: from a newer library, or
+    registered at run time.
+    """
+
+
+class MuhurtaRite(Catalogued):
+    """A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name. Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA_RITE << 16) | member`."""
+
+    VIVAHA = 0
+    """Marriage, vivaha"""
+
+    UPANAYANA = 1
+    """The thread ceremony, upanayana; Nepal's bratabandha"""
+
+    ANNAPRASHANA = 2
+    """The first feeding on rice, annaprashana; Nepal's pasni"""
+
+    NAMAKARANA = 3
+    """Naming the child, namakarana; Nepal's nwaran"""
+
+    KARNAVEDHA = 4
+    """Piercing the ears, karnavedha"""
+
+    CHUDAKARANA = 5
+    """The first tonsure, chudakarana; Nepal's chhewar"""
+
+    VIDYARAMBHA = 6
+    """Beginning education, vidyarambha"""
+
+    GRIHA_PRAVESHA = 7
+    """Entering a new house, griha pravesha; Nepal's griha pravesh"""
+
+    GRIHARAMBHA = 8
+    """Beginning a house, griharambha: laying its foundation, Nepal's shilanyas"""
+
+    BHUMI_PUJA = 9
+    """The ground's worship before digging, bhumi puja"""
+
+    VASTU_SHANTI = 10
+    """The house's propitiation before entering, vastu shanti"""
+
+    VIPANI = 11
+    """Opening a shop or a business, vipani"""
+
+    YATRA = 12
+    """A journey, yatra"""
+
+    KRAYA = 13
+    """Buying for business, kraya"""
+
+    VIKRAYA = 14
+    """Selling for profit, vikraya"""
+
+    NAVA_VASTRA = 15
+    """Wearing new clothes, nava vastra dharana"""
+
+    VAHANA = 16
+    """Acquiring a vehicle, vahana"""
+
+    NAVANNA = 17
+    """Eating the new harvest, navanna prashana; Nepal's nwagi"""
+
+    DHANYA_CHHEDANA = 18
+    """The first cutting of the harvest, dhanya chhedana"""
+
+    RUDRI = 19
+    """A Rudri recitation, the Rudrashtadhyayi recited to Shiva, for which an almanac prints the shiva vasa"""
+
+    AGNI_KARYA = 20
+    """A fire ritual, agni karya: a homa, for which an almanac prints the agni vasa"""
+
+    UNKNOWN = -1
+    """A member this build does not know: from a newer library, or
+    registered at run time.
+    """
+
+
+class PanchangaTerm(Catalogued):
+    """A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts. Members are the catalogue's ids; the full key id is `(TS_KIND_PANCHANGA_TERM << 16) | member`."""
+
+    TITHI = 0
+    """Tithi, the limb counting the lunar day; its members are the `tithi` kind"""
+
+    NAKSHATRA = 1
+    """Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind"""
+
+    YOGA = 2
+    """Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind"""
+
+    KARANA = 3
+    """Karana, the limb counting the half tithi; its members are the `karana` kind"""
+
+    VARA = 4
+    """Vara, the weekday limb; its members are the `vara` kind"""
+
+    PAKSHA = 5
+    """Paksha, the lunar fortnight; its members are the `paksha` kind"""
+
+    BRAHMA_MUHURTA = 6
+    """Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise"""
+
+    ABHIJIT_MUHURTA = 7
+    """Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays"""
+
+    CHOGHADIYA = 8
+    """Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind"""
+
+    PUNYA_KAALA = 9
+    """Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit"""
+
+    UNKNOWN = -1
+    """A member this build does not know: from a newer library, or
+    registered at run time.
+    """
+
+
+class SaturnSpell(Catalogued):
+    """A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T. Members are the catalogue's ids; the full key id is `(TS_KIND_SATURN_SPELL << 16) | member`."""
+
+    SADE_SATI = 0
+    """Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon"""
+
+    SADE_SATI_RISING = 1
+    """The rising phase of Sade Sati, Saturn in the 12th from the natal Moon"""
+
+    SADE_SATI_PEAK = 2
+    """The peak phase of Sade Sati, Saturn in the natal Moon's own sign"""
+
+    SADE_SATI_SETTING = 3
+    """The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon"""
+
+    DHAIYA = 4
+    """Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon"""
+
+    KANTAKA_SHANI = 5
+    """Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon"""
+
+    ASHTAMA_SHANI = 6
+    """Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon"""
+
+    UNKNOWN = -1
+    """A member this build does not know: from a newer library, or
+    registered at run time.
+    """
+
+
 class Vela(Catalogued):
     """The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun. Members are the catalogue's ids; the full key id is `(TS_KIND_VELA << 16) | member`."""
 
@@ -6548,6 +6719,10 @@ _KEYS: dict[str, dict[int, str]] = {
         165: "gochar_verdict",
         166: "score_band",
         167: "holiday_scope",
+        171: "period_nature",
+        172: "muhurta_rite",
+        173: "panchanga_term",
+        174: "saturn_spell",
         175: "vela",
     },
     "Graha": {
@@ -7837,6 +8012,59 @@ _KEYS: dict[str, dict[int, str]] = {
         9: "OFFICES_AND_SCHOOLS",
         -1: "UNKNOWN",
     },
+    "PeriodNature": {
+        0: "GOOD",
+        1: "NEUTRAL",
+        2: "BAD",
+        -1: "UNKNOWN",
+    },
+    "MuhurtaRite": {
+        0: "VIVAHA",
+        1: "UPANAYANA",
+        2: "ANNAPRASHANA",
+        3: "NAMAKARANA",
+        4: "KARNAVEDHA",
+        5: "CHUDAKARANA",
+        6: "VIDYARAMBHA",
+        7: "GRIHA_PRAVESHA",
+        8: "GRIHARAMBHA",
+        9: "BHUMI_PUJA",
+        10: "VASTU_SHANTI",
+        11: "VIPANI",
+        12: "YATRA",
+        13: "KRAYA",
+        14: "VIKRAYA",
+        15: "NAVA_VASTRA",
+        16: "VAHANA",
+        17: "NAVANNA",
+        18: "DHANYA_CHHEDANA",
+        19: "RUDRI",
+        20: "AGNI_KARYA",
+        -1: "UNKNOWN",
+    },
+    "PanchangaTerm": {
+        0: "TITHI",
+        1: "NAKSHATRA",
+        2: "YOGA",
+        3: "KARANA",
+        4: "VARA",
+        5: "PAKSHA",
+        6: "BRAHMA_MUHURTA",
+        7: "ABHIJIT_MUHURTA",
+        8: "CHOGHADIYA",
+        9: "PUNYA_KAALA",
+        -1: "UNKNOWN",
+    },
+    "SaturnSpell": {
+        0: "SADE_SATI",
+        1: "SADE_SATI_RISING",
+        2: "SADE_SATI_PEAK",
+        3: "SADE_SATI_SETTING",
+        4: "DHAIYA",
+        5: "KANTAKA_SHANI",
+        6: "ASHTAMA_SHANI",
+        -1: "UNKNOWN",
+    },
     "Vela": {
         0: "VARA_VELA",
         1: "KAALA_VELA",
@@ -8633,5 +8861,9 @@ _KINDS: dict[str, str] = {
     "GocharVerdict": "gochar_verdict",
     "ScoreBand": "score_band",
     "HolidayScope": "holiday_scope",
+    "PeriodNature": "period_nature",
+    "MuhurtaRite": "muhurta_rite",
+    "PanchangaTerm": "panchanga_term",
+    "SaturnSpell": "saturn_spell",
     "Vela": "vela",
 }

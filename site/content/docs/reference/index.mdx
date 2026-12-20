@@ -3,7 +3,7 @@ title: Reference
 description: Every entry point of the Teistro C ABI, generated from the API description.
 ---
 
-The SDK has one boundary: a C ABI of 124 entry points over 30 structs and 193 enums. Every binding's mechanical layer is generated from a description of it, `idl/api.json`, which is extracted from the boundary crates' own source and gated by `cargo xtask check-ffi`. These pages are generated from that same description, so a page cannot describe an entry point the library does not have.
+The SDK has one boundary: a C ABI of 126 entry points over 30 structs and 197 enums. Every binding's mechanical layer is generated from a description of it, `idl/api.json`, which is extracted from the boundary crates' own source and gated by `cargo xtask check-ffi`. These pages are generated from that same description, so a page cannot describe an entry point the library does not have.
 
 ABI version **5**, SDK **1.0.0-rc.15**, symbol prefix `ts_`.
 
@@ -165,7 +165,9 @@ ABI version **5**, SDK **1.0.0-rc.15**, symbol prefix `ts_`.
 | [`ts_almanac_sky_view`](panchanga/ts_almanac_sky_view) | The sky at a place and an instant (`03-design/sky-view.md`), answered with `{value, provenance}` as canonical JSON. |
 | [`ts_almanac_sky_pose`](panchanga/ts_almanac_sky_pose) | A device's camera pointed at the sky (`03-design/sky-pose.md`), answered with `{value, provenance}` as canonical JSON. |
 | [`ts_almanac_limb_angles`](panchanga/ts_almanac_limb_angles) | The Sun's and the Moon's sidereal longitudes at instants as the panchanga's limbs read them (SR-137, `03-design/panchanga-reach.md` §3), answered with `{value, provenance}` as canonical JSON. |
+| [`ts_almanac_sun_crossings`](panchanga/ts_almanac_sun_crossings) | The Sun's crossings of any altitudes on every date of a range (#547), answered with `{value, provenance}` as canonical JSON. |
 | [`ts_almanac_blackouts`](panchanga/ts_almanac_blackouts) | The blackouts the Sun and the Moon make over a range of civil days by the context's profile (SR-138, `03-design/panchanga-reach.md` §2), answered with `{value, provenance}` as canonical JSON. |
+| [`ts_almanac_sky_state`](panchanga/ts_almanac_sky_state) | The sky state at a place at some instants (#558), answered with `{value, provenance}` as canonical JSON. |
 
 ### Naam
 

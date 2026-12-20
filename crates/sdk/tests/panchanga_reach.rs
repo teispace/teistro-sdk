@@ -456,6 +456,9 @@ fn the_suns_crossings_match_an_independent_reckoning_and_name_polar_days() {
             CrossingState::AlwaysAbove,
             CrossingState::Crosses
         ]
+    );
+}
+
 /// The sky state against independent reckonings (#558), with the
 /// tolerances the issue sets: the lit fraction within 0.005, the bright
 /// limb within 1°, the altitudes and azimuths within 0.1°.

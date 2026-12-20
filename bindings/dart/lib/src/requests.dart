@@ -1573,6 +1573,49 @@ final class AlmanacSkyPoseRequest extends _Request {
 }
 
 /// The request as a binding writes it.
+final class SkyStateRequest extends _Request {
+  const SkyStateRequest({
+    this.altitudeM = 0.0,
+    required this.instants,
+    required this.latitudeDeg,
+    required this.longitudeDeg,
+    this.utcOffsetSeconds,
+    this.zone,
+  });
+
+  /// The place's height above sea level in metres, 0 when left out.
+  final double altitudeM;
+
+  /// The instants, UTC Julian days: one to 64.
+  final List<double> instants;
+
+  /// The place's latitude, degrees north positive.
+  final double latitudeDeg;
+
+  /// The place's longitude, degrees east positive.
+  final double longitudeDeg;
+
+  /// The clock's offset; or `zone`, not both.
+  final int? utcOffsetSeconds;
+
+  /// The zone, each instant on its own offset; or `utcOffsetSeconds`, not both.
+  final Object? zone;
+
+  @override
+  Map<String, Object?> get _wire => <String, Object?>{
+    'altitudeM': altitudeM,
+    'instants': instants,
+    'latitudeDeg': latitudeDeg,
+    'longitudeDeg': longitudeDeg,
+    if (utcOffsetSeconds case final utcOffsetSecondsValue?) 'utcOffsetSeconds': utcOffsetSecondsValue,
+    if (zone case final zoneValue?) 'zone': zoneValue,
+  };
+
+  @override
+  List<Object?> get _fields => [altitudeM, instants, latitudeDeg, longitudeDeg, utcOffsetSeconds, zone];
+}
+
+/// The request as a binding writes it.
 final class SkyViewRequest extends _Request {
   const SkyViewRequest({
     this.altitudeM = 0.0,
@@ -1633,6 +1676,60 @@ final class SkyViewRequest extends _Request {
 
   @override
   List<Object?> get _fields => [altitudeM, at, eclipticStepDeg, grahas, horizonStepDeg, latitudeDeg, longitudeDeg, pressureHpa, stars, temperatureC];
+}
+
+/// The request as a binding writes it.
+final class SunCrossingsRequest extends _Request {
+  const SunCrossingsRequest({
+    this.altitudeM = 0.0,
+    required this.altitudesDeg,
+    this.calendar,
+    required this.first,
+    this.last,
+    required this.latitudeDeg,
+    required this.longitudeDeg,
+    this.utcOffsetSeconds,
+    this.zone,
+  });
+
+  final double altitudeM;
+
+  /// The altitudes of the Sun's centre, degrees, geometric and without refraction: −6, −12 and −18 for the civil, nautical and astronomical twilights, +6 for the golden hour's edge. One to 16.
+  final List<double> altitudesDeg;
+
+  /// The calendar the dates are written in; Gregorian when left out.
+  final Calendar? calendar;
+
+  final DayAsked first;
+
+  /// The last date; the first when left out. At most 366 dates in all.
+  final DayAsked? last;
+
+  final double latitudeDeg;
+
+  final double longitudeDeg;
+
+  /// The clock's offset; or `zone`, not both.
+  final int? utcOffsetSeconds;
+
+  /// The zone, each date on its own offset; or `utcOffsetSeconds`, not both.
+  final Object? zone;
+
+  @override
+  Map<String, Object?> get _wire => <String, Object?>{
+    'altitudeM': altitudeM,
+    'altitudesDeg': altitudesDeg,
+    if (calendar case final calendarValue?) 'calendar': calendarValue.key,
+    'first': first._wire,
+    if (last case final lastValue?) 'last': lastValue._wire,
+    'latitudeDeg': latitudeDeg,
+    'longitudeDeg': longitudeDeg,
+    if (utcOffsetSeconds case final utcOffsetSecondsValue?) 'utcOffsetSeconds': utcOffsetSecondsValue,
+    if (zone case final zoneValue?) 'zone': zoneValue,
+  };
+
+  @override
+  List<Object?> get _fields => [altitudeM, altitudesDeg, calendar, first, last, latitudeDeg, longitudeDeg, utcOffsetSeconds, zone];
 }
 
 /// An add request as a binding writes it.
@@ -17042,8 +17139,14 @@ abstract final class Records {
   /// `almanac.skyPose`, whose request is [AlmanacSkyPoseRequest].
   static const almanacSkyPose = RecordOf<AlmanacSkyPoseRequest>._('almanac.skyPose');
 
+  /// `almanac.skyState`, whose request is [SkyStateRequest].
+  static const almanacSkyState = RecordOf<SkyStateRequest>._('almanac.skyState');
+
   /// `almanac.skyView`, whose request is [SkyViewRequest].
   static const almanacSkyView = RecordOf<SkyViewRequest>._('almanac.skyView');
+
+  /// `almanac.sunCrossings`, whose request is [SunCrossingsRequest].
+  static const almanacSunCrossings = RecordOf<SunCrossingsRequest>._('almanac.sunCrossings');
 
   /// `calendar.add`, whose request is [AddAsked].
   static const calendarAdd = RecordOf<AddAsked>._('calendar.add');
@@ -17199,7 +17302,9 @@ abstract final class Records {
     almanacSankalpaWords,
     almanacSentences,
     almanacSkyPose,
+    almanacSkyState,
     almanacSkyView,
+    almanacSunCrossings,
     calendarAdd,
     calendarBetween,
     calendarConvert,
