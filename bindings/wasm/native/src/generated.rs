@@ -6622,6 +6622,44 @@ impl Context {
         Ok(take_string(&mut out_json))
     }
 
+    /// The Sun's crossings of any altitudes on every date of a range (#547),
+    /// answered with `{value, provenance}` as canonical JSON.
+    ///
+    /// `value` is one `{date, altitudes}` a date, in order; each of
+    /// `altitudes` is `{altitudeDeg, rises, sets, state}` in the order the
+    /// altitudes were asked: the UTC Julian days the Sun's centre rises and
+    /// sets through that altitude in the date's civil day, and `state`,
+    /// `CROSSES`, `ALWAYS_ABOVE` or `ALWAYS_BELOW`. The altitude is geometric,
+    /// of the disc's centre, without refraction: −6, −12 and −18 for the
+    /// civil, nautical and astronomical twilights, +6 for the golden hour's
+    /// edge. The day's own sunrise is not moved.
+    ///
+    /// `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+    /// "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone",
+    /// "altitudesDeg"}`: dates as `{year, month, day}` in `calendar`
+    /// (Gregorian when left out), `last` the first when left out, at most 366
+    /// dates, and one to 16 altitudes between −90 and 90. A refusal is
+    /// `INVALID_ARG` named under `sunCrossings`, or `OUT_OF_RANGE` on `to`; a
+    /// context without an ephemeris is `CAPABILITY`.
+    #[wasm_bindgen(js_name = almanacSunCrossings)]
+    pub fn almanac_sun_crossings(&self, request_json: String) -> Result<String> {
+        let request_json =
+            std::ffi::CString::new(request_json).map_err(|e| Error::from_reason(e.to_string()))?;
+        let mut out_json = ffi::string::TsString::empty();
+        self.enter();
+        // SAFETY: the handle is live and every pointer is valid for the call.
+        let status = unsafe {
+            ffi::panchanga::ts_almanac_sun_crossings(
+                self.handle,
+                request_json.as_ptr(),
+                &raw mut out_json,
+            )
+        };
+        self.leave()?;
+        self.check(status)?;
+        Ok(take_string(&mut out_json))
+    }
+
     /// The blackouts the Sun and the Moon make over a range of civil days by
     /// the context's profile (SR-138, `03-design/panchanga-reach.md` §2),
     /// answered with `{value, provenance}` as canonical JSON.
@@ -6652,6 +6690,39 @@ impl Context {
         // SAFETY: the handle is live and every pointer is valid for the call.
         let status = unsafe {
             ffi::panchanga::ts_almanac_blackouts(
+                self.handle,
+                request_json.as_ptr(),
+                &raw mut out_json,
+            )
+        };
+        self.leave()?;
+        self.check(status)?;
+        Ok(take_string(&mut out_json))
+    }
+
+    /// The sky state at a place at some instants (#558), answered with
+    /// `{value, provenance}` as canonical JSON.
+    ///
+    /// `value` is one `{at, utcOffsetSeconds, sun, moon, moonLight}` an
+    /// instant, in the order asked: `sun` and `moon` are `{altitudeDeg,
+    /// refractedAltitudeDeg, azimuthDeg}`, topocentric, the azimuth from north
+    /// through east; `moonLight` is `{phaseAngleDeg, litFraction,
+    /// brightLimbDeg, parallacticAngleDeg}`, the phase, lit fraction and
+    /// bright limb geocentric (Meeus, *Astronomical Algorithms*, ch. 48).
+    ///
+    /// `request_json` is `{"instants", "latitudeDeg", "longitudeDeg",
+    /// "altitudeM", "utcOffsetSeconds" | "zone"}`: one to 64 UTC Julian days.
+    /// A refusal is `INVALID_ARG` named under `skyState`; a context without
+    /// an ephemeris is `CAPABILITY`, a classical one `UNSUPPORTED`.
+    #[wasm_bindgen(js_name = almanacSkyState)]
+    pub fn almanac_sky_state(&self, request_json: String) -> Result<String> {
+        let request_json =
+            std::ffi::CString::new(request_json).map_err(|e| Error::from_reason(e.to_string()))?;
+        let mut out_json = ffi::string::TsString::empty();
+        self.enter();
+        // SAFETY: the handle is live and every pointer is valid for the call.
+        let status = unsafe {
+            ffi::panchanga::ts_almanac_sky_state(
                 self.handle,
                 request_json.as_ptr(),
                 &raw mut out_json,

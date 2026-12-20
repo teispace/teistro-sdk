@@ -47,7 +47,9 @@ __all__ = [
     "SankalpaWordsRequest",
     "SentencesRequest",
     "AlmanacSkyPoseRequest",
+    "SkyStateRequest",
     "SkyViewRequest",
+    "SunCrossingsRequest",
     "AddAsked",
     "BetweenAsked",
     "CalendarAsked",
@@ -1613,6 +1615,28 @@ class AlmanacSkyPoseRequest(TypedDict, total=False):
     """The temperature, degrees Celsius, −90 to 60; 10 when left out."""
 
 
+class SkyStateRequest(TypedDict, total=False):
+    """The request as a binding writes it."""
+
+    altitudeM: float
+    """The place's height above sea level in metres, 0 when left out."""
+
+    instants: Required[Sequence[float]]
+    """The instants, UTC Julian days: one to 64."""
+
+    latitudeDeg: Required[float]
+    """The place's latitude, degrees north positive."""
+
+    longitudeDeg: Required[float]
+    """The place's longitude, degrees east positive."""
+
+    utcOffsetSeconds: Optional[int]
+    """The clock's offset; or `zone`, not both."""
+
+    zone: Optional[ZoneSpec]
+    """The zone, each instant on its own offset; or `utcOffsetSeconds`, not both."""
+
+
 class SkyViewRequest(TypedDict, total=False):
     """The request as a binding writes it."""
 
@@ -1645,6 +1669,33 @@ class SkyViewRequest(TypedDict, total=False):
 
     temperatureC: Optional[float]
     """The temperature, degrees Celsius, −90 to 60; 10 when left out."""
+
+
+class SunCrossingsRequest(TypedDict, total=False):
+    """The request as a binding writes it."""
+
+    altitudeM: float
+
+    altitudesDeg: Required[Sequence[float]]
+    """The altitudes of the Sun's centre, degrees, geometric and without refraction: −6, −12 and −18 for the civil, nautical and astronomical twilights, +6 for the golden hour's edge. One to 16."""
+
+    calendar: Optional[Union[_catalogue.Calendar, str]]
+    """The calendar the dates are written in; Gregorian when left out."""
+
+    first: Required[DayAsked]
+
+    last: Optional[DayAsked]
+    """The last date; the first when left out. At most 366 dates in all."""
+
+    latitudeDeg: Required[float]
+
+    longitudeDeg: Required[float]
+
+    utcOffsetSeconds: Optional[int]
+    """The clock's offset; or `zone`, not both."""
+
+    zone: Optional[ZoneSpec]
+    """The zone, each date on its own offset; or `utcOffsetSeconds`, not both."""
 
 
 class AddAsked(TypedDict, total=False):
@@ -11276,7 +11327,7 @@ Tara: TypeAlias = Literal['JANMA', 'SAMPAT', 'VIPAT', 'KSHEMA', 'PRATYAK', 'SADH
 """
 
 
-RecordName: TypeAlias = Literal['almanac.aayadi', 'almanac.anniversaries', 'almanac.ashauch', 'almanac.ashauchKin', 'almanac.ashauchRite', 'almanac.blackouts', 'almanac.cells', 'almanac.changes', 'almanac.days', 'almanac.deathTime', 'almanac.digest', 'almanac.disagreements', 'almanac.elect', 'almanac.festivalPack', 'almanac.festival_calendar', 'almanac.firstYear', 'almanac.household', 'almanac.limbAngles', 'almanac.navatara', 'almanac.next', 'almanac.observance', 'almanac.occurrences', 'almanac.pakshi', 'almanac.people', 'almanac.publishedReasons', 'almanac.sankalpa', 'almanac.sankalpaWords', 'almanac.sentences', 'almanac.skyPose', 'almanac.skyView', 'calendar.add', 'calendar.between', 'calendar.convert', 'calendar.in_era', 'chart.astrocartography', 'chart.disagreements', 'chart.found', 'chart.mundane', 'chart.rashifal', 'chart.relocated', 'frame.positions', 'geo.list', 'geo.names', 'geo.place', 'geo.resolve', 'geo.reverse', 'geo.search', 'intl.date', 'intl.dates', 'intl.inWords', 'intl.lexicon', 'intl.lookup', 'intl.render', 'intl.time', 'matching.band', 'matching.naam', 'naming.check', 'naming.of', 'naming.read', 'naming.suggest', 'naming.syllables', 'numerology.profile', 'research.study', 'settings.diff', 'settings.explain', 'time.civil', 'time.convert', 'time.resolve', 'verify.claims', 'verify.issue', 'verify.receipt']
+RecordName: TypeAlias = Literal['almanac.aayadi', 'almanac.anniversaries', 'almanac.ashauch', 'almanac.ashauchKin', 'almanac.ashauchRite', 'almanac.blackouts', 'almanac.cells', 'almanac.changes', 'almanac.days', 'almanac.deathTime', 'almanac.digest', 'almanac.disagreements', 'almanac.elect', 'almanac.festivalPack', 'almanac.festival_calendar', 'almanac.firstYear', 'almanac.household', 'almanac.limbAngles', 'almanac.navatara', 'almanac.next', 'almanac.observance', 'almanac.occurrences', 'almanac.pakshi', 'almanac.people', 'almanac.publishedReasons', 'almanac.sankalpa', 'almanac.sankalpaWords', 'almanac.sentences', 'almanac.skyPose', 'almanac.skyState', 'almanac.skyView', 'almanac.sunCrossings', 'calendar.add', 'calendar.between', 'calendar.convert', 'calendar.in_era', 'chart.astrocartography', 'chart.disagreements', 'chart.found', 'chart.mundane', 'chart.rashifal', 'chart.relocated', 'frame.positions', 'geo.list', 'geo.names', 'geo.place', 'geo.resolve', 'geo.reverse', 'geo.search', 'intl.date', 'intl.dates', 'intl.inWords', 'intl.lexicon', 'intl.lookup', 'intl.render', 'intl.time', 'matching.band', 'matching.naam', 'naming.check', 'naming.of', 'naming.read', 'naming.suggest', 'naming.syllables', 'numerology.profile', 'research.study', 'settings.diff', 'settings.explain', 'time.civil', 'time.convert', 'time.resolve', 'verify.claims', 'verify.issue', 'verify.receipt']
 """A record entry point's name, `area.operation`, whose request is typed."""
 
 
@@ -11371,7 +11422,13 @@ class RecordCalls:
     def record(self, name: Literal['almanac.skyPose'], request: AlmanacSkyPoseRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
 
     @overload
+    def record(self, name: Literal['almanac.skyState'], request: SkyStateRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
+
+    @overload
     def record(self, name: Literal['almanac.skyView'], request: SkyViewRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
+
+    @overload
+    def record(self, name: Literal['almanac.sunCrossings'], request: SunCrossingsRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
 
     @overload
     def record(self, name: Literal['calendar.add'], request: AddAsked, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...

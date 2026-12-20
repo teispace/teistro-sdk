@@ -634,15 +634,15 @@ mod tests {
         assert_eq!(house.field(), Some("muhurta.rules.unwanted[0].houses"));
     }
 
-    /// The catalogue's `rite` links each rite to the activities whose
+    /// The catalogue's `muhurta_rite` links each rite to the activities whose
     /// rules elect it (#549): every link reads as an activity, and every
     /// activity is some rite's.
     #[test]
     fn every_activity_is_a_catalogued_rites() {
-        use teistro_core::catalogue::Rite;
+        use teistro_core::catalogue::MuhurtaRite;
 
         let mut linked = Vec::new();
-        for rite in Rite::ALL {
+        for rite in MuhurtaRite::ALL {
             for key in rite.attributes().activities {
                 let activity: Activity = serde_json::from_value(serde_json::json!(key)).unwrap();
                 linked.push(activity);

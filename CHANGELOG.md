@@ -61,7 +61,7 @@ the previous release, not by nobody having looked.
   ("Brahma muhurta", "Brahma"), so a consumer reads its headings from
   the SDK rather than keeping its own. **Numbers:** none.
 - **The rites a muhurta is sought for, named in every language (#549).**
-  The new `rite` kind (number 172) catalogues 21 rites: the samskaras,
+  The new `muhurta_rite` kind (number 172) catalogues 21 rites: the samskaras,
   the house's beginning, worship and entry, a shop's opening, a journey,
   buying, selling, new clothes and a vehicle, and four the SDK has no
   rules for yet (eating the new harvest, the harvest's first cutting, a

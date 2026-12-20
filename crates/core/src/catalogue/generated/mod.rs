@@ -92,6 +92,10 @@ mod colour;
 mod gochar_verdict;
 mod score_band;
 mod holiday_scope;
+mod period_nature;
+mod muhurta_rite;
+mod panchanga_term;
+mod saturn_spell;
 mod vela;
 
 pub use kinds::Kind;
@@ -185,6 +189,10 @@ pub use colour::*;
 pub use gochar_verdict::*;
 pub use score_band::*;
 pub use holiday_scope::*;
+pub use period_nature::*;
+pub use muhurta_rite::*;
+pub use panchanga_term::*;
+pub use saturn_spell::*;
 pub use vela::*;
 
 use crate::key::KeyId;
@@ -292,6 +300,10 @@ pub fn resolve(kind: Kind, key: &str) -> Option<KeyId> {
         Kind::GocharVerdict => GocharVerdict::from_key(key).map(GocharVerdict::key_id),
         Kind::ScoreBand => ScoreBand::from_key(key).map(ScoreBand::key_id),
         Kind::HolidayScope => HolidayScope::from_key(key).map(HolidayScope::key_id),
+        Kind::PeriodNature => PeriodNature::from_key(key).map(PeriodNature::key_id),
+        Kind::MuhurtaRite => MuhurtaRite::from_key(key).map(MuhurtaRite::key_id),
+        Kind::PanchangaTerm => PanchangaTerm::from_key(key).map(PanchangaTerm::key_id),
+        Kind::SaturnSpell => SaturnSpell::from_key(key).map(SaturnSpell::key_id),
         Kind::Vela => Vela::from_key(key).map(Vela::key_id),
         _ => None,
     }
@@ -397,6 +409,10 @@ pub fn key_of(id: KeyId) -> Option<&'static str> {
         Kind::GocharVerdict => GocharVerdict::from_id(id.id()).map(GocharVerdict::key),
         Kind::ScoreBand => ScoreBand::from_id(id.id()).map(ScoreBand::key),
         Kind::HolidayScope => HolidayScope::from_id(id.id()).map(HolidayScope::key),
+        Kind::PeriodNature => PeriodNature::from_id(id.id()).map(PeriodNature::key),
+        Kind::MuhurtaRite => MuhurtaRite::from_id(id.id()).map(MuhurtaRite::key),
+        Kind::PanchangaTerm => PanchangaTerm::from_id(id.id()).map(PanchangaTerm::key),
+        Kind::SaturnSpell => SaturnSpell::from_id(id.id()).map(SaturnSpell::key),
         Kind::Vela => Vela::from_id(id.id()).map(Vela::key),
         _ => None,
     }

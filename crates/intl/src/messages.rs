@@ -5484,6 +5484,10 @@ pub mod sdk {
         pub mod muhurta_nature {
         }
 
+        /// The `muhurta_rite` group.
+        pub mod muhurta_rite {
+        }
+
         /// The `muhurta_yoga` group.
         pub mod muhurta_yoga {
         }
@@ -5554,10 +5558,6 @@ pub mod sdk {
 
         /// The `rising` group.
         pub mod rising {
-        }
-
-        /// The `rite` group.
-        pub mod rite {
         }
 
         /// The `ritu` group.

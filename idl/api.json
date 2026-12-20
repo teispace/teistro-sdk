@@ -815,6 +815,30 @@
           "key": "holiday_scope"
         },
         {
+          "name": "PeriodNature",
+          "value": 171,
+          "doc": "The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral.",
+          "key": "period_nature"
+        },
+        {
+          "name": "MuhurtaRite",
+          "value": 172,
+          "doc": "A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name.",
+          "key": "muhurta_rite"
+        },
+        {
+          "name": "PanchangaTerm",
+          "value": 173,
+          "doc": "A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.",
+          "key": "panchanga_term"
+        },
+        {
+          "name": "SaturnSpell",
+          "value": 174,
+          "doc": "A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.",
+          "key": "saturn_spell"
+        },
+        {
           "name": "Vela",
           "value": 175,
           "doc": "The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.",
@@ -7731,6 +7755,288 @@
           "value": 9,
           "doc": "A holiday only for government offices and educational institutions: Nepal's Sunday rest day from Chaitra 23, 2082",
           "key": "OFFICES_AND_SCHOOLS"
+        }
+      ],
+      "source": "catalogue/catalogue.json"
+    },
+    {
+      "name": "PeriodNature",
+      "doc": "The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral. Members are the catalogue's ids; the full key id is `(TS_KIND_PERIOD_NATURE << 16) | member`.",
+      "repr": "u16",
+      "kind": "period_nature",
+      "values": [
+        {
+          "name": "Good",
+          "value": 0,
+          "doc": "Good: a period to begin in",
+          "key": "GOOD"
+        },
+        {
+          "name": "Neutral",
+          "value": 1,
+          "doc": "Neutral: neither sought nor avoided, as Char is printed",
+          "key": "NEUTRAL"
+        },
+        {
+          "name": "Bad",
+          "value": 2,
+          "doc": "Bad: a period to avoid beginning in",
+          "key": "BAD"
+        }
+      ],
+      "source": "catalogue/catalogue.json"
+    },
+    {
+      "name": "MuhurtaRite",
+      "doc": "A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name. Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA_RITE << 16) | member`.",
+      "repr": "u16",
+      "kind": "muhurta_rite",
+      "values": [
+        {
+          "name": "Vivaha",
+          "value": 0,
+          "doc": "Marriage, vivaha",
+          "key": "VIVAHA"
+        },
+        {
+          "name": "Upanayana",
+          "value": 1,
+          "doc": "The thread ceremony, upanayana; Nepal's bratabandha",
+          "key": "UPANAYANA"
+        },
+        {
+          "name": "Annaprashana",
+          "value": 2,
+          "doc": "The first feeding on rice, annaprashana; Nepal's pasni",
+          "key": "ANNAPRASHANA"
+        },
+        {
+          "name": "Namakarana",
+          "value": 3,
+          "doc": "Naming the child, namakarana; Nepal's nwaran",
+          "key": "NAMAKARANA"
+        },
+        {
+          "name": "Karnavedha",
+          "value": 4,
+          "doc": "Piercing the ears, karnavedha",
+          "key": "KARNAVEDHA"
+        },
+        {
+          "name": "Chudakarana",
+          "value": 5,
+          "doc": "The first tonsure, chudakarana; Nepal's chhewar",
+          "key": "CHUDAKARANA"
+        },
+        {
+          "name": "Vidyarambha",
+          "value": 6,
+          "doc": "Beginning education, vidyarambha",
+          "key": "VIDYARAMBHA"
+        },
+        {
+          "name": "GrihaPravesha",
+          "value": 7,
+          "doc": "Entering a new house, griha pravesha; Nepal's griha pravesh",
+          "key": "GRIHA_PRAVESHA"
+        },
+        {
+          "name": "Griharambha",
+          "value": 8,
+          "doc": "Beginning a house, griharambha: laying its foundation, Nepal's shilanyas",
+          "key": "GRIHARAMBHA"
+        },
+        {
+          "name": "BhumiPuja",
+          "value": 9,
+          "doc": "The ground's worship before digging, bhumi puja",
+          "key": "BHUMI_PUJA"
+        },
+        {
+          "name": "VastuShanti",
+          "value": 10,
+          "doc": "The house's propitiation before entering, vastu shanti",
+          "key": "VASTU_SHANTI"
+        },
+        {
+          "name": "Vipani",
+          "value": 11,
+          "doc": "Opening a shop or a business, vipani",
+          "key": "VIPANI"
+        },
+        {
+          "name": "Yatra",
+          "value": 12,
+          "doc": "A journey, yatra",
+          "key": "YATRA"
+        },
+        {
+          "name": "Kraya",
+          "value": 13,
+          "doc": "Buying for business, kraya",
+          "key": "KRAYA"
+        },
+        {
+          "name": "Vikraya",
+          "value": 14,
+          "doc": "Selling for profit, vikraya",
+          "key": "VIKRAYA"
+        },
+        {
+          "name": "NavaVastra",
+          "value": 15,
+          "doc": "Wearing new clothes, nava vastra dharana",
+          "key": "NAVA_VASTRA"
+        },
+        {
+          "name": "Vahana",
+          "value": 16,
+          "doc": "Acquiring a vehicle, vahana",
+          "key": "VAHANA"
+        },
+        {
+          "name": "Navanna",
+          "value": 17,
+          "doc": "Eating the new harvest, navanna prashana; Nepal's nwagi",
+          "key": "NAVANNA"
+        },
+        {
+          "name": "DhanyaChhedana",
+          "value": 18,
+          "doc": "The first cutting of the harvest, dhanya chhedana",
+          "key": "DHANYA_CHHEDANA"
+        },
+        {
+          "name": "Rudri",
+          "value": 19,
+          "doc": "A Rudri recitation, the Rudrashtadhyayi recited to Shiva, for which an almanac prints the shiva vasa",
+          "key": "RUDRI"
+        },
+        {
+          "name": "AgniKarya",
+          "value": 20,
+          "doc": "A fire ritual, agni karya: a homa, for which an almanac prints the agni vasa",
+          "key": "AGNI_KARYA"
+        }
+      ],
+      "source": "catalogue/catalogue.json"
+    },
+    {
+      "name": "PanchangaTerm",
+      "doc": "A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts. Members are the catalogue's ids; the full key id is `(TS_KIND_PANCHANGA_TERM << 16) | member`.",
+      "repr": "u16",
+      "kind": "panchanga_term",
+      "values": [
+        {
+          "name": "Tithi",
+          "value": 0,
+          "doc": "Tithi, the limb counting the lunar day; its members are the `tithi` kind",
+          "key": "TITHI"
+        },
+        {
+          "name": "Nakshatra",
+          "value": 1,
+          "doc": "Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind",
+          "key": "NAKSHATRA"
+        },
+        {
+          "name": "Yoga",
+          "value": 2,
+          "doc": "Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind",
+          "key": "YOGA"
+        },
+        {
+          "name": "Karana",
+          "value": 3,
+          "doc": "Karana, the limb counting the half tithi; its members are the `karana` kind",
+          "key": "KARANA"
+        },
+        {
+          "name": "Vara",
+          "value": 4,
+          "doc": "Vara, the weekday limb; its members are the `vara` kind",
+          "key": "VARA"
+        },
+        {
+          "name": "Paksha",
+          "value": 5,
+          "doc": "Paksha, the lunar fortnight; its members are the `paksha` kind",
+          "key": "PAKSHA"
+        },
+        {
+          "name": "BrahmaMuhurta",
+          "value": 6,
+          "doc": "Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise",
+          "key": "BRAHMA_MUHURTA"
+        },
+        {
+          "name": "AbhijitMuhurta",
+          "value": 7,
+          "doc": "Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays",
+          "key": "ABHIJIT_MUHURTA"
+        },
+        {
+          "name": "Choghadiya",
+          "value": 8,
+          "doc": "Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind",
+          "key": "CHOGHADIYA"
+        },
+        {
+          "name": "PunyaKaala",
+          "value": 9,
+          "doc": "Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit",
+          "key": "PUNYA_KAALA"
+        }
+      ],
+      "source": "catalogue/catalogue.json"
+    },
+    {
+      "name": "SaturnSpell",
+      "doc": "A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T. Members are the catalogue's ids; the full key id is `(TS_KIND_SATURN_SPELL << 16) | member`.",
+      "repr": "u16",
+      "kind": "saturn_spell",
+      "values": [
+        {
+          "name": "SadeSati",
+          "value": 0,
+          "doc": "Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon",
+          "key": "SADE_SATI"
+        },
+        {
+          "name": "SadeSatiRising",
+          "value": 1,
+          "doc": "The rising phase of Sade Sati, Saturn in the 12th from the natal Moon",
+          "key": "SADE_SATI_RISING"
+        },
+        {
+          "name": "SadeSatiPeak",
+          "value": 2,
+          "doc": "The peak phase of Sade Sati, Saturn in the natal Moon's own sign",
+          "key": "SADE_SATI_PEAK"
+        },
+        {
+          "name": "SadeSatiSetting",
+          "value": 3,
+          "doc": "The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon",
+          "key": "SADE_SATI_SETTING"
+        },
+        {
+          "name": "Dhaiya",
+          "value": 4,
+          "doc": "Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon",
+          "key": "DHAIYA"
+        },
+        {
+          "name": "KantakaShani",
+          "value": 5,
+          "doc": "Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon",
+          "key": "KANTAKA_SHANI"
+        },
+        {
+          "name": "AshtamaShani",
+          "value": 6,
+          "doc": "Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon",
+          "key": "ASHTAMA_SHANI"
         }
       ],
       "source": "catalogue/catalogue.json"
@@ -20506,8 +20812,110 @@
       "source": "crates/ffi/src/panchanga.rs"
     },
     {
+      "name": "ts_almanac_sun_crossings",
+      "doc": "The Sun's crossings of any altitudes on every date of a range (#547),\nanswered with `{value, provenance}` as canonical JSON.\n\n`value` is one `{date, altitudes}` a date, in order; each of\n`altitudes` is `{altitudeDeg, rises, sets, state}` in the order the\naltitudes were asked: the UTC Julian days the Sun's centre rises and\nsets through that altitude in the date's civil day, and `state`,\n`CROSSES`, `ALWAYS_ABOVE` or `ALWAYS_BELOW`. The altitude is geometric,\nof the disc's centre, without refraction: −6, −12 and −18 for the\ncivil, nautical and astronomical twilights, +6 for the golden hour's\nedge. The day's own sunrise is not moved.\n\n`request_json` is `{\"first\", \"last\", \"calendar\", \"latitudeDeg\",\n\"longitudeDeg\", \"altitudeM\", \"utcOffsetSeconds\" | \"zone\",\n\"altitudesDeg\"}`: dates as `{year, month, day}` in `calendar`\n(Gregorian when left out), `last` the first when left out, at most 366\ndates, and one to 16 altitudes between −90 and 90. A refusal is\n`INVALID_ARG` named under `sunCrossings`, or `OUT_OF_RANGE` on `to`; a\ncontext without an ephemeris is `CAPABILITY`.",
+      "safety": "`context` must be a live handle; `request_json` NUL-terminated;\n`out_json` valid for a write.",
+      "params": [
+        {
+          "name": "context",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "opaque",
+              "name": "TsContext"
+            },
+            "mutable": false
+          },
+          "role": "handle",
+          "meta": {}
+        },
+        {
+          "name": "request_json",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "char"
+            },
+            "mutable": false
+          },
+          "role": "string_in",
+          "meta": {}
+        },
+        {
+          "name": "out_json",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "struct",
+              "name": "TsString"
+            },
+            "mutable": true
+          },
+          "role": "string_out",
+          "meta": {}
+        }
+      ],
+      "returns": {
+        "kind": "enum",
+        "name": "Status"
+      },
+      "meta": {},
+      "source": "crates/ffi/src/panchanga.rs"
+    },
+    {
       "name": "ts_almanac_blackouts",
       "doc": "The blackouts the Sun and the Moon make over a range of civil days by\nthe context's profile (SR-138, `03-design/panchanga-reach.md` §2),\nanswered with `{value, provenance}` as canonical JSON.\n\n`value` is a list of `{kind, at}` in order of their start: `kind` a\n`blackout_kind` key (`CHATURMAS`, `ADHIKA_MASA`, `SAMSARPA`,\n`KSHAYA_MASA`, `KHARMAS`, `PITRU_PAKSHA`, `SANKRANTI` or\n`HOLASHTAKA`), and `at` `{from, to}`, the UTC Julian days it holds\nover, clipped to the range from the first day's local midnight to the\nmidnight after the last. The rule is the muhurta search's own season,\nread in the profile's chart zodiac at the range's middle, geocentric,\nand is in every build.\n\n`request_json` is `{\"first\", \"last\", \"calendar\", \"utcOffsetSeconds\",\n\"zone\", \"kinds\"}`: `first` and `last` (the first when left out) as\n`{year, month, day}` in `calendar` (Gregorian when left out), the\noffset or the zone the midnights are read on (one of them), and the\nkinds wanted, every one when left out. A kind the Sun and the Moon do\nnot make (asta, an eclipse's star or vedha), both or neither clock\nfield, or a range the wrong way round is `INVALID_ARG`, named under\n`blackouts`; a context without an ephemeris is `CAPABILITY`.",
+      "safety": "`context` must be a live handle; `request_json` NUL-terminated;\n`out_json` valid for a write.",
+      "params": [
+        {
+          "name": "context",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "opaque",
+              "name": "TsContext"
+            },
+            "mutable": false
+          },
+          "role": "handle",
+          "meta": {}
+        },
+        {
+          "name": "request_json",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "char"
+            },
+            "mutable": false
+          },
+          "role": "string_in",
+          "meta": {}
+        },
+        {
+          "name": "out_json",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "struct",
+              "name": "TsString"
+            },
+            "mutable": true
+          },
+          "role": "string_out",
+          "meta": {}
+        }
+      ],
+      "returns": {
+        "kind": "enum",
+        "name": "Status"
+      },
+      "meta": {},
+      "source": "crates/ffi/src/panchanga.rs"
+    },
+    {
+      "name": "ts_almanac_sky_state",
+      "doc": "The sky state at a place at some instants (#558), answered with\n`{value, provenance}` as canonical JSON.\n\n`value` is one `{at, utcOffsetSeconds, sun, moon, moonLight}` an\ninstant, in the order asked: `sun` and `moon` are `{altitudeDeg,\nrefractedAltitudeDeg, azimuthDeg}`, topocentric, the azimuth from north\nthrough east; `moonLight` is `{phaseAngleDeg, litFraction,\nbrightLimbDeg, parallacticAngleDeg}`, the phase, lit fraction and\nbright limb geocentric (Meeus, *Astronomical Algorithms*, ch. 48).\n\n`request_json` is `{\"instants\", \"latitudeDeg\", \"longitudeDeg\",\n\"altitudeM\", \"utcOffsetSeconds\" | \"zone\"}`: one to 64 UTC Julian days.\nA refusal is `INVALID_ARG` named under `skyState`; a context without\nan ephemeris is `CAPABILITY`, a classical one `UNSUPPORTED`.",
       "safety": "`context` must be a live handle; `request_json` NUL-terminated;\n`out_json` valid for a write.",
       "params": [
         {

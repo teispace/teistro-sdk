@@ -91,6 +91,7 @@ pub struct MoonLight {
 
 /// What a sky-state answer is a function of.
 #[derive(Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 struct SkyStateInput {
     jds_utc: Vec<f64>,
     latitude_deg: f64,

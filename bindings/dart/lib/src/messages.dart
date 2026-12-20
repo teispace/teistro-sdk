@@ -1636,6 +1636,34 @@ enum MuhurtaNatureKey {
   final String key;
 }
 
+enum MuhurtaRiteKey {
+  vivaha('muhurta_rite.VIVAHA'),
+  upanayana('muhurta_rite.UPANAYANA'),
+  annaprashana('muhurta_rite.ANNAPRASHANA'),
+  namakarana('muhurta_rite.NAMAKARANA'),
+  karnavedha('muhurta_rite.KARNAVEDHA'),
+  chudakarana('muhurta_rite.CHUDAKARANA'),
+  vidyarambha('muhurta_rite.VIDYARAMBHA'),
+  grihaPravesha('muhurta_rite.GRIHA_PRAVESHA'),
+  griharambha('muhurta_rite.GRIHARAMBHA'),
+  bhumiPuja('muhurta_rite.BHUMI_PUJA'),
+  vastuShanti('muhurta_rite.VASTU_SHANTI'),
+  vipani('muhurta_rite.VIPANI'),
+  yatra('muhurta_rite.YATRA'),
+  kraya('muhurta_rite.KRAYA'),
+  vikraya('muhurta_rite.VIKRAYA'),
+  navaVastra('muhurta_rite.NAVA_VASTRA'),
+  vahana('muhurta_rite.VAHANA'),
+  navanna('muhurta_rite.NAVANNA'),
+  dhanyaChhedana('muhurta_rite.DHANYA_CHHEDANA'),
+  rudri('muhurta_rite.RUDRI'),
+  agniKarya('muhurta_rite.AGNI_KARYA');
+
+  const MuhurtaRiteKey(this.key);
+
+  final String key;
+}
+
 enum MuhurtaYogaKey {
   amritSiddhi('muhurta_yoga.AMRIT_SIDDHI'),
   sarvarthaSiddhi('muhurta_yoga.SARVARTHA_SIDDHI'),
@@ -2264,34 +2292,6 @@ enum RisingKey {
   ubhayodaya('rising.UBHAYODAYA');
 
   const RisingKey(this.key);
-
-  final String key;
-}
-
-enum RiteKey {
-  vivaha('rite.VIVAHA'),
-  upanayana('rite.UPANAYANA'),
-  annaprashana('rite.ANNAPRASHANA'),
-  namakarana('rite.NAMAKARANA'),
-  karnavedha('rite.KARNAVEDHA'),
-  chudakarana('rite.CHUDAKARANA'),
-  vidyarambha('rite.VIDYARAMBHA'),
-  grihaPravesha('rite.GRIHA_PRAVESHA'),
-  griharambha('rite.GRIHARAMBHA'),
-  bhumiPuja('rite.BHUMI_PUJA'),
-  vastuShanti('rite.VASTU_SHANTI'),
-  vipani('rite.VIPANI'),
-  yatra('rite.YATRA'),
-  kraya('rite.KRAYA'),
-  vikraya('rite.VIKRAYA'),
-  navaVastra('rite.NAVA_VASTRA'),
-  vahana('rite.VAHANA'),
-  navanna('rite.NAVANNA'),
-  dhanyaChhedana('rite.DHANYA_CHHEDANA'),
-  rudri('rite.RUDRI'),
-  agniKarya('rite.AGNI_KARYA');
-
-  const RiteKey(this.key);
 
   final String key;
 }
@@ -5221,6 +5221,34 @@ final class MessagesSdkEntityMuhurtaNature {
   EntityForms get ugra => _r.entity('muhurta_nature.UGRA');
 }
 
+final class MessagesSdkEntityMuhurtaRite {
+  const MessagesSdkEntityMuhurtaRite(this._r);
+
+  final Renderer _r;
+
+  EntityForms get agniKarya => _r.entity('muhurta_rite.AGNI_KARYA');
+  EntityForms get annaprashana => _r.entity('muhurta_rite.ANNAPRASHANA');
+  EntityForms get bhumiPuja => _r.entity('muhurta_rite.BHUMI_PUJA');
+  EntityForms get chudakarana => _r.entity('muhurta_rite.CHUDAKARANA');
+  EntityForms get dhanyaChhedana => _r.entity('muhurta_rite.DHANYA_CHHEDANA');
+  EntityForms get griharambha => _r.entity('muhurta_rite.GRIHARAMBHA');
+  EntityForms get grihaPravesha => _r.entity('muhurta_rite.GRIHA_PRAVESHA');
+  EntityForms get karnavedha => _r.entity('muhurta_rite.KARNAVEDHA');
+  EntityForms get kraya => _r.entity('muhurta_rite.KRAYA');
+  EntityForms get namakarana => _r.entity('muhurta_rite.NAMAKARANA');
+  EntityForms get navanna => _r.entity('muhurta_rite.NAVANNA');
+  EntityForms get navaVastra => _r.entity('muhurta_rite.NAVA_VASTRA');
+  EntityForms get rudri => _r.entity('muhurta_rite.RUDRI');
+  EntityForms get upanayana => _r.entity('muhurta_rite.UPANAYANA');
+  EntityForms get vahana => _r.entity('muhurta_rite.VAHANA');
+  EntityForms get vastuShanti => _r.entity('muhurta_rite.VASTU_SHANTI');
+  EntityForms get vidyarambha => _r.entity('muhurta_rite.VIDYARAMBHA');
+  EntityForms get vikraya => _r.entity('muhurta_rite.VIKRAYA');
+  EntityForms get vipani => _r.entity('muhurta_rite.VIPANI');
+  EntityForms get vivaha => _r.entity('muhurta_rite.VIVAHA');
+  EntityForms get yatra => _r.entity('muhurta_rite.YATRA');
+}
+
 final class MessagesSdkEntityMuhurtaYoga {
   const MessagesSdkEntityMuhurtaYoga(this._r);
 
@@ -5851,34 +5879,6 @@ final class MessagesSdkEntityRising {
   EntityForms get prishtodaya => _r.entity('rising.PRISHTODAYA');
   EntityForms get sirshodaya => _r.entity('rising.SIRSHODAYA');
   EntityForms get ubhayodaya => _r.entity('rising.UBHAYODAYA');
-}
-
-final class MessagesSdkEntityRite {
-  const MessagesSdkEntityRite(this._r);
-
-  final Renderer _r;
-
-  EntityForms get agniKarya => _r.entity('rite.AGNI_KARYA');
-  EntityForms get annaprashana => _r.entity('rite.ANNAPRASHANA');
-  EntityForms get bhumiPuja => _r.entity('rite.BHUMI_PUJA');
-  EntityForms get chudakarana => _r.entity('rite.CHUDAKARANA');
-  EntityForms get dhanyaChhedana => _r.entity('rite.DHANYA_CHHEDANA');
-  EntityForms get griharambha => _r.entity('rite.GRIHARAMBHA');
-  EntityForms get grihaPravesha => _r.entity('rite.GRIHA_PRAVESHA');
-  EntityForms get karnavedha => _r.entity('rite.KARNAVEDHA');
-  EntityForms get kraya => _r.entity('rite.KRAYA');
-  EntityForms get namakarana => _r.entity('rite.NAMAKARANA');
-  EntityForms get navanna => _r.entity('rite.NAVANNA');
-  EntityForms get navaVastra => _r.entity('rite.NAVA_VASTRA');
-  EntityForms get rudri => _r.entity('rite.RUDRI');
-  EntityForms get upanayana => _r.entity('rite.UPANAYANA');
-  EntityForms get vahana => _r.entity('rite.VAHANA');
-  EntityForms get vastuShanti => _r.entity('rite.VASTU_SHANTI');
-  EntityForms get vidyarambha => _r.entity('rite.VIDYARAMBHA');
-  EntityForms get vikraya => _r.entity('rite.VIKRAYA');
-  EntityForms get vipani => _r.entity('rite.VIPANI');
-  EntityForms get vivaha => _r.entity('rite.VIVAHA');
-  EntityForms get yatra => _r.entity('rite.YATRA');
 }
 
 final class MessagesSdkEntityRitu {
@@ -6575,6 +6575,7 @@ final class MessagesSdkEntity {
   MessagesSdkEntityMasa get masa => MessagesSdkEntityMasa(_r);
   MessagesSdkEntityModality get modality => MessagesSdkEntityModality(_r);
   MessagesSdkEntityMuhurtaNature get muhurtaNature => MessagesSdkEntityMuhurtaNature(_r);
+  MessagesSdkEntityMuhurtaRite get muhurtaRite => MessagesSdkEntityMuhurtaRite(_r);
   MessagesSdkEntityMuhurtaYoga get muhurtaYoga => MessagesSdkEntityMuhurtaYoga(_r);
   MessagesSdkEntityMundaneKind get mundaneKind => MessagesSdkEntityMundaneKind(_r);
   MessagesSdkEntityNadi get nadi => MessagesSdkEntityNadi(_r);
@@ -6593,7 +6594,6 @@ final class MessagesSdkEntity {
   MessagesSdkEntityRegion get region => MessagesSdkEntityRegion(_r);
   MessagesSdkEntityRelationship get relationship => MessagesSdkEntityRelationship(_r);
   MessagesSdkEntityRising get rising => MessagesSdkEntityRising(_r);
-  MessagesSdkEntityRite get rite => MessagesSdkEntityRite(_r);
   MessagesSdkEntityRitu get ritu => MessagesSdkEntityRitu(_r);
   MessagesSdkEntityRulerDayRule get rulerDayRule => MessagesSdkEntityRulerDayRule(_r);
   MessagesSdkEntityRulerText get rulerText => MessagesSdkEntityRulerText(_r);

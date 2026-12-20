@@ -623,6 +623,22 @@ typedef enum ts_kind {
      */
     TS_KIND_HOLIDAY_SCOPE = 167,
     /**
+     * The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral.
+     */
+    TS_KIND_PERIOD_NATURE = 171,
+    /**
+     * A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name.
+     */
+    TS_KIND_MUHURTA_RITE = 172,
+    /**
+     * A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.
+     */
+    TS_KIND_PANCHANGA_TERM = 173,
+    /**
+     * A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.
+     */
+    TS_KIND_SATURN_SPELL = 174,
+    /**
      * The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.
      */
     TS_KIND_VELA = 175,
@@ -5415,6 +5431,202 @@ typedef enum ts_holiday_scope {
     /** A member this build does not know: from a newer library or a runtime registration. */
     TS_HOLIDAY_SCOPE_UNKNOWN = -1,
 } ts_holiday_scope;
+
+/**
+ * The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral. Members are the catalogue's ids; the full key id is `(TS_KIND_PERIOD_NATURE << 16) | member`.
+ */
+typedef enum ts_period_nature {
+    /**
+     * Good: a period to begin in
+     */
+    TS_PERIOD_NATURE_GOOD = 0,
+    /**
+     * Neutral: neither sought nor avoided, as Char is printed
+     */
+    TS_PERIOD_NATURE_NEUTRAL = 1,
+    /**
+     * Bad: a period to avoid beginning in
+     */
+    TS_PERIOD_NATURE_BAD = 2,
+    /** A member this build does not know: from a newer library or a runtime registration. */
+    TS_PERIOD_NATURE_UNKNOWN = -1,
+} ts_period_nature;
+
+/**
+ * A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name. Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA_RITE << 16) | member`.
+ */
+typedef enum ts_muhurta_rite {
+    /**
+     * Marriage, vivaha
+     */
+    TS_MUHURTA_RITE_VIVAHA = 0,
+    /**
+     * The thread ceremony, upanayana; Nepal's bratabandha
+     */
+    TS_MUHURTA_RITE_UPANAYANA = 1,
+    /**
+     * The first feeding on rice, annaprashana; Nepal's pasni
+     */
+    TS_MUHURTA_RITE_ANNAPRASHANA = 2,
+    /**
+     * Naming the child, namakarana; Nepal's nwaran
+     */
+    TS_MUHURTA_RITE_NAMAKARANA = 3,
+    /**
+     * Piercing the ears, karnavedha
+     */
+    TS_MUHURTA_RITE_KARNAVEDHA = 4,
+    /**
+     * The first tonsure, chudakarana; Nepal's chhewar
+     */
+    TS_MUHURTA_RITE_CHUDAKARANA = 5,
+    /**
+     * Beginning education, vidyarambha
+     */
+    TS_MUHURTA_RITE_VIDYARAMBHA = 6,
+    /**
+     * Entering a new house, griha pravesha; Nepal's griha pravesh
+     */
+    TS_MUHURTA_RITE_GRIHA_PRAVESHA = 7,
+    /**
+     * Beginning a house, griharambha: laying its foundation, Nepal's shilanyas
+     */
+    TS_MUHURTA_RITE_GRIHARAMBHA = 8,
+    /**
+     * The ground's worship before digging, bhumi puja
+     */
+    TS_MUHURTA_RITE_BHUMI_PUJA = 9,
+    /**
+     * The house's propitiation before entering, vastu shanti
+     */
+    TS_MUHURTA_RITE_VASTU_SHANTI = 10,
+    /**
+     * Opening a shop or a business, vipani
+     */
+    TS_MUHURTA_RITE_VIPANI = 11,
+    /**
+     * A journey, yatra
+     */
+    TS_MUHURTA_RITE_YATRA = 12,
+    /**
+     * Buying for business, kraya
+     */
+    TS_MUHURTA_RITE_KRAYA = 13,
+    /**
+     * Selling for profit, vikraya
+     */
+    TS_MUHURTA_RITE_VIKRAYA = 14,
+    /**
+     * Wearing new clothes, nava vastra dharana
+     */
+    TS_MUHURTA_RITE_NAVA_VASTRA = 15,
+    /**
+     * Acquiring a vehicle, vahana
+     */
+    TS_MUHURTA_RITE_VAHANA = 16,
+    /**
+     * Eating the new harvest, navanna prashana; Nepal's nwagi
+     */
+    TS_MUHURTA_RITE_NAVANNA = 17,
+    /**
+     * The first cutting of the harvest, dhanya chhedana
+     */
+    TS_MUHURTA_RITE_DHANYA_CHHEDANA = 18,
+    /**
+     * A Rudri recitation, the Rudrashtadhyayi recited to Shiva, for which an almanac prints the shiva vasa
+     */
+    TS_MUHURTA_RITE_RUDRI = 19,
+    /**
+     * A fire ritual, agni karya: a homa, for which an almanac prints the agni vasa
+     */
+    TS_MUHURTA_RITE_AGNI_KARYA = 20,
+    /** A member this build does not know: from a newer library or a runtime registration. */
+    TS_MUHURTA_RITE_UNKNOWN = -1,
+} ts_muhurta_rite;
+
+/**
+ * A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts. Members are the catalogue's ids; the full key id is `(TS_KIND_PANCHANGA_TERM << 16) | member`.
+ */
+typedef enum ts_panchanga_term {
+    /**
+     * Tithi, the limb counting the lunar day; its members are the `tithi` kind
+     */
+    TS_PANCHANGA_TERM_TITHI = 0,
+    /**
+     * Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind
+     */
+    TS_PANCHANGA_TERM_NAKSHATRA = 1,
+    /**
+     * Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind
+     */
+    TS_PANCHANGA_TERM_YOGA = 2,
+    /**
+     * Karana, the limb counting the half tithi; its members are the `karana` kind
+     */
+    TS_PANCHANGA_TERM_KARANA = 3,
+    /**
+     * Vara, the weekday limb; its members are the `vara` kind
+     */
+    TS_PANCHANGA_TERM_VARA = 4,
+    /**
+     * Paksha, the lunar fortnight; its members are the `paksha` kind
+     */
+    TS_PANCHANGA_TERM_PAKSHA = 5,
+    /**
+     * Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise
+     */
+    TS_PANCHANGA_TERM_BRAHMA_MUHURTA = 6,
+    /**
+     * Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays
+     */
+    TS_PANCHANGA_TERM_ABHIJIT_MUHURTA = 7,
+    /**
+     * Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind
+     */
+    TS_PANCHANGA_TERM_CHOGHADIYA = 8,
+    /**
+     * Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit
+     */
+    TS_PANCHANGA_TERM_PUNYA_KAALA = 9,
+    /** A member this build does not know: from a newer library or a runtime registration. */
+    TS_PANCHANGA_TERM_UNKNOWN = -1,
+} ts_panchanga_term;
+
+/**
+ * A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T. Members are the catalogue's ids; the full key id is `(TS_KIND_SATURN_SPELL << 16) | member`.
+ */
+typedef enum ts_saturn_spell {
+    /**
+     * Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon
+     */
+    TS_SATURN_SPELL_SADE_SATI = 0,
+    /**
+     * The rising phase of Sade Sati, Saturn in the 12th from the natal Moon
+     */
+    TS_SATURN_SPELL_SADE_SATI_RISING = 1,
+    /**
+     * The peak phase of Sade Sati, Saturn in the natal Moon's own sign
+     */
+    TS_SATURN_SPELL_SADE_SATI_PEAK = 2,
+    /**
+     * The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon
+     */
+    TS_SATURN_SPELL_SADE_SATI_SETTING = 3,
+    /**
+     * Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon
+     */
+    TS_SATURN_SPELL_DHAIYA = 4,
+    /**
+     * Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon
+     */
+    TS_SATURN_SPELL_KANTAKA_SHANI = 5,
+    /**
+     * Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon
+     */
+    TS_SATURN_SPELL_ASHTAMA_SHANI = 6,
+    /** A member this build does not know: from a newer library or a runtime registration. */
+    TS_SATURN_SPELL_UNKNOWN = -1,
+} ts_saturn_spell;
 
 /**
  * The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun. Members are the catalogue's ids; the full key id is `(TS_KIND_VELA << 16) | member`.
@@ -11953,6 +12165,31 @@ ts_status ts_almanac_sky_pose(const ts_context * context, const char * request_j
 ts_status ts_almanac_limb_angles(const ts_context * context, const char * request_json, ts_string * out_json);
 
 /**
+ * The Sun's crossings of any altitudes on every date of a range (#547),
+ * answered with `{value, provenance}` as canonical JSON.
+ *
+ * `value` is one `{date, altitudes}` a date, in order; each of
+ * `altitudes` is `{altitudeDeg, rises, sets, state}` in the order the
+ * altitudes were asked: the UTC Julian days the Sun's centre rises and
+ * sets through that altitude in the date's civil day, and `state`,
+ * `CROSSES`, `ALWAYS_ABOVE` or `ALWAYS_BELOW`. The altitude is geometric,
+ * of the disc's centre, without refraction: −6, −12 and −18 for the
+ * civil, nautical and astronomical twilights, +6 for the golden hour's
+ * edge. The day's own sunrise is not moved.
+ *
+ * `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+ * "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone",
+ * "altitudesDeg"}`: dates as `{year, month, day}` in `calendar`
+ * (Gregorian when left out), `last` the first when left out, at most 366
+ * dates, and one to 16 altitudes between −90 and 90. A refusal is
+ * `INVALID_ARG` named under `sunCrossings`, or `OUT_OF_RANGE` on `to`; a
+ * context without an ephemeris is `CAPABILITY`.
+ * Safety: `context` must be a live handle; `request_json` NUL-terminated;
+ * `out_json` valid for a write.
+ */
+ts_status ts_almanac_sun_crossings(const ts_context * context, const char * request_json, ts_string * out_json);
+
+/**
  * The blackouts the Sun and the Moon make over a range of civil days by
  * the context's profile (SR-138, `03-design/panchanga-reach.md` §2),
  * answered with `{value, provenance}` as canonical JSON.
@@ -11978,6 +12215,26 @@ ts_status ts_almanac_limb_angles(const ts_context * context, const char * reques
  * `out_json` valid for a write.
  */
 ts_status ts_almanac_blackouts(const ts_context * context, const char * request_json, ts_string * out_json);
+
+/**
+ * The sky state at a place at some instants (#558), answered with
+ * `{value, provenance}` as canonical JSON.
+ *
+ * `value` is one `{at, utcOffsetSeconds, sun, moon, moonLight}` an
+ * instant, in the order asked: `sun` and `moon` are `{altitudeDeg,
+ * refractedAltitudeDeg, azimuthDeg}`, topocentric, the azimuth from north
+ * through east; `moonLight` is `{phaseAngleDeg, litFraction,
+ * brightLimbDeg, parallacticAngleDeg}`, the phase, lit fraction and
+ * bright limb geocentric (Meeus, *Astronomical Algorithms*, ch. 48).
+ *
+ * `request_json` is `{"instants", "latitudeDeg", "longitudeDeg",
+ * "altitudeM", "utcOffsetSeconds" | "zone"}`: one to 64 UTC Julian days.
+ * A refusal is `INVALID_ARG` named under `skyState`; a context without
+ * an ephemeris is `CAPABILITY`, a classical one `UNSUPPORTED`.
+ * Safety: `context` must be a live handle; `request_json` NUL-terminated;
+ * `out_json` valid for a write.
+ */
+ts_status ts_almanac_sky_state(const ts_context * context, const char * request_json, ts_string * out_json);
 
 /**
  * Matches two names star to star (naam milan) and answers with the

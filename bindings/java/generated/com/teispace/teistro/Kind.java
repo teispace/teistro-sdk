@@ -460,6 +460,26 @@ public enum Kind implements Member {
     HOLIDAY_SCOPE(167, "holiday_scope"),
 
     /**
+     * The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral.
+     */
+    PERIOD_NATURE(171, "period_nature"),
+
+    /**
+     * A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name.
+     */
+    MUHURTA_RITE(172, "muhurta_rite"),
+
+    /**
+     * A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.
+     */
+    PANCHANGA_TERM(173, "panchanga_term"),
+
+    /**
+     * A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.
+     */
+    SATURN_SPELL(174, "saturn_spell"),
+
+    /**
      * The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.
      */
     VELA(175, "vela");
