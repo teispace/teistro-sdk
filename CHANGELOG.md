@@ -24,6 +24,14 @@ the previous release, not by nobody having looked.
   distance and initial bearing the place table's nearest lookup has
   always reckoned. These are Rust APIs. The day's answer carries `then`
   in every binding with the explain layer (#557). **Numbers:** none.
+- **A choghadiya's and a kaala's nature: good, neutral or bad (#534).**
+  The new `period_nature` kind (`GOOD`, `NEUTRAL`, `BAD`) and a `nature`
+  attribute on every choghadiya and kaala, named in every locale. Char
+  and Gulika kaala read `NEUTRAL`, as the printed panchangas show them;
+  `auspicious` is kept and unchanged. Gulika's nature is a printed
+  convention: sources disagree (crux C2447). `Kind::from_number` is now
+  generated as a walk over `Kind::ALL`, so adding a kind no longer
+  lengthens it. **Numbers:** none.
 - **The calculation version is 3.** The Earth's fitted segments are four
   days long, where they were two: the completion's Earth state
   (`eraEpv00`, for aberration), and the built-in series' Earth, which is

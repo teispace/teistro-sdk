@@ -10117,5 +10117,22 @@
       "name": "Kanchanpur",
       "prose": "Kanchanpur"
     }
+  },
+  "period_nature": {
+    "GOOD": {
+      "name": "Good",
+      "prose": "good",
+      "iast": "Śubha"
+    },
+    "NEUTRAL": {
+      "name": "Neutral",
+      "prose": "neutral",
+      "iast": "Sāmānya"
+    },
+    "BAD": {
+      "name": "Bad",
+      "prose": "bad",
+      "iast": "Aśubha"
+    }
   }
 }

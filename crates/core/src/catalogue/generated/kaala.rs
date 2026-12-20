@@ -4,6 +4,7 @@
 
 use crate::catalogue::{Catalogued, Mark, Source, UnknownKey};
 use crate::key::{Kind, KeyId};
+use super::{PeriodNature};
 
 /// The three inauspicious eighths of the daylight, each taking a different eighth on each day of the week.
 ///
@@ -40,6 +41,7 @@ pub enum Kaala {
 ///     Kaala::RahuKaala.attributes(),
 ///     &KaalaAttributes {
 ///         eighth_by_vara: [8, 2, 7, 5, 6, 4, 3],
+///         nature: PeriodNature::Bad,
 ///     }
 /// );
 /// ```
@@ -47,12 +49,14 @@ pub enum Kaala {
 pub struct KaalaAttributes {
     /// `eighth_by_vara`.
     pub eighth_by_vara: [u8; 7],
+    /// `nature`.
+    pub nature: PeriodNature,
 }
 
 static ATTRIBUTES: [KaalaAttributes; 3] = [
-    KaalaAttributes { eighth_by_vara: [8, 2, 7, 5, 6, 4, 3], },
-    KaalaAttributes { eighth_by_vara: [5, 4, 3, 2, 1, 7, 6], },
-    KaalaAttributes { eighth_by_vara: [7, 6, 5, 4, 3, 2, 1], },
+    KaalaAttributes { eighth_by_vara: [8, 2, 7, 5, 6, 4, 3], nature: PeriodNature::Bad, },
+    KaalaAttributes { eighth_by_vara: [5, 4, 3, 2, 1, 7, 6], nature: PeriodNature::Bad, },
+    KaalaAttributes { eighth_by_vara: [7, 6, 5, 4, 3, 2, 1], nature: PeriodNature::Neutral, },
 ];
 
 const BY_KEY: [(&str, Kaala); 3] = [
@@ -184,7 +188,7 @@ impl Kaala {
         match self {
             Kaala::RahuKaala => &[Source { text: "baseline-engine", reference: "panchanga_day.rahu_kaal, measured on all 55 days" }],
             Kaala::Yamaghanda => &[Source { text: "baseline-engine", reference: "panchanga_day.yamaghanda, measured on all 55 days" }],
-            Kaala::GulikaKaala => &[Source { text: "baseline-engine", reference: "panchanga_day.gulika_kaal, measured on all 55 days" }],
+            Kaala::GulikaKaala => &[Source { text: "baseline-engine", reference: "panchanga_day.gulika_kaal, measured on all 55 days" }, Source { text: "verification-cruxes", reference: "C2447: the nature NEUTRAL, a printed convention; sources split" }],
         }
     }
 
@@ -270,6 +274,7 @@ impl Kaala {
     ///     Kaala::RahuKaala.attributes(),
     ///     &KaalaAttributes {
     ///         eighth_by_vara: [8, 2, 7, 5, 6, 4, 3],
+    ///         nature: PeriodNature::Bad,
     ///     }
     /// );
     /// ```

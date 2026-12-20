@@ -1978,6 +1978,11 @@ export function messages(r) {
           suvarna: () => r.entity('paya.SUVARNA'),
           tamra: () => r.entity('paya.TAMRA'),
         },
+        periodNature: {
+          bad: () => r.entity('period_nature.BAD'),
+          good: () => r.entity('period_nature.GOOD'),
+          neutral: () => r.entity('period_nature.NEUTRAL'),
+        },
         point: {
           a1: () => r.entity('point.A1'),
           a10: () => r.entity('point.A10'),

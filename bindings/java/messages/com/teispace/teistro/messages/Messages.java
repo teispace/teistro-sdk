@@ -2182,6 +2182,31 @@ public final class Messages {
         }
     }
 
+    /** A `period_nature` as a message names it: the full catalogue key. */
+    public enum PeriodNatureKey {
+        /** `period_nature.GOOD`. */
+        GOOD("period_nature.GOOD"),
+        /** `period_nature.NEUTRAL`. */
+        NEUTRAL("period_nature.NEUTRAL"),
+        /** `period_nature.BAD`. */
+        BAD("period_nature.BAD");
+
+        private final String value;
+
+        PeriodNatureKey(String value) {
+            this.value = value;
+        }
+
+        /**
+         * The value as the engine writes it.
+         *
+         * @return the value
+         */
+        public String value() {
+            return value;
+        }
+    }
+
     /** A `point` as a message names it: the full catalogue key. */
     public enum PointKey {
         /** `point.LAGNA`. */
@@ -22147,6 +22172,52 @@ public final class Messages {
                  */
                 public EntityForms tamra() {
                     return r.entity("paya.TAMRA");
+                }
+            }
+
+
+            /**
+             * The messages under `period_nature`.
+             *
+             * @return the group
+             */
+            public SdkEntityPeriodNature periodNature() {
+                return new SdkEntityPeriodNature(r);
+            }
+
+            /** The messages under `SdkEntityPeriodNature`, each rendered by its own key. */
+            public static final class SdkEntityPeriodNature {
+                private final Renderer r;
+
+                SdkEntityPeriodNature(Renderer r) {
+                    this.r = r;
+                }
+
+                /**
+                 * The forms of `period_nature.BAD` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms bad() {
+                    return r.entity("period_nature.BAD");
+                }
+
+                /**
+                 * The forms of `period_nature.GOOD` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms good() {
+                    return r.entity("period_nature.GOOD");
+                }
+
+                /**
+                 * The forms of `period_nature.NEUTRAL` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms neutral() {
+                    return r.entity("period_nature.NEUTRAL");
                 }
             }
 

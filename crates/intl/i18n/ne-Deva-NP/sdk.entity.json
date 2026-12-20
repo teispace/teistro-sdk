@@ -10115,5 +10115,22 @@
       "name": "कञ्चनपुर",
       "prose": "कञ्चनपुर"
     }
+  },
+  "period_nature": {
+    "GOOD": {
+      "name": "शुभ",
+      "prose": "शुभ",
+      "iast": "Śubha"
+    },
+    "NEUTRAL": {
+      "name": "सामान्य",
+      "prose": "सामान्य",
+      "iast": "Sāmānya"
+    },
+    "BAD": {
+      "name": "अशुभ",
+      "prose": "अशुभ",
+      "iast": "Aśubha"
+    }
   }
 }

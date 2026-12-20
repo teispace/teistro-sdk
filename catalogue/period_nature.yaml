@@ -1,0 +1,26 @@
+kind: period_nature
+number: 171
+version: 1
+doc: "The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral."
+members:
+  - key: GOOD
+    id: 0
+    doc: "Good: a period to begin in"
+    sources:
+      - text: "drikpanchang"
+        ref: "choghadiya table: Amrita best, Shubha good, Labha gain"
+    mark: V
+  - key: NEUTRAL
+    id: 1
+    doc: "Neutral: neither sought nor avoided, as Char is printed"
+    sources:
+      - text: "drikpanchang"
+        ref: "choghadiya table: Chara neutral"
+    mark: V
+  - key: BAD
+    id: 2
+    doc: "Bad: a period to avoid beginning in"
+    sources:
+      - text: "drikpanchang"
+        ref: "choghadiya table: Udvega bad, Kala loss, Roga evil"
+    mark: V

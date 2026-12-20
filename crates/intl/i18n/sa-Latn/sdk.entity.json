@@ -9904,5 +9904,22 @@
       "name": "Calacitrapradarśanaṃ Puraskārapradānaṃ Ca",
       "prose": "Calacitrapradarśanaṃ Puraskārapradānaṃ Ca"
     }
+  },
+  "period_nature": {
+    "GOOD": {
+      "name": "Śubha",
+      "prose": "Śubha",
+      "iast": "Śubha"
+    },
+    "NEUTRAL": {
+      "name": "Sāmānya",
+      "prose": "Sāmānya",
+      "iast": "Sāmānya"
+    },
+    "BAD": {
+      "name": "Aśubha",
+      "prose": "Aśubha",
+      "iast": "Aśubha"
+    }
   }
 }
