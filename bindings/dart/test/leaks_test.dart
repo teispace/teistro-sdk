@@ -134,7 +134,9 @@ Counts Function()? _reader() {
       return () {
         final info = mallinfo2();
         // The small blocks in use and the large ones mapped on their own;
-        // glibc counts the free chunks, not the blocks in use.
+        // glibc counts the free chunks, not the blocks in use. Of the main
+        // arena only, so the gate runs this file with MALLOC_ARENA_MAX=1
+        // (xtask/src/dart_binding.rs).
         return (bytes: info.uordblks + info.hblkhd, blocks: null);
       };
     default:
