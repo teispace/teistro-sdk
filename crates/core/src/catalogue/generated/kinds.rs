@@ -210,8 +210,8 @@ pub enum Kind {
     Region = 169,
     /// An act a festival is kept with, as `TIKA_FROM_ELDERS` or `LAMPS`: the acts `03-design/festival-about.md` lists for each festival it describes (SR-153), each named once in the SDK's locales and shared by every festival it fits.
     Observance = 170,
-    /// A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name.
-    Rite = 172,
+    /// The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.
+    Vela = 175,
 }
 
 const BY_NAME: [(&str, Kind); 98] = [
@@ -284,7 +284,6 @@ const BY_NAME: [(&str, Kind); 98] = [
     ("region", Kind::Region),
     ("relationship", Kind::Relationship),
     ("rising", Kind::Rising),
-    ("rite", Kind::Rite),
     ("ritu", Kind::Ritu),
     ("rule", Kind::Rule),
     ("ruler_day_rule", Kind::RulerDayRule),
@@ -309,6 +308,7 @@ const BY_NAME: [(&str, Kind); 98] = [
     ("varga", Kind::Varga),
     ("varna", Kind::Varna),
     ("vastu_yoni", Kind::VastuYoni),
+    ("vela", Kind::Vela),
     ("vyaya_kind", Kind::VyayaKind),
     ("year_office", Kind::YearOffice),
     ("yoga", Kind::Yoga),
@@ -415,7 +415,7 @@ impl Kind {
         Kind::Community,
         Kind::Region,
         Kind::Observance,
-        Kind::Rite,
+        Kind::Vela,
     ];
 
     /// The kind's name, the first segment of its members' full keys.
@@ -525,7 +525,7 @@ impl Kind {
             Kind::Community => "community",
             Kind::Region => "region",
             Kind::Observance => "observance",
-            Kind::Rite => "rite",
+            Kind::Vela => "vela",
         }
     }
 
@@ -649,7 +649,7 @@ impl Kind {
             Kind::Community => 0,
             Kind::Region => 0,
             Kind::Observance => 0,
-            Kind::Rite => 21,
+            Kind::Vela => 3,
         }
     }
 
@@ -676,14 +676,107 @@ impl Kind {
     /// ```
     #[must_use]
     pub const fn from_number(number: u8) -> Option<Kind> {
-        let mut rest: &[Kind] = &Kind::ALL;
-        while let [kind, tail @ ..] = rest {
-            if kind.number() == number {
-                return Some(*kind);
-            }
-            rest = tail;
+        match number {
+            1 => Some(Kind::Graha),
+            2 => Some(Kind::Rashi),
+            3 => Some(Kind::Nakshatra),
+            4 => Some(Kind::Tithi),
+            5 => Some(Kind::Karana),
+            6 => Some(Kind::Yoga),
+            7 => Some(Kind::Vara),
+            8 => Some(Kind::Masa),
+            9 => Some(Kind::Ritu),
+            10 => Some(Kind::Ayana),
+            11 => Some(Kind::Paksha),
+            12 => Some(Kind::Samvatsara),
+            13 => Some(Kind::Tatwa),
+            14 => Some(Kind::Varna),
+            15 => Some(Kind::Gana),
+            16 => Some(Kind::Nadi),
+            17 => Some(Kind::Yoni),
+            18 => Some(Kind::Deity),
+            19 => Some(Kind::Dignity),
+            20 => Some(Kind::Relationship),
+            21 => Some(Kind::AvasthaBaladi),
+            22 => Some(Kind::State),
+            23 => Some(Kind::Ayanamsha),
+            24 => Some(Kind::HouseSystem),
+            25 => Some(Kind::Varga),
+            26 => Some(Kind::DashaSystem),
+            27 => Some(Kind::BalaScheme),
+            28 => Some(Kind::Koota),
+            29 => Some(Kind::CharaKaraka),
+            30 => Some(Kind::ChartKind),
+            31 => Some(Kind::Point),
+            32 => Some(Kind::Rule),
+            33 => Some(Kind::MuhurtaNature),
+            34 => Some(Kind::Modality),
+            35 => Some(Kind::Nature),
+            36 => Some(Kind::Guna),
+            37 => Some(Kind::Direction),
+            38 => Some(Kind::Gender),
+            39 => Some(Kind::Calendar),
+            40 => Some(Kind::Era),
+            41 => Some(Kind::BodyClass),
+            42 => Some(Kind::Parity),
+            43 => Some(Kind::Rising),
+            44 => Some(Kind::Sex),
+            45 => Some(Kind::TithiClass),
+            46 => Some(Kind::Auspiciousness),
+            47 => Some(Kind::Degeneracy),
+            49 => Some(Kind::AyanamshaCategory),
+            50 => Some(Kind::DashaFamily),
+            51 => Some(Kind::AvasthaJagradadi),
+            52 => Some(Kind::AvasthaDeeptadi),
+            53 => Some(Kind::AvasthaLajjitadi),
+            54 => Some(Kind::AvasthaSayanadi),
+            55 => Some(Kind::PointFamily),
+            56 => Some(Kind::Star),
+            57 => Some(Kind::StarClass),
+            58 => Some(Kind::Choghadiya),
+            59 => Some(Kind::Kaala),
+            60 => Some(Kind::Panchaka),
+            61 => Some(Kind::MuhurtaYoga),
+            62 => Some(Kind::ChartLayout),
+            63 => Some(Kind::Vaiseshikamsa),
+            64 => Some(Kind::AvasthaCheshta),
+            65 => Some(Kind::GrahaBhava),
+            66 => Some(Kind::GocharBhava),
+            67 => Some(Kind::BlackoutKind),
+            68 => Some(Kind::LunarEclipseKind),
+            69 => Some(Kind::SolarEclipseKind),
+            70 => Some(Kind::Festival),
+            71 => Some(Kind::TibetanElement),
+            72 => Some(Kind::TibetanAnimal),
+            73 => Some(Kind::AgniVasa),
+            74 => Some(Kind::AshubhaYoga),
+            75 => Some(Kind::BhadraVasa),
+            76 => Some(Kind::ShivaVasa),
+            77 => Some(Kind::FestivalKind),
+            78 => Some(Kind::Tradition),
+            79 => Some(Kind::DayMarker),
+            80 => Some(Kind::Gowri),
+            81 => Some(Kind::FastKind),
+            82 => Some(Kind::YearOffice),
+            83 => Some(Kind::RulerText),
+            84 => Some(Kind::RulerDayRule),
+            90 => Some(Kind::Paya),
+            91 => Some(Kind::Tridosha),
+            130 => Some(Kind::MundaneKind),
+            160 => Some(Kind::VastuYoni),
+            161 => Some(Kind::VyayaKind),
+            162 => Some(Kind::ChartFrame),
+            163 => Some(Kind::LifeArea),
+            164 => Some(Kind::Colour),
+            165 => Some(Kind::GocharVerdict),
+            166 => Some(Kind::ScoreBand),
+            167 => Some(Kind::HolidayScope),
+            168 => Some(Kind::Community),
+            169 => Some(Kind::Region),
+            170 => Some(Kind::Observance),
+            175 => Some(Kind::Vela),
+            _ => None,
         }
-        None
     }
 
     /// The kind with a name.

@@ -2843,6 +2843,16 @@ enum VastuYoniKey {
   final String key;
 }
 
+enum VelaKey {
+  varaVela('vela.VARA_VELA'),
+  kaalaVela('vela.KAALA_VELA'),
+  kaalaRatri('vela.KAALA_RATRI');
+
+  const VelaKey(this.key);
+
+  final String key;
+}
+
 enum VyayaKindKey {
   pishacha('vyaya_kind.PISHACHA'),
   rakshasa('vyaya_kind.RAKSHASA'),
@@ -6418,6 +6428,16 @@ final class MessagesSdkEntityVastuYoni {
   EntityForms get vrisha => _r.entity('vastu_yoni.VRISHA');
 }
 
+final class MessagesSdkEntityVela {
+  const MessagesSdkEntityVela(this._r);
+
+  final Renderer _r;
+
+  EntityForms get kaalaRatri => _r.entity('vela.KAALA_RATRI');
+  EntityForms get kaalaVela => _r.entity('vela.KAALA_VELA');
+  EntityForms get varaVela => _r.entity('vela.VARA_VELA');
+}
+
 final class MessagesSdkEntityVyayaKind {
   const MessagesSdkEntityVyayaKind(this._r);
 
@@ -6598,6 +6618,7 @@ final class MessagesSdkEntity {
   MessagesSdkEntityVarga get varga => MessagesSdkEntityVarga(_r);
   MessagesSdkEntityVarna get varna => MessagesSdkEntityVarna(_r);
   MessagesSdkEntityVastuYoni get vastuYoni => MessagesSdkEntityVastuYoni(_r);
+  MessagesSdkEntityVela get vela => MessagesSdkEntityVela(_r);
   MessagesSdkEntityVyayaKind get vyayaKind => MessagesSdkEntityVyayaKind(_r);
   MessagesSdkEntityYearOffice get yearOffice => MessagesSdkEntityYearOffice(_r);
   MessagesSdkEntityYoga get yoga => MessagesSdkEntityYoga(_r);

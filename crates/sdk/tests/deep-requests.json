@@ -1661,6 +1661,7 @@
       "skyStepMinutes": 1,
       "uncertainty": true,
       "utcOffsetSeconds": 1,
+      "velas": true,
       "years": true,
       "zone": {
         "kind": "IANA",

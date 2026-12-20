@@ -65,6 +65,7 @@ public final class Panchanga {
     private final Gowri gowri;
     private final Uncertainty uncertainty;
     private final MahaPunyaKala mahaPunyaKala;
+    private final Velas velas;
 
     private Panchanga(BlobReader blob) {
         ByteBuffer bytes = blob.bytes();
@@ -118,6 +119,7 @@ public final class Panchanga {
         this.gowri = new Gowri(blob, 42, "gowri");
         this.uncertainty = new Uncertainty(blob, 43, "uncertainty");
         this.mahaPunyaKala = new MahaPunyaKala(blob, 44, "maha_punya_kala");
+        this.velas = new Velas(blob, 45, "velas");
     }
 
     /**
@@ -574,6 +576,15 @@ public final class Panchanga {
      */
     public MahaPunyaKala mahaPunyaKala() {
         return mahaPunyaKala;
+    }
+
+    /**
+     * The vara vela, kaala vela and kaala ratri, when `sections` asked for `TS_PANCHANGA_VELAS` (#533, crux C2448), in the order they run: the vara vela the daylight's eighth the vara fixes (Sunday the fourth, Monday the seventh, Tuesday the second, Wednesday the fifth, Thursday the eighth, Friday the third, Saturday the sixth), the kaala vela each eighth of the daylight Saturn rules (the Kaal choghadiya), the kaala ratri each eighth of the night Mercury rules (the night's Laabh choghadiya), both twice on a Saturday. A half with no arc has none.
+     *
+     * @return the velas
+     */
+    public Velas velas() {
+        return velas;
     }
 
 
@@ -1034,6 +1045,7 @@ public final class Panchanga {
         private final int gowriAt;
         private final int uncertaintyAt;
         private final int mahaPunyaKalaAt;
+        private final int velasAt;
 
         Counts(BlobReader blob, int id, String name) {
             BlobReader.Section at = blob.section(id, name);
@@ -1070,6 +1082,7 @@ public final class Panchanga {
             this.gowriAt = blob.column(at, 28, 4);
             this.uncertaintyAt = blob.column(at, 29, 4);
             this.mahaPunyaKalaAt = blob.column(at, 30, 4);
+            this.velasAt = blob.column(at, 31, 4);
         }
 
         /**
@@ -1420,6 +1433,17 @@ public final class Panchanga {
          */
         public long mahaPunyaKala(int row) {
             return Integer.toUnsignedLong(bytes.getInt(mahaPunyaKalaAt + Objects.checkIndex(row, length) * 4));
+        }
+
+        /**
+         * How many rows of `velas` belong to this day.
+         *
+         * @param row the row, from 0
+         * @return the value in that row
+         * @throws IndexOutOfBoundsException for a row the section does not hold
+         */
+        public long velas(int row) {
+            return Integer.toUnsignedLong(bytes.getInt(velasAt + Objects.checkIndex(row, length) * 4));
         }
     }
 
@@ -5756,6 +5780,85 @@ public final class Panchanga {
          */
         public double marginMinutes(int row) {
             return bytes.getDouble(marginMinutesAt + Objects.checkIndex(row, length) * 8);
+        }
+    }
+
+    /**
+     * The `velas` section of this blob: a getter per column, reading a row from the blob's bytes.
+     *
+     * The vara vela, kaala vela and kaala ratri, when `sections` asked for `TS_PANCHANGA_VELAS` (#533, crux C2448), in the order they run: the vara vela the daylight's eighth the vara fixes (Sunday the fourth, Monday the seventh, Tuesday the second, Wednesday the fifth, Thursday the eighth, Friday the third, Saturday the sixth), the kaala vela each eighth of the daylight Saturn rules (the Kaal choghadiya), the kaala ratri each eighth of the night Mercury rules (the night's Laabh choghadiya), both twice on a Saturday. A half with no arc has none.
+     */
+    public static final class Velas {
+        private final ByteBuffer bytes;
+        private final int length;
+        private final int velaAt;
+        private final int fromAt;
+        private final int toAt;
+        private final int daytimeAt;
+
+        Velas(BlobReader blob, int id, String name) {
+            BlobReader.Section at = blob.section(id, name);
+            this.bytes = blob.bytes();
+            this.length = at.count();
+            this.velaAt = blob.column(at, 0, 2);
+            this.fromAt = blob.column(at, 1, 8);
+            this.toAt = blob.column(at, 2, 8);
+            this.daytimeAt = blob.column(at, 3, 1);
+        }
+
+        /**
+         * The number of rows every column holds.
+         *
+         * @return the row count
+         */
+        public int length() {
+            return length;
+        }
+
+        /**
+         * Which stretch.
+         *
+         * The id of a {@code Vela}.
+         *
+         * @param row the row, from 0
+         * @return the value in that row
+         * @throws IndexOutOfBoundsException for a row the section does not hold
+         */
+        public int vela(int row) {
+            return Short.toUnsignedInt(bytes.getShort(velaAt + Objects.checkIndex(row, length) * 2));
+        }
+
+        /**
+         * When it begins, as a Julian day (UTC).
+         *
+         * @param row the row, from 0
+         * @return the value in that row
+         * @throws IndexOutOfBoundsException for a row the section does not hold
+         */
+        public double from(int row) {
+            return bytes.getDouble(fromAt + Objects.checkIndex(row, length) * 8);
+        }
+
+        /**
+         * When it ends, as a Julian day (UTC).
+         *
+         * @param row the row, from 0
+         * @return the value in that row
+         * @throws IndexOutOfBoundsException for a row the section does not hold
+         */
+        public double to(int row) {
+            return bytes.getDouble(toAt + Objects.checkIndex(row, length) * 8);
+        }
+
+        /**
+         * 1 when it is an eighth of the daylight, 0 of the night.
+         *
+         * @param row the row, from 0
+         * @return the value in that row
+         * @throws IndexOutOfBoundsException for a row the section does not hold
+         */
+        public int daytime(int row) {
+            return Byte.toUnsignedInt(bytes.get(daytimeAt + Objects.checkIndex(row, length) * 1));
         }
     }
 }

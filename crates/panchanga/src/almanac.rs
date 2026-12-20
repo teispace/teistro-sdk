@@ -187,6 +187,13 @@ pub struct Panchanga {
     /// when empty.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub gowri: Vec<period::GowriPart>,
+    /// The day's vara vela, kaala vela and kaala ratri, in the order they
+    /// run ([`Panchanga::divide_velas`], [`period::velas`], #533, crux
+    /// C2448). **Empty unless asked for** (the façade's
+    /// `AlmanacRequest::with_velas`), and left out of the day's document
+    /// when empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub velas: Vec<period::VelaPart>,
     /// Where Shiva dwells, one span for each tithi the day held, under
     /// `panchanga.shiva_vasa`: **a printed convention** with no text
     /// behind it, which the answer's provenance names
@@ -884,6 +891,55 @@ impl Panchanga {
         let daylight = Interval::new(self.day.sunrise, self.day.sunset)?;
         let night = Interval::new(self.day.sunset, self.day.next_sunrise)?;
         self.gowri = period::gowri(daylight, night, self.day.vara);
+        Ok(())
+    }
+
+    /// Fills [`Panchanga::velas`]: the day's vara vela, kaala vela and
+    /// kaala ratri ([`period::velas`], #533, crux C2448).
+    ///
+    /// ```
+    /// # use teistro_astro::delta_t::DeltaTModel;
+    /// # use teistro_astro::precession::PrecessionModel;
+    /// # use teistro_calendar::solar::drik::DrikSun;
+    /// # use teistro_calendar::{CalendarDate, Gregorian};
+    /// # use teistro_core::catalogue::{Ayanamsha, Calendar};
+    /// # use teistro_core::quantity::{Altitude, JulianDay, Latitude, Longitude, Place};
+    /// # use teistro_core::settings::{DEFAULT_PROFILE, OverridePolicy, Profile, SettingsPatch, Sunrise};
+    /// # use teistro_core::time::UtcOffset;
+    /// # use teistro_panchanga::Almanac;
+    /// # use teistro_port_ephemeris::TestProvider;
+    /// # let kathmandu = Place::new(Latitude::literal(27.7172), Longitude::literal(85.324), Altitude::literal(1400.0));
+    /// # let provider = TestProvider;
+    /// # let resolved = Profile::shipped(DEFAULT_PROFILE)
+    /// #     .ok_or("a shipped profile")?
+    /// #     .resolve(&SettingsPatch::default())
+    /// #     .map_err(|d| format!("{d:?}"))?;
+    /// # let (delta_t, precession) = (DeltaTModel::TableThenModel, PrecessionModel::Vondrak2011);
+    /// # let model = DrikSun::new(&provider, Ayanamsha::Lahiri, Sunrise::CentreNoRefraction.into(), OverridePolicy::PreferNative, delta_t);
+    /// # let clock = UtcOffset::literal(5, 45, 0);
+    /// # let almanac = Almanac::new(&provider, &resolved, &model, &Gregorian, &clock, precession, delta_t);
+    /// # let date = |month, day| CalendarDate::defined(Calendar::Gregorian, 2026, month, day);
+    /// # // Wednesday 25 November 2026.
+    /// # let mut day = almanac.day(&date(11, 25), &kathmandu)?.value;
+    /// use teistro_core::catalogue::{Choghadiya, Vela};
+    ///
+    /// assert!(day.velas.is_empty(), "not asked for");
+    /// day.divide_velas()?;
+    /// // A Wednesday: the vara vela, one kaala vela and one kaala ratri.
+    /// assert_eq!(day.velas.len(), 3);
+    /// // The kaala vela is the daylight's Kaal choghadiya.
+    /// let kaal = day.choghadiya.iter().find(|c| c.is_daytime && c.choghadiya == Choghadiya::Kaal).ok_or("kaal")?;
+    /// assert!(day.velas.iter().any(|v| v.vela == Vela::KaalaVela && v.at == kaal.at));
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// A day whose sunset precedes its sunrise, which a built day never is.
+    pub fn divide_velas(&mut self) -> Result<(), Error> {
+        let daylight = Interval::new(self.day.sunrise, self.day.sunset)?;
+        let night = Interval::new(self.day.sunset, self.day.next_sunrise)?;
+        self.velas = period::velas(daylight, night, self.day.vara);
         Ok(())
     }
 
@@ -4095,6 +4151,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
                 homa_ahuti: Vec::new(),
                 markers: Vec::new(),
                 gowri: Vec::new(),
+                velas: Vec::new(),
                 named_panchaka,
                 clock: Some(self.clock.reading(window.from))
                     .filter(|clock| clock.source != ZoneSource::Manual),

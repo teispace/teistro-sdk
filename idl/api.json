@@ -259,6 +259,13 @@
       "ty": "u32",
       "value": 512,
       "source": "crates/ffi/src/panchanga.rs"
+    },
+    {
+      "name": "TS_PANCHANGA_VELAS",
+      "doc": "`TS_PANCHANGA_VELAS`, the bit a caller sets in a panchanga request's\n`sections` for each day's vara vela, kaala vela and kaala ratri, in\nthe `velas` section (#533, crux C2448). A request that does not set it\npays nothing.",
+      "ty": "u32",
+      "value": 1024,
+      "source": "crates/ffi/src/panchanga.rs"
     }
   ],
   "enums": [
@@ -808,16 +815,10 @@
           "key": "holiday_scope"
         },
         {
-          "name": "PanchangaTerm",
-          "value": 173,
-          "doc": "A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.",
-          "key": "panchanga_term"
-        },
-        {
-          "name": "SaturnSpell",
-          "value": 174,
-          "doc": "A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.",
-          "key": "saturn_spell"
+          "name": "Vela",
+          "value": 175,
+          "doc": "The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.",
+          "key": "vela"
         }
       ],
       "source": "catalogue/catalogue.json"
@@ -7735,121 +7736,28 @@
       "source": "catalogue/catalogue.json"
     },
     {
-      "name": "PanchangaTerm",
-      "doc": "A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts. Members are the catalogue's ids; the full key id is `(TS_KIND_PANCHANGA_TERM << 16) | member`.",
+      "name": "Vela",
+      "doc": "The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun. Members are the catalogue's ids; the full key id is `(TS_KIND_VELA << 16) | member`.",
       "repr": "u16",
-      "kind": "panchanga_term",
+      "kind": "vela",
       "values": [
         {
-          "name": "Tithi",
+          "name": "VaraVela",
           "value": 0,
-          "doc": "Tithi, the limb counting the lunar day; its members are the `tithi` kind",
-          "key": "TITHI"
+          "doc": "Vara vela (barbela): an eighth of the daylight fixed by the vara, the fourth on Sunday, the seventh on Monday, the second on Tuesday, the fifth on Wednesday, the eighth on Thursday, the third on Friday and the sixth on Saturday",
+          "key": "VARA_VELA"
         },
         {
-          "name": "Nakshatra",
+          "name": "KaalaVela",
           "value": 1,
-          "doc": "Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind",
-          "key": "NAKSHATRA"
+          "doc": "Kaala vela (kaalbela): the daylight's eighth ruled by Saturn, the Kaal choghadiya, both of them on a Saturday, whose first and last eighths are Saturn's",
+          "key": "KAALA_VELA"
         },
         {
-          "name": "Yoga",
+          "name": "KaalaRatri",
           "value": 2,
-          "doc": "Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind",
-          "key": "YOGA"
-        },
-        {
-          "name": "Karana",
-          "value": 3,
-          "doc": "Karana, the limb counting the half tithi; its members are the `karana` kind",
-          "key": "KARANA"
-        },
-        {
-          "name": "Vara",
-          "value": 4,
-          "doc": "Vara, the weekday limb; its members are the `vara` kind",
-          "key": "VARA"
-        },
-        {
-          "name": "Paksha",
-          "value": 5,
-          "doc": "Paksha, the lunar fortnight; its members are the `paksha` kind",
-          "key": "PAKSHA"
-        },
-        {
-          "name": "BrahmaMuhurta",
-          "value": 6,
-          "doc": "Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise",
-          "key": "BRAHMA_MUHURTA"
-        },
-        {
-          "name": "AbhijitMuhurta",
-          "value": 7,
-          "doc": "Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays",
-          "key": "ABHIJIT_MUHURTA"
-        },
-        {
-          "name": "Choghadiya",
-          "value": 8,
-          "doc": "Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind",
-          "key": "CHOGHADIYA"
-        },
-        {
-          "name": "PunyaKaala",
-          "value": 9,
-          "doc": "Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit",
-          "key": "PUNYA_KAALA"
-        }
-      ],
-      "source": "catalogue/catalogue.json"
-    },
-    {
-      "name": "SaturnSpell",
-      "doc": "A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T. Members are the catalogue's ids; the full key id is `(TS_KIND_SATURN_SPELL << 16) | member`.",
-      "repr": "u16",
-      "kind": "saturn_spell",
-      "values": [
-        {
-          "name": "SadeSati",
-          "value": 0,
-          "doc": "Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon",
-          "key": "SADE_SATI"
-        },
-        {
-          "name": "SadeSatiRising",
-          "value": 1,
-          "doc": "The rising phase of Sade Sati, Saturn in the 12th from the natal Moon",
-          "key": "SADE_SATI_RISING"
-        },
-        {
-          "name": "SadeSatiPeak",
-          "value": 2,
-          "doc": "The peak phase of Sade Sati, Saturn in the natal Moon's own sign",
-          "key": "SADE_SATI_PEAK"
-        },
-        {
-          "name": "SadeSatiSetting",
-          "value": 3,
-          "doc": "The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon",
-          "key": "SADE_SATI_SETTING"
-        },
-        {
-          "name": "Dhaiya",
-          "value": 4,
-          "doc": "Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon",
-          "key": "DHAIYA"
-        },
-        {
-          "name": "KantakaShani",
-          "value": 5,
-          "doc": "Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon",
-          "key": "KANTAKA_SHANI"
-        },
-        {
-          "name": "AshtamaShani",
-          "value": 6,
-          "doc": "Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon",
-          "key": "ASHTAMA_SHANI"
+          "doc": "Kaala ratri (kaalratri): the night's eighth ruled by Mercury, the Laabh choghadiya of the night, both of them on a Saturday night, whose first and last eighths are Mercury's",
+          "key": "KAALA_RATRI"
         }
       ],
       "source": "catalogue/catalogue.json"
@@ -15941,7 +15849,7 @@
             "kind": "scalar",
             "scalar": "u32"
           },
-          "doc": "What to answer beside the days, as a bit set:\n`TS_PANCHANGA_YEARS` (1) the lunar years the days fall in, in the\n`years` section; `TS_PANCHANGA_ECLIPSES` (2) the eclipses of the\ndays with the place's view of each, in the `eclipses` section;\n`TS_PANCHANGA_NEPAL_SAMBAT` (4) each day's Nepal Sambat date, in\nthe `nepal_sambat` section; `TS_PANCHANGA_WITHOUT_DAYS` (8) no\nday, only what else is asked, festivals alone then founded as\nonly what their rules read; `TS_PANCHANGA_LAGNAS` (16) each day's\nlagna table, in the `lagnas` span section;\n`TS_PANCHANGA_HOMA_AHUTI` (32) each day's homa ahuti, in the\n`homa_ahuti` span section; `TS_PANCHANGA_SKY` (64) each day's sky,\nin the `sky` section, at `sky_step_minutes`;\n`TS_PANCHANGA_MARKERS` (128) each day's ganda mula, gandanta and\nvinchudo, in the `markers` span section; `TS_PANCHANGA_GOWRI` (256)\neach day's Gowri panchangam, in the `gowri` section;\n`TS_PANCHANGA_UNCERTAINTY` (512) each day's times' ± band from\nDelta T, in the `uncertainty` section.\nZero for the days alone, which is what every\ncaller compiled against an earlier header passes, since this was a\nreserved field it wrote zero to.\n\nA bit set here and a named option in every ergonomic layer, as a\nchart request's `sections` is (`03-design/chart-reading.md` §5).",
+          "doc": "What to answer beside the days, as a bit set:\n`TS_PANCHANGA_YEARS` (1) the lunar years the days fall in, in the\n`years` section; `TS_PANCHANGA_ECLIPSES` (2) the eclipses of the\ndays with the place's view of each, in the `eclipses` section;\n`TS_PANCHANGA_NEPAL_SAMBAT` (4) each day's Nepal Sambat date, in\nthe `nepal_sambat` section; `TS_PANCHANGA_WITHOUT_DAYS` (8) no\nday, only what else is asked, festivals alone then founded as\nonly what their rules read; `TS_PANCHANGA_LAGNAS` (16) each day's\nlagna table, in the `lagnas` span section;\n`TS_PANCHANGA_HOMA_AHUTI` (32) each day's homa ahuti, in the\n`homa_ahuti` span section; `TS_PANCHANGA_SKY` (64) each day's sky,\nin the `sky` section, at `sky_step_minutes`;\n`TS_PANCHANGA_MARKERS` (128) each day's ganda mula, gandanta and\nvinchudo, in the `markers` span section; `TS_PANCHANGA_GOWRI` (256)\neach day's Gowri panchangam, in the `gowri` section;\n`TS_PANCHANGA_UNCERTAINTY` (512) each day's times' ± band from\nDelta T, in the `uncertainty` section; `TS_PANCHANGA_VELAS` (1024)\neach day's vara vela, kaala vela and kaala ratri, in the `velas`\nsection.\nZero for the days alone, which is what every\ncaller compiled against an earlier header passes, since this was a\nreserved field it wrote zero to.\n\nA bit set here and a named option in every ergonomic layer, as a\nchart request's `sections` is (`03-design/chart-reading.md` §5).",
           "meta": {
             "example": "0"
           }
@@ -29006,6 +28914,11 @@
               "name": "maha_punya_kala",
               "scalar": "u32",
               "doc": "How many rows of `maha_punya_kala` belong to this day."
+            },
+            {
+              "name": "velas",
+              "scalar": "u32",
+              "doc": "How many rows of `velas` belong to this day."
             }
           ]
         },
@@ -30817,6 +30730,35 @@
               "name": "margin_minutes",
               "scalar": "f64",
               "doc": "How close the member's end came to deciding which day it names: the minutes from the nearer of the day's two sunrises (its own and the next) to `whole_to`, positive when it ends after that sunrise and negative before it (SR-95)."
+            }
+          ]
+        },
+        {
+          "id": 45,
+          "name": "velas",
+          "doc": "The vara vela, kaala vela and kaala ratri, when `sections` asked for `TS_PANCHANGA_VELAS` (#533, crux C2448), in the order they run: the vara vela the daylight's eighth the vara fixes (Sunday the fourth, Monday the seventh, Tuesday the second, Wednesday the fifth, Thursday the eighth, Friday the third, Saturday the sixth), the kaala vela each eighth of the daylight Saturn rules (the Kaal choghadiya), the kaala ratri each eighth of the night Mercury rules (the night's Laabh choghadiya), both twice on a Saturday. A half with no arc has none.",
+          "kind": "columns",
+          "fields": [
+            {
+              "name": "vela",
+              "scalar": "u16",
+              "doc": "Which stretch.",
+              "enum": "Vela"
+            },
+            {
+              "name": "from",
+              "scalar": "f64",
+              "doc": "When it begins, as a Julian day (UTC)."
+            },
+            {
+              "name": "to",
+              "scalar": "f64",
+              "doc": "When it ends, as a Julian day (UTC)."
+            },
+            {
+              "name": "daytime",
+              "scalar": "u8",
+              "doc": "1 when it is an eighth of the daylight, 0 of the night."
             }
           ]
         }

@@ -49,6 +49,7 @@ import {
   PANCHANGA_NEPAL_SAMBAT,
   PANCHANGA_SKY,
   PANCHANGA_UNCERTAINTY,
+  PANCHANGA_VELAS,
   PANCHANGA_WITHOUT_DAYS,
   PANCHANGA_YEARS,
   CalendarById,
@@ -66,6 +67,7 @@ import {
   ChartKindById,
   ChoghadiyaById,
   GowriById,
+  VelaById,
   DirectionById,
   AgniVasaById,
   AshubhaYogaById,
@@ -2437,6 +2439,22 @@ export class AlmanacDay {
     const c = this.#batch.decoded.gowri;
     return this.#rows('gowri', (i) => ({
       gowri: GowriById.get(c.gowri[i]) ?? 'unknown',
+      from: c.from[i],
+      to: c.to[i],
+      daytime: c.daytime[i] === 1,
+    }));
+  }
+
+  /**
+   * The vara vela, kaala vela and kaala ratri, when the request asked with
+   * `velas: true` (#533, crux C2448), in the order they run: each an eighth
+   * of the daylight or of the night, in which nothing auspicious is begun.
+   * Empty when not asked for.
+   */
+  get velas() {
+    const c = this.#batch.decoded.velas;
+    return this.#rows('velas', (i) => ({
+      vela: VelaById.get(c.vela[i]) ?? 'unknown',
       from: c.from[i],
       to: c.to[i],
       daytime: c.daytime[i] === 1,
@@ -8335,6 +8353,8 @@ export class AlmanacArea extends Area {
    *   times' ± band from Delta T, as `AlmanacDay.uncertainty`
    * @param {boolean} [request.gowri] whether to give each day its Gowri
    *   panchangam, as `AlmanacDay.gowri`
+   * @param {boolean} [request.velas] whether to give each day its vara
+   *   vela, kaala vela and kaala ratri, as `AlmanacDay.velas`
    * @param {boolean} [request.days] `false` to leave the days out and
    *   answer only what is asked beside them; festivals alone are then
    *   founded as only what their rules read, which is what `festivals`
@@ -8391,6 +8411,7 @@ export class AlmanacArea extends Area {
           (request.sky === true ? PANCHANGA_SKY : 0) |
           (request.markers === true ? PANCHANGA_MARKERS : 0) |
           (request.gowri === true ? PANCHANGA_GOWRI : 0) |
+          (request.velas === true ? PANCHANGA_VELAS : 0) |
           (request.uncertainty === true ? PANCHANGA_UNCERTAINTY : 0) |
           (request.days === false ? PANCHANGA_WITHOUT_DAYS : 0),
       }),
@@ -8414,7 +8435,7 @@ export class AlmanacArea extends Area {
     if (request?.festivals == null) {
       throw new TypeError("festivals: expected a festivals request record, e.g. { rules: 'NEPAL' }");
     }
-    return this.of({ ...request, muhurta: undefined, nepalSambat: false, lagnas: false, homaAhuti: false, markers: false, gowri: false, uncertainty: false, sky: false, skyStepMinutes: undefined, days: false }).festivals;
+    return this.of({ ...request, muhurta: undefined, nepalSambat: false, lagnas: false, homaAhuti: false, markers: false, gowri: false, velas: false, uncertainty: false, sky: false, skyStepMinutes: undefined, days: false }).festivals;
   }
 
   /**

@@ -4219,6 +4219,7 @@ void main() {
         utcOffsetSeconds: 20700,
         markers: true,
         gowri: true,
+        velas: true,
         uncertainty: true,
       )
       .at(0);
@@ -4227,6 +4228,7 @@ void main() {
     [for (final s in markedDay.markers) s.member.fullKey].join(' '),
   );
   put('gowri', [for (final p in markedDay.gowri) p.gowri.fullKey].join(' '));
+  put('velas', [for (final p in markedDay.velas) p.vela.fullKey].join(' '));
   final band = markedDay.uncertainty!;
   put('uncertainty.band', band.band.key);
   // Each number its own line, so it is compared as a number.

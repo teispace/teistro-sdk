@@ -269,6 +269,10 @@ export interface AlmanacDaysRequest {
    */
   readonly uncertainty?: boolean;
   readonly utcOffsetSeconds?: number | null;
+  /**
+   * Each day's vara vela, kaala vela and kaala ratri (#533).
+   */
+  readonly velas?: boolean;
   readonly years?: boolean;
   /**
    * The zone, in place of `utcOffsetSeconds`.

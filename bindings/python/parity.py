@@ -3521,10 +3521,12 @@ def main() -> None:
             utc_offset_seconds=20700,
             markers=True,
             gowri=True,
+            velas=True,
             uncertainty=True,
         ).at(0)
         put("markers", " ".join(s.member.full_key for s in marked_day.markers))
         put("gowri", " ".join(p.gowri.full_key for p in marked_day.gowri))
+        put("velas", " ".join(p.vela.full_key for p in marked_day.velas))
         band = marked_day.uncertainty
         assert band is not None
         put(

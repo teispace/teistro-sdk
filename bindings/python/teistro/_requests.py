@@ -1042,6 +1042,9 @@ class AlmanacDaysRequest(TypedDict, total=False):
 
     utcOffsetSeconds: Optional[int]
 
+    velas: bool
+    """Each day's vara vela, kaala vela and kaala ratri (#533)."""
+
     years: bool
 
     zone: Optional[ZoneSpec]

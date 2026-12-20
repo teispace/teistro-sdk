@@ -572,6 +572,7 @@ fn panchanga_counts_section(id: u32) -> SectionSchema {
             count("gowri", "gowri"),
             count("uncertainty", "uncertainty"),
             count("maha_punya_kala", "maha_punya_kala"),
+            count("velas", "velas"),
         ],
     )
 }
@@ -674,6 +675,28 @@ fn panchanga_choghadiya_section(id: u32) -> SectionSchema {
                 "daytime",
                 Scalar::U8,
                 "1 when it is one of the eight of the daylight, 0 for one of the night.",
+            ));
+            fields
+        },
+    )
+}
+
+/// The `velas` section: the vara vela, kaala vela and kaala ratri, when
+/// asked.
+#[must_use]
+fn panchanga_velas_section(id: u32) -> SectionSchema {
+    SectionSchema::columns(
+        id,
+        "velas",
+        "The vara vela, kaala vela and kaala ratri, when `sections` asked for `TS_PANCHANGA_VELAS` (#533, crux C2448), in the order they run: the vara vela the daylight's eighth the vara fixes (Sunday the fourth, Monday the seventh, Tuesday the second, Wednesday the fifth, Thursday the eighth, Friday the third, Saturday the sixth), the kaala vela each eighth of the daylight Saturn rules (the Kaal choghadiya), the kaala ratri each eighth of the night Mercury rules (the night's Laabh choghadiya), both twice on a Saturday. A half with no arc has none.",
+        {
+            let mut fields =
+                vec![ColumnDef::new("vela", Scalar::U16, "Which stretch.").of_enum("Vela")];
+            fields.extend(interval_columns("from", "to", "it"));
+            fields.push(ColumnDef::new(
+                "daytime",
+                Scalar::U8,
+                "1 when it is an eighth of the daylight, 0 of the night.",
             ));
             fields
         },
@@ -954,6 +977,7 @@ pub fn panchanga() -> BlobSchema {
             panchanga_gowri_section(42),
             panchanga_uncertainty_section(43),
             span_section(44, "maha_punya_kala", "The maha punya kala inside `punya_kala`, on the same day (Dharmasindhu, the Pausha chapter, crux C2421): the five ghatis of the window nearest the sankranti, after it for a window that follows the entry, before it for one that precedes it, around it at the equinoxes, the morning's first five or the afternoon's last for an entry at night; the whole window when it is shorter. `whole` and `inside` are both the five ghatis. Empty when `punya_kala` is.", "The sign the Sun entered.", "Rashi"),
+            panchanga_velas_section(45),
         ],
     }
 }

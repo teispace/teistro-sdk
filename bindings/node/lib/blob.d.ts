@@ -6337,6 +6337,10 @@ export interface PanchangaCounts {
    * How many rows of `maha_punya_kala` belong to this day.
    */
   readonly mahaPunyaKala: Uint32Array;
+  /**
+   * How many rows of `velas` belong to this day.
+   */
+  readonly velas: Uint32Array;
   /** The number of rows every column holds. */
   readonly length: number;
 }
@@ -7801,6 +7805,34 @@ export interface PanchangaMahaPunyaKala {
 }
 
 /**
+ * The `velas` section of a Panchanga blob: one typed array per column, each a
+ * view over the blob's bytes rather than a copy.
+ *
+ * The vara vela, kaala vela and kaala ratri, when `sections` asked for `TS_PANCHANGA_VELAS` (#533, crux C2448), in the order they run: the vara vela the daylight's eighth the vara fixes (Sunday the fourth, Monday the seventh, Tuesday the second, Wednesday the fifth, Thursday the eighth, Friday the third, Saturday the sixth), the kaala vela each eighth of the daylight Saturn rules (the Kaal choghadiya), the kaala ratri each eighth of the night Mercury rules (the night's Laabh choghadiya), both twice on a Saturday. A half with no arc has none.
+ */
+export interface PanchangaVelas {
+  /**
+   * Which stretch.
+   * The values are `Vela` ids.
+   */
+  readonly vela: Uint16Array;
+  /**
+   * When it begins, as a Julian day (UTC).
+   */
+  readonly from: Float64Array;
+  /**
+   * When it ends, as a Julian day (UTC).
+   */
+  readonly to: Float64Array;
+  /**
+   * 1 when it is an eighth of the daylight, 0 of the night.
+   */
+  readonly daytime: Uint8Array;
+  /** The number of rows every column holds. */
+  readonly length: number;
+}
+
+/**
  * A decoded Panchanga blob.
  *
  * A batch of daily panchangas at one place: the day, the four moving limbs, the periods, the lunar month, what the Moon and the Sun did, and what the day is said to be. Every per-day list is concatenated across the batch, with `counts` saying how many rows are each day's.
@@ -8004,6 +8036,10 @@ export interface Panchanga {
    * The maha punya kala inside `punya_kala`, on the same day (Dharmasindhu, the Pausha chapter, crux C2421): the five ghatis of the window nearest the sankranti, after it for a window that follows the entry, before it for one that precedes it, around it at the equinoxes, the morning's first five or the afternoon's last for an entry at night; the whole window when it is shorter. `whole` and `inside` are both the five ghatis. Empty when `punya_kala` is.
    */
   readonly mahaPunyaKala: PanchangaMahaPunyaKala;
+  /**
+   * The vara vela, kaala vela and kaala ratri, when `sections` asked for `TS_PANCHANGA_VELAS` (#533, crux C2448), in the order they run: the vara vela the daylight's eighth the vara fixes (Sunday the fourth, Monday the seventh, Tuesday the second, Wednesday the fifth, Thursday the eighth, Friday the third, Saturday the sixth), the kaala vela each eighth of the daylight Saturn rules (the Kaal choghadiya), the kaala ratri each eighth of the night Mercury rules (the night's Laabh choghadiya), both twice on a Saturday. A half with no arc has none.
+   */
+  readonly velas: PanchangaVelas;
 }
 
 /**

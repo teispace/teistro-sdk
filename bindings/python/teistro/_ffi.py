@@ -202,6 +202,7 @@ from .catalogue import (
     VarsheshaChosen,
     VashyaRelation,
     VastuYoni,
+    Vela,
     VimshopakaScoring,
     VyayaKind,
     Way,
@@ -365,6 +366,12 @@ PANCHANGA_GOWRI: Final = 256
 # moonrise (SR-104, `03-design/time-and-timezone.md` §3.5). A request
 # that does not set it pays nothing.
 PANCHANGA_UNCERTAINTY: Final = 512
+
+# `TS_PANCHANGA_VELAS`, the bit a caller sets in a panchanga request's
+# `sections` for each day's vara vela, kaala vela and kaala ratri, in
+# the `velas` section (#533, crux C2448). A request that does not set it
+# pays nothing.
+PANCHANGA_VELAS: Final = 1024
 
 # The ABI and the SDK version these declarations were generated from. A
 # library that answers otherwise is refused when it is opened.
@@ -4171,7 +4178,9 @@ class PanchangaRequest:
     vinchudo, in the `markers` span section; `TS_PANCHANGA_GOWRI` (256)
     each day's Gowri panchangam, in the `gowri` section;
     `TS_PANCHANGA_UNCERTAINTY` (512) each day's times' ± band from
-    Delta T, in the `uncertainty` section.
+    Delta T, in the `uncertainty` section; `TS_PANCHANGA_VELAS` (1024)
+    each day's vara vela, kaala vela and kaala ratri, in the `velas`
+    section.
     Zero for the days alone, which is what every
     caller compiled against an earlier header passes, since this was a
     reserved field it wrote zero to.

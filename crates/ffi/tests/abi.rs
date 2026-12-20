@@ -47,7 +47,8 @@ use teistro_ffi::key::{ts_key_name, ts_key_parse};
 use teistro_ffi::panchanga::{
     TS_PANCHANGA_ECLIPSES, TS_PANCHANGA_GOWRI, TS_PANCHANGA_HOMA_AHUTI, TS_PANCHANGA_LAGNAS,
     TS_PANCHANGA_MARKERS, TS_PANCHANGA_NEPAL_SAMBAT, TS_PANCHANGA_SKY, TS_PANCHANGA_UNCERTAINTY,
-    TS_PANCHANGA_WITHOUT_DAYS, TS_PANCHANGA_YEARS, TsPanchangaRequest, ts_panchanga_days,
+    TS_PANCHANGA_VELAS, TS_PANCHANGA_WITHOUT_DAYS, TS_PANCHANGA_YEARS, TsPanchangaRequest,
+    ts_panchanga_days,
 };
 use teistro_ffi::positions::ts_positions;
 use teistro_ffi::provider::{
@@ -6450,6 +6451,11 @@ fn a_panchanga_request_carries_lagnas_and_leaves_out_days_by_their_bits() {
         Some(16),
         "eight by day and eight by night"
     );
+    // #533: a Monday's vara vela, kaala vela and kaala ratri, only on asking.
+    assert_eq!(plain.count("velas"), Some(0));
+    let velas = asked(TS_PANCHANGA_VELAS);
+    let velas = Reader::parse(&velas, &schema).unwrap();
+    assert_eq!(velas.count("velas"), Some(3), "one of each on a Monday");
     // SR-104: one band a day, Delta T measured in 2025, so a limb's band
     // is milliseconds and a sunrise's a 365th of it.
     assert_eq!(plain.count("uncertainty"), Some(0));

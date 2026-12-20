@@ -8222,6 +8222,9 @@ class PanchangaCounts:
     maha_punya_kala: memoryview[int]
     """How many rows of `maha_punya_kala` belong to this day."""
 
+    velas: memoryview[int]
+    """How many rows of `velas` belong to this day."""
+
     length: int
     """The number of rows every column holds."""
 
@@ -9394,6 +9397,30 @@ class PanchangaMahaPunyaKala:
 
 
 @dataclass(frozen=True)
+class PanchangaVelas:
+    """The `velas` section of a Panchanga blob: one column per field, each a view
+    over the blob's bytes rather than a copy.
+
+    The vara vela, kaala vela and kaala ratri, when `sections` asked for `TS_PANCHANGA_VELAS` (#533, crux C2448), in the order they run: the vara vela the daylight's eighth the vara fixes (Sunday the fourth, Monday the seventh, Tuesday the second, Wednesday the fifth, Thursday the eighth, Friday the third, Saturday the sixth), the kaala vela each eighth of the daylight Saturn rules (the Kaal choghadiya), the kaala ratri each eighth of the night Mercury rules (the night's Laabh choghadiya), both twice on a Saturday. A half with no arc has none.
+    """
+
+    vela: memoryview[int]
+    """Which stretch."""
+
+    from_: memoryview[float]
+    """When it begins, as a Julian day (UTC)."""
+
+    to: memoryview[float]
+    """When it ends, as a Julian day (UTC)."""
+
+    daytime: memoryview[int]
+    """1 when it is an eighth of the daylight, 0 of the night."""
+
+    length: int
+    """The number of rows every column holds."""
+
+
+@dataclass(frozen=True)
 class Panchanga:
     """A decoded Panchanga blob.
 
@@ -9547,6 +9574,9 @@ class Panchanga:
     maha_punya_kala: PanchangaMahaPunyaKala
     """The maha punya kala inside `punya_kala`, on the same day (Dharmasindhu, the Pausha chapter, crux C2421): the five ghatis of the window nearest the sankranti, after it for a window that follows the entry, before it for one that precedes it, around it at the equinoxes, the morning's first five or the afternoon's last for an entry at night; the whole window when it is shorter. `whole` and `inside` are both the five ghatis. Empty when `punya_kala` is."""
 
+    velas: PanchangaVelas
+    """The vara vela, kaala vela and kaala ratri, when `sections` asked for `TS_PANCHANGA_VELAS` (#533, crux C2448), in the order they run: the vara vela the daylight's eighth the vara fixes (Sunday the fourth, Monday the seventh, Tuesday the second, Wednesday the fifth, Thursday the eighth, Friday the third, Saturday the sixth), the kaala vela each eighth of the daylight Saturn rules (the Kaal choghadiya), the kaala ratri each eighth of the night Mercury rules (the night's Laabh choghadiya), both twice on a Saturday. A half with no arc has none."""
+
 
 def decode_panchanga(raw: bytes) -> Panchanga:
     """Decodes a Panchanga blob.
@@ -9600,6 +9630,7 @@ def decode_panchanga(raw: bytes) -> Panchanga:
     at_gowri = blob.section(42, "gowri")
     at_uncertainty = blob.section(43, "uncertainty")
     at_maha_punya_kala = blob.section(44, "maha_punya_kala")
+    at_velas = blob.section(45, "velas")
     return Panchanga(
         day_count=int(blob.fixed(at_summary, 0, "I")),
         latitude_deg=blob.fixed(at_summary, 1, "d"),
@@ -9719,6 +9750,7 @@ def decode_panchanga(raw: bytes) -> Panchanga:
             maha_punya_kala=blob.column(
                 at_counts, 30, 4, at_counts.count
             ).cast("I"),
+            velas=blob.column(at_counts, 31, 4, at_counts.count).cast("I"),
             length=at_counts.count,
         ),
         day=Day(
@@ -10542,6 +10574,13 @@ def decode_panchanga(raw: bytes) -> Panchanga:
                 at_maha_punya_kala, 9, 8, at_maha_punya_kala.count
             ).cast("d"),
             length=at_maha_punya_kala.count,
+        ),
+        velas=PanchangaVelas(
+            vela=blob.column(at_velas, 0, 2, at_velas.count).cast("H"),
+            from_=blob.column(at_velas, 1, 8, at_velas.count).cast("d"),
+            to=blob.column(at_velas, 2, 8, at_velas.count).cast("d"),
+            daytime=blob.column(at_velas, 3, 1, at_velas.count).cast("B"),
+            length=at_velas.count,
         ),
     )
 

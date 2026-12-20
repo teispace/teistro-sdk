@@ -10129,5 +10129,22 @@
       "prose": "Agnikārya",
       "iast": "Agnikārya"
     }
+  },
+  "vela": {
+    "VARA_VELA": {
+      "name": "Vāravelā",
+      "prose": "Vāravelā",
+      "iast": "Vāra-velā"
+    },
+    "KAALA_VELA": {
+      "name": "Kālavelā",
+      "prose": "Kālavelā",
+      "iast": "Kāla-velā"
+    },
+    "KAALA_RATRI": {
+      "name": "Kālarātriḥ",
+      "prose": "Kālarātriḥ",
+      "iast": "Kāla-rātri"
+    }
   }
 }

@@ -10346,5 +10346,22 @@
       "prose": "अग्निकार्य",
       "iast": "Agnikārya"
     }
+  },
+  "vela": {
+    "VARA_VELA": {
+      "name": "बारबेला",
+      "prose": "बारबेला",
+      "iast": "Vāra-velā"
+    },
+    "KAALA_VELA": {
+      "name": "कालबेला",
+      "prose": "कालबेला",
+      "iast": "Kāla-velā"
+    },
+    "KAALA_RATRI": {
+      "name": "कालरात्रि",
+      "prose": "कालरात्रि",
+      "iast": "Kāla-rātri"
+    }
   }
 }

@@ -2071,6 +2071,7 @@ export function decodePanchanga(bytes) {
       gowri: column(blob, at, 28, 'u32', at.count),
       uncertainty: column(blob, at, 29, 'u32', at.count),
       mahaPunyaKala: column(blob, at, 30, 'u32', at.count),
+      velas: column(blob, at, 31, 'u32', at.count),
       length: at.count,
     };
   }
@@ -2584,6 +2585,16 @@ export function decodePanchanga(bytes) {
       endsPala: column(blob, at, 7, 'u8', at.count),
       endsVipala: column(blob, at, 8, 'u8', at.count),
       marginMinutes: column(blob, at, 9, 'f64', at.count),
+      length: at.count,
+    };
+  }
+  {
+    const at = section(blob, 45, 'velas');
+    out.velas = {
+      vela: column(blob, at, 0, 'u16', at.count),
+      from: column(blob, at, 1, 'f64', at.count),
+      to: column(blob, at, 2, 'f64', at.count),
+      daytime: column(blob, at, 3, 'u8', at.count),
       length: at.count,
     };
   }

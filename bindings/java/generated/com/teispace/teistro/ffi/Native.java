@@ -267,6 +267,14 @@ public final class Native {
      */
     public static final int TS_PANCHANGA_UNCERTAINTY = 512;
 
+    /**
+     * `TS_PANCHANGA_VELAS`, the bit a caller sets in a panchanga request's
+     * `sections` for each day's vara vela, kaala vela and kaala ratri, in
+     * the `velas` section (#533, crux C2448). A request that does not set it
+     * pays nothing.
+     */
+    public static final int TS_PANCHANGA_VELAS = 1024;
+
     /** The ABI these declarations were generated from; a library that answers otherwise is refused. */
     public static final int GENERATED_ABI_VERSION = 5;
 
@@ -4159,7 +4167,9 @@ public final class Native {
          * vinchudo, in the `markers` span section; `TS_PANCHANGA_GOWRI` (256)
          * each day's Gowri panchangam, in the `gowri` section;
          * `TS_PANCHANGA_UNCERTAINTY` (512) each day's times' ± band from
-         * Delta T, in the `uncertainty` section.
+         * Delta T, in the `uncertainty` section; `TS_PANCHANGA_VELAS` (1024)
+         * each day's vara vela, kaala vela and kaala ratri, in the `velas`
+         * section.
          * Zero for the days alone, which is what every
          * caller compiled against an earlier header passes, since this was a
          * reserved field it wrote zero to.

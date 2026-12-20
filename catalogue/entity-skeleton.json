@@ -1265,27 +1265,9 @@
     "OFFICES_OPEN": {},
     "OFFICES_AND_SCHOOLS": {}
   },
-  "rite": {
-    "VIVAHA": {},
-    "UPANAYANA": {},
-    "ANNAPRASHANA": {},
-    "NAMAKARANA": {},
-    "KARNAVEDHA": {},
-    "CHUDAKARANA": {},
-    "VIDYARAMBHA": {},
-    "GRIHA_PRAVESHA": {},
-    "GRIHARAMBHA": {},
-    "BHUMI_PUJA": {},
-    "VASTU_SHANTI": {},
-    "VIPANI": {},
-    "YATRA": {},
-    "KRAYA": {},
-    "VIKRAYA": {},
-    "NAVA_VASTRA": {},
-    "VAHANA": {},
-    "NAVANNA": {},
-    "DHANYA_CHHEDANA": {},
-    "RUDRI": {},
-    "AGNI_KARYA": {}
+  "vela": {
+    "VARA_VELA": {},
+    "KAALA_VELA": {},
+    "KAALA_RATRI": {}
   }
 }

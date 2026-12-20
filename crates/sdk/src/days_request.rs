@@ -81,7 +81,7 @@ impl DaysRequest {
         }
         let asked: Asked = strict::read_value(&Value::Object(fields), "")?;
         let calendar = asked.calendar.unwrap_or(Calendar::Gregorian);
-        let flags: [(bool, Asking); 8] = [
+        let flags: [(bool, Asking); 9] = [
             (asked.years, AlmanacRequest::with_years),
             (asked.eclipses, AlmanacRequest::with_eclipses),
             (asked.nepal_sambat, AlmanacRequest::with_nepal_sambat),
@@ -89,6 +89,7 @@ impl DaysRequest {
             (asked.homa_ahuti, AlmanacRequest::with_homa_ahuti),
             (asked.markers, AlmanacRequest::with_markers),
             (asked.gowri, AlmanacRequest::with_gowri),
+            (asked.velas, AlmanacRequest::with_velas),
             (asked.uncertainty, AlmanacRequest::with_uncertainty),
         ];
         for (asked, add) in flags {
@@ -232,6 +233,9 @@ pub(crate) struct Asked {
     markers: bool,
     #[serde(default)]
     gowri: bool,
+    /// Each day's vara vela, kaala vela and kaala ratri (#533).
+    #[serde(default)]
+    velas: bool,
     /// Each day's times' ± band from Delta T (SR-104).
     #[serde(default)]
     uncertainty: bool,
