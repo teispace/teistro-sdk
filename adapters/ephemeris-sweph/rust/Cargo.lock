@@ -474,31 +474,18 @@ dependencies = [
  "teistro-idl",
  "teistro-interpret",
  "teistro-intl",
- "teistro-kp",
- "teistro-lalkitab",
  "teistro-matching",
- "teistro-muhurta",
- "teistro-numerology",
- "teistro-pakshi",
  "teistro-panchanga",
  "teistro-points",
  "teistro-port-ephemeris",
  "teistro-port-geo",
- "teistro-prashna",
- "teistro-rashifal",
- "teistro-rectification",
- "teistro-remedies",
- "teistro-render-svg",
- "teistro-research",
  "teistro-rules",
  "teistro-serial",
  "teistro-siddhanta",
  "teistro-state",
  "teistro-strength",
- "teistro-tajika",
  "teistro-time",
  "teistro-vargas",
- "teistro-western",
 ]
 
 [[package]]
@@ -638,7 +625,6 @@ dependencies = [
  "teistro-gochar",
  "teistro-houses",
  "teistro-intl",
- "teistro-rashifal",
  "teistro-rules",
  "teistro-state",
  "teistro-strength",
@@ -662,64 +648,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "teistro-kp"
-version = "1.0.0-rc.15"
-dependencies = [
- "serde",
- "teistro-aspect",
- "teistro-core",
- "teistro-dasha",
-]
-
-[[package]]
-name = "teistro-lalkitab"
-version = "1.0.0-rc.15"
-dependencies = [
- "serde",
- "teistro-core",
-]
-
-[[package]]
 name = "teistro-matching"
 version = "1.0.0-rc.15"
 dependencies = [
  "serde",
  "teistro-core",
  "teistro-intl",
-]
-
-[[package]]
-name = "teistro-muhurta"
-version = "1.0.0-rc.15"
-dependencies = [
- "serde",
- "serde_json",
- "teistro-astro",
- "teistro-calendar",
- "teistro-chart",
- "teistro-core",
- "teistro-intl",
- "teistro-matching",
- "teistro-panchanga",
- "teistro-port-ephemeris",
- "teistro-time",
-]
-
-[[package]]
-name = "teistro-numerology"
-version = "1.0.0-rc.15"
-dependencies = [
- "serde",
- "teistro-calendar",
- "teistro-core",
-]
-
-[[package]]
-name = "teistro-pakshi"
-version = "1.0.0-rc.15"
-dependencies = [
- "serde",
- "teistro-core",
 ]
 
 [[package]]
@@ -769,64 +703,6 @@ name = "teistro-port-timezone"
 version = "1.0.0-rc.15"
 dependencies = [
  "serde",
- "teistro-core",
-]
-
-[[package]]
-name = "teistro-prashna"
-version = "1.0.0-rc.15"
-dependencies = [
- "serde",
- "teistro-aspect",
- "teistro-core",
- "teistro-tajika",
-]
-
-[[package]]
-name = "teistro-rashifal"
-version = "1.0.0-rc.15"
-dependencies = [
- "serde",
- "teistro-core",
- "teistro-gochar",
-]
-
-[[package]]
-name = "teistro-rectification"
-version = "1.0.0-rc.15"
-dependencies = [
- "serde",
- "teistro-aspect",
- "teistro-core",
- "teistro-dasha",
- "teistro-points",
- "teistro-vargas",
-]
-
-[[package]]
-name = "teistro-remedies"
-version = "1.0.0-rc.15"
-dependencies = [
- "serde",
- "teistro-core",
-]
-
-[[package]]
-name = "teistro-render-svg"
-version = "1.0.0-rc.15"
-dependencies = [
- "serde",
- "serde_json",
- "teistro-core",
- "teistro-geometry",
-]
-
-[[package]]
-name = "teistro-research"
-version = "1.0.0-rc.15"
-dependencies = [
- "serde",
- "serde_json",
  "teistro-core",
 ]
 
@@ -897,18 +773,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "teistro-tajika"
-version = "1.0.0-rc.15"
-dependencies = [
- "serde",
- "teistro-astro",
- "teistro-core",
- "teistro-dasha",
- "teistro-port-ephemeris",
- "teistro-vargas",
-]
-
-[[package]]
 name = "teistro-time"
 version = "1.0.0-rc.15"
 dependencies = [
@@ -932,17 +796,6 @@ dependencies = [
  "teistro-chart",
  "teistro-core",
  "teistro-port-ephemeris",
-]
-
-[[package]]
-name = "teistro-western"
-version = "1.0.0-rc.15"
-dependencies = [
- "serde",
- "teistro-aspect",
- "teistro-astro",
- "teistro-core",
- "teistro-gochar",
 ]
 
 [[package]]

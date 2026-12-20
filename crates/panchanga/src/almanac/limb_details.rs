@@ -64,6 +64,7 @@ pub struct LimbDetailDay {
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
+#[cfg_attr(feature = "schema", schemars(rename = "{T}Detail"))]
 pub struct LimbDetail<T> {
     /// The member.
     pub member: T,
@@ -87,7 +88,7 @@ pub struct LimbDetail<T> {
     /// running (vriddhi), `NEITHER` none (kshaya).
     pub sunrises: Sunrises,
     /// A nakshatra's four padas, in order; empty for the other limbs.
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub padas: Vec<PadaDetail>,
 }
 

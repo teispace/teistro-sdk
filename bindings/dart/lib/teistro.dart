@@ -1199,11 +1199,12 @@ GeoSource _geoSource(Map<String, Object?> json) => GeoSource(
   version: json['version']! as String,
   dataVersion: json['dataVersion']! as String,
   tzdb: json['tzdb'] as String?,
-  // Left out where the data asks no credit.
-  attributions: [
-    for (final text in json['attributions'] as List<Object?>? ?? const [])
-      text! as String,
-  ],
+  // Left out where the data asks no credit, and kept out: an empty list
+  // written back would be a field the SDK never wrote.
+  attributions: switch (json['attributions']) {
+    final List<Object?> texts => [for (final text in texts) text! as String],
+    _ => null,
+  },
 );
 
 /// `ts_geo_resolve`'s answer, read into the generated records a chart
