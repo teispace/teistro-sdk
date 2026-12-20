@@ -12,6 +12,15 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **A low-end Android phone has a gate of its own (#541).**
+  `cargo xtask app-speed-device` reads an Android device's cores from
+  `/proc/cpuinfo` and stamps its record `low-end` when every core is a
+  Cortex-A53, A55 or A35, `emulator` when the kernel says it is one, and
+  `phone` otherwise. A low-end record is gated at twice its budgets
+  times 8, the upper end of the consumer's 5-to-8 estimate, and
+  `app-speed-measured.md` prints the ratio it measured against the
+  desktop record. How to take it: `05-testing/low-end-android.md`.
+  **Numbers:** none until a phone is recorded.
 - **A range's spans by kind, in one call (#555).** `almanac.rangeSpans`
   (`ts_almanac_range_spans`, `sdk.almanac().range_spans`) answers, over
   up to 366 dates, the spans of each kind asked as `{kind, member, from,
