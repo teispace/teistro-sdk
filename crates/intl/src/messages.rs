@@ -5524,6 +5524,10 @@ pub mod sdk {
         pub mod paya {
         }
 
+        /// The `period_nature` group.
+        pub mod period_nature {
+        }
+
         /// The `point` group.
         pub mod point {
         }

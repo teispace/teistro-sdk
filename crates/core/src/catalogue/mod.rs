@@ -486,6 +486,32 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_choghadiya_and_a_kaala_read_three_natures() {
+        // C2447 (#534): Char and Gulika are printed neutral, not good or bad.
+        let good = [Choghadiya::Amrit, Choghadiya::Shubha, Choghadiya::Laabh];
+        let bad = [Choghadiya::Udveg, Choghadiya::Kaal, Choghadiya::Rog];
+        for (members, nature) in [
+            (&good[..], PeriodNature::Good),
+            (&bad[..], PeriodNature::Bad),
+        ] {
+            for member in members {
+                assert_eq!(member.attributes().nature, nature, "{member:?}");
+            }
+        }
+        assert_eq!(Choghadiya::Char.attributes().nature, PeriodNature::Neutral);
+        assert!(
+            Choghadiya::Char.attributes().auspicious,
+            "kept for compatibility"
+        );
+        assert_eq!(
+            Kaala::GulikaKaala.attributes().nature,
+            PeriodNature::Neutral
+        );
+        assert_eq!(Kaala::RahuKaala.attributes().nature, PeriodNature::Bad);
+        assert_eq!(Kaala::Yamaghanda.attributes().nature, PeriodNature::Bad);
+    }
+
+    #[test]
     fn every_kind_has_dense_ids_and_unique_keys() {
         fn check<T: Catalogued>() {
             for (index, member) in T::all().iter().enumerate() {

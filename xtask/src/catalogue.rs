@@ -609,11 +609,9 @@ impl Catalogue {
         s.push_str(&kind_example(&all, &self.open, "is_open"));
         s.push_str("    #[must_use]\n    pub const fn is_open(self) -> bool {\n        self.count() == 0\n    }\n\n    /// The kind with a number.\n");
         s.push_str(&kind_example(&all, &self.open, "from_number"));
-        s.push_str("    #[must_use]\n    pub const fn from_number(number: u8) -> Option<Kind> {\n        match number {\n");
-        for (name, number, _, _) in &all {
-            let _ = writeln!(s, "            {number} => Some(Kind::{}),", pascal(name));
-        }
-        s.push_str("            _ => None,\n        }\n    }\n\n    /// The kind with a name.\n");
+        // A walk over `ALL` rather than a match arm per kind: one body
+        // whatever the number of kinds, so a new kind never lengthens it.
+        s.push_str("    #[must_use]\n    pub const fn from_number(number: u8) -> Option<Kind> {\n        let mut rest: &[Kind] = &Kind::ALL;\n        while let [kind, tail @ ..] = rest {\n            if kind.number() == number {\n                return Some(*kind);\n            }\n            rest = tail;\n        }\n        None\n    }\n\n    /// The kind with a name.\n");
         s.push_str(&kind_example(&all, &self.open, "from_name"));
         s.push_str("    #[must_use]\n    pub fn from_name(name: &str) -> Option<Kind> {\n        crate::catalogue::lookup(&BY_NAME, name)\n    }\n}\n\nimpl core::fmt::Display for Kind {\n    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {\n        f.write_str(self.name())\n    }\n}\n");
         s.push_str("\nimpl serde::Serialize for Kind {\n    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {\n        serializer.serialize_str(self.name())\n    }\n}\n\nimpl<'de> serde::Deserialize<'de> for Kind {\n    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {\n        let name = <std::borrow::Cow<'_, str>>::deserialize(deserializer)?;\n        Kind::from_name(&name).ok_or_else(|| serde::de::Error::custom(crate::catalogue::UnknownKey::kind_name(&name)))\n    }\n}\n\n/// The kind names the reader above accepts, and no others.\n#[cfg(feature = \"schema\")]\nimpl schemars::JsonSchema for Kind {\n    fn schema_name() -> std::borrow::Cow<'static, str> {\n        std::borrow::Cow::Borrowed(\"Kind\")\n    }\n\n    fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {\n        crate::catalogue::names_schema(\n            \"A catalogue kind, by name.\",\n            Kind::ALL.iter().map(|kind| kind.name()),\n        )\n    }\n}\n");

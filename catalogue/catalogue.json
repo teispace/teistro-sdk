@@ -19672,7 +19672,8 @@
       "types": {},
       "attributes": {
         "lord": "key:graha",
-        "auspicious": "bool"
+        "auspicious": "bool",
+        "nature": "key:period_nature"
       },
       "members": [
         {
@@ -19684,12 +19685,17 @@
           "deprecated": false,
           "attributes": {
             "lord": "SUN",
-            "auspicious": false
+            "auspicious": false,
+            "nature": "BAD"
           },
           "sources": [
             {
               "text": "baseline-engine",
               "ref": "panchanga_day.day_choghadiya, measured over 880 eighths"
+            },
+            {
+              "text": "drikpanchang",
+              "ref": "choghadiya table, the nature (#534)"
             }
           ],
           "mark": "V",
@@ -19704,12 +19710,17 @@
           "deprecated": false,
           "attributes": {
             "lord": "VENUS",
-            "auspicious": true
+            "auspicious": true,
+            "nature": "NEUTRAL"
           },
           "sources": [
             {
               "text": "baseline-engine",
               "ref": "panchanga_day.day_choghadiya, measured over 880 eighths"
+            },
+            {
+              "text": "drikpanchang",
+              "ref": "choghadiya table, the nature (#534)"
             }
           ],
           "mark": "V",
@@ -19724,12 +19735,17 @@
           "deprecated": false,
           "attributes": {
             "lord": "MERCURY",
-            "auspicious": true
+            "auspicious": true,
+            "nature": "GOOD"
           },
           "sources": [
             {
               "text": "baseline-engine",
               "ref": "panchanga_day.day_choghadiya, measured over 880 eighths"
+            },
+            {
+              "text": "drikpanchang",
+              "ref": "choghadiya table, the nature (#534)"
             }
           ],
           "mark": "V",
@@ -19744,12 +19760,17 @@
           "deprecated": false,
           "attributes": {
             "lord": "MOON",
-            "auspicious": true
+            "auspicious": true,
+            "nature": "GOOD"
           },
           "sources": [
             {
               "text": "baseline-engine",
               "ref": "panchanga_day.day_choghadiya, measured over 880 eighths"
+            },
+            {
+              "text": "drikpanchang",
+              "ref": "choghadiya table, the nature (#534)"
             }
           ],
           "mark": "V",
@@ -19764,12 +19785,17 @@
           "deprecated": false,
           "attributes": {
             "lord": "SATURN",
-            "auspicious": false
+            "auspicious": false,
+            "nature": "BAD"
           },
           "sources": [
             {
               "text": "baseline-engine",
               "ref": "panchanga_day.day_choghadiya, measured over 880 eighths"
+            },
+            {
+              "text": "drikpanchang",
+              "ref": "choghadiya table, the nature (#534)"
             }
           ],
           "mark": "V",
@@ -19784,12 +19810,17 @@
           "deprecated": false,
           "attributes": {
             "lord": "JUPITER",
-            "auspicious": true
+            "auspicious": true,
+            "nature": "GOOD"
           },
           "sources": [
             {
               "text": "baseline-engine",
               "ref": "panchanga_day.day_choghadiya, measured over 880 eighths"
+            },
+            {
+              "text": "drikpanchang",
+              "ref": "choghadiya table, the nature (#534)"
             }
           ],
           "mark": "V",
@@ -19804,12 +19835,17 @@
           "deprecated": false,
           "attributes": {
             "lord": "MARS",
-            "auspicious": false
+            "auspicious": false,
+            "nature": "BAD"
           },
           "sources": [
             {
               "text": "baseline-engine",
               "ref": "panchanga_day.day_choghadiya, measured over 880 eighths"
+            },
+            {
+              "text": "drikpanchang",
+              "ref": "choghadiya table, the nature (#534)"
             }
           ],
           "mark": "V",
@@ -19824,7 +19860,8 @@
       "doc": "The three inauspicious eighths of the daylight, each taking a different eighth on each day of the week.",
       "types": {},
       "attributes": {
-        "eighth_by_vara": "array<u8,7>"
+        "eighth_by_vara": "array<u8,7>",
+        "nature": "key:period_nature"
       },
       "members": [
         {
@@ -19843,7 +19880,8 @@
               6,
               4,
               3
-            ]
+            ],
+            "nature": "BAD"
           },
           "sources": [
             {
@@ -19870,7 +19908,8 @@
               1,
               7,
               6
-            ]
+            ],
+            "nature": "BAD"
           },
           "sources": [
             {
@@ -19897,12 +19936,17 @@
               3,
               2,
               1
-            ]
+            ],
+            "nature": "NEUTRAL"
           },
           "sources": [
             {
               "text": "baseline-engine",
               "ref": "panchanga_day.gulika_kaal, measured on all 55 days"
+            },
+            {
+              "text": "verification-cruxes",
+              "ref": "C2447: the nature NEUTRAL, a printed convention; sources split"
             }
           ],
           "mark": "V",
@@ -24349,6 +24393,67 @@
             {
               "text": "The Council of Ministers' decision of Chaitra 22, 2082, published in the Nepal Gazette",
               "ref": "सरकारी कार्यालय र शैक्षिक संस्थामा आइतबार साप्ताहिक बिदा"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "kind": "period_nature",
+      "number": 171,
+      "version": 1,
+      "doc": "The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral.",
+      "types": {},
+      "attributes": {},
+      "members": [
+        {
+          "key": "GOOD",
+          "id": 0,
+          "doc": "Good: a period to begin in",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "drikpanchang",
+              "ref": "choghadiya table: Amrita best, Shubha good, Labha gain"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "NEUTRAL",
+          "id": 1,
+          "doc": "Neutral: neither sought nor avoided, as Char is printed",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "drikpanchang",
+              "ref": "choghadiya table: Chara neutral"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "BAD",
+          "id": 2,
+          "doc": "Bad: a period to avoid beginning in",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "drikpanchang",
+              "ref": "choghadiya table: Udvega bad, Kala loss, Roga evil"
             }
           ],
           "mark": "V",

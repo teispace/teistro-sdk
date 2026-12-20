@@ -1962,6 +1962,14 @@ class PayaKey(enum.StrEnum):
     LOHA = "paya.LOHA"
 
 
+class PeriodNatureKey(enum.StrEnum):
+    """A `period_nature` as a message names it: the full catalogue key."""
+
+    GOOD = "period_nature.GOOD"
+    NEUTRAL = "period_nature.NEUTRAL"
+    BAD = "period_nature.BAD"
+
+
 class PointKey(enum.StrEnum):
     """A `point` as a message names it: the full catalogue key."""
 
@@ -9999,6 +10007,11 @@ class MessagesSdkEntity:
         return MessagesSdkEntityPaya(self._r)
 
     @property
+    def period_nature(self) -> MessagesSdkEntityPeriodNature:
+        """The messages under `period_nature`."""
+        return MessagesSdkEntityPeriodNature(self._r)
+
+    @property
     def point(self) -> MessagesSdkEntityPoint:
         """The messages under `point`."""
         return MessagesSdkEntityPoint(self._r)
@@ -13136,6 +13149,29 @@ class MessagesSdkEntityPoint:
     def yogi(self) -> EntityForms:
         """The forms of `point.YOGI` in the current locale."""
         return self._r.entity("point.YOGI")
+
+
+class MessagesSdkEntityPeriodNature:
+    """The messages under `MessagesSdkEntityPeriodNature`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    @property
+    def bad(self) -> EntityForms:
+        """The forms of `period_nature.BAD` in the current locale."""
+        return self._r.entity("period_nature.BAD")
+
+    @property
+    def good(self) -> EntityForms:
+        """The forms of `period_nature.GOOD` in the current locale."""
+        return self._r.entity("period_nature.GOOD")
+
+    @property
+    def neutral(self) -> EntityForms:
+        """The forms of `period_nature.NEUTRAL` in the current locale."""
+        return self._r.entity("period_nature.NEUTRAL")
 
 
 class MessagesSdkEntityPaya:
