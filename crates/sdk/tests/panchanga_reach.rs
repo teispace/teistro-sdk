@@ -675,3 +675,246 @@ fn the_limbs_explained_are_the_days_own_and_show_a_vriddhi_and_a_kshaya() {
         "{vriddhi} vriddhi, {kshaya} kshaya"
     );
 }
+
+/// A day series' window as a test compares it: kind, member, number,
+/// from and to.
+type Expected = (teistro::WindowKind, Option<String>, Option<u8>, f64, f64);
+
+/// Each span's part inside the day, as a window of `kind`.
+fn spans<T: teistro::catalogue::Catalogued>(
+    kind: teistro::WindowKind,
+    spans: &[teistro::Span<T>],
+) -> Vec<Expected> {
+    spans
+        .iter()
+        .map(|span| {
+            (
+                kind,
+                Some(span.member.full_key()),
+                None,
+                span.inside.from.get(),
+                span.inside.to.get(),
+            )
+        })
+        .collect()
+}
+
+/// The windows a day's series must hold, written out from the day's own
+/// fields, in no order.
+fn expected_windows(day: &Panchanga) -> Vec<Expected> {
+    use teistro::WindowKind;
+    let mut expected: Vec<Expected> = Vec::new();
+    let mut put = |kind, member: Option<String>, number, at: teistro::Interval| {
+        expected.push((kind, member, number, at.from.get(), at.to.get()));
+    };
+    let (mut daylight, mut night) = (0_u8, 0_u8);
+    for part in &day.choghadiya {
+        let number = if part.is_daytime {
+            daylight += 1;
+            daylight
+        } else {
+            night += 1;
+            night
+        };
+        put(
+            WindowKind::Choghadiya,
+            Some(part.choghadiya.full_key().to_owned()),
+            Some(number),
+            part.at,
+        );
+    }
+    for half in [&day.muhurtas.daylight, &day.muhurtas.night] {
+        for (number, at) in (1_u8..).zip(half) {
+            put(WindowKind::Muhurta, None, Some(number), *at);
+        }
+    }
+    for kaala in &day.kaalas {
+        let kind = match kaala.kaala.key() {
+            "RAHU_KAALA" => WindowKind::RahuKaala,
+            "YAMAGHANDA" => WindowKind::Yamaghanda,
+            _ => WindowKind::GulikaKaala,
+        };
+        put(
+            kind,
+            Some(kaala.kaala.full_key().to_owned()),
+            None,
+            kaala.at,
+        );
+    }
+    put(
+        WindowKind::Abhijit,
+        None,
+        None,
+        day.muhurtas.abhijit.unwrap(),
+    );
+    put(
+        WindowKind::BrahmaMuhurta,
+        None,
+        None,
+        day.muhurtas.brahma.unwrap(),
+    );
+    for durmuhurta in &day.durmuhurtas {
+        put(
+            WindowKind::Durmuhurta,
+            None,
+            Some(durmuhurta.number),
+            durmuhurta.at,
+        );
+    }
+    for hora in &day.horas {
+        put(
+            WindowKind::Hora,
+            Some(hora.lord.full_key().to_owned()),
+            Some(hora.number),
+            teistro::Interval::literal(hora.start.get(), hora.end.get()),
+        );
+    }
+    for vela in &day.velas {
+        let kind = match vela.vela.key() {
+            "VARA_VELA" => WindowKind::VaraVela,
+            "KAALA_VELA" => WindowKind::KaalaVela,
+            _ => WindowKind::KaalaRatri,
+        };
+        put(kind, Some(vela.vela.full_key().to_owned()), None, vela.at);
+    }
+    expected.extend(spans(WindowKind::Varjyam, &day.omens.varjyam));
+    expected.extend(spans(WindowKind::AmritKalam, &day.omens.amrit_kalam));
+    expected.extend(spans(WindowKind::AgniVasa, &day.agni_vasa()));
+    expected.extend(spans(WindowKind::ShivaVasa, &day.shiva_vasa));
+    expected.extend(spans(WindowKind::ChandraVasa, &day.chandra_vasa()));
+    expected.extend(spans(WindowKind::RahuVasa, &day.rahu_vasa()));
+    expected.extend(spans(WindowKind::BhadraVasa, &day.bhadra_vasa()));
+
+    expected
+}
+
+/// Each window of a series carries a nature only where the catalogue
+/// gives one, a count only for a vasa, and `daytime` exactly when it
+/// begins between the day's sunrise and sunset.
+fn holds_natures_counts_and_halves(series: &teistro::DaySeries, day: &Panchanga) {
+    use teistro::{VasaCount, WindowKind};
+    for window in &series.windows {
+        // A choghadiya's and a kaala's nature is the catalogue's; no other
+        // window carries one.
+        let natured = matches!(
+            window.kind,
+            WindowKind::Choghadiya
+                | WindowKind::RahuKaala
+                | WindowKind::Yamaghanda
+                | WindowKind::GulikaKaala
+        );
+        assert_eq!(window.nature.is_some(), natured, "{:?}", window.kind);
+        // Only a vasa says how it is counted.
+        let counted = match window.kind {
+            WindowKind::AgniVasa => Some(VasaCount::TithiAndVara),
+            WindowKind::ShivaVasa => Some(VasaCount::TithiPrinted),
+            WindowKind::ChandraVasa => Some(VasaCount::MoonSign),
+            WindowKind::RahuVasa => Some(VasaCount::DaylightEighths),
+            WindowKind::BhadraVasa => Some(VasaCount::MoonSignInVishti),
+            _ => None,
+        };
+        assert_eq!(window.counted, counted, "{:?}", window.kind);
+        assert_eq!(
+            window.daytime,
+            window.from.get() >= day.day.sunrise.get() && window.from.get() < day.day.sunset.get(),
+            "{:?} {:?}",
+            window.kind,
+            window.number
+        );
+    }
+}
+
+/// A day's series (#556) holds every window the day's own answers hold,
+/// and nothing else: on 14 December 2026 at Kathmandu each choghadiya,
+/// muhurta, kaala, Abhijit, Brahma muhurta, durmuhurta, varjyam, amrit
+/// kalam, hora, vela and vasa of the series is the interval of the same
+/// member in the day asked on its own, with its velas.
+#[test]
+fn the_day_series_is_the_days_own_windows_in_order() {
+    use teistro::{AlmanacRequest, DaySeriesRequest, WindowKind, ZoneSpec};
+    let sdk = context("nepali-drik", None);
+    let asked = DaySeriesRequest::from_json(
+        r#"{"date": {"year": 2026, "month": 12, "day": 14}, "latitudeDeg": 27.7172,
+            "longitudeDeg": 85.324, "altitudeM": 1400,
+            "zone": {"kind": "IANA", "zone": "Asia/Kathmandu"}}"#,
+    )
+    .unwrap();
+    let series = sdk.almanac().day_series(&asked).unwrap().value;
+    let on = date(2026, 12, 14);
+    let day = sdk
+        .almanac()
+        .in_zone(
+            &on,
+            &on,
+            &kathmandu(),
+            &ZoneSpec::iana("Asia/Kathmandu"),
+            &AlmanacRequest::new().with_velas(),
+        )
+        .unwrap()
+        .days
+        .value
+        .remove(0);
+    assert_eq!(
+        (series.sunrise, series.sunset, series.next_sunrise),
+        (day.day.sunrise, day.day.sunset, day.day.next_sunrise)
+    );
+
+    assert!(day.muhurtas.abhijit_effective, "a Monday");
+    assert!(!day.velas.is_empty(), "asked for");
+    let mut expected = expected_windows(&day);
+    let mut found: Vec<Expected> = series
+        .windows
+        .iter()
+        .map(|w| (w.kind, w.member.clone(), w.number, w.from.get(), w.to.get()))
+        .collect();
+    let order = |a: &Expected, b: &Expected| {
+        a.0.cmp(&b.0)
+            .then(a.3.total_cmp(&b.3))
+            .then(a.1.cmp(&b.1))
+            .then(a.2.cmp(&b.2))
+    };
+    found.sort_by(order);
+    expected.sort_by(order);
+    assert_eq!(found, expected);
+    // The day holds each kind the issue names, and the vasas it computes.
+    for kind in [
+        WindowKind::Choghadiya,
+        WindowKind::Muhurta,
+        WindowKind::RahuKaala,
+        WindowKind::Yamaghanda,
+        WindowKind::GulikaKaala,
+        WindowKind::Abhijit,
+        WindowKind::BrahmaMuhurta,
+        WindowKind::Durmuhurta,
+        WindowKind::Hora,
+        WindowKind::AgniVasa,
+        WindowKind::ShivaVasa,
+        WindowKind::ChandraVasa,
+        WindowKind::RahuVasa,
+    ] {
+        assert!(
+            series.windows.iter().any(|w| w.kind == kind),
+            "{kind:?} missing"
+        );
+    }
+
+    // In the order they begin, from Brahma muhurta to the night's last.
+    assert!(
+        series
+            .windows
+            .windows(2)
+            .all(|pair| pair[0].from.get() <= pair[1].from.get())
+    );
+    assert_eq!(series.windows[0].kind, WindowKind::BrahmaMuhurta);
+    holds_natures_counts_and_halves(&series, &day);
+    let nature = |member: &str| {
+        series
+            .windows
+            .iter()
+            .find(|w| w.member.as_deref() == Some(member))
+            .and_then(|w| w.nature)
+            .map(teistro::catalogue::PeriodNature::key)
+    };
+    assert_eq!(nature("kaala.RAHU_KAALA"), Some("BAD"));
+    assert_eq!(nature("kaala.GULIKA_KAALA"), Some("NEUTRAL"));
+}

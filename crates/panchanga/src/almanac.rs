@@ -1390,8 +1390,12 @@ pub use sun_crossings::{
 // The sky state at a place and some instants (#558).
 mod sky_state;
 pub use sky_state::{MOST_SKY_INSTANTS, MoonLight, SkyBody, SkyMoment, check_sky_instants};
+// Each day's limbs explained (#557).
 mod limb_details;
 pub use limb_details::{LimbDetail, LimbDetailDay, PadaDetail};
+// A day's full series from sunrise to sunrise (#556).
+mod day_series;
+pub use day_series::{DaySeries, DayWindow, VasaCount, WindowKind};
 
 /// What a sankalpa's answer is a function of.
 #[derive(Serialize)]

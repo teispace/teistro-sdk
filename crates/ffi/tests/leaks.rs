@@ -470,12 +470,13 @@ fn the_rites_and_the_comparisons_give_back_their_answers() {
 
 /// The Sun's crossings (#547), the limbs' angles and their explanation
 /// (#557), the season's blackouts (`03-design/panchanga-reach.md`),
-/// positions in any frame (`03-design/frame-knobs.md` §4) and the sky
-/// state (#558): each answer and each refusal's record given back.
+/// positions in any frame (`03-design/frame-knobs.md` §4), the sky
+/// state (#558) and a day's series (#556): each answer and each
+/// refusal's record given back.
 #[test]
 fn the_panchangas_reach_gives_back_its_answers() {
     let ctx = builtin();
-    let reach: [(&str, JsonEntry, &str); 6] = [
+    let reach: [(&str, JsonEntry, &str); 7] = [
         (
             "the limbs explained",
             teistro_ffi::panchanga::ts_almanac_limb_details,
@@ -506,6 +507,12 @@ fn the_panchangas_reach_gives_back_its_answers() {
             "the sky state",
             teistro_ffi::panchanga::ts_almanac_sky_state,
             r#"{"instants": [2461388.25, 2461388.75], "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "utcOffsetSeconds": 20700}"#,
+        ),
+        // A day's series (#556).
+        (
+            "a day's series",
+            teistro_ffi::panchanga::ts_almanac_day_series,
+            r#"{"date": {"year": 2026, "month": 12, "day": 14}, "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "utcOffsetSeconds": 20700}"#,
         ),
     ];
     for (family, entry, request) in reach {
