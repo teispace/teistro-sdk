@@ -44,7 +44,8 @@ there, and again with the chart area alone, where each family read off a
 chart is refused and writes its sections empty
 (`03-design/wasm-profiles.md`). The measured pages are split across
 five `pages` shards. Each shard holds a fifth
-of the pages by their median time on CI (about 18 minutes each), so the run takes about as
+of the pages by their median time on CI (4.5 to 7.2 minutes each on main's run of
+2026-12-20, after #552 cut the pages' xtask cost), so the run takes about as
 long as its slowest job rather than the sum of all of them, which was
 27 minutes in one job on 2026-10-08. The job branch protection requires
 is still called `fast-check`: it runs once every other job has finished
