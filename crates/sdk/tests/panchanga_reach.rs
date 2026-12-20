@@ -918,3 +918,318 @@ fn the_day_series_is_the_days_own_windows_in_order() {
     assert_eq!(nature("kaala.RAHU_KAALA"), Some("BAD"));
     assert_eq!(nature("kaala.GULIKA_KAALA"), Some("NEUTRAL"));
 }
+
+/// One kind's parts of each day, read straight from the day's answer:
+/// the part inside the day and the member it carries, as a range's spans
+/// name it.
+fn day_parts(kind: teistro::RangeSpanKind, day: &Panchanga) -> Vec<(Option<String>, f64, f64)> {
+    use teistro::RangeSpanKind;
+    use teistro::catalogue::{Karana, Rashi, TithiClass};
+    let part = |member: Option<String>, inside: teistro::Interval| {
+        (member, inside.from.get(), inside.to.get())
+    };
+    match kind {
+        RangeSpanKind::Panchaka => day
+            .omens
+            .panchaka
+            .iter()
+            .map(|star| {
+                let named = day
+                    .named_panchaka
+                    .as_ref()
+                    .map(|named| named.member.full_key().to_owned());
+                part(named, star.inside)
+            })
+            .collect(),
+        RangeSpanKind::Bhadra => day
+            .limbs
+            .karana
+            .iter()
+            .filter(|span| span.member == Karana::Vishti)
+            .map(|span| part(None, span.inside))
+            .collect(),
+        RangeSpanKind::Kharmas => day
+            .sun
+            .signs
+            .iter()
+            .filter(|span| matches!(span.member, Rashi::Sagittarius | Rashi::Pisces))
+            .map(|span| part(Some(span.member.full_key().to_owned()), span.inside))
+            .collect(),
+        RangeSpanKind::Rikta => day
+            .limbs
+            .tithi
+            .iter()
+            .filter(|span| span.member.attributes().class == TithiClass::Rikta)
+            .map(|span| part(Some(span.member.full_key().to_owned()), span.inside))
+            .collect(),
+        RangeSpanKind::Malmas => Vec::new(),
+    }
+    .into_iter()
+    .filter(|(_, from, to)| from < to)
+    .collect()
+}
+
+/// One kind's spans held to the days' parts: every part in exactly one
+/// span with its member, every span exactly the parts it holds, and no two
+/// spans with one member touching.
+fn holds_to_the_parts(
+    kind: teistro::RangeSpanKind,
+    spans: &[teistro::RangeSpan],
+    days: &[Panchanga],
+) {
+    let tolerance = 1e-9;
+    let of_kind: Vec<_> = spans.iter().filter(|span| span.kind == kind).collect();
+    assert!(!of_kind.is_empty(), "{kind:?}");
+    let parts: Vec<_> = days.iter().flat_map(|day| day_parts(kind, day)).collect();
+    // Every part lies in exactly one span, with the span's member.
+    for (member, from, to) in &parts {
+        let holding: Vec<_> = of_kind
+            .iter()
+            .filter(|span| span.from.get() - tolerance <= *from && *to <= span.to.get() + tolerance)
+            .collect();
+        assert_eq!(holding.len(), 1, "{kind:?} {member:?} {from} {to}");
+        assert_eq!(&holding[0].member, member, "{kind:?} at {from}");
+    }
+    // Every span is exactly the parts it holds: their lengths sum to
+    // its own, so they tile it with no gap.
+    for span in &of_kind {
+        let covered: f64 = parts
+            .iter()
+            .filter(|(_, from, to)| {
+                span.from.get() - tolerance <= *from && *to <= span.to.get() + tolerance
+            })
+            .map(|(_, from, to)| to - from)
+            .sum();
+        let length = span.to.get() - span.from.get();
+        assert!(
+            (covered - length).abs() < 1e-7,
+            "{kind:?} {span:?}: {covered} of {length}"
+        );
+    }
+    // Joined as far as they go: two spans with one member never touch.
+    for pair in of_kind.windows(2) {
+        assert!(pair[0].to.get() <= pair[1].from.get(), "{kind:?} in order");
+        assert!(
+            pair[0].member != pair[1].member || pair[0].to.get() < pair[1].from.get(),
+            "{kind:?} {pair:?}"
+        );
+    }
+}
+
+/// Kharmas and malmas read back against the season's own blackouts,
+/// found by a search of their own, over 2026.
+fn agrees_with_the_season(
+    sdk: &Context,
+    spans: &[teistro::RangeSpan],
+    (opened, closed): (f64, f64),
+) {
+    use teistro::RangeSpanKind;
+    let (first, last) = (date(2026, 1, 1), date(2026, 12, 31));
+    // Read back against the season's own blackouts, found by a search of
+    // their own: kharmas and the adhika month to a minute. The season is
+    // clipped to civil days and the spans to sunrises, so both are held
+    // inside the narrower of the two, the range less its last day.
+    let season = sdk
+        .almanac()
+        .blackouts(
+            &first,
+            &last,
+            NEPAL,
+            &[BlackoutKind::Kharmas, BlackoutKind::AdhikaMasa],
+        )
+        .unwrap()
+        .value;
+    let minute = 1.0 / 1440.0;
+    for (kind, blackout) in [
+        (RangeSpanKind::Kharmas, BlackoutKind::Kharmas),
+        (RangeSpanKind::Malmas, BlackoutKind::AdhikaMasa),
+    ] {
+        let held = |(from, to): (f64, f64)| (from.max(opened), to.min(closed - 1.0));
+        let ours: Vec<(f64, f64)> = spans
+            .iter()
+            .filter(|span| span.kind == kind)
+            .map(|span| held((span.from.get(), span.to.get())))
+            .filter(|(from, to)| from < to)
+            .collect();
+        let theirs: Vec<(f64, f64)> = spans_of(&season, blackout)
+            .into_iter()
+            .map(held)
+            .filter(|(from, to)| from < to)
+            .collect();
+        assert_eq!(ours.len(), theirs.len(), "{kind:?}: {ours:?} {theirs:?}");
+        for ((a, b), (c, d)) in ours.iter().zip(&theirs) {
+            assert!(
+                (a - c).abs() < minute && (b - d).abs() < minute,
+                "{kind:?}: {a} {b} against {c} {d}"
+            );
+        }
+    }
+}
+
+/// A year at Kathmandu: every span of every kind covers exactly the
+/// per-day parts it joins, no two of a kind with one member touch, and
+/// kharmas and malmas agree with the season's own blackouts (#555).
+#[test]
+fn a_years_spans_cover_exactly_the_parts_of_its_days() {
+    use teistro::{RangeSpanKind, RangeSpansRequest};
+    let sdk = context(
+        "nepali-drik",
+        Some(r#"{"panchanga": {"panchaka_name": "WEEKDAY"}}"#),
+    );
+    let asked = RangeSpansRequest::from_json(
+        r#"{"first": {"year": 2026, "month": 1, "day": 1}, "last": {"year": 2026, "month": 12, "day": 31},
+            "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "altitudeM": 1400,
+            "zone": {"kind": "IANA", "zone": "Asia/Kathmandu"},
+            "kinds": ["PANCHAKA", "BHADRA", "KHARMAS", "MALMAS", "RIKTA"]}"#,
+    )
+    .unwrap();
+    let answer = sdk.almanac().range_spans(&asked).unwrap();
+    assert_eq!(
+        answer.provenance.content_hash,
+        teistro::content_hash(&answer.value)
+    );
+    let spans = answer.value;
+    let (first, last) = (date(2026, 1, 1), date(2026, 12, 31));
+    let days = sdk
+        .almanac()
+        .of(&first, &last, &kathmandu(), NEPAL)
+        .unwrap()
+        .value;
+    let (opened, closed) = (
+        days[0].window.from.get(),
+        days[days.len() - 1].window.to.get(),
+    );
+    // The kinds come in the order asked, each in the order its spans begin.
+    let order: Vec<RangeSpanKind> = spans.iter().map(|span| span.kind).collect();
+    let mut kinds = order.clone();
+    kinds.dedup();
+    assert_eq!(
+        kinds,
+        [
+            RangeSpanKind::Panchaka,
+            RangeSpanKind::Bhadra,
+            RangeSpanKind::Kharmas,
+            RangeSpanKind::Malmas,
+            RangeSpanKind::Rikta
+        ]
+    );
+    for span in &spans {
+        assert!(
+            opened <= span.from.get() && span.from.get() < span.to.get() && span.to.get() <= closed,
+            "{span:?}"
+        );
+    }
+    for kind in [
+        RangeSpanKind::Panchaka,
+        RangeSpanKind::Bhadra,
+        RangeSpanKind::Kharmas,
+        RangeSpanKind::Rikta,
+    ] {
+        holds_to_the_parts(kind, &spans, &days);
+    }
+    // The panchaka: one span a run, some thirteen a year, each four to
+    // five and a half days long unless the range cuts it.
+    let runs: Vec<_> = spans
+        .iter()
+        .filter(|span| span.kind == RangeSpanKind::Panchaka)
+        .collect();
+    assert!((12..=15).contains(&runs.len()), "{}", runs.len());
+    for run in &runs {
+        let length = run.to.get() - run.from.get();
+        let cut = run.from.get() == opened || run.to.get() == closed;
+        assert!(cut || (3.5..6.0).contains(&length), "{run:?}: {length}");
+    }
+    // The malmas: 2026's adhika Jyeshtha, new moon to new moon, holding
+    // the opening of every day the almanac marks adhika and no other.
+    let malmas: Vec<_> = spans
+        .iter()
+        .filter(|span| span.kind == RangeSpanKind::Malmas)
+        .collect();
+    assert_eq!(malmas.len(), 1, "{malmas:?}");
+    assert_eq!(malmas[0].member.as_deref(), Some("masa.JYESHTHA"));
+    for day in &days {
+        let opens = day.window.from.get();
+        let inside = malmas[0].from.get() <= opens && opens < malmas[0].to.get();
+        assert_eq!(
+            day.month.kind == MonthKind::Adhika,
+            inside,
+            "{}",
+            day.day.date
+        );
+    }
+    agrees_with_the_season(&sdk, &spans, (opened, closed));
+}
+
+/// Under `panchanga.panchaka_name: NONE` a panchaka is still one span a
+/// run, the same runs, with no member (#555, the consumer's D-388).
+#[test]
+fn an_unnamed_panchaka_is_still_one_span_a_run() {
+    use teistro::{RangeSpanKind, RangeSpansRequest};
+    let asked = RangeSpansRequest::from_json(
+        r#"{"first": {"year": 2026, "month": 11, "day": 1}, "last": {"year": 2026, "month": 12, "day": 31},
+            "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "altitudeM": 1400,
+            "utcOffsetSeconds": 20700, "kinds": ["PANCHAKA"]}"#,
+    )
+    .unwrap();
+    let runs = |name: &str| {
+        let sdk = context(
+            "nepali-drik",
+            Some(&format!(
+                r#"{{"panchanga": {{"panchaka_name": "{name}"}}}}"#
+            )),
+        );
+        let answer = sdk.almanac().range_spans(&asked).unwrap();
+        let named = answer
+            .provenance
+            .applied_conventions
+            .iter()
+            .any(|convention| convention.knob == "panchanga.panchaka_name");
+        (answer.value, named)
+    };
+    let (weekday, named) = runs("WEEKDAY");
+    let (none, unnamed) = runs("NONE");
+    assert!(named && !unnamed);
+    assert!(weekday.len() >= 2, "{weekday:?}");
+    assert_eq!(weekday.len(), none.len());
+    for (named, bare) in weekday.iter().zip(&none) {
+        assert_eq!(
+            (named.kind, named.from, named.to),
+            (RangeSpanKind::Panchaka, bare.from, bare.to)
+        );
+        assert_eq!(bare.member, None);
+    }
+    assert!(weekday.iter().any(|run| run.member.is_some()));
+}
+
+/// The kinds are refused empty, unknown or misspelt, by name (#555).
+#[test]
+fn a_range_spans_request_refuses_what_it_cannot_answer() {
+    use teistro::RangeSpansRequest;
+    let with = |kinds: &str| {
+        RangeSpansRequest::from_json(&format!(
+            r#"{{"first": {{"year": 2026, "month": 12, "day": 1}}, "latitudeDeg": 27.7172,
+                "longitudeDeg": 85.324, "utcOffsetSeconds": 20700, "kinds": {kinds}}}"#
+        ))
+    };
+    for kinds in ["[]", r#"["WEDDING_DAYS"]"#, r#"["panchaka"]"#] {
+        let refused = with(kinds).unwrap_err();
+        assert_eq!(refused.status, Status::InvalidArg, "{kinds}");
+        assert!(
+            refused
+                .field()
+                .is_some_and(|field| field.starts_with("rangeSpans")),
+            "{kinds}: {:?}",
+            refused.field()
+        );
+    }
+    let sdk = context("nepali-drik", None);
+    let long = RangeSpansRequest::from_json(
+        r#"{"first": {"year": 2026, "month": 1, "day": 1}, "last": {"year": 2027, "month": 1, "day": 2},
+            "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "utcOffsetSeconds": 20700, "kinds": ["RIKTA"]}"#,
+    )
+    .unwrap();
+    assert_eq!(
+        sdk.almanac().range_spans(&long).unwrap_err().status,
+        Status::OutOfRange
+    );
+}

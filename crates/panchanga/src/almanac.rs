@@ -1383,6 +1383,8 @@ struct AnglesInput {
 /// ```
 pub const MOST_ANGLE_INSTANTS: usize = 4_096;
 
+mod range_spans;
+pub use range_spans::{RangeSpan, RangeSpanKind};
 mod sun_crossings;
 pub use sun_crossings::{
     CrossingState, MOST_CROSSING_ALTITUDES, SunCrossing, SunCrossingDay, check_crossing_altitudes,

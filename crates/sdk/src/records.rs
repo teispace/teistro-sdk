@@ -1840,8 +1840,9 @@ fn day_series_record() -> Record {
 /// the panchanga's own longitudes at instants, the season's blackouts
 /// over a range, and positions in any frame (`03-design/frame-knobs.md`
 /// §4), the JSON twin of `ts_positions`, the Sun's crossings of any
-/// altitude over a range (#547), and each day's limbs explained (#557).
-fn reach_records() -> [Record; 5] {
+/// altitude over a range (#547), each day's limbs explained (#557), and
+/// the spans of a range by kind (#555).
+fn reach_records() -> [Record; 6] {
     [
         Record {
             name: "almanac.limbAngles",
@@ -1855,6 +1856,19 @@ fn reach_records() -> [Record; 5] {
             compares: None,
             brief: Brief::Whole,
             schemas: schemas!(crate::limb_angles_request::LimbAnglesAsked => Vec<crate::LimbAngles>),
+        },
+        Record {
+            name: "almanac.rangeSpans",
+            boundary: "ts_almanac_range_spans",
+            title: "The spans of a range of days by kind, each joined across midnight and clipped to the range: the panchaka as one run, bhadra, kharmas, malmas and the rikta tithis",
+            reads: None,
+            run: |context, json| {
+                let asked = crate::RangeSpansRequest::from_json(json)?;
+                Answered::sealed(context.almanac().range_spans(&asked)?)
+            },
+            compares: None,
+            brief: Brief::Whole,
+            schemas: schemas!(crate::area::RangeSpansAsked => Vec<crate::RangeSpan>),
         },
         Record {
             name: "almanac.sunCrossings",

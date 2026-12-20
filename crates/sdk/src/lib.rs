@@ -79,7 +79,7 @@ pub use area::{
 pub use area::{
     AnniversariesRequest, CellsRequest, ChangesRequest, DayCells, DayClock, MOST_ANNIVERSARIES,
     MOST_OCCURRENCE_YEARS, MOST_YEARS, NextOccurrence, NextRequest, NextTarget, OccurrenceDay,
-    OccurrenceYear, Occurrences, OccurrencesRequest, SunCrossingsRequest,
+    OccurrenceYear, Occurrences, OccurrencesRequest, RangeSpansRequest, SunCrossingsRequest,
 };
 #[cfg(feature = "chart")]
 pub use area::{Answers, ChartArea, InterpretArea, Interpreted, MatchingArea, NamingArea, Plans};
@@ -341,6 +341,9 @@ pub use teistro_panchanga::limb::{Cycle, LimbsThen, karana_after, karana_index};
 // The Sun's crossings of any altitude over a range of dates (#547): what
 // `sdk.almanac().sun_crossings` answers with.
 pub use teistro_panchanga::almanac::{CrossingState, SunCrossing, SunCrossingDay};
+// The spans of a range of days, by kind (#555): what
+// `sdk.almanac().range_spans` asks for and answers with.
+pub use teistro_panchanga::almanac::{RangeSpan, RangeSpanKind};
 // Each day's limbs explained over a range (#557): what
 // `sdk.almanac().limb_details` asks and answers with.
 pub use area::LimbDetailsRequest;
