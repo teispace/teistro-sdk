@@ -36,6 +36,7 @@ __all__ = [
     "FirstYearQuery",
     "HouseholdQuery",
     "LimbAnglesRequest",
+    "LimbDetailsRequest",
     "NavataraRequest",
     "NextRequest",
     "ObservanceRequest",
@@ -1293,6 +1294,30 @@ class LimbAnglesRequest(TypedDict, total=False):
 
     longitudeDeg: Required[float]
     """The place's longitude, degrees east positive."""
+
+
+class LimbDetailsRequest(TypedDict, total=False):
+    """The request as a binding writes it."""
+
+    altitudeM: float
+
+    calendar: Optional[Union[_catalogue.Calendar, str]]
+    """The calendar the dates are written in; Gregorian when left out."""
+
+    first: Required[DayAsked]
+
+    last: Optional[DayAsked]
+    """The last date; the first when left out. At most 366 dates in all."""
+
+    latitudeDeg: Required[float]
+
+    longitudeDeg: Required[float]
+
+    utcOffsetSeconds: Optional[int]
+    """The clock's offset; or `zone`, not both."""
+
+    zone: Optional[ZoneSpec]
+    """The zone, each date on its own offset; or `utcOffsetSeconds`, not both."""
 
 
 class NavataraRequest(TypedDict, total=False):
@@ -11327,7 +11352,7 @@ Tara: TypeAlias = Literal['JANMA', 'SAMPAT', 'VIPAT', 'KSHEMA', 'PRATYAK', 'SADH
 """
 
 
-RecordName: TypeAlias = Literal['almanac.aayadi', 'almanac.anniversaries', 'almanac.ashauch', 'almanac.ashauchKin', 'almanac.ashauchRite', 'almanac.blackouts', 'almanac.cells', 'almanac.changes', 'almanac.days', 'almanac.deathTime', 'almanac.digest', 'almanac.disagreements', 'almanac.elect', 'almanac.festivalPack', 'almanac.festival_calendar', 'almanac.firstYear', 'almanac.household', 'almanac.limbAngles', 'almanac.navatara', 'almanac.next', 'almanac.observance', 'almanac.occurrences', 'almanac.pakshi', 'almanac.people', 'almanac.publishedReasons', 'almanac.sankalpa', 'almanac.sankalpaWords', 'almanac.sentences', 'almanac.skyPose', 'almanac.skyState', 'almanac.skyView', 'almanac.sunCrossings', 'calendar.add', 'calendar.between', 'calendar.convert', 'calendar.in_era', 'chart.astrocartography', 'chart.disagreements', 'chart.found', 'chart.mundane', 'chart.rashifal', 'chart.relocated', 'frame.positions', 'geo.list', 'geo.names', 'geo.place', 'geo.resolve', 'geo.reverse', 'geo.search', 'intl.date', 'intl.dates', 'intl.inWords', 'intl.lexicon', 'intl.lookup', 'intl.render', 'intl.time', 'matching.band', 'matching.naam', 'naming.check', 'naming.of', 'naming.read', 'naming.suggest', 'naming.syllables', 'numerology.profile', 'research.study', 'settings.diff', 'settings.explain', 'time.civil', 'time.convert', 'time.resolve', 'verify.claims', 'verify.issue', 'verify.receipt']
+RecordName: TypeAlias = Literal['almanac.aayadi', 'almanac.anniversaries', 'almanac.ashauch', 'almanac.ashauchKin', 'almanac.ashauchRite', 'almanac.blackouts', 'almanac.cells', 'almanac.changes', 'almanac.days', 'almanac.deathTime', 'almanac.digest', 'almanac.disagreements', 'almanac.elect', 'almanac.festivalPack', 'almanac.festival_calendar', 'almanac.firstYear', 'almanac.household', 'almanac.limbAngles', 'almanac.limbDetails', 'almanac.navatara', 'almanac.next', 'almanac.observance', 'almanac.occurrences', 'almanac.pakshi', 'almanac.people', 'almanac.publishedReasons', 'almanac.sankalpa', 'almanac.sankalpaWords', 'almanac.sentences', 'almanac.skyPose', 'almanac.skyState', 'almanac.skyView', 'almanac.sunCrossings', 'calendar.add', 'calendar.between', 'calendar.convert', 'calendar.in_era', 'chart.astrocartography', 'chart.disagreements', 'chart.found', 'chart.mundane', 'chart.rashifal', 'chart.relocated', 'frame.positions', 'geo.list', 'geo.names', 'geo.place', 'geo.resolve', 'geo.reverse', 'geo.search', 'intl.date', 'intl.dates', 'intl.inWords', 'intl.lexicon', 'intl.lookup', 'intl.render', 'intl.time', 'matching.band', 'matching.naam', 'naming.check', 'naming.of', 'naming.read', 'naming.suggest', 'naming.syllables', 'numerology.profile', 'research.study', 'settings.diff', 'settings.explain', 'time.civil', 'time.convert', 'time.resolve', 'verify.claims', 'verify.issue', 'verify.receipt']
 """A record entry point's name, `area.operation`, whose request is typed."""
 
 
@@ -11387,6 +11412,9 @@ class RecordCalls:
 
     @overload
     def record(self, name: Literal['almanac.limbAngles'], request: LimbAnglesRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
+
+    @overload
+    def record(self, name: Literal['almanac.limbDetails'], request: LimbDetailsRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...
 
     @overload
     def record(self, name: Literal['almanac.navatara'], request: NavataraRequest, *, detail: _catalogue.Detail = ..., fields: Optional[Sequence[str]] = ...) -> Any: ...

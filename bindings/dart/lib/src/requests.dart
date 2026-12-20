@@ -951,6 +951,55 @@ final class LimbAnglesRequest extends _Request {
   List<Object?> get _fields => [altitudeM, instants, latitudeDeg, longitudeDeg];
 }
 
+/// The request as a binding writes it.
+final class LimbDetailsRequest extends _Request {
+  const LimbDetailsRequest({
+    this.altitudeM = 0.0,
+    this.calendar,
+    required this.first,
+    this.last,
+    required this.latitudeDeg,
+    required this.longitudeDeg,
+    this.utcOffsetSeconds,
+    this.zone,
+  });
+
+  final double altitudeM;
+
+  /// The calendar the dates are written in; Gregorian when left out.
+  final Calendar? calendar;
+
+  final DayAsked first;
+
+  /// The last date; the first when left out. At most 366 dates in all.
+  final DayAsked? last;
+
+  final double latitudeDeg;
+
+  final double longitudeDeg;
+
+  /// The clock's offset; or `zone`, not both.
+  final int? utcOffsetSeconds;
+
+  /// The zone, each date on its own offset; or `utcOffsetSeconds`, not both.
+  final Object? zone;
+
+  @override
+  Map<String, Object?> get _wire => <String, Object?>{
+    'altitudeM': altitudeM,
+    if (calendar case final calendarValue?) 'calendar': calendarValue.key,
+    'first': first._wire,
+    if (last case final lastValue?) 'last': lastValue._wire,
+    'latitudeDeg': latitudeDeg,
+    'longitudeDeg': longitudeDeg,
+    if (utcOffsetSeconds case final utcOffsetSecondsValue?) 'utcOffsetSeconds': utcOffsetSecondsValue,
+    if (zone case final zoneValue?) 'zone': zoneValue,
+  };
+
+  @override
+  List<Object?> get _fields => [altitudeM, calendar, first, last, latitudeDeg, longitudeDeg, utcOffsetSeconds, zone];
+}
+
 /// A birth star, whose navatara chakra is asked. The chakra reads no sky, so this is the whole request.
 final class NavataraRequest extends _Request {
   const NavataraRequest({
@@ -17106,6 +17155,9 @@ abstract final class Records {
   /// `almanac.limbAngles`, whose request is [LimbAnglesRequest].
   static const almanacLimbAngles = RecordOf<LimbAnglesRequest>._('almanac.limbAngles');
 
+  /// `almanac.limbDetails`, whose request is [LimbDetailsRequest].
+  static const almanacLimbDetails = RecordOf<LimbDetailsRequest>._('almanac.limbDetails');
+
   /// `almanac.navatara`, whose request is [NavataraRequest].
   static const almanacNavatara = RecordOf<NavataraRequest>._('almanac.navatara');
 
@@ -17291,6 +17343,7 @@ abstract final class Records {
     almanacFirstYear,
     almanacHousehold,
     almanacLimbAngles,
+    almanacLimbDetails,
     almanacNavatara,
     almanacNext,
     almanacObservance,

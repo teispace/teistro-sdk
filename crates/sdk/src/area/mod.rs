@@ -100,6 +100,7 @@ pub(crate) use almanac::DigestAsked;
 pub(crate) use almanac::DisagreementAsked;
 #[cfg(feature = "schema")]
 pub(crate) use almanac::FestivalCalendarAsked;
+pub use almanac::LimbDetailsRequest;
 #[cfg(feature = "muhurta")]
 pub use almanac::MuhurtaDays;
 #[cfg(feature = "schema")]
@@ -115,8 +116,8 @@ pub use almanac::{
 };
 #[cfg(feature = "schema")]
 pub(crate) use almanac::{
-    AnniversariesAsked, CellsAsked, ChangesAsked, NextAsked, OccurrencesAsked, SentencesAsked,
-    SunCrossingsAsked,
+    AnniversariesAsked, CellsAsked, ChangesAsked, LimbDetailsAsked, NextAsked, OccurrencesAsked,
+    SentencesAsked, SunCrossingsAsked,
 };
 pub use almanac::{
     AnniversariesRequest, CellsRequest, ChangesRequest, DayCells, DayClock, MOST_ANNIVERSARIES,

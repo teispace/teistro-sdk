@@ -1742,6 +1742,35 @@ enum NakshatraKey {
   final String key;
 }
 
+enum NakshatraSymbolKey {
+  horseHead('nakshatra_symbol.HORSE_HEAD'),
+  yoni('nakshatra_symbol.YONI'),
+  razor('nakshatra_symbol.RAZOR'),
+  cart('nakshatra_symbol.CART'),
+  antelopeHead('nakshatra_symbol.ANTELOPE_HEAD'),
+  gem('nakshatra_symbol.GEM'),
+  house('nakshatra_symbol.HOUSE'),
+  arrow('nakshatra_symbol.ARROW'),
+  wheel('nakshatra_symbol.WHEEL'),
+  bed('nakshatra_symbol.BED'),
+  hand('nakshatra_symbol.HAND'),
+  pearl('nakshatra_symbol.PEARL'),
+  coralBead('nakshatra_symbol.CORAL_BEAD'),
+  gateway('nakshatra_symbol.GATEWAY'),
+  rowOfOblations('nakshatra_symbol.ROW_OF_OBLATIONS'),
+  earring('nakshatra_symbol.EARRING'),
+  lionTail('nakshatra_symbol.LION_TAIL'),
+  elephantTusk('nakshatra_symbol.ELEPHANT_TUSK'),
+  threeFootprints('nakshatra_symbol.THREE_FOOTPRINTS'),
+  drum('nakshatra_symbol.DRUM'),
+  circle('nakshatra_symbol.CIRCLE'),
+  twins('nakshatra_symbol.TWINS');
+
+  const NakshatraSymbolKey(this.key);
+
+  final String key;
+}
+
 enum NatureKey {
   benefic('nature.BENEFIC'),
   malefic('nature.MALEFIC'),
@@ -5327,6 +5356,35 @@ final class MessagesSdkEntityNakshatra {
   EntityForms get vishakha => _r.entity('nakshatra.VISHAKHA');
 }
 
+final class MessagesSdkEntityNakshatraSymbol {
+  const MessagesSdkEntityNakshatraSymbol(this._r);
+
+  final Renderer _r;
+
+  EntityForms get antelopeHead => _r.entity('nakshatra_symbol.ANTELOPE_HEAD');
+  EntityForms get arrow => _r.entity('nakshatra_symbol.ARROW');
+  EntityForms get bed => _r.entity('nakshatra_symbol.BED');
+  EntityForms get cart => _r.entity('nakshatra_symbol.CART');
+  EntityForms get circle => _r.entity('nakshatra_symbol.CIRCLE');
+  EntityForms get coralBead => _r.entity('nakshatra_symbol.CORAL_BEAD');
+  EntityForms get drum => _r.entity('nakshatra_symbol.DRUM');
+  EntityForms get earring => _r.entity('nakshatra_symbol.EARRING');
+  EntityForms get elephantTusk => _r.entity('nakshatra_symbol.ELEPHANT_TUSK');
+  EntityForms get gateway => _r.entity('nakshatra_symbol.GATEWAY');
+  EntityForms get gem => _r.entity('nakshatra_symbol.GEM');
+  EntityForms get hand => _r.entity('nakshatra_symbol.HAND');
+  EntityForms get horseHead => _r.entity('nakshatra_symbol.HORSE_HEAD');
+  EntityForms get house => _r.entity('nakshatra_symbol.HOUSE');
+  EntityForms get lionTail => _r.entity('nakshatra_symbol.LION_TAIL');
+  EntityForms get pearl => _r.entity('nakshatra_symbol.PEARL');
+  EntityForms get razor => _r.entity('nakshatra_symbol.RAZOR');
+  EntityForms get rowOfOblations => _r.entity('nakshatra_symbol.ROW_OF_OBLATIONS');
+  EntityForms get threeFootprints => _r.entity('nakshatra_symbol.THREE_FOOTPRINTS');
+  EntityForms get twins => _r.entity('nakshatra_symbol.TWINS');
+  EntityForms get wheel => _r.entity('nakshatra_symbol.WHEEL');
+  EntityForms get yoni => _r.entity('nakshatra_symbol.YONI');
+}
+
 final class MessagesSdkEntityNature {
   const MessagesSdkEntityNature(this._r);
 
@@ -6580,6 +6638,7 @@ final class MessagesSdkEntity {
   MessagesSdkEntityMundaneKind get mundaneKind => MessagesSdkEntityMundaneKind(_r);
   MessagesSdkEntityNadi get nadi => MessagesSdkEntityNadi(_r);
   MessagesSdkEntityNakshatra get nakshatra => MessagesSdkEntityNakshatra(_r);
+  MessagesSdkEntityNakshatraSymbol get nakshatraSymbol => MessagesSdkEntityNakshatraSymbol(_r);
   MessagesSdkEntityNature get nature => MessagesSdkEntityNature(_r);
   MessagesSdkEntityObservance get observance => MessagesSdkEntityObservance(_r);
   MessagesSdkEntityPaksha get paksha => MessagesSdkEntityPaksha(_r);

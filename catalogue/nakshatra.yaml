@@ -1,6 +1,6 @@
 kind: nakshatra
 number: 3
-version: 1
+version: 2
 doc: "The twenty-seven nakshatras; the 28-scheme with Abhijit is a span table, not a member. Each pada's syllable is spelled as Muhurta Chintamani p. 173 prints it, `akshara` in IAST (C299)."
 types:
   Pada: { akshara: str, devanagari: str }
@@ -15,6 +15,7 @@ attributes:
   element: key:tatwa
   muhurta_nature: key:muhurta_nature
   padas: "array<Pada,4>"
+  symbol: key:nakshatra_symbol
 members:
   - key: ASHWINI
     id: 0
@@ -29,6 +30,7 @@ members:
       varna: VAISHYA
       element: PRITHVI
       muhurta_nature: KSHIPRA
+      symbol: HORSE_HEAD
       padas:
         - akshara: "cū"
           devanagari: "चू"
@@ -59,6 +61,7 @@ members:
       varna: MLECCHA
       element: PRITHVI
       muhurta_nature: UGRA
+      symbol: YONI
       padas:
         - akshara: "lī"
           devanagari: "ली"
@@ -89,6 +92,7 @@ members:
       varna: BRAHMIN
       element: PRITHVI
       muhurta_nature: MISHRA
+      symbol: RAZOR
       padas:
         - akshara: "ā"
           devanagari: "आ"
@@ -119,6 +123,7 @@ members:
       varna: SHUDRA
       element: PRITHVI
       muhurta_nature: DHRUVA
+      symbol: CART
       padas:
         - akshara: "o"
           devanagari: "ओ"
@@ -149,6 +154,7 @@ members:
       varna: VAISHYA
       element: PRITHVI
       muhurta_nature: MRIDU
+      symbol: ANTELOPE_HEAD
       padas:
         - akshara: "ve"
           devanagari: "वे"
@@ -179,6 +185,7 @@ members:
       varna: MLECCHA
       element: PRITHVI
       muhurta_nature: TIKSHNA
+      symbol: GEM
       padas:
         - akshara: "kū"
           devanagari: "कू"
@@ -209,6 +216,7 @@ members:
       varna: VAISHYA
       element: PRITHVI
       muhurta_nature: CHARA
+      symbol: HOUSE
       padas:
         - akshara: "ke"
           devanagari: "के"
@@ -239,6 +247,7 @@ members:
       varna: KSHATRIYA
       element: PRITHVI
       muhurta_nature: KSHIPRA
+      symbol: ARROW
       padas:
         - akshara: "hū"
           devanagari: "हू"
@@ -269,6 +278,7 @@ members:
       varna: MLECCHA
       element: PRITHVI
       muhurta_nature: TIKSHNA
+      symbol: WHEEL
       padas:
         - akshara: "ḍī"
           devanagari: "डी"
@@ -299,6 +309,7 @@ members:
       varna: SHUDRA
       element: AGNI
       muhurta_nature: UGRA
+      symbol: HOUSE
       padas:
         - akshara: "mā"
           devanagari: "मा"
@@ -329,6 +340,7 @@ members:
       varna: BRAHMIN
       element: AGNI
       muhurta_nature: UGRA
+      symbol: BED
       padas:
         - akshara: "mo"
           devanagari: "मो"
@@ -359,6 +371,7 @@ members:
       varna: KSHATRIYA
       element: AGNI
       muhurta_nature: DHRUVA
+      symbol: BED
       padas:
         - akshara: "ṭe"
           devanagari: "टे"
@@ -389,6 +402,7 @@ members:
       varna: VAISHYA
       element: AGNI
       muhurta_nature: KSHIPRA
+      symbol: HAND
       padas:
         - akshara: "pū"
           devanagari: "पू"
@@ -419,6 +433,7 @@ members:
       varna: KSHATRIYA
       element: AGNI
       muhurta_nature: MRIDU
+      symbol: PEARL
       padas:
         - akshara: "pe"
           devanagari: "पे"
@@ -449,6 +464,7 @@ members:
       varna: MLECCHA
       element: AGNI
       muhurta_nature: CHARA
+      symbol: CORAL_BEAD
       padas:
         - akshara: "rū"
           devanagari: "रू"
@@ -479,6 +495,7 @@ members:
       varna: MLECCHA
       element: AGNI
       muhurta_nature: MISHRA
+      symbol: GATEWAY
       padas:
         - akshara: "tī"
           devanagari: "ती"
@@ -509,6 +526,7 @@ members:
       varna: SHUDRA
       element: VAYU
       muhurta_nature: MRIDU
+      symbol: ROW_OF_OBLATIONS
       padas:
         - akshara: "nā"
           devanagari: "ना"
@@ -539,6 +557,7 @@ members:
       varna: VAISHYA
       element: VAYU
       muhurta_nature: TIKSHNA
+      symbol: EARRING
       padas:
         - akshara: "no"
           devanagari: "नो"
@@ -569,6 +588,7 @@ members:
       varna: KSHATRIYA
       element: VAYU
       muhurta_nature: TIKSHNA
+      symbol: LION_TAIL
       padas:
         - akshara: "ye"
           devanagari: "ये"
@@ -599,6 +619,7 @@ members:
       varna: BRAHMIN
       element: VAYU
       muhurta_nature: UGRA
+      symbol: ELEPHANT_TUSK
       padas:
         - akshara: "bhū"
           devanagari: "भू"
@@ -629,6 +650,7 @@ members:
       varna: KSHATRIYA
       element: VAYU
       muhurta_nature: DHRUVA
+      symbol: ELEPHANT_TUSK
       padas:
         - akshara: "bhe"
           devanagari: "भे"
@@ -659,6 +681,7 @@ members:
       varna: MLECCHA
       element: VAYU
       muhurta_nature: CHARA
+      symbol: THREE_FOOTPRINTS
       padas:
         - akshara: "khī"
           devanagari: "खी"
@@ -689,6 +712,7 @@ members:
       varna: SHUDRA
       element: AKASHA
       muhurta_nature: CHARA
+      symbol: DRUM
       padas:
         - akshara: "gā"
           devanagari: "गा"
@@ -719,6 +743,7 @@ members:
       varna: MLECCHA
       element: AKASHA
       muhurta_nature: CHARA
+      symbol: CIRCLE
       padas:
         - akshara: "go"
           devanagari: "गो"
@@ -735,6 +760,7 @@ members:
         ref: "3"
       - text: "Muhurta Chintamani"
         ref: "4"
+    unverified: [symbol]
     mark: V
   - key: PURVA_BHADRAPADA
     id: 24
@@ -749,6 +775,7 @@ members:
       varna: BRAHMIN
       element: AKASHA
       muhurta_nature: UGRA
+      symbol: BED
       padas:
         - akshara: "se"
           devanagari: "से"
@@ -779,6 +806,7 @@ members:
       varna: KSHATRIYA
       element: AKASHA
       muhurta_nature: DHRUVA
+      symbol: TWINS
       padas:
         - akshara: "dū"
           devanagari: "दू"
@@ -809,6 +837,7 @@ members:
       varna: SHUDRA
       element: AKASHA
       muhurta_nature: MRIDU
+      symbol: DRUM
       padas:
         - akshara: "de"
           devanagari: "दे"

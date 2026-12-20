@@ -6662,6 +6662,47 @@ impl Context {
         Ok(take_string(&mut out_json))
     }
 
+    /// Each day's limbs explained over a range of dates (#557), answered with
+    /// `{value, provenance}` as canonical JSON.
+    ///
+    /// `value` is one record a date, in order: `date`, `sunrise` and
+    /// `nextSunrise` (UTC Julian days), `atSunrise` (the Sun's and the Moon's
+    /// sidereal longitudes then, with the elongation and the yoga's sum, in
+    /// degrees), and `tithi`, `nakshatra`, `yoga` and `karana`, each a list of
+    /// the members the day holds in order. A member is `{member, index, count,
+    /// fromDeg, toDeg, whole, inside, sunrises}`: its place in its cycle from
+    /// 1 (a karana's half-tithi of the month, 1 to 60), the cycle's length,
+    /// the arc of the angle it stands for, when it ran and the part inside the
+    /// day, and which of the day's two sunrises it held (`OPENING`, `NEXT`,
+    /// `BOTH` a vriddhi, `NEITHER` a kshaya). A nakshatra adds `padas`, four
+    /// `{pada, sign, fromDeg, toDeg, at}`: the navamsha sign and when the Moon
+    /// was in it.
+    ///
+    /// `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+    /// "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone"}`: dates as
+    /// `{year, month, day}` in `calendar` (Gregorian when left out), `last`
+    /// the first when left out, at most 366 dates. A refusal is `INVALID_ARG`
+    /// named under `limbDetails`, or `OUT_OF_RANGE` on `to`; a context without
+    /// an ephemeris is `CAPABILITY`.
+    #[napi]
+    pub fn almanac_limb_details(&self, env: Env, request_json: String) -> Result<String> {
+        let request_json =
+            std::ffi::CString::new(request_json).map_err(|e| Error::from_reason(e.to_string()))?;
+        let mut out_json = ffi::string::TsString::empty();
+        self.enter(env);
+        // SAFETY: the handle is live and every pointer is valid for the call.
+        let status = unsafe {
+            ffi::panchanga::ts_almanac_limb_details(
+                self.handle,
+                request_json.as_ptr(),
+                &raw mut out_json,
+            )
+        };
+        self.leave()?;
+        self.check(&env, status)?;
+        Ok(take_string(&mut out_json))
+    }
+
     /// The blackouts the Sun and the Moon make over a range of civil days by
     /// the context's profile (SR-138, `03-design/panchanga-reach.md` §2),
     /// answered with `{value, provenance}` as canonical JSON.

@@ -2116,6 +2116,69 @@ public final class Messages {
         }
     }
 
+    /** A `nakshatra_symbol` as a message names it: the full catalogue key. */
+    public enum NakshatraSymbolKey {
+        /** `nakshatra_symbol.HORSE_HEAD`. */
+        HORSE_HEAD("nakshatra_symbol.HORSE_HEAD"),
+        /** `nakshatra_symbol.YONI`. */
+        YONI("nakshatra_symbol.YONI"),
+        /** `nakshatra_symbol.RAZOR`. */
+        RAZOR("nakshatra_symbol.RAZOR"),
+        /** `nakshatra_symbol.CART`. */
+        CART("nakshatra_symbol.CART"),
+        /** `nakshatra_symbol.ANTELOPE_HEAD`. */
+        ANTELOPE_HEAD("nakshatra_symbol.ANTELOPE_HEAD"),
+        /** `nakshatra_symbol.GEM`. */
+        GEM("nakshatra_symbol.GEM"),
+        /** `nakshatra_symbol.HOUSE`. */
+        HOUSE("nakshatra_symbol.HOUSE"),
+        /** `nakshatra_symbol.ARROW`. */
+        ARROW("nakshatra_symbol.ARROW"),
+        /** `nakshatra_symbol.WHEEL`. */
+        WHEEL("nakshatra_symbol.WHEEL"),
+        /** `nakshatra_symbol.BED`. */
+        BED("nakshatra_symbol.BED"),
+        /** `nakshatra_symbol.HAND`. */
+        HAND("nakshatra_symbol.HAND"),
+        /** `nakshatra_symbol.PEARL`. */
+        PEARL("nakshatra_symbol.PEARL"),
+        /** `nakshatra_symbol.CORAL_BEAD`. */
+        CORAL_BEAD("nakshatra_symbol.CORAL_BEAD"),
+        /** `nakshatra_symbol.GATEWAY`. */
+        GATEWAY("nakshatra_symbol.GATEWAY"),
+        /** `nakshatra_symbol.ROW_OF_OBLATIONS`. */
+        ROW_OF_OBLATIONS("nakshatra_symbol.ROW_OF_OBLATIONS"),
+        /** `nakshatra_symbol.EARRING`. */
+        EARRING("nakshatra_symbol.EARRING"),
+        /** `nakshatra_symbol.LION_TAIL`. */
+        LION_TAIL("nakshatra_symbol.LION_TAIL"),
+        /** `nakshatra_symbol.ELEPHANT_TUSK`. */
+        ELEPHANT_TUSK("nakshatra_symbol.ELEPHANT_TUSK"),
+        /** `nakshatra_symbol.THREE_FOOTPRINTS`. */
+        THREE_FOOTPRINTS("nakshatra_symbol.THREE_FOOTPRINTS"),
+        /** `nakshatra_symbol.DRUM`. */
+        DRUM("nakshatra_symbol.DRUM"),
+        /** `nakshatra_symbol.CIRCLE`. */
+        CIRCLE("nakshatra_symbol.CIRCLE"),
+        /** `nakshatra_symbol.TWINS`. */
+        TWINS("nakshatra_symbol.TWINS");
+
+        private final String value;
+
+        NakshatraSymbolKey(String value) {
+            this.value = value;
+        }
+
+        /**
+         * The value as the engine writes it.
+         *
+         * @return the value
+         */
+        public String value() {
+            return value;
+        }
+    }
+
     /** A `nature` as a message names it: the full catalogue key. */
     public enum NatureKey {
         /** `nature.BENEFIC`. */
@@ -19490,6 +19553,223 @@ public final class Messages {
                  */
                 public EntityForms vishakha() {
                     return r.entity("nakshatra.VISHAKHA");
+                }
+            }
+
+
+            /**
+             * The messages under `nakshatra_symbol`.
+             *
+             * @return the group
+             */
+            public SdkEntityNakshatraSymbol nakshatraSymbol() {
+                return new SdkEntityNakshatraSymbol(r);
+            }
+
+            /** The messages under `SdkEntityNakshatraSymbol`, each rendered by its own key. */
+            public static final class SdkEntityNakshatraSymbol {
+                private final Renderer r;
+
+                SdkEntityNakshatraSymbol(Renderer r) {
+                    this.r = r;
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.ANTELOPE_HEAD` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms antelopeHead() {
+                    return r.entity("nakshatra_symbol.ANTELOPE_HEAD");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.ARROW` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms arrow() {
+                    return r.entity("nakshatra_symbol.ARROW");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.BED` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms bed() {
+                    return r.entity("nakshatra_symbol.BED");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.CART` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms cart() {
+                    return r.entity("nakshatra_symbol.CART");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.CIRCLE` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms circle() {
+                    return r.entity("nakshatra_symbol.CIRCLE");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.CORAL_BEAD` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms coralBead() {
+                    return r.entity("nakshatra_symbol.CORAL_BEAD");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.DRUM` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms drum() {
+                    return r.entity("nakshatra_symbol.DRUM");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.EARRING` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms earring() {
+                    return r.entity("nakshatra_symbol.EARRING");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.ELEPHANT_TUSK` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms elephantTusk() {
+                    return r.entity("nakshatra_symbol.ELEPHANT_TUSK");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.GATEWAY` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms gateway() {
+                    return r.entity("nakshatra_symbol.GATEWAY");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.GEM` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms gem() {
+                    return r.entity("nakshatra_symbol.GEM");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.HAND` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms hand() {
+                    return r.entity("nakshatra_symbol.HAND");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.HORSE_HEAD` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms horseHead() {
+                    return r.entity("nakshatra_symbol.HORSE_HEAD");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.HOUSE` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms house() {
+                    return r.entity("nakshatra_symbol.HOUSE");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.LION_TAIL` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms lionTail() {
+                    return r.entity("nakshatra_symbol.LION_TAIL");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.PEARL` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms pearl() {
+                    return r.entity("nakshatra_symbol.PEARL");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.RAZOR` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms razor() {
+                    return r.entity("nakshatra_symbol.RAZOR");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.ROW_OF_OBLATIONS` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms rowOfOblations() {
+                    return r.entity("nakshatra_symbol.ROW_OF_OBLATIONS");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.THREE_FOOTPRINTS` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms threeFootprints() {
+                    return r.entity("nakshatra_symbol.THREE_FOOTPRINTS");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.TWINS` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms twins() {
+                    return r.entity("nakshatra_symbol.TWINS");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.WHEEL` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms wheel() {
+                    return r.entity("nakshatra_symbol.WHEEL");
+                }
+
+                /**
+                 * The forms of `nakshatra_symbol.YONI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms yoni() {
+                    return r.entity("nakshatra_symbol.YONI");
                 }
             }
 

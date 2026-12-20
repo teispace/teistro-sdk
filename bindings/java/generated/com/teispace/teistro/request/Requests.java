@@ -28,6 +28,7 @@ public final class Requests {
             Map.entry("almanac.firstYear", FirstYearQuery::of),
             Map.entry("almanac.household", HouseholdQuery::of),
             Map.entry("almanac.limbAngles", LimbAnglesRequest::of),
+            Map.entry("almanac.limbDetails", LimbDetailsRequest::of),
             Map.entry("almanac.navatara", NavataraRequest::of),
             Map.entry("almanac.next", NextRequest::of),
             Map.entry("almanac.observance", ObservanceRequest::of),
@@ -137,6 +138,9 @@ public final class Requests {
 
     /** {@code almanac.limbAngles}, whose request is {@link LimbAnglesRequest}. */
     public static final RecordOf<LimbAnglesRequest> ALMANAC_LIMB_ANGLES = new RecordOf<>("almanac.limbAngles");
+
+    /** {@code almanac.limbDetails}, whose request is {@link LimbDetailsRequest}. */
+    public static final RecordOf<LimbDetailsRequest> ALMANAC_LIMB_DETAILS = new RecordOf<>("almanac.limbDetails");
 
     /** {@code almanac.navatara}, whose request is {@link NavataraRequest}. */
     public static final RecordOf<NavataraRequest> ALMANAC_NAVATARA = new RecordOf<>("almanac.navatara");

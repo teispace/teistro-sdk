@@ -393,7 +393,9 @@ enum Kind {
   /// A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.
   saturnSpell(174, 'saturn_spell'),
   /// The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.
-  vela(175, 'vela');
+  vela(175, 'vela'),
+  /// The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member.
+  nakshatraSymbol(176, 'nakshatra_symbol');
 
   const Kind(this.id, this.key);
 
@@ -6051,6 +6053,87 @@ enum Vela implements KeyOf<Vela> {
 
   /// The member with a key, or `null` for one this build does not know.
   static Vela? byKey(String key) {
+    final wanted = key.contains('.') ? key.split('.').last : key;
+    for (final member in values) {
+      if (member.key == wanted) return member;
+    }
+    return null;
+  }
+}
+
+/// The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member. Members are the catalogue's ids; the full key id is `(TS_KIND_NAKSHATRA_SYMBOL << 16) | member`.
+enum NakshatraSymbol implements KeyOf<NakshatraSymbol> {
+  /// A horse's head
+  horseHead(0, 'HORSE_HEAD'),
+  /// The yoni
+  yoni(1, 'YONI'),
+  /// A razor
+  razor(2, 'RAZOR'),
+  /// A wain or cart
+  cart(3, 'CART'),
+  /// An antelope's head
+  antelopeHead(4, 'ANTELOPE_HEAD'),
+  /// A gem
+  gem(5, 'GEM'),
+  /// A house
+  house(6, 'HOUSE'),
+  /// An arrow
+  arrow(7, 'ARROW'),
+  /// A wheel
+  wheel(8, 'WHEEL'),
+  /// A bed or couch
+  bed(9, 'BED'),
+  /// A hand
+  hand(10, 'HAND'),
+  /// A pearl
+  pearl(11, 'PEARL'),
+  /// A coral bead
+  coralBead(12, 'CORAL_BEAD'),
+  /// A decorated gateway (torana)
+  gateway(13, 'GATEWAY'),
+  /// A row of oblations (bali)
+  rowOfOblations(14, 'ROW_OF_OBLATIONS'),
+  /// An ear-ring
+  earring(15, 'EARRING'),
+  /// A lion's tail
+  lionTail(16, 'LION_TAIL'),
+  /// An elephant's tusk
+  elephantTusk(17, 'ELEPHANT_TUSK'),
+  /// Three footprints
+  threeFootprints(18, 'THREE_FOOTPRINTS'),
+  /// A drum or tabor
+  drum(19, 'DRUM'),
+  /// A circle
+  circle(20, 'CIRCLE'),
+  /// Twins
+  twins(21, 'TWINS'),
+
+  /// A member this build does not know: from a newer library, or
+  /// registered at run time.
+  unknown(-1, 'UNKNOWN');
+
+  const NakshatraSymbol(this.id, this.key);
+
+  /// The id the C boundary carries.
+  final int id;
+
+  /// The key every pack, fixture and serialised result spells it with.
+  final String key;
+
+  /// The full key, as every pack and fixture spells it.
+  @override
+  String get fullKey => 'nakshatra_symbol.$key';
+
+  /// A member a context registered under `key`, bare (`ACME_KERALA`).
+  static Registered<NakshatraSymbol> registered(String key) => Registered._('nakshatra_symbol.$key');
+
+  /// The member with an id; one this build does not know is
+  /// [unknown], so a `switch` over the result stays exhaustive.
+  static NakshatraSymbol byId(int id) =>
+      values.firstWhere((member) => member.id == id, orElse: () => NakshatraSymbol.unknown);
+
+  /// The member with a key, or `null` for one this build does not know.
+  static NakshatraSymbol? byKey(String key) {
     final wanted = key.contains('.') ? key.split('.').last : key;
     for (final member in values) {
       if (member.key == wanted) return member;

@@ -10363,5 +10363,117 @@
       "prose": "the kaala ratri",
       "iast": "Kāla-rātri"
     }
+  },
+  "nakshatra_symbol": {
+    "HORSE_HEAD": {
+      "name": "Horse's head",
+      "prose": "a horse's head",
+      "iast": "turagamukham"
+    },
+    "YONI": {
+      "name": "Yoni",
+      "prose": "the yoni",
+      "iast": "yoniḥ"
+    },
+    "RAZOR": {
+      "name": "Razor",
+      "prose": "a razor",
+      "iast": "kṣuraḥ"
+    },
+    "CART": {
+      "name": "Cart",
+      "prose": "a cart",
+      "iast": "śakaṭam"
+    },
+    "ANTELOPE_HEAD": {
+      "name": "Antelope's head",
+      "prose": "an antelope's head",
+      "iast": "mṛgaśiraḥ"
+    },
+    "GEM": {
+      "name": "Gem",
+      "prose": "a gem",
+      "iast": "maṇiḥ"
+    },
+    "HOUSE": {
+      "name": "House",
+      "prose": "a house",
+      "iast": "gṛham"
+    },
+    "ARROW": {
+      "name": "Arrow",
+      "prose": "an arrow",
+      "iast": "śaraḥ"
+    },
+    "WHEEL": {
+      "name": "Wheel",
+      "prose": "a wheel",
+      "iast": "cakram"
+    },
+    "BED": {
+      "name": "Bed",
+      "prose": "a bed",
+      "iast": "khaṭvā"
+    },
+    "HAND": {
+      "name": "Hand",
+      "prose": "a hand",
+      "iast": "hastaḥ"
+    },
+    "PEARL": {
+      "name": "Pearl",
+      "prose": "a pearl",
+      "iast": "muktā"
+    },
+    "CORAL_BEAD": {
+      "name": "Coral bead",
+      "prose": "a coral bead",
+      "iast": "pravālam"
+    },
+    "GATEWAY": {
+      "name": "Gateway",
+      "prose": "a decorated gateway",
+      "iast": "toraṇam"
+    },
+    "ROW_OF_OBLATIONS": {
+      "name": "Row of oblations",
+      "prose": "a row of oblations",
+      "iast": "baliḥ"
+    },
+    "EARRING": {
+      "name": "Earring",
+      "prose": "an earring",
+      "iast": "kuṇḍalam"
+    },
+    "LION_TAIL": {
+      "name": "Lion's tail",
+      "prose": "a lion's tail",
+      "iast": "siṃhapuccham"
+    },
+    "ELEPHANT_TUSK": {
+      "name": "Elephant's tusk",
+      "prose": "an elephant's tusk",
+      "iast": "gajadantaḥ"
+    },
+    "THREE_FOOTPRINTS": {
+      "name": "Three footprints",
+      "prose": "three footprints",
+      "iast": "tripadam"
+    },
+    "DRUM": {
+      "name": "Drum",
+      "prose": "a drum",
+      "iast": "mṛdaṅgaḥ"
+    },
+    "CIRCLE": {
+      "name": "Circle",
+      "prose": "a circle",
+      "iast": "vṛttam"
+    },
+    "TWINS": {
+      "name": "Twins",
+      "prose": "twins",
+      "iast": "yamalam"
+    }
   }
 }

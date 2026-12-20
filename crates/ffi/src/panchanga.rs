@@ -3070,6 +3070,80 @@ pub unsafe extern "C" fn ts_almanac_sun_crossings(
     })
 }
 
+/// Each day's limbs explained over a range of dates (#557), answered with
+/// `{value, provenance}` as canonical JSON.
+///
+/// `value` is one record a date, in order: `date`, `sunrise` and
+/// `nextSunrise` (UTC Julian days), `atSunrise` (the Sun's and the Moon's
+/// sidereal longitudes then, with the elongation and the yoga's sum, in
+/// degrees), and `tithi`, `nakshatra`, `yoga` and `karana`, each a list of
+/// the members the day holds in order. A member is `{member, index, count,
+/// fromDeg, toDeg, whole, inside, sunrises}`: its place in its cycle from
+/// 1 (a karana's half-tithi of the month, 1 to 60), the cycle's length,
+/// the arc of the angle it stands for, when it ran and the part inside the
+/// day, and which of the day's two sunrises it held (`OPENING`, `NEXT`,
+/// `BOTH` a vriddhi, `NEITHER` a kshaya). A nakshatra adds `padas`, four
+/// `{pada, sign, fromDeg, toDeg, at}`: the navamsha sign and when the Moon
+/// was in it.
+///
+/// `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+/// "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone"}`: dates as
+/// `{year, month, day}` in `calendar` (Gregorian when left out), `last`
+/// the first when left out, at most 366 dates. A refusal is `INVALID_ARG`
+/// named under `limbDetails`, or `OUT_OF_RANGE` on `to`; a context without
+/// an ephemeris is `CAPABILITY`.
+///
+/// ```
+/// # #[cfg(feature = "builtin-ephemeris")] {
+/// # use teistro_ffi::context::{OptionTexts, TsContext};
+/// #
+/// # let ctx = TsContext::build(&OptionTexts::default(), teistro::Ephemeris::Builtin)?;
+/// # fn owned(mut out: teistro_ffi::string::TsString) -> String {
+/// #     // SAFETY: the library wrote `len` bytes of UTF-8 at `data`.
+/// #     let text = String::from_utf8_lossy(unsafe { core::slice::from_raw_parts(out.data, out.len) }).into_owned();
+/// #     // SAFETY: a descriptor the library wrote, freed once.
+/// #     unsafe { teistro_ffi::string::ts_string_free(&raw mut out) };
+/// #     text
+/// # }
+/// use teistro_core::Status;
+/// use teistro_ffi::panchanga::ts_almanac_limb_details;
+/// use teistro_ffi::string::TsString;
+///
+/// let request = c"{\"first\": {\"year\": 2026, \"month\": 12, \"day\": 14}, \"latitudeDeg\": 27.7172, \"longitudeDeg\": 85.324, \"utcOffsetSeconds\": 20700}";
+/// let mut out = TsString::empty();
+/// // SAFETY: a live context, a NUL-terminated request and a writable slot.
+/// let status = unsafe { ts_almanac_limb_details(&raw const ctx, request.as_ptr(), &raw mut out) };
+/// assert_eq!(status, Status::Ok);
+/// let answer: serde_json::Value = serde_json::from_str(&owned(out))?;
+/// // The tithi of the sunrise is one of thirty, and a nakshatra has four padas.
+/// assert_eq!(answer["value"][0]["tithi"][0]["count"], 30);
+/// assert_eq!(answer["value"][0]["nakshatra"][0]["padas"].as_array().map(Vec::len), Some(4));
+/// # }
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+///
+/// # Safety
+///
+/// `context` must be a live handle; `request_json` NUL-terminated;
+/// `out_json` valid for a write.
+#[cfg_attr(not(test), unsafe(no_mangle))]
+pub unsafe extern "C" fn ts_almanac_limb_details(
+    context: *const TsContext,
+    request_json: *const c_char,
+    out_json: *mut TsString,
+) -> Status {
+    with_context(context, |ctx| {
+        // SAFETY: the entry point's contract.
+        let asked = teistro::LimbDetailsRequest::from_json(unsafe {
+            crate::support::text(request_json, "request_json")
+        }?)?;
+        let answer = ctx.sdk().almanac().limb_details(&asked)?;
+        let json = TsString::from_string(teistro_core::envelope::canonical_json(&answer));
+        // SAFETY: the entry point's contract.
+        unsafe { write_plain(out_json, "out_json", json) }
+    })
+}
+
 /// The blackouts the Sun and the Moon make over a range of civil days by
 /// the context's profile (SR-138, `03-design/panchanga-reach.md` §2),
 /// answered with `{value, provenance}` as canonical JSON.

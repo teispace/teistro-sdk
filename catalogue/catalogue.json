@@ -1175,7 +1175,7 @@
     {
       "kind": "nakshatra",
       "number": 3,
-      "version": 1,
+      "version": 2,
       "doc": "The twenty-seven nakshatras; the 28-scheme with Abhijit is a span table, not a member. Each pada's syllable is spelled as Muhurta Chintamani p. 173 prints it, `akshara` in IAST (C299).",
       "types": {
         "Pada": {
@@ -1193,7 +1193,8 @@
         "varna": "key:varna",
         "element": "key:tatwa",
         "muhurta_nature": "key:muhurta_nature",
-        "padas": "array<Pada,4>"
+        "padas": "array<Pada,4>",
+        "symbol": "key:nakshatra_symbol"
       },
       "members": [
         {
@@ -1213,6 +1214,7 @@
             "varna": "VAISHYA",
             "element": "PRITHVI",
             "muhurta_nature": "KSHIPRA",
+            "symbol": "HORSE_HEAD",
             "padas": [
               {
                 "akshara": "cū",
@@ -1266,6 +1268,7 @@
             "varna": "MLECCHA",
             "element": "PRITHVI",
             "muhurta_nature": "UGRA",
+            "symbol": "YONI",
             "padas": [
               {
                 "akshara": "lī",
@@ -1319,6 +1322,7 @@
             "varna": "BRAHMIN",
             "element": "PRITHVI",
             "muhurta_nature": "MISHRA",
+            "symbol": "RAZOR",
             "padas": [
               {
                 "akshara": "ā",
@@ -1372,6 +1376,7 @@
             "varna": "SHUDRA",
             "element": "PRITHVI",
             "muhurta_nature": "DHRUVA",
+            "symbol": "CART",
             "padas": [
               {
                 "akshara": "o",
@@ -1425,6 +1430,7 @@
             "varna": "VAISHYA",
             "element": "PRITHVI",
             "muhurta_nature": "MRIDU",
+            "symbol": "ANTELOPE_HEAD",
             "padas": [
               {
                 "akshara": "ve",
@@ -1478,6 +1484,7 @@
             "varna": "MLECCHA",
             "element": "PRITHVI",
             "muhurta_nature": "TIKSHNA",
+            "symbol": "GEM",
             "padas": [
               {
                 "akshara": "kū",
@@ -1531,6 +1538,7 @@
             "varna": "VAISHYA",
             "element": "PRITHVI",
             "muhurta_nature": "CHARA",
+            "symbol": "HOUSE",
             "padas": [
               {
                 "akshara": "ke",
@@ -1584,6 +1592,7 @@
             "varna": "KSHATRIYA",
             "element": "PRITHVI",
             "muhurta_nature": "KSHIPRA",
+            "symbol": "ARROW",
             "padas": [
               {
                 "akshara": "hū",
@@ -1637,6 +1646,7 @@
             "varna": "MLECCHA",
             "element": "PRITHVI",
             "muhurta_nature": "TIKSHNA",
+            "symbol": "WHEEL",
             "padas": [
               {
                 "akshara": "ḍī",
@@ -1690,6 +1700,7 @@
             "varna": "SHUDRA",
             "element": "AGNI",
             "muhurta_nature": "UGRA",
+            "symbol": "HOUSE",
             "padas": [
               {
                 "akshara": "mā",
@@ -1743,6 +1754,7 @@
             "varna": "BRAHMIN",
             "element": "AGNI",
             "muhurta_nature": "UGRA",
+            "symbol": "BED",
             "padas": [
               {
                 "akshara": "mo",
@@ -1796,6 +1808,7 @@
             "varna": "KSHATRIYA",
             "element": "AGNI",
             "muhurta_nature": "DHRUVA",
+            "symbol": "BED",
             "padas": [
               {
                 "akshara": "ṭe",
@@ -1849,6 +1862,7 @@
             "varna": "VAISHYA",
             "element": "AGNI",
             "muhurta_nature": "KSHIPRA",
+            "symbol": "HAND",
             "padas": [
               {
                 "akshara": "pū",
@@ -1902,6 +1916,7 @@
             "varna": "KSHATRIYA",
             "element": "AGNI",
             "muhurta_nature": "MRIDU",
+            "symbol": "PEARL",
             "padas": [
               {
                 "akshara": "pe",
@@ -1955,6 +1970,7 @@
             "varna": "MLECCHA",
             "element": "AGNI",
             "muhurta_nature": "CHARA",
+            "symbol": "CORAL_BEAD",
             "padas": [
               {
                 "akshara": "rū",
@@ -2008,6 +2024,7 @@
             "varna": "MLECCHA",
             "element": "AGNI",
             "muhurta_nature": "MISHRA",
+            "symbol": "GATEWAY",
             "padas": [
               {
                 "akshara": "tī",
@@ -2061,6 +2078,7 @@
             "varna": "SHUDRA",
             "element": "VAYU",
             "muhurta_nature": "MRIDU",
+            "symbol": "ROW_OF_OBLATIONS",
             "padas": [
               {
                 "akshara": "nā",
@@ -2114,6 +2132,7 @@
             "varna": "VAISHYA",
             "element": "VAYU",
             "muhurta_nature": "TIKSHNA",
+            "symbol": "EARRING",
             "padas": [
               {
                 "akshara": "no",
@@ -2167,6 +2186,7 @@
             "varna": "KSHATRIYA",
             "element": "VAYU",
             "muhurta_nature": "TIKSHNA",
+            "symbol": "LION_TAIL",
             "padas": [
               {
                 "akshara": "ye",
@@ -2220,6 +2240,7 @@
             "varna": "BRAHMIN",
             "element": "VAYU",
             "muhurta_nature": "UGRA",
+            "symbol": "ELEPHANT_TUSK",
             "padas": [
               {
                 "akshara": "bhū",
@@ -2273,6 +2294,7 @@
             "varna": "KSHATRIYA",
             "element": "VAYU",
             "muhurta_nature": "DHRUVA",
+            "symbol": "ELEPHANT_TUSK",
             "padas": [
               {
                 "akshara": "bhe",
@@ -2326,6 +2348,7 @@
             "varna": "MLECCHA",
             "element": "VAYU",
             "muhurta_nature": "CHARA",
+            "symbol": "THREE_FOOTPRINTS",
             "padas": [
               {
                 "akshara": "khī",
@@ -2379,6 +2402,7 @@
             "varna": "SHUDRA",
             "element": "AKASHA",
             "muhurta_nature": "CHARA",
+            "symbol": "DRUM",
             "padas": [
               {
                 "akshara": "gā",
@@ -2432,6 +2456,7 @@
             "varna": "MLECCHA",
             "element": "AKASHA",
             "muhurta_nature": "CHARA",
+            "symbol": "CIRCLE",
             "padas": [
               {
                 "akshara": "go",
@@ -2466,7 +2491,9 @@
             }
           ],
           "mark": "V",
-          "unverified": []
+          "unverified": [
+            "symbol"
+          ]
         },
         {
           "key": "PURVA_BHADRAPADA",
@@ -2485,6 +2512,7 @@
             "varna": "BRAHMIN",
             "element": "AKASHA",
             "muhurta_nature": "UGRA",
+            "symbol": "BED",
             "padas": [
               {
                 "akshara": "se",
@@ -2538,6 +2566,7 @@
             "varna": "KSHATRIYA",
             "element": "AKASHA",
             "muhurta_nature": "DHRUVA",
+            "symbol": "TWINS",
             "padas": [
               {
                 "akshara": "dū",
@@ -2591,6 +2620,7 @@
             "varna": "SHUDRA",
             "element": "AKASHA",
             "muhurta_nature": "MRIDU",
+            "symbol": "DRUM",
             "padas": [
               {
                 "akshara": "de",
@@ -25356,6 +25386,390 @@
             {
               "text": "verification-cruxes",
               "ref": "C2448"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "kind": "nakshatra_symbol",
+      "number": 176,
+      "version": 1,
+      "doc": "The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member.",
+      "types": {},
+      "attributes": {},
+      "members": [
+        {
+          "key": "HORSE_HEAD",
+          "id": 0,
+          "doc": "A horse's head",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Ashvini: \"figured as a horse's head\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "YONI",
+          "id": 1,
+          "doc": "The yoni",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Bharani: \"figured as the yoni\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "RAZOR",
+          "id": 2,
+          "doc": "A razor",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Krittika: \"the more usual representation of it is a razor\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "CART",
+          "id": 3,
+          "doc": "A wain or cart",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Rohini: \"the figure of a wain\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "ANTELOPE_HEAD",
+          "id": 4,
+          "doc": "An antelope's head",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Mrigashiras: \"antelope's head\", the name and the figure"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "GEM",
+          "id": 5,
+          "doc": "A gem",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Ardra: \"figured as a gem\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "HOUSE",
+          "id": 6,
+          "doc": "A house",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Punarvasu and Magha: \"the figure of a house\", \"figured as a house\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "ARROW",
+          "id": 7,
+          "doc": "An arrow",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Pushya: \"figured as a crescent and as an arrow\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "WHEEL",
+          "id": 8,
+          "doc": "A wheel",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Ashlesha: \"represented by a wheel\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "BED",
+          "id": 9,
+          "doc": "A bed or couch",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on the Phalgunis and the Bhadrapadas: \"a couch or bed\"; the Muhurta-Chintamani calls the first Bhadrapada a bed"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "HAND",
+          "id": 10,
+          "doc": "A hand",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Hasta: \"figured as a hand\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "PEARL",
+          "id": 11,
+          "doc": "A pearl",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Chitra: \"figured as a pearl or as a lamp\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "CORAL_BEAD",
+          "id": 12,
+          "doc": "A coral bead",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Svati: \"figured as a coral bead, gem, or pearl\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "GATEWAY",
+          "id": 13,
+          "doc": "A decorated gateway (torana)",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Vishakha: \"figured as a torana ... a decorated gateway\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "ROW_OF_OBLATIONS",
+          "id": 14,
+          "doc": "A row of oblations (bali)",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Anuradha: \"a row of oblations\", after Colebrooke"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "EARRING",
+          "id": 15,
+          "doc": "An ear-ring",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Jyeshtha: \"figured as a ring, or ear-ring\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "LION_TAIL",
+          "id": 16,
+          "doc": "A lion's tail",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Mula: \"represented by a lion's tail\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "ELEPHANT_TUSK",
+          "id": 17,
+          "doc": "An elephant's tusk",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on the Ashadhas: \"either of them alone is represented by an elephant's tusk\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "THREE_FOOTPRINTS",
+          "id": 18,
+          "doc": "Three footprints",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Shravana: \"three footprints, representatives of the three steps\" of Vishnu"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "DRUM",
+          "id": 19,
+          "doc": "A drum or tabor",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Dhanishtha and Revati: \"a drum or tabor\""
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "CIRCLE",
+          "id": 20,
+          "doc": "A circle",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on Shatabhisha: the sentence giving the figure is illegible in both 1860 scans read"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "TWINS",
+          "id": 21,
+          "doc": "Twins",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9",
+              "ref": "on the Bhadrapadas: the Muhurta-Chintamani \"calls the first a bed, and the second twins\""
             }
           ],
           "mark": "V",

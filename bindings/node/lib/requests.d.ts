@@ -578,6 +578,32 @@ export interface LimbAnglesRequest {
 }
 
 /**
+ * The request as a binding writes it.
+ */
+export interface LimbDetailsRequest {
+  readonly altitudeM?: number;
+  /**
+   * The calendar the dates are written in; Gregorian when left out.
+   */
+  readonly calendar?: Member<catalogue.Calendar> | null;
+  readonly first: DayAsked;
+  /**
+   * The last date; the first when left out. At most 366 dates in all.
+   */
+  readonly last?: DayAsked | null;
+  readonly latitudeDeg: number;
+  readonly longitudeDeg: number;
+  /**
+   * The clock's offset; or `zone`, not both.
+   */
+  readonly utcOffsetSeconds?: number | null;
+  /**
+   * The zone, each date on its own offset; or `utcOffsetSeconds`, not both.
+   */
+  readonly zone?: ZoneSpec | null;
+}
+
+/**
  * A birth star, whose navatara chakra is asked. The chakra reads no sky, so this is the whole request.
  */
 export interface NavataraRequest {
@@ -11457,6 +11483,7 @@ export interface RecordRequests {
   readonly 'almanac.firstYear': FirstYearQuery;
   readonly 'almanac.household': HouseholdQuery;
   readonly 'almanac.limbAngles': LimbAnglesRequest;
+  readonly 'almanac.limbDetails': LimbDetailsRequest;
   readonly 'almanac.navatara': NavataraRequest;
   readonly 'almanac.next': NextRequest;
   readonly 'almanac.observance': ObservanceRequest;

@@ -843,6 +843,12 @@
           "value": 175,
           "doc": "The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.",
           "key": "vela"
+        },
+        {
+          "name": "NakshatraSymbol",
+          "value": 176,
+          "doc": "The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member.",
+          "key": "nakshatra_symbol"
         }
       ],
       "source": "catalogue/catalogue.json"
@@ -8064,6 +8070,147 @@
           "value": 2,
           "doc": "Kaala ratri (kaalratri): the night's eighth ruled by Mercury, the Laabh choghadiya of the night, both of them on a Saturday night, whose first and last eighths are Mercury's",
           "key": "KAALA_RATRI"
+        }
+      ],
+      "source": "catalogue/catalogue.json"
+    },
+    {
+      "name": "NakshatraSymbol",
+      "doc": "The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member. Members are the catalogue's ids; the full key id is `(TS_KIND_NAKSHATRA_SYMBOL << 16) | member`.",
+      "repr": "u16",
+      "kind": "nakshatra_symbol",
+      "values": [
+        {
+          "name": "HorseHead",
+          "value": 0,
+          "doc": "A horse's head",
+          "key": "HORSE_HEAD"
+        },
+        {
+          "name": "Yoni",
+          "value": 1,
+          "doc": "The yoni",
+          "key": "YONI"
+        },
+        {
+          "name": "Razor",
+          "value": 2,
+          "doc": "A razor",
+          "key": "RAZOR"
+        },
+        {
+          "name": "Cart",
+          "value": 3,
+          "doc": "A wain or cart",
+          "key": "CART"
+        },
+        {
+          "name": "AntelopeHead",
+          "value": 4,
+          "doc": "An antelope's head",
+          "key": "ANTELOPE_HEAD"
+        },
+        {
+          "name": "Gem",
+          "value": 5,
+          "doc": "A gem",
+          "key": "GEM"
+        },
+        {
+          "name": "House",
+          "value": 6,
+          "doc": "A house",
+          "key": "HOUSE"
+        },
+        {
+          "name": "Arrow",
+          "value": 7,
+          "doc": "An arrow",
+          "key": "ARROW"
+        },
+        {
+          "name": "Wheel",
+          "value": 8,
+          "doc": "A wheel",
+          "key": "WHEEL"
+        },
+        {
+          "name": "Bed",
+          "value": 9,
+          "doc": "A bed or couch",
+          "key": "BED"
+        },
+        {
+          "name": "Hand",
+          "value": 10,
+          "doc": "A hand",
+          "key": "HAND"
+        },
+        {
+          "name": "Pearl",
+          "value": 11,
+          "doc": "A pearl",
+          "key": "PEARL"
+        },
+        {
+          "name": "CoralBead",
+          "value": 12,
+          "doc": "A coral bead",
+          "key": "CORAL_BEAD"
+        },
+        {
+          "name": "Gateway",
+          "value": 13,
+          "doc": "A decorated gateway (torana)",
+          "key": "GATEWAY"
+        },
+        {
+          "name": "RowOfOblations",
+          "value": 14,
+          "doc": "A row of oblations (bali)",
+          "key": "ROW_OF_OBLATIONS"
+        },
+        {
+          "name": "Earring",
+          "value": 15,
+          "doc": "An ear-ring",
+          "key": "EARRING"
+        },
+        {
+          "name": "LionTail",
+          "value": 16,
+          "doc": "A lion's tail",
+          "key": "LION_TAIL"
+        },
+        {
+          "name": "ElephantTusk",
+          "value": 17,
+          "doc": "An elephant's tusk",
+          "key": "ELEPHANT_TUSK"
+        },
+        {
+          "name": "ThreeFootprints",
+          "value": 18,
+          "doc": "Three footprints",
+          "key": "THREE_FOOTPRINTS"
+        },
+        {
+          "name": "Drum",
+          "value": 19,
+          "doc": "A drum or tabor",
+          "key": "DRUM"
+        },
+        {
+          "name": "Circle",
+          "value": 20,
+          "doc": "A circle",
+          "key": "CIRCLE"
+        },
+        {
+          "name": "Twins",
+          "value": 21,
+          "doc": "Twins",
+          "key": "TWINS"
         }
       ],
       "source": "catalogue/catalogue.json"
@@ -20814,6 +20961,57 @@
     {
       "name": "ts_almanac_sun_crossings",
       "doc": "The Sun's crossings of any altitudes on every date of a range (#547),\nanswered with `{value, provenance}` as canonical JSON.\n\n`value` is one `{date, altitudes}` a date, in order; each of\n`altitudes` is `{altitudeDeg, rises, sets, state}` in the order the\naltitudes were asked: the UTC Julian days the Sun's centre rises and\nsets through that altitude in the date's civil day, and `state`,\n`CROSSES`, `ALWAYS_ABOVE` or `ALWAYS_BELOW`. The altitude is geometric,\nof the disc's centre, without refraction: −6, −12 and −18 for the\ncivil, nautical and astronomical twilights, +6 for the golden hour's\nedge. The day's own sunrise is not moved.\n\n`request_json` is `{\"first\", \"last\", \"calendar\", \"latitudeDeg\",\n\"longitudeDeg\", \"altitudeM\", \"utcOffsetSeconds\" | \"zone\",\n\"altitudesDeg\"}`: dates as `{year, month, day}` in `calendar`\n(Gregorian when left out), `last` the first when left out, at most 366\ndates, and one to 16 altitudes between −90 and 90. A refusal is\n`INVALID_ARG` named under `sunCrossings`, or `OUT_OF_RANGE` on `to`; a\ncontext without an ephemeris is `CAPABILITY`.",
+      "safety": "`context` must be a live handle; `request_json` NUL-terminated;\n`out_json` valid for a write.",
+      "params": [
+        {
+          "name": "context",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "opaque",
+              "name": "TsContext"
+            },
+            "mutable": false
+          },
+          "role": "handle",
+          "meta": {}
+        },
+        {
+          "name": "request_json",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "char"
+            },
+            "mutable": false
+          },
+          "role": "string_in",
+          "meta": {}
+        },
+        {
+          "name": "out_json",
+          "ty": {
+            "kind": "pointer",
+            "to": {
+              "kind": "struct",
+              "name": "TsString"
+            },
+            "mutable": true
+          },
+          "role": "string_out",
+          "meta": {}
+        }
+      ],
+      "returns": {
+        "kind": "enum",
+        "name": "Status"
+      },
+      "meta": {},
+      "source": "crates/ffi/src/panchanga.rs"
+    },
+    {
+      "name": "ts_almanac_limb_details",
+      "doc": "Each day's limbs explained over a range of dates (#557), answered with\n`{value, provenance}` as canonical JSON.\n\n`value` is one record a date, in order: `date`, `sunrise` and\n`nextSunrise` (UTC Julian days), `atSunrise` (the Sun's and the Moon's\nsidereal longitudes then, with the elongation and the yoga's sum, in\ndegrees), and `tithi`, `nakshatra`, `yoga` and `karana`, each a list of\nthe members the day holds in order. A member is `{member, index, count,\nfromDeg, toDeg, whole, inside, sunrises}`: its place in its cycle from\n1 (a karana's half-tithi of the month, 1 to 60), the cycle's length,\nthe arc of the angle it stands for, when it ran and the part inside the\nday, and which of the day's two sunrises it held (`OPENING`, `NEXT`,\n`BOTH` a vriddhi, `NEITHER` a kshaya). A nakshatra adds `padas`, four\n`{pada, sign, fromDeg, toDeg, at}`: the navamsha sign and when the Moon\nwas in it.\n\n`request_json` is `{\"first\", \"last\", \"calendar\", \"latitudeDeg\",\n\"longitudeDeg\", \"altitudeM\", \"utcOffsetSeconds\" | \"zone\"}`: dates as\n`{year, month, day}` in `calendar` (Gregorian when left out), `last`\nthe first when left out, at most 366 dates. A refusal is `INVALID_ARG`\nnamed under `limbDetails`, or `OUT_OF_RANGE` on `to`; a context without\nan ephemeris is `CAPABILITY`.",
       "safety": "`context` must be a live handle; `request_json` NUL-terminated;\n`out_json` valid for a write.",
       "params": [
         {

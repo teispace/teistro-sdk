@@ -1632,6 +1632,33 @@ class NakshatraKey(enum.StrEnum):
     REVATI = "nakshatra.REVATI"
 
 
+class NakshatraSymbolKey(enum.StrEnum):
+    """A `nakshatra_symbol` as a message names it: the full catalogue key."""
+
+    HORSE_HEAD = "nakshatra_symbol.HORSE_HEAD"
+    YONI = "nakshatra_symbol.YONI"
+    RAZOR = "nakshatra_symbol.RAZOR"
+    CART = "nakshatra_symbol.CART"
+    ANTELOPE_HEAD = "nakshatra_symbol.ANTELOPE_HEAD"
+    GEM = "nakshatra_symbol.GEM"
+    HOUSE = "nakshatra_symbol.HOUSE"
+    ARROW = "nakshatra_symbol.ARROW"
+    WHEEL = "nakshatra_symbol.WHEEL"
+    BED = "nakshatra_symbol.BED"
+    HAND = "nakshatra_symbol.HAND"
+    PEARL = "nakshatra_symbol.PEARL"
+    CORAL_BEAD = "nakshatra_symbol.CORAL_BEAD"
+    GATEWAY = "nakshatra_symbol.GATEWAY"
+    ROW_OF_OBLATIONS = "nakshatra_symbol.ROW_OF_OBLATIONS"
+    EARRING = "nakshatra_symbol.EARRING"
+    LION_TAIL = "nakshatra_symbol.LION_TAIL"
+    ELEPHANT_TUSK = "nakshatra_symbol.ELEPHANT_TUSK"
+    THREE_FOOTPRINTS = "nakshatra_symbol.THREE_FOOTPRINTS"
+    DRUM = "nakshatra_symbol.DRUM"
+    CIRCLE = "nakshatra_symbol.CIRCLE"
+    TWINS = "nakshatra_symbol.TWINS"
+
+
 class NatureKey(enum.StrEnum):
     """A `nature` as a message names it: the full catalogue key."""
 
@@ -10043,6 +10070,11 @@ class MessagesSdkEntity:
         return MessagesSdkEntityNakshatra(self._r)
 
     @property
+    def nakshatra_symbol(self) -> MessagesSdkEntityNakshatraSymbol:
+        """The messages under `nakshatra_symbol`."""
+        return MessagesSdkEntityNakshatraSymbol(self._r)
+
+    @property
     def nature(self) -> MessagesSdkEntityNature:
         """The messages under `nature`."""
         return MessagesSdkEntityNature(self._r)
@@ -15055,6 +15087,124 @@ class MessagesSdkEntityNature:
     def neutral(self) -> EntityForms:
         """The forms of `nature.NEUTRAL` in the current locale."""
         return self._r.entity("nature.NEUTRAL")
+
+
+class MessagesSdkEntityNakshatraSymbol:
+    """The messages under `MessagesSdkEntityNakshatraSymbol`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    @property
+    def antelope_head(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.ANTELOPE_HEAD` in the current locale."""
+        return self._r.entity("nakshatra_symbol.ANTELOPE_HEAD")
+
+    @property
+    def arrow(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.ARROW` in the current locale."""
+        return self._r.entity("nakshatra_symbol.ARROW")
+
+    @property
+    def bed(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.BED` in the current locale."""
+        return self._r.entity("nakshatra_symbol.BED")
+
+    @property
+    def cart(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.CART` in the current locale."""
+        return self._r.entity("nakshatra_symbol.CART")
+
+    @property
+    def circle(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.CIRCLE` in the current locale."""
+        return self._r.entity("nakshatra_symbol.CIRCLE")
+
+    @property
+    def coral_bead(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.CORAL_BEAD` in the current locale."""
+        return self._r.entity("nakshatra_symbol.CORAL_BEAD")
+
+    @property
+    def drum(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.DRUM` in the current locale."""
+        return self._r.entity("nakshatra_symbol.DRUM")
+
+    @property
+    def earring(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.EARRING` in the current locale."""
+        return self._r.entity("nakshatra_symbol.EARRING")
+
+    @property
+    def elephant_tusk(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.ELEPHANT_TUSK` in the current locale."""
+        return self._r.entity("nakshatra_symbol.ELEPHANT_TUSK")
+
+    @property
+    def gateway(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.GATEWAY` in the current locale."""
+        return self._r.entity("nakshatra_symbol.GATEWAY")
+
+    @property
+    def gem(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.GEM` in the current locale."""
+        return self._r.entity("nakshatra_symbol.GEM")
+
+    @property
+    def hand(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.HAND` in the current locale."""
+        return self._r.entity("nakshatra_symbol.HAND")
+
+    @property
+    def horse_head(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.HORSE_HEAD` in the current locale."""
+        return self._r.entity("nakshatra_symbol.HORSE_HEAD")
+
+    @property
+    def house(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.HOUSE` in the current locale."""
+        return self._r.entity("nakshatra_symbol.HOUSE")
+
+    @property
+    def lion_tail(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.LION_TAIL` in the current locale."""
+        return self._r.entity("nakshatra_symbol.LION_TAIL")
+
+    @property
+    def pearl(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.PEARL` in the current locale."""
+        return self._r.entity("nakshatra_symbol.PEARL")
+
+    @property
+    def razor(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.RAZOR` in the current locale."""
+        return self._r.entity("nakshatra_symbol.RAZOR")
+
+    @property
+    def row_of_oblations(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.ROW_OF_OBLATIONS` in the current locale."""
+        return self._r.entity("nakshatra_symbol.ROW_OF_OBLATIONS")
+
+    @property
+    def three_footprints(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.THREE_FOOTPRINTS` in the current locale."""
+        return self._r.entity("nakshatra_symbol.THREE_FOOTPRINTS")
+
+    @property
+    def twins(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.TWINS` in the current locale."""
+        return self._r.entity("nakshatra_symbol.TWINS")
+
+    @property
+    def wheel(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.WHEEL` in the current locale."""
+        return self._r.entity("nakshatra_symbol.WHEEL")
+
+    @property
+    def yoni(self) -> EntityForms:
+        """The forms of `nakshatra_symbol.YONI` in the current locale."""
+        return self._r.entity("nakshatra_symbol.YONI")
 
 
 class MessagesSdkEntityNakshatra:

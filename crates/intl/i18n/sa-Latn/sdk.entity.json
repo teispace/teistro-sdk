@@ -10146,5 +10146,117 @@
       "prose": "Kālarātriḥ",
       "iast": "Kāla-rātri"
     }
+  },
+  "nakshatra_symbol": {
+    "HORSE_HEAD": {
+      "name": "Turagamukham",
+      "prose": "Turagamukham",
+      "iast": "turagamukham"
+    },
+    "YONI": {
+      "name": "Yoniḥ",
+      "prose": "Yoniḥ",
+      "iast": "yoniḥ"
+    },
+    "RAZOR": {
+      "name": "Kṣuraḥ",
+      "prose": "Kṣuraḥ",
+      "iast": "kṣuraḥ"
+    },
+    "CART": {
+      "name": "Śakaṭam",
+      "prose": "Śakaṭam",
+      "iast": "śakaṭam"
+    },
+    "ANTELOPE_HEAD": {
+      "name": "Mṛgaśiraḥ",
+      "prose": "Mṛgaśiraḥ",
+      "iast": "mṛgaśiraḥ"
+    },
+    "GEM": {
+      "name": "Maṇiḥ",
+      "prose": "Maṇiḥ",
+      "iast": "maṇiḥ"
+    },
+    "HOUSE": {
+      "name": "Gṛham",
+      "prose": "Gṛham",
+      "iast": "gṛham"
+    },
+    "ARROW": {
+      "name": "Śaraḥ",
+      "prose": "Śaraḥ",
+      "iast": "śaraḥ"
+    },
+    "WHEEL": {
+      "name": "Cakram",
+      "prose": "Cakram",
+      "iast": "cakram"
+    },
+    "BED": {
+      "name": "Khaṭvā",
+      "prose": "Khaṭvā",
+      "iast": "khaṭvā"
+    },
+    "HAND": {
+      "name": "Hastaḥ",
+      "prose": "Hastaḥ",
+      "iast": "hastaḥ"
+    },
+    "PEARL": {
+      "name": "Muktā",
+      "prose": "Muktā",
+      "iast": "muktā"
+    },
+    "CORAL_BEAD": {
+      "name": "Pravālam",
+      "prose": "Pravālam",
+      "iast": "pravālam"
+    },
+    "GATEWAY": {
+      "name": "Toraṇam",
+      "prose": "Toraṇam",
+      "iast": "toraṇam"
+    },
+    "ROW_OF_OBLATIONS": {
+      "name": "Baliḥ",
+      "prose": "Baliḥ",
+      "iast": "baliḥ"
+    },
+    "EARRING": {
+      "name": "Kuṇḍalam",
+      "prose": "Kuṇḍalam",
+      "iast": "kuṇḍalam"
+    },
+    "LION_TAIL": {
+      "name": "Siṃhapuccham",
+      "prose": "Siṃhapuccham",
+      "iast": "siṃhapuccham"
+    },
+    "ELEPHANT_TUSK": {
+      "name": "Gajadantaḥ",
+      "prose": "Gajadantaḥ",
+      "iast": "gajadantaḥ"
+    },
+    "THREE_FOOTPRINTS": {
+      "name": "Tripadam",
+      "prose": "Tripadam",
+      "iast": "tripadam"
+    },
+    "DRUM": {
+      "name": "Mṛdaṅgaḥ",
+      "prose": "Mṛdaṅgaḥ",
+      "iast": "mṛdaṅgaḥ"
+    },
+    "CIRCLE": {
+      "name": "Vṛttam",
+      "prose": "Vṛttam",
+      "iast": "vṛttam"
+    },
+    "TWINS": {
+      "name": "Yamalam",
+      "prose": "Yamalam",
+      "iast": "yamalam"
+    }
   }
 }
