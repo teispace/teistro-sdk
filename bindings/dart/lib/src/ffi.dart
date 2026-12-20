@@ -2266,10 +2266,14 @@ typedef TsAlmanacSunCrossingsNative = ffi.Int32 Function(ffi.Pointer<Context>, f
 typedef TsAlmanacSunCrossingsDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsAlmanacLimbDetailsNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsAlmanacLimbDetailsDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
+typedef TsAlmanacRangeSpansNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
+typedef TsAlmanacRangeSpansDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsAlmanacBlackoutsNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsAlmanacBlackoutsDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsAlmanacSkyStateNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsAlmanacSkyStateDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
+typedef TsAlmanacDaySeriesNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
+typedef TsAlmanacDaySeriesDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsNaamMilanNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<BlobStruct>);
 typedef TsNaamMilanDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<BlobStruct>);
 typedef TsMatchingBandNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
@@ -2432,8 +2436,10 @@ final class TeistroLibrary {
         ts_almanac_limb_angles = library.lookupFunction<TsAlmanacLimbAnglesNative, TsAlmanacLimbAnglesDart>('ts_almanac_limb_angles'),
         ts_almanac_sun_crossings = library.lookupFunction<TsAlmanacSunCrossingsNative, TsAlmanacSunCrossingsDart>('ts_almanac_sun_crossings'),
         ts_almanac_limb_details = library.lookupFunction<TsAlmanacLimbDetailsNative, TsAlmanacLimbDetailsDart>('ts_almanac_limb_details'),
+        ts_almanac_range_spans = library.lookupFunction<TsAlmanacRangeSpansNative, TsAlmanacRangeSpansDart>('ts_almanac_range_spans'),
         ts_almanac_blackouts = library.lookupFunction<TsAlmanacBlackoutsNative, TsAlmanacBlackoutsDart>('ts_almanac_blackouts'),
         ts_almanac_sky_state = library.lookupFunction<TsAlmanacSkyStateNative, TsAlmanacSkyStateDart>('ts_almanac_sky_state'),
+        ts_almanac_day_series = library.lookupFunction<TsAlmanacDaySeriesNative, TsAlmanacDaySeriesDart>('ts_almanac_day_series'),
         ts_naam_milan = library.lookupFunction<TsNaamMilanNative, TsNaamMilanDart>('ts_naam_milan'),
         ts_matching_band = library.lookupFunction<TsMatchingBandNative, TsMatchingBandDart>('ts_matching_band'),
         ts_chart_relocated = library.lookupFunction<TsChartRelocatedNative, TsChartRelocatedDart>('ts_chart_relocated'),
@@ -3591,6 +3597,29 @@ final class TeistroLibrary {
   /// an ephemeris is `CAPABILITY`.
   final TsAlmanacLimbDetailsDart ts_almanac_limb_details;
 
+  /// The spans of a range of days by kind (#555), answered with `{value,
+  /// provenance}` as canonical JSON.
+  ///
+  /// `value` is a list of `{kind, member, from, to}`, each kind's spans in
+  /// the order the kinds were asked and each kind's in the order they
+  /// begin: UTC Julian days, joined across the days' boundaries where the
+  /// same member runs on and clipped to the range, from the first day's
+  /// opening to the last day's close. `kind` is `PANCHAKA` (one span a run,
+  /// `member` its name under `panchanga.panchaka_name`, left out when
+  /// unnamed or under `NONE`), `BHADRA` (the vishti karana, no member),
+  /// `KHARMAS` (the Sun in Sagittarius or Pisces, `member` the sign),
+  /// `MALMAS` (the adhika month, `member` its amanta name) or `RIKTA`
+  /// (`member` the tithi); a member is a full catalogue key.
+  ///
+  /// `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+  /// "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone", "kinds"}`:
+  /// dates as `{year, month, day}` in `calendar` (Gregorian when left out),
+  /// `last` the first when left out, at most 366 dates, and at least one
+  /// kind. A refusal is `INVALID_ARG` named under `rangeSpans`, or
+  /// `OUT_OF_RANGE` on `to`; a context without an ephemeris is
+  /// `CAPABILITY`.
+  final TsAlmanacRangeSpansDart ts_almanac_range_spans;
+
   /// The blackouts the Sun and the Moon make over a range of civil days by
   /// the context's profile (SR-138, `03-design/panchanga-reach.md` §2),
   /// answered with `{value, provenance}` as canonical JSON.
@@ -3629,6 +3658,24 @@ final class TeistroLibrary {
   /// A refusal is `INVALID_ARG` named under `skyState`; a context without
   /// an ephemeris is `CAPABILITY`, a classical one `UNSUPPORTED`.
   final TsAlmanacSkyStateDart ts_almanac_sky_state;
+
+  /// A day's full series from sunrise to sunrise (#556), answered with
+  /// `{value, provenance}` as canonical JSON.
+  ///
+  /// `value` is `{date, sunrise, sunset, nextSunrise, windows}`: each window
+  /// `{kind, member?, number?, from, to, daytime, nature?, counted?}` in the
+  /// order they begin, `kind` one of `CHOGHADIYA`, `MUHURTA`, `RAHU_KAALA`,
+  /// `YAMAGHANDA`, `GULIKA_KAALA`, `ABHIJIT`, `BRAHMA_MUHURTA`,
+  /// `DURMUHURTA`, `VARJYAM`, `AMRIT_KALAM`, `HORA`, `VARA_VELA`,
+  /// `KAALA_VELA`, `KAALA_RATRI`, `AGNI_VASA`, `SHIVA_VASA`, `CHANDRA_VASA`,
+  /// `RAHU_VASA` and `BHADRA_VASA`; `member` a catalogue full key, `nature`
+  /// a `period_nature` key and `counted` how a vasa is counted.
+  ///
+  /// `request_json` is `{"date", "calendar"?, "latitudeDeg", "longitudeDeg",
+  /// "altitudeM", "utcOffsetSeconds" | "zone"}`. A refusal is `INVALID_ARG`
+  /// named under `daySeries`; a context without an ephemeris is
+  /// `CAPABILITY`.
+  final TsAlmanacDaySeriesDart ts_almanac_day_series;
 
   /// Matches two names star to star (naam milan) and answers with the
   /// `naam` blob: each name's first syllable in the śatapada cakra, the
@@ -9024,6 +9071,38 @@ final class TeistroContext implements ffi.Finalizable {
     });
   }
 
+  /// The spans of a range of days by kind (#555), answered with `{value,
+  /// provenance}` as canonical JSON.
+  ///
+  /// `value` is a list of `{kind, member, from, to}`, each kind's spans in
+  /// the order the kinds were asked and each kind's in the order they
+  /// begin: UTC Julian days, joined across the days' boundaries where the
+  /// same member runs on and clipped to the range, from the first day's
+  /// opening to the last day's close. `kind` is `PANCHAKA` (one span a run,
+  /// `member` its name under `panchanga.panchaka_name`, left out when
+  /// unnamed or under `NONE`), `BHADRA` (the vishti karana, no member),
+  /// `KHARMAS` (the Sun in Sagittarius or Pisces, `member` the sign),
+  /// `MALMAS` (the adhika month, `member` its amanta name) or `RIKTA`
+  /// (`member` the tithi); a member is a full catalogue key.
+  ///
+  /// `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+  /// "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone", "kinds"}`:
+  /// dates as `{year, month, day}` in `calendar` (Gregorian when left out),
+  /// `last` the first when left out, at most 366 dates, and at least one
+  /// kind. A refusal is `INVALID_ARG` named under `rangeSpans`, or
+  /// `OUT_OF_RANGE` on `to`; a context without an ephemeris is
+  /// `CAPABILITY`.
+  String almanacRangeSpans(String requestJson) {
+    _alive();
+    return pkg_ffi.using((arena) {
+        final rawrequestJson = requestJson.toNativeUtf8(allocator: arena).cast<ffi.Char>();
+        final outJson = arena<StringStruct>();
+        final status = _lib.ts_almanac_range_spans(_handle, rawrequestJson, outJson);
+        if (status != 0) _fail(status);
+        return _takeString(_lib, outJson);
+    });
+  }
+
   /// The blackouts the Sun and the Moon make over a range of civil days by
   /// the context's profile (SR-138, `03-design/panchanga-reach.md` §2),
   /// answered with `{value, provenance}` as canonical JSON.
@@ -9076,6 +9155,33 @@ final class TeistroContext implements ffi.Finalizable {
         final rawrequestJson = requestJson.toNativeUtf8(allocator: arena).cast<ffi.Char>();
         final outJson = arena<StringStruct>();
         final status = _lib.ts_almanac_sky_state(_handle, rawrequestJson, outJson);
+        if (status != 0) _fail(status);
+        return _takeString(_lib, outJson);
+    });
+  }
+
+  /// A day's full series from sunrise to sunrise (#556), answered with
+  /// `{value, provenance}` as canonical JSON.
+  ///
+  /// `value` is `{date, sunrise, sunset, nextSunrise, windows}`: each window
+  /// `{kind, member?, number?, from, to, daytime, nature?, counted?}` in the
+  /// order they begin, `kind` one of `CHOGHADIYA`, `MUHURTA`, `RAHU_KAALA`,
+  /// `YAMAGHANDA`, `GULIKA_KAALA`, `ABHIJIT`, `BRAHMA_MUHURTA`,
+  /// `DURMUHURTA`, `VARJYAM`, `AMRIT_KALAM`, `HORA`, `VARA_VELA`,
+  /// `KAALA_VELA`, `KAALA_RATRI`, `AGNI_VASA`, `SHIVA_VASA`, `CHANDRA_VASA`,
+  /// `RAHU_VASA` and `BHADRA_VASA`; `member` a catalogue full key, `nature`
+  /// a `period_nature` key and `counted` how a vasa is counted.
+  ///
+  /// `request_json` is `{"date", "calendar"?, "latitudeDeg", "longitudeDeg",
+  /// "altitudeM", "utcOffsetSeconds" | "zone"}`. A refusal is `INVALID_ARG`
+  /// named under `daySeries`; a context without an ephemeris is
+  /// `CAPABILITY`.
+  String almanacDaySeries(String requestJson) {
+    _alive();
+    return pkg_ffi.using((arena) {
+        final rawrequestJson = requestJson.toNativeUtf8(allocator: arena).cast<ffi.Char>();
+        final outJson = arena<StringStruct>();
+        final status = _lib.ts_almanac_day_series(_handle, rawrequestJson, outJson);
         if (status != 0) _fail(status);
         return _takeString(_lib, outJson);
     });

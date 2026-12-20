@@ -13,8 +13,9 @@ import java.util.Objects;
  *
  * @param id The place's id, as an answer gave it.
  * @param lang The language to name it in, or `null`. Null leaves the SDK's default.
+ * @param line The id line `id` belongs to (`NamedPlace::line`, SR-171): only data of that line answers, and an id another line numbers is not found; left out for any line. Null leaves the SDK's default.
  */
-public record PlaceLookup(String id, String lang) implements RequestJson {
+public record PlaceLookup(String id, String lang, String line) implements RequestJson {
     /**
      * Checks a required field is present and a whole number fits its width, and
      * copies a list or a map so the record's own cannot change.
@@ -33,7 +34,7 @@ public record PlaceLookup(String id, String lang) implements RequestJson {
      * @param id The place's id, as an answer gave it.
      */
     public PlaceLookup(String id) {
-        this(id, null);
+        this(id, null, null);
     }
 
     /**
@@ -50,6 +51,7 @@ public record PlaceLookup(String id, String lang) implements RequestJson {
     public static final class Builder {
         private String id;
         private String lang;
+        private String line;
 
         private Builder() {}
 
@@ -76,13 +78,24 @@ public record PlaceLookup(String id, String lang) implements RequestJson {
         }
 
         /**
+         * Sets {@code line}.
+         *
+         * @param line The id line `id` belongs to (`NamedPlace::line`, SR-171): only data of that line answers, and an id another line numbers is not found; left out for any line. Null leaves the SDK's default.
+         * @return this builder
+         */
+        public Builder line(String line) {
+            this.line = line;
+            return this;
+        }
+
+        /**
          * The record.
          *
          * @return the record
          * @throws NullPointerException naming a required field left unset
          */
         public PlaceLookup build() {
-            return new PlaceLookup(id, lang);
+            return new PlaceLookup(id, lang, line);
         }
     }
 
@@ -97,7 +110,8 @@ public record PlaceLookup(String id, String lang) implements RequestJson {
         Map<String, Object> json = Read.object(raw, "PlaceLookup");
         return new PlaceLookup(
             Read.text(Read.required(json.get("id"), "PlaceLookup.id"), "PlaceLookup.id"),
-            Read.orNull(json.get("lang"), present -> Read.text(present, "PlaceLookup.lang")));
+            Read.orNull(json.get("lang"), present -> Read.text(present, "PlaceLookup.lang")),
+            Read.orNull(json.get("line"), present -> Read.text(present, "PlaceLookup.line")));
     }
 
     @Override
@@ -106,6 +120,9 @@ public record PlaceLookup(String id, String lang) implements RequestJson {
         json.put("id", id);
         if (lang != null) {
             json.put("lang", lang);
+        }
+        if (line != null) {
+            json.put("line", line);
         }
         return json;
     }

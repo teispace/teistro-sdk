@@ -13,8 +13,9 @@ import java.util.Objects;
  *
  * @param id The place's id, as an answer gave it.
  * @param langs The languages to choose a name in (`ne`, `en`, `hi`, `sa`); empty for none. Null leaves the SDK's default.
+ * @param line The id line `id` belongs to (`NamedPlace::line`, SR-171): only data of that line answers, and an id another line numbers is not found; left out for any line. Null leaves the SDK's default.
  */
-public record PlaceNamesRequest(String id, List<String> langs) implements RequestJson {
+public record PlaceNamesRequest(String id, List<String> langs, String line) implements RequestJson {
     /**
      * Checks a required field is present and a whole number fits its width, and
      * copies a list or a map so the record's own cannot change.
@@ -34,7 +35,7 @@ public record PlaceNamesRequest(String id, List<String> langs) implements Reques
      * @param id The place's id, as an answer gave it.
      */
     public PlaceNamesRequest(String id) {
-        this(id, null);
+        this(id, null, null);
     }
 
     /**
@@ -51,6 +52,7 @@ public record PlaceNamesRequest(String id, List<String> langs) implements Reques
     public static final class Builder {
         private String id;
         private List<String> langs;
+        private String line;
 
         private Builder() {}
 
@@ -77,13 +79,24 @@ public record PlaceNamesRequest(String id, List<String> langs) implements Reques
         }
 
         /**
+         * Sets {@code line}.
+         *
+         * @param line The id line `id` belongs to (`NamedPlace::line`, SR-171): only data of that line answers, and an id another line numbers is not found; left out for any line. Null leaves the SDK's default.
+         * @return this builder
+         */
+        public Builder line(String line) {
+            this.line = line;
+            return this;
+        }
+
+        /**
          * The record.
          *
          * @return the record
          * @throws NullPointerException naming a required field left unset
          */
         public PlaceNamesRequest build() {
-            return new PlaceNamesRequest(id, langs);
+            return new PlaceNamesRequest(id, langs, line);
         }
     }
 
@@ -98,7 +111,8 @@ public record PlaceNamesRequest(String id, List<String> langs) implements Reques
         Map<String, Object> json = Read.object(raw, "PlaceNamesRequest");
         return new PlaceNamesRequest(
             Read.text(Read.required(json.get("id"), "PlaceNamesRequest.id"), "PlaceNamesRequest.id"),
-            Read.orNull(json.get("langs"), present -> Read.list(present, "PlaceNamesRequest.langs", item0 -> Read.text(item0, "PlaceNamesRequest.langs"))));
+            Read.orNull(json.get("langs"), present -> Read.list(present, "PlaceNamesRequest.langs", item0 -> Read.text(item0, "PlaceNamesRequest.langs"))),
+            Read.orNull(json.get("line"), present -> Read.text(present, "PlaceNamesRequest.line")));
     }
 
     @Override
@@ -107,6 +121,9 @@ public record PlaceNamesRequest(String id, List<String> langs) implements Reques
         json.put("id", id);
         if (langs != null) {
             json.put("langs", langs);
+        }
+        if (line != null) {
+            json.put("line", line);
         }
         return json;
     }

@@ -11,12 +11,13 @@ import java.util.Objects;
 /**
  * Who answers a resolution, and from which data.
  *
+ * @param attributions The credits its data asks to be shown wherever the data is (an About screen): each pack's or dataset's notice, highest precedence first, a notice two packs share given once; left out where the data asks none (SR-171). Null leaves the SDK's default.
  * @param dataVersion The release of the data it answered from (`2026.11.0`).
  * @param name The provider's name.
  * @param tzdb The tzdb release its zone names come from (`2026c`), or `null` where it does not say. Null leaves the SDK's default.
  * @param version The provider's own version, its code's.
  */
-public record GeoSource(String dataVersion, String name, String tzdb, String version) implements RequestJson {
+public record GeoSource(List<String> attributions, String dataVersion, String name, String tzdb, String version) implements RequestJson {
     /**
      * Checks a required field is present and a whole number fits its width, and
      * copies a list or a map so the record's own cannot change.
@@ -25,6 +26,7 @@ public record GeoSource(String dataVersion, String name, String tzdb, String ver
      * @throws NullPointerException naming the required field that is missing
      */
     public GeoSource {
+        attributions = attributions == null ? null : List.copyOf(attributions);
         Objects.requireNonNull(dataVersion, "`GeoSource.dataVersion` is required");
         Objects.requireNonNull(name, "`GeoSource.name` is required");
         Objects.requireNonNull(version, "`GeoSource.version` is required");
@@ -39,7 +41,7 @@ public record GeoSource(String dataVersion, String name, String tzdb, String ver
      * @param version The provider's own version, its code's.
      */
     public GeoSource(String dataVersion, String name, String version) {
-        this(dataVersion, name, null, version);
+        this(null, dataVersion, name, null, version);
     }
 
     /**
@@ -54,12 +56,24 @@ public record GeoSource(String dataVersion, String name, String tzdb, String ver
 
     /** Builds a {@link GeoSource} a field at a time. */
     public static final class Builder {
+        private List<String> attributions;
         private String dataVersion;
         private String name;
         private String tzdb;
         private String version;
 
         private Builder() {}
+
+        /**
+         * Sets {@code attributions}.
+         *
+         * @param attributions The credits its data asks to be shown wherever the data is (an About screen): each pack's or dataset's notice, highest precedence first, a notice two packs share given once; left out where the data asks none (SR-171). Null leaves the SDK's default.
+         * @return this builder
+         */
+        public Builder attributions(List<String> attributions) {
+            this.attributions = attributions;
+            return this;
+        }
 
         /**
          * Sets {@code dataVersion}.
@@ -112,7 +126,7 @@ public record GeoSource(String dataVersion, String name, String tzdb, String ver
          * @throws NullPointerException naming a required field left unset
          */
         public GeoSource build() {
-            return new GeoSource(dataVersion, name, tzdb, version);
+            return new GeoSource(attributions, dataVersion, name, tzdb, version);
         }
     }
 
@@ -126,6 +140,7 @@ public record GeoSource(String dataVersion, String name, String tzdb, String ver
     public static GeoSource of(Object raw) {
         Map<String, Object> json = Read.object(raw, "GeoSource");
         return new GeoSource(
+            Read.orNull(json.get("attributions"), present -> Read.list(present, "GeoSource.attributions", item0 -> Read.text(item0, "GeoSource.attributions"))),
             Read.text(Read.required(json.get("dataVersion"), "GeoSource.dataVersion"), "GeoSource.dataVersion"),
             Read.text(Read.required(json.get("name"), "GeoSource.name"), "GeoSource.name"),
             Read.orNull(json.get("tzdb"), present -> Read.text(present, "GeoSource.tzdb")),
@@ -135,6 +150,9 @@ public record GeoSource(String dataVersion, String name, String tzdb, String ver
     @Override
     public Object toJson() {
         Map<String, Object> json = new LinkedHashMap<>();
+        if (attributions != null) {
+            json.put("attributions", attributions);
+        }
         json.put("dataVersion", dataVersion);
         json.put("name", name);
         if (tzdb != null) {

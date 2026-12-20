@@ -87,8 +87,8 @@ mod changes;
 mod day_plan;
 mod digest;
 mod disagreement;
-mod range_spans;
 mod limb_details;
+mod range_spans;
 mod sun_crossings;
 // The finders (A2-1): an election search, an observance under each
 // tradition, and a day for many people.

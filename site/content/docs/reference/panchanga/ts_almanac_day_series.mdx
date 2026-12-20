@@ -1,0 +1,34 @@
+---
+title: ts_almanac_day_series
+description: "A day's full series from sunrise to sunrise (#556), answered with `{value, provenance}` as canonical JSON."
+---
+
+A day's full series from sunrise to sunrise (#556), answered with `{value, provenance}` as canonical JSON.
+
+`value` is `{date, sunrise, sunset, nextSunrise, windows}`: each window `{kind, member?, number?, from, to, daytime, nature?, counted?}` in the order they begin, `kind` one of `CHOGHADIYA`, `MUHURTA`, `RAHU_KAALA`, `YAMAGHANDA`, `GULIKA_KAALA`, `ABHIJIT`, `BRAHMA_MUHURTA`, `DURMUHURTA`, `VARJYAM`, `AMRIT_KALAM`, `HORA`, `VARA_VELA`, `KAALA_VELA`, `KAALA_RATRI`, `AGNI_VASA`, `SHIVA_VASA`, `CHANDRA_VASA`, `RAHU_VASA` and `BHADRA_VASA`; `member` a catalogue full key, `nature` a `period_nature` key and `counted` how a vasa is counted.
+
+`request_json` is `{"date", "calendar"?, "latitudeDeg", "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone"}`. A refusal is `INVALID_ARG` named under `daySeries`; a context without an ephemeris is `CAPABILITY`.
+
+```c
+ts_status ts_almanac_day_series(const ts_context * context, const char * request_json, ts_string * out_json);
+```
+
+No operation of a context calls this by name. A binding calls it itself, opening the library, freeing what the library handed back or reading an error, or offers it outside a context, as the library's version and the fixed-day arithmetic are.
+
+## Parameters
+
+| name | type | role | what it carries |
+|---|---|---|---|
+| `context` | `const ts_context *` | the handle | — |
+| `request_json` | `const char *` | a string read | — |
+| `out_json` | `ts_string *` | receives a string | — |
+
+## What it hands back
+
+`json`. The call returns a status; a status other than `TS_STATUS_OK` means nothing was written.
+
+## Safety
+
+`context` must be a live handle; `request_json` NUL-terminated; `out_json` valid for a write.
+
+Declared in `crates/ffi/src/panchanga.rs`.

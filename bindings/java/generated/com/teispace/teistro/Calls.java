@@ -2026,6 +2026,41 @@ final class Calls {
     }
 
     /**
+     * `ts_almanac_range_spans`: The spans of a range of days by kind (#555), answered with `{value,
+     * provenance}` as canonical JSON.
+     *
+     * `value` is a list of `{kind, member, from, to}`, each kind's spans in
+     * the order the kinds were asked and each kind's in the order they
+     * begin: UTC Julian days, joined across the days' boundaries where the
+     * same member runs on and clipped to the range, from the first day's
+     * opening to the last day's close. `kind` is `PANCHAKA` (one span a run,
+     * `member` its name under `panchanga.panchaka_name`, left out when
+     * unnamed or under `NONE`), `BHADRA` (the vishti karana, no member),
+     * `KHARMAS` (the Sun in Sagittarius or Pisces, `member` the sign),
+     * `MALMAS` (the adhika month, `member` its amanta name) or `RIKTA`
+     * (`member` the tithi); a member is a full catalogue key.
+     *
+     * `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+     * "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone", "kinds"}`:
+     * dates as `{year, month, day}` in `calendar` (Gregorian when left out),
+     * `last` the first when left out, at most 366 dates, and at least one
+     * kind. A refusal is `INVALID_ARG` named under `rangeSpans`, or
+     * `OUT_OF_RANGE` on `to`; a context without an ephemeris is
+     * `CAPABILITY`.
+     */
+    static String almanacRangeSpans(Native lib, MemorySegment context, String requestJson) {
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment requestJsonRaw = Boundary.cString(arena, Objects.requireNonNull(requestJson, "requestJson"));
+            MemorySegment outJson = arena.allocate(Native.TsString.LAYOUT);
+            int status = Boundary.call(() -> (int) lib.ts_almanac_range_spans.invokeExact(context, requestJsonRaw, outJson));
+            if (status != 0) {
+                throw refused(lib, context, status);
+            }
+            return owned(lib, outJson);
+        }
+    }
+
+    /**
      * `ts_almanac_blackouts`: The blackouts the Sun and the Moon make over a range of civil days by
      * the context's profile (SR-138, `03-design/panchanga-reach.md` §2),
      * answered with `{value, provenance}` as canonical JSON.
@@ -2081,6 +2116,36 @@ final class Calls {
             MemorySegment requestJsonRaw = Boundary.cString(arena, Objects.requireNonNull(requestJson, "requestJson"));
             MemorySegment outJson = arena.allocate(Native.TsString.LAYOUT);
             int status = Boundary.call(() -> (int) lib.ts_almanac_sky_state.invokeExact(context, requestJsonRaw, outJson));
+            if (status != 0) {
+                throw refused(lib, context, status);
+            }
+            return owned(lib, outJson);
+        }
+    }
+
+    /**
+     * `ts_almanac_day_series`: A day's full series from sunrise to sunrise (#556), answered with
+     * `{value, provenance}` as canonical JSON.
+     *
+     * `value` is `{date, sunrise, sunset, nextSunrise, windows}`: each window
+     * `{kind, member?, number?, from, to, daytime, nature?, counted?}` in the
+     * order they begin, `kind` one of `CHOGHADIYA`, `MUHURTA`, `RAHU_KAALA`,
+     * `YAMAGHANDA`, `GULIKA_KAALA`, `ABHIJIT`, `BRAHMA_MUHURTA`,
+     * `DURMUHURTA`, `VARJYAM`, `AMRIT_KALAM`, `HORA`, `VARA_VELA`,
+     * `KAALA_VELA`, `KAALA_RATRI`, `AGNI_VASA`, `SHIVA_VASA`, `CHANDRA_VASA`,
+     * `RAHU_VASA` and `BHADRA_VASA`; `member` a catalogue full key, `nature`
+     * a `period_nature` key and `counted` how a vasa is counted.
+     *
+     * `request_json` is `{"date", "calendar"?, "latitudeDeg", "longitudeDeg",
+     * "altitudeM", "utcOffsetSeconds" | "zone"}`. A refusal is `INVALID_ARG`
+     * named under `daySeries`; a context without an ephemeris is
+     * `CAPABILITY`.
+     */
+    static String almanacDaySeries(Native lib, MemorySegment context, String requestJson) {
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment requestJsonRaw = Boundary.cString(arena, Objects.requireNonNull(requestJson, "requestJson"));
+            MemorySegment outJson = arena.allocate(Native.TsString.LAYOUT);
+            int status = Boundary.call(() -> (int) lib.ts_almanac_day_series.invokeExact(context, requestJsonRaw, outJson));
             if (status != 0) {
                 throw refused(lib, context, status);
             }

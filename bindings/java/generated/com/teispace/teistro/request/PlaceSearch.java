@@ -15,8 +15,9 @@ import java.util.Objects;
  * @param lang The language to name each place in (`ne`, `en-Latn`), or `null` for its canonical name. Null leaves the SDK's default.
  * @param limit The most places to answer, 1 to 100; 10 when left out. Null leaves the SDK's default.
  * @param query The text as typed, in any script; after a comma it names a parent (`Kathmandu, Bagmati`).
+ * @param strict Rank in strict tiers (SR-171): every exact name first, then every prefix, then the rest, each tier ranked within itself, rather than by one score across them; written only when true, and a provider without tiers ranks as it always does. Null leaves the SDK's default.
  */
-public record PlaceSearch(SearchFocus focus, String lang, Long limit, String query) implements RequestJson {
+public record PlaceSearch(SearchFocus focus, String lang, Long limit, String query, Boolean strict) implements RequestJson {
     /**
      * Checks a required field is present and a whole number fits its width, and
      * copies a list or a map so the record's own cannot change.
@@ -38,7 +39,7 @@ public record PlaceSearch(SearchFocus focus, String lang, Long limit, String que
      * @param query The text as typed, in any script; after a comma it names a parent (`Kathmandu, Bagmati`).
      */
     public PlaceSearch(String query) {
-        this(null, null, null, query);
+        this(null, null, null, query, null);
     }
 
     /**
@@ -57,6 +58,7 @@ public record PlaceSearch(SearchFocus focus, String lang, Long limit, String que
         private String lang;
         private Long limit;
         private String query;
+        private Boolean strict;
 
         private Builder() {}
 
@@ -105,13 +107,24 @@ public record PlaceSearch(SearchFocus focus, String lang, Long limit, String que
         }
 
         /**
+         * Sets {@code strict}.
+         *
+         * @param strict Rank in strict tiers (SR-171): every exact name first, then every prefix, then the rest, each tier ranked within itself, rather than by one score across them; written only when true, and a provider without tiers ranks as it always does. Null leaves the SDK's default.
+         * @return this builder
+         */
+        public Builder strict(boolean strict) {
+            this.strict = strict;
+            return this;
+        }
+
+        /**
          * The record.
          *
          * @return the record
          * @throws NullPointerException naming a required field left unset
          */
         public PlaceSearch build() {
-            return new PlaceSearch(focus, lang, limit, query);
+            return new PlaceSearch(focus, lang, limit, query, strict);
         }
     }
 
@@ -128,7 +141,8 @@ public record PlaceSearch(SearchFocus focus, String lang, Long limit, String que
             Read.orNull(json.get("focus"), present -> SearchFocus.of(present)),
             Read.orNull(json.get("lang"), present -> Read.text(present, "PlaceSearch.lang")),
             Read.orNull(json.get("limit"), present -> Read.integer(present, "PlaceSearch.limit")),
-            Read.text(Read.required(json.get("query"), "PlaceSearch.query"), "PlaceSearch.query"));
+            Read.text(Read.required(json.get("query"), "PlaceSearch.query"), "PlaceSearch.query"),
+            Read.orNull(json.get("strict"), present -> Read.bool(present, "PlaceSearch.strict")));
     }
 
     @Override
@@ -144,6 +158,9 @@ public record PlaceSearch(SearchFocus focus, String lang, Long limit, String que
             json.put("limit", limit);
         }
         json.put("query", query);
+        if (strict != null) {
+            json.put("strict", strict);
+        }
         return json;
     }
 }
