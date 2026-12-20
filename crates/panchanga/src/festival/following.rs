@@ -44,7 +44,7 @@ pub struct FollowingRule {
     /// a field no source gives stays unset, and a rule with none leaves it out.
     #[serde(default, skip_serializing_if = "FestivalMeta::is_empty")]
     pub meta: FestivalMeta,
-    /// What the rule's day rests on (#537), as [`FestivalRule::basis`]
+    /// What the rule's day rests on (#537), as [`super::FestivalRule::basis`]
     /// says: a counted day rests on the print that counts it, or on a
     /// text that does.
     #[serde(default, skip_serializing_if = "Option::is_none")]
