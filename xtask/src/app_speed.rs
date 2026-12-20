@@ -70,6 +70,18 @@ pub(crate) fn recorded_commit(root: &Path) -> String {
 /// How far past its budget a median may run before the gate fails it.
 const CEILING: f64 = 2.0;
 
+/// The class a device record names when every core it runs is a
+/// Cortex-A53, A55 or A35: the consumer's reference low-end Android
+/// (`app_speed_device`).
+pub(crate) const LOW_END: &str = "low-end";
+
+/// How much slower than a laptop core the budgets allow a low-end core:
+/// the consumer's brief puts a Cortex-A53 or A55 at five to eight times
+/// slower than an M2 Pro on one thread, an estimate, and the gate takes
+/// the upper end until a record measures it (the page prints the measured
+/// ratio beside it).
+const LOW_END_RATIO: f64 = 8.0;
+
 /// The least share of linear throughput a thread count up to
 /// [`FLOOR_THREADS`] keeps: a context that waited on another's lock would
 /// fall to a half at two threads and a quarter at four.
@@ -215,6 +227,15 @@ struct Record {
     parallelism: usize,
     #[serde(default)]
     scaling: Vec<Scaling>,
+    /// What kind of machine a device record was taken on: `low-end`,
+    /// `phone`, `emulator` or `simulator`; empty in a desktop record and
+    /// in one taken before the field was added.
+    #[serde(default)]
+    class: String,
+    /// The device's cores as `/proc/cpuinfo` names them (`Cortex-A55`), in
+    /// order; empty where it was not read.
+    #[serde(default)]
+    cores: Vec<String>,
 }
 
 /// A setup's month grid on a number of threads, a context each.
@@ -247,6 +268,16 @@ impl Timing {
 }
 
 impl Record {
+    /// How much the record's budgets are scaled: [`LOW_END_RATIO`] on a
+    /// low-end device, one elsewhere.
+    fn scale(&self) -> f64 {
+        if self.class == LOW_END {
+            LOW_END_RATIO
+        } else {
+            1.0
+        }
+    }
+
     fn timing(&self, setup: &str, request: &str) -> Option<&Timing> {
         self.timings
             .iter()
@@ -290,7 +321,7 @@ fn breaches(records: &[(String, Record)]) -> Vec<String> {
             }
         }
         for request in &REQUESTS {
-            let Some(budget) = request.budget else {
+            let Some(budget) = request.budget.map(|budget| budget * record.scale()) else {
                 continue;
             };
             if DESKTOP_ONLY.contains(&request.key) && !name.starts_with("desktop-") {
@@ -400,7 +431,7 @@ fn cell(record: &Record, setup: &str, request: &Request) -> String {
     let over = GATED.contains(&setup)
         && request
             .budget
-            .is_some_and(|budget| t.median_ms > CEILING * budget);
+            .is_some_and(|budget| t.median_ms > CEILING * budget * record.scale());
     let mark = if over { " **over**" } else { "" };
     format!("{}{mark}", ms(t.median_ms))
 }
@@ -423,6 +454,14 @@ fn section(name: &str, record: &Record) -> String {
         },
         record.memo
     );
+    if record.class == LOW_END {
+        let _ = writeln!(
+            out,
+            "A low-end device ({}): its budgets are the laptop's times {LOW_END_RATIO}, the upper \
+             end of the consumer's estimate for a Cortex-A53 or A55 against an M2 Pro.\n",
+            record.cores.join(", ")
+        );
+    }
     let _ = write!(out, "| request | budget | target |");
     for (_, label) in SETUPS {
         let _ = write!(out, " {label} |");
@@ -442,7 +481,7 @@ fn section(name: &str, record: &Record) -> String {
             "| {} ({}) | {} | {} |",
             request.key,
             request.asks,
-            limit(request.budget),
+            limit(request.budget.map(|budget| budget * record.scale())),
             limit(request.target)
         );
         for (setup, _) in SETUPS {
@@ -462,6 +501,57 @@ fn section(name: &str, record: &Record) -> String {
             t.runs,
             ms(t.min_ms),
             ms(t.max_ms)
+        );
+    }
+    out
+}
+
+/// The page's line on the low-end Android: that none is recorded yet, or
+/// each low-end record's median ratio to the desktop record over the
+/// gated requests both hold, which the budgets' estimate stands in for.
+fn low_end(records: &[(String, Record)]) -> String {
+    let desktop = records
+        .iter()
+        .find(|(name, _)| name.starts_with("desktop-"))
+        .map(|(_, record)| record);
+    let mut out = String::new();
+    let lows: Vec<_> = records
+        .iter()
+        .filter(|(_, record)| record.class == LOW_END)
+        .collect();
+    if lows.is_empty() {
+        let _ = writeln!(
+            out,
+            "**Low-end Android:** not recorded yet. On a Cortex-A53 or A55 phone that `adb` \
+             reaches, `cargo xtask app-speed-device android-arm64` records it; the harness reads \
+             the device's cores and names the record `{LOW_END}` when every one is a Cortex-A53, \
+             A55 or A35.\n"
+        );
+        return out;
+    }
+    for (name, record) in lows {
+        let mut ratios: Vec<f64> = desktop
+            .map(|desktop| {
+                REQUESTS
+                    .iter()
+                    .flat_map(|request| GATED.map(|setup| (request.key, setup)))
+                    .filter_map(|(request, setup)| {
+                        let device = record.timing(setup, request)?;
+                        let laptop = desktop.timing(setup, request)?;
+                        (laptop.median_ms > 0.0).then(|| device.median_ms / laptop.median_ms)
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        ratios.sort_by(f64::total_cmp);
+        let measured = ratios.get(ratios.len() / 2).map_or_else(
+            || String::from("not measured (no desktop record)"),
+            |r| format!("{r:.1}×"),
+        );
+        let _ = writeln!(
+            out,
+            "**Low-end Android** (`{name}`): {measured} the desktop record, the median over the \
+             gated requests both hold, against the {LOW_END_RATIO}× its budgets allow.\n"
         );
     }
     out
@@ -507,6 +597,7 @@ fn page(records: &[(String, Record)]) -> String {
         }
         out.push('\n');
     }
+    out.push_str(&low_end(records));
     for (name, record) in records {
         out.push_str(&section(name, record));
         out.push('\n');
@@ -565,6 +656,8 @@ mod tests {
             memo: String::from("cold"),
             parallelism: 0,
             scaling: Vec::new(),
+            class: String::new(),
+            cores: Vec::new(),
             timings: vec![Timing {
                 setup: setup.into(),
                 request: request.into(),
@@ -612,6 +705,36 @@ mod tests {
             record("drik-teimeris", "anniversaries", 1801.0),
         )]);
         assert!(over.iter().any(|l| l.contains("past")), "{over:?}");
+    }
+
+    #[test]
+    fn a_low_end_record_is_held_to_its_scaled_budget() {
+        // 30 ms is past twice the 2 ms day budget on a laptop, and inside
+        // twice eight times it on a low-end phone; 40 ms is past both.
+        let on = |class: &str, median: f64| {
+            let mut record = record("drik-teimeris", "day", median);
+            record.class = class.into();
+            breaches(&[(String::from("android-arm64-phone"), record)])
+                .into_iter()
+                .filter(|line| line.contains("`day`") && line.contains("past"))
+                .count()
+        };
+        assert_eq!(on("", 30.0), 1);
+        assert_eq!(on(LOW_END, 30.0), 0);
+        assert_eq!(on(LOW_END, 40.0), 1);
+    }
+
+    #[test]
+    fn the_page_says_when_no_low_end_phone_is_recorded_and_its_ratio_when_one_is() {
+        let desktop = (
+            String::from("desktop-x"),
+            record("drik-teimeris", "day", 1.0),
+        );
+        assert!(low_end(std::slice::from_ref(&desktop)).contains("not recorded yet"));
+        let mut phone = record("drik-teimeris", "day", 6.5);
+        phone.class = LOW_END.into();
+        let line = low_end(&[desktop, (String::from("android-arm64-a53"), phone)]);
+        assert!(line.contains("6.5×"), "{line}");
     }
 
     #[test]
