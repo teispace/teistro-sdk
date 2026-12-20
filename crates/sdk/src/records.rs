@@ -1820,9 +1820,9 @@ fn sky_state_record() -> Record {
 /// What reaches past the muhurta family (`03-design/panchanga-reach.md`):
 /// the panchanga's own longitudes at instants, the season's blackouts
 /// over a range, and positions in any frame (`03-design/frame-knobs.md`
-/// §4), the JSON twin of `ts_positions`, and the Sun's crossings of any
-/// altitude over a range (#547).
-fn reach_records() -> [Record; 4] {
+/// §4), the JSON twin of `ts_positions`, the Sun's crossings of any
+/// altitude over a range (#547), and each day's limbs explained (#557).
+fn reach_records() -> [Record; 5] {
     [
         Record {
             name: "almanac.limbAngles",
@@ -1849,6 +1849,19 @@ fn reach_records() -> [Record; 4] {
             compares: None,
             brief: Brief::Whole,
             schemas: schemas!(crate::area::SunCrossingsAsked => Vec<crate::SunCrossingDay>),
+        },
+        Record {
+            name: "almanac.limbDetails",
+            boundary: "ts_almanac_limb_details",
+            title: "Each day's limbs explained over a range of dates: the angles at sunrise, each tithi, nakshatra, yoga and karana with its place, arc, times and the sunrises it held (a vriddhi or a kshaya), and the nakshatras' padas with their navamsha signs",
+            reads: None,
+            run: |context, json| {
+                let asked = crate::LimbDetailsRequest::from_json(json)?;
+                Answered::sealed(context.almanac().limb_details(&asked)?)
+            },
+            compares: None,
+            brief: Brief::Whole,
+            schemas: schemas!(crate::area::LimbDetailsAsked => Vec<crate::LimbDetailDay>),
         },
         Record {
             name: "almanac.blackouts",

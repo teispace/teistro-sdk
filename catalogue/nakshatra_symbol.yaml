@@ -1,0 +1,159 @@
+kind: nakshatra_symbol
+number: 176
+version: 1
+doc: "The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member."
+members:
+  - key: HORSE_HEAD
+    id: 0
+    doc: "A horse's head"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Ashvini: \"figured as a horse's head\""
+    mark: V
+  - key: YONI
+    id: 1
+    doc: "The yoni"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Bharani: \"figured as the yoni\""
+    mark: V
+  - key: RAZOR
+    id: 2
+    doc: "A razor"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Krittika: \"the more usual representation of it is a razor\""
+    mark: V
+  - key: CART
+    id: 3
+    doc: "A wain or cart"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Rohini: \"the figure of a wain\""
+    mark: V
+  - key: ANTELOPE_HEAD
+    id: 4
+    doc: "An antelope's head"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Mrigashiras: \"antelope's head\", the name and the figure"
+    mark: V
+  - key: GEM
+    id: 5
+    doc: "A gem"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Ardra: \"figured as a gem\""
+    mark: V
+  - key: HOUSE
+    id: 6
+    doc: "A house"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Punarvasu and Magha: \"the figure of a house\", \"figured as a house\""
+    mark: V
+  - key: ARROW
+    id: 7
+    doc: "An arrow"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Pushya: \"figured as a crescent and as an arrow\""
+    mark: V
+  - key: WHEEL
+    id: 8
+    doc: "A wheel"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Ashlesha: \"represented by a wheel\""
+    mark: V
+  - key: BED
+    id: 9
+    doc: "A bed or couch"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on the Phalgunis and the Bhadrapadas: \"a couch or bed\"; the Muhurta-Chintamani calls the first Bhadrapada a bed"
+    mark: V
+  - key: HAND
+    id: 10
+    doc: "A hand"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Hasta: \"figured as a hand\""
+    mark: V
+  - key: PEARL
+    id: 11
+    doc: "A pearl"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Chitra: \"figured as a pearl or as a lamp\""
+    mark: V
+  - key: CORAL_BEAD
+    id: 12
+    doc: "A coral bead"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Svati: \"figured as a coral bead, gem, or pearl\""
+    mark: V
+  - key: GATEWAY
+    id: 13
+    doc: "A decorated gateway (torana)"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Vishakha: \"figured as a torana ... a decorated gateway\""
+    mark: V
+  - key: ROW_OF_OBLATIONS
+    id: 14
+    doc: "A row of oblations (bali)"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Anuradha: \"a row of oblations\", after Colebrooke"
+    mark: V
+  - key: EARRING
+    id: 15
+    doc: "An ear-ring"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Jyeshtha: \"figured as a ring, or ear-ring\""
+    mark: V
+  - key: LION_TAIL
+    id: 16
+    doc: "A lion's tail"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Mula: \"represented by a lion's tail\""
+    mark: V
+  - key: ELEPHANT_TUSK
+    id: 17
+    doc: "An elephant's tusk"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on the Ashadhas: \"either of them alone is represented by an elephant's tusk\""
+    mark: V
+  - key: THREE_FOOTPRINTS
+    id: 18
+    doc: "Three footprints"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Shravana: \"three footprints, representatives of the three steps\" of Vishnu"
+    mark: V
+  - key: DRUM
+    id: 19
+    doc: "A drum or tabor"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Dhanishtha and Revati: \"a drum or tabor\""
+    mark: V
+  - key: CIRCLE
+    id: 20
+    doc: "A circle"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on Shatabhisha: the sentence giving the figure is illegible in both 1860 scans read"
+    mark: V
+  - key: TWINS
+    id: 21
+    doc: "Twins"
+    sources:
+      - text: "Burgess, E. (1860), Translation of the Surya-Siddhanta, notes to chapter VIII v. 9"
+        ref: "on the Bhadrapadas: the Muhurta-Chintamani \"calls the first a bed, and the second twins\""
+    mark: V

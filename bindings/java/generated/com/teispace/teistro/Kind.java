@@ -482,7 +482,12 @@ public enum Kind implements Member {
     /**
      * The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun.
      */
-    VELA(175, "vela");
+    VELA(175, "vela"),
+
+    /**
+     * The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member.
+     */
+    NAKSHATRA_SYMBOL(176, "nakshatra_symbol");
 
     private static final Kind[] MEMBERS = values();
 

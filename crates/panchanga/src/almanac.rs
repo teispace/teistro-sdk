@@ -1390,6 +1390,8 @@ pub use sun_crossings::{
 // The sky state at a place and some instants (#558).
 mod sky_state;
 pub use sky_state::{MOST_SKY_INSTANTS, MoonLight, SkyBody, SkyMoment, check_sky_instants};
+mod limb_details;
+pub use limb_details::{LimbDetail, LimbDetailDay, PadaDetail};
 
 /// What a sankalpa's answer is a function of.
 #[derive(Serialize)]

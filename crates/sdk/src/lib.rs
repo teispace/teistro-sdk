@@ -341,6 +341,10 @@ pub use teistro_panchanga::limb::{Cycle, LimbsThen, karana_after, karana_index};
 // The Sun's crossings of any altitude over a range of dates (#547): what
 // `sdk.almanac().sun_crossings` answers with.
 pub use teistro_panchanga::almanac::{CrossingState, SunCrossing, SunCrossingDay};
+// Each day's limbs explained over a range (#557): what
+// `sdk.almanac().limb_details` asks and answers with.
+pub use area::LimbDetailsRequest;
+pub use teistro_panchanga::almanac::{LimbDetail, LimbDetailDay, PadaDetail};
 // The sky state at a place and some instants (#558): what
 // `sdk.almanac().sky_state` asks and answers with.
 pub use area::SkyStateRequest;

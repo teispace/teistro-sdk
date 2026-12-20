@@ -583,3 +583,95 @@ fn the_moons_light_follows_the_month() {
         "{last_quarter:?}"
     );
 }
+
+/// The limbs explained (#557) over two months at Kathmandu: every member
+/// and time is the day's own; the tithi of the sunrise stands where the
+/// elongation then is; the padas divide each nakshatra without a gap;
+/// and the run shows a vriddhi, a tithi named by two sunrises that names
+/// the next day too, and a kshaya, a tithi that names no day.
+#[test]
+fn the_limbs_explained_are_the_days_own_and_show_a_vriddhi_and_a_kshaya() {
+    use teistro::LimbDetailsRequest;
+    use teistro::Sunrises;
+    let sdk = context("nepali-drik", None);
+    let (from, to) = (
+        CalendarDate::defined(Calendar::Gregorian, 2026, 11, 1),
+        CalendarDate::defined(Calendar::Gregorian, 2026, 12, 31),
+    );
+    let asked = LimbDetailsRequest::from_json(
+        r#"{"first": {"year": 2026, "month": 11, "day": 1}, "last": {"year": 2026, "month": 12, "day": 31},
+            "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "altitudeM": 1400, "utcOffsetSeconds": 20700}"#,
+    )
+    .unwrap();
+    let explained = sdk.almanac().limb_details(&asked).unwrap().value;
+    let days = sdk
+        .almanac()
+        .of(&from, &to, &kathmandu(), NEPAL)
+        .unwrap()
+        .value;
+    assert_eq!(explained.len(), days.len());
+    let (mut vriddhi, mut kshaya) = (0, 0);
+    for (index, (read, day)) in explained.iter().zip(&days).enumerate() {
+        assert_eq!(read.sunrise, day.day.sunrise);
+        let members = |details: &[teistro::LimbDetail<teistro::catalogue::Tithi>]| {
+            details
+                .iter()
+                .map(|detail| (detail.member, detail.whole))
+                .collect::<Vec<_>>()
+        };
+        let own: Vec<_> = day
+            .limbs
+            .tithi
+            .iter()
+            .map(|span| (span.member, span.whole))
+            .collect();
+        assert_eq!(members(&read.tithi), own, "{}", read.date);
+        let stars: Vec<_> = read.nakshatra.iter().map(|detail| detail.member).collect();
+        let own_stars: Vec<_> = day.limbs.nakshatra.iter().map(|span| span.member).collect();
+        assert_eq!(stars, own_stars, "{}", read.date);
+        // The sunrise's tithi stands where the elongation is.
+        let opening = &read.tithi[0];
+        assert!(
+            (opening.from_deg..opening.to_deg).contains(&read.at_sunrise.elongation_deg),
+            "{}: {} not in {}..{}",
+            read.date,
+            read.at_sunrise.elongation_deg,
+            opening.from_deg,
+            opening.to_deg
+        );
+        // Each nakshatra's padas meet end to end, from its start to its end.
+        for star in &read.nakshatra {
+            let padas = &star.padas;
+            assert_eq!(padas.len(), 4);
+            assert!((padas[0].at.from.get() - star.whole.from.get()).abs() < 1e-6);
+            assert!((padas[3].at.to.get() - star.whole.to.get()).abs() < 1e-6);
+            for pair in padas.windows(2) {
+                assert!((pair[0].at.to.get() - pair[1].at.from.get()).abs() < 1e-6);
+            }
+        }
+        for tithi in &read.tithi {
+            match tithi.sunrises {
+                Sunrises::Both => {
+                    // A vriddhi names the next day too.
+                    vriddhi += 1;
+                    if let Some(next) = explained.get(index + 1) {
+                        assert_eq!(next.tithi[0].member, tithi.member, "{}", read.date);
+                    }
+                }
+                Sunrises::Neither => {
+                    // A kshaya names no day: neither this one nor the next.
+                    kshaya += 1;
+                    assert_ne!(read.tithi[0].member, tithi.member, "{}", read.date);
+                    if let Some(next) = explained.get(index + 1) {
+                        assert_ne!(next.tithi[0].member, tithi.member, "{}", read.date);
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    assert!(
+        vriddhi > 0 && kshaya > 0,
+        "{vriddhi} vriddhi, {kshaya} kshaya"
+    );
+}

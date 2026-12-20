@@ -4501,6 +4501,7 @@ public final class Native {
         "ts_almanac_sky_pose",
         "ts_almanac_limb_angles",
         "ts_almanac_sun_crossings",
+        "ts_almanac_limb_details",
         "ts_almanac_blackouts",
         "ts_almanac_sky_state",
         "ts_naam_milan",
@@ -5821,6 +5822,32 @@ public final class Native {
     public final MethodHandle ts_almanac_sun_crossings;
 
     /**
+     * Each day's limbs explained over a range of dates (#557), answered with
+     * `{value, provenance}` as canonical JSON.
+     *
+     * `value` is one record a date, in order: `date`, `sunrise` and
+     * `nextSunrise` (UTC Julian days), `atSunrise` (the Sun's and the Moon's
+     * sidereal longitudes then, with the elongation and the yoga's sum, in
+     * degrees), and `tithi`, `nakshatra`, `yoga` and `karana`, each a list of
+     * the members the day holds in order. A member is `{member, index, count,
+     * fromDeg, toDeg, whole, inside, sunrises}`: its place in its cycle from
+     * 1 (a karana's half-tithi of the month, 1 to 60), the cycle's length,
+     * the arc of the angle it stands for, when it ran and the part inside the
+     * day, and which of the day's two sunrises it held (`OPENING`, `NEXT`,
+     * `BOTH` a vriddhi, `NEITHER` a kshaya). A nakshatra adds `padas`, four
+     * `{pada, sign, fromDeg, toDeg, at}`: the navamsha sign and when the Moon
+     * was in it.
+     *
+     * `request_json` is `{"first", "last", "calendar", "latitudeDeg",
+     * "longitudeDeg", "altitudeM", "utcOffsetSeconds" | "zone"}`: dates as
+     * `{year, month, day}` in `calendar` (Gregorian when left out), `last`
+     * the first when left out, at most 366 dates. A refusal is `INVALID_ARG`
+     * named under `limbDetails`, or `OUT_OF_RANGE` on `to`; a context without
+     * an ephemeris is `CAPABILITY`.
+     */
+    public final MethodHandle ts_almanac_limb_details;
+
+    /**
      * The blackouts the Sun and the Moon make over a range of civil days by
      * the context's profile (SR-138, `03-design/panchanga-reach.md` §2),
      * answered with `{value, provenance}` as canonical JSON.
@@ -6579,6 +6606,7 @@ public final class Native {
         ts_almanac_sky_pose = linker.downcallHandle(symbols.find("ts_almanac_sky_pose").orElseThrow(() -> missing("ts_almanac_sky_pose")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         ts_almanac_limb_angles = linker.downcallHandle(symbols.find("ts_almanac_limb_angles").orElseThrow(() -> missing("ts_almanac_limb_angles")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         ts_almanac_sun_crossings = linker.downcallHandle(symbols.find("ts_almanac_sun_crossings").orElseThrow(() -> missing("ts_almanac_sun_crossings")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
+        ts_almanac_limb_details = linker.downcallHandle(symbols.find("ts_almanac_limb_details").orElseThrow(() -> missing("ts_almanac_limb_details")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         ts_almanac_blackouts = linker.downcallHandle(symbols.find("ts_almanac_blackouts").orElseThrow(() -> missing("ts_almanac_blackouts")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         ts_almanac_sky_state = linker.downcallHandle(symbols.find("ts_almanac_sky_state").orElseThrow(() -> missing("ts_almanac_sky_state")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         ts_naam_milan = linker.downcallHandle(symbols.find("ts_naam_milan").orElseThrow(() -> missing("ts_naam_milan")), FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));

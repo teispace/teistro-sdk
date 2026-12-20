@@ -363,6 +363,9 @@ class Kind(Member):
     vela = 175
     """The three censured stretches an almanac marks beside the choghadiya (#533): the vara vela and kaala vela of the daylight and the kaala ratri of the night, each an eighth of its arc, in which nothing auspicious is begun."""
 
+    nakshatra_symbol = 176
+    """The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member."""
+
 
 class Graha(Catalogued):
     """The nine grahas of the Parashari tradition and the three outer planets. Members are the catalogue's ids; the full key id is `(TS_KIND_GRAHA << 16) | member`."""
@@ -4402,6 +4405,81 @@ class Vela(Catalogued):
     """
 
 
+class NakshatraSymbol(Catalogued):
+    """The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member. Members are the catalogue's ids; the full key id is `(TS_KIND_NAKSHATRA_SYMBOL << 16) | member`."""
+
+    HORSE_HEAD = 0
+    """A horse's head"""
+
+    YONI = 1
+    """The yoni"""
+
+    RAZOR = 2
+    """A razor"""
+
+    CART = 3
+    """A wain or cart"""
+
+    ANTELOPE_HEAD = 4
+    """An antelope's head"""
+
+    GEM = 5
+    """A gem"""
+
+    HOUSE = 6
+    """A house"""
+
+    ARROW = 7
+    """An arrow"""
+
+    WHEEL = 8
+    """A wheel"""
+
+    BED = 9
+    """A bed or couch"""
+
+    HAND = 10
+    """A hand"""
+
+    PEARL = 11
+    """A pearl"""
+
+    CORAL_BEAD = 12
+    """A coral bead"""
+
+    GATEWAY = 13
+    """A decorated gateway (torana)"""
+
+    ROW_OF_OBLATIONS = 14
+    """A row of oblations (bali)"""
+
+    EARRING = 15
+    """An ear-ring"""
+
+    LION_TAIL = 16
+    """A lion's tail"""
+
+    ELEPHANT_TUSK = 17
+    """An elephant's tusk"""
+
+    THREE_FOOTPRINTS = 18
+    """Three footprints"""
+
+    DRUM = 19
+    """A drum or tabor"""
+
+    CIRCLE = 20
+    """A circle"""
+
+    TWINS = 21
+    """Twins"""
+
+    UNKNOWN = -1
+    """A member this build does not know: from a newer library, or
+    registered at run time.
+    """
+
+
 class Status(Member):
     """The status of a call, with the code it has at the C boundary."""
 
@@ -6724,6 +6802,7 @@ _KEYS: dict[str, dict[int, str]] = {
         173: "panchanga_term",
         174: "saturn_spell",
         175: "vela",
+        176: "nakshatra_symbol",
     },
     "Graha": {
         0: "SUN",
@@ -8071,6 +8150,31 @@ _KEYS: dict[str, dict[int, str]] = {
         2: "KAALA_RATRI",
         -1: "UNKNOWN",
     },
+    "NakshatraSymbol": {
+        0: "HORSE_HEAD",
+        1: "YONI",
+        2: "RAZOR",
+        3: "CART",
+        4: "ANTELOPE_HEAD",
+        5: "GEM",
+        6: "HOUSE",
+        7: "ARROW",
+        8: "WHEEL",
+        9: "BED",
+        10: "HAND",
+        11: "PEARL",
+        12: "CORAL_BEAD",
+        13: "GATEWAY",
+        14: "ROW_OF_OBLATIONS",
+        15: "EARRING",
+        16: "LION_TAIL",
+        17: "ELEPHANT_TUSK",
+        18: "THREE_FOOTPRINTS",
+        19: "DRUM",
+        20: "CIRCLE",
+        21: "TWINS",
+        -1: "UNKNOWN",
+    },
     "Status": {
         0: "OK",
         -1: "INVALID_ARG",
@@ -8866,4 +8970,5 @@ _KINDS: dict[str, str] = {
     "PanchangaTerm": "panchanga_term",
     "SaturnSpell": "saturn_spell",
     "Vela": "vela",
+    "NakshatraSymbol": "nakshatra_symbol",
 }
