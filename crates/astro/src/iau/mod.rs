@@ -1113,7 +1113,15 @@ pub fn gst00b(uta: f64, utb: f64) -> f64 {
 pub fn ee06b(date1: f64, date2: f64) -> f64 {
     let epsa = obl06(date1, date2);
     let nutation = nutation(date1, date2);
-    ee00(date1, date2, epsa, nutation.dpsi)
+    sky_equation_of_equinoxes(date1, date2, epsa, nutation.dpsi)
+}
+
+/// The equation of the equinoxes as the sky reads it, radians: the
+/// nutation in longitude times the cosine of the mean obliquity, plus the
+/// complementary terms on their grid. One expression, so [`ee06b`],
+/// [`gst06b`] and [`gst06b_with`] agree to the bit.
+fn sky_equation_of_equinoxes(date1: f64, date2: f64, epsa: f64, dpsi: f64) -> f64 {
+    dpsi * math::cos(epsa) + complementary_terms(date1, date2)
 }
 
 /// Greenwich apparent sidereal time consistent with IAU 2006 precession
@@ -1149,8 +1157,76 @@ pub fn gst06b(uta: f64, utb: f64, tta: f64, ttb: f64) -> f64 {
 /// ```
 #[must_use]
 pub fn gst06b_with(uta: f64, utb: f64, tta: f64, ttb: f64, epsa: f64, dpsi: f64) -> f64 {
-    anp(gmst06(uta, utb, tta, ttb) + ee00(tta, ttb, epsa, dpsi))
+    anp(gmst06(uta, utb, tta, ttb) + sky_equation_of_equinoxes(tta, ttb, epsa, dpsi))
 }
+
+/// **The equation of the equinoxes' complementary terms as the sky reads
+/// them**: [`eect00()`] on a grid of daily nodes from J2000.0, read between
+/// the two nodes either side by the cubic through the four nearest
+/// (`03-design/precession-grid.md` §5).
+///
+/// The terms are at most 2.64 mas, and the fastest, 2F + 3Ω, is 2.02 µas
+/// over 13.6 days: the cubic's remainder at h = 1 day is under 0.01 µas,
+/// which the test sweep over 1800 to 2400 holds. A node is summed once a
+/// thread; the series is 33 sines and cosines of the fundamental
+/// arguments at every instant a sunrise search tries. On a node it is the
+/// series' own value.
+fn complementary_terms(date1: f64, date2: f64) -> f64 {
+    let steps = (date1 - DJ00) + date2;
+    let node = steps.floor();
+    let x = steps - node;
+    let e1 = complementary_node(node);
+    if x == 0.0 {
+        return e1;
+    }
+    let (e0, e2, e3) = (
+        complementary_node(node - 1.0),
+        complementary_node(node + 1.0),
+        complementary_node(node + 2.0),
+    );
+    // Lagrange's cubic through the nodes at -1, 0, 1 and 2, read at x.
+    let (xm, xp, x2) = (x - 1.0, x + 1.0, x - 2.0);
+    -x * xm * x2 / 6.0 * e0 + xp * xm * x2 / 2.0 * e1 - xp * x * x2 / 2.0 * e2
+        + xp * x * xm / 6.0 * e3
+}
+
+/// The complementary terms at a daily node, summed once a thread and kept
+/// direct-mapped by the node: a span of [`COMPLEMENTARY_NODES`] days is
+/// held whole, a year's sweeps and their lookahead.
+fn complementary_node(node: f64) -> f64 {
+    type Kept = [Option<(u64, f64)>; COMPLEMENTARY_NODES];
+    thread_local! {
+        static KEPT: core::cell::RefCell<Kept> =
+            const { core::cell::RefCell::new([None; COMPLEMENTARY_NODES]) };
+    }
+    let key = node.to_bits();
+    #[allow(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "a whole number of days, wrapped into the slots"
+    )]
+    let slot = node.rem_euclid(COMPLEMENTARY_NODES_F64) as usize;
+    let kept = KEPT.with_borrow(|kept| kept.get(slot).copied().flatten());
+    if let Some((bits, terms)) = kept {
+        if bits == key {
+            return terms;
+        }
+    }
+    let terms = eect00(DJ00, node);
+    KEPT.with_borrow_mut(|kept| {
+        if let Some(entry) = kept.get_mut(slot) {
+            *entry = Some((key, terms));
+        }
+    });
+    terms
+}
+
+/// How many daily nodes of the complementary terms a thread keeps: 1024
+/// days, 16 KiB.
+const COMPLEMENTARY_NODES: usize = 1024;
+
+/// [`COMPLEMENTARY_NODES`] as the node arithmetic reads it.
+const COMPLEMENTARY_NODES_F64: f64 = 1024.0;
 
 /// `ERFA_GMAX` then `ERFA_GMIN`: the larger of the value and the lower
 /// bound, then the smaller of that and the upper bound, by the C macros'
@@ -1219,6 +1295,24 @@ mod tests {
     )]
 
     use super::*;
+
+    /// The complementary terms' grid holds [`eect00`] within 0.01 µas
+    /// (4.85e-14 rad) from 1800 to 2400, at instants that fall anywhere
+    /// between two nodes, and on a node exactly.
+    #[test]
+    fn the_complementary_grid_holds_the_series_from_1800_to_2400() {
+        let mut worst: f64 = 0.0;
+        let mut days = -73_048.5; // 1800 January 1, from J2000.0
+        while days < 146_096.5 {
+            worst = worst.max((complementary_terms(DJ00, days) - eect00(DJ00, days)).abs());
+            days += 0.737;
+        }
+        assert!(
+            worst < 4.85e-14,
+            "the grid is {worst:e} rad from the series"
+        );
+        assert_eq!(complementary_terms(DJ00, 9_000.0), eect00(DJ00, 9_000.0));
+    }
 
     /// The grid holds the series to 0.01 mas over the whole data range,
     /// 1800 to 2400, at instants that fall anywhere between two nodes, and

@@ -154,11 +154,91 @@ impl PrecessionModel {
     }
 }
 
-/// The Julian epoch of a TT instant.
-fn julian_epoch(tt: JulianDay<Tt>) -> f64 {
+/// **Vondrák's precession as the sky reads it**: the matrix
+/// ([`ltp::ltp`]) and the mean obliquity ([`ltp::ltpeps`]) on a grid of
+/// nodes every [`PRECESSION_STEP_DAYS`] from J2000.0, read between the two
+/// nodes either side by the cubic through the four nearest
+/// (`03-design/precession-grid.md`).
+///
+/// The series are a cubic and periodic terms whose shortest period is
+/// 157.87 years, so the cubic's remainder, at most h⁴/24 · max|f⁗| · 9/16,
+/// is under 1e-15 rad at h = 16 days for every element: below the last bit
+/// of an angle near one radian. A node is summed once a thread and an
+/// instant between is a few multiplications, where the series are 32
+/// periodic terms of sines and cosines at every instant a search tries.
+/// On a node it is the series' own value.
+fn vondrak(tt: JulianDay<Tt>) -> (Matrix3, f64) {
     let (date1, date2) = tt.split();
-    2000.0 + ((date1 - DJ00) + date2) / DJY
+    let steps = ((date1 - DJ00) + date2) / PRECESSION_STEP_DAYS;
+    let node = steps.floor();
+    let x = steps - node;
+    let (m1, e1) = vondrak_node(node);
+    if x == 0.0 {
+        return (m1, e1);
+    }
+    let (m0, e0) = vondrak_node(node - 1.0);
+    let (m2, e2) = vondrak_node(node + 1.0);
+    let (m3, e3) = vondrak_node(node + 2.0);
+    // Lagrange's cubic through the nodes at -1, 0, 1 and 2, read at x.
+    let (xm, xp, x2) = (x - 1.0, x + 1.0, x - 2.0);
+    let w0 = -x * xm * x2 / 6.0;
+    let w1 = xp * xm * x2 / 2.0;
+    let w2 = -xp * x * x2 / 2.0;
+    let w3 = xp * x * xm / 6.0;
+    let at = |a: f64, b: f64, c: f64, d: f64| w0 * a + w1 * b + w2 * c + w3 * d;
+    let mut matrix = m1;
+    let rows = m0.iter().zip(&m1).zip(&m2).zip(&m3);
+    for (cells, (((r0, r1), r2), r3)) in matrix.iter_mut().zip(rows) {
+        let columns = r0.iter().zip(r1).zip(r2).zip(r3);
+        for (cell, (((a, b), c), d)) in cells.iter_mut().zip(columns) {
+            *cell = at(*a, *b, *c, *d);
+        }
+    }
+    (matrix, at(e0, e1, e2, e3))
 }
+
+/// The grid's spacing, days.
+const PRECESSION_STEP_DAYS: f64 = 16.0;
+
+/// Vondrák's matrix and mean obliquity at a grid node (a whole number of
+/// steps from J2000.0), summed once a thread and kept direct-mapped by
+/// the node: consecutive nodes take consecutive slots, so a span of
+/// [`PRECESSION_NODES`] nodes (about eleven years) is held whole.
+fn vondrak_node(node: f64) -> (Matrix3, f64) {
+    type Kept = [Option<(u64, Matrix3, f64)>; PRECESSION_NODES];
+    thread_local! {
+        static KEPT: core::cell::RefCell<Kept> =
+            const { core::cell::RefCell::new([None; PRECESSION_NODES]) };
+    }
+    let key = node.to_bits();
+    #[allow(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "a whole number of steps, wrapped into the slots"
+    )]
+    let slot = node.rem_euclid(PRECESSION_NODES_F64) as usize;
+    let kept = KEPT.with_borrow(|kept| kept.get(slot).copied().flatten());
+    if let Some((bits, matrix, obliquity)) = kept {
+        if bits == key {
+            return (matrix, obliquity);
+        }
+    }
+    let epoch = 2000.0 + node * PRECESSION_STEP_DAYS / DJY;
+    let found = (ltp::ltp(epoch), ltp::ltpeps(epoch).1);
+    KEPT.with_borrow_mut(|kept| {
+        if let Some(entry) = kept.get_mut(slot) {
+            *entry = Some((key, found.0, found.1));
+        }
+    });
+    found
+}
+
+/// How many grid nodes a thread keeps: 256 nodes, 4096 days, about
+/// 23 KiB.
+const PRECESSION_NODES: usize = 256;
+
+/// [`PRECESSION_NODES`] as the node arithmetic reads it.
+const PRECESSION_NODES_F64: f64 = 256.0;
 
 /// The three equatorial precession angles (ζ, z, θ), radians, of the
 /// rotation-angle models.
@@ -211,7 +291,7 @@ fn rotation_angles(model: PrecessionModel, tt: JulianDay<Tt>) -> (f64, f64, f64)
 #[must_use]
 pub fn matrix(model: PrecessionModel, tt: JulianDay<Tt>) -> Matrix3 {
     match model {
-        PrecessionModel::Vondrak2011 => ltp::ltp(julian_epoch(tt)),
+        PrecessionModel::Vondrak2011 => vondrak(tt).0,
         PrecessionModel::Iau2006 => {
             let (date1, date2) = tt.split();
             p06::bp06(date1, date2).1
@@ -309,7 +389,7 @@ pub fn between(
 pub fn mean_obliquity_rad(model: PrecessionModel, tt: JulianDay<Tt>) -> f64 {
     let (date1, date2) = tt.split();
     match model {
-        PrecessionModel::Vondrak2011 => ltp::ltpeps(julian_epoch(tt)).1,
+        PrecessionModel::Vondrak2011 => vondrak(tt).1,
         PrecessionModel::Iau2006 => obl06(date1, date2),
         PrecessionModel::Iau1976 => obl80(date1, date2),
         PrecessionModel::Newcomb => {
@@ -380,6 +460,35 @@ mod tests {
     use crate::iau::vector::{c2s, pdp};
 
     use super::*;
+
+    /// The grid holds Vondrák's series from 1800 to 2400: every element of
+    /// the matrix and the obliquity within 1e-14 rad at instants that fall
+    /// between nodes everywhere in a step, and on a node exactly.
+    #[test]
+    fn the_precession_grid_holds_the_series_from_1800_to_2400() {
+        let first = 2_378_496.5; // 1800 January 1
+        let last = 2_597_641.5; // 2400 January 1
+        // A prime step in days, so the instants walk every phase of a node.
+        let mut jd = first;
+        let mut worst: f64 = 0.0;
+        while jd < last {
+            let tt = JulianDay::<Tt>::literal(jd);
+            let epoch = 2000.0 + (jd - DJ00) / DJY;
+            let (grid, obliquity) = vondrak(tt);
+            let series = ltp::ltp(epoch);
+            for (row, cells) in grid.iter().enumerate() {
+                for (column, cell) in cells.iter().enumerate() {
+                    worst = worst.max((cell - series[row][column]).abs());
+                }
+            }
+            worst = worst.max((obliquity - ltp::ltpeps(epoch).1).abs());
+            jd += 7.381;
+        }
+        assert!(worst < 1e-14, "the grid is {worst:e} rad from the series");
+        let node = JulianDay::<Tt>::literal(DJ00 + 16.0 * 1_000.0);
+        let epoch = 2000.0 + 16.0 * 1_000.0 / DJY;
+        assert_eq!(vondrak(node).0, ltp::ltp(epoch));
+    }
 
     #[test]
     fn every_precession_the_settings_name_is_a_model_and_back() {
