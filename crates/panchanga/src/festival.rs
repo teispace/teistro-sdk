@@ -19,7 +19,9 @@
 use serde::{Deserialize, Serialize};
 use teistro_calendar::CalendarDate;
 use teistro_calendar::lunisolar::MonthKind;
-use teistro_core::catalogue::{Kind, Masa, Nakshatra, Paksha, Tithi, Vara, write_in_full};
+use teistro_core::catalogue::{
+    Kind, Masa, Nakshatra, Paksha, RuleBasis, Tithi, Vara, write_in_full,
+};
 use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Place, Utc};
@@ -162,7 +164,7 @@ pub use vrata::{VrataEdge, VrataParana, VrataParanaTime};
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -274,7 +276,7 @@ impl DayPart {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -461,7 +463,7 @@ pub enum Which {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -558,7 +560,7 @@ pub enum Case {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -726,7 +728,7 @@ pub enum Predicate {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -828,7 +830,7 @@ pub enum Edge {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -983,6 +985,12 @@ pub struct FestivalRule {
     /// a field no source gives stays unset, and a rule with none leaves it out.
     #[serde(default, skip_serializing_if = "FestivalMeta::is_empty")]
     pub meta: FestivalMeta,
+    /// What the rule's day rests on (#537): a text's rule, a fit to the
+    /// printed days, or the printed days alone. Every rule of Nepal's packs
+    /// and of *Dharmasindhu*'s carries one, and a pack that borrows a rule
+    /// keeps it; another pack's own rule leaves it out until it is audited.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub basis: Option<RuleBasis>,
 }
 
 const fn amanta() -> Convention {
@@ -1443,7 +1451,7 @@ impl FestivalRule {
     /// #     })
     /// #     .collect();
     /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-    /// # let rule = |at: Window| FestivalRule {
+    /// # let rule = |at: Window| FestivalRule { basis: None,
     /// #     in_month: None, barred: None,
     /// #     key: String::from("ACME_ASHTAMI"),
     /// #     source: String::from("an example"),
@@ -1605,7 +1613,7 @@ impl FestivalRule {
     /// #     })
     /// #     .collect();
     /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-    /// # let rule = |at: Window| FestivalRule {
+    /// # let rule = |at: Window| FestivalRule { basis: None,
     /// #     in_month: None, barred: None,
     /// #     key: String::from("ACME_ASHTAMI"),
     /// #     source: String::from("an example"),
@@ -1845,7 +1853,7 @@ fn check_window(key: &str, window: Window, at: &str) -> Result<(), Error> {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -1959,7 +1967,7 @@ pub struct FestivalDay {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -2110,7 +2118,7 @@ pub enum SunEntry {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -2274,7 +2282,7 @@ impl FestivalDay {
     /// #     })
     /// #     .collect();
     /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-    /// # let rule = |at: Window| FestivalRule {
+    /// # let rule = |at: Window| FestivalRule { basis: None,
     /// #     key: String::from("ACME_ASHTAMI"),
     /// #     source: String::from("an example"),
     /// #     month: Some(Masa::Shravana),
@@ -2419,7 +2427,7 @@ impl FestivalDay {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -2509,7 +2517,7 @@ pub struct Extent {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -2618,7 +2626,7 @@ pub enum Decided {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -2772,7 +2780,7 @@ pub struct Observance {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -2868,7 +2876,7 @@ pub struct Unjudged {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -3151,7 +3159,7 @@ impl Observances {
     /// #     })
     /// #     .collect();
     /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-    /// # let rule = |at: Window| FestivalRule {
+    /// # let rule = |at: Window| FestivalRule { basis: None,
     /// #     key: String::from("ACME_ASHTAMI"),
     /// #     source: String::from("an example"),
     /// #     month: Some(Masa::Shravana),
@@ -3254,7 +3262,7 @@ impl Observances {
     /// #     })
     /// #     .collect();
     /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-    /// # let rule = |at: Window| FestivalRule {
+    /// # let rule = |at: Window| FestivalRule { basis: None,
     /// #     key: String::from("ACME_ASHTAMI"),
     /// #     source: String::from("an example"),
     /// #     month: Some(Masa::Shravana),
@@ -3354,7 +3362,7 @@ impl Observances {
 /// #     })
 /// #     .collect();
 /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-/// # let rule = |at: Window| FestivalRule {
+/// # let rule = |at: Window| FestivalRule { basis: None,
 /// #     key: String::from("ACME_ASHTAMI"),
 /// #     source: String::from("an example"),
 /// #     month: Some(Masa::Shravana),
@@ -4062,7 +4070,7 @@ const APARAHNA: Window = Window::Part {
 fn lakshmi_puja() -> FestivalRule {
     use Choice::{Earlier, Later};
     use Which::Later as L;
-    FestivalRule {
+    FestivalRule { basis: None,
         in_month: None, barred: None,
         key: "LAKSHMI_PUJA".to_owned(),
         source: "Dharmasindhu p. 77: the new moon at pradosha; the later day when it lasts more than a ghati into that night, which puts the matter beyond doubt, else the earlier, and so when neither day holds it".to_owned(),
@@ -4115,9 +4123,26 @@ impl FestivalRule {
     #[must_use]
     pub fn dharmasindhu() -> Vec<FestivalRule> {
         let mut rules = FestivalRule::printed_in_nepal();
-        rules.extend(FestivalRule::at_moonrise());
-        rules.extend(FestivalRule::navaratri());
+        rules.extend(
+            FestivalRule::at_moonrise()
+                .into_iter()
+                .map(FestivalRule::by_the_text),
+        );
+        rules.extend(
+            FestivalRule::navaratri()
+                .into_iter()
+                .map(FestivalRule::by_the_text),
+        );
         rules
+    }
+
+    /// The rule marked as the text's (#537): every rule of
+    /// [`FestivalRule::dharmasindhu`] is.
+    fn by_the_text(self) -> FestivalRule {
+        FestivalRule {
+            basis: Some(RuleBasis::Text),
+            ..self
+        }
     }
 
     /// The Sharada Navaratri's close (*Dharmasindhu* pp. 69–71): the 9th
@@ -4130,7 +4155,7 @@ impl FestivalRule {
         use Which::Earlier as E;
         let morning_to_aparahna = Window::DayMuhurta { from: 1, to: 12 };
         vec![
-            FestivalRule {
+            FestivalRule { basis: None,
                 in_month: None, barred: None,
                 key: "MAHA_NAVAMI".to_owned(),
                 source: "Dharmasindhu p. 69: the 9th of the puja and the fast is taken joined with the 8th when it stands three muhurtas in that evening (सायं त्रिमुहूर्ता), the later day otherwise; the fast is broken on the visarjana's day after it, or inside the 9th left at the next sunrise when the visarjana falls a day later (pp. 70–71); Nirnayasindhu p. 139 breaks it on the 10th, at its first daylight".to_owned(),
@@ -4150,7 +4175,7 @@ impl FestivalRule {
                 ],
                 ekadashi: None, meta: FestivalMeta::default(),
             },
-            FestivalRule {
+            FestivalRule { basis: None,
                 in_month: None, barred: None,
                 key: "DEVI_VISARJAN".to_owned(),
                 source: "Dharmasindhu p. 70: the visarjana is on the 10th; of two, on the earlier when Shravana's last quarter joins it (श्रवणान्त्यपादयोगे), by the aparahna since a visarjana kept for the nakshatra may fall then, and on the later otherwise; on the earlier when the later holds no 10th".to_owned(),
@@ -4185,7 +4210,7 @@ impl FestivalRule {
         rules.extend(FestivalRule::nepal_four());
         rules.extend(FestivalRule::nepal_three());
         rules.extend(FestivalRule::upakarma());
-        rules
+        rules.into_iter().map(FestivalRule::by_the_text).collect()
     }
 
     /// The Sankashta chaturthi, every month's dark 4th, and the Karaka
@@ -4197,6 +4222,7 @@ impl FestivalRule {
     /// broken at moonrise (`festival-rule-language.md` §3.1).
     fn at_moonrise() -> Vec<FestivalRule> {
         let rule = |key: &str, source: &str, month, in_adhika| FestivalRule {
+            basis: None,
             in_month: None,
             barred: None,
             key: key.to_owned(),
@@ -4228,7 +4254,7 @@ impl FestivalRule {
                 Some(Masa::Ashwina),
                 InAdhika::Nija,
             ),
-            FestivalRule {
+            FestivalRule { basis: None,
                 in_month: None, barred: None,
                 key: "ASHUNYA_SHAYANA".to_owned(),
                 source: "Dharmasindhu p. 44: Ashadha's dark 2nd, the tithi at moonrise since the puja is then (चन्द्रोदयव्यापिनी तिथिर्ग्राह्या चन्द्रोदये पूजायुक्तेः); the later day when both days hold it or neither does (दिनद्वये सत्त्वेऽसत्त्वे वा परैव); Nirnayasindhu p. 94, after the Nirnayamrita, the same; the vow returns on the next three months' dark 2nds, which are not rules here (C1082)".to_owned(),
@@ -4299,6 +4325,7 @@ impl FestivalRule {
     /// printed days, four of them in years the two readings part, and
     /// none on *Dharmasindhu*'s later day.
     fn nepal_holika(&mut self) {
+        self.basis = Some(RuleBasis::Text);
         self.decide = vec![Guard::new([case(Case::LaterOnly)], Choice::Later)];
         self.otherwise = Choice::Earlier;
         self.source = String::from(
@@ -4316,7 +4343,7 @@ impl FestivalRule {
     /// whenever the full moon holds only that evening, and this rule holds
     /// all 24 of its printed rows for VS 2082 and 2083.
     fn purnima_vrata() -> FestivalRule {
-        FestivalRule {
+        FestivalRule { basis: Some(RuleBasis::Fitted),
             in_month: None, barred: None,
             key: "PURNIMA_VRATA".to_owned(),
             source: "the Nepal Panchanga Nirnayak Samiti's national panchanga, VS 2082 and 2083 (24 printed rows): the day whose sunset the full moon holds, the later when both or neither do; Dharmasindhu p. 20 gives the later day (C200)".to_owned(),
@@ -4392,7 +4419,7 @@ impl FestivalRule {
     /// #     })
     /// #     .collect();
     /// # // The ashtami of Shravana's dark half, kept on the day whose sunrise holds it.
-    /// # let rule = |at: Window| FestivalRule {
+    /// # let rule = |at: Window| FestivalRule { basis: None,
     /// #     in_month: None, barred: None,
     /// #     key: String::from("ACME_ASHTAMI"),
     /// #     source: String::from("an example"),
@@ -4429,6 +4456,7 @@ impl FestivalRule {
             at: Window::Sunrise,
             decide: vec![Guard::new([case(Case::LaterOnly)], Choice::Later)],
             otherwise: Choice::Earlier,
+            basis: Some(RuleBasis::Fitted),
             ..self
         }
     }
@@ -4439,7 +4467,7 @@ impl FestivalRule {
         use Which::{Earlier as E, Later as L};
         let shravana = |day| joined(day, Nakshatra::Shravana, None);
         vec![
-            FestivalRule {
+            FestivalRule { basis: None,
                 in_month: None, barred: None,
                 key: "RAMA_NAVAMI".to_owned(),
                 source: "Dharmasindhu p. 33: madhyahna; the earlier day only if it alone holds it, since the 9th pierced by the 8th is forbidden; parana at the 9th's end (p. 34), which cannot run past p. 7's three yamas of the next day".to_owned(),
@@ -4456,7 +4484,7 @@ impl FestivalRule {
                 }],
                 ekadashi: None, meta: FestivalMeta::default(),
             },
-            FestivalRule {
+            FestivalRule { basis: None,
                 in_month: None, barred: None,
                 key: "JANMASHTAMI".to_owned(),
                 source: "Dharmasindhu pp. 49-50: nishitha; Rohini joined there outranks the tithi alone; both or neither, the later; parana at the end of the 8th and of Rohini joined to it, by day when one ends by day, else at the first end, or for one who cannot wait at sunrise (p. 52)".to_owned(),
@@ -4480,7 +4508,7 @@ impl FestivalRule {
                 ],
                 ekadashi: None, meta: FestivalMeta::default(),
             },
-            FestivalRule {
+            FestivalRule { basis: None,
                 in_month: None, barred: None,
                 key: "VIJAYA_DASHAMI".to_owned(),
                 source: "Dharmasindhu p. 71: aparahna; both days or neither, the earlier, unless Shravana joins one day only; the earlier day alone holding it yields to a later day the dashami holds three muhurtas and Shravana joins alone, standing in its aparahna (the Nirnaya-sindhu's condition, endorsed); the later alone yields to Shravana joined only on the earlier (the author's own view)".to_owned(),
@@ -4527,7 +4555,7 @@ impl FestivalRule {
         use Choice::{Earlier, Later};
         use Which::{Earlier as E, Later as L};
         vec![
-            FestivalRule {
+            FestivalRule { basis: None,
                 in_month: None, barred: None,
                 key: "HARITALIKA".to_owned(),
                 source: "Dharmasindhu p. 55: the 3rd at sunrise; the later day whenever its sunrise holds it, though for less than a muhurta and the earlier day for all sixty ghatis, for the 4th joined to it; the earlier, joined to the 2nd, only when the 3rd is kshaya and no sunrise holds it".to_owned(),
@@ -4541,7 +4569,7 @@ impl FestivalRule {
                 parana: Vec::new(),
                 ekadashi: None, meta: FestivalMeta::default(),
             },
-            FestivalRule {
+            FestivalRule { basis: None,
                 in_month: None, barred: None,
                 key: "NAVARATRA_ARAMBHA".to_owned(),
                 source: "Dharmasindhu p. 65: the 1st at sunrise and after it, three muhurtas ideally, two failing that, one by some; never on the day the new moon joins it unless the later day holds it less than a muhurta or not at its sunrise; the earlier when it holds the whole earlier day and grows into the later (C196)".to_owned(),
@@ -4565,7 +4593,7 @@ impl FestivalRule {
                 parana: Vec::new(),
                 ekadashi: None, meta: FestivalMeta::default(),
             },
-            FestivalRule {
+            FestivalRule { basis: None,
                 in_month: None, barred: None,
                 key: "YAMA_DWITIYA".to_owned(),
                 source: "Dharmasindhu p. 79: aparahna; the earlier day only when it alone holds it, the later in every other case".to_owned(),
@@ -4579,7 +4607,7 @@ impl FestivalRule {
                 parana: Vec::new(),
                 ekadashi: None, meta: FestivalMeta::default(),
             },
-            FestivalRule {
+            FestivalRule { basis: None,
                 in_month: None, barred: None,
                 key: "SHIVARATRI".to_owned(),
                 source: "Dharmasindhu p. 90: nishitha, the night's eighth muhurta; the earlier day when it alone holds it, or holds it whole where the later holds part; the later when the later alone holds it, when neither does, and when both do, with Madhava, the Nirnayasindhu and the Purusharthachintamani, where the Kaustubha takes the earlier (C195); parana inside the 14th within three yamas, the Nirnayasindhu's, or at its end where too little of it is left (pp. 90-91)".to_owned(),
@@ -4619,7 +4647,7 @@ impl FestivalRule {
             ghatis,
         };
         vec![
-            FestivalRule {
+            FestivalRule { basis: None,
                 in_month: None, barred: None,
                 key: "RAKSHABANDHAN".to_owned(),
                 source: "Dharmasindhu p. 49: on the full moon holding the sunrise more than three muhurtas, at aparahna or a pradosha free of bhadra; less than three there, the earlier day at a pradosha free of bhadra".to_owned(),
@@ -4633,7 +4661,7 @@ impl FestivalRule {
                 parana: Vec::new(),
                 ekadashi: None, meta: FestivalMeta::default(),
             },
-            FestivalRule {
+            FestivalRule { basis: None,
                 in_month: None, barred: None,
                 key: "BALI_PRATIPADA".to_owned(),
                 source: "Dharmasindhu p. 78: Bali puja, the cows' play, Govardhan puja and Margapali on the later day when its 1st holds nine muhurtas past sunrise, since the Moon is not seen then; less, on the 1st the new moon pierces (C198)".to_owned(),
@@ -4647,7 +4675,7 @@ impl FestivalRule {
                 parana: Vec::new(),
                 ekadashi: None, meta: FestivalMeta::default(),
             },
-            FestivalRule {
+            FestivalRule { basis: None,
                 in_month: None, barred: None,
                 key: "HOLIKA".to_owned(),
                 source: "Dharmasindhu p. 94: pradosha, free of bhadra; the later day when both days hold it or the later holds part of it, the earlier's bhadra standing against it; the earlier when the later's pradosha has none of it; the later day's pratipada when the full moon lasts three and a half yamas there and the pratipada grows is not encoded (C199)".to_owned(),
@@ -4675,6 +4703,7 @@ impl FestivalRule {
     fn upakarma() -> Vec<FestivalRule> {
         use Choice::{Earlier, Later};
         let rule = |key: &str, source: &str, ghatis| FestivalRule {
+            basis: None,
             in_month: None,
             barred: None,
             key: key.to_owned(),
@@ -4721,7 +4750,7 @@ impl FestivalRule {
     /// all; both pervaded, the later touched in part, the earlier only
     /// touched, or neither, the later.
     fn upakarma_samavedi() -> FestivalRule {
-        FestivalRule {
+        FestivalRule { basis: None,
             in_month: None, barred: None,
             key: "UPAKARMA_SAMAVEDI".to_owned(),
             source: "Dharmasindhu p. 47: for the Samavedis, Hasta in Bhadrapada's bright half; split over two days, the earlier when it pervades the earlier aparahna wholly and the later's not at all, else the later, whether both are pervaded, the later is touched in part, the earlier only touched or neither; Shravana's Hasta where a sankranti or the like bars Bhadrapada's is not encoded (C207)".to_owned(),

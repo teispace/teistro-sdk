@@ -2196,6 +2196,14 @@ class RituKey(enum.StrEnum):
     SHISHIRA = "ritu.SHISHIRA"
 
 
+class RuleBasisKey(enum.StrEnum):
+    """A `rule_basis` as a message names it: the full catalogue key."""
+
+    TEXT = "rule_basis.TEXT"
+    FITTED = "rule_basis.FITTED"
+    PUBLISHED_ONLY = "rule_basis.PUBLISHED_ONLY"
+
+
 class RulerDayRuleKey(enum.StrEnum):
     """A `ruler_day_rule` as a message names it: the full catalogue key."""
 
@@ -10150,6 +10158,11 @@ class MessagesSdkEntity:
         return MessagesSdkEntityRitu(self._r)
 
     @property
+    def rule_basis(self) -> MessagesSdkEntityRuleBasis:
+        """The messages under `rule_basis`."""
+        return MessagesSdkEntityRuleBasis(self._r)
+
+    @property
     def ruler_day_rule(self) -> MessagesSdkEntityRulerDayRule:
         """The messages under `ruler_day_rule`."""
         return MessagesSdkEntityRulerDayRule(self._r)
@@ -12657,6 +12670,29 @@ class MessagesSdkEntityRulerDayRule:
     def vara(self) -> EntityForms:
         """The forms of `ruler_day_rule.VARA` in the current locale."""
         return self._r.entity("ruler_day_rule.VARA")
+
+
+class MessagesSdkEntityRuleBasis:
+    """The messages under `MessagesSdkEntityRuleBasis`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    @property
+    def fitted(self) -> EntityForms:
+        """The forms of `rule_basis.FITTED` in the current locale."""
+        return self._r.entity("rule_basis.FITTED")
+
+    @property
+    def published_only(self) -> EntityForms:
+        """The forms of `rule_basis.PUBLISHED_ONLY` in the current locale."""
+        return self._r.entity("rule_basis.PUBLISHED_ONLY")
+
+    @property
+    def text(self) -> EntityForms:
+        """The forms of `rule_basis.TEXT` in the current locale."""
+        return self._r.entity("rule_basis.TEXT")
 
 
 class MessagesSdkEntityRitu:

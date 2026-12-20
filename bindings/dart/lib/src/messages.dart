@@ -2338,6 +2338,16 @@ enum RituKey {
   final String key;
 }
 
+enum RuleBasisKey {
+  text('rule_basis.TEXT'),
+  fitted('rule_basis.FITTED'),
+  publishedOnly('rule_basis.PUBLISHED_ONLY');
+
+  const RuleBasisKey(this.key);
+
+  final String key;
+}
+
 enum RulerDayRuleKey {
   sunrise('ruler_day_rule.SUNRISE'),
   newMoon('ruler_day_rule.NEW_MOON'),
@@ -5952,6 +5962,16 @@ final class MessagesSdkEntityRitu {
   EntityForms get vasanta => _r.entity('ritu.VASANTA');
 }
 
+final class MessagesSdkEntityRuleBasis {
+  const MessagesSdkEntityRuleBasis(this._r);
+
+  final Renderer _r;
+
+  EntityForms get fitted => _r.entity('rule_basis.FITTED');
+  EntityForms get publishedOnly => _r.entity('rule_basis.PUBLISHED_ONLY');
+  EntityForms get text => _r.entity('rule_basis.TEXT');
+}
+
 final class MessagesSdkEntityRulerDayRule {
   const MessagesSdkEntityRulerDayRule(this._r);
 
@@ -6654,6 +6674,7 @@ final class MessagesSdkEntity {
   MessagesSdkEntityRelationship get relationship => MessagesSdkEntityRelationship(_r);
   MessagesSdkEntityRising get rising => MessagesSdkEntityRising(_r);
   MessagesSdkEntityRitu get ritu => MessagesSdkEntityRitu(_r);
+  MessagesSdkEntityRuleBasis get ruleBasis => MessagesSdkEntityRuleBasis(_r);
   MessagesSdkEntityRulerDayRule get rulerDayRule => MessagesSdkEntityRulerDayRule(_r);
   MessagesSdkEntityRulerText get rulerText => MessagesSdkEntityRulerText(_r);
   MessagesSdkEntitySamvatsara get samvatsara => MessagesSdkEntitySamvatsara(_r);

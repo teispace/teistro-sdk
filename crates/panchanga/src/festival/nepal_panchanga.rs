@@ -43,7 +43,7 @@
 //! The pradosha fast and the weekday fasts are kept in every month, the
 //! adhika included, on a day of either paksha (§3.4) or the new moon.
 
-use teistro_core::catalogue::{Calendar, Masa, Nakshatra, Paksha, Tithi, Vara};
+use teistro_core::catalogue::{Calendar, Masa, Nakshatra, Paksha, RuleBasis, Tithi, Vara};
 use teistro_core::settings::LunarMonth as Convention;
 
 use super::{
@@ -309,6 +309,7 @@ impl Fit {
     ) -> FestivalRule {
         let (at, decide, otherwise, reading) = self.decide();
         FestivalRule {
+            basis: None,
             in_month: None,
             barred: None,
             key: key.to_owned(),
@@ -2510,6 +2511,48 @@ fn barred(key: &str) -> Option<Barred> {
     }
 }
 
+/// The fitted table's rules whose day a text decides (#537): each cites
+/// the page of *Dharmasindhu* or *Nirnayasindhu* whose kala rule its fit
+/// is, as the rc.8 audit moved them (§10.6 of `festival-rules.md`). The
+/// fitted rules that cite a text for their month or occasion alone, the
+/// two Dashaharas (C606), Champa shashthi (C2425) and Dvapara yugadi,
+/// whose texts give another day, stay fitted.
+const TEXT_RULED: [&str; 17] = [
+    "CHAITE_DASHAIN",
+    "PARASHURAMA_JAYANTI",
+    "GANGA_SAPTAMI",
+    "DURVA_ASHTAMI",
+    "CHATHA",
+    "GANESHA_CHATURTHI",
+    "RISHI_PANCHAMI",
+    "GAURA_SAPTAMI",
+    "VAMANA_DWADASHI",
+    "NAVAMI_SHRADDHA",
+    "CHATURDASHI_SHRADDHA",
+    "UPANGA_LALITA_VRATA",
+    "DATTATREYA_JAYANTI",
+    "PISHACHAMOCHANA_SHRADDHA",
+    "TILAKUNDA_CHATURTHI",
+    "MATSYANARAYANA_MELA",
+    "KALKI_JAYANTI",
+];
+
+/// A printed rule's basis: published only when its own words say so,
+/// the table's otherwise.
+fn printed_basis(printed: &str, table: RuleBasis) -> RuleBasis {
+    if printed.contains("published-only") {
+        RuleBasis::PublishedOnly
+    } else {
+        table
+    }
+}
+
+/// The words each table's rules end their source with: the fitted
+/// tables', the Ekadashi table's, and the tables a text rules.
+const FITTED: &str = "fitted";
+const PRINTS_TABLE: &str = "the print's table";
+const TEXTS_RULE: &str = "the text's rule";
+
 impl FestivalRule {
     /// The days Nepal's national panchanga prints beyond [`FestivalRule::nepal`],
     /// each rule fitted to the committee's VS 2082 and 2083 editions and
@@ -2529,17 +2572,10 @@ impl FestivalRule {
     #[must_use]
     pub fn nepal_panchanga() -> Vec<FestivalRule> {
         let yearly = RULES.iter().map(|&(key, month, tithi, fit, printed)| {
-            (key, Some(month), tithi.into(), fit, printed, "fitted")
+            (key, Some(month), tithi.into(), fit, printed, FITTED)
         });
         let at_sunrise = AT_SUNRISE.iter().map(|&(key, month, tithi, printed)| {
-            (
-                key,
-                Some(month),
-                tithi.into(),
-                Fit::Udaya,
-                printed,
-                "fitted",
-            )
+            (key, Some(month), tithi.into(), Fit::Udaya, printed, FITTED)
         });
         let ekadashis = EKADASHIS.iter().map(|&(key, month, tithi, printed)| {
             (
@@ -2548,7 +2584,7 @@ impl FestivalRule {
                 tithi.into(),
                 Fit::Ekadashi,
                 printed,
-                "the print's table",
+                PRINTS_TABLE,
             )
         });
         let adhika = IN_ADHIKA.iter().map(|&(key, tithi, printed)| {
@@ -2558,40 +2594,48 @@ impl FestivalRule {
                 tithi.into(),
                 Fit::Ekadashi,
                 printed,
-                "the print's table",
+                PRINTS_TABLE,
             )
         });
-        let adhika_begins = ADHIKA_BEGINS.iter().map(|&(key, tithi, fit, read)| {
-            (key, None, tithi.into(), fit, read, "the text's rule")
-        });
+        let adhika_begins = ADHIKA_BEGINS
+            .iter()
+            .map(|&(key, tithi, fit, read)| (key, None, tithi.into(), fit, read, TEXTS_RULE));
         let monthly = EVERY_MONTH
             .iter()
-            .map(|&(key, occurs, fit, printed)| (key, None, occurs, fit, printed, "fitted"));
+            .map(|&(key, occurs, fit, printed)| (key, None, occurs, fit, printed, FITTED));
         let monthly_by_text = EVERY_MONTH_BY_TEXT
             .iter()
-            .map(|&(key, occurs, fit, read)| (key, None, occurs, fit, read, "the text's rule"));
+            .map(|&(key, occurs, fit, read)| (key, None, occurs, fit, read, TEXTS_RULE));
         let by_text = BY_TEXT.iter().map(|&(key, month, tithi, fit, read)| {
-            (key, Some(month), tithi.into(), fit, read, "the text's rule")
+            (key, Some(month), tithi.into(), fit, read, TEXTS_RULE)
         });
         let on_a_star = ON_A_STAR.iter().map(|&(key, month, occurs, fit, printed)| {
-            (key, Some(month), occurs, fit, printed, "fitted")
+            (key, Some(month), occurs, fit, printed, FITTED)
         });
-        let rule = |(key, month, occurs, fit, printed, how): (
+        let rule = |(key, month, occurs, fit, printed, table): (
             &str,
             Option<Masa>,
             Occurs,
             Fit,
             &str,
             &str,
-        )| FestivalRule {
-            barred: barred(key),
-            ..fit.rule(
-                key,
-                month,
-                occurs,
-                in_adhika(key, month),
-                &format!("{printed}; {how}"),
-            )
+        )| {
+            let basis = if TEXT_RULED.contains(&key) || table == TEXTS_RULE {
+                RuleBasis::Text
+            } else {
+                printed_basis(printed, RuleBasis::Fitted)
+            };
+            FestivalRule {
+                barred: barred(key),
+                basis: Some(basis),
+                ..fit.rule(
+                    key,
+                    month,
+                    occurs,
+                    in_adhika(key, month),
+                    &format!("{printed}; {table}"),
+                )
+            }
         };
         // Each manvadi cites the list it is one of and the page it is
         // printed on.
@@ -2599,7 +2643,7 @@ impl FestivalRule {
             let cited = format!(
                 "Dharmasindhu p. 32: one of the fourteen manvadis (मन्वादयः); Nepal's national panchanga, {printed}: मन्वादि (C2351)"
             );
-            rule((key, Some(month), tithi.into(), Fit::Udaya, &cited, "fitted"))
+            rule((key, Some(month), tithi.into(), Fit::Udaya, &cited, FITTED))
         });
         yearly
             .chain(at_sunrise)
@@ -2642,6 +2686,7 @@ impl FollowingRule {
         same_day
             .chain(counted)
             .map(|(key, after, days, source)| FollowingRule {
+                basis: Some(printed_basis(source, RuleBasis::Fitted)),
                 key: key.to_owned(),
                 source: source.to_owned(),
                 after: after.to_owned(),
@@ -2660,6 +2705,39 @@ mod tests {
     use std::collections::HashSet;
 
     use super::*;
+
+    #[test]
+    fn every_nepal_rule_says_what_its_day_rests_on() {
+        let count = |bases: Vec<Option<RuleBasis>>| {
+            assert!(
+                bases.iter().all(Option::is_some),
+                "a Nepal rule without a basis"
+            );
+            [RuleBasis::Text, RuleBasis::Fitted, RuleBasis::PublishedOnly]
+                .map(|basis| bases.iter().filter(|b| **b == Some(basis)).count())
+        };
+        let rules = count(
+            FestivalRule::nepal()
+                .into_iter()
+                .chain(FestivalRule::nepal_panchanga())
+                .map(|rule| rule.basis)
+                .collect(),
+        );
+        let following = count(
+            FollowingRule::nepal()
+                .into_iter()
+                .chain(FollowingRule::nepal_panchanga())
+                .map(|rule| rule.basis)
+                .collect(),
+        );
+        // Text, fitted, published only: the 17 fitted-table rules a text
+        // decides, the by-text tables and `nepal()`'s rules kept as the
+        // text gives them; every other fit; the three whose print says so.
+        assert_eq!(rules, [35, 266, 3]);
+        // Terai Holi by Dharmasindhu p. 95's morning after; two counted
+        // days whose print says published-only.
+        assert_eq!(following, [1, 39, 2]);
+    }
 
     #[test]
     fn every_fitted_rule_checks_and_keys_are_unique() {

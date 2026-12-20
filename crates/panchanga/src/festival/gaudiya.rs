@@ -50,6 +50,7 @@ fn rule(
     parana: Vec<VrataParana>,
 ) -> FestivalRule {
     FestivalRule {
+        basis: None,
         in_month: None,
         barred: None,
         key: key.to_owned(),

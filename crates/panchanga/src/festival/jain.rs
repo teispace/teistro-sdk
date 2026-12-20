@@ -248,6 +248,7 @@ fn at_sunrise(
     }
     let reckoned = if parva { UMASVATI } else { SUNRISE };
     FestivalRule {
+        basis: None,
         in_month: None,
         barred: None,
         key: key.to_owned(),
@@ -322,6 +323,7 @@ impl FollowingRule {
     #[must_use]
     pub fn jain() -> Vec<FollowingRule> {
         vec![FollowingRule {
+            basis: None,
             key: "VIRA_NIRVANA_NEW_YEAR".to_owned(),
             source: format!(
                 "{COMPENDIUM} p. 248: the new year is the day after the nirvana, when Gautama attained kevala; the Vira Nirvana Samvat's year turns there (teistro_calendar::vira_nirvana)"

@@ -760,6 +760,7 @@ fn every(
 ) -> Result<Vec<Observance>, Error> {
     let (decide, otherwise) = by_share();
     let rule = FestivalRule {
+        basis: None,
         key: String::from("FIRST_YEAR"),
         source: String::from("Dharmasindhu p. 330"),
         month: None,

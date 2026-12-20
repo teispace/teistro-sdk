@@ -250,6 +250,7 @@ impl FollowingRule {
     #[must_use]
     pub fn india_tamil_nadu() -> Vec<FollowingRule> {
         vec![FollowingRule {
+            basis: None,
             key: "AYUDHA_PUJA".to_owned(),
             source: format!(
                 "{NOTICE}: Ayutha Pooja, the day before Vijaya Dasami in every year of the orders of 2019 to 2026, though the navami at sunrise is not always that day (C1353)"
