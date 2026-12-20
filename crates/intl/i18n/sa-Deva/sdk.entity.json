@@ -9904,5 +9904,101 @@
       "name": "चलचित्रप्रदर्शनं पुरस्कारप्रदानं च",
       "prose": "चलचित्रप्रदर्शनं पुरस्कारप्रदानं च"
     }
+  },
+  "panchanga_term": {
+    "TITHI": {
+      "name": "तिथि",
+      "prose": "तिथि",
+      "iast": "Tithi"
+    },
+    "NAKSHATRA": {
+      "name": "नक्षत्र",
+      "prose": "नक्षत्र",
+      "iast": "Nakṣatra"
+    },
+    "YOGA": {
+      "name": "योग",
+      "prose": "योग",
+      "iast": "Yoga"
+    },
+    "KARANA": {
+      "name": "करण",
+      "prose": "करण",
+      "iast": "Karaṇa"
+    },
+    "VARA": {
+      "name": "वार",
+      "prose": "वार",
+      "iast": "Vāra"
+    },
+    "PAKSHA": {
+      "name": "पक्ष",
+      "prose": "पक्ष",
+      "iast": "Pakṣa"
+    },
+    "BRAHMA_MUHURTA": {
+      "short": "ब्राह्म",
+      "name": "ब्राह्ममुहूर्त",
+      "prose": "ब्राह्ममुहूर्त",
+      "iast": "Brāhma Muhūrta"
+    },
+    "ABHIJIT_MUHURTA": {
+      "short": "अभिजित्",
+      "name": "अभिजिन्मुहूर्त",
+      "prose": "अभिजिन्मुहूर्त",
+      "iast": "Abhijit Muhūrta"
+    },
+    "CHOGHADIYA": {
+      "name": "चौघडिया",
+      "prose": "चौघडिया",
+      "iast": "Caughaḍiyā"
+    },
+    "PUNYA_KAALA": {
+      "name": "पुण्यकाल",
+      "prose": "पुण्यकाल",
+      "iast": "Puṇya Kāla"
+    }
+  },
+  "saturn_spell": {
+    "SADE_SATI": {
+      "name": "साढेसाती",
+      "prose": "साढेसाती",
+      "iast": "Sāḍhesātī"
+    },
+    "SADE_SATI_RISING": {
+      "short": "प्रथमचरण",
+      "name": "साढेसात्याः प्रथमचरण",
+      "prose": "साढेसात्याः प्रथमचरण",
+      "iast": "Sāḍhesātī, Prathama Caraṇa"
+    },
+    "SADE_SATI_PEAK": {
+      "short": "मध्यमचरण",
+      "name": "साढेसात्याः मध्यमचरण",
+      "prose": "साढेसात्याः मध्यमचरण",
+      "iast": "Sāḍhesātī, Madhyama Caraṇa"
+    },
+    "SADE_SATI_SETTING": {
+      "short": "अन्तिमचरण",
+      "name": "साढेसात्याः अन्तिमचरण",
+      "prose": "साढेसात्याः अन्तिमचरण",
+      "iast": "Sāḍhesātī, Antima Caraṇa"
+    },
+    "DHAIYA": {
+      "name": "ढैया",
+      "prose": "ढैया",
+      "iast": "Ḍhaiyā"
+    },
+    "KANTAKA_SHANI": {
+      "short": "कण्टक",
+      "name": "कण्टकशनि",
+      "prose": "कण्टकशनि",
+      "iast": "Kaṇṭaka Śani"
+    },
+    "ASHTAMA_SHANI": {
+      "short": "अष्टम",
+      "name": "अष्टमशनि",
+      "prose": "अष्टमशनि",
+      "iast": "Aṣṭama Śani"
+    }
   }
 }

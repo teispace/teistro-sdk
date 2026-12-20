@@ -2062,6 +2062,23 @@ enum PanchakaKey {
   final String key;
 }
 
+enum PanchangaTermKey {
+  tithi('panchanga_term.TITHI'),
+  nakshatra('panchanga_term.NAKSHATRA'),
+  yoga('panchanga_term.YOGA'),
+  karana('panchanga_term.KARANA'),
+  vara('panchanga_term.VARA'),
+  paksha('panchanga_term.PAKSHA'),
+  brahmaMuhurta('panchanga_term.BRAHMA_MUHURTA'),
+  abhijitMuhurta('panchanga_term.ABHIJIT_MUHURTA'),
+  choghadiya('panchanga_term.CHOGHADIYA'),
+  punyaKaala('panchanga_term.PUNYA_KAALA');
+
+  const PanchangaTermKey(this.key);
+
+  final String key;
+}
+
 enum ParityKey {
   odd('parity.ODD'),
   even('parity.EVEN');
@@ -2339,6 +2356,20 @@ enum SamvatsaraKey {
   akshaya('samvatsara.AKSHAYA');
 
   const SamvatsaraKey(this.key);
+
+  final String key;
+}
+
+enum SaturnSpellKey {
+  sadeSati('saturn_spell.SADE_SATI'),
+  sadeSatiRising('saturn_spell.SADE_SATI_RISING'),
+  sadeSatiPeak('saturn_spell.SADE_SATI_PEAK'),
+  sadeSatiSetting('saturn_spell.SADE_SATI_SETTING'),
+  dhaiya('saturn_spell.DHAIYA'),
+  kantakaShani('saturn_spell.KANTAKA_SHANI'),
+  ashtamaShani('saturn_spell.ASHTAMA_SHANI');
+
+  const SaturnSpellKey(this.key);
 
   final String key;
 }
@@ -5568,6 +5599,23 @@ final class MessagesSdkEntityPanchaka {
   EntityForms get roga => _r.entity('panchaka.ROGA');
 }
 
+final class MessagesSdkEntityPanchangaTerm {
+  const MessagesSdkEntityPanchangaTerm(this._r);
+
+  final Renderer _r;
+
+  EntityForms get abhijitMuhurta => _r.entity('panchanga_term.ABHIJIT_MUHURTA');
+  EntityForms get brahmaMuhurta => _r.entity('panchanga_term.BRAHMA_MUHURTA');
+  EntityForms get choghadiya => _r.entity('panchanga_term.CHOGHADIYA');
+  EntityForms get karana => _r.entity('panchanga_term.KARANA');
+  EntityForms get nakshatra => _r.entity('panchanga_term.NAKSHATRA');
+  EntityForms get paksha => _r.entity('panchanga_term.PAKSHA');
+  EntityForms get punyaKaala => _r.entity('panchanga_term.PUNYA_KAALA');
+  EntityForms get tithi => _r.entity('panchanga_term.TITHI');
+  EntityForms get vara => _r.entity('panchanga_term.VARA');
+  EntityForms get yoga => _r.entity('panchanga_term.YOGA');
+}
+
 final class MessagesSdkEntityParity {
   const MessagesSdkEntityParity(this._r);
 
@@ -5847,6 +5895,20 @@ final class MessagesSdkEntitySamvatsara {
   EntityForms get vrisha => _r.entity('samvatsara.VRISHA');
   EntityForms get vyaya => _r.entity('samvatsara.VYAYA');
   EntityForms get yuva => _r.entity('samvatsara.YUVA');
+}
+
+final class MessagesSdkEntitySaturnSpell {
+  const MessagesSdkEntitySaturnSpell(this._r);
+
+  final Renderer _r;
+
+  EntityForms get ashtamaShani => _r.entity('saturn_spell.ASHTAMA_SHANI');
+  EntityForms get dhaiya => _r.entity('saturn_spell.DHAIYA');
+  EntityForms get kantakaShani => _r.entity('saturn_spell.KANTAKA_SHANI');
+  EntityForms get sadeSati => _r.entity('saturn_spell.SADE_SATI');
+  EntityForms get sadeSatiPeak => _r.entity('saturn_spell.SADE_SATI_PEAK');
+  EntityForms get sadeSatiRising => _r.entity('saturn_spell.SADE_SATI_RISING');
+  EntityForms get sadeSatiSetting => _r.entity('saturn_spell.SADE_SATI_SETTING');
 }
 
 final class MessagesSdkEntityScoreBand {
@@ -6425,6 +6487,7 @@ final class MessagesSdkEntity {
   MessagesSdkEntityObservance get observance => MessagesSdkEntityObservance(_r);
   MessagesSdkEntityPaksha get paksha => MessagesSdkEntityPaksha(_r);
   MessagesSdkEntityPanchaka get panchaka => MessagesSdkEntityPanchaka(_r);
+  MessagesSdkEntityPanchangaTerm get panchangaTerm => MessagesSdkEntityPanchangaTerm(_r);
   MessagesSdkEntityParity get parity => MessagesSdkEntityParity(_r);
   MessagesSdkEntityPaya get paya => MessagesSdkEntityPaya(_r);
   MessagesSdkEntityPoint get point => MessagesSdkEntityPoint(_r);
@@ -6437,6 +6500,7 @@ final class MessagesSdkEntity {
   MessagesSdkEntityRulerDayRule get rulerDayRule => MessagesSdkEntityRulerDayRule(_r);
   MessagesSdkEntityRulerText get rulerText => MessagesSdkEntityRulerText(_r);
   MessagesSdkEntitySamvatsara get samvatsara => MessagesSdkEntitySamvatsara(_r);
+  MessagesSdkEntitySaturnSpell get saturnSpell => MessagesSdkEntitySaturnSpell(_r);
   MessagesSdkEntityScoreBand get scoreBand => MessagesSdkEntityScoreBand(_r);
   MessagesSdkEntitySex get sex => MessagesSdkEntitySex(_r);
   MessagesSdkEntityShivaVasa get shivaVasa => MessagesSdkEntityShivaVasa(_r);

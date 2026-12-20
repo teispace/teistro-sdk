@@ -2132,6 +2132,45 @@ public final class Messages {
         }
     }
 
+    /** A `panchanga_term` as a message names it: the full catalogue key. */
+    public enum PanchangaTermKey {
+        /** `panchanga_term.TITHI`. */
+        TITHI("panchanga_term.TITHI"),
+        /** `panchanga_term.NAKSHATRA`. */
+        NAKSHATRA("panchanga_term.NAKSHATRA"),
+        /** `panchanga_term.YOGA`. */
+        YOGA("panchanga_term.YOGA"),
+        /** `panchanga_term.KARANA`. */
+        KARANA("panchanga_term.KARANA"),
+        /** `panchanga_term.VARA`. */
+        VARA("panchanga_term.VARA"),
+        /** `panchanga_term.PAKSHA`. */
+        PAKSHA("panchanga_term.PAKSHA"),
+        /** `panchanga_term.BRAHMA_MUHURTA`. */
+        BRAHMA_MUHURTA("panchanga_term.BRAHMA_MUHURTA"),
+        /** `panchanga_term.ABHIJIT_MUHURTA`. */
+        ABHIJIT_MUHURTA("panchanga_term.ABHIJIT_MUHURTA"),
+        /** `panchanga_term.CHOGHADIYA`. */
+        CHOGHADIYA("panchanga_term.CHOGHADIYA"),
+        /** `panchanga_term.PUNYA_KAALA`. */
+        PUNYA_KAALA("panchanga_term.PUNYA_KAALA");
+
+        private final String value;
+
+        PanchangaTermKey(String value) {
+            this.value = value;
+        }
+
+        /**
+         * The value as the engine writes it.
+         *
+         * @return the value
+         */
+        public String value() {
+            return value;
+        }
+    }
+
     /** A `parity` as a message names it: the full catalogue key. */
     public enum ParityKey {
         /** `parity.ODD`. */
@@ -2642,6 +2681,39 @@ public final class Messages {
         private final String value;
 
         SamvatsaraKey(String value) {
+            this.value = value;
+        }
+
+        /**
+         * The value as the engine writes it.
+         *
+         * @return the value
+         */
+        public String value() {
+            return value;
+        }
+    }
+
+    /** A `saturn_spell` as a message names it: the full catalogue key. */
+    public enum SaturnSpellKey {
+        /** `saturn_spell.SADE_SATI`. */
+        SADE_SATI("saturn_spell.SADE_SATI"),
+        /** `saturn_spell.SADE_SATI_RISING`. */
+        SADE_SATI_RISING("saturn_spell.SADE_SATI_RISING"),
+        /** `saturn_spell.SADE_SATI_PEAK`. */
+        SADE_SATI_PEAK("saturn_spell.SADE_SATI_PEAK"),
+        /** `saturn_spell.SADE_SATI_SETTING`. */
+        SADE_SATI_SETTING("saturn_spell.SADE_SATI_SETTING"),
+        /** `saturn_spell.DHAIYA`. */
+        DHAIYA("saturn_spell.DHAIYA"),
+        /** `saturn_spell.KANTAKA_SHANI`. */
+        KANTAKA_SHANI("saturn_spell.KANTAKA_SHANI"),
+        /** `saturn_spell.ASHTAMA_SHANI`. */
+        ASHTAMA_SHANI("saturn_spell.ASHTAMA_SHANI");
+
+        private final String value;
+
+        SaturnSpellKey(String value) {
             this.value = value;
         }
 
@@ -22060,6 +22132,115 @@ public final class Messages {
 
 
             /**
+             * The messages under `panchanga_term`.
+             *
+             * @return the group
+             */
+            public SdkEntityPanchangaTerm panchangaTerm() {
+                return new SdkEntityPanchangaTerm(r);
+            }
+
+            /** The messages under `SdkEntityPanchangaTerm`, each rendered by its own key. */
+            public static final class SdkEntityPanchangaTerm {
+                private final Renderer r;
+
+                SdkEntityPanchangaTerm(Renderer r) {
+                    this.r = r;
+                }
+
+                /**
+                 * The forms of `panchanga_term.ABHIJIT_MUHURTA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms abhijitMuhurta() {
+                    return r.entity("panchanga_term.ABHIJIT_MUHURTA");
+                }
+
+                /**
+                 * The forms of `panchanga_term.BRAHMA_MUHURTA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms brahmaMuhurta() {
+                    return r.entity("panchanga_term.BRAHMA_MUHURTA");
+                }
+
+                /**
+                 * The forms of `panchanga_term.CHOGHADIYA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms choghadiya() {
+                    return r.entity("panchanga_term.CHOGHADIYA");
+                }
+
+                /**
+                 * The forms of `panchanga_term.KARANA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms karana() {
+                    return r.entity("panchanga_term.KARANA");
+                }
+
+                /**
+                 * The forms of `panchanga_term.NAKSHATRA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms nakshatra() {
+                    return r.entity("panchanga_term.NAKSHATRA");
+                }
+
+                /**
+                 * The forms of `panchanga_term.PAKSHA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms paksha() {
+                    return r.entity("panchanga_term.PAKSHA");
+                }
+
+                /**
+                 * The forms of `panchanga_term.PUNYA_KAALA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms punyaKaala() {
+                    return r.entity("panchanga_term.PUNYA_KAALA");
+                }
+
+                /**
+                 * The forms of `panchanga_term.TITHI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms tithi() {
+                    return r.entity("panchanga_term.TITHI");
+                }
+
+                /**
+                 * The forms of `panchanga_term.VARA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vara() {
+                    return r.entity("panchanga_term.VARA");
+                }
+
+                /**
+                 * The forms of `panchanga_term.YOGA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms yoga() {
+                    return r.entity("panchanga_term.YOGA");
+                }
+            }
+
+
+            /**
              * The messages under `parity`.
              *
              * @return the group
@@ -24056,6 +24237,88 @@ public final class Messages {
                  */
                 public EntityForms yuva() {
                     return r.entity("samvatsara.YUVA");
+                }
+            }
+
+
+            /**
+             * The messages under `saturn_spell`.
+             *
+             * @return the group
+             */
+            public SdkEntitySaturnSpell saturnSpell() {
+                return new SdkEntitySaturnSpell(r);
+            }
+
+            /** The messages under `SdkEntitySaturnSpell`, each rendered by its own key. */
+            public static final class SdkEntitySaturnSpell {
+                private final Renderer r;
+
+                SdkEntitySaturnSpell(Renderer r) {
+                    this.r = r;
+                }
+
+                /**
+                 * The forms of `saturn_spell.ASHTAMA_SHANI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms ashtamaShani() {
+                    return r.entity("saturn_spell.ASHTAMA_SHANI");
+                }
+
+                /**
+                 * The forms of `saturn_spell.DHAIYA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms dhaiya() {
+                    return r.entity("saturn_spell.DHAIYA");
+                }
+
+                /**
+                 * The forms of `saturn_spell.KANTAKA_SHANI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms kantakaShani() {
+                    return r.entity("saturn_spell.KANTAKA_SHANI");
+                }
+
+                /**
+                 * The forms of `saturn_spell.SADE_SATI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms sadeSati() {
+                    return r.entity("saturn_spell.SADE_SATI");
+                }
+
+                /**
+                 * The forms of `saturn_spell.SADE_SATI_PEAK` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms sadeSatiPeak() {
+                    return r.entity("saturn_spell.SADE_SATI_PEAK");
+                }
+
+                /**
+                 * The forms of `saturn_spell.SADE_SATI_RISING` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms sadeSatiRising() {
+                    return r.entity("saturn_spell.SADE_SATI_RISING");
+                }
+
+                /**
+                 * The forms of `saturn_spell.SADE_SATI_SETTING` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms sadeSatiSetting() {
+                    return r.entity("saturn_spell.SADE_SATI_SETTING");
                 }
             }
 

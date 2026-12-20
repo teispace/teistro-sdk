@@ -12,6 +12,15 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **The panchanga's own words and Saturn's spells are catalogue members
+  (#550).** Kind 173, `panchanga_term`, names the limbs as headings
+  (Tithi, Nakshatra, Yoga, Karana, Vara, Paksha) and the day's named
+  windows (Brahma muhurta, Abhijit muhurta, Choghadiya, punya kaal);
+  kind 174, `saturn_spell`, names Sade Sati, its rising, peak and setting
+  phases, the dhaiya, Kantaka Shani and Ashtama Shani. Each is named in
+  en, ne, hi and sa, with a short form where the long one differs
+  ("Brahma muhurta", "Brahma"), so a consumer reads its headings from
+  the SDK rather than keeping its own. **Numbers:** none.
 - **The calculation version is 3.** The Earth's fitted segments are four
   days long, where they were two: the completion's Earth state
   (`eraEpv00`, for aberration), and the built-in series' Earth, which is

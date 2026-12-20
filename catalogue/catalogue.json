@@ -24355,6 +24355,347 @@
           "unverified": []
         }
       ]
+    },
+    {
+      "kind": "panchanga_term",
+      "number": 173,
+      "version": 1,
+      "doc": "A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.",
+      "types": {},
+      "attributes": {},
+      "members": [
+        {
+          "key": "TITHI",
+          "id": 0,
+          "doc": "Tithi, the limb counting the lunar day; its members are the `tithi` kind",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/panchanga-day.md`",
+              "ref": "§4: a limb is a span"
+            },
+            {
+              "text": "catalogue/tithi.yaml",
+              "ref": "kind 4"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "NAKSHATRA",
+          "id": 1,
+          "doc": "Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/panchanga-day.md`",
+              "ref": "§4: a limb is a span"
+            },
+            {
+              "text": "catalogue/nakshatra.yaml",
+              "ref": "kind 3"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "YOGA",
+          "id": 2,
+          "doc": "Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/panchanga-day.md`",
+              "ref": "§4: a limb is a span"
+            },
+            {
+              "text": "catalogue/yoga.yaml",
+              "ref": "kind 6"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "KARANA",
+          "id": 3,
+          "doc": "Karana, the limb counting the half tithi; its members are the `karana` kind",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/panchanga-day.md`",
+              "ref": "§4: a limb is a span"
+            },
+            {
+              "text": "catalogue/karana.yaml",
+              "ref": "kind 5"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "VARA",
+          "id": 4,
+          "doc": "Vara, the weekday limb; its members are the `vara` kind",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/panchanga-day.md`",
+              "ref": "§4: a limb is a span"
+            },
+            {
+              "text": "catalogue/vara.yaml",
+              "ref": "kind 7"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "PAKSHA",
+          "id": 5,
+          "doc": "Paksha, the lunar fortnight; its members are the `paksha` kind",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/panchanga-day.md`",
+              "ref": "§8: the lunar month"
+            },
+            {
+              "text": "catalogue/paksha.yaml",
+              "ref": "kind 11"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "BRAHMA_MUHURTA",
+          "id": 6,
+          "doc": "Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/panchanga-day.md`",
+              "ref": "§7: the muhurtas"
+            },
+            {
+              "text": "Manusmriti",
+              "ref": "4.92"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "ABHIJIT_MUHURTA",
+          "id": 7,
+          "doc": "Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/panchanga-day.md`",
+              "ref": "§7: the muhurtas"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "CHOGHADIYA",
+          "id": 8,
+          "doc": "Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/panchanga-day.md`",
+              "ref": "§6: the choghadiya is the hora's walk"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        },
+        {
+          "key": "PUNYA_KAALA",
+          "id": 9,
+          "doc": "Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/panchanga-day.md`",
+              "ref": "§21.5: the punya kala of a sankranti"
+            },
+            {
+              "text": "Dharmasindhu",
+              "ref": "pp. 2-3"
+            }
+          ],
+          "mark": "V",
+          "unverified": []
+        }
+      ]
+    },
+    {
+      "kind": "saturn_spell",
+      "number": 174,
+      "version": 1,
+      "doc": "A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.",
+      "types": {},
+      "attributes": {},
+      "members": [
+        {
+          "key": "SADE_SATI",
+          "id": 0,
+          "doc": "Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/sade-sati.md`",
+              "ref": "§1: what the sources say"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "SADE_SATI_RISING",
+          "id": 1,
+          "doc": "The rising phase of Sade Sati, Saturn in the 12th from the natal Moon",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/sade-sati.md`",
+              "ref": "§1: the phases"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "SADE_SATI_PEAK",
+          "id": 2,
+          "doc": "The peak phase of Sade Sati, Saturn in the natal Moon's own sign",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/sade-sati.md`",
+              "ref": "§1: the phases"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "SADE_SATI_SETTING",
+          "id": 3,
+          "doc": "The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/sade-sati.md`",
+              "ref": "§1: the phases"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "DHAIYA",
+          "id": 4,
+          "doc": "Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/sade-sati.md`",
+              "ref": "§1: the smaller spells"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "KANTAKA_SHANI",
+          "id": 5,
+          "doc": "Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/sade-sati.md`",
+              "ref": "§1: the smaller spells"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "ASHTAMA_SHANI",
+          "id": 6,
+          "doc": "Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": null,
+          "sources": [
+            {
+              "text": "`03-design/sade-sati.md`",
+              "ref": "§1: the smaller spells"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        }
+      ]
     }
   ],
   "open_kinds": [

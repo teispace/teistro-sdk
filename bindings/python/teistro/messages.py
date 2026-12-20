@@ -1946,6 +1946,21 @@ class PanchakaKey(enum.StrEnum):
     ROGA = "panchaka.ROGA"
 
 
+class PanchangaTermKey(enum.StrEnum):
+    """A `panchanga_term` as a message names it: the full catalogue key."""
+
+    TITHI = "panchanga_term.TITHI"
+    NAKSHATRA = "panchanga_term.NAKSHATRA"
+    YOGA = "panchanga_term.YOGA"
+    KARANA = "panchanga_term.KARANA"
+    VARA = "panchanga_term.VARA"
+    PAKSHA = "panchanga_term.PAKSHA"
+    BRAHMA_MUHURTA = "panchanga_term.BRAHMA_MUHURTA"
+    ABHIJIT_MUHURTA = "panchanga_term.ABHIJIT_MUHURTA"
+    CHOGHADIYA = "panchanga_term.CHOGHADIYA"
+    PUNYA_KAALA = "panchanga_term.PUNYA_KAALA"
+
+
 class ParityKey(enum.StrEnum):
     """A `parity` as a message names it: the full catalogue key."""
 
@@ -2201,6 +2216,18 @@ class SamvatsaraKey(enum.StrEnum):
     RAKTAKSHI = "samvatsara.RAKTAKSHI"
     KRODHANA = "samvatsara.KRODHANA"
     AKSHAYA = "samvatsara.AKSHAYA"
+
+
+class SaturnSpellKey(enum.StrEnum):
+    """A `saturn_spell` as a message names it: the full catalogue key."""
+
+    SADE_SATI = "saturn_spell.SADE_SATI"
+    SADE_SATI_RISING = "saturn_spell.SADE_SATI_RISING"
+    SADE_SATI_PEAK = "saturn_spell.SADE_SATI_PEAK"
+    SADE_SATI_SETTING = "saturn_spell.SADE_SATI_SETTING"
+    DHAIYA = "saturn_spell.DHAIYA"
+    KANTAKA_SHANI = "saturn_spell.KANTAKA_SHANI"
+    ASHTAMA_SHANI = "saturn_spell.ASHTAMA_SHANI"
 
 
 class ScoreBandKey(enum.StrEnum):
@@ -9989,6 +10016,11 @@ class MessagesSdkEntity:
         return MessagesSdkEntityPanchaka(self._r)
 
     @property
+    def panchanga_term(self) -> MessagesSdkEntityPanchangaTerm:
+        """The messages under `panchanga_term`."""
+        return MessagesSdkEntityPanchangaTerm(self._r)
+
+    @property
     def parity(self) -> MessagesSdkEntityParity:
         """The messages under `parity`."""
         return MessagesSdkEntityParity(self._r)
@@ -10047,6 +10079,11 @@ class MessagesSdkEntity:
     def samvatsara(self) -> MessagesSdkEntitySamvatsara:
         """The messages under `samvatsara`."""
         return MessagesSdkEntitySamvatsara(self._r)
+
+    @property
+    def saturn_spell(self) -> MessagesSdkEntitySaturnSpell:
+        """The messages under `saturn_spell`."""
+        return MessagesSdkEntitySaturnSpell(self._r)
 
     @property
     def score_band(self) -> MessagesSdkEntityScoreBand:
@@ -12103,6 +12140,49 @@ class MessagesSdkEntityScoreBand:
         return self._r.entity("score_band.MIXED")
 
 
+class MessagesSdkEntitySaturnSpell:
+    """The messages under `MessagesSdkEntitySaturnSpell`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    @property
+    def ashtama_shani(self) -> EntityForms:
+        """The forms of `saturn_spell.ASHTAMA_SHANI` in the current locale."""
+        return self._r.entity("saturn_spell.ASHTAMA_SHANI")
+
+    @property
+    def dhaiya(self) -> EntityForms:
+        """The forms of `saturn_spell.DHAIYA` in the current locale."""
+        return self._r.entity("saturn_spell.DHAIYA")
+
+    @property
+    def kantaka_shani(self) -> EntityForms:
+        """The forms of `saturn_spell.KANTAKA_SHANI` in the current locale."""
+        return self._r.entity("saturn_spell.KANTAKA_SHANI")
+
+    @property
+    def sade_sati(self) -> EntityForms:
+        """The forms of `saturn_spell.SADE_SATI` in the current locale."""
+        return self._r.entity("saturn_spell.SADE_SATI")
+
+    @property
+    def sade_sati_peak(self) -> EntityForms:
+        """The forms of `saturn_spell.SADE_SATI_PEAK` in the current locale."""
+        return self._r.entity("saturn_spell.SADE_SATI_PEAK")
+
+    @property
+    def sade_sati_rising(self) -> EntityForms:
+        """The forms of `saturn_spell.SADE_SATI_RISING` in the current locale."""
+        return self._r.entity("saturn_spell.SADE_SATI_RISING")
+
+    @property
+    def sade_sati_setting(self) -> EntityForms:
+        """The forms of `saturn_spell.SADE_SATI_SETTING` in the current locale."""
+        return self._r.entity("saturn_spell.SADE_SATI_SETTING")
+
+
 class MessagesSdkEntitySamvatsara:
     """The messages under `MessagesSdkEntitySamvatsara`, each rendered by its own key."""
 
@@ -13182,6 +13262,64 @@ class MessagesSdkEntityParity:
     def odd(self) -> EntityForms:
         """The forms of `parity.ODD` in the current locale."""
         return self._r.entity("parity.ODD")
+
+
+class MessagesSdkEntityPanchangaTerm:
+    """The messages under `MessagesSdkEntityPanchangaTerm`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    @property
+    def abhijit_muhurta(self) -> EntityForms:
+        """The forms of `panchanga_term.ABHIJIT_MUHURTA` in the current locale."""
+        return self._r.entity("panchanga_term.ABHIJIT_MUHURTA")
+
+    @property
+    def brahma_muhurta(self) -> EntityForms:
+        """The forms of `panchanga_term.BRAHMA_MUHURTA` in the current locale."""
+        return self._r.entity("panchanga_term.BRAHMA_MUHURTA")
+
+    @property
+    def choghadiya(self) -> EntityForms:
+        """The forms of `panchanga_term.CHOGHADIYA` in the current locale."""
+        return self._r.entity("panchanga_term.CHOGHADIYA")
+
+    @property
+    def karana(self) -> EntityForms:
+        """The forms of `panchanga_term.KARANA` in the current locale."""
+        return self._r.entity("panchanga_term.KARANA")
+
+    @property
+    def nakshatra(self) -> EntityForms:
+        """The forms of `panchanga_term.NAKSHATRA` in the current locale."""
+        return self._r.entity("panchanga_term.NAKSHATRA")
+
+    @property
+    def paksha(self) -> EntityForms:
+        """The forms of `panchanga_term.PAKSHA` in the current locale."""
+        return self._r.entity("panchanga_term.PAKSHA")
+
+    @property
+    def punya_kaala(self) -> EntityForms:
+        """The forms of `panchanga_term.PUNYA_KAALA` in the current locale."""
+        return self._r.entity("panchanga_term.PUNYA_KAALA")
+
+    @property
+    def tithi(self) -> EntityForms:
+        """The forms of `panchanga_term.TITHI` in the current locale."""
+        return self._r.entity("panchanga_term.TITHI")
+
+    @property
+    def vara(self) -> EntityForms:
+        """The forms of `panchanga_term.VARA` in the current locale."""
+        return self._r.entity("panchanga_term.VARA")
+
+    @property
+    def yoga(self) -> EntityForms:
+        """The forms of `panchanga_term.YOGA` in the current locale."""
+        return self._r.entity("panchanga_term.YOGA")
 
 
 class MessagesSdkEntityPanchaka:
