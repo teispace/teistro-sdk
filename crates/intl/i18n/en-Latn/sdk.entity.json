@@ -10134,5 +10134,101 @@
       "prose": "bad",
       "iast": "Aśubha"
     }
+  },
+  "panchanga_term": {
+    "TITHI": {
+      "name": "Tithi",
+      "prose": "tithi",
+      "iast": "Tithi"
+    },
+    "NAKSHATRA": {
+      "name": "Nakshatra",
+      "prose": "nakshatra",
+      "iast": "Nakṣatra"
+    },
+    "YOGA": {
+      "name": "Yoga",
+      "prose": "yoga",
+      "iast": "Yoga"
+    },
+    "KARANA": {
+      "name": "Karana",
+      "prose": "karana",
+      "iast": "Karaṇa"
+    },
+    "VARA": {
+      "name": "Vara",
+      "prose": "vara",
+      "iast": "Vāra"
+    },
+    "PAKSHA": {
+      "name": "Paksha",
+      "prose": "paksha",
+      "iast": "Pakṣa"
+    },
+    "BRAHMA_MUHURTA": {
+      "short": "Brahma",
+      "name": "Brahma muhurta",
+      "prose": "Brahma muhurta",
+      "iast": "Brāhma Muhūrta"
+    },
+    "ABHIJIT_MUHURTA": {
+      "short": "Abhijit",
+      "name": "Abhijit muhurta",
+      "prose": "Abhijit muhurta",
+      "iast": "Abhijit Muhūrta"
+    },
+    "CHOGHADIYA": {
+      "name": "Choghadiya",
+      "prose": "choghadiya",
+      "iast": "Caughaḍiyā"
+    },
+    "PUNYA_KAALA": {
+      "name": "Punya kaal",
+      "prose": "punya kaal",
+      "iast": "Puṇya Kāla"
+    }
+  },
+  "saturn_spell": {
+    "SADE_SATI": {
+      "name": "Sade Sati",
+      "prose": "Sade Sati",
+      "iast": "Sāḍhesātī"
+    },
+    "SADE_SATI_RISING": {
+      "short": "Rising",
+      "name": "Sade Sati, rising phase",
+      "prose": "the rising phase of Sade Sati",
+      "iast": "Sāḍhesātī, Prathama Caraṇa"
+    },
+    "SADE_SATI_PEAK": {
+      "short": "Peak",
+      "name": "Sade Sati, peak phase",
+      "prose": "the peak phase of Sade Sati",
+      "iast": "Sāḍhesātī, Madhyama Caraṇa"
+    },
+    "SADE_SATI_SETTING": {
+      "short": "Setting",
+      "name": "Sade Sati, setting phase",
+      "prose": "the setting phase of Sade Sati",
+      "iast": "Sāḍhesātī, Antima Caraṇa"
+    },
+    "DHAIYA": {
+      "name": "Dhaiya",
+      "prose": "dhaiya",
+      "iast": "Ḍhaiyā"
+    },
+    "KANTAKA_SHANI": {
+      "short": "Kantaka",
+      "name": "Kantaka Shani",
+      "prose": "Kantaka Shani",
+      "iast": "Kaṇṭaka Śani"
+    },
+    "ASHTAMA_SHANI": {
+      "short": "Ashtama",
+      "name": "Ashtama Shani",
+      "prose": "Ashtama Shani",
+      "iast": "Aṣṭama Śani"
+    }
   }
 }

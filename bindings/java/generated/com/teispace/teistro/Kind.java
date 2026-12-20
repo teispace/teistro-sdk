@@ -457,7 +457,17 @@ public enum Kind implements Member {
     /**
      * Whom a government's holiday is for, as its notice's clause says: the whole country, a community, a region, women employees, and the rest (`03-design/nepal-gazette-holidays.md`). Nepal's VS 2083 notice gives every member its clause.
      */
-    HOLIDAY_SCOPE(167, "holiday_scope");
+    HOLIDAY_SCOPE(167, "holiday_scope"),
+
+    /**
+     * A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.
+     */
+    PANCHANGA_TERM(173, "panchanga_term"),
+
+    /**
+     * A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T.
+     */
+    SATURN_SPELL(174, "saturn_spell");
 
     private static final Kind[] MEMBERS = values();
 

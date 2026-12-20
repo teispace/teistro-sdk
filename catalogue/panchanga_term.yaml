@@ -1,0 +1,91 @@
+kind: panchanga_term
+number: 173
+version: 1
+doc: "A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts."
+members:
+  - key: TITHI
+    id: 0
+    doc: "Tithi, the limb counting the lunar day; its members are the `tithi` kind"
+    sources:
+      - text: "`03-design/panchanga-day.md`"
+        ref: "§4: a limb is a span"
+      - text: "catalogue/tithi.yaml"
+        ref: "kind 4"
+    mark: V
+  - key: NAKSHATRA
+    id: 1
+    doc: "Nakshatra, the limb counting the Moon's star; its members are the `nakshatra` kind"
+    sources:
+      - text: "`03-design/panchanga-day.md`"
+        ref: "§4: a limb is a span"
+      - text: "catalogue/nakshatra.yaml"
+        ref: "kind 3"
+    mark: V
+  - key: YOGA
+    id: 2
+    doc: "Yoga, the limb counting the Sun and Moon's joint motion; its members are the `yoga` kind"
+    sources:
+      - text: "`03-design/panchanga-day.md`"
+        ref: "§4: a limb is a span"
+      - text: "catalogue/yoga.yaml"
+        ref: "kind 6"
+    mark: V
+  - key: KARANA
+    id: 3
+    doc: "Karana, the limb counting the half tithi; its members are the `karana` kind"
+    sources:
+      - text: "`03-design/panchanga-day.md`"
+        ref: "§4: a limb is a span"
+      - text: "catalogue/karana.yaml"
+        ref: "kind 5"
+    mark: V
+  - key: VARA
+    id: 4
+    doc: "Vara, the weekday limb; its members are the `vara` kind"
+    sources:
+      - text: "`03-design/panchanga-day.md`"
+        ref: "§4: a limb is a span"
+      - text: "catalogue/vara.yaml"
+        ref: "kind 7"
+    mark: V
+  - key: PAKSHA
+    id: 5
+    doc: "Paksha, the lunar fortnight; its members are the `paksha` kind"
+    sources:
+      - text: "`03-design/panchanga-day.md`"
+        ref: "§8: the lunar month"
+      - text: "catalogue/paksha.yaml"
+        ref: "kind 11"
+    mark: V
+  - key: BRAHMA_MUHURTA
+    id: 6
+    doc: "Brahma muhurta, the fourteenth muhurta of the night that ends at sunrise"
+    sources:
+      - text: "`03-design/panchanga-day.md`"
+        ref: "§7: the muhurtas"
+      - text: "Manusmriti"
+        ref: "4.92"
+    mark: V
+  - key: ABHIJIT_MUHURTA
+    id: 7
+    doc: "Abhijit muhurta, the eighth of the daylight's fifteen muhurtas, void on Wednesdays"
+    sources:
+      - text: "`03-design/panchanga-day.md`"
+        ref: "§7: the muhurtas"
+    mark: V
+  - key: CHOGHADIYA
+    id: 8
+    doc: "Choghadiya, the scheme dividing the daylight and the night into eight parts each; its parts are the `choghadiya` kind"
+    sources:
+      - text: "`03-design/panchanga-day.md`"
+        ref: "§6: the choghadiya is the hora's walk"
+    mark: V
+  - key: PUNYA_KAALA
+    id: 9
+    doc: "Punya kaal, the window around the Sun's entry into a sign in which its bath and gifts bear fruit"
+    sources:
+      - text: "`03-design/panchanga-day.md`"
+        ref: "§21.5: the punya kala of a sankranti"
+      - text: "Dharmasindhu"
+        ref: "pp. 2-3"
+    mark: V

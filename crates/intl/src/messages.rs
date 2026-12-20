@@ -5516,6 +5516,10 @@ pub mod sdk {
         pub mod panchaka {
         }
 
+        /// The `panchanga_term` group.
+        pub mod panchanga_term {
+        }
+
         /// The `parity` group.
         pub mod parity {
         }
@@ -5566,6 +5570,10 @@ pub mod sdk {
 
         /// The `samvatsara` group.
         pub mod samvatsara {
+        }
+
+        /// The `saturn_spell` group.
+        pub mod saturn_spell {
         }
 
         /// The `score_band` group.

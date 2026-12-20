@@ -1,0 +1,54 @@
+kind: saturn_spell
+number: 174
+version: 1
+doc: "A spell Saturn's transit from the natal Moon is named by: Sade Sati, its three phases and the dhaiya (`03-design/sade-sati.md`). No classical verse names them (C89), so every member is marked T."
+members:
+  - key: SADE_SATI
+    id: 0
+    doc: "Sade Sati, Saturn's seven and a half years through the 12th, 1st and 2nd signs from the natal Moon"
+    sources:
+      - text: "`03-design/sade-sati.md`"
+        ref: "§1: what the sources say"
+    mark: T
+  - key: SADE_SATI_RISING
+    id: 1
+    doc: "The rising phase of Sade Sati, Saturn in the 12th from the natal Moon"
+    sources:
+      - text: "`03-design/sade-sati.md`"
+        ref: "§1: the phases"
+    mark: T
+  - key: SADE_SATI_PEAK
+    id: 2
+    doc: "The peak phase of Sade Sati, Saturn in the natal Moon's own sign"
+    sources:
+      - text: "`03-design/sade-sati.md`"
+        ref: "§1: the phases"
+    mark: T
+  - key: SADE_SATI_SETTING
+    id: 3
+    doc: "The setting phase of Sade Sati, Saturn in the 2nd from the natal Moon"
+    sources:
+      - text: "`03-design/sade-sati.md`"
+        ref: "§1: the phases"
+    mark: T
+  - key: DHAIYA
+    id: 4
+    doc: "Dhaiya, Saturn's smaller spell of about two and a half years in the 4th or the 8th from the natal Moon"
+    sources:
+      - text: "`03-design/sade-sati.md`"
+        ref: "§1: the smaller spells"
+    mark: T
+  - key: KANTAKA_SHANI
+    id: 5
+    doc: "Kantaka Shani, the dhaiya with Saturn in the 4th from the natal Moon"
+    sources:
+      - text: "`03-design/sade-sati.md`"
+        ref: "§1: the smaller spells"
+    mark: T
+  - key: ASHTAMA_SHANI
+    id: 6
+    doc: "Ashtama Shani, the dhaiya with Saturn in the 8th from the natal Moon"
+    sources:
+      - text: "`03-design/sade-sati.md`"
+        ref: "§1: the smaller spells"
+    mark: T
