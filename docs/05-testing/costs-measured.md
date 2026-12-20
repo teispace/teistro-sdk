@@ -2,83 +2,86 @@
 
 Status: `generated` by `cargo xtask costs --from FILE` from instructions counted under callgrind (`cargo xtask costs --measure FILE`, Linux); `check-costs` holds this page to [`costs.json`](costs.json), and the benchmarks workflow holds every pull request's count to it within 10%, or within 0.0100× the unit where that is more. Do not edit.
 
-Each entry point is a record, the name the C boundary, every binding and the agent server's tools share, answered on the example request of `crates/sdk/tests/requests.json` over the built-in ephemeris. The unit is a plain chart, `chart.found` at Kathmandu with nothing read of it but the chart. **First call** is the entry point's first answer on a fresh context, what a one-off call pays, the ephemeris's segments decoded for it included; **again** is the same request a second time on that context, what a consumer that keeps its context pays per call. Both are instructions above the context alone (9 016 500 to build it), so they are counts, not times: a relative cost is the same on a phone and a server where a time is not, and an entry point's figure says how its work compares, not how long it takes on any machine. The engine's records (`engine.*`) answer from the consumer's own engine and are not priced.
+Each entry point is a record, the name the C boundary, every binding and the agent server's tools share, answered on the example request of `crates/sdk/tests/requests.json` over the built-in ephemeris. The unit is a plain chart, `chart.found` at Kathmandu with nothing read of it but the chart. **First call** is the entry point's first answer on a fresh context, what a one-off call pays, the ephemeris's segments decoded for it included; **again** is the same request a second time on that context, what a consumer that keeps its context pays per call. Both are instructions above the context alone (9 150 727 to build it), so they are counts, not times: a relative cost is the same on a phone and a server where a time is not, and an entry point's figure says how its work compares, not how long it takes on any machine. The engine's records (`engine.*`) answer from the consumer's own engine and are not priced.
 
-Counted at `d86fc6e194f3`, `rustc 1.100.1 (20ddd0171 2026-11-25)`, x86_64-linux.
+Counted at `80f50ee4e3c1`, `rustc 1.100.1 (20ddd0171 2026-11-25)`, x86_64-linux.
 
 | entry point | first call | again | instructions, first call | instructions, again |
 |---|---:|---:|---:|---:|
-| `chart.found` (the unit) | 1.00× | 1.00× | 17 757 522 | 3 126 089 |
-| `chart.found` | 21.8× | 5.69× | 387 623 860 | 17 785 197 |
-| `chart.disagreements` | 3.19× | 11.3× | 56 611 959 | 35 461 252 |
-| `almanac.days` | 120× | 113× | 2 134 011 398 | 353 419 539 |
-| `matching.naam` | 0.0151× | 0.0812× | 267 258 | 253 944 |
-| `matching.band` | 1.91× | 0.0227× | 33 880 116 | 71 024 |
-| `naming.syllables` | 0.0203× | 0.106× | 360 148 | 331 025 |
-| `naming.read` | 0.0219× | 0.0793× | 388 415 | 247 810 |
-| `naming.check` | 0.0143× | 0.0721× | 254 381 | 225 398 |
-| `naming.of` | 0.00369× | 0.0128× | 65 561 | 40 157 |
-| `naming.suggest` | 0.0189× | 0.0966× | 334 963 | 302 080 |
-| `time.resolve` | 0.00578× | 0.0277× | 102 629 | 86 601 |
-| `geo.resolve` | 0.0596× | 0.0163× | 1 058 305 | 50 934 |
-| `geo.search` | 0.0616× | 0.0260× | 1 093 265 | 81 330 |
-| `geo.reverse` | 0.0681× | 0.0643× | 1 208 756 | 201 124 |
-| `geo.names` | 0.0634× | 0.0324× | 1 126 008 | 101 195 |
-| `geo.place` | 0.0615× | 0.0193× | 1 091 807 | 60 422 |
-| `geo.list` | 0.0638× | 0.0345× | 1 133 209 | 107 916 |
-| `time.civil` | 0.00551× | 0.0183× | 97 872 | 57 222 |
-| `time.convert` | 0.00150× | 0.00699× | 26 627 | 21 865 |
-| `calendar.convert` | 0.00439× | 0.0121× | 77 951 | 37 872 |
-| `calendar.add` | 0.00488× | 0.0153× | 86 678 | 47 873 |
-| `calendar.between` | 0.00500× | 0.0155× | 88 853 | 48 329 |
-| `numerology.profile` | 0.0129× | 0.0694× | 228 846 | 216 819 |
-| `almanac.navatara` | 0.0119× | 0.0643× | 210 680 | 201 124 |
-| `almanac.aayadi` | 0.00915× | 0.0505× | 162 426 | 157 747 |
-| `intl.inWords` | 2.00× | 0.0423× | 35 500 431 | 132 101 |
-| `intl.time` | 1.91× | 0.0302× | 33 874 844 | 94 259 |
-| `intl.date` | 1.89× | 0.0486× | 33 507 171 | 151 878 |
-| `intl.lexicon` | 8.28× | 0.548× | 147 079 077 | 1 713 464 |
-| `intl.lookup` | 20.6× | 0.234× | 366 534 021 | 730 182 |
-| `intl.dates` | 5.16× | 0.0448× | 91 589 462 | 139 929 |
-| `verify.claims` | 73.3× | 13.2× | 1 302 476 040 | 41 323 995 |
-| `verify.issue` | 0.187× | 1.05× | 3 327 419 | 3 276 988 |
-| `verify.receipt` | 0.268× | 1.49× | 4 758 441 | 4 651 010 |
-| `almanac.digest` | 19.4× | 25.0× | 345 194 702 | 78 168 893 |
-| `almanac.festival_calendar` | 26.5× | 38.5× | 469 710 942 | 120 366 567 |
-| `almanac.changes` | 3.96× | 2.90× | 70 248 900 | 9 061 513 |
-| `almanac.cells` | 11.3× | 12.3× | 200 982 487 | 38 499 016 |
-| `almanac.anniversaries` | 979× | 2509× | 17 380 179 608 | 7 843 058 516 |
-| `almanac.next` | 115× | 241× | 2 039 367 692 | 752 835 784 |
-| `almanac.sentences` | 10.3× | 5.58× | 182 558 452 | 17 433 389 |
-| `almanac.publishedReasons` | 24.4× | 37.1× | 433 869 690 | 115 994 437 |
-| `almanac.pakshi` | 8.40× | 8.60× | 149 213 508 | 26 885 920 |
-| `almanac.sankalpa` | 52.9× | 12.6× | 939 838 919 | 39 371 085 |
-| `almanac.sankalpaWords` | 54.5× | 12.5× | 968 013 791 | 39 217 595 |
-| `almanac.ashauch` | 20.0× | 24.4× | 355 554 253 | 76 187 258 |
-| `almanac.household` | 25.3× | 51.7× | 449 967 106 | 161 478 992 |
-| `almanac.ashauchKin` | 0.00535× | 0.0261× | 94 943 | 81 566 |
-| `almanac.ashauchRite` | 0.00332× | 0.0153× | 58 953 | 47 971 |
-| `almanac.deathTime` | 55.1× | 24.5× | 979 259 090 | 76 677 344 |
-| `almanac.festivalPack` | 0.120× | 0.668× | 2 122 136 | 2 087 511 |
-| `almanac.firstYear` | 106× | 202× | 1 889 409 090 | 632 455 936 |
-| `chart.rashifal` | 7.88× | 8.89× | 140 007 429 | 27 781 919 |
-| `research.study` | 3.03× | 3.00× | 53 836 750 | 9 382 034 |
-| `chart.mundane` | 2.76× | 0.916× | 48 952 823 | 2 862 696 |
-| `chart.relocated` | 1.06× | 0.856× | 18 829 357 | 2 676 495 |
-| `chart.astrocartography` | 1.12× | 1.21× | 19 920 374 | 3 778 133 |
-| `almanac.skyView` | 0.662× | 1.30× | 11 758 311 | 4 072 234 |
-| `almanac.elect` | 110× | 258× | 1 954 164 211 | 805 639 926 |
-| `almanac.observance` | 133× | 369× | 2 353 714 381 | 1 152 631 501 |
-| `almanac.people` | 10.8× | 14.1× | 191 130 762 | 43 938 512 |
-| `almanac.skyPose` | 0.753× | 1.82× | 13 379 609 | 5 702 726 |
-| `almanac.skyState` | 0.506× | 0.401× | 8 979 216 | 1 254 691 |
-| `calendar.in_era` | 0.00474× | 0.0138× | 84 231 | 43 150 |
-| `settings.explain` | 1.03× | 0.703× | 18 352 935 | 2 196 932 |
-| `settings.diff` | 0.133× | 0.751× | 2 364 889 | 2 348 081 |
-| `almanac.limbAngles` | 0.495× | 0.345× | 8 787 278 | 1 077 101 |
-| `almanac.sunCrossings` | 2.73× | 11.3× | 48 524 594 | 35 282 151 |
-| `frame.positions` | 0.325× | 0.337× | 5 771 729 | 1 055 029 |
-| `almanac.blackouts` | 90.5× | 13.5× | 1 607 225 599 | 42 174 079 |
-| `almanac.occurrences` | 273× | 528× | 4 853 016 088 | 1 651 809 433 |
-| `intl.render` | 0.911× | 0.0532× | 16 174 057 | 166 429 |
-| `almanac.disagreements` | 23.3× | 52.2× | 414 532 250 | 163 327 560 |
+| `chart.found` (the unit) | 1.00× | 1.00× | 17 757 092 | 3 125 870 |
+| `chart.found` | 21.8× | 5.69× | 387 609 886 | 17 774 249 |
+| `chart.disagreements` | 3.19× | 11.3× | 56 568 695 | 35 344 204 |
+| `almanac.days` | 120× | 113× | 2 134 016 964 | 353 258 967 |
+| `matching.naam` | 0.0149× | 0.0813× | 264 668 | 254 059 |
+| `matching.band` | 1.92× | 0.0227× | 34 165 761 | 70 970 |
+| `naming.syllables` | 0.0204× | 0.107× | 362 546 | 333 482 |
+| `naming.read` | 0.0219× | 0.0792× | 388 222 | 247 695 |
+| `naming.check` | 0.0143× | 0.0726× | 254 753 | 227 057 |
+| `naming.of` | 0.00376× | 0.0132× | 66 756 | 41 214 |
+| `naming.suggest` | 0.0188× | 0.0968× | 334 608 | 302 618 |
+| `time.resolve` | 0.00584× | 0.0280× | 103 788 | 87 386 |
+| `geo.resolve` | 0.0596× | 0.0166× | 1 058 678 | 51 829 |
+| `geo.search` | 0.0625× | 0.0266× | 1 109 703 | 83 002 |
+| `geo.reverse` | 0.0687× | 0.0647× | 1 220 553 | 202 114 |
+| `geo.names` | 0.0627× | 0.0326× | 1 113 320 | 102 036 |
+| `geo.place` | 0.0610× | 0.0196× | 1 082 901 | 61 315 |
+| `geo.list` | 0.0638× | 0.0339× | 1 133 284 | 105 904 |
+| `time.civil` | 0.00554× | 0.0185× | 98 419 | 57 771 |
+| `time.convert` | 0.00155× | 0.00674× | 27 454 | 21 061 |
+| `calendar.convert` | 0.00446× | 0.0125× | 79 205 | 39 094 |
+| `calendar.add` | 0.00492× | 0.0155× | 87 361 | 48 545 |
+| `calendar.between` | 0.00511× | 0.0154× | 90 827 | 48 126 |
+| `numerology.profile` | 0.0130× | 0.0694× | 230 392 | 216 889 |
+| `almanac.navatara` | 0.0120× | 0.0648× | 212 304 | 202 674 |
+| `almanac.aayadi` | 0.00928× | 0.0502× | 164 855 | 156 806 |
+| `intl.inWords` | 2.02× | 0.0424× | 35 792 197 | 132 385 |
+| `intl.time` | 1.92× | 0.0303× | 34 167 518 | 94 712 |
+| `intl.date` | 1.90× | 0.0488× | 33 796 500 | 152 387 |
+| `intl.lexicon` | 8.34× | 0.551× | 148 078 191 | 1 723 425 |
+| `intl.lookup` | 20.8× | 0.233× | 369 370 642 | 727 945 |
+| `intl.dates` | 5.20× | 0.0447× | 92 299 958 | 139 748 |
+| `verify.claims` | 73.5× | 13.2× | 1 305 352 097 | 41 354 548 |
+| `verify.issue` | 0.188× | 1.05× | 3 335 369 | 3 273 057 |
+| `verify.receipt` | 0.269× | 1.49× | 4 775 061 | 4 654 346 |
+| `almanac.digest` | 19.4× | 25.0× | 345 284 760 | 78 154 375 |
+| `almanac.festival_calendar` | 26.5× | 38.5× | 469 911 287 | 120 321 396 |
+| `almanac.changes` | 3.96× | 2.90× | 70 254 507 | 9 056 166 |
+| `almanac.cells` | 11.3× | 12.3× | 200 974 937 | 38 507 171 |
+| `almanac.anniversaries` | 979× | 2509× | 17 380 413 172 | 7 842 466 594 |
+| `almanac.next` | 115× | 241× | 2 039 319 777 | 752 836 347 |
+| `almanac.sentences` | 10.3× | 5.58× | 182 851 303 | 17 432 715 |
+| `almanac.publishedReasons` | 24.4× | 37.1× | 434 059 870 | 115 940 636 |
+| `almanac.pakshi` | 8.40× | 8.60× | 149 204 403 | 26 872 057 |
+| `almanac.sankalpa` | 52.9× | 12.6× | 939 878 004 | 39 384 858 |
+| `almanac.sankalpaWords` | 54.5× | 12.6× | 968 327 710 | 39 257 005 |
+| `almanac.ashauch` | 20.0× | 24.4× | 355 585 331 | 76 158 547 |
+| `almanac.household` | 25.3× | 51.6× | 449 896 738 | 161 361 843 |
+| `almanac.ashauchKin` | 0.00524× | 0.0262× | 93 116 | 81 745 |
+| `almanac.ashauchRite` | 0.00324× | 0.0151× | 57 462 | 47 195 |
+| `almanac.deathTime` | 55.1× | 24.5× | 979 277 880 | 76 698 010 |
+| `almanac.festivalPack` | 0.120× | 0.669× | 2 122 895 | 2 090 482 |
+| `almanac.firstYear` | 106× | 202× | 1 888 854 472 | 632 201 601 |
+| `chart.rashifal` | 7.88× | 8.88× | 140 001 877 | 27 766 807 |
+| `research.study` | 3.03× | 3.00× | 53 827 348 | 9 362 900 |
+| `chart.mundane` | 2.76× | 0.918× | 48 955 092 | 2 868 489 |
+| `chart.relocated` | 1.06× | 0.857× | 18 829 811 | 2 678 729 |
+| `chart.astrocartography` | 1.12× | 1.21× | 19 919 734 | 3 778 091 |
+| `almanac.skyView` | 0.662× | 1.30× | 11 755 196 | 4 073 067 |
+| `almanac.elect` | 110× | 258× | 1 953 978 457 | 805 883 757 |
+| `almanac.observance` | 133× | 368× | 2 353 931 852 | 1 151 604 530 |
+| `almanac.people` | 10.8× | 14.1× | 191 125 276 | 43 942 952 |
+| `almanac.skyPose` | 0.753× | 1.82× | 13 374 889 | 5 697 207 |
+| `almanac.daySeries` | 6.28× | 4.33× | 111 540 300 | 13 524 692 |
+| `almanac.skyState` | 0.506× | 0.402× | 8 983 647 | 1 257 753 |
+| `calendar.in_era` | 0.00471× | 0.0140× | 83 626 | 43 693 |
+| `settings.explain` | 1.04× | 0.703× | 18 497 638 | 2 196 592 |
+| `settings.diff` | 0.133× | 0.751× | 2 365 415 | 2 348 846 |
+| `almanac.limbAngles` | 0.495× | 0.345× | 8 786 877 | 1 076 963 |
+| `almanac.sunCrossings` | 2.74× | 11.3× | 48 578 332 | 35 300 194 |
+| `almanac.limbDetails` | 4.29× | 5.53× | 76 096 117 | 17 293 339 |
+| `almanac.rangeSpans` | 17.0× | 32.5× | 301 735 219 | 101 581 160 |
+| `frame.positions` | 0.325× | 0.338× | 5 774 732 | 1 057 609 |
+| `almanac.blackouts` | 90.5× | 13.5× | 1 607 220 811 | 42 171 326 |
+| `almanac.occurrences` | 273× | 528× | 4 852 953 642 | 1 651 568 106 |
+| `intl.render` | 0.919× | 0.0533× | 16 320 023 | 166 720 |
+| `almanac.disagreements` | 23.3× | 52.2× | 414 520 497 | 163 323 913 |
