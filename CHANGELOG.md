@@ -12,6 +12,18 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **Vondrák's precession on a grid (#541).** The precession matrix and
+  mean obliquity of the default model are read on 16-day nodes, summed
+  once a thread, and the cubic through the four nearest, in place of 32
+  periodic terms of sines and cosines at every instant a search tries.
+  The grid holds the series to 6.7e-16 rad from 1800 to 2400, the
+  rounding of a number near one (`03-design/precession-grid.md`).
+  The equation of the equinoxes' complementary terms, which the sky's
+  sidereal time reads, are read the same way on daily nodes, within
+  0.008 µas of `eect00`. `ltp::ltp`, `ltp::ltpeps` and `eect00` stay the
+  exact ports. **Numbers:** values read through the precession and the
+  sidereal time move in their last bits; the speed is the benchmarks
+  workflow's.
 - **A range's spans by kind, in one call (#555).** `almanac.rangeSpans`
   (`ts_almanac_range_spans`, `sdk.almanac().range_spans`) answers, over
   up to 366 dates, the spans of each kind asked as `{kind, member, from,
