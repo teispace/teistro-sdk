@@ -101,6 +101,41 @@ fn folded(text: &str) -> String {
         .to_lowercase()
 }
 
+/// The great-circle distance between two points, and the direction to set
+/// out in (#548): what the place table's nearest lookup reckons, made
+/// public so a consumer deciding whether a device moved far enough to
+/// rename its place reads the same figure.
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct GreatCircle {
+    /// The distance along the great circle, metres, on a sphere of the
+    /// Earth's mean radius (6 371 008.8 m, IUGG).
+    pub distance_m: f64,
+    /// The initial bearing from the first point to the second, degrees
+    /// from north through east, in `[0, 360)`.
+    pub initial_bearing_deg: f64,
+}
+
+/// The great-circle distance and initial bearing from `from` to `to`, each
+/// `(latitude, longitude)` in degrees (#548).
+///
+/// ```
+/// use teistro_port_geo::great_circle;
+///
+/// // Kathmandu to Pokhara: some 140 km, a little north of west.
+/// let way = great_circle((27.7172, 85.324), (28.2096, 83.9856));
+/// assert!((way.distance_m - 141_000.0).abs() < 2_000.0);
+/// assert!(way.initial_bearing_deg > 280.0 && way.initial_bearing_deg < 300.0);
+/// ```
+#[must_use]
+pub fn great_circle(from: (f64, f64), to: (f64, f64)) -> GreatCircle {
+    let (distance_m, initial_bearing_deg) = distance_and_bearing(from, to);
+    GreatCircle {
+        distance_m,
+        initial_bearing_deg,
+    }
+}
+
 /// The great-circle distance from `a` to `b` in metres, and the initial
 /// bearing from `a` to `b` in degrees, in `[0, 360)`.
 fn distance_and_bearing(from: (f64, f64), to: (f64, f64)) -> (f64, f64) {

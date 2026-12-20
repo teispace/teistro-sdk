@@ -34,7 +34,7 @@ use teistro_astro::events::{
 };
 use teistro_calendar::lunisolar::Beyond;
 use teistro_core::angle::Nas;
-use teistro_core::catalogue::{Karana, Masa, Nakshatra, Rashi, Tithi, Yoga};
+use teistro_core::catalogue::{Catalogued, Karana, Masa, Nakshatra, Rashi, Tithi, Yoga};
 use teistro_core::coverage::{Clipped, Coverage};
 use teistro_core::error::{Error, Status};
 use teistro_core::interval::Interval;
@@ -2259,6 +2259,128 @@ impl Member for Yoga {
 impl Member for Karana {
     fn of(index: u32) -> Karana {
         karana_of(index)
+    }
+}
+
+/// A limb whose members run round a circle in the catalogue's order: the
+/// tithi, the nakshatra and the yoga, each followed by the next and the
+/// last by the first (#548). The karana is not one: its successor turns
+/// on where in the month it falls ([`karana_after`]).
+///
+/// ```
+/// use teistro_core::catalogue::{Nakshatra, Tithi, Yoga};
+/// use teistro_panchanga::limb::Cycle;
+///
+/// assert_eq!(Tithi::Purnima.after(), Tithi::KrishnaPratipada);
+/// assert_eq!(Tithi::Amavasya.after(), Tithi::ShuklaPratipada);
+/// assert_eq!(Nakshatra::Revati.after(), Nakshatra::Ashwini);
+/// assert_eq!(Yoga::Vaidhriti.after(), Yoga::Vishkambha);
+/// ```
+pub trait Cycle: Member + Catalogued {
+    /// The member that follows this one.
+    #[must_use]
+    fn after(self) -> Self {
+        Self::of(u32::from(self.id()) + 1)
+    }
+}
+
+impl Cycle for Tithi {}
+impl Cycle for Nakshatra {}
+impl Cycle for Yoga {}
+
+/// The half-tithi of the lunar month a karana fills: the tithi's two
+/// halves, from 0 for Shukla Pratipada's first to 59 for Amavasya's
+/// second ([`karana_of`]'s index).
+///
+/// ```
+/// use teistro_core::catalogue::{Karana, Tithi};
+/// use teistro_panchanga::limb::{karana_index, karana_of};
+///
+/// assert_eq!(karana_of(karana_index(Tithi::KrishnaChaturdashi, false)), Karana::Vishti);
+/// assert_eq!(karana_of(karana_index(Tithi::KrishnaChaturdashi, true)), Karana::Shakuni);
+/// ```
+#[must_use]
+pub fn karana_index(tithi: Tithi, second_half: bool) -> u32 {
+    2 * u32::from(tithi.id()) + u32::from(second_half)
+}
+
+/// The karana that follows the one filling a half of `tithi` (#548): the
+/// seven movable karanas cycle Bava to Vishti and back, except that
+/// Krishna Chaturdashi's first half, a Vishti, is followed by Shakuni (its
+/// second half), then Chatushpada and Naga (Amavasya's halves) and
+/// Kimstughna, which opens the next month.
+///
+/// ```
+/// use teistro_core::catalogue::{Karana, Tithi};
+/// use teistro_panchanga::limb::karana_after;
+///
+/// // Shukla Chaturthi's second half is a Vishti, followed by Bava;
+/// assert_eq!(karana_after(Tithi::ShuklaChaturthi, true), Karana::Bava);
+/// // Krishna Chaturdashi's first half is one too, followed by Shakuni.
+/// assert_eq!(karana_after(Tithi::KrishnaChaturdashi, false), Karana::Shakuni);
+/// assert_eq!(karana_after(Tithi::KrishnaChaturdashi, true), Karana::Chatushpada);
+/// assert_eq!(karana_after(Tithi::Amavasya, true), Karana::Kimstughna);
+/// ```
+#[must_use]
+pub fn karana_after(tithi: Tithi, second_half: bool) -> Karana {
+    karana_of(karana_index(tithi, second_half) + 1)
+}
+
+/// The member each limb turns to after the last one a day lists (#548):
+/// what "then" names beside a day's last tithi, nakshatra, yoga and
+/// karana.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct LimbsThen {
+    /// The tithi after the day's last.
+    pub tithi: Tithi,
+    /// The nakshatra after the day's last.
+    pub nakshatra: Nakshatra,
+    /// The yoga after the day's last.
+    pub yoga: Yoga,
+    /// The karana after the day's last, by the month's rule: its half is
+    /// the half of the tithi it falls in.
+    pub karana: Karana,
+}
+
+impl Limbs {
+    /// What each limb turns to after the day's last member (#548); `None`
+    /// when a limb lists nothing, or the day's last karana falls in no
+    /// tithi the day lists.
+    ///
+    /// ```
+    /// use teistro_core::catalogue::{Karana, Nakshatra, Tithi, Yoga};
+    /// use teistro_core::interval::Interval;
+    /// use teistro_panchanga::limb::Limbs;
+    /// use teistro_panchanga::span::Span;
+    ///
+    /// let day = Interval::literal(100.0, 101.0);
+    /// let tithi = Span::new(Tithi::KrishnaChaturdashi, Interval::literal(99.8, 100.8), day).ok_or("tithi")?;
+    /// // The tithi's first half, a Vishti: from its start to its middle.
+    /// let karana = Span::new(Karana::Vishti, Interval::literal(99.8, 100.3), day).ok_or("karana")?;
+    /// let nakshatra = Span::new(Nakshatra::Revati, Interval::literal(99.5, 100.6), day).ok_or("nakshatra")?;
+    /// let yoga = Span::new(Yoga::Vaidhriti, Interval::literal(99.7, 100.9), day).ok_or("yoga")?;
+    /// let limbs = Limbs { tithi: vec![tithi], nakshatra: vec![nakshatra], yoga: vec![yoga], karana: vec![karana] };
+    /// let then = limbs.then().ok_or("then")?;
+    /// assert_eq!((then.tithi, then.karana), (Tithi::Amavasya, Karana::Shakuni));
+    /// assert_eq!((then.nakshatra, then.yoga), (Nakshatra::Ashwini, Yoga::Vishkambha));
+    /// # Ok::<(), &str>(())
+    /// ```
+    #[must_use]
+    pub fn then(&self) -> Option<LimbsThen> {
+        let karana = self.karana.last()?;
+        let middle = f64::midpoint(karana.whole.from.get(), karana.whole.to.get());
+        let host = self
+            .tithi
+            .iter()
+            .find(|tithi| tithi.whole.from.get() <= middle && middle < tithi.whole.to.get())?;
+        let second_half = middle > f64::midpoint(host.whole.from.get(), host.whole.to.get());
+        Some(LimbsThen {
+            tithi: self.tithi.last()?.member.after(),
+            nakshatra: self.nakshatra.last()?.member.after(),
+            yoga: self.yoga.last()?.member.after(),
+            karana: karana_after(host.member, second_half),
+        })
     }
 }
 

@@ -110,9 +110,10 @@ pub use teistro_core::coverage::Clipped;
 pub use area::{GeoArea, PlaceRequest};
 pub use teistro_port_geo::{
     AdminUnit, ChosenName, FoundPlace, GeoBox, GeoPoint, GeoProvider, GeoSource, GeoTable,
-    GroundHeight, LookedUpPlace, NamedPlace, NearPlace, NearbyPlaces, ParentPlace, PlaceKind,
-    PlaceListing, PlaceLookup, PlaceName, PlaceNames, PlaceNamesRequest, PlaceReverse, PlaceSearch,
-    Population, PopulationKind, ResolvedPlace, SearchFocus, TableName, TablePlace,
+    GreatCircle, GroundHeight, LookedUpPlace, NamedPlace, NearPlace, NearbyPlaces, ParentPlace,
+    PlaceKind, PlaceListing, PlaceLookup, PlaceName, PlaceNames, PlaceNamesRequest, PlaceReverse,
+    PlaceSearch, Population, PopulationKind, ResolvedPlace, SearchFocus, TableName, TablePlace,
+    great_circle,
 };
 // The sankalpa said by a tradition's template (SR-29).
 pub use area::{FestivalAbout, PackForm, PackListing, PackRequest, PackRow};
@@ -334,6 +335,9 @@ pub use crate::sky_view_request::{SkyPoseRequest, SkyViewRequest};
 // asks and answers with.
 pub use crate::limb_angles_request::LimbAnglesRequest;
 pub use teistro_panchanga::limb::LimbAngles;
+// A limb's next member, by its own rule (#548): the tithi, nakshatra and
+// yoga round their circles, the karana by where in the month it falls.
+pub use teistro_panchanga::limb::{Cycle, LimbsThen, karana_after, karana_index};
 // The season the Sun and the Moon make, in every build (SR-138,
 // `03-design/panchanga-reach.md` §2): what `sdk.almanac().blackouts` asks
 // and answers with, the rule the muhurta search's season reads.

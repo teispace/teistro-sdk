@@ -12,6 +12,18 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **A limb's next member, a member's ordinal, and the distance between
+  two places (#548).** `Catalogued::ordinal` and `from_ordinal` give
+  every catalogued member's place in its kind counted from 1 (Purnima 15,
+  Amavasya 30, Revati 27). `limb::Cycle::after` gives the tithi,
+  nakshatra or yoga that follows one. `limb::karana_after` gives the
+  karana that follows a half of a tithi by the month's rule: the movable
+  seven cycle, and Krishna Chaturdashi's Vishti is followed by Shakuni,
+  Chatushpada, Naga and Kimstughna. `Limbs::then` gives what each limb
+  turns to after a day's last member. `great_circle` makes public the
+  distance and initial bearing the place table's nearest lookup has
+  always reckoned. These are Rust APIs. The day's answer carries `then`
+  in every binding with the explain layer (#557). **Numbers:** none.
 - **The calculation version is 3.** The Earth's fitted segments are four
   days long, where they were two: the completion's Earth state
   (`eraEpv00`, for aberration), and the built-in series' Earth, which is

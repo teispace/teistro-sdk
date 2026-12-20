@@ -206,6 +206,42 @@ pub trait Catalogued:
     /// ```
     fn from_id(id: u16) -> Option<Self>;
 
+    /// The member's place in the catalogue's order, counted from 1: a
+    /// tithi's number (Shukla Pratipada 1, Purnima 15, Amavasya 30), a
+    /// nakshatra's (Ashwini 1, Revati 27), a vara's from Sunday (#548).
+    ///
+    /// ```
+    /// use teistro_core::catalogue::{Catalogued, Nakshatra, Tithi};
+    ///
+    /// assert_eq!(Tithi::Purnima.ordinal(), 15);
+    /// assert_eq!(Tithi::Amavasya.ordinal(), 30);
+    /// assert_eq!(Nakshatra::Revati.ordinal(), 27);
+    /// ```
+    #[must_use]
+    fn ordinal(self) -> u16 {
+        Self::all()
+            .iter()
+            .position(|member| *member == self)
+            .and_then(|at| u16::try_from(at + 1).ok())
+            .unwrap_or(0)
+    }
+
+    /// The member at a place in the catalogue's order, counted from 1:
+    /// [`Catalogued::ordinal`]'s inverse, `None` at 0 or past the last.
+    ///
+    /// ```
+    /// use teistro_core::catalogue::{Catalogued, Tithi};
+    ///
+    /// assert_eq!(Tithi::from_ordinal(30), Some(Tithi::Amavasya));
+    /// assert_eq!(Tithi::from_ordinal(0), None);
+    /// assert_eq!(Tithi::from_ordinal(31), None);
+    /// ```
+    #[must_use]
+    fn from_ordinal(ordinal: u16) -> Option<Self> {
+        let at = usize::from(ordinal).checked_sub(1)?;
+        Self::all().get(at).copied()
+    }
+
     /// The member a request names: by its key or a former key (`SUN`), or
     /// by its own **full** key (`graha.SUN`), which is how every binding
     /// reads a member back — so a caller can hand back what it was given.

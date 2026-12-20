@@ -42,7 +42,7 @@ pub use catalogue::{
     PlaceName, PlaceNames, PlaceNamesRequest, PlaceReverse, PlaceSearch, Population,
     PopulationKind, SearchFocus, label, list, names, place, reverse, search,
 };
-pub use table::{TableName, TablePlace};
+pub use table::{GreatCircle, TableName, TablePlace, great_circle};
 
 /// A point on the Earth a provider is asked about.
 ///
