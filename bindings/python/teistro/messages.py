@@ -2109,6 +2109,32 @@ class RisingKey(enum.StrEnum):
     UBHAYODAYA = "rising.UBHAYODAYA"
 
 
+class RiteKey(enum.StrEnum):
+    """A `rite` as a message names it: the full catalogue key."""
+
+    VIVAHA = "rite.VIVAHA"
+    UPANAYANA = "rite.UPANAYANA"
+    ANNAPRASHANA = "rite.ANNAPRASHANA"
+    NAMAKARANA = "rite.NAMAKARANA"
+    KARNAVEDHA = "rite.KARNAVEDHA"
+    CHUDAKARANA = "rite.CHUDAKARANA"
+    VIDYARAMBHA = "rite.VIDYARAMBHA"
+    GRIHA_PRAVESHA = "rite.GRIHA_PRAVESHA"
+    GRIHARAMBHA = "rite.GRIHARAMBHA"
+    BHUMI_PUJA = "rite.BHUMI_PUJA"
+    VASTU_SHANTI = "rite.VASTU_SHANTI"
+    VIPANI = "rite.VIPANI"
+    YATRA = "rite.YATRA"
+    KRAYA = "rite.KRAYA"
+    VIKRAYA = "rite.VIKRAYA"
+    NAVA_VASTRA = "rite.NAVA_VASTRA"
+    VAHANA = "rite.VAHANA"
+    NAVANNA = "rite.NAVANNA"
+    DHANYA_CHHEDANA = "rite.DHANYA_CHHEDANA"
+    RUDRI = "rite.RUDRI"
+    AGNI_KARYA = "rite.AGNI_KARYA"
+
+
 class RituKey(enum.StrEnum):
     """A `ritu` as a message names it: the full catalogue key."""
 
@@ -10029,6 +10055,11 @@ class MessagesSdkEntity:
         return MessagesSdkEntityRising(self._r)
 
     @property
+    def rite(self) -> MessagesSdkEntityRite:
+        """The messages under `rite`."""
+        return MessagesSdkEntityRite(self._r)
+
+    @property
     def ritu(self) -> MessagesSdkEntityRitu:
         """The messages under `ritu`."""
         return MessagesSdkEntityRitu(self._r)
@@ -12503,6 +12534,119 @@ class MessagesSdkEntityRitu:
     def vasanta(self) -> EntityForms:
         """The forms of `ritu.VASANTA` in the current locale."""
         return self._r.entity("ritu.VASANTA")
+
+
+class MessagesSdkEntityRite:
+    """The messages under `MessagesSdkEntityRite`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    @property
+    def agni_karya(self) -> EntityForms:
+        """The forms of `rite.AGNI_KARYA` in the current locale."""
+        return self._r.entity("rite.AGNI_KARYA")
+
+    @property
+    def annaprashana(self) -> EntityForms:
+        """The forms of `rite.ANNAPRASHANA` in the current locale."""
+        return self._r.entity("rite.ANNAPRASHANA")
+
+    @property
+    def bhumi_puja(self) -> EntityForms:
+        """The forms of `rite.BHUMI_PUJA` in the current locale."""
+        return self._r.entity("rite.BHUMI_PUJA")
+
+    @property
+    def chudakarana(self) -> EntityForms:
+        """The forms of `rite.CHUDAKARANA` in the current locale."""
+        return self._r.entity("rite.CHUDAKARANA")
+
+    @property
+    def dhanya_chhedana(self) -> EntityForms:
+        """The forms of `rite.DHANYA_CHHEDANA` in the current locale."""
+        return self._r.entity("rite.DHANYA_CHHEDANA")
+
+    @property
+    def griharambha(self) -> EntityForms:
+        """The forms of `rite.GRIHARAMBHA` in the current locale."""
+        return self._r.entity("rite.GRIHARAMBHA")
+
+    @property
+    def griha_pravesha(self) -> EntityForms:
+        """The forms of `rite.GRIHA_PRAVESHA` in the current locale."""
+        return self._r.entity("rite.GRIHA_PRAVESHA")
+
+    @property
+    def karnavedha(self) -> EntityForms:
+        """The forms of `rite.KARNAVEDHA` in the current locale."""
+        return self._r.entity("rite.KARNAVEDHA")
+
+    @property
+    def kraya(self) -> EntityForms:
+        """The forms of `rite.KRAYA` in the current locale."""
+        return self._r.entity("rite.KRAYA")
+
+    @property
+    def namakarana(self) -> EntityForms:
+        """The forms of `rite.NAMAKARANA` in the current locale."""
+        return self._r.entity("rite.NAMAKARANA")
+
+    @property
+    def navanna(self) -> EntityForms:
+        """The forms of `rite.NAVANNA` in the current locale."""
+        return self._r.entity("rite.NAVANNA")
+
+    @property
+    def nava_vastra(self) -> EntityForms:
+        """The forms of `rite.NAVA_VASTRA` in the current locale."""
+        return self._r.entity("rite.NAVA_VASTRA")
+
+    @property
+    def rudri(self) -> EntityForms:
+        """The forms of `rite.RUDRI` in the current locale."""
+        return self._r.entity("rite.RUDRI")
+
+    @property
+    def upanayana(self) -> EntityForms:
+        """The forms of `rite.UPANAYANA` in the current locale."""
+        return self._r.entity("rite.UPANAYANA")
+
+    @property
+    def vahana(self) -> EntityForms:
+        """The forms of `rite.VAHANA` in the current locale."""
+        return self._r.entity("rite.VAHANA")
+
+    @property
+    def vastu_shanti(self) -> EntityForms:
+        """The forms of `rite.VASTU_SHANTI` in the current locale."""
+        return self._r.entity("rite.VASTU_SHANTI")
+
+    @property
+    def vidyarambha(self) -> EntityForms:
+        """The forms of `rite.VIDYARAMBHA` in the current locale."""
+        return self._r.entity("rite.VIDYARAMBHA")
+
+    @property
+    def vikraya(self) -> EntityForms:
+        """The forms of `rite.VIKRAYA` in the current locale."""
+        return self._r.entity("rite.VIKRAYA")
+
+    @property
+    def vipani(self) -> EntityForms:
+        """The forms of `rite.VIPANI` in the current locale."""
+        return self._r.entity("rite.VIPANI")
+
+    @property
+    def vivaha(self) -> EntityForms:
+        """The forms of `rite.VIVAHA` in the current locale."""
+        return self._r.entity("rite.VIVAHA")
+
+    @property
+    def yatra(self) -> EntityForms:
+        """The forms of `rite.YATRA` in the current locale."""
+        return self._r.entity("rite.YATRA")
 
 
 class MessagesSdkEntityRising:

@@ -486,6 +486,38 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_rite_names_the_activities_that_elect_it() {
+        // #549: the issue's rites are members, each with or without rules.
+        assert_eq!(Rite::ALL.len(), 21);
+        assert_eq!(
+            Rite::Vivaha.attributes().activities,
+            ["RAMAN_MARRIAGE", "BASELINE_MARRIAGE", "CHINTAMANI_VIVAHA"]
+        );
+        assert_eq!(
+            Rite::Upanayana.attributes().activities,
+            ["RAMAN_UPANAYANA", "CHINTAMANI_UPANAYANA"]
+        );
+        assert_eq!(
+            Rite::Griharambha.attributes().activities,
+            ["CHINTAMANI_GRIHARAMBHA"]
+        );
+        assert_eq!(Rite::Vipani.attributes().activities, ["CHINTAMANI_VIPANI"]);
+        for named_only in [
+            Rite::Navanna,
+            Rite::DhanyaChhedana,
+            Rite::Rudri,
+            Rite::AgniKarya,
+        ] {
+            assert!(
+                named_only.attributes().activities.is_empty(),
+                "{named_only:?}"
+            );
+        }
+        assert_eq!("rite.GRIHA_PRAVESHA".parse(), Ok(Rite::GrihaPravesha));
+        assert_eq!(Rite::from_id(18), Some(Rite::DhanyaChhedana));
+    }
+
+    #[test]
     fn every_kind_has_dense_ids_and_unique_keys() {
         fn check<T: Catalogued>() {
             for (index, member) in T::all().iter().enumerate() {

@@ -10115,5 +10115,123 @@
       "name": "कञ्चनपुर",
       "prose": "कञ्चनपुर"
     }
+  },
+  "rite": {
+    "VIVAHA": {
+      "name": "विवाह",
+      "prose": "विवाह",
+      "iast": "Vivāha"
+    },
+    "UPANAYANA": {
+      "name": "व्रतबन्ध",
+      "prose": "व्रतबन्ध",
+      "iast": "Vratabandha"
+    },
+    "ANNAPRASHANA": {
+      "short": "पास्नी",
+      "name": "अन्नप्राशन",
+      "prose": "अन्नप्राशन",
+      "iast": "Annaprāśana"
+    },
+    "NAMAKARANA": {
+      "short": "न्वारान",
+      "name": "नामकरण",
+      "prose": "नामकरण",
+      "iast": "Nāmakaraṇa"
+    },
+    "KARNAVEDHA": {
+      "name": "कर्णवेध",
+      "prose": "कर्णवेध",
+      "iast": "Karṇavedha"
+    },
+    "CHUDAKARANA": {
+      "short": "छेवर",
+      "name": "चूडाकर्म",
+      "prose": "चूडाकर्म",
+      "iast": "Cūḍākarma"
+    },
+    "VIDYARAMBHA": {
+      "name": "विद्यारम्भ",
+      "prose": "विद्यारम्भ",
+      "iast": "Vidyārambha"
+    },
+    "GRIHA_PRAVESHA": {
+      "name": "गृहप्रवेश",
+      "prose": "गृहप्रवेश",
+      "iast": "Gṛhapraveśa"
+    },
+    "GRIHARAMBHA": {
+      "short": "शिलान्यास",
+      "name": "गृहारम्भ",
+      "prose": "गृहारम्भ",
+      "iast": "Gṛhārambha"
+    },
+    "BHUMI_PUJA": {
+      "name": "भूमिपूजा",
+      "prose": "भूमिपूजा",
+      "iast": "Bhūmipūjā"
+    },
+    "VASTU_SHANTI": {
+      "name": "वास्तुशान्ति",
+      "prose": "वास्तुशान्ति",
+      "iast": "Vāstuśānti"
+    },
+    "VIPANI": {
+      "short": "पसल खोल्ने",
+      "name": "व्यापार आरम्भ",
+      "prose": "व्यापार आरम्भ",
+      "iast": "Vipaṇi"
+    },
+    "YATRA": {
+      "name": "यात्रा",
+      "prose": "यात्रा",
+      "iast": "Yātrā"
+    },
+    "KRAYA": {
+      "short": "खरिद",
+      "name": "व्यापारका लागि खरिद",
+      "prose": "व्यापारका लागि खरिद",
+      "iast": "Kraya"
+    },
+    "VIKRAYA": {
+      "name": "बिक्री",
+      "prose": "बिक्री",
+      "iast": "Vikraya"
+    },
+    "NAVA_VASTRA": {
+      "short": "नयाँ लुगा",
+      "name": "नयाँ लुगा लगाउने",
+      "prose": "नयाँ लुगा लगाउने",
+      "iast": "Navavastradhāraṇa"
+    },
+    "VAHANA": {
+      "short": "सवारी",
+      "name": "सवारी साधन खरिद",
+      "prose": "सवारी साधन खरिद",
+      "iast": "Vāhana"
+    },
+    "NAVANNA": {
+      "short": "न्वागी",
+      "name": "नवान्नप्राशन",
+      "prose": "नवान्नप्राशन",
+      "iast": "Navānnaprāśana"
+    },
+    "DHANYA_CHHEDANA": {
+      "short": "मुठी लिने",
+      "name": "धान्यच्छेदन",
+      "prose": "धान्यच्छेदन",
+      "iast": "Dhānyacchedana"
+    },
+    "RUDRI": {
+      "name": "रुद्री",
+      "prose": "रुद्री",
+      "iast": "Rudrīpāṭha"
+    },
+    "AGNI_KARYA": {
+      "short": "होम",
+      "name": "अग्निकार्य",
+      "prose": "अग्निकार्य",
+      "iast": "Agnikārya"
+    }
   }
 }

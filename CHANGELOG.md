@@ -12,6 +12,17 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **The rites a muhurta is sought for, named in every language (#549).**
+  The new `rite` kind (number 172) catalogues 21 rites: the samskaras,
+  the house's beginning, worship and entry, a shop's opening, a journey,
+  buying, selling, new clothes and a vehicle, and four the SDK has no
+  rules for yet (eating the new harvest, the harvest's first cutting, a
+  Rudri recitation and a fire ritual). Each member's `activities` names
+  the muhurta activities whose rules elect it, and every activity is
+  one rite's. Every rite has a name, prose and IAST form in English,
+  Nepali, Hindi and Sanskrit in both scripts, with a short form where
+  one differs; Nepali says व्रतबन्ध for the thread ceremony and gives
+  पास्नी, न्वारान, छेवर and न्वागी as the short forms. **Numbers:** none.
 - **The calculation version is 3.** The Earth's fitted segments are four
   days long, where they were two: the completion's Earth state
   (`eraEpv00`, for aberration), and the built-in series' Earth, which is
