@@ -113,6 +113,13 @@ so). `--answers full` makes full the server's own. What each brief
 keeps and saves is measured in
 `docs/03-design/result-detail-measured.md`.
 
+A brief can leave out what a screen draws. `almanac.days`'s brief day
+keeps the day, the limbs, the kaalas, the durmuhurtas, the month, the
+Moon, the Sun and the omens, but not `choghadiya`, `horas` or
+`muhurtas` (#554). Ask with `"detail": "full"`, or with a mask such as
+`"fields": ["days.choghadiya"]`, or call `almanac.daySeries`, which
+answers the day's series alone.
+
 A call may instead name the fields it wants, `"fields": ["date.year",
 "weekday"]`: the paths of the full answer to keep, each checked against
 the answer's schema and refused by its place (`arguments.fields[1]`)
