@@ -89,7 +89,9 @@ the previous release, not by nobody having looked.
   locale. `AlmanacRequest::with_velas`, the days request's `velas` and
   the FFI's `TS_PANCHANGA_VELAS` section give each day the stretches an
   almanac marks beside the choghadiya, in the order they run, with a
-  `velas` option in every binding:
+  `velas` option in every binding. The `panchanga` blob's per-day
+  `counts` section gains a `velas` column, so `TS_ABI_VERSION` is 6 and
+  a binding built for 5 must be regenerated:
   - **Vara vela:** the daylight's eighth the vara fixes: 4, 7, 2, 5, 8, 3
     and 6 from Sunday.
   - **Kaala vela:** every daylight eighth Saturn rules (the Kaal

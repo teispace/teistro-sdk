@@ -207,27 +207,47 @@ fn every_completed_value_reads_through_its_template() {
         let open = uri.find('{').unwrap();
         let close = uri.find('}').unwrap();
         let argument = &uri[open + 1..close];
-        let reply = ask(
-            &mut server,
-            "completion/complete",
-            json!({ "ref": { "type": "ref/resource", "uri": uri },
-                    "argument": { "name": argument, "value": "" } }),
-        );
-        let completion = &reply["result"]["completion"];
-        let values = completion["values"].as_array().unwrap();
-        assert!(!values.is_empty(), "{uri}: {reply}");
-        assert_eq!(
-            completion["total"],
-            values.len(),
-            "{uri} has more than a page"
-        );
-        for value in values {
-            let filled = format!(
-                "{}{}{}",
-                &uri[..open],
-                value.as_str().unwrap(),
-                &uri[close + 1..]
+        let mut complete = |typed: &str| {
+            let reply = ask(
+                &mut server,
+                "completion/complete",
+                json!({ "ref": { "type": "ref/resource", "uri": uri },
+                        "argument": { "name": argument, "value": typed } }),
             );
+            let completion = &reply["result"]["completion"];
+            let total = completion["total"].as_u64().unwrap();
+            let values: Vec<String> = completion["values"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|value| value.as_str().unwrap().to_owned())
+                .collect();
+            (total, values)
+        };
+        let (total, first) = complete("");
+        assert!(!first.is_empty(), "{uri} offers nothing");
+        // A page holds at most 100 values (the revision's bound); past
+        // it, every value is reached by the letter it begins with.
+        let mut values: std::collections::BTreeSet<String> = first.into_iter().collect();
+        if values.len() < usize::try_from(total).unwrap() {
+            for letter in ('a'..='z').chain('0'..='9') {
+                values.extend(
+                    complete(&letter.to_string())
+                        .1
+                        .into_iter()
+                        .filter(|value| value.to_lowercase().starts_with(letter)),
+                );
+            }
+        }
+        assert_eq!(
+            values.len(),
+            usize::try_from(total).unwrap(),
+            "{uri}: every value it counts is offered on some page"
+        );
+        // Server is borrowed by `complete`; read through a fresh borrow.
+        drop(complete);
+        for value in &values {
+            let filled = format!("{}{}{}", &uri[..open], value, &uri[close + 1..]);
             let reply = read(&mut server, &filled);
             assert!(reply.get("result").is_some(), "{filled}: {reply}");
         }

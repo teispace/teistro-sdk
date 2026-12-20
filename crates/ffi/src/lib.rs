@@ -123,12 +123,16 @@ use teistro_core::Status;
 /// profiles (SR-109), so the record a caller built for 4 is the wrong
 /// size.
 ///
+/// 6: the `panchanga` blob's per-day `counts` section gains the `velas`
+/// column (#533), so a reader built for 5 reads every later day's rows
+/// from the wrong place.
+///
 /// `api: constant`
 ///
 /// ```
-/// assert_eq!(teistro_ffi::TS_ABI_VERSION, 5);
+/// assert_eq!(teistro_ffi::TS_ABI_VERSION, 6);
 /// ```
-pub const TS_ABI_VERSION: u32 = 5;
+pub const TS_ABI_VERSION: u32 = 6;
 
 /// The SDK version this crate was built as, the one `ts_sdk_version`
 /// returns and the description records.
