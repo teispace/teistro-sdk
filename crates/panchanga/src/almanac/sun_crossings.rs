@@ -78,6 +78,7 @@ pub enum CrossingState {
 
 /// What a crossings answer is a function of.
 #[derive(Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 struct CrossingsInput {
     from: String,
     to: String,
@@ -267,6 +268,7 @@ fn crossing(
 }
 
 #[cfg(test)]
+#[cfg_attr(coverage_nightly, coverage(off))]
 mod tests {
     use super::{MOST_CROSSING_ALTITUDES, check_crossing_altitudes};
 
