@@ -54,6 +54,7 @@ fn main() -> Result<(), Error> {
             focus: None,
             limit: 3,
             lang: Some(String::from("ne")),
+            strict: false,
         },
     );
     println!("{found:?}");
@@ -75,7 +76,8 @@ fn main() -> Result<(), Error> {
             &*geo,
             &PlaceNamesRequest {
                 id: String::from("tgd:np/326"),
-                langs: vec![String::from("ne")]
+                langs: vec![String::from("ne")],
+                line: None,
             }
         )?
     );

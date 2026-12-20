@@ -55,7 +55,7 @@ use teistro_geo_teigeodata::TeigeodataGeo;
 
 let geo = TeigeodataGeo::from_shared(Arc::clone(&store_shared));
 let sdk = Context::builder().geo(Arc::new(geo)).build()?;
-let asked = PlaceSearch { query: "काठमाडौं".into(), focus: None, limit: 10, lang: Some("en".into()) };
+let asked = PlaceSearch { query: "काठमाडौं".into(), focus: None, limit: 10, lang: Some("en".into()), strict: false };
 let found = sdk.geo().search(&asked)?;
 // later: store_shared.update(|engine| { engine.add(layer); });
 ```

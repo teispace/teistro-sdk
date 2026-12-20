@@ -31,6 +31,7 @@ fn searched(geo: &TeigeodataGeo, query: &str, lang: Option<&str>) -> Vec<FoundPl
         focus: None,
         limit: 5,
         lang: lang.map(str::to_owned),
+        strict: false,
     };
     search(geo, &asked).unwrap()
 }
@@ -173,6 +174,7 @@ fn a_focus_ranks_the_pokhara_nearby_first() {
         focus: Some(ghorahi),
         limit: 5,
         lang: None,
+        strict: false,
     };
     let focused = search(&geo, &asked).unwrap();
     eprintln!("Pokhara           {:?}", summary(&plain));
@@ -410,6 +412,7 @@ fn a_places_names_are_chosen_per_language_with_a_fallback_to_its_script() {
     let asked = PlaceNamesRequest {
         id: city.id.clone(),
         langs: vec!["ne".into(), "en".into(), "hi".into(), "sa".into()],
+        line: None,
     };
     let answer = names(&geo, &asked).unwrap();
     for chosen in &answer.best {
@@ -430,11 +433,13 @@ fn a_places_names_are_chosen_per_language_with_a_fallback_to_its_script() {
     let unknown = PlaceNamesRequest {
         id: "tgd:np/zzzzzz".into(),
         langs: vec!["ne".into()],
+        line: None,
     };
     assert_eq!(names(&geo, &unknown).unwrap().all, Vec::new());
     let malformed = PlaceNamesRequest {
         id: "Pokhara".into(),
         langs: vec![],
+        line: None,
     };
     let why = names(&geo, &malformed).unwrap_err();
     assert_eq!((why.status, why.field()), (Status::InvalidArg, Some("id")));
@@ -456,6 +461,7 @@ fn a_place_is_read_back_by_its_id_and_a_retired_id_follows_its_survivor() {
     let asked = PlaceLookup {
         id: city.id.clone(),
         lang: Some("ne".into()),
+        line: None,
     };
     let found = place(&geo, &asked).unwrap();
     assert!(!found.moved);
@@ -480,11 +486,13 @@ fn a_place_is_read_back_by_its_id_and_a_retired_id_follows_its_survivor() {
     let unknown = PlaceLookup {
         id: "tgd:np/zzzzzz".into(),
         lang: None,
+        line: None,
     };
     assert_eq!(place(&geo, &unknown).unwrap().place, None);
     let malformed = PlaceLookup {
         id: "Pokhara".into(),
         lang: None,
+        line: None,
     };
     let why = place(&geo, &malformed).unwrap_err();
     assert_eq!((why.status, why.field()), (Status::InvalidArg, Some("id")));
@@ -492,6 +500,7 @@ fn a_place_is_read_back_by_its_id_and_a_retired_id_follows_its_survivor() {
     let retired = PlaceLookup {
         id: "tgd:np/54s".into(),
         lang: None,
+        line: None,
     };
     match place(&geo, &retired).unwrap() {
         found if found.moved => {
@@ -642,4 +651,189 @@ fn packs_the_store_adds_later_answer_without_a_new_context() {
         }
     });
     assert_eq!(sdk.geo().resolve(&kathmandu).unwrap().zone, None);
+}
+
+/// Pokhara metropolitan city, as a search finds it.
+fn pokhara(geo: &TeigeodataGeo) -> NamedPlace {
+    searched(geo, "Pokhara", None)
+        .into_iter()
+        .find(|hit| hit.place.kind == PlaceKind::Admin)
+        .expect("Pokhara metropolitan city")
+        .place
+}
+
+/// A lookup kept to one id line (SR-171, teigeodata D-368): the place's
+/// own line answers it and its names, the other line knows neither, and a
+/// retired id followed within its line still says it moved.
+#[test]
+fn a_lookup_of_one_line_answers_from_that_lines_packs_alone() {
+    let Some(geo) = common::provider("one line") else {
+        return;
+    };
+    let city = pokhara(&geo);
+    let Some(line) = city.line.clone() else {
+        eprintln!("SKIP  one line: the packs' manifests name no licence, so no line");
+        return;
+    };
+    let other = if line == "odbl" { "cc-by-4.0" } else { "odbl" };
+    let lookup = |id: &str, line: &str| PlaceLookup {
+        id: id.into(),
+        lang: None,
+        line: Some(line.into()),
+    };
+    let found = place(&geo, &lookup(&city.id, &line)).unwrap();
+    assert!(!found.moved);
+    assert_eq!(
+        found.place.map(|place| (place.id, place.line)),
+        Some((city.id.clone(), Some(line.clone())))
+    );
+    // The other line numbers its places apart: the same id is not its.
+    let elsewhere = place(&geo, &lookup(&city.id, other)).unwrap();
+    assert_eq!((elsewhere.place, elsewhere.moved), (None, false));
+    let named = |line: &str| {
+        names(
+            &geo,
+            &PlaceNamesRequest {
+                id: city.id.clone(),
+                langs: vec!["ne".into()],
+                line: Some(line.into()),
+            },
+        )
+        .unwrap()
+    };
+    let own = named(&line);
+    assert!(own.best[0].name.is_some(), "{own:?}");
+    let none = named(other);
+    assert!(
+        none.all.is_empty() && none.best[0].name.is_none(),
+        "{none:?}"
+    );
+    // Gundu gaun's id, retired into Gundu's in Nepal's 2026.11.2 build.
+    match place(&geo, &lookup("tgd:np/54s", &line)).unwrap() {
+        found if found.moved => assert_eq!(
+            found.place.map(|place| place.id).as_deref(),
+            Some("tgd:np/54t")
+        ),
+        found => eprintln!("SKIP  one line's redirect: none for tgd:np/54s ({found:?})"),
+    }
+}
+
+/// Strict tiers (SR-171, teigeodata D-226): the exact name leads, and the
+/// scores are the tier's, scaled above any one score of the loose order.
+#[test]
+fn a_strict_search_ranks_the_exact_name_first() {
+    let Some(geo) = common::provider("strict") else {
+        return;
+    };
+    let ask = |query: &str, strict: bool| {
+        search(
+            &geo,
+            &PlaceSearch {
+                query: query.into(),
+                focus: None,
+                limit: 5,
+                lang: None,
+                strict,
+            },
+        )
+        .unwrap()
+    };
+    let loose = ask("Pokhara", false);
+    let strict = ask("Pokhara", true);
+    eprintln!("Pokhara        {:?}", summary(&loose));
+    eprintln!("Pokhara strict {:?}", summary(&strict));
+    assert_eq!(strict[0].place.name, "Pokhara", "{:?}", strict[0].place);
+    assert!(
+        strict.windows(2).all(|two| two[0].score >= two[1].score),
+        "{:?}",
+        summary(&strict)
+    );
+    assert!(
+        strict[0].score > loose[0].score,
+        "{} {}",
+        strict[0].score,
+        loose[0].score
+    );
+    // A prefix asked strictly still finds the city among the first.
+    let prefix = ask("Pokhar", true);
+    assert!(
+        prefix
+            .iter()
+            .any(|hit| hit.place.name.starts_with("Pokhara")),
+        "{:?}",
+        summary(&prefix)
+    );
+}
+
+/// A place's own height (SR-171), from its pack's `elevation` component:
+/// Pokhara's lies in its valley, between 500 m and 1,500 m, and the
+/// valleys' places below 2,000 m; a pack without heights answers none.
+#[cfg(feature = "elevation")]
+#[test]
+fn a_place_carries_its_own_height_where_its_pack_does() {
+    let Some(geo) = common::provider("place height") else {
+        return;
+    };
+    let city = pokhara(&geo);
+    eprintln!("Pokhara's own height: {:?}", city.elevation_m);
+    if !common::holds(&geo, Component::Elevation) {
+        eprintln!("SKIP  place height: no pack carries place heights");
+        assert_eq!(city.elevation_m, None);
+        return;
+    }
+    let read = place(
+        &geo,
+        &PlaceLookup {
+            id: city.id.clone(),
+            lang: None,
+            line: None,
+        },
+    )
+    .unwrap()
+    .place
+    .unwrap();
+    assert_eq!(read.elevation_m, city.elevation_m);
+    let mut heights = searched(&geo, "Kathmandu", None)
+        .into_iter()
+        .chain(searched(&geo, "Pokhara", None))
+        .filter_map(|hit| hit.place.elevation_m);
+    let some = heights
+        .next()
+        .expect("a height among Kathmandu's and Pokhara's");
+    assert!((500.0..=2_000.0).contains(&some), "{some}");
+    if let Some(metres) = city.elevation_m {
+        assert!((500.0..=1_500.0).contains(&metres), "{metres}");
+    }
+}
+
+/// The packs' credits (SR-171): each pack's notice on the source, once,
+/// highest precedence first, as the engine's layers carry them.
+#[test]
+fn the_source_carries_each_packs_credits() {
+    let Some(geo) = common::provider("credits") else {
+        return;
+    };
+    let source = geo.source();
+    eprintln!("credits: {:?}", source.attributions);
+    let mut expected: Vec<String> = Vec::new();
+    for text in geo
+        .snapshot()
+        .layers()
+        .filter_map(Layer::attribution)
+        .map(str::trim)
+        .filter(|text| !text.is_empty())
+    {
+        if !expected.iter().any(|seen| seen == text) {
+            expected.push(text.to_owned());
+        }
+    }
+    assert_eq!(source.attributions, expected);
+    if expected.is_empty() {
+        eprintln!("SKIP  credits: the packs' manifests carry no attribution");
+        return;
+    }
+    // The credits reach a resolution's source, and so a chart's receipt.
+    let resolved =
+        teistro_port_geo::resolve(&geo, GeoPoint::try_from_degrees(28.21, 83.99).unwrap()).unwrap();
+    assert_eq!(resolved.source.attributions, expected);
 }

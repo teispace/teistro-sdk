@@ -1199,6 +1199,11 @@ GeoSource _geoSource(Map<String, Object?> json) => GeoSource(
   version: json['version']! as String,
   dataVersion: json['dataVersion']! as String,
   tzdb: json['tzdb'] as String?,
+  // Left out where the data asks no credit.
+  attributions: [
+    for (final text in json['attributions'] as List<Object?>? ?? const [])
+      text! as String,
+  ],
 );
 
 /// `ts_geo_resolve`'s answer, read into the generated records a chart

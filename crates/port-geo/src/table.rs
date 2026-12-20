@@ -90,6 +90,9 @@ pub struct TablePlace {
     /// What a landmark is (`temple`), or `null`.
     #[serde(default)]
     pub class: Option<String>,
+    /// Its own height, in metres above the geoid; left out for none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub elevation_m: Option<f64>,
 }
 
 /// Lower case, with runs of white space as one space and none at the ends:
@@ -308,6 +311,7 @@ impl<'a> Catalogue<'a> {
             line: None,
             zone: place.zone.clone(),
             class: place.class.clone(),
+            elevation_m: place.elevation_m,
         }
     }
 
@@ -572,6 +576,7 @@ mod tests {
             focus: None,
             limit: 10,
             lang: lang.map(str::to_owned),
+            strict: false,
         };
         search(&table(), &asked).unwrap()
     }
@@ -634,6 +639,7 @@ mod tests {
         let asked = PlaceNamesRequest {
             id: "pkr".into(),
             langs: vec!["ne".into(), "sa".into(), "en".into()],
+            line: None,
         };
         let pokhara = names(&table(), &asked).unwrap();
         assert_eq!(pokhara.all.len(), 2);
@@ -643,6 +649,7 @@ mod tests {
         let unknown = PlaceNamesRequest {
             id: "nowhere".into(),
             langs: vec!["ne".into()],
+            line: None,
         };
         assert_eq!(names(&table(), &unknown).unwrap().all, Vec::new());
 
@@ -650,6 +657,7 @@ mod tests {
         let lookup = |id: &str| PlaceLookup {
             id: id.into(),
             lang: Some("ne".into()),
+            line: None,
         };
         let found = crate::place(&table(), &lookup("pkr")).unwrap();
         assert!(!found.moved);
@@ -701,6 +709,7 @@ mod tests {
             focus: None,
             limit: 10,
             lang: None,
+            strict: false,
         };
         assert_eq!(field(search(&table(), &asked).unwrap_err()), "query");
         asked.query = "x".into();
@@ -737,11 +746,13 @@ mod tests {
         let blank = PlaceNamesRequest {
             id: String::new(),
             langs: vec![],
+            line: None,
         };
         assert_eq!(field(names(&table(), &blank).unwrap_err()), "id");
         let bad_lang = PlaceNamesRequest {
             id: "np".into(),
             langs: vec!["ne".into(), "1".into()],
+            line: None,
         };
         assert_eq!(field(names(&table(), &bad_lang).unwrap_err()), "langs[1]");
         let deep: PlaceListing = serde_json::from_str(r#"{"within": "np", "depth": 0}"#).unwrap();
@@ -878,6 +889,7 @@ mod tests {
                 focus: None,
                 limit: 1,
                 lang: None,
+                strict: false,
             };
             let why = search(&Wrong(place), &asked).unwrap_err();
             (why.status, why.field().unwrap().to_owned())
@@ -938,6 +950,7 @@ mod tests {
         let other = PlaceNamesRequest {
             id: "pkr".into(),
             langs: vec![],
+            line: None,
         };
         assert_eq!(names(&Wrong(good), &other).unwrap_err().field(), Some("id"));
     }
@@ -950,6 +963,7 @@ mod tests {
                 focus: None,
                 limit: 3,
                 lang: None,
+                strict: false,
             };
             let near = PlaceReverse {
                 latitude_deg: 28.0,
@@ -960,6 +974,7 @@ mod tests {
             let named = PlaceNamesRequest {
                 id: "np".into(),
                 langs: vec!["ne".into()],
+                line: None,
             };
             let listing: PlaceListing = serde_json::from_str(r#"{"within": "np"}"#).unwrap();
             format!(
@@ -1001,6 +1016,7 @@ mod tests {
                 focus: None,
                 limit: 1,
                 lang: None,
+                strict: false,
             },
         )
         .unwrap();

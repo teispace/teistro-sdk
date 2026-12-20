@@ -130,7 +130,7 @@ impl<'a> GeoArea<'a> {
     ///
     /// let table = GeoTable::from_json(include_str!("../../tests/geo-table.json"))?;
     /// let sdk = Context::builder().geo(Arc::new(table)).build()?;
-    /// let asked = PlaceSearch { query: "काठमाडौं".into(), focus: None, limit: 3, lang: Some("en".into()) };
+    /// let asked = PlaceSearch { query: "काठमाडौं".into(), focus: None, limit: 3, lang: Some("en".into()), strict: false };
     /// let found = sdk.geo().search(&asked)?;
     /// assert_eq!(found[0].place.name, "Kathmandu");
     /// # Ok::<(), teistro::Error>(())
@@ -184,7 +184,7 @@ impl<'a> GeoArea<'a> {
     ///
     /// let table = GeoTable::from_json(include_str!("../../tests/geo-table.json"))?;
     /// let sdk = Context::builder().geo(Arc::new(table)).build()?;
-    /// let asked = PlaceNamesRequest { id: "np-ktm".into(), langs: vec!["ne".into(), "en".into()] };
+    /// let asked = PlaceNamesRequest { id: "np-ktm".into(), langs: vec!["ne".into(), "en".into()], line: None };
     /// let names = sdk.geo().names(&asked)?;
     /// assert_eq!(names.best[0].name.as_ref().map(|name| name.text.as_str()), Some("काठमाडौं"));
     /// # Ok::<(), teistro::Error>(())
@@ -211,7 +211,7 @@ impl<'a> GeoArea<'a> {
     ///
     /// let table = GeoTable::from_json(include_str!("../../tests/geo-table.json"))?;
     /// let sdk = Context::builder().geo(Arc::new(table)).build()?;
-    /// let asked = PlaceLookup { id: "np-ktm".into(), lang: Some("ne".into()) };
+    /// let asked = PlaceLookup { id: "np-ktm".into(), lang: Some("ne".into()), line: None };
     /// let found = sdk.geo().place(&asked)?;
     /// let place = found.place.ok_or("held")?;
     /// assert_eq!((place.id.as_str(), place.name.as_str(), found.moved), ("np-ktm", "काठमाडौं", false));
