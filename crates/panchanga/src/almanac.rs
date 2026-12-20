@@ -1327,6 +1327,11 @@ struct AnglesInput {
 /// ```
 pub const MOST_ANGLE_INSTANTS: usize = 4_096;
 
+mod sun_crossings;
+pub use sun_crossings::{
+    CrossingState, MOST_CROSSING_ALTITUDES, SunCrossing, SunCrossingDay, check_crossing_altitudes,
+};
+
 /// What a sankalpa's answer is a function of.
 #[derive(Serialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]

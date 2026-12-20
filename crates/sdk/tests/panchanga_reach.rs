@@ -385,3 +385,76 @@ fn every_seen_eclipse_carries_its_vedha_in_every_build() {
         assert!(vedha.from.get() < first && first - vedha.from.get() < 1.0);
     }
 }
+
+/// The Sun's crossings at Kathmandu on 14 December 2026 against NOAA's
+/// solar calculator (its equations, after Meeus, good to about a minute
+/// for these dates), at the three altitudes a twilight table and a
+/// golden hour read; and two polar days (#547).
+#[test]
+fn the_suns_crossings_match_an_independent_reckoning_and_name_polar_days() {
+    use teistro::{CrossingState, SunCrossingsRequest};
+    let sdk = context("nepali-drik", None);
+    let asked = SunCrossingsRequest::from_json(
+        r#"{"first": {"year": 2026, "month": 12, "day": 14}, "latitudeDeg": 27.7172,
+            "longitudeDeg": 85.324, "altitudeM": 1400, "utcOffsetSeconds": 20700,
+            "altitudesDeg": [-18, -6, 6]}"#,
+    )
+    .unwrap();
+    let day = &sdk.almanac().sun_crossings(&asked).unwrap().value[0];
+    // NOAA's equations at the same place and date, UTC Julian days.
+    let reference = [
+        (-18.0, 2_461_388.484_399, 2_461_389.033_959),
+        (-6.0, 2_461_388.524_536, 2_461_388.993_820),
+        (6.0, 2_461_388.566_666, 2_461_388.951_688),
+    ];
+    let minute = 1.0 / 1440.0;
+    for (crossing, (altitude, rise, set)) in day.altitudes.iter().zip(reference) {
+        assert_eq!(crossing.altitude_deg, altitude);
+        assert_eq!(crossing.state, CrossingState::Crosses);
+        assert_eq!(
+            (crossing.rises.len(), crossing.sets.len()),
+            (1, 1),
+            "{altitude}"
+        );
+        assert!(
+            (crossing.rises[0].get() - rise).abs() < 1.5 * minute,
+            "{altitude} rise"
+        );
+        assert!(
+            (crossing.sets[0].get() - set).abs() < 1.5 * minute,
+            "{altitude} set"
+        );
+    }
+    // Tromsø: in midwinter the Sun's noon is some three degrees below the
+    // horizon, so it crosses −6° and never reaches +6°; at midsummer its
+    // midnight is some three degrees above it (69.65 + 23.44 − 90), so it
+    // never sinks to −6° and still dips below +6°.
+    let tromso = |month: u8, day: u8| {
+        let asked = SunCrossingsRequest::from_json(&format!(
+            r#"{{"first": {{"year": 2026, "month": {month}, "day": {day}}}, "latitudeDeg": 69.65,
+                "longitudeDeg": 18.96, "utcOffsetSeconds": 3600, "altitudesDeg": [-18, -6, 6]}}"#
+        ))
+        .unwrap();
+        sdk.almanac().sun_crossings(&asked).unwrap().value[0]
+            .altitudes
+            .iter()
+            .map(|crossing| crossing.state)
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(
+        tromso(12, 21),
+        [
+            CrossingState::Crosses,
+            CrossingState::Crosses,
+            CrossingState::AlwaysBelow
+        ]
+    );
+    assert_eq!(
+        tromso(6, 21),
+        [
+            CrossingState::AlwaysAbove,
+            CrossingState::AlwaysAbove,
+            CrossingState::Crosses
+        ]
+    );
+}

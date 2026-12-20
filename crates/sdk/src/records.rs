@@ -1801,8 +1801,9 @@ fn sky_pose_record() -> Record {
 /// What reaches past the muhurta family (`03-design/panchanga-reach.md`):
 /// the panchanga's own longitudes at instants, the season's blackouts
 /// over a range, and positions in any frame (`03-design/frame-knobs.md`
-/// §4), the JSON twin of `ts_positions`.
-fn reach_records() -> [Record; 3] {
+/// §4), the JSON twin of `ts_positions`, and the Sun's crossings of any
+/// altitude over a range (#547).
+fn reach_records() -> [Record; 4] {
     [
         Record {
             name: "almanac.limbAngles",
@@ -1816,6 +1817,19 @@ fn reach_records() -> [Record; 3] {
             compares: None,
             brief: Brief::Whole,
             schemas: schemas!(crate::limb_angles_request::LimbAnglesAsked => Vec<crate::LimbAngles>),
+        },
+        Record {
+            name: "almanac.sunCrossings",
+            boundary: "ts_almanac_sun_crossings",
+            title: "The Sun's crossings of any altitudes on every date of a range: the twilights, the golden hour's edge or any altitude named, rising and setting, or whether it stays above or below",
+            reads: None,
+            run: |context, json| {
+                let asked = crate::SunCrossingsRequest::from_json(json)?;
+                Answered::sealed(context.almanac().sun_crossings(&asked)?)
+            },
+            compares: None,
+            brief: Brief::Whole,
+            schemas: schemas!(crate::area::SunCrossingsAsked => Vec<crate::SunCrossingDay>),
         },
         Record {
             name: "almanac.blackouts",

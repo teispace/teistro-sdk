@@ -116,11 +116,12 @@ pub use almanac::{
 #[cfg(feature = "schema")]
 pub(crate) use almanac::{
     AnniversariesAsked, CellsAsked, ChangesAsked, NextAsked, OccurrencesAsked, SentencesAsked,
+    SunCrossingsAsked,
 };
 pub use almanac::{
     AnniversariesRequest, CellsRequest, ChangesRequest, DayCells, DayClock, MOST_ANNIVERSARIES,
     MOST_OCCURRENCE_YEARS, MOST_YEARS, NextOccurrence, NextRequest, NextTarget, OccurrenceDay,
-    OccurrenceYear, Occurrences, OccurrencesRequest,
+    OccurrenceYear, Occurrences, OccurrencesRequest, SunCrossingsRequest,
 };
 pub use almanac::{
     ChangeTried, PublishedCause, PublishedReason, PublishedReasons, PublishedReasonsRequest,

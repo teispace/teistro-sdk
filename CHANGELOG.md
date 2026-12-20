@@ -32,6 +32,25 @@ the previous release, not by nobody having looked.
   convention: sources disagree (crux C2447). `Kind::from_number` is now
   generated as a walk over `Kind::ALL`, so adding a kind no longer
   lengthens it. **Numbers:** none.
+- **The Sun's crossings of any altitude (#547).** `almanac.sunCrossings`
+  (`ts_almanac_sun_crossings`, `sdk.almanac().sun_crossings`) answers,
+  for every date of a range and each of up to 16 altitudes, the instants
+  the Sun's centre rises and sets through that altitude in the date's
+  civil day, or whether it stays above or below (`CROSSES`,
+  `ALWAYS_ABOVE`, `ALWAYS_BELOW`). The altitude is geometric, without
+  refraction, as the twilights are defined: −6°, −12° and −18° for civil,
+  nautical and astronomical twilight, and +6° for the golden hour's edge.
+  A year's twilight table is one call, where it took a context per
+  altitude. Kathmandu's crossings on 14 December 2026 agree with NOAA's
+  solar equations to 1.5 minutes. **Numbers:** none; a new answer.
+- **Where the choghadiya is (#554).** Nothing moved: every day
+  `almanac.days` answers carries `choghadiya`, `horas` and `muhurtas`.
+  Since rc.10, though, the MCP server answers brief when a call names no
+  `detail`, and the brief day keeps only the day, the limbs, the kaalas,
+  the durmuhurtas, the month, the Moon, the Sun and the omens. Ask with
+  `"detail": "full"`, with a `fields` mask such as
+  `["days.choghadiya"]`, or start the server with `--answers full`.
+  **Numbers:** none.
 - **The calculation version is 3.** The Earth's fitted segments are four
   days long, where they were two: the completion's Earth state
   (`eraEpv00`, for aberration), and the built-in series' Earth, which is
