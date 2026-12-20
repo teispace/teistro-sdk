@@ -10017,5 +10017,117 @@
       "prose": "Aṣṭamaśani",
       "iast": "Aṣṭama Śani"
     }
+  },
+  "rite": {
+    "VIVAHA": {
+      "name": "Vivāha",
+      "prose": "Vivāha",
+      "iast": "Vivāha"
+    },
+    "UPANAYANA": {
+      "name": "Upanayana",
+      "prose": "Upanayana",
+      "iast": "Upanayana"
+    },
+    "ANNAPRASHANA": {
+      "name": "Annaprāśana",
+      "prose": "Annaprāśana",
+      "iast": "Annaprāśana"
+    },
+    "NAMAKARANA": {
+      "name": "Nāmakaraṇa",
+      "prose": "Nāmakaraṇa",
+      "iast": "Nāmakaraṇa"
+    },
+    "KARNAVEDHA": {
+      "name": "Karṇavedha",
+      "prose": "Karṇavedha",
+      "iast": "Karṇavedha"
+    },
+    "CHUDAKARANA": {
+      "name": "Cūḍākaraṇa",
+      "prose": "Cūḍākaraṇa",
+      "iast": "Cūḍākaraṇa"
+    },
+    "VIDYARAMBHA": {
+      "name": "Vidyārambha",
+      "prose": "Vidyārambha",
+      "iast": "Vidyārambha"
+    },
+    "GRIHA_PRAVESHA": {
+      "name": "Gṛhapraveśa",
+      "prose": "Gṛhapraveśa",
+      "iast": "Gṛhapraveśa"
+    },
+    "GRIHARAMBHA": {
+      "name": "Gṛhārambha",
+      "prose": "Gṛhārambha",
+      "iast": "Gṛhārambha"
+    },
+    "BHUMI_PUJA": {
+      "name": "Bhūmipūjā",
+      "prose": "Bhūmipūjā",
+      "iast": "Bhūmipūjā"
+    },
+    "VASTU_SHANTI": {
+      "name": "Vāstuśānti",
+      "prose": "Vāstuśānti",
+      "iast": "Vāstuśānti"
+    },
+    "VIPANI": {
+      "name": "Vipaṇi",
+      "prose": "Vipaṇi",
+      "iast": "Vipaṇi"
+    },
+    "YATRA": {
+      "name": "Yātrā",
+      "prose": "Yātrā",
+      "iast": "Yātrā"
+    },
+    "KRAYA": {
+      "name": "Kraya",
+      "prose": "Kraya",
+      "iast": "Kraya"
+    },
+    "VIKRAYA": {
+      "name": "Vikraya",
+      "prose": "Vikraya",
+      "iast": "Vikraya"
+    },
+    "NAVA_VASTRA": {
+      "short": "Navavastra",
+      "name": "Navavastradhāraṇa",
+      "prose": "Navavastradhāraṇa",
+      "iast": "Navavastradhāraṇa"
+    },
+    "VAHANA": {
+      "short": "Vāhana",
+      "name": "Vāhanakraya",
+      "prose": "Vāhanakraya",
+      "iast": "Vāhana"
+    },
+    "NAVANNA": {
+      "short": "Navānna",
+      "name": "Navānnaprāśana",
+      "prose": "Navānnaprāśana",
+      "iast": "Navānnaprāśana"
+    },
+    "DHANYA_CHHEDANA": {
+      "name": "Dhānyacchedana",
+      "prose": "Dhānyacchedana",
+      "iast": "Dhānyacchedana"
+    },
+    "RUDRI": {
+      "short": "Rudrī",
+      "name": "Rudrīpāṭha",
+      "prose": "Rudrīpāṭha",
+      "iast": "Rudrīpāṭha"
+    },
+    "AGNI_KARYA": {
+      "short": "Homa",
+      "name": "Agnikārya",
+      "prose": "Agnikārya",
+      "iast": "Agnikārya"
+    }
   }
 }

@@ -5556,6 +5556,10 @@ pub mod sdk {
         pub mod rising {
         }
 
+        /// The `rite` group.
+        pub mod rite {
+        }
+
         /// The `ritu` group.
         pub mod ritu {
         }

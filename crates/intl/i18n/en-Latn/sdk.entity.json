@@ -10230,5 +10230,121 @@
       "prose": "Ashtama Shani",
       "iast": "Aṣṭama Śani"
     }
+  },
+  "rite": {
+    "VIVAHA": {
+      "name": "Marriage",
+      "prose": "marriage",
+      "iast": "Vivāha"
+    },
+    "UPANAYANA": {
+      "name": "Thread Ceremony",
+      "prose": "thread ceremony",
+      "iast": "Upanayana"
+    },
+    "ANNAPRASHANA": {
+      "name": "First Feeding",
+      "prose": "first feeding",
+      "iast": "Annaprāśana"
+    },
+    "NAMAKARANA": {
+      "name": "Naming",
+      "prose": "naming",
+      "iast": "Nāmakaraṇa"
+    },
+    "KARNAVEDHA": {
+      "name": "Ear Piercing",
+      "prose": "ear piercing",
+      "iast": "Karṇavedha"
+    },
+    "CHUDAKARANA": {
+      "name": "Tonsure",
+      "prose": "tonsure",
+      "iast": "Cūḍākaraṇa"
+    },
+    "VIDYARAMBHA": {
+      "short": "Education",
+      "name": "Beginning of Education",
+      "prose": "beginning of education",
+      "iast": "Vidyārambha"
+    },
+    "GRIHA_PRAVESHA": {
+      "name": "House Entry",
+      "prose": "house entry",
+      "iast": "Gṛhapraveśa"
+    },
+    "GRIHARAMBHA": {
+      "short": "Foundation",
+      "name": "Foundation Laying",
+      "prose": "laying a foundation",
+      "iast": "Gṛhārambha"
+    },
+    "BHUMI_PUJA": {
+      "name": "Ground Worship",
+      "prose": "worship of the ground",
+      "iast": "Bhūmipūjā"
+    },
+    "VASTU_SHANTI": {
+      "name": "Vastu Shanti",
+      "prose": "vastu shanti",
+      "iast": "Vāstuśānti"
+    },
+    "VIPANI": {
+      "short": "Shop Opening",
+      "name": "Opening a Shop or Business",
+      "prose": "opening a shop or business",
+      "iast": "Vipaṇi"
+    },
+    "YATRA": {
+      "name": "Journey",
+      "prose": "journey",
+      "iast": "Yātrā"
+    },
+    "KRAYA": {
+      "short": "Buying",
+      "name": "Buying for Business",
+      "prose": "buying for business",
+      "iast": "Kraya"
+    },
+    "VIKRAYA": {
+      "name": "Selling",
+      "prose": "selling",
+      "iast": "Vikraya"
+    },
+    "NAVA_VASTRA": {
+      "name": "New Clothes",
+      "prose": "wearing new clothes",
+      "iast": "Navavastradhāraṇa"
+    },
+    "VAHANA": {
+      "short": "Vehicle",
+      "name": "Vehicle Purchase",
+      "prose": "acquiring a vehicle",
+      "iast": "Vāhana"
+    },
+    "NAVANNA": {
+      "short": "New Harvest",
+      "name": "Eating the New Harvest",
+      "prose": "eating the new harvest",
+      "iast": "Navānnaprāśana"
+    },
+    "DHANYA_CHHEDANA": {
+      "short": "Harvest Cutting",
+      "name": "First Cutting of the Harvest",
+      "prose": "first cutting of the harvest",
+      "iast": "Dhānyacchedana"
+    },
+    "RUDRI": {
+      "short": "Rudri",
+      "name": "Rudri Recitation",
+      "prose": "Rudri recitation",
+      "iast": "Rudrīpāṭha"
+    },
+    "AGNI_KARYA": {
+      "short": "Homa",
+      "name": "Fire Ritual",
+      "prose": "fire ritual",
+      "iast": "Agnikārya"
+    }
   }
 }

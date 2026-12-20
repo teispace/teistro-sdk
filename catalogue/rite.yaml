@@ -1,0 +1,191 @@
+kind: rite
+number: 172
+version: 1
+doc: "A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name."
+attributes:
+  activities: list<str>
+members:
+  - key: VIVAHA
+    id: 0
+    doc: "Marriage, vivaha"
+    attributes: { activities: ["RAMAN_MARRIAGE", "BASELINE_MARRIAGE", "CHINTAMANI_VIVAHA"] }
+    sources:
+      - text: "Muhurta Chintamani"
+        ref: "Vivaha-prakarana, ch. VI vv. 13 and 55"
+      - text: "Raman, Muhurtha or Electional Astrology (1948)"
+        ref: "ch. IX"
+    mark: V
+  - key: UPANAYANA
+    id: 1
+    doc: "The thread ceremony, upanayana; Nepal's bratabandha"
+    attributes: { activities: ["RAMAN_UPANAYANA", "CHINTAMANI_UPANAYANA"] }
+    sources:
+      - text: "Muhurta Chintamani"
+        ref: "Samskara-prakarana, ch. V vv. 40–42, 48, 54 and 55"
+      - text: "Raman, Muhurtha or Electional Astrology (1948)"
+        ref: "ch. VIII, pp. 64–65"
+    mark: V
+  - key: ANNAPRASHANA
+    id: 2
+    doc: "The first feeding on rice, annaprashana; Nepal's pasni"
+    attributes: { activities: ["RAMAN_ANNAPRASANA"] }
+    sources:
+      - text: "Raman, Muhurtha or Electional Astrology (1948)"
+        ref: "ch. VIII, pp. 59–60"
+    mark: V
+  - key: NAMAKARANA
+    id: 3
+    doc: "Naming the child, namakarana; Nepal's nwaran"
+    attributes: { activities: ["RAMAN_NAMAKARANA"] }
+    sources:
+      - text: "Raman, Muhurtha or Electional Astrology (1948)"
+        ref: "ch. VIII, pp. 58–59"
+    mark: V
+  - key: KARNAVEDHA
+    id: 4
+    doc: "Piercing the ears, karnavedha"
+    attributes: { activities: ["RAMAN_KARNAVEDHA"] }
+    sources:
+      - text: "Raman, Muhurtha or Electional Astrology (1948)"
+        ref: "ch. VIII, p. 60"
+    mark: V
+  - key: CHUDAKARANA
+    id: 5
+    doc: "The first tonsure, chudakarana; Nepal's chhewar"
+    attributes: { activities: ["RAMAN_CHUDAKARANA"] }
+    sources:
+      - text: "Raman, Muhurtha or Electional Astrology (1948)"
+        ref: "ch. VIII, pp. 60–61"
+    mark: V
+  - key: VIDYARAMBHA
+    id: 6
+    doc: "Beginning education, vidyarambha"
+    attributes: { activities: ["RAMAN_VIDYARAMBHA"] }
+    sources:
+      - text: "Raman, Muhurtha or Electional Astrology (1948)"
+        ref: "ch. XI, pp. 114–117"
+    mark: V
+  - key: GRIHA_PRAVESHA
+    id: 7
+    doc: "Entering a new house, griha pravesha; Nepal's griha pravesh"
+    attributes: { activities: ["RAMAN_GRIHA_PRAVESHA"] }
+    sources:
+      - text: "Muhurta Chintamani"
+        ref: "Grihapravesha-prakarana, ch. XIII vv. 3–4"
+      - text: "Raman, Muhurtha or Electional Astrology (1948)"
+        ref: "ch. XII, pp. 134–136"
+    mark: V
+  - key: GRIHARAMBHA
+    id: 8
+    doc: "Beginning a house, griharambha: laying its foundation, Nepal's shilanyas"
+    attributes: { activities: ["CHINTAMANI_GRIHARAMBHA"] }
+    sources:
+      - text: "Muhurta Chintamani"
+        ref: "Vastu-prakarana, ch. XII vv. 13–18"
+    mark: V
+  - key: BHUMI_PUJA
+    id: 9
+    doc: "The ground's worship before digging, bhumi puja"
+    attributes: { activities: ["CHINTAMANI_BHUMI_PUJA"] }
+    sources:
+      - text: "Muhurta Chintamani"
+        ref: "Vastu-prakarana, ch. XII vv. 13–19"
+    mark: V
+  - key: VASTU_SHANTI
+    id: 10
+    doc: "The house's propitiation before entering, vastu shanti"
+    attributes: { activities: ["CHINTAMANI_VASTU_SHANTI"] }
+    sources:
+      - text: "Muhurta Chintamani"
+        ref: "Grihapravesha-prakarana, ch. XIII v. 3"
+    mark: V
+  - key: VIPANI
+    id: 11
+    doc: "Opening a shop or a business, vipani"
+    attributes: { activities: ["CHINTAMANI_VIPANI"] }
+    sources:
+      - text: "Muhurta Chintamani"
+        ref: "Nakshatra-prakarana, ch. II v. 17, its second half"
+      - text: "baseline-engine"
+        ref: "the muhurta activities' names (`fixtures/baseline/names.json`, MUHURTA_ACTIVITY): business"
+    mark: V
+  - key: YATRA
+    id: 12
+    doc: "A journey, yatra"
+    attributes: { activities: ["RAMAN_YATRA"] }
+    sources:
+      - text: "Muhurta Chintamani"
+        ref: "Yatra-prakarana, ch. XI"
+      - text: "Raman, Muhurtha or Electional Astrology (1948)"
+        ref: "ch. XIV, pp. 156–159"
+      - text: "baseline-engine"
+        ref: "the muhurta activities' names (`fixtures/baseline/names.json`, MUHURTA_ACTIVITY): travel"
+    mark: V
+  - key: KRAYA
+    id: 13
+    doc: "Buying for business, kraya"
+    attributes: { activities: ["RAMAN_TRADE_PURCHASE"] }
+    sources:
+      - text: "Raman, Muhurtha or Electional Astrology (1948)"
+        ref: "ch. X, p. 112"
+    mark: V
+  - key: VIKRAYA
+    id: 14
+    doc: "Selling for profit, vikraya"
+    attributes: { activities: ["RAMAN_SELLING"] }
+    sources:
+      - text: "Raman, Muhurtha or Electional Astrology (1948)"
+        ref: "ch. X, p. 112"
+    mark: V
+  - key: NAVA_VASTRA
+    id: 15
+    doc: "Wearing new clothes, nava vastra dharana"
+    attributes: { activities: ["RAMAN_NEW_CLOTHES"] }
+    sources:
+      - text: "Raman, Muhurtha or Electional Astrology (1948)"
+        ref: "ch. X, p. 105"
+    mark: V
+  - key: VAHANA
+    id: 16
+    doc: "Acquiring a vehicle, vahana"
+    attributes: { activities: ["RAMAN_VEHICLE"] }
+    sources:
+      - text: "Raman, Muhurtha or Electional Astrology (1948)"
+        ref: "ch. IV, p. 26"
+      - text: "baseline-engine"
+        ref: "the muhurta activities' names (`fixtures/baseline/names.json`, MUHURTA_ACTIVITY): vehicle"
+    mark: V
+  - key: NAVANNA
+    id: 17
+    doc: "Eating the new harvest, navanna prashana; Nepal's nwagi"
+    attributes: { activities: [] }
+    sources:
+      - text: "baseline-engine"
+        ref: "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): NAVANNAPRASHANA"
+    mark: V
+  - key: DHANYA_CHHEDANA
+    id: 18
+    doc: "The first cutting of the harvest, dhanya chhedana"
+    attributes: { activities: [] }
+    sources:
+      - text: "baseline-engine"
+        ref: "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): DHANYACCHEDAN"
+    mark: V
+  - key: RUDRI
+    id: 19
+    doc: "A Rudri recitation, the Rudrashtadhyayi recited to Shiva, for which an almanac prints the shiva vasa"
+    attributes: { activities: [] }
+    sources:
+      - text: "baseline-engine"
+        ref: "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): RUDRI"
+    mark: V
+  - key: AGNI_KARYA
+    id: 20
+    doc: "A fire ritual, agni karya: a homa, for which an almanac prints the agni vasa"
+    attributes: { activities: [] }
+    sources:
+      - text: "Muhurta Chintamani"
+        ref: "Nakshatra-prakarana, ch. II v. 36: the agni vasa asked of a homa"
+      - text: "baseline-engine"
+        ref: "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): AGNI"
+    mark: V

@@ -2495,6 +2495,67 @@ public final class Messages {
         }
     }
 
+    /** A `rite` as a message names it: the full catalogue key. */
+    public enum RiteKey {
+        /** `rite.VIVAHA`. */
+        VIVAHA("rite.VIVAHA"),
+        /** `rite.UPANAYANA`. */
+        UPANAYANA("rite.UPANAYANA"),
+        /** `rite.ANNAPRASHANA`. */
+        ANNAPRASHANA("rite.ANNAPRASHANA"),
+        /** `rite.NAMAKARANA`. */
+        NAMAKARANA("rite.NAMAKARANA"),
+        /** `rite.KARNAVEDHA`. */
+        KARNAVEDHA("rite.KARNAVEDHA"),
+        /** `rite.CHUDAKARANA`. */
+        CHUDAKARANA("rite.CHUDAKARANA"),
+        /** `rite.VIDYARAMBHA`. */
+        VIDYARAMBHA("rite.VIDYARAMBHA"),
+        /** `rite.GRIHA_PRAVESHA`. */
+        GRIHA_PRAVESHA("rite.GRIHA_PRAVESHA"),
+        /** `rite.GRIHARAMBHA`. */
+        GRIHARAMBHA("rite.GRIHARAMBHA"),
+        /** `rite.BHUMI_PUJA`. */
+        BHUMI_PUJA("rite.BHUMI_PUJA"),
+        /** `rite.VASTU_SHANTI`. */
+        VASTU_SHANTI("rite.VASTU_SHANTI"),
+        /** `rite.VIPANI`. */
+        VIPANI("rite.VIPANI"),
+        /** `rite.YATRA`. */
+        YATRA("rite.YATRA"),
+        /** `rite.KRAYA`. */
+        KRAYA("rite.KRAYA"),
+        /** `rite.VIKRAYA`. */
+        VIKRAYA("rite.VIKRAYA"),
+        /** `rite.NAVA_VASTRA`. */
+        NAVA_VASTRA("rite.NAVA_VASTRA"),
+        /** `rite.VAHANA`. */
+        VAHANA("rite.VAHANA"),
+        /** `rite.NAVANNA`. */
+        NAVANNA("rite.NAVANNA"),
+        /** `rite.DHANYA_CHHEDANA`. */
+        DHANYA_CHHEDANA("rite.DHANYA_CHHEDANA"),
+        /** `rite.RUDRI`. */
+        RUDRI("rite.RUDRI"),
+        /** `rite.AGNI_KARYA`. */
+        AGNI_KARYA("rite.AGNI_KARYA");
+
+        private final String value;
+
+        RiteKey(String value) {
+            this.value = value;
+        }
+
+        /**
+         * The value as the engine writes it.
+         *
+         * @return the value
+         */
+        public String value() {
+            return value;
+        }
+    }
+
     /** A `ritu` as a message names it: the full catalogue key. */
     public enum RituKey {
         /** `ritu.VASANTA`. */
@@ -23566,6 +23627,214 @@ public final class Messages {
                  */
                 public EntityForms ubhayodaya() {
                     return r.entity("rising.UBHAYODAYA");
+                }
+            }
+
+
+            /**
+             * The messages under `rite`.
+             *
+             * @return the group
+             */
+            public SdkEntityRite rite() {
+                return new SdkEntityRite(r);
+            }
+
+            /** The messages under `SdkEntityRite`, each rendered by its own key. */
+            public static final class SdkEntityRite {
+                private final Renderer r;
+
+                SdkEntityRite(Renderer r) {
+                    this.r = r;
+                }
+
+                /**
+                 * The forms of `rite.AGNI_KARYA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms agniKarya() {
+                    return r.entity("rite.AGNI_KARYA");
+                }
+
+                /**
+                 * The forms of `rite.ANNAPRASHANA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms annaprashana() {
+                    return r.entity("rite.ANNAPRASHANA");
+                }
+
+                /**
+                 * The forms of `rite.BHUMI_PUJA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms bhumiPuja() {
+                    return r.entity("rite.BHUMI_PUJA");
+                }
+
+                /**
+                 * The forms of `rite.CHUDAKARANA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms chudakarana() {
+                    return r.entity("rite.CHUDAKARANA");
+                }
+
+                /**
+                 * The forms of `rite.DHANYA_CHHEDANA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms dhanyaChhedana() {
+                    return r.entity("rite.DHANYA_CHHEDANA");
+                }
+
+                /**
+                 * The forms of `rite.GRIHARAMBHA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms griharambha() {
+                    return r.entity("rite.GRIHARAMBHA");
+                }
+
+                /**
+                 * The forms of `rite.GRIHA_PRAVESHA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms grihaPravesha() {
+                    return r.entity("rite.GRIHA_PRAVESHA");
+                }
+
+                /**
+                 * The forms of `rite.KARNAVEDHA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms karnavedha() {
+                    return r.entity("rite.KARNAVEDHA");
+                }
+
+                /**
+                 * The forms of `rite.KRAYA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms kraya() {
+                    return r.entity("rite.KRAYA");
+                }
+
+                /**
+                 * The forms of `rite.NAMAKARANA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms namakarana() {
+                    return r.entity("rite.NAMAKARANA");
+                }
+
+                /**
+                 * The forms of `rite.NAVANNA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms navanna() {
+                    return r.entity("rite.NAVANNA");
+                }
+
+                /**
+                 * The forms of `rite.NAVA_VASTRA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms navaVastra() {
+                    return r.entity("rite.NAVA_VASTRA");
+                }
+
+                /**
+                 * The forms of `rite.RUDRI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms rudri() {
+                    return r.entity("rite.RUDRI");
+                }
+
+                /**
+                 * The forms of `rite.UPANAYANA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms upanayana() {
+                    return r.entity("rite.UPANAYANA");
+                }
+
+                /**
+                 * The forms of `rite.VAHANA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vahana() {
+                    return r.entity("rite.VAHANA");
+                }
+
+                /**
+                 * The forms of `rite.VASTU_SHANTI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vastuShanti() {
+                    return r.entity("rite.VASTU_SHANTI");
+                }
+
+                /**
+                 * The forms of `rite.VIDYARAMBHA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vidyarambha() {
+                    return r.entity("rite.VIDYARAMBHA");
+                }
+
+                /**
+                 * The forms of `rite.VIKRAYA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vikraya() {
+                    return r.entity("rite.VIKRAYA");
+                }
+
+                /**
+                 * The forms of `rite.VIPANI` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vipani() {
+                    return r.entity("rite.VIPANI");
+                }
+
+                /**
+                 * The forms of `rite.VIVAHA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms vivaha() {
+                    return r.entity("rite.VIVAHA");
+                }
+
+                /**
+                 * The forms of `rite.YATRA` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms yatra() {
+                    return r.entity("rite.YATRA");
                 }
             }
 
