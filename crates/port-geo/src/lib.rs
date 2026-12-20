@@ -112,8 +112,11 @@ impl GeoPoint {
 ///     version: "1".into(),
 ///     data_version: "2026.11.0".into(),
 ///     tzdb: Some("2026c".into()),
+///     attributions: vec!["Place names © their contributors".into()],
 /// };
-/// assert_eq!(serde_json::to_value(&source)?["dataVersion"], "2026.11.0");
+/// let json = serde_json::to_value(&source)?;
+/// assert_eq!(json["dataVersion"], "2026.11.0");
+/// assert_eq!(json["attributions"][0], "Place names © their contributors");
 /// # Ok::<(), serde_json::Error>(())
 /// ```
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -129,6 +132,12 @@ pub struct GeoSource {
     /// The tzdb release its zone names come from (`2026c`), or `null`
     /// where it does not say.
     pub tzdb: Option<String>,
+    /// The credits its data asks to be shown wherever the data is (an
+    /// About screen): each pack's or dataset's notice, highest precedence
+    /// first, a notice two packs share given once; left out where the data
+    /// asks none (SR-171).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub attributions: Vec<String>,
 }
 
 /// The ground height at a point, and where it comes from.
@@ -235,7 +244,7 @@ impl ResolvedPlace {
     ///
     /// let mut place = ResolvedPlace {
     ///     latitude_deg: 27.7, longitude_deg: 85.3, zone: Some(String::new()), nautical: false, height: None, admin: vec![],
-    ///     source: GeoSource { name: "t".into(), version: "1".into(), data_version: "1".into(), tzdb: None },
+    ///     source: GeoSource { name: "t".into(), version: "1".into(), data_version: "1".into(), tzdb: None, attributions: vec![] },
     /// };
     /// assert_eq!(place.checked(Status::InvalidArg).unwrap_err().field(), Some("zone"));
     /// place.zone = None;
@@ -398,7 +407,7 @@ pub trait GeoProvider: Send + Sync {
     /// use teistro_port_geo::{GeoProvider, GeoTable, PlaceSearch};
     ///
     /// let table = GeoTable::from_json(r#"{"source": {"name": "t", "version": "1", "dataVersion": "1", "tzdb": null}, "areas": []}"#)?;
-    /// let asked = PlaceSearch { query: "Pokhara".into(), focus: None, limit: 5, lang: None };
+    /// let asked = PlaceSearch { query: "Pokhara".into(), focus: None, limit: 5, lang: None, strict: false };
     /// assert!(table.search(&asked)?.is_empty());
     /// # Ok::<(), teistro_core::error::Error>(())
     /// ```
@@ -439,7 +448,7 @@ pub trait GeoProvider: Send + Sync {
     /// use teistro_port_geo::{GeoProvider, GeoTable, PlaceNamesRequest};
     ///
     /// let table = GeoTable::from_json(r#"{"source": {"name": "t", "version": "1", "dataVersion": "1", "tzdb": null}, "areas": []}"#)?;
-    /// let names = table.names(&PlaceNamesRequest { id: "np/1".into(), langs: vec!["ne".into()] })?;
+    /// let names = table.names(&PlaceNamesRequest { id: "np/1".into(), langs: vec!["ne".into()], line: None })?;
     /// assert!(names.all.is_empty() && names.best[0].name.is_none());
     /// # Ok::<(), teistro_core::error::Error>(())
     /// ```
@@ -459,7 +468,7 @@ pub trait GeoProvider: Send + Sync {
     /// use teistro_port_geo::{GeoProvider, GeoTable, PlaceLookup};
     ///
     /// let table = GeoTable::from_json(r#"{"source": {"name": "t", "version": "1", "dataVersion": "1", "tzdb": null}, "areas": []}"#)?;
-    /// assert!(table.place(&PlaceLookup { id: "np/1".into(), lang: None })?.is_none());
+    /// assert!(table.place(&PlaceLookup { id: "np/1".into(), lang: None, line: None })?.is_none());
     /// # Ok::<(), teistro_core::error::Error>(())
     /// ```
     ///
@@ -674,7 +683,7 @@ fn refused(root: &str, field: &str, message: String) -> Error {
 }
 
 impl GeoSource {
-    /// Refuses an empty name or data version.
+    /// Refuses an empty name, data version or credit.
     fn check(&self, root: &str) -> Result<(), Error> {
         if self.name.trim().is_empty() {
             return Err(refused(
@@ -688,6 +697,17 @@ impl GeoSource {
                 root,
                 "dataVersion",
                 String::from("a geo source names its data's release"),
+            ));
+        }
+        if let Some(at) = self
+            .attributions
+            .iter()
+            .position(|text| text.trim().is_empty())
+        {
+            return Err(refused(
+                root,
+                &format!("attributions[{at}]"),
+                String::from("a credit is empty"),
             ));
         }
         Ok(())
@@ -1184,6 +1204,26 @@ mod tests {
             r#"{"source": {"name": "t", "version": "1", "dataVersion": "", "tzdb": null}, "areas": []}"#,
         );
         assert_eq!(release.unwrap_err().field(), Some("geo.source.dataVersion"));
+    }
+
+    /// A table's source carries its data's credits (SR-171), and a blank
+    /// one is refused by its index.
+    #[test]
+    fn a_tables_source_carries_its_credits() {
+        let credit = GeoTable::from_json(
+            r#"{"source": {"name": "t", "version": "1", "dataVersion": "1", "tzdb": null, "attributions": ["© OpenStreetMap contributors", " "]}, "areas": []}"#,
+        );
+        assert_eq!(
+            credit.unwrap_err().field(),
+            Some("geo.source.attributions[1]")
+        );
+        let credited = GeoTable::from_json(
+            r#"{"source": {"name": "t", "version": "1", "dataVersion": "1", "tzdb": null, "attributions": ["© OpenStreetMap contributors"]}, "areas": []}"#,
+        );
+        assert_eq!(
+            credited.unwrap().source().attributions,
+            ["© OpenStreetMap contributors"]
+        );
     }
 
     /// A provider whose answers are whatever a test sets.

@@ -9,6 +9,7 @@
 //! populations) leave that part of an answer out; they are never a
 //! refusal (C2209). A refusal is a section that does not match its hash.
 
+use std::borrow::Cow;
 use std::collections::VecDeque;
 use std::str::FromStr;
 
@@ -276,7 +277,45 @@ fn named(
             .class(place)
             .map_err(|why| failed(&why, field))?
             .map(str::to_owned),
+        elevation_m: elevation_of(engine, place, field)?,
     }))
+}
+
+/// The height of `place` itself, in metres above EGM2008, from its pack's
+/// `elevation` component (`Engine::elevation`); `None` where the pack
+/// states none or was installed without the component.
+#[cfg(feature = "elevation")]
+fn elevation_of(engine: &Engine, place: &Place, field: &str) -> Result<Option<f64>, Error> {
+    Ok(optional(engine.elevation(place), field)?.map(f64::from))
+}
+
+/// No height: the adapter was built without its `elevation` feature.
+#[cfg(not(feature = "elevation"))]
+#[expect(
+    clippy::unnecessary_wraps,
+    reason = "the same signature as the reader the `elevation` feature builds"
+)]
+fn elevation_of(_: &Engine, _: &Place, _: &str) -> Result<Option<f64>, Error> {
+    Ok(None)
+}
+
+/// The engine as one id line answers it (teigeodata D-368): its layers
+/// whose licence names `line` alone, so an id another line numbers is not
+/// found; the whole engine where no line is asked. A pack whose manifest
+/// names no licence belongs to no line, and answers only when none is
+/// asked.
+fn of_line<'e>(engine: &'e Engine, line: Option<&str>) -> Cow<'e, Engine> {
+    let Some(line) = line else {
+        return Cow::Borrowed(engine);
+    };
+    let mut scoped = engine.clone();
+    for other in engine
+        .layers()
+        .filter(|layer| layer.licence() != Some(line))
+    {
+        scoped.remove(other.id());
+    }
+    Cow::Owned(scoped)
 }
 
 /// The IANA zone of `place`, from its own timezone area (`Engine::tz_of`);
@@ -289,13 +328,15 @@ fn zone_of(engine: &Engine, place: &Place, field: &str) -> Result<Option<String>
 }
 
 /// The place an id names, a retired id followed to its survivor by the
-/// engine's redirects (D-382, at most four hops), named in `lang` (§12.7).
+/// engine's redirects (D-382, at most four hops), named in `lang` (§12.7);
+/// with a `line` asked, from that line's packs alone.
 pub(crate) fn place(engine: &Engine, asked: &PlaceLookup) -> Result<Option<NamedPlace>, Error> {
-    let Some(found) = place_by_id(engine, &asked.id, "id")? else {
+    let engine = of_line(engine, asked.line.as_deref());
+    let Some(found) = place_by_id(&engine, &asked.id, "id")? else {
         return Ok(None);
     };
     named(
-        engine,
+        &engine,
         &found,
         lang_of(asked.lang.as_deref()).as_ref(),
         "place",
@@ -318,7 +359,8 @@ fn point(latitude_deg: f64, longitude_deg: f64, field: &str) -> Result<Point<E6>
     })
 }
 
-/// A search, as teigeodata ranks it (§12.3).
+/// A search, as teigeodata ranks it (§12.3): by one score, or in its
+/// strict tiers when asked (exact, then prefix, then the rest; D-226).
 #[cfg(feature = "search")]
 pub(crate) fn search(
     engine: &Engine,
@@ -327,7 +369,7 @@ pub(crate) fn search(
 ) -> Result<Vec<FoundPlace>, Error> {
     use teigeodata_engine::{Focus, SearchOptions};
 
-    let mut options = SearchOptions::default();
+    let mut options = SearchOptions::default().with_strict(asked.strict);
     if let Some(focus) = asked.focus {
         options = options.with_focus(Focus {
             at: point(focus.latitude_deg, focus.longitude_deg, "focus")?,
@@ -503,12 +545,14 @@ fn place_by_id(engine: &Engine, id: &str, field: &str) -> Result<Option<Place>, 
     engine.get(id).map_err(|why| failed(&why, field))
 }
 
-/// A place's names, and one chosen for each language asked (§12.4).
+/// A place's names, and one chosen for each language asked (§12.4); with
+/// a `line` asked, from that line's packs alone.
 pub(crate) fn names(engine: &Engine, asked: &PlaceNamesRequest) -> Result<PlaceNames, Error> {
-    let Some(place) = place_by_id(engine, &asked.id, "id")? else {
+    let engine = of_line(engine, asked.line.as_deref());
+    let Some(place) = place_by_id(&engine, &asked.id, "id")? else {
         return Ok(PlaceNames::none(asked));
     };
-    let all = written(engine, &place, "names")?;
+    let all = written(&engine, &place, "names")?;
     Ok(PlaceNames {
         id: asked.id.clone(),
         best: asked
