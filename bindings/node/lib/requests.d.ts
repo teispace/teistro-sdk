@@ -9070,6 +9070,10 @@ export interface FollowingRule {
    */
   readonly after: string;
   /**
+   * What the rule's day rests on (#537), as [`FestivalRule::basis`] says: a counted day rests on the print that counts it, or on a text that does.
+   */
+  readonly basis?: Member<catalogue.RuleBasis> | null;
+  /**
    * How many civil days after that day, 0 for the same day and a negative count for the days before it, at most [`FollowingRule::MOST_DAYS`] either way.
    */
   readonly days: number;
@@ -9141,6 +9145,10 @@ export interface FestivalRule {
    * When the day is barred, and the earlier tithi kept in its place, as the Durva fast is once Agastya has risen (C608); never when absent.
    */
   readonly barred?: Barred | null;
+  /**
+   * What the rule's day rests on (#537): a text's rule, a fit to the printed days, or the printed days alone. Every rule of Nepal's packs and of *Dharmasindhu*'s carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited.
+   */
+  readonly basis?: Member<catalogue.RuleBasis> | null;
   /**
    * The convention the month is named in; amanta by default.
    */

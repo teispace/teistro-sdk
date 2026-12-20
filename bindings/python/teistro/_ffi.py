@@ -158,6 +158,7 @@ from .catalogue import (
     Resolution,
     Rising,
     Ritu,
+    RuleBasis,
     RulerDayRule,
     RulerText,
     Saham,

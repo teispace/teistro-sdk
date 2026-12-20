@@ -650,6 +650,10 @@ typedef enum ts_kind {
      * The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member.
      */
     TS_KIND_NAKSHATRA_SYMBOL = 176,
+    /**
+     * What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited.
+     */
+    TS_KIND_RULE_BASIS = 177,
 } ts_kind;
 
 /**
@@ -5751,6 +5755,26 @@ typedef enum ts_nakshatra_symbol {
     /** A member this build does not know: from a newer library or a runtime registration. */
     TS_NAKSHATRA_SYMBOL_UNKNOWN = -1,
 } ts_nakshatra_symbol;
+
+/**
+ * What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited. Members are the catalogue's ids; the full key id is `(TS_KIND_RULE_BASIS << 16) | member`.
+ */
+typedef enum ts_rule_basis {
+    /**
+     * By the text: the day is decided by the rule a source states, the kala rule of a nibandha (Dharmasindhu, Nirnayasindhu) or a community's own rule as its ethnography gives it, cited in the rule's source
+     */
+    TS_RULE_BASIS_TEXT = 0,
+    /**
+     * Fitted: the window and the choice between two days were chosen because they give the printed days in every year measured, and no text in hand states them so
+     */
+    TS_RULE_BASIS_FITTED = 1,
+    /**
+     * Published only: no text rules the day, and the printed days disagree or are too few to fit, so the rule keeps the day the calendars print most and says so; it is never guessed past them
+     */
+    TS_RULE_BASIS_PUBLISHED_ONLY = 2,
+    /** A member this build does not know: from a newer library or a runtime registration. */
+    TS_RULE_BASIS_UNKNOWN = -1,
+} ts_rule_basis;
 
 /**
  * The status of a call, with the code it has at the C boundary.

@@ -13555,6 +13555,7 @@ final class EkadashiRule extends _Request {
 final class FollowingRule extends _Request {
   const FollowingRule({
     required this.after,
+    this.basis,
     required this.days,
     required this.key,
     this.meta,
@@ -13563,6 +13564,9 @@ final class FollowingRule extends _Request {
 
   /// The key of the karmakala rule whose day it counts from.
   final String after;
+
+  /// What the rule's day rests on (#537), as [`FestivalRule::basis`] says: a counted day rests on the print that counts it, or on a text that does.
+  final RuleBasis? basis;
 
   /// How many civil days after that day, 0 for the same day and a negative count for the days before it, at most [`FollowingRule::MOST_DAYS`] either way.
   final int days;
@@ -13579,6 +13583,7 @@ final class FollowingRule extends _Request {
   @override
   Map<String, Object?> get _wire => <String, Object?>{
     'after': after,
+    if (basis case final basisValue?) 'basis': basisValue.key,
     'days': days,
     'key': key,
     if (meta case final metaValue?) 'meta': metaValue._wire,
@@ -13586,7 +13591,7 @@ final class FollowingRule extends _Request {
   };
 
   @override
-  List<Object?> get _fields => [after, days, key, meta, source];
+  List<Object?> get _fields => [after, basis, days, key, meta, source];
 }
 
 /// An observance on a date of a calendar.
@@ -13652,6 +13657,7 @@ final class FestivalRule extends _Request {
   const FestivalRule({
     required this.at,
     this.barred,
+    this.basis,
     this.convention = LunarMonth.amanta,
     this.dayOfPaksha,
     required this.decide,
@@ -13674,6 +13680,9 @@ final class FestivalRule extends _Request {
 
   /// When the day is barred, and the earlier tithi kept in its place, as the Durva fast is once Agastya has risen (C608); never when absent.
   final Barred? barred;
+
+  /// What the rule's day rests on (#537): a text's rule, a fit to the printed days, or the printed days alone. Every rule of Nepal's packs and of *Dharmasindhu*'s carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited.
+  final RuleBasis? basis;
 
   /// The convention the month is named in; amanta by default.
   final LunarMonth convention;
@@ -13724,6 +13733,7 @@ final class FestivalRule extends _Request {
   Map<String, Object?> get _wire => <String, Object?>{
     'at': at._wire,
     if (barred case final barredValue?) 'barred': barredValue._wire,
+    if (basis case final basisValue?) 'basis': basisValue.key,
     'convention': convention.key,
     if (dayOfPaksha case final dayOfPakshaValue?) 'dayOfPaksha': dayOfPakshaValue,
     'decide': [for (final e0 in decide) e0._wire],
@@ -13742,7 +13752,7 @@ final class FestivalRule extends _Request {
   };
 
   @override
-  List<Object?> get _fields => [at, barred, convention, dayOfPaksha, decide, ekadashi, inAdhika, inMonth, key, meta, month, nakshatra, otherwise, paksha, parana, source, tithi];
+  List<Object?> get _fields => [at, barred, basis, convention, dayOfPaksha, decide, ekadashi, inAdhika, inMonth, key, meta, month, nakshatra, otherwise, paksha, parana, source, tithi];
 }
 
 /// The threshold table a criterion compares its measure against.

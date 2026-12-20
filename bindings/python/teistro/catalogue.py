@@ -366,6 +366,9 @@ class Kind(Member):
     nakshatra_symbol = 176
     """The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member."""
 
+    rule_basis = 177
+    """What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited."""
+
 
 class Graha(Catalogued):
     """The nine grahas of the Parashari tradition and the three outer planets. Members are the catalogue's ids; the full key id is `(TS_KIND_GRAHA << 16) | member`."""
@@ -4480,6 +4483,24 @@ class NakshatraSymbol(Catalogued):
     """
 
 
+class RuleBasis(Catalogued):
+    """What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited. Members are the catalogue's ids; the full key id is `(TS_KIND_RULE_BASIS << 16) | member`."""
+
+    TEXT = 0
+    """By the text: the day is decided by the rule a source states, the kala rule of a nibandha (Dharmasindhu, Nirnayasindhu) or a community's own rule as its ethnography gives it, cited in the rule's source"""
+
+    FITTED = 1
+    """Fitted: the window and the choice between two days were chosen because they give the printed days in every year measured, and no text in hand states them so"""
+
+    PUBLISHED_ONLY = 2
+    """Published only: no text rules the day, and the printed days disagree or are too few to fit, so the rule keeps the day the calendars print most and says so; it is never guessed past them"""
+
+    UNKNOWN = -1
+    """A member this build does not know: from a newer library, or
+    registered at run time.
+    """
+
+
 class Status(Member):
     """The status of a call, with the code it has at the C boundary."""
 
@@ -6803,6 +6824,7 @@ _KEYS: dict[str, dict[int, str]] = {
         174: "saturn_spell",
         175: "vela",
         176: "nakshatra_symbol",
+        177: "rule_basis",
     },
     "Graha": {
         0: "SUN",
@@ -8175,6 +8197,12 @@ _KEYS: dict[str, dict[int, str]] = {
         21: "TWINS",
         -1: "UNKNOWN",
     },
+    "RuleBasis": {
+        0: "TEXT",
+        1: "FITTED",
+        2: "PUBLISHED_ONLY",
+        -1: "UNKNOWN",
+    },
     "Status": {
         0: "OK",
         -1: "INVALID_ARG",
@@ -8971,4 +8999,5 @@ _KINDS: dict[str, str] = {
     "SaturnSpell": "saturn_spell",
     "Vela": "vela",
     "NakshatraSymbol": "nakshatra_symbol",
+    "RuleBasis": "rule_basis",
 }

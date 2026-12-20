@@ -351,6 +351,7 @@ export const Kind = /* @__PURE__ */ Object.freeze({
   SaturnSpell: 'saturn_spell',
   Vela: 'vela',
   NakshatraSymbol: 'nakshatra_symbol',
+  RuleBasis: 'rule_basis',
 });
 
 /**
@@ -454,6 +455,7 @@ export const KindById = /* @__PURE__ */ new Map([
   [174, 'saturn_spell'],
   [175, 'vela'],
   [176, 'nakshatra_symbol'],
+  [177, 'rule_basis'],
 ]);
 
 /** Every Graha by name. */
@@ -3676,6 +3678,23 @@ export const NakshatraSymbolById = /* @__PURE__ */ new Map([
   [19, 'nakshatra_symbol.DRUM'],
   [20, 'nakshatra_symbol.CIRCLE'],
   [21, 'nakshatra_symbol.TWINS'],
+]);
+
+/** Every RuleBasis by name. */
+export const RuleBasis = /* @__PURE__ */ Object.freeze({
+  Text: 'rule_basis.TEXT',
+  Fitted: 'rule_basis.FITTED',
+  PublishedOnly: 'rule_basis.PUBLISHED_ONLY',
+});
+
+/**
+ * Every RuleBasis by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export const RuleBasisById = /* @__PURE__ */ new Map([
+  [0, 'rule_basis.TEXT'],
+  [1, 'rule_basis.FITTED'],
+  [2, 'rule_basis.PUBLISHED_ONLY'],
 ]);
 
 /** Every Status by name. */
