@@ -2650,6 +2650,31 @@ public final class Messages {
         }
     }
 
+    /** A `rule_basis` as a message names it: the full catalogue key. */
+    public enum RuleBasisKey {
+        /** `rule_basis.TEXT`. */
+        TEXT("rule_basis.TEXT"),
+        /** `rule_basis.FITTED`. */
+        FITTED("rule_basis.FITTED"),
+        /** `rule_basis.PUBLISHED_ONLY`. */
+        PUBLISHED_ONLY("rule_basis.PUBLISHED_ONLY");
+
+        private final String value;
+
+        RuleBasisKey(String value) {
+            this.value = value;
+        }
+
+        /**
+         * The value as the engine writes it.
+         *
+         * @return the value
+         */
+        public String value() {
+            return value;
+        }
+    }
+
     /** A `ruler_day_rule` as a message names it: the full catalogue key. */
     public enum RulerDayRuleKey {
         /** `ruler_day_rule.SUNRISE`. */
@@ -24213,6 +24238,52 @@ public final class Messages {
                  */
                 public EntityForms vasanta() {
                     return r.entity("ritu.VASANTA");
+                }
+            }
+
+
+            /**
+             * The messages under `rule_basis`.
+             *
+             * @return the group
+             */
+            public SdkEntityRuleBasis ruleBasis() {
+                return new SdkEntityRuleBasis(r);
+            }
+
+            /** The messages under `SdkEntityRuleBasis`, each rendered by its own key. */
+            public static final class SdkEntityRuleBasis {
+                private final Renderer r;
+
+                SdkEntityRuleBasis(Renderer r) {
+                    this.r = r;
+                }
+
+                /**
+                 * The forms of `rule_basis.FITTED` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms fitted() {
+                    return r.entity("rule_basis.FITTED");
+                }
+
+                /**
+                 * The forms of `rule_basis.PUBLISHED_ONLY` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms publishedOnly() {
+                    return r.entity("rule_basis.PUBLISHED_ONLY");
+                }
+
+                /**
+                 * The forms of `rule_basis.TEXT` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms text() {
+                    return r.entity("rule_basis.TEXT");
                 }
             }
 

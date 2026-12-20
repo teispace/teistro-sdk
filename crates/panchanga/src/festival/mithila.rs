@@ -178,6 +178,7 @@ impl FollowingRule {
         COUNTED
             .iter()
             .map(|&(key, after, days, printed)| FollowingRule {
+                basis: None,
                 key: key.to_owned(),
                 source: format!("{PRINT} {printed}"),
                 after: after.to_owned(),

@@ -10475,5 +10475,19 @@
       "prose": "twins",
       "iast": "yamalam"
     }
+  },
+  "rule_basis": {
+    "TEXT": {
+      "name": "By the text",
+      "prose": "by the text's rule"
+    },
+    "FITTED": {
+      "name": "Fitted to the print",
+      "prose": "fitted to the printed days"
+    },
+    "PUBLISHED_ONLY": {
+      "name": "Published only",
+      "prose": "as published only"
+    }
   }
 }

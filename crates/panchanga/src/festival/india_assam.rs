@@ -339,6 +339,7 @@ impl FollowingRule {
     #[must_use]
     pub fn india_assam() -> Vec<FollowingRule> {
         vec![FollowingRule {
+            basis: None,
             key: "VIJAYA_DASHAMI".to_owned(),
             source: format!(
                 "{NOTICE}: Durga Puja & Vijaya Dashomi, the day after the Puja's Navami in every year listed"

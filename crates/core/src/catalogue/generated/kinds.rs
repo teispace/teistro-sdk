@@ -222,9 +222,11 @@ pub enum Kind {
     Vela = 175,
     /// The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member.
     NakshatraSymbol = 176,
+    /// What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited.
+    RuleBasis = 177,
 }
 
-const BY_NAME: [(&str, Kind); 103] = [
+const BY_NAME: [(&str, Kind); 104] = [
     ("agni_vasa", Kind::AgniVasa),
     ("ashubha_yoga", Kind::AshubhaYoga),
     ("auspiciousness", Kind::Auspiciousness),
@@ -300,6 +302,7 @@ const BY_NAME: [(&str, Kind); 103] = [
     ("rising", Kind::Rising),
     ("ritu", Kind::Ritu),
     ("rule", Kind::Rule),
+    ("rule_basis", Kind::RuleBasis),
     ("ruler_day_rule", Kind::RulerDayRule),
     ("ruler_text", Kind::RulerText),
     ("samvatsara", Kind::Samvatsara),
@@ -332,7 +335,7 @@ const BY_NAME: [(&str, Kind); 103] = [
 
 impl Kind {
     /// Every kind, by number.
-    pub const ALL: [Kind; 103] = [
+    pub const ALL: [Kind; 104] = [
         Kind::Graha,
         Kind::Rashi,
         Kind::Nakshatra,
@@ -436,6 +439,7 @@ impl Kind {
         Kind::SaturnSpell,
         Kind::Vela,
         Kind::NakshatraSymbol,
+        Kind::RuleBasis,
     ];
 
     /// The kind's name, the first segment of its members' full keys.
@@ -551,6 +555,7 @@ impl Kind {
             Kind::SaturnSpell => "saturn_spell",
             Kind::Vela => "vela",
             Kind::NakshatraSymbol => "nakshatra_symbol",
+            Kind::RuleBasis => "rule_basis",
         }
     }
 
@@ -680,6 +685,7 @@ impl Kind {
             Kind::SaturnSpell => 7,
             Kind::Vela => 3,
             Kind::NakshatraSymbol => 22,
+            Kind::RuleBasis => 3,
         }
     }
 

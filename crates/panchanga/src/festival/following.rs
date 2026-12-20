@@ -11,6 +11,7 @@
 //! the Jitiya fast (Vishwavidyalaya Panchang 2022-23, PDF p. 15).
 
 use serde::{Deserialize, Serialize};
+use teistro_core::catalogue::RuleBasis;
 use teistro_core::error::Error;
 
 use super::{Decided, FestivalDay, FestivalMeta, Observance, Observances, Unjudged};
@@ -43,6 +44,11 @@ pub struct FollowingRule {
     /// a field no source gives stays unset, and a rule with none leaves it out.
     #[serde(default, skip_serializing_if = "FestivalMeta::is_empty")]
     pub meta: FestivalMeta,
+    /// What the rule's day rests on (#537), as [`FestivalRule::basis`]
+    /// says: a counted day rests on the print that counts it, or on a
+    /// text that does.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub basis: Option<RuleBasis>,
 }
 
 impl FollowingRule {
@@ -103,14 +109,14 @@ impl FollowingRule {
     #[must_use]
     pub fn nepal() -> Vec<FollowingRule> {
         vec![
-            FollowingRule {
+            FollowingRule { basis: Some(RuleBasis::Fitted),
                 key: "HOLI_HILLS".to_owned(),
                 source: "Nepal's national panchanga, VS 2082 p. 23 and VS 2083 p. 25: \"पहाडी जिल्लामा होली\" on the day of the Holika fire".to_owned(),
                 after: "HOLIKA".to_owned(),
                 days: 0,
                 meta: super::FestivalMeta::default(),
             },
-            FollowingRule {
+            FollowingRule { basis: Some(RuleBasis::Text),
                 key: "HOLI_TERAI".to_owned(),
                 source: "Nepal's national panchanga, VS 2082 p. 23 and VS 2083 p. 25: \"तराईमा होली\" the day after the fire; Dharmasindhu p. 95: the ash is honoured the morning after".to_owned(),
                 after: "HOLIKA".to_owned(),

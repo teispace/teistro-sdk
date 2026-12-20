@@ -555,6 +555,7 @@ impl FollowingRule {
             })
             .collect();
         rules.push(FollowingRule {
+            basis: None,
             key: "VIJAYA_DASHAMI_NEXT_DAY".to_owned(),
             source: format!(
                 "{NOTICE}: the following day of Vijaya Dasami, a general holiday from 2021"

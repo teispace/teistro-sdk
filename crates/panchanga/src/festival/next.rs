@@ -136,7 +136,7 @@ impl NextKind {
 /// A tithi's day every month, the adhika month too, read by the sunrise
 /// it holds.
 fn every_month(key: &str, tithi: Tithi, name: &str) -> FestivalRule {
-    FestivalRule {
+    FestivalRule { basis: None,
         in_month: None, barred: None,
         key: key.to_owned(),
         source: format!(
