@@ -24,13 +24,13 @@ rows:
     area: sidereal time
     target: "1e-9″"
     page: 03-design/astro-events-and-crossings.md
-    evidence: "`gmst00`, `gmst06`, `ee00b`, `eect00`, `gst00b`, `era00` against ERFA's reference values to 1e-12 rad, `ee06b` and `gst06b` against ERFA's `ee06a` and `gst06a` within the 2000B truncation (`iau::tests`); `teimeris_sidereal.rs` over `fixtures/teimeris/sidereal.json`: the engine's apparent sidereal time at 41 instants strictly inside its 1850 to 2050 window and 8 at and beyond its bounds, on the engine's own Delta T"
+    evidence: "`gmst00`, `gmst06`, `ee00b`, `eect00`, `gst00b`, `era00` against ERFA's reference values to 1e-12 rad, `ee06b` and `gst06b` against ERFA's `ee06a` and `gst06a` within the 2000B truncation, their complementary terms read on daily nodes within 3.7e-14 rad of `eect00` (`iau::tests`, `03-design/precession-grid.md` §5); `teimeris_sidereal.rs` over `fixtures/teimeris/sidereal.json`: the engine's apparent sidereal time at 41 instants strictly inside its 1850 to 2050 window and 8 at and beyond its bounds, on the engine's own Delta T"
     by_hand: "the engine's long-term branch beyond its window, reported by the same test: −0.59″ at 1700, +0.27″ at 1800, +0.11″ at 2100, +4.36″ at 2300; at the window's own bounds it now meets the expression within 0.0014″, where it stepped by −1.909″ at 2050 and +0.098″ at 1850 until the engine's joining offsets were fixed (`02-engine-findings.md`, F1, closed; 2026-09-06)"
   - id: precession
     area: precession
     target: bit-identical per model
     page: 03-design/astro-timescales-and-frames.md
-    evidence: "`p06e`, `pfw06`, `fw2m`, `pmat06`, `bp06`, `bi00`, `ltpecl`, `ltpequ`, `ltp`, `ltpb` against ERFA's reference values; the Vondrák obliquity series a microarcsecond from IAU 2006 at J2000.0; every model the identity at J2000.0 and orthogonal"
+    evidence: "`p06e`, `pfw06`, `fw2m`, `pmat06`, `bp06`, `bi00`, `ltpecl`, `ltpequ`, `ltp`, `ltpb` against ERFA's reference values; the Vondrák obliquity series a microarcsecond from IAU 2006 at J2000.0; every model the identity at J2000.0 and orthogonal; the sky reads the Vondrák matrix and mean obliquity on 16-day nodes within 6.7e-16 rad of the series from 1800 to 2400 (`03-design/precession-grid.md`)"
     by_hand: "exercised through the ayanamsha catalogue against Teimeris over 1044 rows from −700 to 2500 (the CI row below), and its mean obliquity to the printed digit at four instants (`teimeris_stars.rs`)"
   - id: nutation
     area: nutation and obliquity

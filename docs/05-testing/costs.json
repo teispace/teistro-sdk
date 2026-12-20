@@ -1,9 +1,9 @@
 {
   "schema": "teistro-costs/1",
-  "commit": "80f50ee4e3c1c9160bf5c6a1891c3f8f12c78244",
+  "commit": "cc2c2f8eaf48db7c249fd25918b116e6435768e1",
   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
   "target": "x86_64-linux",
-  "floor": 9150727,
+  "floor": 9153586,
   "entries": [
     {
       "name": "unit",
@@ -15,8 +15,8 @@
         "altitudeM": 1400,
         "utcOffsetSeconds": 20700
       },
-      "first": 17757092,
-      "again": 3125870
+      "first": 17585738,
+      "again": 2912679
     },
     {
       "name": "chart.found",
@@ -44,8 +44,8 @@
           "through": 1
         }
       },
-      "first": 387609886,
-      "again": 17774249
+      "first": 386461039,
+      "again": 16623706
     },
     {
       "name": "chart.disagreements",
@@ -75,8 +75,8 @@
         },
         "at": 2461000.5
       },
-      "first": 56568695,
-      "again": 35344204
+      "first": 56253885,
+      "again": 34970666
     },
     {
       "name": "almanac.days",
@@ -107,8 +107,8 @@
         "nepalSambat": true,
         "sky": true
       },
-      "first": 2134016964,
-      "again": 353258967
+      "first": 2075919372,
+      "again": 294788571
     },
     {
       "name": "matching.naam",
@@ -117,8 +117,8 @@
         "bride": "सीता",
         "groom": "राम"
       },
-      "first": 264668,
-      "again": 254059
+      "first": 264135,
+      "again": 254682
     },
     {
       "name": "matching.band",
@@ -129,8 +129,8 @@
         "shipped": "NEPALI_ALMANAC",
         "locale": "ne-Deva-NP"
       },
-      "first": 34165761,
-      "again": 70970
+      "first": 34165323,
+      "again": 71309
     },
     {
       "name": "naming.syllables",
@@ -141,8 +141,8 @@
           "rashi": "CAPRICORN"
         }
       },
-      "first": 362546,
-      "again": 333482
+      "first": 362334,
+      "again": 333151
     },
     {
       "name": "naming.read",
@@ -158,8 +158,8 @@
           }
         }
       },
-      "first": 388222,
-      "again": 247695
+      "first": 387973,
+      "again": 247848
     },
     {
       "name": "naming.check",
@@ -174,8 +174,8 @@
           "pada": 3
         }
       },
-      "first": 254753,
-      "again": 227057
+      "first": 254138,
+      "again": 227601
     },
     {
       "name": "naming.of",
@@ -186,8 +186,8 @@
           "pada": 1
         }
       },
-      "first": 66756,
-      "again": 41214
+      "first": 66212,
+      "again": 41772
     },
     {
       "name": "naming.suggest",
@@ -224,8 +224,8 @@
           ]
         }
       },
-      "first": 334608,
-      "again": 302618
+      "first": 334281,
+      "again": 302516
     },
     {
       "name": "time.resolve",
@@ -246,8 +246,8 @@
           "zone": "Asia/Kathmandu"
         }
       },
-      "first": 103788,
-      "again": 87386
+      "first": 103765,
+      "again": 86996
     },
     {
       "name": "geo.resolve",
@@ -256,8 +256,8 @@
         "latitudeDeg": 27.7172,
         "longitudeDeg": 85.324
       },
-      "first": 1058678,
-      "again": 51829
+      "first": 1059112,
+      "again": 50645
     },
     {
       "name": "geo.search",
@@ -267,8 +267,8 @@
         "limit": 3,
         "lang": "en"
       },
-      "first": 1109703,
-      "again": 83002
+      "first": 1109459,
+      "again": 82986
     },
     {
       "name": "geo.reverse",
@@ -279,8 +279,8 @@
         "limit": 2,
         "lang": "ne"
       },
-      "first": 1220553,
-      "again": 202114
+      "first": 1220763,
+      "again": 201732
     },
     {
       "name": "geo.names",
@@ -294,8 +294,8 @@
           "sa"
         ]
       },
-      "first": 1113320,
-      "again": 102036
+      "first": 1113604,
+      "again": 102062
     },
     {
       "name": "geo.place",
@@ -304,8 +304,8 @@
         "id": "np-ktm",
         "lang": "ne"
       },
-      "first": 1082901,
-      "again": 61315
+      "first": 1082646,
+      "again": 61196
     },
     {
       "name": "geo.list",
@@ -315,8 +315,8 @@
         "depth": null,
         "limit": 10
       },
-      "first": 1133284,
-      "again": 105904
+      "first": 1132422,
+      "again": 106989
     },
     {
       "name": "time.civil",
@@ -329,8 +329,8 @@
         },
         "calendar": "BIKRAM_SAMBAT"
       },
-      "first": 98419,
-      "again": 57771
+      "first": 98157,
+      "again": 57980
     },
     {
       "name": "time.convert",
@@ -340,8 +340,8 @@
         "from": "UTC",
         "to": "TT"
       },
-      "first": 27454,
-      "again": 21061
+      "first": 26805,
+      "again": 21238
     },
     {
       "name": "calendar.convert",
@@ -354,8 +354,8 @@
         },
         "into": "calendar.BIKRAM_SAMBAT"
       },
-      "first": 79205,
-      "again": 39094
+      "first": 79622,
+      "again": 38864
     },
     {
       "name": "calendar.add",
@@ -370,8 +370,8 @@
         "months": 1,
         "overflow": "CARRY"
       },
-      "first": 87361,
-      "again": 48545
+      "first": 86944,
+      "again": 48306
     },
     {
       "name": "calendar.between",
@@ -390,8 +390,8 @@
         },
         "overflow": "CONSTRAIN"
       },
-      "first": 90827,
-      "again": 48126
+      "first": 90305,
+      "again": 48138
     },
     {
       "name": "numerology.profile",
@@ -407,8 +407,8 @@
           "masters": "NONE"
         }
       },
-      "first": 230392,
-      "again": 216889
+      "first": 230016,
+      "again": 217429
     },
     {
       "name": "almanac.navatara",
@@ -416,8 +416,8 @@
       "request": {
         "birth": "ASHWINI"
       },
-      "first": 212304,
-      "again": 202674
+      "first": 212634,
+      "again": 202352
     },
     {
       "name": "almanac.aayadi",
@@ -429,8 +429,8 @@
         "owner": "ANURADHA",
         "measure": "SPLIT"
       },
-      "first": 164855,
-      "again": 156806
+      "first": 164780,
+      "again": 156680
     },
     {
       "name": "intl.inWords",
@@ -446,8 +446,8 @@
         "locale": "ne-Deva-NP",
         "grouping": "INDIAN"
       },
-      "first": 35792197,
-      "again": 132385
+      "first": 35791997,
+      "again": 132693
     },
     {
       "name": "intl.time",
@@ -460,8 +460,8 @@
         "hour12": true,
         "locale": "ne-Deva-NP"
       },
-      "first": 34167518,
-      "again": 94712
+      "first": 34167474,
+      "again": 95010
     },
     {
       "name": "intl.date",
@@ -476,8 +476,8 @@
         "style": "FULL",
         "locale": "hi-Deva-IN"
       },
-      "first": 33796500,
-      "again": 152387
+      "first": 33796786,
+      "again": 152060
     },
     {
       "name": "intl.lexicon",
@@ -489,8 +489,8 @@
           "vara"
         ]
       },
-      "first": 148078191,
-      "again": 1723425
+      "first": 148080881,
+      "again": 1723459
     },
     {
       "name": "intl.lookup",
@@ -503,8 +503,8 @@
           "graha"
         ]
       },
-      "first": 369370642,
-      "again": 727945
+      "first": 369378518,
+      "again": 727937
     },
     {
       "name": "intl.dates",
@@ -512,8 +512,8 @@
       "request": {
         "text": "बिसं २०८२ कात्तिक १५ गते, अर्थात् 1 November 2025"
       },
-      "first": 92299958,
-      "again": 139748
+      "first": 92299847,
+      "again": 140076
     },
     {
       "name": "verify.claims",
@@ -526,8 +526,8 @@
         "altitudeM": 1400,
         "utcOffsetSeconds": 20700
       },
-      "first": 1305352097,
-      "again": 41354548
+      "first": 1298964810,
+      "again": 34918303
     },
     {
       "name": "verify.issue",
@@ -543,8 +543,8 @@
           "into": "calendar.BIKRAM_SAMBAT"
         }
       },
-      "first": 3335369,
-      "again": 3273057
+      "first": 3335072,
+      "again": 3273702
     },
     {
       "name": "verify.receipt",
@@ -845,8 +845,8 @@
         },
         "tzdb": "2026c"
       },
-      "first": 4775061,
-      "again": 4654346
+      "first": 4775241,
+      "again": 4654009
     },
     {
       "name": "almanac.digest",
@@ -866,8 +866,8 @@
           "rules": "NEPAL"
         }
       },
-      "first": 345284760,
-      "again": 78154375
+      "first": 332386690,
+      "again": 65076619
     },
     {
       "name": "almanac.festival_calendar",
@@ -894,8 +894,8 @@
         "name": "Nepal",
         "refreshMinutes": 0
       },
-      "first": 469911287,
-      "again": 120321396
+      "first": 448310494,
+      "again": 98390096
     },
     {
       "name": "almanac.changes",
@@ -923,8 +923,8 @@
           "SUN_SIGN"
         ]
       },
-      "first": 70254507,
-      "again": 9056166
+      "first": 68510404,
+      "again": 7269976
     },
     {
       "name": "almanac.cells",
@@ -949,8 +949,8 @@
           "zone": "Asia/Kathmandu"
         }
       },
-      "first": 200974937,
-      "again": 38507171
+      "first": 194299763,
+      "again": 31616855
     },
     {
       "name": "almanac.anniversaries",
@@ -988,8 +988,8 @@
           }
         ]
       },
-      "first": 17380413172,
-      "again": 7842466594
+      "first": 16015143298,
+      "again": 6479405659
     },
     {
       "name": "almanac.next",
@@ -1006,8 +1006,8 @@
         },
         "limitDays": 400
       },
-      "first": 2039319777,
-      "again": 752836347
+      "first": 1890329893,
+      "again": 601633725
     },
     {
       "name": "almanac.sentences",
@@ -1024,8 +1024,8 @@
         "utcOffsetSeconds": 20700,
         "locale": "ne-Deva-NP"
       },
-      "first": 182851303,
-      "again": 17432715
+      "first": 180267047,
+      "again": 14813353
     },
     {
       "name": "almanac.publishedReasons",
@@ -1079,8 +1079,8 @@
           }
         ]
       },
-      "first": 434059870,
-      "again": 115940636
+      "first": 409336131,
+      "again": 90884553
     },
     {
       "name": "almanac.pakshi",
@@ -1104,8 +1104,8 @@
           "bird": "COCK"
         }
       },
-      "first": 149204403,
-      "again": 26872057
+      "first": 145192656,
+      "again": 22819060
     },
     {
       "name": "almanac.sankalpa",
@@ -1118,8 +1118,8 @@
         "utcOffsetSeconds": 20700,
         "ayana": "TROPICAL"
       },
-      "first": 939878004,
-      "again": 39384858
+      "first": 933432053,
+      "again": 32891469
     },
     {
       "name": "almanac.sankalpaWords",
@@ -1139,8 +1139,8 @@
         },
         "locale": "sa-Deva"
       },
-      "first": 968327710,
-      "again": 39257005
+      "first": 961940650,
+      "again": 32820143
     },
     {
       "name": "almanac.ashauch",
@@ -1159,8 +1159,8 @@
           }
         }
       },
-      "first": 355585331,
-      "again": 76158547
+      "first": 340794728,
+      "again": 61107532
     },
     {
       "name": "almanac.household",
@@ -1211,8 +1211,8 @@
           ]
         }
       },
-      "first": 449896738,
-      "again": 161361843
+      "first": 418555693,
+      "again": 129706473
     },
     {
       "name": "almanac.ashauchKin",
@@ -1231,8 +1231,8 @@
           "livingForebears": 1
         }
       },
-      "first": 93116,
-      "again": 81745
+      "first": 93112,
+      "again": 81609
     },
     {
       "name": "almanac.ashauchRite",
@@ -1244,8 +1244,8 @@
           "noOtherWay": true
         }
       },
-      "first": 57462,
-      "again": 47195
+      "first": 57227,
+      "again": 47442
     },
     {
       "name": "almanac.deathTime",
@@ -1258,8 +1258,8 @@
         "at": 2461051.677083,
         "crematedAt": 2461052.0
       },
-      "first": 979277880,
-      "again": 76698010
+      "first": 966739343,
+      "again": 64159885
     },
     {
       "name": "almanac.festivalPack",
@@ -1267,8 +1267,8 @@
       "request": {
         "pack": "INDIA_CENTRAL"
       },
-      "first": 2122895,
-      "again": 2090482
+      "first": 2122511,
+      "again": 2090605
     },
     {
       "name": "almanac.firstYear",
@@ -1285,8 +1285,8 @@
           "firstYearAdhika": "NIJA"
         }
       },
-      "first": 1888854472,
-      "again": 632201601
+      "first": 1759245560,
+      "again": 500299850
     },
     {
       "name": "chart.rashifal",
@@ -1312,8 +1312,8 @@
         ],
         "baseline": "WEEKLY"
       },
-      "first": 140001877,
-      "again": 27766807
+      "first": 136705131,
+      "again": 24428693
     },
     {
       "name": "research.study",
@@ -1360,8 +1360,8 @@
           ]
         }
       },
-      "first": 53827348,
-      "again": 9362900
+      "first": 53124988,
+      "again": 8534240
     },
     {
       "name": "chart.mundane",
@@ -1374,8 +1374,8 @@
         "altitudeM": 1400,
         "utcOffsetSeconds": 20700
       },
-      "first": 48955092,
-      "again": 2868489
+      "first": 48761173,
+      "again": 2584004
     },
     {
       "name": "chart.relocated",
@@ -1396,8 +1396,8 @@
         ],
         "houseSystem": "PLACIDUS"
       },
-      "first": 18829811,
-      "again": 2678729
+      "first": 18663457,
+      "again": 2457380
     },
     {
       "name": "chart.astrocartography",
@@ -1412,8 +1412,8 @@
         "stepDeg": 5,
         "latitudeLimitDeg": 80
       },
-      "first": 19919734,
-      "again": 3778091
+      "first": 19783601,
+      "again": 3587597
     },
     {
       "name": "almanac.skyView",
@@ -1437,8 +1437,8 @@
         "pressureHpa": 1013.25,
         "temperatureC": 15
       },
-      "first": 11755196,
-      "again": 4073067
+      "first": 11781406,
+      "again": 4067376
     },
     {
       "name": "almanac.elect",
@@ -1463,8 +1463,8 @@
           "most": 3
         }
       },
-      "first": 1953978457,
-      "again": 805883757
+      "first": 1747039559,
+      "again": 598886756
     },
     {
       "name": "almanac.observance",
@@ -1492,8 +1492,8 @@
           }
         ]
       },
-      "first": 2353931852,
-      "again": 1151604530
+      "first": 2122340067,
+      "again": 917887944
     },
     {
       "name": "almanac.people",
@@ -1526,8 +1526,8 @@
           }
         ]
       },
-      "first": 191125276,
-      "again": 43942952
+      "first": 187804178,
+      "again": 40533669
     },
     {
       "name": "almanac.skyPose",
@@ -1555,8 +1555,8 @@
           "aspectRatio": 0.5625
         }
       },
-      "first": 13374889,
-      "again": 5697207
+      "first": 13387173,
+      "again": 5678957
     },
     {
       "name": "almanac.daySeries",
@@ -1575,8 +1575,8 @@
           "zone": "Asia/Kathmandu"
         }
       },
-      "first": 111540300,
-      "again": 13524692
+      "first": 108966023,
+      "again": 10911108
     },
     {
       "name": "almanac.skyState",
@@ -1595,8 +1595,8 @@
           "zone": "Asia/Kathmandu"
         }
       },
-      "first": 8983647,
-      "again": 1257753
+      "first": 8948859,
+      "again": 1188530
     },
     {
       "name": "calendar.in_era",
@@ -1610,8 +1610,8 @@
         },
         "era": "era.KIRAT_YELE"
       },
-      "first": 83626,
-      "again": 43693
+      "first": 83879,
+      "again": 42319
     },
     {
       "name": "settings.explain",
@@ -1622,15 +1622,15 @@
           "day.sunrise"
         ]
       },
-      "first": 18497638,
-      "again": 2196592
+      "first": 18496637,
+      "again": 2196561
     },
     {
       "name": "settings.diff",
       "record": "settings.diff",
       "request": {},
-      "first": 2365415,
-      "again": 2348846
+      "first": 2365319,
+      "again": 2348522
     },
     {
       "name": "almanac.limbAngles",
@@ -1644,8 +1644,8 @@
         "longitudeDeg": 85.324,
         "altitudeM": 1400
       },
-      "first": 8786877,
-      "again": 1076963
+      "first": 8742149,
+      "again": 1014354
     },
     {
       "name": "almanac.sunCrossings",
@@ -1675,8 +1675,8 @@
           6
         ]
       },
-      "first": 48578332,
-      "again": 35300194
+      "first": 38324101,
+      "again": 24989701
     },
     {
       "name": "almanac.limbDetails",
@@ -1700,8 +1700,8 @@
           "zone": "Asia/Kathmandu"
         }
       },
-      "first": 76096117,
-      "again": 17293339
+      "first": 72698265,
+      "again": 13853243
     },
     {
       "name": "almanac.rangeSpans",
@@ -1732,8 +1732,8 @@
           "RIKTA"
         ]
       },
-      "first": 301735219,
-      "again": 101581160
+      "first": 275957191,
+      "again": 75606595
     },
     {
       "name": "frame.positions",
@@ -1753,8 +1753,8 @@
           "equinox": "J2000"
         }
       },
-      "first": 5774732,
-      "again": 1057609
+      "first": 5772190,
+      "again": 1056296
     },
     {
       "name": "almanac.blackouts",
@@ -1778,8 +1778,8 @@
           "KHARMAS"
         ]
       },
-      "first": 1607220811,
-      "again": 42171326
+      "first": 1598631285,
+      "again": 33889289
     },
     {
       "name": "almanac.occurrences",
@@ -1797,8 +1797,8 @@
           "rules": "NEPAL_PANCHANGA"
         }
       },
-      "first": 4852953642,
-      "again": 1651568106
+      "first": 4533027531,
+      "again": 1326634385
     },
     {
       "name": "intl.render",
@@ -1825,8 +1825,8 @@
           }
         ]
       },
-      "first": 16320023,
-      "again": 166720
+      "first": 16319625,
+      "again": 167005
     },
     {
       "name": "almanac.disagreements",
@@ -1850,8 +1850,8 @@
           "rules": "NEPAL"
         }
       },
-      "first": 414520497,
-      "again": 163323913
+      "first": 387942431,
+      "again": 136527328
     }
   ]
 }
