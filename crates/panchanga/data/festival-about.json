@@ -12,7 +12,6 @@
       "KITES"
     ],
     "sources": [
-      "`03-design/festival-groups.md` §2: the group's members and its source",
       "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Dashain",
       "Devi Mahatmya (Markandeya Purana chs. 81 to 93)"
     ]
@@ -76,7 +75,6 @@
       "TIKA_FROM_SISTERS"
     ],
     "sources": [
-      "`03-design/festival-groups.md` §2: the group's members and its source",
       "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Tihar",
       "Kashinatha Upadhyaya, Dharmasindhu (Bombay: Nirnayasagara, 1888), the Yamapanchaka of Kartika"
     ]
@@ -125,7 +123,7 @@
     ],
     "sources": [
       "Robert I. Levy, Mesocosm: Hinduism and the Organization of a Traditional Newar City in Nepal (Berkeley: University of California Press, 1990), the account of Mha Puja",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -151,7 +149,6 @@
       "RIVER_BATH"
     ],
     "sources": [
-      "`03-design/festival-groups.md` §2: the group's members and its source",
       "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Teej"
     ]
   },
@@ -189,7 +186,6 @@
       "RIVER_BATH"
     ],
     "sources": [
-      "`03-design/festival-groups.md` §2: the group's members and its source",
       "the national panchanga, VS 2082 and VS 2083, the day's entry"
     ]
   },
@@ -214,7 +210,7 @@
       "SWEETS_SHARED"
     ],
     "sources": [
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them",
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)",
       "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Holi"
     ]
   },
@@ -226,7 +222,7 @@
       "SWEETS_SHARED"
     ],
     "sources": [
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them",
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)",
       "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Holi"
     ]
   },
@@ -266,7 +262,7 @@
     ],
     "sources": [
       "Kashinatha Upadhyaya, Dharmasindhu (Bombay: Nirnayasagara, 1888) p. 33",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -289,7 +285,7 @@
       "POLE_RAISED"
     ],
     "sources": [
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them",
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)",
       "Robert I. Levy, Mesocosm: Hinduism and the Organization of a Traditional Newar City in Nepal (Berkeley: University of California Press, 1990), the account of Biska"
     ]
   },
@@ -311,7 +307,7 @@
       "SONG_AND_DANCE"
     ],
     "sources": [
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them",
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)",
       "the national panchanga, VS 2082 and VS 2083, the day's entry"
     ]
   },
@@ -324,7 +320,7 @@
     ],
     "sources": [
       "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Indra Jatra",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -336,7 +332,7 @@
     "sources": [
       "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Gai Jatra",
       "Robert I. Levy, Mesocosm: Hinduism and the Organization of a Traditional Newar City in Nepal (Berkeley: University of California Press, 1990), the account of Saparu",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -347,7 +343,7 @@
     ],
     "sources": [
       "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Ghode Jatra",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -369,7 +365,7 @@
       "MANDALA_FOR_EACH"
     ],
     "sources": [
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them",
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)",
       "Robert I. Levy, Mesocosm: Hinduism and the Organization of a Traditional Newar City in Nepal (Berkeley: University of California Press, 1990), the account of Mha Puja"
     ]
   },
@@ -381,7 +377,7 @@
     ],
     "sources": [
       "Dor Bahadur Bista, People of Nepal (Kathmandu: Department of Publicity, 1967), the chapter on the Rai and Limbu",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -393,7 +389,7 @@
     ],
     "sources": [
       "Dor Bahadur Bista, People of Nepal (Kathmandu: Department of Publicity, 1967), the chapter on the Rai and Limbu",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -406,7 +402,7 @@
     ],
     "sources": [
       "Dor Bahadur Bista, People of Nepal (Kathmandu: Department of Publicity, 1967), the chapter on the Tharu",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -417,7 +413,7 @@
       "DEUDA_DANCE"
     ],
     "sources": [
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them",
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)",
       "the national panchanga, VS 2082 and VS 2083, the day's entry"
     ]
   },
@@ -430,7 +426,7 @@
     ],
     "sources": [
       "Dor Bahadur Bista, People of Nepal (Kathmandu: Department of Publicity, 1967), the chapter on the Tamang",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -443,7 +439,7 @@
     ],
     "sources": [
       "Dor Bahadur Bista, People of Nepal (Kathmandu: Department of Publicity, 1967), the chapter on the Gurung",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -456,7 +452,7 @@
     ],
     "sources": [
       "Dor Bahadur Bista, People of Nepal (Kathmandu: Department of Publicity, 1967), the chapter on the Sherpa",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -468,7 +464,7 @@
     ],
     "sources": [
       "United Nations General Assembly resolution 54/115 (1999), International recognition of the Day of Vesak",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -480,8 +476,7 @@
       "FAMILY_VISITS"
     ],
     "sources": [
-      "the Qur'an 2:183 to 2:185",
-      "`03-design/hijri-sighted.md`: the day the new crescent of Shawwal is seen"
+      "the Qur'an 2:183 to 2:185"
     ]
   },
   {
@@ -492,8 +487,7 @@
       "FEAST"
     ],
     "sources": [
-      "the Qur'an 37:99 to 37:111 and 22:36 to 22:37",
-      "`03-design/hijri-sighted.md`"
+      "the Qur'an 37:99 to 37:111 and 22:36 to 22:37"
     ]
   },
   {
@@ -506,7 +500,7 @@
     ],
     "sources": [
       "Luke 2:1 to 2:20",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -518,7 +512,7 @@
     ],
     "sources": [
       "W. H. McLeod, Guru Nanak and the Sikh Religion (Oxford: Clarendon Press, 1968)",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -721,7 +715,7 @@
     "sources": [
       "Kamalakara Bhatta, Nirnayasindhu, ed. Narayan Ram Acharya, fourth edition p. 154",
       "Devi Mahatmya (Markandeya Purana chs. 81 to 93)",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -895,7 +889,7 @@
     ],
     "sources": [
       "Kashinatha Upadhyaya, Dharmasindhu (Bombay: Nirnayasagara, 1888) p. 56",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -943,7 +937,7 @@
       "SONG_AND_DANCE"
     ],
     "sources": [
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them",
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)",
       "the national panchanga, VS 2082 and VS 2083, the day's entry"
     ]
   },
@@ -1160,7 +1154,6 @@
       "FEEDING_BRAHMINS"
     ],
     "sources": [
-      "`03-design/festival-groups.md` §2: the group's members and its source",
       "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Sorah Shraddha",
       "Kashinatha Upadhyaya, Dharmasindhu (Bombay: Nirnayasagara, 1888) pp. 59 to 63"
     ]
@@ -1207,7 +1200,7 @@
     ],
     "sources": [
       "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Tihar",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -1692,7 +1685,7 @@
     ],
     "sources": [
       "the national panchanga, VS 2082 and VS 2083, the day's entry",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -1913,7 +1906,7 @@
     ],
     "sources": [
       "Dor Bahadur Bista, People of Nepal (Kathmandu: Department of Publicity, 1967), the chapter on the Rai and Limbu",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -2148,7 +2141,7 @@
     ],
     "sources": [
       "James G. Lochtefeld, The Illustrated Encyclopedia of Hinduism (New York: Rosen, 2002), s.v. Guru Purnima",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -2529,7 +2522,7 @@
     "sources": [
       "Devi Mahatmya (Markandeya Purana chs. 81 to 93)",
       "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Dasain",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -2664,8 +2657,7 @@
       "LAMPS"
     ],
     "sources": [
-      "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Tihar",
-      "`03-design/festival-groups.md` §2: the group's members and its source"
+      "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Tihar"
     ]
   },
   {
@@ -2687,8 +2679,7 @@
     ],
     "sources": [
       "Bhagavata Purana 10.59",
-      "Kashinatha Upadhyaya, Dharmasindhu (Bombay: Nirnayasagara, 1888), the Narakachaturdashi of Ashvina",
-      "`03-design/festival-groups.md` §2: the group's members and its source"
+      "Kashinatha Upadhyaya, Dharmasindhu (Bombay: Nirnayasagara, 1888), the Narakachaturdashi of Ashvina"
     ]
   },
   {
@@ -2699,8 +2690,7 @@
       "FEAST"
     ],
     "sources": [
-      "the national panchanga, VS 2082 and VS 2083, the day's entry",
-      "`03-design/festival-groups.md` §2: the group's members and its source"
+      "the national panchanga, VS 2082 and VS 2083, the day's entry"
     ]
   },
   {
@@ -2959,7 +2949,7 @@
     ],
     "sources": [
       "the national panchanga, VS 2082 and VS 2083, the day's entry",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -2971,7 +2961,7 @@
     ],
     "sources": [
       "Robert I. Levy, Mesocosm: Hinduism and the Organization of a Traditional Newar City in Nepal (Berkeley: University of California Press, 1990)",
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them"
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)"
     ]
   },
   {
@@ -4105,7 +4095,7 @@
       "SWEETS_SHARED"
     ],
     "sources": [
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them",
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)",
       "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Holi"
     ]
   },
@@ -5409,7 +5399,7 @@
       "FAST"
     ],
     "sources": [
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them",
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)",
       "the national panchanga, VS 2082 and VS 2083, the day's entry"
     ]
   },
@@ -5489,7 +5479,7 @@
       "CULTURAL_PROGRAMME"
     ],
     "sources": [
-      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5), as `crates/panchanga/data/np-holidays/` holds them",
+      "the Ministry of Home Affairs' yearly holiday notices, VS 2076 to 2083 (Nepal Gazette, part 5)",
       "the national panchanga, VS 2082 and VS 2083, the day's entry"
     ]
   },
@@ -6974,7 +6964,6 @@
       "KHEER_OFFERED"
     ],
     "sources": [
-      "`03-design/festival-groups.md` §2: the group's members and its source",
       "the national panchanga, VS 2082 and VS 2083, the day's entry"
     ]
   },
@@ -6986,7 +6975,6 @@
       "PARANA"
     ],
     "sources": [
-      "`03-design/festival-groups.md` §2: the group's members and its source",
       "the national panchanga, VS 2082 and VS 2083, the day's entry"
     ]
   },
@@ -7075,8 +7063,7 @@
     ],
     "sources": [
       "Kashinatha Upadhyaya, Dharmasindhu (Bombay: Nirnayasagara, 1888), pp. 78 to 79, the Balipuja and Gokrida of Kartika",
-      "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Tihar",
-      "`03-design/festival-groups.md` §2: the group's members and its source"
+      "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Tihar"
     ]
   },
   {
@@ -7087,8 +7074,7 @@
     ],
     "sources": [
       "Mary M. Anderson, The Festivals of Nepal (London: Allen & Unwin, 1971), the chapter on Tihar",
-      "the national panchanga, VS 2082 and VS 2083, the day's entry",
-      "`03-design/festival-groups.md` §2: the group's members and its source"
+      "the national panchanga, VS 2082 and VS 2083, the day's entry"
     ]
   },
   {
@@ -7180,7 +7166,6 @@
       "RIVER_BATH"
     ],
     "sources": [
-      "`03-design/festival-groups.md` §2: the group's members and its source",
       "the national panchanga, VS 2082 and VS 2083, the day's entry"
     ]
   },
