@@ -269,11 +269,11 @@ fn sapindana_days() -> BTreeSet<String> {
 }
 
 fn anniversary_kinds() -> BTreeSet<String> {
-    use AnniversaryKind::{Ekoddishta, Event, JanmaTithi, Parvana, Shraddha};
+    use AnniversaryKind::{Ekoddishta, Event, JanmaTithi, Parvana, Shraddha, Vrata};
     let listed = |kind: AnniversaryKind| match kind {
-        Shraddha | Ekoddishta | Parvana | JanmaTithi | Event => kind,
+        Shraddha | Ekoddishta | Parvana | JanmaTithi | Event | Vrata => kind,
     };
-    spellings(&[Shraddha, Ekoddishta, Parvana, JanmaTithi, Event].map(listed))
+    spellings(&[Shraddha, Ekoddishta, Parvana, JanmaTithi, Event, Vrata].map(listed))
 }
 
 /// Each message of `sdk.rite` that selects on a member, with the members.

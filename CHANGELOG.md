@@ -47,6 +47,15 @@ released on GitHub only; no package goes to a registry.
   exact ports. **Numbers:** values read through the precession and the
   sidereal time move in their last bits; the speed is the benchmarks
   workflow's.
+- **A sankranti's punya kala names its ayana and its rule (#561).**
+  `PunyaKala` gains `ayana` (the uttarayana from Makara to Mithuna, the
+  dakshinayana from Karka to Dhanu) and `rule`, the step that set the
+  window (`DAYTIME`, `TURNED_OVER`, `NIGHT_BEFORE_MIDNIGHT`,
+  `NIGHT_AFTER_MIDNIGHT`, `AYANA_AT_NIGHT`), whose `PunyaRule::source`
+  cites *Dharmasindhu* and *Nirnayasindhu*. With the entry's moment and
+  sign already on it, a sankranti page reads one record; the eclipses
+  already answer kind, magnitude, contacts, whether a place sees them and
+  the sutak.
 - **Dashain, Tihar and Chhath hold their printed days in VS 2082 too
   (#560).** The groups give each member's rule and day in the festival's
   order; a test now holds VS 2082's (2025) Ghatasthapana, Vijaya Dashami,
