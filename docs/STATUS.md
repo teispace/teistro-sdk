@@ -13,11 +13,16 @@ cleanly on 2026-12-21: everything is committed and pushed, and no local state is
 
 1. **rc.16, [#579](https://github.com/teispace/teistro-sdk/pull/579)** (`release/rc.16`).
    The version is set and the changelog is cut. Its fourth verify run,
-   [50721267571](https://github.com/teispace/teistro-sdk/actions/runs/50721267571), was at
-   24 of 32 jobs with no failure when work stopped. The first three runs' failures (the wasm
-   budget, Python binding coverage, panchanga coverage, missing doc examples, the MCP fuzz
-   seeds) are fixed on the branch. To finish it:
-   - read that run. If it is green, merge with `gh pr merge 579 --rebase --match-head-commit <head> --delete-branch`;
+   [50721267571](https://github.com/teispace/teistro-sdk/actions/runs/50721267571), passed
+   31 of 32 jobs. Only **coverage floors** failed: `panchanga` covers 86.99% of its branches,
+   under its floor of 87%, so it is one or two covered branches short. The first three runs'
+   other failures (the wasm budget, Python binding coverage, missing doc examples, the MCP
+   fuzz seeds) are fixed on the branch. To finish it:
+   - add one test on `release/rc.16` that reaches an untested branch in `crates/panchanga`.
+     Find one with `cargo +nightly-2026-10-21 llvm-cov --branch -p teistro-panchanga --text`;
+     the almanac's range spans and day series are the newest code. Then dispatch
+     `verify.yml` on the branch again;
+   - when verify is green, merge with `gh pr merge 579 --rebase --match-head-commit <head> --delete-branch`;
    - run `.github/actions/verified/verified.sh HEAD` on `main`;
    - `git tag -s v1.0.0-rc.16 -m 'Teistro 1.0.0-rc.16'` and push the tag;
    - re-pin Teimeris (`teistro/SDK_REV`), gate it (`06-cicd/adapter-gate.md`), and tell the
