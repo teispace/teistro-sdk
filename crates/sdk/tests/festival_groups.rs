@@ -382,3 +382,42 @@ fn nepal_s_names_lead_with_its_own_and_a_request_checks_them() {
         refused.field()
     );
 }
+
+/// VS 2082's Dashain, Tihar and Chhath (2025), each member's day as the
+/// national holiday notice and the committee print them: Ghatasthapana
+/// on Asoj 6 (22 September), Vijaya Dashami on Asoj 16 (2 October),
+/// Lakshmi puja with the dogs' day on Kartik 3 (20 October), Bhai Tika
+/// on Kartik 6 (23 October), Chhath's evening arghya on Kartik 10 (27
+/// October) (#560).
+#[test]
+fn bs_2082_dashain_tihar_and_chhath_fall_on_their_printed_days() {
+    let found = spans(&day(2025, 9, 1), &day(2025, 11, 30), &nepal());
+    let member = |group: &str, rule: &str| {
+        found
+            .iter()
+            .filter(|span| span.group == group)
+            .flat_map(|span| &span.members)
+            .find(|member| member.rule == rule)
+            .and_then(|member| member.day.as_ref())
+            .map(ymd)
+    };
+    for (group, rule, on) in [
+        ("DASHAIN", "NAVARATRA_ARAMBHA", (2025, 9, 22)),
+        ("DASHAIN", "VIJAYA_DASHAMI", (2025, 10, 2)),
+        ("TIHAR", "LAKSHMI_PUJA", (2025, 10, 20)),
+        ("TIHAR", "KUKUR_TIHAR", (2025, 10, 20)),
+        ("TIHAR", "YAMA_DWITIYA", (2025, 10, 23)),
+        ("CHHATH", "CHHATH", (2025, 10, 27)),
+    ] {
+        assert_eq!(member(group, rule), Some(on), "{group} {rule}");
+    }
+    for group in ["DASHAIN", "TIHAR", "CHHATH"] {
+        let of: Vec<&GroupSpan> = found.iter().filter(|span| span.group == group).collect();
+        assert_eq!(of.len(), 1, "{group}");
+        assert!(
+            of[0].members.iter().all(|m| m.day.is_some()),
+            "{group}: {}",
+            written(of[0])
+        );
+    }
+}

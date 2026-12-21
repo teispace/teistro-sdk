@@ -12,6 +12,11 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **Dashain, Tihar and Chhath hold their printed days in VS 2082 too
+  (#560).** The groups give each member's rule and day in the festival's
+  order; a test now holds VS 2082's (2025) Ghatasthapana, Vijaya Dashami,
+  Lakshmi puja with the dogs' day, Bhai Tika and Chhath's evening arghya
+  beside VS 2083's.
 - **A family's vow is a rite of its own (#559).** `AnniversaryKind::Vrata`
   keeps a fast a family took on a death or a birth by the tithi at
   sunrise, the earlier of two sunrises, in the ordinary month, and names
