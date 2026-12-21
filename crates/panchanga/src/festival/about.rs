@@ -113,6 +113,15 @@ mod tests {
                 "{} cites no source",
                 facts.key
             );
+            // A source is shown to readers: the work itself, never a
+            // repository path or a code span (#530).
+            for source in &facts.sources {
+                assert!(
+                    !source.contains('`') && !source.contains("crates/") && !source.contains(".md"),
+                    "{}: {source}",
+                    facts.key
+                );
+            }
         }
     }
 }
