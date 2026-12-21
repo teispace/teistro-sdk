@@ -682,3 +682,89 @@ proptest::proptest! {
         }
     }
 }
+
+/// Every range-span kind over a year, a kind asked twice answered once,
+/// each kind's spans in order and apart, and the panchaka's name among
+/// the conventions only when it is named (#555).
+#[test]
+fn a_year_of_range_spans_is_every_kind_once_in_order() {
+    use teistro_core::settings::PanchakaName;
+    use teistro_panchanga::almanac::RangeSpanKind;
+    let kinds = [
+        RangeSpanKind::Malmas,
+        RangeSpanKind::Panchaka,
+        RangeSpanKind::Bhadra,
+        RangeSpanKind::Kharmas,
+        RangeSpanKind::Rikta,
+        RangeSpanKind::Panchaka,
+    ];
+    let mut unnamed = SettingsPatch::default();
+    unnamed.panchanga.panchaka_name = Some(PanchakaName::None);
+    for (patch, named) in [(SettingsPatch::default(), true), (unnamed, false)] {
+        with_almanac(&patch, |almanac| {
+            // Ending on a new moon's day and after it, so the piece after
+            // the last day's new moon is read from the next day.
+            for last in [date(2026, 12, 19), date(2026, 12, 20)] {
+                let found = almanac
+                    .range_spans(&date(2025, 12, 21), &last, &place(), &kinds)
+                    .unwrap_or_else(|e| panic!("{e}"));
+                let spans = found.value;
+                let order: Vec<_> =
+                    spans
+                        .iter()
+                        .map(|span| span.kind)
+                        .fold(Vec::new(), |mut seen, kind| {
+                            if seen.last() != Some(&kind) {
+                                seen.push(kind);
+                            }
+                            seen
+                        });
+                assert!(
+                    order.len() <= 5 && order.windows(2).all(|pair| pair[0] != pair[1]),
+                    "{order:?}"
+                );
+                for kind in &order {
+                    let of: Vec<_> = spans.iter().filter(|span| span.kind == *kind).collect();
+                    assert!(
+                        of.windows(2)
+                            .all(|pair| pair[0].to.get() <= pair[1].from.get() + 1e-6),
+                        "{kind:?}"
+                    );
+                }
+                for kind in [
+                    RangeSpanKind::Panchaka,
+                    RangeSpanKind::Bhadra,
+                    RangeSpanKind::Kharmas,
+                    RangeSpanKind::Rikta,
+                ] {
+                    assert!(
+                        spans.iter().any(|span| span.kind == kind),
+                        "a year holds a {kind:?} span"
+                    );
+                }
+                let knobs: Vec<_> = found
+                    .provenance
+                    .applied_conventions
+                    .iter()
+                    .map(|convention| convention.knob.as_str())
+                    .collect();
+                assert_eq!(
+                    knobs.contains(&"panchanga.panchaka_name"),
+                    named,
+                    "{knobs:?}"
+                );
+            }
+        });
+    }
+}
+
+/// A range with no kinds asked has no spans.
+#[test]
+fn no_kinds_hold_no_spans() {
+    with_almanac(&SettingsPatch::default(), |almanac| {
+        let found = almanac
+            .range_spans(&date(2026, 12, 1), &date(2026, 12, 3), &place(), &[])
+            .unwrap_or_else(|e| panic!("{e}"));
+        assert!(found.value.is_empty());
+    });
+}
