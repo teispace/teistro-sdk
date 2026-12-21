@@ -333,3 +333,54 @@ fn joined(kind: RangeSpanKind, mut parts: Vec<(Option<String>, Interval)>) -> Ve
     }
     spans
 }
+
+#[cfg(test)]
+#[cfg_attr(coverage_nightly, coverage(off))]
+mod tests {
+    use teistro_core::error::Error;
+    use teistro_core::interval::Interval;
+    use teistro_core::quantity::JulianDay;
+
+    use super::{RangeSpanKind, joined, malmas};
+
+    fn at(from: f64, to: f64) -> Result<Interval, Error> {
+        Interval::new(JulianDay::literal(from), JulianDay::literal(to))
+    }
+
+    #[test]
+    fn parts_join_only_where_the_same_member_runs_on() -> Result<(), Error> {
+        let one = || Some("ONE".to_owned());
+        let spans = joined(
+            RangeSpanKind::Rikta,
+            vec![
+                // Out of order, an empty part, one inside another, a
+                // touching run, a gap and a different member.
+                (one(), at(3.0, 4.0)?),
+                (one(), at(1.0, 2.0)?),
+                (one(), at(1.5, 1.5)?),
+                (one(), at(1.2, 1.8)?),
+                (one(), at(2.0, 2.5)?),
+                (Some("TWO".to_owned()), at(2.5, 3.0)?),
+            ],
+        );
+        let got: Vec<_> = spans
+            .iter()
+            .map(|span| (span.member.as_deref(), span.from.get(), span.to.get()))
+            .collect();
+        assert_eq!(
+            got,
+            [
+                (Some("ONE"), 1.0, 2.5),
+                (Some("TWO"), 2.5, 3.0),
+                (Some("ONE"), 3.0, 4.0),
+            ]
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn no_days_hold_no_adhika_month() -> Result<(), Error> {
+        assert_eq!(malmas(&[], None)?, []);
+        Ok(())
+    }
+}
