@@ -185,6 +185,13 @@ pub enum AnniversaryKind {
     /// a convention (`anniversary.event`, C911), read from the janma
     /// tithi's.
     Event,
+    /// A family's own fast kept by the tithi, a vow taken on a death or a
+    /// birth (#559): the tithi at sunrise, the earlier when both sunrises
+    /// hold it, in the ordinary month. No text in hand rules on a private
+    /// vow's day, so it ships as a convention (`anniversary.vrata`), read
+    /// as a janma tithi is. A month's Ekadashi is its own rite, with its
+    /// parana: the Ekadashi rules' (`EKADASHI_SMARTA`, `EKADASHI_VAISHNAVA`).
+    Vrata,
 }
 
 impl AnniversaryKind {
@@ -198,7 +205,9 @@ impl AnniversaryKind {
             AnniversaryKind::Parvana => Window::Part {
                 part: DayPart::Aparahna,
             },
-            AnniversaryKind::JanmaTithi | AnniversaryKind::Event => Window::Sunrise,
+            AnniversaryKind::JanmaTithi | AnniversaryKind::Event | AnniversaryKind::Vrata => {
+                Window::Sunrise
+            }
         }
     }
 
@@ -206,7 +215,10 @@ impl AnniversaryKind {
     /// a shraddha's adhika and samsarpa policies do not reach it (C671).
     #[must_use]
     pub const fn keeps_the_nija(self) -> bool {
-        matches!(self, AnniversaryKind::JanmaTithi | AnniversaryKind::Event)
+        matches!(
+            self,
+            AnniversaryKind::JanmaTithi | AnniversaryKind::Event | AnniversaryKind::Vrata
+        )
     }
 }
 
@@ -431,6 +443,9 @@ impl DayClause {
             (AnniversaryKind::Event, _) => {
                 "a convention, anniversary.event (C911): no text rules on a family's own event; read as the janma tithi's rule and Dharmasindhu p. 266's shares"
             }
+            (AnniversaryKind::Vrata, _) => {
+                "a convention, anniversary.vrata (#559): no text in hand rules on a family's own vow; the tithi at sunrise, the earlier when both sunrises hold it, as Nirnayasindhu p. 531 keeps a janma tithi"
+            }
             (_, DayClause::BirthNakshatra | DayClause::TwoMuhurtaFloor) => {
                 "Dharmasindhu, vardhapana-vidhi (C670), taken only when asked"
             }
@@ -565,6 +580,10 @@ impl Anniversary {
         let at = self.window_of(kind);
         let (decide, otherwise) = if kind == AnniversaryKind::JanmaTithi {
             self.janma.guards(origin.nakshatra)
+        } else if kind == AnniversaryKind::Vrata {
+            // The janma tithi's rule without its options: a vow has no
+            // birth nakshatra to tie on.
+            JanmaOptions::default().guards(None)
         } else {
             by_share()
         };
@@ -633,6 +652,9 @@ impl AnniversaryKind {
             }
             AnniversaryKind::Event => {
                 "a convention, anniversary.event (C911): the window stated, sunrise by default; the day holding it alone, the earlier when both or neither do or on a tie, else the greater"
+            }
+            AnniversaryKind::Vrata => {
+                "a convention, anniversary.vrata (#559): the tithi at sunrise, the earlier when both sunrises hold it; the day it runs in when neither does"
             }
         }
     }

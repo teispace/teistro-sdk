@@ -614,3 +614,35 @@ fn a_festival_request_is_held_to_its_size() {
         (Status::Limit, Some("rules"))
     );
 }
+
+/// A family's vow is answered each year at sunrise with its rule's source,
+/// and names its convention (#559).
+#[test]
+fn a_vow_is_kept_at_sunrise_and_names_its_convention() {
+    let sdk = sdk();
+    let vow = lunar(
+        "VOW",
+        Masa::Kartika,
+        Tithi::ShuklaEkadashi,
+        AnniversaryKind::Vrata,
+    );
+    let found = sdk
+        .almanac()
+        .anniversaries(&request(2026, 3, vec![vow]))
+        .unwrap();
+    assert_eq!(found.value.anniversaries.len(), 3);
+    for day in &found.value.anniversaries {
+        assert_eq!(
+            (day.kind, day.day_rule.at),
+            (AnniversaryKind::Vrata, Window::Sunrise)
+        );
+        assert!(day.day_rule.source.contains("anniversary.vrata"));
+    }
+    assert!(
+        found
+            .provenance
+            .applied_conventions
+            .iter()
+            .any(|c| c.knob == "anniversary.vrata")
+    );
+}

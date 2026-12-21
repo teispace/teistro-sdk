@@ -12,6 +12,15 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
+- **A family's vow is a rite of its own (#559).** `AnniversaryKind::Vrata`
+  keeps a fast a family took on a death or a birth by the tithi at
+  sunrise, the earlier of two sunrises, in the ordinary month, and names
+  its convention `anniversary.vrata`: no text in hand rules on a private
+  vow. With the shraddha (kutapa to rauhina, or aparahna for a parvana)
+  and the janma tithi (sunrise), each year's day comes with the window
+  and the clause that decided it and where that clause is stated; a
+  month's Ekadashi is the Ekadashi rules' (`EKADASHI_SMARTA`,
+  `EKADASHI_VAISHNAVA`), with its parana.
 - **One Bala Chaturdashi (#528).** `NEPAL_PANCHANGA` kept two rules
   for बालाचतुर्दशी, one line of the committee's print, so the festivals
   view gave one festival twice on one day. `BALA_CHATURDASHI` is the one

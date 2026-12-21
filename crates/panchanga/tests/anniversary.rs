@@ -541,3 +541,55 @@ fn a_rule_past_its_limits_is_refused_by_field() {
         );
     }
 }
+
+/// A family's vow is kept by the tithi at sunrise (#559): its one
+/// sunrise's day, the earlier of two, the day it runs in on none; in the
+/// ordinary month only, citing its convention on every clause.
+#[test]
+fn a_vow_is_kept_on_the_sunrise_tithi() {
+    use AnniversaryKind::Vrata;
+    let n = &[][..];
+    for (case, day, shape, clause, on) in [
+        (
+            "on its sunrise",
+            kept_on(ghati(0, 54.0), ghati(1, 57.0), n, kind(Vrata)),
+            TithiShape::Ordinary,
+            DayClause::OneDay,
+            2,
+        ),
+        (
+            "on two sunrises, the earlier",
+            kept_on(ghati(0, 50.0), ghati(2, 20.0), n, kind(Vrata)),
+            TithiShape::Vriddhi,
+            DayClause::BothWhole,
+            2,
+        ),
+        (
+            "on no sunrise, the day it runs",
+            kept_on(ghati(1, 5.0), ghati(1, 50.0), n, kind(Vrata)),
+            TithiShape::Kshaya,
+            DayClause::Neither,
+            2,
+        ),
+    ] {
+        assert_eq!(day.kind, Vrata, "{case}");
+        assert_eq!(day.day_rule.at, Window::Sunrise, "{case}");
+        assert_eq!(
+            (day.day_rule.tithi, day.day_rule.clause),
+            (shape, clause),
+            "{case}"
+        );
+        assert_eq!(day.observance.day.day, on, "{case}");
+        assert!(day.day_rule.source.contains("anniversary.vrata"), "{case}");
+        assert!(day.observance.rule == day.key, "{case}");
+    }
+    assert!(Vrata.keeps_the_nija());
+    let days = days_of(&fifth(), &[], Masa::Kartika, MonthKind::Adhika);
+    let (vow, origin) = asked(Masa::Kartika, Tithi::ShuklaPanchami, Vrata);
+    let found = anniversaries(&[(vow, origin)], &days, &[]).unwrap();
+    assert_eq!(
+        found.anniversaries.len(),
+        0,
+        "a vow is not kept in the adhika"
+    );
+}
