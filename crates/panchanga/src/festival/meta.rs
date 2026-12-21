@@ -1220,7 +1220,7 @@ const NAMES: [Names; 53] = [
     (
         "BALA_CHATURDASHI",
         None,
-        &["SHATABIJ_ROPAN"],
+        &["BALA_CHATURDASHI_BALA", "SHATABIJ_ROPAN"],
         None,
         "two of three calendars published in Nepal over VS 2076 to 2083, read for SR-145, print शतबीज रोपण on this day, 8 printings over the 8 years: the hundred seeds scattered for the dead are Bala Chaturdashi's rite",
     ),
@@ -1553,7 +1553,7 @@ const MARKS: [(&str, Significance, &str); 87] = [
     ("ARGHA_SARAI_PARVA", Significance::Regional, PLACE),
     ("ASHTAMI_SHRADDHA", Significance::Major, BOLD),
     ("BAISAKH_SNAN_ENDS", Significance::Period, SPAN),
-    ("BALA_CHATURDASHI_BALA", Significance::Major, BOLD),
+    ("BALA_CHATURDASHI", Significance::Major, BOLD),
     ("BHAUMASHTAMI", Significance::Major, BOLD),
     ("BHISHMA_PANCHAKA_ARAMBHA", Significance::Period, SPAN),
     ("BILVA_NIMANTRAN", Significance::Major, BOLD),
@@ -1862,7 +1862,7 @@ const NEPAL_GROUPS: [Group; 27] = [
 
 /// Every key `NEPAL` and `NEPAL_PANCHANGA` ship, sorted for the binary
 /// search, with its group in [`NEPAL_GROUPS`].
-const NEPAL_KEYS: [(&str, u8); 582] = [
+const NEPAL_KEYS: [(&str, u8); 581] = [
     ("AANPKO_MUJURA_KHANE_DIN", 15),
     ("ACHALA_SAPTAMI", 15),
     ("ADHIKA_MASA_ARAMBHA", 15),
@@ -1891,7 +1891,6 @@ const NEPAL_KEYS: [(&str, u8); 582] = [
     ("BALAJU_BAISDHARA_MELA", 15),
     ("BALAMBU_MAHALAXMI_JATRA", 17),
     ("BALA_CHATURDASHI", 17),
-    ("BALA_CHATURDASHI_BALA", 15),
     ("BALI_PRATIPADA", 19),
     ("BANEPA_CHANDESHWARI_JATRA", 17),
     ("BASANTA_PANCHAMI", 2),

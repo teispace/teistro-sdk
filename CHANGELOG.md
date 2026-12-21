@@ -47,6 +47,14 @@ released on GitHub only; no package goes to a registry.
   exact ports. **Numbers:** values read through the precession and the
   sidereal time move in their last bits; the speed is the benchmarks
   workflow's.
+- **One Bala Chaturdashi (#528).** `NEPAL_PANCHANGA` kept two rules
+  for बालाचतुर्दशी, one line of the committee's print, so the festivals
+  view gave one festival twice on one day. `BALA_CHATURDASHI` is the one
+  rule now, with its sunrise fit, its Newar group and the print's bold
+  mark; `BALA_CHATURDASHI_BALA` is one of its names, so a saved key
+  still renders. A test fails when two rules cite the same printed lines
+  for one tithi under one name in any locale (Ganga and Rameshwar puja
+  share रामेश्वरगङ्गापूजा and are named apart).
 - **Every Nepal rule says what its day rests on (#537).** Kind 177,
   `rule_basis`, names three members in five locales:
   - `TEXT`: a source states the rule (a nibandha's kala rule, or a
