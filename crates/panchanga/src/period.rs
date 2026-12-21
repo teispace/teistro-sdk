@@ -582,6 +582,16 @@ const VARA_VELA_EIGHTH: [u8; 7] = [4, 7, 2, 5, 8, 3, 6];
 /// One of a day's censured stretches beside the choghadiya: the vara vela
 /// or a kaala vela of the daylight, or a kaala ratri of the night
 /// ([`velas`], #533).
+///
+/// ```
+/// use teistro_core::catalogue::{Vara, Vela};
+/// use teistro_core::interval::Interval;
+/// use teistro_panchanga::period::velas;
+///
+/// let (daylight, night) = (Interval::literal(100.25, 100.75), Interval::literal(100.75, 101.25));
+/// let ratri = velas(daylight, night, Vara::Somavara).into_iter().find(|part| part.vela == Vela::KaalaRatri);
+/// assert_eq!(ratri.map(|part| part.is_daytime), Some(false));
+/// ```
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct VelaPart {

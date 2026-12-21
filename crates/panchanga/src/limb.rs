@@ -2277,7 +2277,14 @@ impl Member for Karana {
 /// assert_eq!(Yoga::Vaidhriti.after(), Yoga::Vishkambha);
 /// ```
 pub trait Cycle: Member + Catalogued {
-    /// The member that follows this one.
+    /// The member that follows this one, the first after the last.
+    ///
+    /// ```
+    /// use teistro_core::catalogue::Nakshatra;
+    /// use teistro_panchanga::limb::Cycle;
+    ///
+    /// assert_eq!(Nakshatra::Ashwini.after(), Nakshatra::Bharani);
+    /// ```
     #[must_use]
     fn after(self) -> Self {
         Self::of(u32::from(self.id()) + 1)
@@ -2329,6 +2336,15 @@ pub fn karana_after(tithi: Tithi, second_half: bool) -> Karana {
 /// The member each limb turns to after the last one a day lists (#548):
 /// what "then" names beside a day's last tithi, nakshatra, yoga and
 /// karana.
+///
+/// ```
+/// use teistro_core::catalogue::{Karana, Nakshatra, Tithi, Yoga};
+/// use teistro_panchanga::limb::LimbsThen;
+///
+/// let then = LimbsThen { tithi: Tithi::Amavasya, nakshatra: Nakshatra::Ashwini, yoga: Yoga::Vishkambha, karana: Karana::Shakuni };
+/// assert_eq!(serde_json::to_value(then)?["tithi"], "AMAVASYA");
+/// # Ok::<(), serde_json::Error>(())
+/// ```
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct LimbsThen {
