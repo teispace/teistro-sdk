@@ -952,7 +952,7 @@ const BY_TEXT: [(&str, Masa, Tithi, Fit, &str); 9] = [
 /// is printed. Each also gives every day a patro printed in Nepal verified
 /// for it from 2013 to 2027, by a back-test kept outside the repository
 /// (`festival-classification.md`).
-const AT_SUNRISE: [(&str, Masa, Tithi, &str); 151] = [
+const AT_SUNRISE: [(&str, Masa, Tithi, &str); 150] = [
     (
         "SAMVATSARA_ARAMBHA",
         Masa::Chaitra,
@@ -1624,12 +1624,6 @@ const AT_SUNRISE: [(&str, Masa, Tithi, &str); 151] = [
         Masa::Kartika,
         Tithi::KrishnaDashami,
         "Nepal's national panchanga, VS 2082 p. 16 and VS 2083 p. 18: गुह्येश्वरीयात्रा",
-    ),
-    (
-        "BALA_CHATURDASHI_BALA",
-        Masa::Kartika,
-        Tithi::KrishnaChaturdashi,
-        "Nepal's national panchanga, VS 2082 p. 16 and VS 2083 p. 18: बालाचतुर्दशी",
     ),
     (
         "SHADANANDA_JAYANTI",
@@ -2733,10 +2727,61 @@ mod tests {
         // Text, fitted, published only: the 17 fitted-table rules a text
         // decides, the by-text tables and `nepal()`'s rules kept as the
         // text gives them; every other fit; the three whose print says so.
-        assert_eq!(rules, [35, 266, 3]);
+        assert_eq!(rules, [35, 265, 3]);
         // Terai Holi by Dharmasindhu p. 95's morning after; two counted
         // days whose print says published-only.
         assert_eq!(following, [1, 39, 2]);
+    }
+
+    /// Two keys citing the same printed lines for one tithi are one
+    /// festival twice (#528), unless the line names two rites and every
+    /// locale names the two apart (रामेश्वरगङ्गापूजा: Ganga and Rameshwar
+    /// puja). A rule's printed lines are its source's citations, every
+    /// year's, without the notes on the fit: Kumar Shashthi and Sithi
+    /// Nakha share VS 2082's line and are printed apart in VS 2083.
+    #[test]
+    fn no_two_rules_keep_one_printed_line_on_one_day() -> Result<(), Box<dyn std::error::Error>> {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../intl/i18n");
+        let mut locales = Vec::new();
+        for dir in std::fs::read_dir(&root)? {
+            let file = dir?.path().join("sdk.entity.json");
+            if let Ok(text) = std::fs::read_to_string(&file) {
+                let entities: serde_json::Value = serde_json::from_str(&text)?;
+                if let Some(festivals) = entities.get("festival") {
+                    locales.push(festivals.clone());
+                }
+            }
+        }
+        assert!(locales.len() >= 5, "{} locales read", locales.len());
+        let name = |festivals: &serde_json::Value, key: &str| {
+            festivals
+                .get(key)
+                .and_then(|entry| entry.get("name"))
+                .and_then(serde_json::Value::as_str)
+                .map(str::to_owned)
+        };
+        let mut seen = std::collections::HashMap::new();
+        for rule in FestivalRule::nepal_panchanga() {
+            let lines: Vec<&str> = rule
+                .source
+                .split("; ")
+                .filter(|part| {
+                    part.starts_with("Nepal's national panchanga") || part.starts_with("VS ")
+                })
+                .collect();
+            let day = (rule.month, format!("{:?}", rule.occurs), lines.join("; "));
+            if let Some(first) = seen.insert(day, rule.key.clone()) {
+                for festivals in &locales {
+                    let (a, b) = (name(festivals, &first), name(festivals, &rule.key));
+                    assert!(
+                        a.is_none() || a != b,
+                        "{first} and {} keep one printed line on one day under one name, {a:?}",
+                        rule.key
+                    );
+                }
+            }
+        }
+        Ok(())
     }
 
     #[test]
