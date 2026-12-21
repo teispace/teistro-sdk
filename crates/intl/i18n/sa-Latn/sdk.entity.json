@@ -2822,47 +2822,56 @@
     "RAMA_NAVAMI": {
       "name": "Rāmanavamī",
       "prose": "Rāmanavamī",
-      "iast": "Rāmanavamī"
+      "iast": "Rāmanavamī",
+      "about": "Caitraśuklanavamī Rāmanavamī Śrīrāmasya Janmadinam. Bhaktāḥ Upavasanti, Tasya Janmavelāyāṃ Madhyāhne Taṃ Pūjayanti Ca; Sītāyāḥ Nagare Janakapure Mahān Janasamūhaḥ Milati."
     },
     "JANMASHTAMI": {
       "name": "Kṛṣṇajanmāṣṭamī",
       "prose": "Kṛṣṇajanmāṣṭamī",
-      "iast": "Kṛṣṇajanmāṣṭamī"
+      "iast": "Kṛṣṇajanmāṣṭamī",
+      "about": "Bhādrakṛṣṇāṣṭamī Kṛṣṇajanmāṣṭamī Śrīkṛṣṇasya Janmadinam. Bhaktāḥ Tasya Janmavelāṃ Niśīthaṃ Yāvat Upavasanti, Bhajanāni Gāyanti, Tasya Mandirāṇi Viśeṣataḥ Pāṭananagarasya Kṛṣṇamandiraṃ Ca Gacchanti."
     },
     "VIJAYA_DASHAMI": {
       "name": "Vijayādaśamī",
       "prose": "Vijayādaśamī",
-      "iast": "Vijayādaśamī"
+      "iast": "Vijayādaśamī",
+      "about": "Vijayādaśamī Daśamī Tithiḥ, Daśaimparvaṇaḥ Mukhyadinaṃ Devyāḥ Vijayadinaṃ Ca. Śubhamuhūrtāt Ārabhya Vṛddhāḥ Kaniṣṭhānāṃ Lalāṭe Raktatilakaṃ Karṇayoḥ Pṛṣṭhe Yavāṅkurān (jamarā) Ca Dattvā Āśiṣaṃ Dadati. Tilakārthaṃ Bandhugṛhagamanaṃ Pūrṇimāṃ Yāvat Pravartate."
     },
     "LAKSHMI_PUJA": {
       "name": "Lakṣmīpūjā",
       "prose": "Lakṣmīpūjā",
-      "iast": "Lakṣmīpūjā"
+      "iast": "Lakṣmīpūjā",
+      "about": "Kārtikāmāvāsyāyāṃ Lakṣmīpūjā Tihāraparvaṇaḥ Mukhyadinam. Prātaḥ Gauḥ Lakṣmīrūpeṇa Pūjyate; Sāyaṃ Dīpaiḥ, Dvārāt Pūjāgṛhaṃ Yāvat Raktamṛttikāmārgeṇa, Āgāmivarṣasya Samṛddhyarthaṃ Pūjayā Ca Dhanadevī Gṛhaṃ Praveśyate. Tasyāmeva Rātrau Kanyānāṃ Bhailo Ārabhyate."
     },
     "HARITALIKA": {
       "name": "Haritālikā",
       "prose": "Haritālikā",
-      "iast": "Haritālikā"
+      "iast": "Haritālikā",
+      "about": "Bhādraśuklatṛtīyā Haritālikā Tījavratasya Dinam. Vivāhitāḥ Striyaḥ Patyuḥ Dīrghāyuṣe Kuṭumbasya Hitāya Ca, Bahvyaḥ Jalam Api Vinā, Upavasanti; Avivāhitāḥ Pārvatī Iva Sadvarāya. Tāḥ Śivapārvatyau Pūjayanti, Dinaṃ Gītanṛtyābhyāṃ Yāpayanti Ca."
     },
     "NAVARATRA_ARAMBHA": {
       "name": "Navarātrārambha",
       "prose": "Navarātrārambha",
-      "iast": "Navarātrārambha"
+      "iast": "Navarātrārambha",
+      "about": "Āśvinaśuklapratipat Ghaṭasthāpanā Daśaimparva Navarātrasya Nava Rātrīḥ Ca Ārabhate. Devyāḥ Āsanarūpeṇa Jalakalaśaḥ Sthāpyate, Tatpārśve Andhakāragṛhe Yavāḥ Makkābījāni Ca Upyante. Teṣāṃ Pītāṅkurāḥ Jamarā Iti Vijayādaśamyāṃ Tilakena Saha Dīyante."
     },
     "YAMA_DWITIYA": {
       "name": "Yamadvitīyā",
       "prose": "Yamadvitīyā",
-      "iast": "Yamadvitīyā"
+      "iast": "Yamadvitīyā",
+      "about": "Kārtikaśukladvitīyā Bhrātṛtilakaṃ (bhāī Ṭīkā) Tihāraparva Samāpayati. Bhaginyaḥ Bhrātṝṇāṃ Dīrghāyuṣe Yamaṃ Prārthayante, Tebhyaḥ Saptavarṇatilakaṃ Makhamalīpuṣpamālāṃ Ca Dattvā Bhojayanti; Bhrātaraḥ Pratyupahārān Dadati. Idaṃ Dinaṃ Yamunayā Svabhrātuḥ Yamasya Kṛtaṃ Svāgataṃ Smārayati."
     },
     "SHIVARATRI": {
       "name": "Mahāśivarātri",
       "prose": "Mahāśivarātri",
-      "iast": "Mahāśivarātri"
+      "iast": "Mahāśivarātri",
+      "about": "Phālgunakṛṣṇacaturdaśīrātriḥ Mahāśivarātriḥ Śivasya Mahatī Rātriḥ. Bhaktāḥ Upavasanti Rātrau Jāgaraṇaṃ Ca Kurvanti; Nepālabhāratayoḥ Sādhavaḥ Sahitāḥ Mahāntaḥ Janasamūhāḥ Paśupatinātham Āgacchanti. Śītasya Antimaśaityanivāraṇāya Agnayaḥ Prajvālyante."
     },
     "RAKSHABANDHAN": {
       "name": "Rakṣābandhana",
       "prose": "Rakṣābandhana",
-      "iast": "Rakṣābandhana"
+      "iast": "Rakṣābandhana",
+      "about": "Śrāvaṇapūrṇimā Janaipūrṇimā, Yasmin Dine Yajñopavītadhāriṇaḥ Puruṣāḥ Snānānantaraṃ Purohitamantraiḥ Tat Parivartayanti. Sarve Maṇibandhe Rakṣāsūtraṃ (ḍoro) Prāpnuvanti, Bhaginyaḥ Bhrātṝṇāṃ Maṇibandhe Rākhīṃ Badhnanti Ca. Tīrthayātriṇaḥ Gosāīṅkuṇḍaṃ Gacchanti, Upatyakāyāṃ Nevārāḥ Navavidhamudgādīnāṃ Yūṣaṃ Kvāṭī Iti Khādanti."
     },
     "BALI_PRATIPADA": {
       "name": "Balipratipadā",
@@ -2897,12 +2906,14 @@
     "HOLI_HILLS": {
       "name": "Parvatīya Holikotsava",
       "prose": "Parvatīya Holikotsava",
-      "iast": "Pahāḍī Holī"
+      "iast": "Pahāḍī Holī",
+      "about": "Holī Phāgupūrṇimā Phālgunapūrṇimāyāṃ Varṇotsavaḥ, Parvatapradeśaḥ Taṃ Tarāīpradeśāt Ekadinaṃ Pūrvam Ācarati. Saptāhapūrvaṃ Kāṭhamāḍaunnagarasya Basantapure Vastrakhaṇḍaiḥ Alaṅkṛtaḥ Stambhaḥ Cīra Iti Utthāpyate. Tasmin Dine Janāḥ Parasparaṃ Varṇacūrṇaṃ Jalaṃ Ca Kṣipanti."
     },
     "HOLI_TERAI": {
       "name": "Tarāī Holikotsava",
       "prose": "Tarāī Holikotsava",
-      "iast": "Tarāī Holī"
+      "iast": "Tarāī Holī",
+      "about": "Tarāīpradeśaḥ Holīṃ Parvatapradeśāt Paradine Ācarati, Yathā Uttarabhāratam. Pūrvarātrau Holikādahanaṃ Rākṣasyāḥ Holikāyāḥ Dāhaṃ Bhaktasya Prahlādasya Rakṣaṇaṃ Ca Smārayati. Tasmin Dine Janāḥ Varṇaiḥ Krīḍanti, Prativeśinaḥ Gacchanti, Miṣṭānnāni Vibhajante Ca."
     },
     "EKADASHI_SMARTA": {
       "name": "Smārtaikādaśī",
@@ -3052,7 +3063,8 @@
     "RISHI_PANCHAMI": {
       "name": "Ṛṣipañcamī",
       "prose": "Ṛṣipañcamī",
-      "iast": "Ṛṣi Pañcamī"
+      "iast": "Ṛṣi Pañcamī",
+      "about": "Bhādraśuklapañcamī Ṛṣipañcamī Tījaparva Samāpayati. Striyaḥ Nadīṣu Snānti, Dativanaśākhābhiḥ Ātmānaṃ Śodhayanti, Śuddhyarthaṃ Saptarṣīn Pūjayanti Ca."
     },
     "GAURA_SAPTAMI": {
       "name": "Gaurāsaptamī",
@@ -3187,12 +3199,14 @@
     "MHA_PUJA": {
       "name": "Mhapūjā",
       "prose": "Mhapūjā",
-      "iast": "Mhapūjā"
+      "iast": "Mhapūjā",
+      "about": "Mhapūjā Śarīrasya Pūjā, Nevārāḥ Kārtikaśuklapratipadi Ācaranti, Yā Nepālasaṃvatsarasya Navavarṣam Api. Kuṭumbasya Pratyekaḥ Sadasyaḥ Svārthaṃ Likhitasya Maṇḍalasya Purataḥ Upaviśati, Āgāmivarṣe Ārogyāya Dīrghāyuṣe Ca Ātmā Pūjyate."
     },
     "NEPAL_SAMBAT_NEW_YEAR": {
       "name": "Nepālasaṃvatprārambha",
       "prose": "Nepālasaṃvatprārambha",
-      "iast": "Nepāla Saṃvat Navavarṣa"
+      "iast": "Nepāla Saṃvat Navavarṣa",
+      "about": "Nepālasaṃvatsarasya Navavarṣaṃ Kārtikaśuklapratipadi Mhapūjādine Patati. Ayaṃ Saṃvat Khrīṣṭābde 879 Tame Ārabdhaḥ Iti Manyate, Nevārāḥ Śobhāyātrābhiḥ Mhapūjayā Ca Taṃ Svāgatayanti; Rājyaṃ Nepālasaṃvatsaraṃ Rāṣṭriyasaṃvatsaraṃ Manyate."
     },
     "HARIBODHINI_EKADASHI": {
       "name": "Haribodhinyekādaśī",
@@ -3287,7 +3301,8 @@
     "GHODE_JATRA": {
       "name": "Ghoḍejātrā",
       "prose": "Ghoḍejātrā",
-      "iast": "Ghoḍe Jātrā"
+      "iast": "Ghoḍe Jātrā",
+      "about": "Aśvotsavaḥ Ghoḍejātrā Caitrāmāvāsyāyāṃ Patati. Nepālasenā Ṭum̐ḍikhelakṣetre Aśvadhāvanāni Pradarśanāni Ca Karoti, Yāni Tadadhaḥ Nihitaṃ Ṭum̐ḍināmakaṃ Rākṣasaṃ Nirundhanti Iti Manyate; Upatyakāyāḥ Devyaḥ Śobhāyātrayā Nīyante Ca."
     },
     "MATSYANARAYANA_MELA": {
       "name": "Matsyanārāyaṇamelā",
@@ -3352,7 +3367,8 @@
     "MESHA_SANKRANTI": {
       "name": "Meṣasaṅkrānti",
       "prose": "Meṣasaṅkrānti",
-      "iast": "Meṣasaṅkrānti"
+      "iast": "Meṣasaṅkrānti",
+      "about": "Meṣasaṅkrāntiḥ Vaiśākhasya Prathamadinaṃ, Nepālasya Ādhikārikapañcāṅgasya Vikramasaṃvatsarasya Navavarṣaṃ, Yadā Sūryaḥ Meṣarāśiṃ Praviśati. Janāḥ Navavarṣaṃ Svāgatayanti; Bhaktapure Biskājātrāyāṃ Bhairavasya Rathaḥ Ākṛṣyate Yosiṃstambhaḥ Utthāpyate Ca."
     },
     "VRISHABHA_SANKRANTI": {
       "name": "Vṛṣabhasaṅkrānti",
@@ -3397,7 +3413,8 @@
     "MAKARA_SANKRANTI": {
       "name": "Makarasaṅkrānti",
       "prose": "Makarasaṅkrānti",
-      "iast": "Makarasaṅkrānti"
+      "iast": "Makarasaṅkrānti",
+      "about": "Māghesaṅkrāntiḥ Māghasya Prathamadinaṃ, Yadā Sūryaḥ Makararāśiṃ Praviśya Uttarāṃ Diśaṃ, Varṣasya Uṣṇārdhaṃ Prati, Parivartate. Kuṭumbāni Tilamodakān, Cāku, Ghṛtaṃ, Madhurakandaṃ, Tarulaṃ Ca Khādanti, Devaghāṭasadṛśeṣu Puṇyasaṅgameṣu Snānti Ca. Thārūjanāḥ Idaṃ Dinaṃ Svanavavarṣaṃ Māghī Iti Ācaranti."
     },
     "KUMBHA_SANKRANTI": {
       "name": "Kumbhasaṅkrānti",
@@ -3630,12 +3647,14 @@
     "SONAM_LHOSAR": {
       "name": "Sonam Lhosar",
       "prose": "Sonam Lhosar, the Tamang new year",
-      "iast": "Sonam Lhosar"
+      "iast": "Sonam Lhosar",
+      "about": "Sonāmalhosāraḥ Māghāmāvāsyā, Tāmāṅajanānāṃ Navavarṣam. Kuṭumbāni Gṛhāṇi Śodhayanti Vihāraṃ Gacchanti Ca, Ḍamphūvādyasya Tālena Gītaiḥ Nṛtyaiḥ Ca Navavarṣaṃ Svāgatīkriyate."
     },
     "TAMU_LHOSAR": {
       "name": "Tamu Lhosar",
       "prose": "Tamu Lhosar, the Gurung new year, Poush 15",
-      "iast": "Tamu Lhosar"
+      "iast": "Tamu Lhosar",
+      "about": "Tamulhosāraḥ Pauṣasya Pañcadaśe Dine, Guruṅajanānāṃ Navavarṣaṃ, Teṣāṃ Dvādaśavārṣikacakrasya Parivartanam. Guruṅāḥ Pāramparikaveṣeṇa Sammilanti, Bhojaiḥ Gītaiḥ Nṛtyaiḥ Ca Varṣaṃ Svāgatayanti."
     },
     "MARTYRS_DAY": {
       "name": "Sahida Divasa",
@@ -3650,7 +3669,8 @@
     "GYALPO_LHOSAR": {
       "name": "Gyalpo Lhosar",
       "prose": "Gyalpo Lhosar, the Sherpa and Tibetan new year",
-      "iast": "Gyalpo Lhosar"
+      "iast": "Gyalpo Lhosar",
+      "about": "Gyālpolhosāraḥ Phālgunāmāvāsyā, Śerpāṇām Anyeṣāṃ Himālayavāsibauddhajanānāṃ Ca Navavarṣaṃ, Tibbatīyapañcāṅgasya Prathamadinam. Vihāreṣu Prārthanāḥ Mukhāvaraṇanṛtyāni Ca Bhavanti, Prārthanādhvajāḥ Navīkriyante, Kuṭumbāni Parasparaṃ Gacchanti Ca."
     },
     "SAMVATSARA_ARAMBHA": {
       "name": "Saṃvatsarārambha",
@@ -3698,7 +3718,8 @@
     },
     "RATO_MACHHINDRANATH_RATH_JATRA_BEGINS": {
       "name": "Raktamatsyendranātharathayātrārambha",
-      "prose": "Raktamatsyendranātharathayātrārambha"
+      "prose": "Raktamatsyendranātharathayātrārambha",
+      "about": "Raktamatsyendranāthasya Rathayātrā, Pāṭananagarasya Dīrghatamā Yātrā, Tadā Ārabhyate Yadā Varṣādevaḥ Svasya Unnate Rathe Sthāpyate. Anantarasaptāheṣu Rathaḥ Pāṭanamārgeṇa Jāvalākhelaṃ Yāvat Ākṛṣyate. Tatra Bhoṭojātrāyāṃ Devasya Ratnakhacitaḥ Kañcukaḥ Bhoṭo Iti Sarveṣāṃ Darśanāya Unnīyate."
     },
     "PASHUPATINATH_DAMAN_PUSHPARPAN": {
       "name": "Paśupatināthadamanārpaṇa",
@@ -3714,7 +3735,8 @@
     },
     "BUDDHA_JAYANTI": {
       "name": "Buddhajayantī",
-      "prose": "Buddhajayantī"
+      "prose": "Buddhajayantī",
+      "about": "Buddhajayantī Vaiśākhapūrṇimā, Nepālasya Lumbinyāṃ Buddhasya Janma, Tasya Sambodhiṃ Mahāparinirvāṇaṃ Ca Smārayati. Bauddhāḥ Lumbinīṃ Svayambhūbauddhanāthastūpau Ca Gacchanti, Dīpān Prajvālayanti, Dānaṃ Ca Dadati."
     },
     "CHANDI_PURNIMA": {
       "name": "Caṇḍīpūrṇimā",
@@ -3726,7 +3748,8 @@
     },
     "UBHAULI": {
       "name": "Ubhaulī",
-      "prose": "Ubhaulī"
+      "prose": "Ubhaulī",
+      "about": "Ubhaulī Vaiśākhapūrṇimā, Kirātajanānāṃ Vasantotsavaḥ, Yadā Rāī-limbū-yākkhā-sunuvārāḥ Varṣasya Kṛṣim Ārabhante Parvatān Prati Ūrdhvaṃ Gacchanti Ca. Te Susasyāya Prakṛtiṃ Pitṝn Ca Pūjayanti, Mahāmaṇḍaleṣu Sākelānṛtyaṃ Ca Nṛtyanti."
     },
     "APARA_EKADASHI": {
       "name": "Aparaikādaśī",
@@ -3858,7 +3881,8 @@
     },
     "GAI_JATRA": {
       "name": "Gāījātrā",
-      "prose": "Gāījātrā"
+      "prose": "Gāījātrā",
+      "about": "Gāījātrā Janaipūrṇimāyāḥ Paradine, Varṣe Divaṅgatānāṃ Kṛte Nevārāṇāṃ Śobhāyātrā. Pratyekaṃ Śokākulaṃ Kuṭumbaṃ Gāṃ Goveṣadhāriṇaṃ Bālaṃ Vā Nagaraparikramāyai Preṣayati. Idaṃ Dinaṃ Vyaṅgyahāsyayoḥ Api Dinaṃ Jātam."
     },
     "ROPAI_JATRA": {
       "name": "Ropāījātrā",
@@ -3918,7 +3942,8 @@
     },
     "INDRA_JATRA": {
       "name": "Indrayātrā",
-      "prose": "Indrayātrā"
+      "prose": "Indrayātrā",
+      "about": "Indrajātrā Bhādramāse Kāṭhamāḍaunnagarasya Mahotsavaḥ, Varṣādevasya Indrasya Sammānārtham. Hanumānaḍhokāyāṃ Unnataḥ Stambhaḥ Liṅgo Iti Utthāpyate, Mukhāvaraṇadhāriṇaḥ Nartakāḥ Catvarāṇi Pūrayanti, Jīvitadevī Kumārī Svarathe Purātananagaramārgeṇa Ākṛṣyate Ca."
     },
     "BHAKTAPUR_SIDDHA_POKHARI_MELA": {
       "name": "Bhaktapura Siddhapokharīmelā",
@@ -3946,7 +3971,8 @@
     },
     "JITIYA": {
       "name": "Jīmūtavāhanavrata",
-      "prose": "Jīmūtavāhanavrata"
+      "prose": "Jīmūtavāhanavrata",
+      "about": "Jitiyā Āśvinakṛṣṇapakṣasya Jīvitputrikāvrataṃ, Mithilāyāḥ Thārūjanānāṃ Ca Mātṛbhiḥ Ācaryate. Tāḥ Svasantatīnāṃ Dīrghāyuṣe Kalyāṇāya Ca Jalam Api Vinā Upavasanti."
     },
     "INDIRA_EKADASHI": {
       "name": "Indiraikādaśī",
@@ -3978,11 +4004,13 @@
     },
     "PHULPATI": {
       "name": "Navapatrikāpraveśa",
-      "prose": "Navapatrikāpraveśa"
+      "prose": "Navapatrikāpraveśa",
+      "about": "Phūlapātī Daśaimparvaṇaḥ Saptamadinaṃ, Pavitrapatrapuṣpaphalānāṃ Guccharūpeṇa Devyāḥ Āgamanam. Rājakīyā Phūlapātī Gorakhātaḥ Ānīyate, Kāṭhamāḍaunnagare Hanumānaḍhokāṃ Prati Gacchantī Śobhāyātrayā Sainyābhivādanena Ca Svāgatīkriyate. Pratyekaṃ Gṛhaṃ Svakīyāṃ Tasmin Kakṣe Ānayati Yatra Jamarā Vardhate."
     },
     "MAHA_ASHTAMI": {
       "name": "Mahāṣṭamī",
-      "prose": "Mahāṣṭamī"
+      "prose": "Mahāṣṭamī",
+      "about": "Mahāṣṭamī Daśaimparvaṇaḥ Aṣṭamadinaṃ, Devyāḥ Ugratamarūpebhyaḥ Kālīṃ Upatyakāyāḥ Talejuṃ Ca Samarpitam. Tasyāḥ Mandireṣu Divasaṃ Yāvat Anantararātriṃ Kālarātriṃ Yāvat Ca Upahārāḥ Arpyante."
     },
     "BUDDHAVATAR": {
       "name": "Buddhāvatāra",
@@ -4062,7 +4090,8 @@
     },
     "KUKUR_TIHAR": {
       "name": "Kukuratihāra",
-      "prose": "Kukuratihāra"
+      "prose": "Kukuratihāra",
+      "about": "Kukuratihāraḥ Tihāraparvaṇaḥ Dvitīyadinaṃ, Śvānaṃ Mṛtyudevasya Yamasya Dūtarūpeṇa Sammānayati. Śvabhyaḥ Tilakaṃ Puṣpamālā Ca Dīyate, Te Samyak Bhojyante Ca."
     },
     "NARAK_CHATURDASHI": {
       "name": "Narakacaturdaśī",
@@ -4070,7 +4099,8 @@
     },
     "GOVARDHAN_PUJA": {
       "name": "Govardhanapūjā",
-      "prose": "Govardhanapūjā"
+      "prose": "Govardhanapūjā",
+      "about": "Govardhanapūjā Kārtikaśuklapratipat, Indrasya Vṛṣṭivātāt Vrajajanānāṃ Rakṣaṇāya Kṛṣṇena Govardhanaparvatasya Uddharaṇaṃ Smārayati. Gomayena Laghuparvataḥ Nirmīya Parvatarūpeṇa Pūjyate, Vṛṣabhāḥ Tilakaiḥ Mālābhiḥ Ca Sammānyante."
     },
     "HALI_TIHAR": {
       "name": "Halitihāra",
@@ -4078,7 +4108,8 @@
     },
     "CHHATH": {
       "name": "Pratihāraṣaṣṭhī",
-      "prose": "Pratihāraṣaṣṭhī"
+      "prose": "Pratihāraṣaṣṭhī",
+      "about": "Chaṭhaparva Tarāīpradeśasya Mithilāyāḥ Ca Sūryasya Chaṭhīmātuḥ Ca Utsavaḥ, Kārtikaśuklapakṣasya Caturṣu Dineṣu Ācaryate. Vratinaḥ Kharanātaḥ Ārabhya Jalaṃ Vinā Upavasanti, Nadīṣu Taḍāgeṣu Ca Sthitvā Ṣaṣṭhyām Astaṃ Gacchate Sūryāya Paradine Prātaḥ Udayate Sūryāya Ca Arghyaṃ Dadati. Ṭhekuā-phala-ikṣudaṇḍānām Upahārāḥ Vaṃśapiṭakeṣu Nīyante."
     },
     "GOPASHTAMI": {
       "name": "Gopāṣṭamī",
@@ -4130,7 +4161,8 @@
     },
     "GURU_NANAK_JAYANTI": {
       "name": "Guru Nānaka Jayantī",
-      "prose": "Guru Nānaka Jayantī"
+      "prose": "Guru Nānaka Jayantī",
+      "about": "Gurunānakajayantī Kārtikapūrṇimā, Sikkhānāṃ Prathamaguroḥ Gurunānakasya Janmadinam. Sikkhāḥ Gurugranthasāhibam Ādyantaṃ Paṭhanti, Śobhāyātrāḥ Nirgamayanti, Gurudvārasya Laṅgare Sarvebhyaḥ Niḥśulkaṃ Bhojanaṃ Pariveṣayanti Ca."
     },
     "KARTIK_SNAN_ENDS": {
       "name": "Kārtikasnānasamāpti",
@@ -4186,7 +4218,8 @@
     },
     "UDHAULI": {
       "name": "Udhaulī",
-      "prose": "Udhaulī"
+      "prose": "Udhaulī",
+      "about": "Udhaulī Mārgaśīrṣapūrṇimā, Kirātajanānāṃ Sasyotsavaḥ Śītāt Pūrvam Uṣṇopatyakāḥ Prati Avataraṇasya Ca. Te Sasyāya Prakṛteḥ Pitṝṇāṃ Ca Kṛtajñatāṃ Prakaṭayanti, Punaḥ Sākelānṛtyaṃ Ca Nṛtyanti."
     },
     "YOMARI_PUNHI": {
       "name": "Yomarī Punhī",
@@ -4238,7 +4271,8 @@
     },
     "BASANTA_PANCHAMI": {
       "name": "Vasantapañcamī",
-      "prose": "Vasantapañcamī"
+      "prose": "Vasantapañcamī",
+      "about": "Vasantapañcamī Māghaśuklapañcamī, Vasantaṃ Svāgatayati Vidyādevīṃ Sarasvatīṃ Ca Sammānayati. Chātrāḥ Vidyālayeṣu Mandireṣu Ca Tāṃ Pūjayanti, Laghubālāḥ Prathamākṣarāṇi Śikṣyante Ca."
     },
     "SKANDA_SHASHTHI": {
       "name": "Skandaṣaṣṭhī",
@@ -4446,7 +4480,8 @@
     },
     "MAGHI_THARU": {
       "name": "Māghī",
-      "prose": "Māghī"
+      "prose": "Māghī",
+      "about": "Māghī Māghasya Prathamadinaṃ, Thārūjanānāṃ Navavarṣaṃ Mahattamaḥ Utsavaḥ Ca. Kuṭumbāni Bhojān Kurvanti, Grāmāḥ Varṣāya Svamukhyaṃ Baḍaghara Iti Vṛṇvanti, Dināni Nṛtyaiḥ Parasparagamanaiḥ Ca Yāpayanti."
     },
     "MAKAR_SNAN": {
       "name": "Makarasnāna",
@@ -4606,7 +4641,8 @@
     },
     "CHRISTMAS": {
       "name": "Christmas",
-      "prose": "Christmas, 25 December"
+      "prose": "Christmas, 25 December",
+      "about": "Khristajayantī (krisamasa) Disambaramāsasya Pañcaviṃśe Dine Īsāmasīhasya Janmanaḥ Utsavaḥ. Khraistāḥ Carcaprārthanāsabhāḥ Gacchanti, Kairalagītāni Gāyanti, Gṛhāṇi Alaṅkurvanti, Bhojanāni Upahārān Ca Vibhajante."
     },
     "INDIA_REPUBLIC_DAY": {
       "name": "Bhāratīya Gaṇatantra Divasa",
@@ -5087,7 +5123,8 @@
     "GAURA_PARVA": {
       "name": "Gaurāparva",
       "prose": "Gaurāparva",
-      "iast": "Gaurā Parva"
+      "iast": "Gaurā Parva",
+      "about": "Gaurāparva Nepālasya Sudūrapaścimasya Mahotsavaḥ, Bhādramāse Gaurāyai Pārvatyai Śivāya Ca Ācaryate. Striyaḥ Upavasanti Pañcadhānyāni Biruḍā Iti Ārdrayanti Ca, Grāmāḥ Rātrīḥ Yāvat Deuḍānṛtyaṃ Nṛtyanti."
     },
     "BIRUDA_PANCHAMI": {
       "name": "Biruḍāpañcamī",
@@ -5742,11 +5779,13 @@
     },
     "EID_AL_FITR": {
       "name": "Īda Ula Phitra",
-      "prose": "Īda Ula Phitra"
+      "prose": "Īda Ula Phitra",
+      "about": "Īdulphitraḥ Navacandradarśane Śavvālamāsasya Prathamadine Upavāsamāsaṃ Ramajānaṃ Samāpayati. Muslimāḥ Īdprārthanāyai Sammilanti, Daridrebhyaḥ Jakātulphitraṃ Dadati, Kuṭumbibhiḥ Mitraiḥ Ca Militvā Bhuñjate."
     },
     "EID_AL_ADHA": {
       "name": "Bakara Īda",
-      "prose": "Bakara Īda"
+      "prose": "Bakara Īda",
+      "about": "Īdulajahā, Julhijjāmāsasya Daśame Dine Balidānotsavaḥ, Īśvarājñayā Svaputrasya Balidānāya Ibrāhīmasya Tatparatāṃ Smārayati. Īdprārthanāyāḥ Anantaraṃ Samarthāni Kuṭumbāni Paśuṃ Baliṃ Dadati, Tasya Māṃsaṃ Bandhubhiḥ Daridraiḥ Ca Saha Vibhajante."
     },
     "MAWLID": {
       "name": "Mohammada Jayantī",
@@ -5846,7 +5885,8 @@
     },
     "TEEJ": {
       "name": "Tīja",
-      "prose": "Tīja"
+      "prose": "Tīja",
+      "about": "Tījaparva Bhādraśuklapakṣasya Strīṇām Utsavaḥ, Pārvatyai Ācaryate, Yā Śivaṃ Patirūpeṇa Prāptum Upavāsaṃ Cakāra. Etat Darabhojāt Haritālikāvratena Ṛṣipañcamīsnānaṃ Yāvat Pravartate. Striyaḥ Raktavastrāṇi Dhārayanti, Śivamandireṣu Gāyanti Nṛtyanti Ca."
     },
     "SANDHYA_ARGHYA": {
       "name": "Sandhyārghya",
@@ -6193,12 +6233,14 @@
     "DASHAIN": {
       "name": "Daśaharā",
       "prose": "Daśaharā",
-      "iast": "Daśaharā"
+      "iast": "Daśaharā",
+      "about": "Daśaimparva Nepālasya Dīrghatamaḥ Vyāpakatamaḥ Ca Utsavaḥ, Āśvinaśuklapakṣasya Pañcadaśa Dināni. Etat Durgādevīṃ Sammānayati, Mahiṣāsurarākṣase Tasyāḥ Vijayaṃ, Duṣṭe Śiṣṭasya Jayaṃ, Smārayati. Kuṭumbāni Dūrāt Sammilanti, Vṛddhāḥ Kaniṣṭhebhyaḥ Āśiṣā Saha Tilakaṃ Jamarāṃ Ca Dadati."
     },
     "TIHAR": {
       "name": "Yamapañcaka",
       "prose": "Yamapañcaka",
-      "iast": "Yamapañcaka"
+      "iast": "Yamapañcaka",
+      "about": "Tihāraḥ Dīpotsavaḥ, Kārtikakṛṣṇapakṣasya Śuklapakṣe Parivartanakāle Pañca Dināni Ācaryate. Tasya Dināni Kramaśaḥ Kākaṃ, Śvānaṃ, Gāṃ Dhanadevīṃ Lakṣmīṃ Ca, Vṛṣabham Ātmānaṃ Ca Sammānayanti, Bhrātṛtilake Ca Samāpyante Yadā Bhaginyaḥ Bhrātṝn Sammānayanti. Gṛhāṇi Śodhayitvā Dīpaiḥ Prakāśyante, Samūhāḥ Gṛhāt Gṛhaṃ Gatvā Deusī-bhailogītāni Gāyanti."
     }
   },
   "year_office": {
@@ -10271,6 +10313,36 @@
     "PUBLISHED_ONLY": {
       "name": "Mudritamātram",
       "prose": "Mudritamātreṇa"
+    }
+  },
+  "tradition": {
+    "HINDU": {
+      "name": "Hindū",
+      "prose": "Hindū"
+    },
+    "BUDDHIST": {
+      "name": "Bauddha",
+      "prose": "Bauddha"
+    },
+    "JAIN": {
+      "name": "Jaina",
+      "prose": "Jaina"
+    },
+    "SIKH": {
+      "name": "Sikkha",
+      "prose": "Sikkha"
+    },
+    "ISLAMIC": {
+      "name": "Islāmīya",
+      "prose": "Islāmīya"
+    },
+    "CHRISTIAN": {
+      "name": "Khraista",
+      "prose": "Khraista"
+    },
+    "ZOROASTRIAN": {
+      "name": "Pārasīka",
+      "prose": "Pārasīka"
     }
   }
 }
