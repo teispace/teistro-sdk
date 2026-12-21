@@ -2445,6 +2445,15 @@ fn event_convention(provenance: &mut Provenance, asked: &[Anniversary]) {
             ),
         });
     }
+    if asked.iter().any(|a| a.kind == AnniversaryKind::Vrata) {
+        provenance.applied_conventions.push(Convention {
+            knob: String::from("anniversary.vrata"),
+            value: String::from("SUNRISE"),
+            reason: String::from(
+                "no text in hand rules on a family's own vow: it is kept by the tithi at sunrise, the earlier when both sunrises hold it, in the ordinary month, as a janma tithi is",
+            ),
+        });
+    }
 }
 
 /// Names a request's move of the tabular Hijri calendar, when it moves
