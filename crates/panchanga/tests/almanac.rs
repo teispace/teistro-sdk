@@ -765,6 +765,6 @@ fn no_kinds_hold_no_spans() {
         let found = almanac
             .range_spans(&date(2026, 12, 1), &date(2026, 12, 3), &place(), &[])
             .unwrap_or_else(|e| panic!("{e}"));
-        assert!(found.value.is_empty());
+        assert_eq!(found.value, []);
     });
 }
