@@ -36,7 +36,7 @@
 //! almanac's sixteen ghatis are sixteen thirtieths of the arc they lie in.
 
 use serde::{Deserialize, Serialize};
-use teistro_core::catalogue::Rashi;
+use teistro_core::catalogue::{Ayana, Rashi};
 use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Utc};
@@ -67,6 +67,9 @@ use crate::span::Span;
 /// assert_eq!(kala.span.inside, Interval::literal(100.6, 100.75));
 /// // Its maha punya kala: the five ghatis after the entry.
 /// assert_eq!(kala.maha, Interval::literal(100.6, 100.6 + 5.0 / 60.0));
+/// // Makara opens the uttarayana, and a daytime entry's ghatis set it.
+/// assert_eq!(kala.ayana, teistro_core::catalogue::Ayana::Uttarayana);
+/// assert_eq!(kala.rule, teistro_panchanga::punya::PunyaRule::Daytime);
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
@@ -84,6 +87,77 @@ pub struct PunyaKala {
     /// 4). After the entry for a window that follows it, before it for
     /// one that precedes it, and around it for the equinoxes.
     pub maha: Interval,
+    /// The half of the year the entry opens or continues: the
+    /// uttarayana from Makara to Mithuna, the dakshinayana from Karka to
+    /// Dhanu (#561).
+    pub ayana: Ayana,
+    /// The step of the rule that set the window; its
+    /// [`PunyaRule::source`] says where it is stated (#561).
+    pub rule: PunyaRule,
+}
+
+/// The step of the punya kala's rule that set a window (the module's
+/// steps 1 to 3, #561).
+///
+/// ```
+/// use teistro_panchanga::punya::PunyaRule;
+///
+/// assert!(PunyaRule::NightAfterMidnight.source().contains("morning"));
+/// ```
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+#[non_exhaustive]
+pub enum PunyaRule {
+    /// A daytime entry: the sign's ghatis, their part in the daylight.
+    Daytime,
+    /// A daytime entry too near a twilight: the side turned over.
+    TurnedOver,
+    /// A night entry before midnight: the afternoon before it.
+    NightBeforeMidnight,
+    /// A night entry after midnight: the morning after it.
+    NightAfterMidnight,
+    /// Makara or Karka entered at night: the next day or the day before,
+    /// but for the twilights.
+    AyanaAtNight,
+}
+
+impl PunyaRule {
+    /// Where the step is stated.
+    #[must_use]
+    pub const fn source(self) -> &'static str {
+        match self {
+            PunyaRule::Daytime => {
+                "Dharmasindhu pp. 2-3, Nirnayasindhu pp. 3-5: the sign's ghatis before or after the entry, by day only (C752)"
+            }
+            PunyaRule::TurnedOver => {
+                "Dharmasindhu p. 2: an entry leaving less than two ghatis of daylight on the side read takes the other side (C753)"
+            }
+            PunyaRule::NightBeforeMidnight => {
+                "Dharmasindhu pp. 2-3, Nirnayasindhu pp. 3-5: an entry at night before midnight makes the afternoon before it meritorious (C754)"
+            }
+            PunyaRule::NightAfterMidnight => {
+                "Dharmasindhu pp. 2-3, Nirnayasindhu pp. 3-5: an entry at night after midnight makes the morning after it meritorious (C754)"
+            }
+            PunyaRule::AyanaAtNight => {
+                "Dharmasindhu p. 3: Makara at night gives the next day and Karka the day before, but Makara within three ghatis of sunset keeps its day and Karka within three of sunrise the day that rises (C754)"
+            }
+        }
+    }
+}
+
+/// The ayana a sidereal sign lies in: the uttarayana from Makara to
+/// Mithuna, the dakshinayana from Karka to Dhanu.
+const fn ayana_of(sign: Rashi) -> Ayana {
+    match sign {
+        Rashi::Capricorn
+        | Rashi::Aquarius
+        | Rashi::Pisces
+        | Rashi::Aries
+        | Rashi::Taurus
+        | Rashi::Gemini => Ayana::Uttarayana,
+        _ => Ayana::Dakshinayana,
+    }
 }
 
 impl PunyaKala {
@@ -248,33 +322,33 @@ pub fn punya_kala(
         Interval::new(walk.step(t, -back), walk.step(t, forward))
     };
     let (sunrise, sunset) = (daylight.from.get(), daylight.to.get());
-    let whole = if daylight.contains(sankranti) {
+    let (whole, rule) = if daylight.contains(sankranti) {
         // Step 2: the side read, turned over where it would be night.
         if after == 0.0 && ghatis_from(sunrise, t) < TURNING_GHATIS {
-            around(0.0, before)?
+            (around(0.0, before)?, PunyaRule::TurnedOver)
         } else if before == 0.0 && ghatis_from(t, sunset) < TURNING_GHATIS {
-            around(after, 0.0)?
+            (around(after, 0.0)?, PunyaRule::TurnedOver)
         } else {
-            around(before, after)?
+            (around(before, after)?, PunyaRule::Daytime)
         }
     } else if arcs.after.contains(sankranti) {
         let dusk = ghatis_from(sunset, t) < TWILIGHT_GHATIS;
         let dawn = ghatis_from(t, arcs.after.to.get()) < TWILIGHT_GHATIS;
         match sign {
-            Rashi::Capricorn if dusk => around(after, 0.0)?,
-            Rashi::Cancer if !dawn => around(before, 0.0)?,
+            Rashi::Capricorn if dusk => (around(after, 0.0)?, PunyaRule::AyanaAtNight),
+            Rashi::Cancer if !dawn => (around(before, 0.0)?, PunyaRule::AyanaAtNight),
             Rashi::Capricorn | Rashi::Cancer => return Ok(None),
-            _ if t <= midpoint(arcs.after) => afternoon(daylight),
+            _ if t <= midpoint(arcs.after) => (afternoon(daylight), PunyaRule::NightBeforeMidnight),
             _ => return Ok(None),
         }
     } else if arcs.before.contains(sankranti) {
         let dusk = ghatis_from(arcs.before.from.get(), t) < TWILIGHT_GHATIS;
         let dawn = ghatis_from(t, sunrise) < TWILIGHT_GHATIS;
         match sign {
-            Rashi::Capricorn if !dusk => around(0.0, after)?,
-            Rashi::Cancer if dawn => around(0.0, before)?,
+            Rashi::Capricorn if !dusk => (around(0.0, after)?, PunyaRule::AyanaAtNight),
+            Rashi::Cancer if dawn => (around(0.0, before)?, PunyaRule::AyanaAtNight),
             Rashi::Capricorn | Rashi::Cancer => return Ok(None),
-            _ if t >= midpoint(arcs.before) => morning(daylight),
+            _ if t >= midpoint(arcs.before) => (morning(daylight), PunyaRule::NightAfterMidnight),
             _ => return Ok(None),
         }
     } else {
@@ -286,6 +360,8 @@ pub fn punya_kala(
             sankranti,
             maha: nearest(&walk, t, span.inside),
             span,
+            ayana: ayana_of(sign),
+            rule,
         }))
 }
 
@@ -533,6 +609,60 @@ mod tests {
             100.25 - g + 30.0 * g
         ));
         assert_eq!(at(Rashi::Cancer, 100.1), None);
+    }
+
+    fn rule(sign: Rashi, entry: f64) -> Option<(PunyaRule, Ayana)> {
+        punya_kala(
+            sign,
+            JulianDay::literal(entry),
+            &ARCS,
+            PunyaKalaTable::Dharmasindhu,
+            Reckoning::Civil,
+        )
+        .ok()
+        .flatten()
+        .map(|kala| (kala.rule, kala.ayana))
+    }
+
+    /// Each window names the step that set it and the half of the year,
+    /// and each step says where it is stated (#561).
+    #[test]
+    fn a_window_names_the_step_that_set_it() {
+        use Ayana::{Dakshinayana, Uttarayana};
+        let g = CIVIL_GHATI;
+        assert_eq!(
+            rule(Rashi::Leo, 100.5),
+            Some((PunyaRule::Daytime, Dakshinayana))
+        );
+        assert_eq!(
+            rule(Rashi::Gemini, 100.75 - g),
+            Some((PunyaRule::TurnedOver, Uttarayana))
+        );
+        assert_eq!(
+            rule(Rashi::Leo, 100.9),
+            Some((PunyaRule::NightBeforeMidnight, Dakshinayana))
+        );
+        assert_eq!(
+            rule(Rashi::Leo, 100.1),
+            Some((PunyaRule::NightAfterMidnight, Dakshinayana))
+        );
+        assert_eq!(
+            rule(Rashi::Capricorn, 100.1),
+            Some((PunyaRule::AyanaAtNight, Uttarayana))
+        );
+        assert_eq!(
+            rule(Rashi::Cancer, 101.1),
+            Some((PunyaRule::AyanaAtNight, Dakshinayana))
+        );
+        for step in [
+            PunyaRule::Daytime,
+            PunyaRule::TurnedOver,
+            PunyaRule::NightBeforeMidnight,
+            PunyaRule::NightAfterMidnight,
+            PunyaRule::AyanaAtNight,
+        ] {
+            assert!(step.source().starts_with("Dharmasindhu p"), "{step:?}");
+        }
     }
 
     fn maha(sign: Rashi, entry: f64) -> Option<Interval> {

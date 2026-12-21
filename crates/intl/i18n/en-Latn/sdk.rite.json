@@ -11,5 +11,5 @@
   "firstYearRite": ".input {$rite :string} .match $rite ADYA_MASIKA {{first monthly (adya masika)}} UNA_MASIKA {{una masika}} MASIKA {{monthly (masika)}} TRAIPAKSHIKA {{traipakshika}} UNA_SHANMASIKA {{una shanmasika}} UNA_ABDIKA {{una abdika}} ABDIKA {{yearly shraddha (abdika)}} SAPINDANA {{sapindana}} * {{{$rite}}}",
   "riteForm": ".input {$form :string} .match $form EKODDISHTA {{ekoddishta}} PARVANA {{parvana}} * {{{$form}}}",
   "sapindanaAt": ".input {$at :string} .match $at ELEVENTH_DAY {{the eleventh day}} TWELFTH_DAY {{the twelfth day}} TRAIPAKSHIKA {{the traipakshika's day}} YEAR_END {{the year's end}} * {{{$at}}}",
-  "anniversaryKind": ".input {$kind :string} .match $kind SHRADDHA {{shraddha}} EKODDISHTA {{ekoddishta shraddha}} PARVANA {{parvana shraddha}} JANMA_TITHI {{birthday by the tithi}} EVENT {{anniversary by the tithi}} * {{{$kind}}}"
+  "anniversaryKind": ".input {$kind :string} .match $kind SHRADDHA {{shraddha}} EKODDISHTA {{ekoddishta shraddha}} PARVANA {{parvana shraddha}} JANMA_TITHI {{birthday by the tithi}} EVENT {{anniversary by the tithi}} VRATA {{vow kept by the tithi}} * {{{$kind}}}"
 }
