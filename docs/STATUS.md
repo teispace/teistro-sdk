@@ -4,6 +4,78 @@ The living tracker. Read this first in any session; update it before ending
 one. It answers four questions: what is done, what is being done now, what
 comes next, and what happened in each session.
 
+## Read this first: the handover of 2026-12-21
+
+This block supersedes the handover of 2026-12-16 below where they disagree. Work stopped
+cleanly on 2026-12-21: everything is committed and pushed, and no local state is needed.
+
+**Where it stands.** The last tag is still **v1.0.0-rc.15**. Two pull requests are open:
+
+1. **rc.16, [#579](https://github.com/teispace/teistro-sdk/pull/579)** (`release/rc.16`).
+   The version is set and the changelog is cut. Its fourth verify run,
+   [50721267571](https://github.com/teispace/teistro-sdk/actions/runs/50721267571), was at
+   24 of 32 jobs with no failure when work stopped. The first three runs' failures (the wasm
+   budget, Python binding coverage, panchanga coverage, missing doc examples, the MCP fuzz
+   seeds) are fixed on the branch. To finish it:
+   - read that run. If it is green, merge with `gh pr merge 579 --rebase --match-head-commit <head> --delete-branch`;
+   - run `.github/actions/verified/verified.sh HEAD` on `main`;
+   - `git tag -s v1.0.0-rc.16 -m 'Teistro 1.0.0-rc.16'` and push the tag;
+   - re-pin Teimeris (`teistro/SDK_REV`), gate it (`06-cicd/adapter-gate.md`), and tell the
+     consumer.
+
+   If a job is red, fix it on the branch and dispatch verify again. The `flutter (android)`
+   job once hung installing to the emulator; that is the runner, not the code.
+2. **rc.17's batch, [#578](https://github.com/teispace/teistro-sdk/pull/578)** (`feat/rule-basis`),
+   stacked on rc.15's `main`. It holds:
+   - #537's rule bases;
+   - #528, one Bala Chaturdashi;
+   - #559, a family's vow as its own anniversary kind;
+   - #560, the VS 2082 test of Dashain, Tihar and Chhath;
+   - #561, the punya kala's ayana and rule;
+   - #530, the descriptions' sources and the Hindi and Sanskrit descriptions.
+
+   Each item's own tests pass locally. Still to do, after rc.16 merges:
+   - rebase onto `main` and move its CHANGELOG entries under a fresh `## Unreleased`;
+   - run `regen.yml` on the branch (new enum members: `AnniversaryKind::Vrata`, `PunyaRule`);
+   - let CI find what the item tests did not, and fix it in one pass;
+   - run the adapter gate, then merge.
+
+**The order to 1.0.0 (the consumer's addendum 22).** rc.16 is W0 and W1. rc.17 is #537,
+#538, #530, #535, #528, #559, #560 and #561. Of these:
+- **done** on #578: #528, #559, #560, #561 and #530;
+- **open:** #537, #538 and #535.
+
+rc.18 is #529, #539, #542, #531 and #540. 1.0.0 is #545.
+
+**Working mode since 2026-12-21: complete before hardening.**
+- Build each item with its own tests only, stack items on one branch, and push in batches.
+- CI finds breakage across the workspace and the bindings; fix it in one pass.
+- Run the full verify, coverage floors, sizes and the adapter gate at each release cut.
+- Never skip compiling, an item's own tests, green CI before a merge, or verify before a tag.
+
+**Where the open rc.17 items stand.**
+- **#538 (coverage):** next, measure coverage again. The last measure (2026-11-23) found
+  81 to 89% of the calendars' printed names on the same day after aliases. The method:
+  1. Dump `NEPAL_PANCHANGA`'s days for VS 2076 to 2083 through `teistro-mcp`'s
+     `almanac.days` (Kathmandu, the `nepali-committee` profile).
+  2. Match them by normalised name, day for day, against the three calendars.
+
+  The calendars and the scripts are the maintainer's private research data, outside this
+  repository. Report counts only.
+- **#537 (text rules):** the year table over VS 2076 to 2083 agrees on 95.8% of
+  rule-year-calendar printings. Two causes remain:
+  - the full-moon manvadis: two calendars keep *Dharmasindhu* p. 32's purvahna, while the
+    committee prints the sunrise day;
+  - PURNIMA_VRATA: a day-later split in 25 of 85 printings, not yet explained.
+
+  Each closes as a text rule, or stays published-only with its reason.
+- **#535 (holidays since):** each national day's first holiday year, with its source. Two
+  are sourced from cabinet decisions as reported in the press:
+  - Christmas: first kept VS 2065, dropped from the April 2016 list, restored December 2016;
+  - Prithvi Jayanti: restored January 2023.
+
+  Republic Day's and Constitution Day's first years are still to find.
+
 ## Read this first: the handover of 2026-12-16
 
 This block supersedes the "Last updated" header, "How to resume", "Now" and "Next" below
