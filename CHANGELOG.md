@@ -47,6 +47,14 @@ released on GitHub only; no package goes to a registry.
   exact ports. **Numbers:** values read through the precession and the
   sidereal time move in their last bits; the speed is the benchmarks
   workflow's.
+- **The festival descriptions are said in Hindi and Sanskrit (#530).**
+  The 42 described festivals' `about` is written in hi-Deva-IN and
+  sa-Deva (sa-Latn derived), with `sdk.voice`'s `about`, `observance` and
+  `who` in both and the seven traditions named in Sanskrit, so a Hindi
+  page no longer falls back to English around Hindi names. A
+  description's sources name the works, never a repository path. Tests
+  hold both: no source with a path or a code span, and every description
+  and act said in Nepali, Hindi and Sanskrit with no Latin letter.
 - **A sankranti's punya kala names its ayana and its rule (#561).**
   `PunyaKala` gains `ayana` (the uttarayana from Makara to Mithuna, the
   dakshinayana from Karka to Dhanu) and `rule`, the step that set the

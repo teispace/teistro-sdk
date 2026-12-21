@@ -151,5 +151,10 @@
         "NOT_GOOD": ".input {$graha :entity kind=graha} .input {$house :integer} .input {$variant :integer cycle=2} .match $variant 0 {{अस्मिन् वर्षे {$graha}ग्रहः {sdk.voice.rashifal.nth :msg} भावे: {sdk.voice.rashifal.theme :msg}विषये धैर्यम् अपेक्षितम्।}} * {{अस्मिन् वर्षे {$graha}ग्रहः {sdk.voice.rashifal.nth :msg} भावे स्थितः, अतः {sdk.voice.rashifal.theme :msg}विषये स्थिरम् अवधानं देयम्।}}"
       }
     }
+  },
+  "festival": {
+    "about": ".input {$festival :entity kind=festival form=about} {{{$festival}}}",
+    "observance": ".input {$act :entity kind=observance} {{{$act}}}",
+    "who": ".input {$shape :string} .match $shape t_c_r {{{$regions :list type=and} इत्यत्र {$communities :list type=and} इति समुदायेन आचर्यमाणः {$tradition :entity kind=tradition} उत्सवः।}} t_cs_r {{{$regions :list type=and} इत्यत्र {$communities :list type=and} इति समुदायैः आचर्यमाणः {$tradition :entity kind=tradition} उत्सवः।}} t_r {{{$regions :list type=and} इत्यत्र आचर्यमाणः {$tradition :entity kind=tradition} उत्सवः।}} c_r {{{$regions :list type=and} इत्यत्र {$communities :list type=and} इति समुदायेन आचर्यमाणः उत्सवः।}} cs_r {{{$regions :list type=and} इत्यत्र {$communities :list type=and} इति समुदायैः आचर्यमाणः उत्सवः।}} r {{{$regions :list type=and} इत्यत्र आचर्यमाणः उत्सवः।}} t_c {{{$communities :list type=and} इति समुदायेन आचर्यमाणः {$tradition :entity kind=tradition} उत्सवः।}} t_cs {{{$communities :list type=and} इति समुदायैः आचर्यमाणः {$tradition :entity kind=tradition} उत्सवः।}} t {{{$tradition :entity kind=tradition} उत्सवः।}} c {{{$communities :list type=and} इति समुदायेन आचर्यमाणः उत्सवः।}} cs {{{$communities :list type=and} इति समुदायैः आचर्यमाणः उत्सवः।}} * {{सर्वैः आचर्यमाणः उत्सवः।}}"
   }
 }

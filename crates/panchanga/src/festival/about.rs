@@ -124,4 +124,61 @@ mod tests {
             }
         }
     }
+
+    /// Every described festival is said in Nepali, Hindi and Sanskrit, its
+    /// `about` and its acts holding no Latin letter: none of them keeps a
+    /// name in Latin (#530).
+    #[test]
+    fn every_description_is_said_in_devanagari() -> Result<(), Box<dyn std::error::Error>> {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../intl/i18n");
+        let english: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(
+            root.join("en-Latn/sdk.entity.json"),
+        )?)?;
+        let described: Vec<&FestivalFacts> = FestivalFacts::all()
+            .iter()
+            .filter(|facts| {
+                english
+                    .get("festival")
+                    .and_then(|festivals| festivals.get(&facts.key))
+                    .and_then(|entry| entry.get("about"))
+                    .is_some()
+            })
+            .collect();
+        assert!(
+            described.len() >= 42,
+            "{} described in English",
+            described.len()
+        );
+        for locale in ["ne-Deva-NP", "hi-Deva-IN", "sa-Deva"] {
+            let text = std::fs::read_to_string(root.join(locale).join("sdk.entity.json"))?;
+            let entities: serde_json::Value = serde_json::from_str(&text)?;
+            let said = |kind: &str, key: &str, form: &str| {
+                entities
+                    .get(kind)
+                    .and_then(|kind| kind.get(key))
+                    .and_then(|entry| entry.get(form))
+                    .and_then(serde_json::Value::as_str)
+                    .map(str::to_owned)
+            };
+            for facts in described.iter().copied() {
+                let about = said("festival", &facts.key, "about");
+                assert!(
+                    about
+                        .as_ref()
+                        .is_some_and(|about| !about.chars().any(|c| c.is_ascii_alphabetic())),
+                    "{locale} {}: {about:?}",
+                    facts.key
+                );
+                for act in &facts.observance {
+                    let name = said("observance", act, "name");
+                    assert!(
+                        name.as_ref()
+                            .is_some_and(|name| !name.chars().any(|c| c.is_ascii_alphabetic())),
+                        "{locale} {act}: {name:?}"
+                    );
+                }
+            }
+        }
+        Ok(())
+    }
 }

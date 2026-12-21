@@ -151,5 +151,10 @@
         "NOT_GOOD": ".input {$graha :entity kind=graha} .input {$house :integer} .input {$variant :integer cycle=2} .match $variant 0 {{इस वर्ष {$graha} {sdk.voice.rashifal.nth :msg} भाव में: {sdk.voice.rashifal.theme :msg} में धैर्य चाहिए।}} * {{इस वर्ष {$graha} {sdk.voice.rashifal.nth :msg} भाव में होने से {sdk.voice.rashifal.theme :msg} पर स्थिर ध्यान दें।}}"
       }
     }
+  },
+  "festival": {
+    "about": ".input {$festival :entity kind=festival form=about} {{{$festival}}}",
+    "observance": ".input {$act :entity kind=observance} {{{$act}}}",
+    "who": ".input {$shape :string} .match $shape t_c_r {{{$regions :list type=and} में {$communities :list type=and} समुदाय द्वारा मनाया जाने वाला {$tradition :entity kind=tradition} पर्व।}} t_cs_r {{{$regions :list type=and} में {$communities :list type=and} समुदायों द्वारा मनाया जाने वाला {$tradition :entity kind=tradition} पर्व।}} t_r {{{$regions :list type=and} में मनाया जाने वाला {$tradition :entity kind=tradition} पर्व।}} c_r {{{$regions :list type=and} में {$communities :list type=and} समुदाय द्वारा मनाया जाने वाला पर्व।}} cs_r {{{$regions :list type=and} में {$communities :list type=and} समुदायों द्वारा मनाया जाने वाला पर्व।}} r {{{$regions :list type=and} में मनाया जाने वाला पर्व।}} t_c {{{$communities :list type=and} समुदाय द्वारा मनाया जाने वाला {$tradition :entity kind=tradition} पर्व।}} t_cs {{{$communities :list type=and} समुदायों द्वारा मनाया जाने वाला {$tradition :entity kind=tradition} पर्व।}} t {{{$tradition :entity kind=tradition} पर्व।}} c {{{$communities :list type=and} समुदाय द्वारा मनाया जाने वाला पर्व।}} cs {{{$communities :list type=and} समुदायों द्वारा मनाया जाने वाला पर्व।}} * {{सबके द्वारा मनाया जाने वाला पर्व।}}"
   }
 }
