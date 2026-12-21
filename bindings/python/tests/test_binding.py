@@ -230,6 +230,25 @@ class AContext(WithLibrary):
     def tearDown(self) -> None:
         self.ctx.close()
 
+    def test_the_almanac_entries_answer_and_refuse_by_their_own_names(self) -> None:
+        # `record` reaches these through `record_answer`; each also has an
+        # entry of its own, answered and refused here.
+        inner = self.ctx.inner
+        place = {"latitudeDeg": 27.7172, "longitudeDeg": 85.324, "altitudeM": 1400.0, "utcOffsetSeconds": 20700}
+        day = {"year": 2026, "month": 12, "day": 1}
+        calls: Dict[str, Tuple[Callable[[str], str], Dict[str, Any]]] = {
+            "sun crossings": (inner.almanac_sun_crossings, {"first": day, "altitudesDeg": [-6.0], **place}),
+            "limb details": (inner.almanac_limb_details, {"first": day, **place}),
+            "range spans": (inner.almanac_range_spans, {"first": day, "kinds": ["RIKTA"], **place}),
+            "sky state": (inner.almanac_sky_state, {"instants": [2461375.5], **place}),
+            "day series": (inner.almanac_day_series, {"date": day, **place}),
+        }
+        for name, (call, request) in calls.items():
+            with self.subTest(name):
+                self.assertIn("value", json.loads(call(json.dumps(request))))
+                with self.assertRaises(TeistroError):
+                    call(json.dumps({**request, "latitudeDeg": 91.0}))
+
     def test_a_short_tag_finds_the_locale_it_means(self) -> None:
         with self.teistro.context(locale="ne", test_provider=True) as ctx:
             self.assertEqual(ctx.intl.locale, "ne-Deva-NP")
