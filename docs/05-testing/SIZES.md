@@ -26,7 +26,7 @@ A native library is loaded, not downloaded, so only the wasm modules are held to
 | module | module | gzipped | budget, gzipped | left | glue | glue, gzipped |
 |---|--:|--:|--:|--:|--:|--:|
 | `full` | 19 884 503 | 4 866 064 | 4 910 000 | 0.9% | 199 196 | 39 384 |
-| `panchanga` | 11 012 809 | 3 064 622 | 3 030 000 | -1.1% | 199 196 | 39 384 |
+| `panchanga` | 11 012 809 | 3 064 622 | 3 130 000 | 2.1% | 199 196 | 39 384 |
 
 ## Bundled
 
@@ -106,3 +106,4 @@ A wasm module's budget is held both ways by `cargo xtask check-wasm`: over it fa
 | 2026-11-30 | `46462004281` | `panchanga` | 10 365 394 | 2 893 325 | rc.12: the strict reader (SR-159), the about texts' acts and the batch's festivals grow the full module 4.47 to 4.70 MB and panchanga's 2.73 to 2.89 MB gzipped (verify 46462004281) |
 | 2026-12-01 | `46690804003` | `panchanga` | 10 605 720 | 2 970 273 | SR-117 value labels: each closed knob's values named in four locales |
 | 2026-12-02 | `46778626619` | `full` | 19 661 495 | 4 812 909 | Mean planets under drik (SR-111) and consumer profiles (SR-109) grow the full wasm module by 0.2% raw and 0.5% gzip. |
+| 2026-12-21 | `50689448445` | `panchanga` | 11 012 809 | 3 064 622 | rc.16's sky grids (precession and complementary terms) and the brief day with almanac.daySeries grow the panchanga module 2.0% and its glue 5.2% |

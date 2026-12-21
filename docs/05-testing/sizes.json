@@ -305,8 +305,8 @@
     {
       "subject": "panchanga",
       "artefact": "module",
-      "raw": 10820000,
-      "gzip": 3030000
+      "raw": 11240000,
+      "gzip": 3130000
     },
     {
       "subject": "@teistro/compat",
@@ -801,6 +801,15 @@
       "raw": 19661495,
       "gzip": 4812909,
       "why": "Mean planets under drik (SR-111) and consumer profiles (SR-109) grow the full wasm module by 0.2% raw and 0.5% gzip."
+    },
+    {
+      "run": "50689448445",
+      "date": "2026-12-21",
+      "subject": "panchanga",
+      "artefact": "module",
+      "raw": 11012809,
+      "gzip": 3064622,
+      "why": "rc.16's sky grids (precession and complementary terms) and the brief day with almanac.daySeries grow the panchanga module 2.0% and its glue 5.2%"
     }
   ]
 }
