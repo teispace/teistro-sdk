@@ -40,7 +40,7 @@ const SPANS: [(Day, Day); 8] = [
 
 /// What the committee printed for the fitted rules: the Vikram year, the
 /// rule, the Gregorian day, and the page and the words it prints.
-static PRINTED: [(i32, &str, Day, &str); 634] = [
+static PRINTED: [(i32, &str, Day, &str); 632] = [
     (
         2082,
         "VARUTHINI_EKADASHI",
@@ -1469,18 +1469,6 @@ static PRINTED: [(i32, &str, Day, &str); 634] = [
         "UTPATTIKA_EKADASHI",
         (2026, 12, 4),
         "p. 18: उत्पत्तिका एकादशीव्रत",
-    ),
-    (
-        2082,
-        "BALA_CHATURDASHI_BALA",
-        (2025, 11, 19),
-        "p. 16: बालाचतुर्दशी",
-    ),
-    (
-        2083,
-        "BALA_CHATURDASHI_BALA",
-        (2026, 12, 7),
-        "p. 18: बालाचतुर्दशी",
     ),
     (
         2082,

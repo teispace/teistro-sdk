@@ -3048,7 +3048,7 @@ impl Observances {
     ///
     /// assert_eq!(Observances::MEMBERS[0], ("observances", "month", Kind::Masa));
     /// ```
-    pub const MEMBERS: [(&'static str, &'static str, Kind); 57] = [
+    pub const MEMBERS: [(&'static str, &'static str, Kind); 60] = [
         ("observances", "month", Kind::Masa),
         ("observances", "day.calendar", Kind::Calendar),
         ("observances", "day.era.era", Kind::Era),
@@ -3102,6 +3102,13 @@ impl Observances {
         ("holidays", "runs.first.era.era", Kind::Era),
         ("holidays", "runs.last.calendar", Kind::Calendar),
         ("holidays", "runs.last.era.era", Kind::Era),
+        ("holidays", "holiday.first.calendar", Kind::Calendar),
+        ("holidays", "holiday.last.calendar", Kind::Calendar),
+        (
+            "holidays",
+            "holiday.changes.document.decided.calendar",
+            Kind::Calendar,
+        ),
         ("groups", "first.calendar", Kind::Calendar),
         ("groups", "first.era.era", Kind::Era),
         ("groups", "last.calendar", Kind::Calendar),

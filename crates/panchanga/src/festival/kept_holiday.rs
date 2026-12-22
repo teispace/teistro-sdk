@@ -211,17 +211,20 @@ impl HolidaySet {
     /// holiday a source says was not yet kept.
     ///
     /// ```
-    /// use teistro_calendar::{CalendarSystem, Gregorian};
+    /// use teistro_calendar::{CalendarDate, CalendarSystem, Gregorian};
+    /// use teistro_core::catalogue::Calendar;
     /// use teistro_panchanga::festival::{HolidayBasis, HolidaySet, Observances};
     ///
-    /// let on = |month, day| Gregorian.fixed_of(&Gregorian.date(2026, month, day)?);
+    /// let on = |month, day| {
+    ///     Gregorian.fixed_of(&CalendarDate::defined(Calendar::Gregorian, 2026, month, day))
+    /// };
     /// // Asoj 31 to Kartik 6, 2083: the notice's own Dashain.
     /// let kept = HolidaySet::NepalGazette.kept(
     ///     &Observances::default(), &Gregorian, (on(10, 20)?, on(10, 21)?))?;
     /// assert_eq!(kept.len(), 1);
     /// assert_eq!(kept[0].basis, HolidayBasis::Published);
     /// assert_eq!(kept[0].holiday.group.as_deref(), Some("DASHAIN"));
-    /// assert_eq!(kept[0].runs[0].first.to_string(), "2026-10-17");
+    /// assert_eq!(kept[0].runs[0].first.to_string(), "GREGORIAN 2026-10-17");
     /// # Ok::<(), teistro_core::error::Error>(())
     /// ```
     ///
@@ -234,7 +237,7 @@ impl HolidaySet {
         calendar: &dyn CalendarSystem,
         (first, last): (FixedDay, FixedDay),
     ) -> Result<Vec<KeptHoliday>, Error> {
-        let days = self.festival_years(found, calendar)?;
+        let days = Self::festival_years(found, calendar)?;
         let none = YearDays::new();
         let mut kept = Vec::new();
         for year in year_of(first)?..=year_of(last)? {
@@ -270,7 +273,7 @@ impl HolidaySet {
         let Some(notice) = self.notice(follows) else {
             return Ok(Vec::new());
         };
-        let days = self.festival_years(found, calendar)?;
+        let days = Self::festival_years(found, calendar)?;
         let mut kept = Vec::new();
         if let Some(on) = days.get(&year) {
             self.following(notice, year, on, &mut kept);
@@ -284,7 +287,6 @@ impl HolidaySet {
 
     /// Each festival's days `found` gives, by Bikram Sambat year.
     fn festival_years<'a>(
-        self,
         found: &'a Observances,
         calendar: &dyn CalendarSystem,
     ) -> Result<BTreeMap<i32, YearDays<'a>>, Error> {
@@ -366,7 +368,7 @@ impl HolidaySet {
             if let Some(scope) = listed.changes.iter().find_map(|change| change.scope_before) {
                 holiday.scope = scope;
             }
-            holiday.source = listed.clause_source.clone();
+            holiday.source.clone_from(&listed.clause_source);
             let mut place = |runs, parted| {
                 kept.push(Placed {
                     basis,
