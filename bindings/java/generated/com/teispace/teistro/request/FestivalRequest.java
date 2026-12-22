@@ -13,13 +13,14 @@ import java.util.Objects;
  *
  * @param groups Festival groups, each put in place of a pack's group of its key or added after them: a festival kept over several rules' days, whose spans the answer gives (`03-design/festival-groups.md`). Null leaves the SDK's default.
  * @param hijriOffset The days the tabular Hijri calendar is moved toward a sighting, −2 to 2, for the rules kept on its dates: under 1 a day is read as the table reads the next, so a month begins a day earlier. A published set's day still lays over the moved one; none when left out. Null leaves the SDK's default.
+ * @param holidays The government's holidays to answer beside the festivals, by set: a year with a notice gives the notice's, any other the nearest notice's clauses on that year's days, marked expected; none when left out. Null leaves the SDK's default.
  * @param meta What a caller lays over the meta of the rules of each key: each field given replaces the rule's, a tier among them. Null leaves the SDK's default.
  * @param only What the answer keeps, by the rules' `meta`; every rule when left out. Null leaves the SDK's default.
  * @param order How a day's observances are listed: `SIGNIFICANCE` when left out. Null leaves the SDK's default.
  * @param published The published sets laid over the answer, a later one's entry replacing an earlier one's for the same occurrence. Null leaves the SDK's default.
  * @param rules The rules: a pack's name, or a list of names and rules spelt out.
  */
-public record FestivalRequest(List<FestivalGroup> groups, Integer hijriOffset, Map<String, MetaPatch> meta, MetaFilter only, DayOrder order, List<PublishedSet> published, FestivalRules rules) implements RequestJson {
+public record FestivalRequest(List<FestivalGroup> groups, Integer hijriOffset, HolidaySet holidays, Map<String, MetaPatch> meta, MetaFilter only, DayOrder order, List<PublishedSet> published, FestivalRules rules) implements RequestJson {
     /**
      * Checks a required field is present and a whole number fits its width, and
      * copies a list or a map so the record's own cannot change.
@@ -44,7 +45,7 @@ public record FestivalRequest(List<FestivalGroup> groups, Integer hijriOffset, M
      * @param rules The rules: a pack's name, or a list of names and rules spelt out.
      */
     public FestivalRequest(FestivalRules rules) {
-        this(null, null, null, null, null, null, rules);
+        this(null, null, null, null, null, null, null, rules);
     }
 
     /**
@@ -61,6 +62,7 @@ public record FestivalRequest(List<FestivalGroup> groups, Integer hijriOffset, M
     public static final class Builder {
         private List<FestivalGroup> groups;
         private Integer hijriOffset;
+        private HolidaySet holidays;
         private Map<String, MetaPatch> meta;
         private MetaFilter only;
         private DayOrder order;
@@ -88,6 +90,17 @@ public record FestivalRequest(List<FestivalGroup> groups, Integer hijriOffset, M
          */
         public Builder hijriOffset(int hijriOffset) {
             this.hijriOffset = hijriOffset;
+            return this;
+        }
+
+        /**
+         * Sets {@code holidays}.
+         *
+         * @param holidays The government's holidays to answer beside the festivals, by set: a year with a notice gives the notice's, any other the nearest notice's clauses on that year's days, marked expected; none when left out. Null leaves the SDK's default.
+         * @return this builder
+         */
+        public Builder holidays(HolidaySet holidays) {
+            this.holidays = holidays;
             return this;
         }
 
@@ -153,7 +166,7 @@ public record FestivalRequest(List<FestivalGroup> groups, Integer hijriOffset, M
          * @throws NullPointerException naming a required field left unset
          */
         public FestivalRequest build() {
-            return new FestivalRequest(groups, hijriOffset, meta, only, order, published, rules);
+            return new FestivalRequest(groups, hijriOffset, holidays, meta, only, order, published, rules);
         }
     }
 
@@ -169,6 +182,7 @@ public record FestivalRequest(List<FestivalGroup> groups, Integer hijriOffset, M
         return new FestivalRequest(
             Read.orNull(json.get("groups"), present -> Read.list(present, "FestivalRequest.groups", item0 -> FestivalGroup.of(item0))),
             Read.orNull(json.get("hijriOffset"), present -> Read.int32(present, "FestivalRequest.hijriOffset")),
+            Read.orNull(json.get("holidays"), present -> Read.member(present, "FestivalRequest.holidays", HolidaySet::byKey)),
             Read.orNull(json.get("meta"), present -> Read.map(present, "FestivalRequest.meta", value0 -> MetaPatch.of(value0))),
             Read.orNull(json.get("only"), present -> MetaFilter.of(present)),
             Read.orNull(json.get("order"), present -> Read.member(present, "FestivalRequest.order", DayOrder::byKey)),
@@ -184,6 +198,9 @@ public record FestivalRequest(List<FestivalGroup> groups, Integer hijriOffset, M
         }
         if (hijriOffset != null) {
             json.put("hijriOffset", hijriOffset);
+        }
+        if (holidays != null) {
+            json.put("holidays", holidays.toJson());
         }
         if (meta != null) {
             json.put("meta", Read.mapValues(meta, value0 -> value0.toJson()));

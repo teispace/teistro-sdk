@@ -5285,6 +5285,7 @@ void main() {
         ],
         plans: true,
         readings: true,
+        sadeSati: true,
       ).toJson(),
     );
   });

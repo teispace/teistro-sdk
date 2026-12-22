@@ -26,7 +26,11 @@ public enum AnniversaryKind implements RequestJson {
     /**
      * Any other event a family keeps by the tithi, a wedding or a founding: the window the request states, sunrise by default, judged by share, in the ordinary month. No text rules on it, so it ships as a convention (`anniversary.event`, C911), read from the janma tithi's.
      */
-    EVENT("EVENT");
+    EVENT("EVENT"),
+    /**
+     * A family's own fast kept by the tithi, a vow taken on a death or a birth (#559): the tithi at sunrise, the earlier when both sunrises hold it, in the ordinary month. No text in hand rules on a private vow's day, so it ships as a convention (`anniversary.vrata`), read as a janma tithi is. A month's Ekadashi is its own rite, with its parana: the Ekadashi rules' (`EKADASHI_SMARTA`, `EKADASHI_VAISHNAVA`).
+     */
+    VRATA("VRATA");
 
     private final String key;
 

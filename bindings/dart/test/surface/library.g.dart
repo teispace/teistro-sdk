@@ -712,7 +712,8 @@ final List<Surface> requests = [
     Param('periods', ListOf(Named('PeriodAsked'), (items) => List<PeriodAsked>.from(items))),
     Param('plans', Scalar('bool')),
     Param('readings', Scalar('bool')),
-  ], fields: (v) => [v.baseline, v.periods, v.plans, v.readings]),
+    Param('sadeSati', Scalar('bool')),
+  ], fields: (v) => [v.baseline, v.periods, v.plans, v.readings, v.sadeSati]),
   Built<RelocationRequest>('RelocationRequest', RelocationRequest.new, [
     Param('houseSystem', Named('HouseSystem')),
     Param('instant', Scalar('double')),
@@ -1439,6 +1440,7 @@ final List<Surface> requests = [
     Param('members', ListOf(Scalar('String'), (items) => List<String>.from(items))),
     Param('source', Scalar('String')),
   ], fields: (v) => [v.key, v.main, v.members, v.source]),
+  KeySet<HolidaySet>('HolidaySet', HolidaySet.values, (m) => m.key),
   Built<MetaPatch>('MetaPatch', MetaPatch.new, [
     Param('communities', ListOf(Scalar('String'), (items) => List<String>.from(items))),
     Param('fast', ListOf(Named('VrataFast'), (items) => List<VrataFast>.from(items))),

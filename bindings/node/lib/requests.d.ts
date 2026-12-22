@@ -1366,6 +1366,10 @@ export interface BatchAsked {
    * Whether each sign's period is said in the reading voice, for the period `baseline` names (`03-design/rashifal-reading.md`).
    */
   readonly readings?: boolean;
+  /**
+   * Whether each sign's Sade Satis and smaller spells reaching into the period are answered, whole and with their phases' dates.
+   */
+  readonly sadeSati?: boolean;
 }
 
 /**
@@ -2359,6 +2363,10 @@ export interface FestivalRequest {
    * The days the tabular Hijri calendar is moved toward a sighting, −2 to 2, for the rules kept on its dates: under 1 a day is read as the table reads the next, so a month begins a day earlier. A published set's day still lays over the moved one; none when left out.
    */
   readonly hijriOffset?: number | null;
+  /**
+   * The government's holidays to answer beside the festivals, by set: a year with a notice gives the notice's, any other the nearest notice's clauses on that year's days, marked expected; none when left out.
+   */
+  readonly holidays?: HolidaySet | null;
   /**
    * What a caller lays over the meta of the rules of each key: each field given replaces the rule's, a tier among them.
    */
@@ -4069,8 +4077,9 @@ export interface JanmaOptions {
  * `PARVANA`: The parvana, for the ancestors together: the aparahna (DS p. 266).
  * `JANMA_TITHI`: A birthday by the tithi: the sunrise tithi (NS p. 531, C670), in the ordinary month (DS, C671).
  * `EVENT`: Any other event a family keeps by the tithi, a wedding or a founding: the window the request states, sunrise by default, judged by share, in the ordinary month. No text rules on it, so it ships as a convention (`anniversary.event`, C911), read from the janma tithi's.
+ * `VRATA`: A family's own fast kept by the tithi, a vow taken on a death or a birth (#559): the tithi at sunrise, the earlier when both sunrises hold it, in the ordinary month. No text in hand rules on a private vow's day, so it ships as a convention (`anniversary.vrata`), read as a janma tithi is. A month's Ekadashi is its own rite, with its parana: the Ekadashi rules' (`EKADASHI_SMARTA`, `EKADASHI_VAISHNAVA`).
  */
-export type AnniversaryKind = 'SHRADDHA' | 'EKODDISHTA' | 'PARVANA' | 'JANMA_TITHI' | 'EVENT';
+export type AnniversaryKind = 'SHRADDHA' | 'EKODDISHTA' | 'PARVANA' | 'JANMA_TITHI' | 'EVENT' | 'VRATA';
 
 /**
  * Where an anniversary is counted from.
@@ -4665,6 +4674,13 @@ export interface FestivalGroup {
    */
   readonly source: string;
 }
+
+/**
+ * A government's list of holidays the SDK ships.
+ *
+ * `NEPAL_GAZETTE`: Nepal's public, festival and substitute holidays, as the Ministry of Home Affairs' yearly notice in the Nepal Gazette (part 5) lists them, for every Bikram Sambat year from 2076 to 2083, with the later notices amending a year's.
+ */
+export type HolidaySet = 'NEPAL_GAZETTE';
 
 /**
  * The fields of a [`FestivalMeta`] a caller lays over a rule's own (`03-design/festival-metadata.md` §7): each one given replaces the rule's, and each left out keeps it. A tier given is marked as the caller's own.
@@ -9070,7 +9086,7 @@ export interface FollowingRule {
    */
   readonly after: string;
   /**
-   * What the rule's day rests on (#537), as [`FestivalRule::basis`] says: a counted day rests on the print that counts it, or on a text that does.
+   * What the rule's day rests on (#537), as [`super::FestivalRule::basis`] says: a counted day rests on the print that counts it, or on a text that does.
    */
   readonly basis?: Member<catalogue.RuleBasis> | null;
   /**

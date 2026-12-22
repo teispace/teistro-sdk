@@ -6,7 +6,7 @@ package com.teispace.teistro;
 import java.util.Optional;
 
 /**
- * A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name. Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA_RITE &lt;&lt; 16) | member`.
+ * A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name. `nepal_barred` and `nepal_kept` are Nepal's practice by the lists its committee decides (#529): of an adhika month, Chaturmas, Kharmas and Pitru paksha, those no printed day of the rite falls in, where so many days would hardly all miss it by chance, and those one does. A period in neither is one the lists do not settle. Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA_RITE &lt;&lt; 16) | member`.
  */
 public enum MuhurtaRite implements Catalogued {
     /**

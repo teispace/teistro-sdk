@@ -2375,6 +2375,7 @@ final class BatchAsked extends _Request {
     required this.periods,
     this.plans = false,
     this.readings = false,
+    this.sadeSati = false,
   });
 
   final BaselinePeriod? baseline;
@@ -2387,16 +2388,20 @@ final class BatchAsked extends _Request {
   /// Whether each sign's period is said in the reading voice, for the period `baseline` names (`03-design/rashifal-reading.md`).
   final bool readings;
 
+  /// Whether each sign's Sade Satis and smaller spells reaching into the period are answered, whole and with their phases' dates.
+  final bool sadeSati;
+
   @override
   Map<String, Object?> get _wire => <String, Object?>{
     if (baseline case final baselineValue?) 'baseline': baselineValue.key,
     'periods': [for (final e0 in periods) e0._wire],
     'plans': plans,
     'readings': readings,
+    'sadeSati': sadeSati,
   };
 
   @override
-  List<Object?> get _fields => [baseline, periods, plans, readings];
+  List<Object?> get _fields => [baseline, periods, plans, readings, sadeSati];
 }
 
 /// A chart's instant recast at other places.
@@ -5879,7 +5884,9 @@ enum AnniversaryKind implements _Keyed {
   /// A birthday by the tithi: the sunrise tithi (NS p. 531, C670), in the ordinary month (DS, C671).
   janmaTithi('JANMA_TITHI'),
   /// Any other event a family keeps by the tithi, a wedding or a founding: the window the request states, sunrise by default, judged by share, in the ordinary month. No text rules on it, so it ships as a convention (`anniversary.event`, C911), read from the janma tithi's.
-  event('EVENT');
+  event('EVENT'),
+  /// A family's own fast kept by the tithi, a vow taken on a death or a birth (#559): the tithi at sunrise, the earlier when both sunrises hold it, in the ordinary month. No text in hand rules on a private vow's day, so it ships as a convention (`anniversary.vrata`), read as a janma tithi is. A month's Ekadashi is its own rite, with its parana: the Ekadashi rules' (`EKADASHI_SMARTA`, `EKADASHI_VAISHNAVA`).
+  vrata('VRATA');
 
   const AnniversaryKind(this.key);
 
@@ -6733,6 +6740,18 @@ final class FestivalGroup extends _Request {
 
   @override
   List<Object?> get _fields => [key, main, members, source];
+}
+
+/// A government's list of holidays the SDK ships.
+enum HolidaySet implements _Keyed {
+  /// Nepal's public, festival and substitute holidays, as the Ministry of Home Affairs' yearly notice in the Nepal Gazette (part 5) lists them, for every Bikram Sambat year from 2076 to 2083, with the later notices amending a year's.
+  nepalGazette('NEPAL_GAZETTE');
+
+  const HolidaySet(this.key);
+
+  /// The key the wire spells it with.
+  @override
+  final String key;
 }
 
 /// The fields of a [`FestivalMeta`] a caller lays over a rule's own (`03-design/festival-metadata.md` §7): each one given replaces the rule's, and each left out keeps it. A tier given is marked as the caller's own.
@@ -13565,7 +13584,7 @@ final class FollowingRule extends _Request {
   /// The key of the karmakala rule whose day it counts from.
   final String after;
 
-  /// What the rule's day rests on (#537), as [`FestivalRule::basis`] says: a counted day rests on the print that counts it, or on a text that does.
+  /// What the rule's day rests on (#537), as [`super::FestivalRule::basis`] says: a counted day rests on the print that counts it, or on a text that does.
   final RuleBasis? basis;
 
   /// How many civil days after that day, 0 for the same day and a negative count for the days before it, at most [`FollowingRule::MOST_DAYS`] either way.
