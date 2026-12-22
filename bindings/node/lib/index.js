@@ -6914,6 +6914,7 @@ function festivalsFrom(json) {
     unplaced: (value.unplaced ?? []).map((entry) => ({ ...entry, day: dateFrom(entry.day) })),
     applied: value.applied ?? [],
     groups: (value.groups ?? []).map(groupSpanFrom),
+    holidays: (value.holidays ?? []).map(keptHolidayFrom),
     provenance: decodeProvenance(provenance),
   });
 }
@@ -6933,6 +6934,23 @@ function groupSpanFrom(span) {
     last: dateFrom(span.last),
     members: span.members.map((member) => ({ rule: member.rule, day: member.day ? dateFrom(member.day) : null })),
     days: span.days.map((day) => ({ ...day, day: dateFrom(day.day) })),
+  };
+}
+
+/**
+ * A holiday on its days as a festival answer writes it
+ * (`03-design/nepal-gazette-holidays.md` §7), each run's dates in the shape
+ * every other date here has and what the answer leaves out written empty.
+ *
+ * @param {object} kept
+ * @returns {object}
+ */
+function keptHolidayFrom(kept) {
+  return {
+    ...kept,
+    holiday: { regions: [], districts: [], communities: [], changes: [], ...kept.holiday },
+    runs: kept.runs.map((run) => ({ first: dateFrom(run.first), last: dateFrom(run.last) })),
+    parted: kept.parted ?? false,
   };
 }
 

@@ -100,6 +100,7 @@ final List<Surface> _facades = [
         (items) => List<Map<String, Object?>>.from(items),
       ),
     ),
+    const Param('holidays', Named('HolidaySet')),
   ]),
   Built<FestivalWindow>('FestivalWindow', FestivalWindow.new, const [
     Param('window', Scalar('String')),

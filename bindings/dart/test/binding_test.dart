@@ -1195,6 +1195,66 @@ void main() {
     ctx.dispose();
   });
 
+  test('a festival answer carries the holidays it was asked for', () {
+    final ctx = teistro.context(
+      profile: 'nepali-committee',
+      ephemeris: const [NamedEphemeris(Ephemeris.suryaSiddhanta)],
+    );
+    List<KeptHoliday> held(int year, String group, HolidaySet? holidays) {
+      final day = Calendar.bikramSambat.date(year, 7, 1);
+      return ctx.almanac
+          .festivals(
+            from: day,
+            to: day,
+            place: Observer(
+              latitudeDeg: Latitude(27.7172),
+              longitudeDeg: Longitude(85.324),
+              altitudeM: Altitude(1400),
+            ),
+            utcOffsetSeconds: 20700,
+            festivals: FestivalRequest(
+              rules: FestivalPack.nepalPanchanga,
+              holidays: holidays,
+            ),
+          )
+          .holidays
+          .where((kept) => kept.holiday.group == group)
+          .toList();
+    }
+
+    List<List<int>> days(KeptHoliday kept) => [
+      for (final run in kept.runs)
+        [run.first.month, run.first.day, run.last.month, run.last.day],
+    ];
+
+    // BS 2083's Dashain as its notice prints it, Asoj 31 to Kartik 6.
+    final dashain = held(2083, 'DASHAIN', HolidaySet.nepalGazette).single;
+    expect(dashain.basis, HolidayBasis.published);
+    expect(dashain.follows, isNull);
+    expect(dashain.parted, isFalse);
+    expect(days(dashain), [
+      [6, 31, 7, 6],
+    ]);
+    expect(dashain.holiday.scope, HolidayScope.national);
+    expect(
+      [dashain.holiday.first!.calendar, dashain.holiday.first!.day],
+      [Calendar.bikramSambat, 31],
+    );
+    expect(dashain.holiday.changes, isEmpty);
+    // BS 2085's Tihar, which no notice lists, parted by the leap Kartik.
+    final tihar = held(2085, 'TIHAR', HolidaySet.nepalGazette).single;
+    expect(tihar.basis, HolidayBasis.expected);
+    expect(tihar.follows, 2083);
+    expect(tihar.parted, isTrue);
+    expect(days(tihar), [
+      [7, 1, 7, 1],
+      [8, 2, 8, 4],
+    ]);
+    expect(tihar.holiday.first, isNull);
+    expect(held(2083, 'DASHAIN', null), isEmpty);
+    ctx.dispose();
+  });
+
   test('a festival group spans its members and marks a gap day', () {
     final ctx = teistro.context(
       profile: 'nepali-committee',

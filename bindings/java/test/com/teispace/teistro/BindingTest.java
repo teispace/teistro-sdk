@@ -927,6 +927,40 @@ public final class BindingTest {
             }
         });
 
+        // Holidays (nepal-gazette-holidays.md §7): BS 2083's Dashain as
+        // its notice prints it, Asoj 31 to Kartik 6, and BS 2085's Tihar,
+        // which no notice lists, parted by the leap Kartik.
+        tests.put("a festival answer carries the holidays it was asked for", () -> {
+            Observer kathmandu = new Observer(new Longitude(85.324), new Latitude(27.7172), new Altitude(1400));
+            try (Context committee = teistro.context(ContextOptions.builder().profile("nepali-committee")
+                    .ephemeris(Ephemeris.SURYA_SIDDHANTA).build())) {
+                java.util.function.BiFunction<Integer, String, KeptHoliday> held = (year, group) -> {
+                    CalendarDate day = Civil.date(Calendar.BIKRAM_SAMBAT, year, 7, 1);
+                    return committee.almanac().festivals(day, day, kathmandu, 20_700,
+                            new com.teispace.teistro.request.FestivalRequest(null, null,
+                                    com.teispace.teistro.request.HolidaySet.NEPAL_GAZETTE, null, null, null, null,
+                                    com.teispace.teistro.request.FestivalRules.NEPAL_PANCHANGA))
+                            .holidays().stream().filter(k -> group.equals(k.holiday().group())).findFirst()
+                            .orElseThrow();
+                };
+                java.util.function.Function<KeptHoliday, List<List<Integer>>> days = kept -> kept.runs().stream()
+                        .map(r -> List.of(r.first().month(), r.first().day(), r.last().month(), r.last().day()))
+                        .toList();
+                KeptHoliday dashain = held.apply(2083, "DASHAIN");
+                same(KeptHoliday.Basis.PUBLISHED, dashain.basis(), "the year's own notice");
+                same(true, dashain.follows() == null, "no other year's notice followed");
+                same(List.of(List.of(6, 31, 7, 6)), days.apply(dashain), "Dashain's printed days");
+                same(HolidayScope.NATIONAL, dashain.holiday().scope(), "for everyone");
+                same(31, dashain.holiday().first().day(), "the first day printed");
+                KeptHoliday tihar = held.apply(2085, "TIHAR");
+                same(KeptHoliday.Basis.EXPECTED, tihar.basis(), "no notice of its own");
+                same(2083, tihar.follows(), "the latest notice followed");
+                same(true, tihar.parted(), "a leap month parts it");
+                same(List.of(List.of(7, 1, 7, 1), List.of(8, 2, 8, 4)), days.apply(tihar), "two runs");
+                same(true, tihar.holiday().first() == null, "no printed day");
+            }
+        });
+
         // Festival groups (festival-groups.md): Kartik 23, 2083 alone
         // answers Tihar's whole span, the 9th the cows' worship (C2301);
         // the next Dashain from 1 January 2026 runs 11 to 25 October with
@@ -2640,7 +2674,7 @@ public final class BindingTest {
                     var set = new com.teispace.teistro.request.PublishedSet(entries, "teistro.published/1", "np-2082",
                             "a patro printed in Nepal", 2);
                     FestivalAnswer answer = sky.almanac().festivals(navamiFrom, navamiTo, kathmandu, 20_700,
-                            new com.teispace.teistro.request.FestivalRequest(null, null, null, null, null, List.of(set), com.teispace.teistro.request.FestivalRules.DHARMASINDHU));
+                            new com.teispace.teistro.request.FestivalRequest(null, null, null, null, null, null, List.of(set), com.teispace.teistro.request.FestivalRules.DHARMASINDHU));
                     FestivalObservance moved = answer.observances().stream()
                             .filter(o -> o.rule().equals("MAHA_NAVAMI")).findFirst().orElseThrow();
                     same(new Published("PUBLISHED", "a patro printed in Nepal", "np-2082", 2, "p. 1", navami.day(), null),
@@ -2665,7 +2699,7 @@ public final class BindingTest {
                                     "NO_SUCH_RULE", "p. 1")),
                             "teistro.published/1", "np-2082", "a patro printed in Nepal", 2);
                     TeistroException strayed = refusal(() -> sky.almanac().festivals(navamiFrom, navamiTo, kathmandu,
-                            20_700, new com.teispace.teistro.request.FestivalRequest(null, null, null, null, null, List.of(stray), com.teispace.teistro.request.FestivalRules.DHARMASINDHU)));
+                            20_700, new com.teispace.teistro.request.FestivalRequest(null, null, null, null, null, null, List.of(stray), com.teispace.teistro.request.FestivalRules.DHARMASINDHU)));
                     same("festivals.published[0].entries[0].rule", strayed.field(), "a SET naming no carried rule");
                 }
                 // Why a published day differs (published-overrides.md §4): the
@@ -2687,7 +2721,7 @@ public final class BindingTest {
                                     && Math.abs(fixed.applyAsLong(p[0].day()) - fixed.applyAsLong(p[1].day())) <= 3)
                             .findFirst().orElseThrow();
                     java.util.function.Function<CalendarDate, com.teispace.teistro.request.FestivalRequest> published =
-                            d -> new com.teispace.teistro.request.FestivalRequest(null, null, null, null, null, List.of(
+                            d -> new com.teispace.teistro.request.FestivalRequest(null, null, null, null, null, null, List.of(
                                     new com.teispace.teistro.request.PublishedSet(List.of(
                                             new com.teispace.teistro.request.PublishedEntrySet(
                                                     new com.teispace.teistro.request.CalendarDay(Calendar.GREGORIAN,

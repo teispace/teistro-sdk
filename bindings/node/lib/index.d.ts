@@ -6335,6 +6335,21 @@ export interface FestivalRequest {
    */
   readonly hijriOffset?: -2 | -1 | 0 | 1 | 2 | null;
   /**
+   * The government's list whose holidays the answer gives on the
+   * festivals' own days; none when left out.
+   */
+  readonly holidays?: import('./requests.js').HolidaySet | null;
+  /**
+   * A patch laid on a key's values, its tier among them, by key; a key the
+   * rules do not hold is refused (`03-design/festival-metadata.md` §7).
+   */
+  readonly meta?: Readonly<Record<string, import('./requests.js').MetaPatch>>;
+  /**
+   * How a day's observances are listed in a cell; by significance when
+   * left out (`03-design/festival-metadata.md` §7).
+   */
+  readonly order?: import('./requests.js').DayOrder | null;
+  /**
    * Festival groups, each put in place of a pack's group of its key or
    * added after them: a festival kept over several rules' days, whose
    * spans the answer gives (`03-design/festival-groups.md`).
@@ -7168,6 +7183,8 @@ export interface FestivalAnswer {
   readonly applied: readonly { readonly id: string; readonly version: number; readonly publisher: string; readonly hash: string }[];
   /** Each festival group's spans that reach the range, in the order of their first days; empty when the request names no group. */
   readonly groups: readonly GroupSpan[];
+  /** The holidays of the set the request names that reach the range, each on its days; empty when it names none. */
+  readonly holidays: readonly KeptHoliday[];
   /** What computed it: the widened days among the applied conventions as `festival.days`, and the hash of this value. */
   readonly provenance: Provenance;
 }
@@ -7196,6 +7213,83 @@ export interface GroupSpan {
     /** Whether no member falls on it: a day of the span all the same. */
     readonly gap: boolean;
   }[];
+}
+
+/**
+ * What a holiday's days in a year rest on: the year's own notice, the
+ * nearest notice's clause on the year's own days, or that clause in a year
+ * before the notices, for which no source read says whether it was yet kept.
+ */
+export type HolidayBasis = 'PUBLISHED' | 'EXPECTED' | 'UNATTESTED';
+
+/** A government's holiday on its days in one year (`03-design/nepal-gazette-holidays.md` §7). */
+export interface KeptHoliday {
+  /** What its days rest on. */
+  readonly basis: HolidayBasis;
+  /** The Bikram Sambat year whose notice's clause it follows, for one no notice of its own year lists. */
+  readonly follows?: number;
+  /** The holiday: of an expected one, the followed clause with `year` the year asked and no printed days. */
+  readonly holiday: Holiday;
+  /** Its days, in order: one run, or two where a leap month parts a break. */
+  readonly runs: readonly { readonly first: CalendarDate; readonly last: CalendarDate }[];
+  /** Whether a leap month parts it. No notice read lists such a year, so how the days between are granted is not known. */
+  readonly parted: boolean;
+}
+
+/** One holiday of a government's notice. */
+export interface Holiday {
+  /** The set it is of, as `'NEPAL_GAZETTE'`. */
+  readonly set: string;
+  /** The Bikram Sambat year whose notice lists it. */
+  readonly year: number;
+  /** Its clause's words, as printed in Nepali and in English. */
+  readonly notice: { readonly ne: string; readonly en: string };
+  /** The notice's clause; absent for a holiday a later decision added. */
+  readonly clause?: string;
+  /** The festivals the clause names, by key, in its order. */
+  readonly festivals: readonly string[];
+  /** The festival group a holiday of several days is the break of, as `'DASHAIN'`. */
+  readonly group?: string;
+  /** Whom it is for. */
+  readonly scope: import('./catalogue.js').HolidayScope;
+  /** Where it is kept, for one limited to a part of the country no ISO code names. */
+  readonly regions: readonly string[];
+  /** The districts the clause names, as `'NP_JHAPA'`. */
+  readonly districts: readonly string[];
+  /** The community the clause names, as `'NEWAR'`. */
+  readonly communities: readonly string[];
+  /** The first day the notice prints; absent when it gives the day as the festival's own. */
+  readonly first?: import('./requests.js').CalendarDay;
+  /** The last day printed, for a holiday of several days. */
+  readonly last?: import('./requests.js').CalendarDay;
+  /** The notice and its clause, and the later notice that dated or added it. */
+  readonly source: string;
+  /** What later decisions did to it, in their order. */
+  readonly changes: readonly HolidayChange[];
+}
+
+/** A later decision's change to one holiday, with the decision. */
+export interface HolidayChange {
+  /** What it did. */
+  readonly kind: 'ADDED' | 'DATED' | 'CANCELLED' | 'RESCOPED';
+  /** The decision. */
+  readonly document: HolidayDocument;
+  /** For a holiday rescoped, the scope its clause gave. */
+  readonly scopeBefore?: import('./catalogue.js').HolidayScope;
+}
+
+/** A notice or a decision as it was read: where, when, and the file. */
+export interface HolidayDocument {
+  /** Its citation, as a holiday's `source` writes it. */
+  readonly citation: string;
+  /** The address it was read at. */
+  readonly url?: string;
+  /** The SHA-256 of the file read, lowercase hex; absent for a page. */
+  readonly sha256?: string;
+  /** The civil day it was retrieved, ISO 8601. */
+  readonly retrieved?: string;
+  /** The Bikram Sambat day it was decided or published. */
+  readonly decided?: import('./requests.js').CalendarDay;
 }
 
 /** A set of rules the SDK ships. */
