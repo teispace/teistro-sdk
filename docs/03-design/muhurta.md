@@ -784,6 +784,17 @@ counts are over the committee's sky as `nepali-committee` version 4
 reads it, with modern star planets (C38). The page also counts the days
 of each year each set of rules leaves open.
 
+**The periods a rite heeds** (#529, C2451). A day page wants to say
+"Chaturmas: no weddings" without the `muhurta` feature, so each rite's
+catalogue row carries `nepal_barred` and `nepal_kept`, lists of
+`almanac.blackouts` kinds. They are read from the same published lists: a
+period is *kept* where a list gives the rite a day inside it, and *barred*
+where the lists' days would all have missed it by chance less than one time
+in twenty. **A period in neither list is not settled**, and an app says
+nothing of it rather than "allowed". They describe what Nepal's lists do;
+the search above still judges a day by the rite's own rules.
+`crates/sdk/tests/nepal_rites.rs` holds every row to the lists.
+
 ## 5. What is measured
 
 `cargo xtask muhurta` (`muhurta-measured.md`, gated by `check-muhurta`),

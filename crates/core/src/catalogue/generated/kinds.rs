@@ -212,7 +212,7 @@ pub enum Kind {
     Observance = 170,
     /// The nature a period of the day is printed with: good, neutral or bad (#534). A choghadiya's and a kaala's, where a bool could not say neutral.
     PeriodNature = 171,
-    /// A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name.
+    /// A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name. `nepal_barred` and `nepal_kept` are Nepal's practice by the lists its committee decides (#529): of an adhika month, Chaturmas, Kharmas and Pitru paksha, those no printed day of the rite falls in, where so many days would hardly all miss it by chance, and those one does. A period in neither is one the lists do not settle.
     MuhurtaRite = 172,
     /// A word the panchanga names its parts and windows with: the limbs as headings and the day's named windows, as `TITHI` or `BRAHMA_MUHURTA`. The members of each part are their own kinds; this kind names the parts.
     PanchangaTerm = 173,

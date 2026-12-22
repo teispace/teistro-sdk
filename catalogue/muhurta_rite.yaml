@@ -1,15 +1,19 @@
 kind: muhurta_rite
 number: 172
-version: 1
-doc: "A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name."
+version: 2
+doc: "A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name. `nepal_barred` and `nepal_kept` are Nepal's practice by the lists its committee decides (#529): of an adhika month, Chaturmas, Kharmas and Pitru paksha, those no printed day of the rite falls in, where so many days would hardly all miss it by chance, and those one does. A period in neither is one the lists do not settle."
 attributes:
   activities: list<str>
+  nepal_barred: list<key:blackout_kind>
+  nepal_kept: list<key:blackout_kind>
 members:
   - key: VIVAHA
     id: 0
     doc: "Marriage, vivaha"
-    attributes: { activities: ["RAMAN_MARRIAGE", "BASELINE_MARRIAGE", "CHINTAMANI_VIVAHA"] }
+    attributes: { activities: ["RAMAN_MARRIAGE", "BASELINE_MARRIAGE", "CHINTAMANI_VIVAHA"], nepal_barred: [CHATURMAS, ADHIKA_MASA, KHARMAS], nepal_kept: [] }
     sources:
+      - text: "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)"
+        ref: "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
       - text: "Muhurta Chintamani"
         ref: "Vivaha-prakarana, ch. VI vv. 13 and 55"
       - text: "Raman, Muhurtha or Electional Astrology (1948)"
@@ -18,8 +22,10 @@ members:
   - key: UPANAYANA
     id: 1
     doc: "The thread ceremony, upanayana; Nepal's bratabandha"
-    attributes: { activities: ["RAMAN_UPANAYANA", "CHINTAMANI_UPANAYANA"] }
+    attributes: { activities: ["RAMAN_UPANAYANA", "CHINTAMANI_UPANAYANA"], nepal_barred: [CHATURMAS], nepal_kept: [KHARMAS] }
     sources:
+      - text: "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)"
+        ref: "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
       - text: "Muhurta Chintamani"
         ref: "Samskara-prakarana, ch. V vv. 40–42, 48, 54 and 55"
       - text: "Raman, Muhurtha or Electional Astrology (1948)"
@@ -28,15 +34,17 @@ members:
   - key: ANNAPRASHANA
     id: 2
     doc: "The first feeding on rice, annaprashana; Nepal's pasni"
-    attributes: { activities: ["RAMAN_ANNAPRASANA"] }
+    attributes: { activities: ["RAMAN_ANNAPRASANA"], nepal_barred: [], nepal_kept: [CHATURMAS, ADHIKA_MASA, KHARMAS] }
     sources:
+      - text: "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)"
+        ref: "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
       - text: "Raman, Muhurtha or Electional Astrology (1948)"
         ref: "ch. VIII, pp. 59–60"
     mark: V
   - key: NAMAKARANA
     id: 3
     doc: "Naming the child, namakarana; Nepal's nwaran"
-    attributes: { activities: ["RAMAN_NAMAKARANA"] }
+    attributes: { activities: ["RAMAN_NAMAKARANA"], nepal_barred: [], nepal_kept: [] }
     sources:
       - text: "Raman, Muhurtha or Electional Astrology (1948)"
         ref: "ch. VIII, pp. 58–59"
@@ -44,7 +52,7 @@ members:
   - key: KARNAVEDHA
     id: 4
     doc: "Piercing the ears, karnavedha"
-    attributes: { activities: ["RAMAN_KARNAVEDHA"] }
+    attributes: { activities: ["RAMAN_KARNAVEDHA"], nepal_barred: [], nepal_kept: [] }
     sources:
       - text: "Raman, Muhurtha or Electional Astrology (1948)"
         ref: "ch. VIII, p. 60"
@@ -52,7 +60,7 @@ members:
   - key: CHUDAKARANA
     id: 5
     doc: "The first tonsure, chudakarana; Nepal's chhewar"
-    attributes: { activities: ["RAMAN_CHUDAKARANA"] }
+    attributes: { activities: ["RAMAN_CHUDAKARANA"], nepal_barred: [], nepal_kept: [] }
     sources:
       - text: "Raman, Muhurtha or Electional Astrology (1948)"
         ref: "ch. VIII, pp. 60–61"
@@ -60,7 +68,7 @@ members:
   - key: VIDYARAMBHA
     id: 6
     doc: "Beginning education, vidyarambha"
-    attributes: { activities: ["RAMAN_VIDYARAMBHA"] }
+    attributes: { activities: ["RAMAN_VIDYARAMBHA"], nepal_barred: [], nepal_kept: [] }
     sources:
       - text: "Raman, Muhurtha or Electional Astrology (1948)"
         ref: "ch. XI, pp. 114–117"
@@ -68,7 +76,7 @@ members:
   - key: GRIHA_PRAVESHA
     id: 7
     doc: "Entering a new house, griha pravesha; Nepal's griha pravesh"
-    attributes: { activities: ["RAMAN_GRIHA_PRAVESHA"] }
+    attributes: { activities: ["RAMAN_GRIHA_PRAVESHA"], nepal_barred: [], nepal_kept: [] }
     sources:
       - text: "Muhurta Chintamani"
         ref: "Grihapravesha-prakarana, ch. XIII vv. 3–4"
@@ -78,15 +86,17 @@ members:
   - key: GRIHARAMBHA
     id: 8
     doc: "Beginning a house, griharambha: laying its foundation, Nepal's shilanyas"
-    attributes: { activities: ["CHINTAMANI_GRIHARAMBHA"] }
+    attributes: { activities: ["CHINTAMANI_GRIHARAMBHA"], nepal_barred: [], nepal_kept: [CHATURMAS, KHARMAS] }
     sources:
+      - text: "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)"
+        ref: "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
       - text: "Muhurta Chintamani"
         ref: "Vastu-prakarana, ch. XII vv. 13–18"
     mark: V
   - key: BHUMI_PUJA
     id: 9
     doc: "The ground's worship before digging, bhumi puja"
-    attributes: { activities: ["CHINTAMANI_BHUMI_PUJA"] }
+    attributes: { activities: ["CHINTAMANI_BHUMI_PUJA"], nepal_barred: [], nepal_kept: [] }
     sources:
       - text: "Muhurta Chintamani"
         ref: "Vastu-prakarana, ch. XII vv. 13–19"
@@ -94,7 +104,7 @@ members:
   - key: VASTU_SHANTI
     id: 10
     doc: "The house's propitiation before entering, vastu shanti"
-    attributes: { activities: ["CHINTAMANI_VASTU_SHANTI"] }
+    attributes: { activities: ["CHINTAMANI_VASTU_SHANTI"], nepal_barred: [], nepal_kept: [] }
     sources:
       - text: "Muhurta Chintamani"
         ref: "Grihapravesha-prakarana, ch. XIII v. 3"
@@ -102,8 +112,10 @@ members:
   - key: VIPANI
     id: 11
     doc: "Opening a shop or a business, vipani"
-    attributes: { activities: ["CHINTAMANI_VIPANI"] }
+    attributes: { activities: ["CHINTAMANI_VIPANI"], nepal_barred: [ADHIKA_MASA, PITRU_PAKSHA], nepal_kept: [CHATURMAS, KHARMAS] }
     sources:
+      - text: "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)"
+        ref: "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
       - text: "Muhurta Chintamani"
         ref: "Nakshatra-prakarana, ch. II v. 17, its second half"
       - text: "baseline-engine"
@@ -112,7 +124,7 @@ members:
   - key: YATRA
     id: 12
     doc: "A journey, yatra"
-    attributes: { activities: ["RAMAN_YATRA"] }
+    attributes: { activities: ["RAMAN_YATRA"], nepal_barred: [], nepal_kept: [] }
     sources:
       - text: "Muhurta Chintamani"
         ref: "Yatra-prakarana, ch. XI"
@@ -124,7 +136,7 @@ members:
   - key: KRAYA
     id: 13
     doc: "Buying for business, kraya"
-    attributes: { activities: ["RAMAN_TRADE_PURCHASE"] }
+    attributes: { activities: ["RAMAN_TRADE_PURCHASE"], nepal_barred: [], nepal_kept: [] }
     sources:
       - text: "Raman, Muhurtha or Electional Astrology (1948)"
         ref: "ch. X, p. 112"
@@ -132,7 +144,7 @@ members:
   - key: VIKRAYA
     id: 14
     doc: "Selling for profit, vikraya"
-    attributes: { activities: ["RAMAN_SELLING"] }
+    attributes: { activities: ["RAMAN_SELLING"], nepal_barred: [], nepal_kept: [] }
     sources:
       - text: "Raman, Muhurtha or Electional Astrology (1948)"
         ref: "ch. X, p. 112"
@@ -140,7 +152,7 @@ members:
   - key: NAVA_VASTRA
     id: 15
     doc: "Wearing new clothes, nava vastra dharana"
-    attributes: { activities: ["RAMAN_NEW_CLOTHES"] }
+    attributes: { activities: ["RAMAN_NEW_CLOTHES"], nepal_barred: [], nepal_kept: [] }
     sources:
       - text: "Raman, Muhurtha or Electional Astrology (1948)"
         ref: "ch. X, p. 105"
@@ -148,7 +160,7 @@ members:
   - key: VAHANA
     id: 16
     doc: "Acquiring a vehicle, vahana"
-    attributes: { activities: ["RAMAN_VEHICLE"] }
+    attributes: { activities: ["RAMAN_VEHICLE"], nepal_barred: [], nepal_kept: [] }
     sources:
       - text: "Raman, Muhurtha or Electional Astrology (1948)"
         ref: "ch. IV, p. 26"
@@ -158,7 +170,7 @@ members:
   - key: NAVANNA
     id: 17
     doc: "Eating the new harvest, navanna prashana; Nepal's nwagi"
-    attributes: { activities: [] }
+    attributes: { activities: [], nepal_barred: [], nepal_kept: [] }
     sources:
       - text: "baseline-engine"
         ref: "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): NAVANNAPRASHANA"
@@ -166,24 +178,30 @@ members:
   - key: DHANYA_CHHEDANA
     id: 18
     doc: "The first cutting of the harvest, dhanya chhedana"
-    attributes: { activities: [] }
+    attributes: { activities: [], nepal_barred: [], nepal_kept: [CHATURMAS] }
     sources:
+      - text: "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)"
+        ref: "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
       - text: "baseline-engine"
         ref: "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): DHANYACCHEDAN"
     mark: V
   - key: RUDRI
     id: 19
     doc: "A Rudri recitation, the Rudrashtadhyayi recited to Shiva, for which an almanac prints the shiva vasa"
-    attributes: { activities: [] }
+    attributes: { activities: [], nepal_barred: [ADHIKA_MASA, PITRU_PAKSHA], nepal_kept: [CHATURMAS, KHARMAS] }
     sources:
+      - text: "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)"
+        ref: "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
       - text: "baseline-engine"
         ref: "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): RUDRI"
     mark: V
   - key: AGNI_KARYA
     id: 20
     doc: "A fire ritual, agni karya: a homa, for which an almanac prints the agni vasa"
-    attributes: { activities: [] }
+    attributes: { activities: [], nepal_barred: [ADHIKA_MASA], nepal_kept: [CHATURMAS, KHARMAS, PITRU_PAKSHA] }
     sources:
+      - text: "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)"
+        ref: "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
       - text: "Muhurta Chintamani"
         ref: "Nakshatra-prakarana, ch. II v. 36: the agni vasa asked of a homa"
       - text: "baseline-engine"
