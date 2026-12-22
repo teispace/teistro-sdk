@@ -456,12 +456,7 @@ pub(crate) const LATIN_FALLBACK: &[(&str, &[(&str, usize)])] = &[
     ("hi-Deva-IN", &[("era", 10), ("festival_kind", 4)]),
     (
         "sa-Deva",
-        &[
-            ("era", 11),
-            ("festival_kind", 4),
-            ("mundane_kind", 13),
-            ("tradition", 7),
-        ],
+        &[("era", 11), ("festival_kind", 4), ("mundane_kind", 13)],
     ),
 ];
 

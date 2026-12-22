@@ -1029,7 +1029,7 @@ const COVERAGE_DAYS: [(&str, Day, Day); 37] = [
         (2025, 12, 8),
         (2026, 12, 8),
     ),
-    ("PEOPLE_S_WAR_DAY", (2025, 2, 13), (2026, 2, 13)),
+    ("PEOPLE_S_WAR_DAY", (2026, 2, 13), (2027, 2, 13)),
     (
         "WORLD_DAY_FOR_SAFETY_AND_HEALTH_AT_WORK",
         (2025, 4, 28),

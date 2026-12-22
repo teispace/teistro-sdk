@@ -788,7 +788,8 @@ of each year each set of rules leaves open.
 "Chaturmas: no weddings" without the `muhurta` feature, so each rite's
 catalogue row carries `nepal_barred` and `nepal_kept`, lists of
 `almanac.blackouts` kinds. They are read from the same published lists: a
-period is *kept* where a list gives the rite a day inside it, and *barred*
+period is *kept* where a list gives the rite a day inside it, a day or more
+from its ends, and *barred* where no list gives one and
 where the lists' days would all have missed it by chance less than one time
 in twenty. **A period in neither list is not settled**, and an app says
 nothing of it rather than "allowed". They describe what Nepal's lists do;
