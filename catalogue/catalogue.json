@@ -24494,11 +24494,13 @@
     {
       "kind": "muhurta_rite",
       "number": 172,
-      "version": 1,
-      "doc": "A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name.",
+      "version": 2,
+      "doc": "A rite or undertaking a muhurta is sought for, a samskara or another work an almanac lists days for (#549). `activities` names the muhurta activities whose rules elect its time (the keys a muhurta request names its activity by); a rite the SDK has no rules for yet has none and is catalogued for its name. `nepal_barred` and `nepal_kept` are Nepal's practice by the lists its committee decides (#529): of an adhika month, Chaturmas, Kharmas and Pitru paksha, those no printed day of the rite falls in, where so many days would hardly all miss it by chance, and those one does. A period in neither is one the lists do not settle.",
       "types": {},
       "attributes": {
-        "activities": "list<str>"
+        "activities": "list<str>",
+        "nepal_barred": "list<key:blackout_kind>",
+        "nepal_kept": "list<key:blackout_kind>"
       },
       "members": [
         {
@@ -24513,9 +24515,19 @@
               "RAMAN_MARRIAGE",
               "BASELINE_MARRIAGE",
               "CHINTAMANI_VIVAHA"
-            ]
+            ],
+            "nepal_barred": [
+              "CHATURMAS",
+              "ADHIKA_MASA",
+              "KHARMAS"
+            ],
+            "nepal_kept": []
           },
           "sources": [
+            {
+              "text": "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)",
+              "ref": "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
+            },
             {
               "text": "Muhurta Chintamani",
               "ref": "Vivaha-prakarana, ch. VI vv. 13 and 55"
@@ -24539,9 +24551,19 @@
             "activities": [
               "RAMAN_UPANAYANA",
               "CHINTAMANI_UPANAYANA"
+            ],
+            "nepal_barred": [
+              "CHATURMAS"
+            ],
+            "nepal_kept": [
+              "KHARMAS"
             ]
           },
           "sources": [
+            {
+              "text": "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)",
+              "ref": "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
+            },
             {
               "text": "Muhurta Chintamani",
               "ref": "Samskara-prakarana, ch. V vv. 40–42, 48, 54 and 55"
@@ -24564,9 +24586,19 @@
           "attributes": {
             "activities": [
               "RAMAN_ANNAPRASANA"
+            ],
+            "nepal_barred": [],
+            "nepal_kept": [
+              "CHATURMAS",
+              "ADHIKA_MASA",
+              "KHARMAS"
             ]
           },
           "sources": [
+            {
+              "text": "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)",
+              "ref": "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
+            },
             {
               "text": "Raman, Muhurtha or Electional Astrology (1948)",
               "ref": "ch. VIII, pp. 59–60"
@@ -24585,7 +24617,9 @@
           "attributes": {
             "activities": [
               "RAMAN_NAMAKARANA"
-            ]
+            ],
+            "nepal_barred": [],
+            "nepal_kept": []
           },
           "sources": [
             {
@@ -24606,7 +24640,9 @@
           "attributes": {
             "activities": [
               "RAMAN_KARNAVEDHA"
-            ]
+            ],
+            "nepal_barred": [],
+            "nepal_kept": []
           },
           "sources": [
             {
@@ -24627,7 +24663,9 @@
           "attributes": {
             "activities": [
               "RAMAN_CHUDAKARANA"
-            ]
+            ],
+            "nepal_barred": [],
+            "nepal_kept": []
           },
           "sources": [
             {
@@ -24648,7 +24686,9 @@
           "attributes": {
             "activities": [
               "RAMAN_VIDYARAMBHA"
-            ]
+            ],
+            "nepal_barred": [],
+            "nepal_kept": []
           },
           "sources": [
             {
@@ -24669,7 +24709,9 @@
           "attributes": {
             "activities": [
               "RAMAN_GRIHA_PRAVESHA"
-            ]
+            ],
+            "nepal_barred": [],
+            "nepal_kept": []
           },
           "sources": [
             {
@@ -24694,9 +24736,18 @@
           "attributes": {
             "activities": [
               "CHINTAMANI_GRIHARAMBHA"
+            ],
+            "nepal_barred": [],
+            "nepal_kept": [
+              "CHATURMAS",
+              "KHARMAS"
             ]
           },
           "sources": [
+            {
+              "text": "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)",
+              "ref": "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
+            },
             {
               "text": "Muhurta Chintamani",
               "ref": "Vastu-prakarana, ch. XII vv. 13–18"
@@ -24715,7 +24766,9 @@
           "attributes": {
             "activities": [
               "CHINTAMANI_BHUMI_PUJA"
-            ]
+            ],
+            "nepal_barred": [],
+            "nepal_kept": []
           },
           "sources": [
             {
@@ -24736,7 +24789,9 @@
           "attributes": {
             "activities": [
               "CHINTAMANI_VASTU_SHANTI"
-            ]
+            ],
+            "nepal_barred": [],
+            "nepal_kept": []
           },
           "sources": [
             {
@@ -24757,9 +24812,21 @@
           "attributes": {
             "activities": [
               "CHINTAMANI_VIPANI"
+            ],
+            "nepal_barred": [
+              "ADHIKA_MASA",
+              "PITRU_PAKSHA"
+            ],
+            "nepal_kept": [
+              "CHATURMAS",
+              "KHARMAS"
             ]
           },
           "sources": [
+            {
+              "text": "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)",
+              "ref": "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
+            },
             {
               "text": "Muhurta Chintamani",
               "ref": "Nakshatra-prakarana, ch. II v. 17, its second half"
@@ -24782,7 +24849,9 @@
           "attributes": {
             "activities": [
               "RAMAN_YATRA"
-            ]
+            ],
+            "nepal_barred": [],
+            "nepal_kept": []
           },
           "sources": [
             {
@@ -24811,7 +24880,9 @@
           "attributes": {
             "activities": [
               "RAMAN_TRADE_PURCHASE"
-            ]
+            ],
+            "nepal_barred": [],
+            "nepal_kept": []
           },
           "sources": [
             {
@@ -24832,7 +24903,9 @@
           "attributes": {
             "activities": [
               "RAMAN_SELLING"
-            ]
+            ],
+            "nepal_barred": [],
+            "nepal_kept": []
           },
           "sources": [
             {
@@ -24853,7 +24926,9 @@
           "attributes": {
             "activities": [
               "RAMAN_NEW_CLOTHES"
-            ]
+            ],
+            "nepal_barred": [],
+            "nepal_kept": []
           },
           "sources": [
             {
@@ -24874,7 +24949,9 @@
           "attributes": {
             "activities": [
               "RAMAN_VEHICLE"
-            ]
+            ],
+            "nepal_barred": [],
+            "nepal_kept": []
           },
           "sources": [
             {
@@ -24897,7 +24974,9 @@
           "aliases": [],
           "deprecated": false,
           "attributes": {
-            "activities": []
+            "activities": [],
+            "nepal_barred": [],
+            "nepal_kept": []
           },
           "sources": [
             {
@@ -24916,9 +24995,17 @@
           "aliases": [],
           "deprecated": false,
           "attributes": {
-            "activities": []
+            "activities": [],
+            "nepal_barred": [],
+            "nepal_kept": [
+              "CHATURMAS"
+            ]
           },
           "sources": [
+            {
+              "text": "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)",
+              "ref": "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
+            },
             {
               "text": "baseline-engine",
               "ref": "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): DHANYACCHEDAN"
@@ -24935,9 +25022,21 @@
           "aliases": [],
           "deprecated": false,
           "attributes": {
-            "activities": []
+            "activities": [],
+            "nepal_barred": [
+              "ADHIKA_MASA",
+              "PITRU_PAKSHA"
+            ],
+            "nepal_kept": [
+              "CHATURMAS",
+              "KHARMAS"
+            ]
           },
           "sources": [
+            {
+              "text": "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)",
+              "ref": "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
+            },
             {
               "text": "baseline-engine",
               "ref": "the saait events' names (`fixtures/baseline/names.json`, SAAIT_EVENT): RUDRI"
@@ -24954,9 +25053,21 @@
           "aliases": [],
           "deprecated": false,
           "attributes": {
-            "activities": []
+            "activities": [],
+            "nepal_barred": [
+              "ADHIKA_MASA"
+            ],
+            "nepal_kept": [
+              "CHATURMAS",
+              "KHARMAS",
+              "PITRU_PAKSHA"
+            ]
           },
           "sources": [
+            {
+              "text": "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)",
+              "ref": "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
+            },
             {
               "text": "Muhurta Chintamani",
               "ref": "Nakshatra-prakarana, ch. II v. 36: the agni vasa asked of a homa"
