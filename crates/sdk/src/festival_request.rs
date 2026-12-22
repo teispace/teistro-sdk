@@ -15,8 +15,8 @@ use teistro_core::error::Error;
 use teistro_core::settings::knobs::FestivalObserver;
 use teistro_panchanga::festival::{
     Anniversary, Barred, Dated, DatedRule, EkadashiRule, FestivalGroup, FestivalMeta, FestivalRule,
-    FollowingRule, KindRules, MetaFilter, MetaPatch, PublishedEntry, PublishedSet, SaitRule,
-    Significance, VrataParana, region,
+    FollowingRule, HolidaySet, KindRules, MetaFilter, MetaPatch, PublishedEntry, PublishedSet,
+    SaitRule, Significance, VrataParana, region,
 };
 
 /// A pack of rules the SDK ships, which a request may name rather than
@@ -598,6 +598,9 @@ pub struct FestivalRequest {
     /// so a request that does not ask hashes as it did.
     #[serde(skip_serializing_if = "DayOrder::is_significance")]
     order: DayOrder,
+    /// The holidays the answer gives; left out when none, as `dated` is.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    holidays: Option<HolidaySet>,
 }
 
 /// How a day's observances are listed (`03-design/festival-metadata.md`
@@ -712,7 +715,36 @@ impl FestivalRequest {
             hijri_offset: HijriOffset::NONE,
             groups: Vec::new(),
             order: DayOrder::Significance,
+            holidays: None,
         }
+    }
+
+    /// The same request answering `set`'s holidays beside the festivals:
+    /// a year's own notice, or the nearest one's clauses on the days the
+    /// request's rules give (`03-design/nepal-gazette-holidays.md` §7).
+    ///
+    /// ```
+    /// use teistro::festival::HolidaySet;
+    /// use teistro::{FestivalPack, FestivalRequest};
+    ///
+    /// let asked = FestivalRequest::from_json(
+    ///     r#"{"rules": "NEPAL_PANCHANGA", "holidays": "NEPAL_GAZETTE"}"#,
+    /// )?;
+    /// let nepal = FestivalRequest::from(FestivalPack::NepalPanchanga);
+    /// assert_eq!(nepal.holidays(), None);
+    /// assert_eq!(asked, nepal.with_holidays(HolidaySet::NepalGazette));
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    #[must_use]
+    pub fn with_holidays(mut self, set: HolidaySet) -> FestivalRequest {
+        self.holidays = Some(set);
+        self
+    }
+
+    /// The set whose holidays the answer gives.
+    #[must_use]
+    pub fn holidays(&self) -> Option<HolidaySet> {
+        self.holidays
     }
 
     /// The same request listing each day's observances in `order`.
@@ -1319,6 +1351,7 @@ impl FestivalRequest {
             only: Some(only),
             hijri_offset: self.hijri_offset,
             order: self.order,
+            holidays: None,
             rules: self
                 .rules
                 .iter()
@@ -1778,6 +1811,9 @@ impl FestivalRequest {
         if let Some(order) = asked.order {
             request = request.with_order(order);
         }
+        if let Some(set) = asked.holidays {
+            request = request.with_holidays(set);
+        }
         request.check().map_err(|why| why.under(FESTIVALS))?;
         Ok(request)
     }
@@ -1900,6 +1936,12 @@ pub(crate) struct Asked {
     /// How a day's observances are listed: `SIGNIFICANCE` when left out.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     order: Option<DayOrder>,
+    /// The government's holidays to answer beside the festivals, by set:
+    /// a year with a notice gives the notice's, any other the nearest
+    /// notice's clauses on that year's days, marked expected; none when
+    /// left out.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    holidays: Option<HolidaySet>,
     /// Festival groups, each put in place of a pack's group of its key or
     /// added after them: a festival kept over several rules' days, whose
     /// spans the answer gives (`03-design/festival-groups.md`).

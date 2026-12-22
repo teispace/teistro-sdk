@@ -56,6 +56,7 @@ mod india_telangana;
 mod india_uttar_pradesh;
 mod india_west_bengal;
 mod jain;
+mod kept_holiday;
 mod mahalaya;
 mod malamasa;
 mod meta;
@@ -87,6 +88,7 @@ pub use holiday::{
     HolidayYear, RestDay, nepal_gazette_scope,
 };
 pub use in_month::InMonth;
+pub use kept_holiday::{HolidayBasis, HolidayEra, HolidayRun, HolidaySince, KeptHoliday};
 pub use malamasa::{Malamasa, MalamasaClause};
 pub use meta::{
     FastEnd, FastStart, FestivalMeta, FestivalNames, MetaFilter, MetaPatch, Significance,
@@ -2931,6 +2933,11 @@ pub struct Observances {
     /// none, so an answer whose request names no group is the one it was.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub groups: Vec<GroupSpan>,
+    /// The holidays of the request's set with a day in the range, each
+    /// whole, in the order of their days
+    /// (`03-design/nepal-gazette-holidays.md` §7); left out when none.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub holidays: Vec<KeptHoliday>,
 }
 
 impl Observances {
@@ -3041,7 +3048,7 @@ impl Observances {
     ///
     /// assert_eq!(Observances::MEMBERS[0], ("observances", "month", Kind::Masa));
     /// ```
-    pub const MEMBERS: [(&'static str, &'static str, Kind); 53] = [
+    pub const MEMBERS: [(&'static str, &'static str, Kind); 57] = [
         ("observances", "month", Kind::Masa),
         ("observances", "day.calendar", Kind::Calendar),
         ("observances", "day.era.era", Kind::Era),
@@ -3091,6 +3098,10 @@ impl Observances {
         ("added", "day.era.era", Kind::Era),
         ("unplaced", "day.calendar", Kind::Calendar),
         ("unplaced", "day.era.era", Kind::Era),
+        ("holidays", "runs.first.calendar", Kind::Calendar),
+        ("holidays", "runs.first.era.era", Kind::Era),
+        ("holidays", "runs.last.calendar", Kind::Calendar),
+        ("holidays", "runs.last.era.era", Kind::Era),
         ("groups", "first.calendar", Kind::Calendar),
         ("groups", "first.era.era", Kind::Era),
         ("groups", "last.calendar", Kind::Calendar),
@@ -3192,6 +3203,7 @@ impl Observances {
         self.unplaced.extend(other.unplaced);
         self.applied.extend(other.applied);
         self.groups.extend(other.groups);
+        self.holidays.extend(other.holidays);
         self.anniversaries.sort_by(|a, b| {
             a.observance
                 .tithi

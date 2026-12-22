@@ -13,7 +13,7 @@
 use std::collections::BTreeMap;
 
 use teistro::catalogue::{Calendar, HolidayScope};
-use teistro::festival::{Holiday, HolidaySet};
+use teistro::festival::{Holiday, HolidayBasis, HolidaySet, KeptHoliday, Observances};
 use teistro::quantity::{Altitude, Latitude, Longitude, Place};
 use teistro::{CalendarDate, Context, Ephemeris, FestivalPack, FestivalRequest, UtcOffset};
 
@@ -352,5 +352,188 @@ fn a_notice_carries_its_clauses_changes_documents_and_rest_days() {
             })
             .collect();
         assert!(latin.is_empty(), "{locale} names in Latin: {latin:?}");
+    }
+}
+
+/// Kathmandu, and the committee's sky.
+fn kathmandu() -> (Context, Place, UtcOffset) {
+    let place = Place::new(
+        Latitude::literal(27.7172),
+        Longitude::literal(85.324),
+        Altitude::literal(1400.0),
+    );
+    let sdk = Context::builder()
+        .profile("nepali-committee")
+        .ephemeris([Ephemeris::SuryaSiddhanta])
+        .build()
+        .unwrap();
+    (sdk, place, UtcOffset::literal(5, 45, 0))
+}
+
+/// The answer from one Bikram Sambat day to another, with its holidays.
+fn with_holidays(from: (i32, u8, u8), to: (i32, u8, u8)) -> Observances {
+    let (sdk, place, offset) = kathmandu();
+    let bs = |(year, month, day)| CalendarDate::defined(Calendar::BikramSambat, year, month, day);
+    let request =
+        FestivalRequest::from(FestivalPack::NepalPanchanga).with_holidays(HolidaySet::NepalGazette);
+    sdk.almanac()
+        .festivals(&bs(from), &bs(to), &place, offset, &request)
+        .unwrap()
+        .value
+}
+
+/// A holiday's runs, as months and days of its year.
+fn runs(kept: &KeptHoliday) -> Vec<((u8, u8), (u8, u8))> {
+    kept.runs
+        .iter()
+        .map(|run| {
+            (
+                (run.first.month, run.first.day),
+                (run.last.month, run.last.day),
+            )
+        })
+        .collect()
+}
+
+/// The holiday of a group.
+fn of_group<'a>(held: &'a [KeptHoliday], group: &str) -> Vec<&'a KeptHoliday> {
+    held.iter()
+        .filter(|kept| kept.holiday.group.as_deref() == Some(group))
+        .collect()
+}
+
+#[test]
+fn a_break_placed_by_its_festivals_gives_every_notice_s_printed_days() {
+    let (sdk, place, offset) = kathmandu();
+    let set = HolidaySet::NepalGazette;
+    let request = FestivalRequest::from(FestivalPack::NepalPanchanga);
+    let mut held = 0;
+    for year in set.years() {
+        let bs = |month, day| CalendarDate::defined(Calendar::BikramSambat, year, month, day);
+        let found = sdk
+            .almanac()
+            .festivals(&bs(6, 1), &bs(8, 15), &place, offset, &request)
+            .unwrap()
+            .value;
+        let calendar = teistro_calendar::BikramSambat::shipped();
+        let expected = set.expected(year, year, &found, calendar).unwrap();
+        for holiday in set.holidays_of(year) {
+            let Some(group) = &holiday.group else {
+                continue;
+            };
+            let printed = |day: &Option<teistro::CalendarDay>| {
+                day.as_ref().map(|day| (day.month, day.day)).unwrap()
+            };
+            let reckoned = of_group(&expected, group);
+            assert_eq!(reckoned.len(), 1, "VS {year} {group}");
+            assert_eq!(
+                runs(reckoned[0]),
+                [(printed(&holiday.first), printed(&holiday.last))],
+                "VS {year} {group}"
+            );
+            assert!(!reckoned[0].parted);
+            held += 1;
+        }
+    }
+    // Dashain in eight notices, Tihar as a break in six.
+    assert_eq!(held, 14);
+}
+
+#[test]
+fn a_year_with_a_notice_answers_the_notice() {
+    let found = with_holidays((2083, 6, 20), (2083, 7, 25));
+    let dashain = of_group(&found.holidays, "DASHAIN");
+    assert_eq!(dashain.len(), 1);
+    assert_eq!(dashain[0].basis, HolidayBasis::Published);
+    assert_eq!(dashain[0].follows, None);
+    assert_eq!(runs(dashain[0]), [((6, 31), (7, 6))]);
+    // Whole, though the range ends inside it.
+    assert_eq!(
+        runs(of_group(&found.holidays, "TIHAR")[0]),
+        [((7, 22), (7, 26))]
+    );
+}
+
+#[test]
+fn a_year_without_a_notice_follows_the_latest_on_its_own_days() {
+    let found = with_holidays((2084, 6, 1), (2084, 7, 30));
+    let festival = |key: &str| {
+        found
+            .observances
+            .iter()
+            .find(|day| day.rule == key)
+            .map(|day| (day.day.month, day.day.day))
+            .unwrap()
+    };
+    let dashain = of_group(&found.holidays, "DASHAIN");
+    assert_eq!(dashain.len(), 1);
+    assert_eq!(dashain[0].basis, HolidayBasis::Expected);
+    assert_eq!(dashain[0].follows, Some(2083));
+    assert_eq!(dashain[0].holiday.year, 2084);
+    assert!(dashain[0].holiday.first.is_none());
+    let (first, last) = runs(dashain[0])[0];
+    assert_eq!(first, festival("PHULPATI"));
+    let (month, day) = festival("VIJAYA_DASHAMI");
+    assert_eq!(last, (month, day + 2));
+
+    // A range inside the break answers it whole, though neither end is in
+    // the range.
+    let inside = with_holidays((2084, first.0, first.1 + 1), (2084, first.0, first.1 + 1));
+    assert_eq!(of_group(&inside.holidays, "DASHAIN"), dashain);
+}
+
+#[test]
+fn a_leap_kartik_parts_tihar_in_two() {
+    let found = with_holidays((2085, 6, 25), (2085, 8, 10));
+    let tihar = of_group(&found.holidays, "TIHAR");
+    assert_eq!(tihar.len(), 1);
+    assert!(tihar[0].parted);
+    assert_eq!(runs(tihar[0]), [((7, 1), (7, 1)), ((8, 2), (8, 4))]);
+}
+
+#[test]
+fn a_year_before_the_notices_leaves_out_what_had_not_begun() {
+    let basis = |year, (month, first, last): (u8, u8, u8), key: &str| {
+        with_holidays((year, month, first), (year, month, last))
+            .holidays
+            .into_iter()
+            .find(|kept| kept.holiday.festivals.iter().any(|held| held == key))
+            .map(|kept| (kept.basis, kept.follows))
+    };
+    let jestha = (2, 14, 16);
+    assert_eq!(basis(2065, jestha, "REPUBLIC_DAY"), None);
+    // No source read gives its first year as a holiday.
+    assert_eq!(
+        basis(2070, jestha, "REPUBLIC_DAY"),
+        Some((HolidayBasis::Unattested, Some(2076)))
+    );
+    let poush = (9, 8, 13);
+    assert_eq!(basis(2064, poush, "CHRISTMAS"), None);
+    assert_eq!(
+        basis(2065, poush, "CHRISTMAS"),
+        Some((HolidayBasis::Expected, Some(2076)))
+    );
+}
+
+#[test]
+fn every_festival_an_era_names_is_one_a_notice_lists() {
+    let set = HolidaySet::NepalGazette;
+    let holidays = set.holidays();
+    for since in set.since() {
+        assert!(
+            holidays
+                .iter()
+                .any(|holiday| holiday.festivals.contains(&since.festival)),
+            "{}",
+            since.festival
+        );
+        let mut before = i32::MIN;
+        for era in &since.eras {
+            let first = era.first.unwrap_or(i32::MIN + 1);
+            assert!(before < first && first <= era.last, "{era:?}");
+            assert!(era.last < set.years()[0] || !era.kept, "{era:?}");
+            assert!(!era.source.is_empty());
+            before = era.last;
+        }
     }
 }

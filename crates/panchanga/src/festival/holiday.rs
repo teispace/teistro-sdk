@@ -26,6 +26,8 @@ use serde::{Deserialize, Serialize};
 use teistro_calendar::{BikramSambat, CalendarDay, CalendarSystem};
 use teistro_core::catalogue::{Calendar, HolidayScope, Vara};
 
+use super::kept_holiday::Break;
+
 /// A clause's words, as printed and in English.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -171,6 +173,10 @@ pub struct Holiday {
     /// The festivals the clause names, by key, in its order; empty for a
     /// clause naming none the SDK keys, which its notice names.
     pub festivals: Vec<String>,
+    /// The festival group a holiday of several days is the break of
+    /// (`DASHAIN`, `TIHAR`); absent for any other.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group: Option<String>,
     /// Whom it is for.
     pub scope: HolidayScope,
     /// Where it is kept, for a holiday the clause limits to a part of the
@@ -203,7 +209,9 @@ pub struct Holiday {
 }
 
 /// A government's list of holidays the SDK ships.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum HolidaySet {
     /// Nepal's public, festival and substitute holidays, as the Ministry
     /// of Home Affairs' yearly notice in the Nepal Gazette (part 5) lists
@@ -358,14 +366,14 @@ impl HolidaySet {
     }
 
     /// Every year's notice, in order.
-    fn notices(self) -> &'static [Listing] {
+    pub(super) fn notices(self) -> &'static [Listing] {
         match self {
             HolidaySet::NepalGazette => &NEPAL_GAZETTE,
         }
     }
 
     /// One year's notice.
-    fn notice(self, year: i32) -> Option<&'static Listing> {
+    pub(super) fn notice(self, year: i32) -> Option<&'static Listing> {
         self.notices().iter().find(|notice| notice.year == year)
     }
 }
@@ -616,12 +624,12 @@ struct File {
 /// One holiday as a file writes it.
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
-struct Row {
+pub(super) struct Row {
     /// Its clause; absent for a holiday a later notice added.
     #[serde(default)]
-    clause: Option<String>,
+    pub(super) clause: Option<String>,
     scope: HolidayScope,
-    festivals: Vec<String>,
+    pub(super) festivals: Vec<String>,
     #[serde(default)]
     regions: Vec<String>,
     #[serde(default)]
@@ -638,6 +646,10 @@ struct Row {
     /// `first` to `last` is granted as the festival's.
     #[serde(default)]
     days_of: Vec<(String, On)>,
+    /// For a holiday of several days, the festivals its ends are placed
+    /// by, as its words name them.
+    #[serde(default)]
+    pub(super) span: Option<Break>,
     ne: String,
     en: String,
 }
@@ -692,21 +704,23 @@ struct Rescoped {
 
 /// One year's holidays, its amendments applied.
 #[derive(Debug)]
-struct Listing {
-    year: i32,
+pub(super) struct Listing {
+    pub(super) year: i32,
     document: HolidayDocument,
     amendments: Vec<HolidayDocument>,
-    listed: Vec<Listed>,
+    pub(super) listed: Vec<Listed>,
     cancelled: Vec<Listed>,
 }
 
 /// A holiday with the source it is listed by and what later notices did
 /// to it.
 #[derive(Debug)]
-struct Listed {
-    row: Row,
+pub(super) struct Listed {
+    pub(super) row: Row,
     source: String,
-    changes: Vec<HolidayChange>,
+    /// The notice and its clause alone, whatever came later.
+    pub(super) clause_source: String,
+    pub(super) changes: Vec<HolidayChange>,
 }
 
 impl Listing {
@@ -725,6 +739,7 @@ impl Listing {
                 };
                 Ok(Listed {
                     row,
+                    clause_source: source.clone(),
                     source,
                     changes: Vec::new(),
                 })
@@ -751,6 +766,7 @@ impl Listing {
             match amendment {
                 Amendment::Adds(Added { holiday, .. }) => listed.push(Listed {
                     row: holiday,
+                    clause_source: notice.clone(),
                     source: notice,
                     changes: vec![change(None)],
                 }),
@@ -836,8 +852,18 @@ impl Listing {
                     .chain(&row.districts)
                     .chain(&row.communities)
                     .chain(row.days_of.iter().map(|(held, _)| held))
+                    .chain(
+                        row.span
+                            .iter()
+                            .flat_map(|span| [&span.group, &span.from, &span.to]),
+                    )
+                    .chain(row.span.iter().filter_map(|span| span.resumes.as_ref()))
                     .all(|held| key(held)),
                 "a key not written as one",
+            )?;
+            named(
+                row.span.is_none() || row.last.is_some(),
+                "a break that prints no last day",
             )?;
             named(!row.ne.is_empty() && !row.en.is_empty(), "no words")?;
         }
@@ -845,7 +871,7 @@ impl Listing {
     }
 
     /// The holidays `listed` of this year, as a set answers them.
-    fn holidays(&self, set: HolidaySet, listed: &[Listed]) -> Vec<Holiday> {
+    pub(super) fn holidays(&self, set: HolidaySet, listed: &[Listed]) -> Vec<Holiday> {
         listed
             .iter()
             .map(|listed| listed.row.holiday(set, self.year, listed))
@@ -892,7 +918,7 @@ impl Row {
             .any(|(held, day)| held == key && (first..=last).contains(day))
     }
 
-    fn holiday(&self, set: HolidaySet, year: i32, listed: &Listed) -> Holiday {
+    pub(super) fn holiday(&self, set: HolidaySet, year: i32, listed: &Listed) -> Holiday {
         Holiday {
             set: set.key().to_owned(),
             year,
@@ -902,6 +928,7 @@ impl Row {
             },
             clause: self.clause.clone(),
             festivals: self.festivals.clone(),
+            group: self.span.as_ref().map(|span| span.group.clone()),
             scope: self.scope,
             regions: self.regions.clone(),
             districts: self.districts.clone(),

@@ -1,0 +1,19 @@
+[
+  {"festival": "REPUBLIC_DAY", "eras": [
+    {"last": 2065, "kept": false, "source": "The Constituent Assembly declared the republic on Jestha 15, 2065 (28 May 2008); its day is that day's anniversary"}
+  ]},
+  {"festival": "CONSTITUTION_DAY", "eras": [
+    {"last": 2072, "kept": false, "source": "The Constitution of Nepal was promulgated on Asoj 3, 2072 (20 September 2015); its day is that day's anniversary"}
+  ]},
+  {"festival": "DEMOCRACY_DAY", "eras": [
+    {"last": 2007, "kept": false, "source": "The day marks the end of Rana rule on Falgun 7, 2007 (18 February 1951)"}
+  ]},
+  {"festival": "GEN_Z_MARTYRS_DAY", "eras": [
+    {"last": 2082, "kept": false, "source": "The day marks the deaths of Bhadra 23, 2082 (8 September 2025)"}
+  ]},
+  {"festival": "CHRISTMAS", "eras": [
+    {"last": 2064, "kept": false, "source": "The Himalayan Times, 24 December 2008: a public holiday from that year, worked on before", "url": "https://thehimalayantimes.com/ampArticle/65940"},
+    {"first": 2065, "last": 2065, "kept": true, "source": "The Himalayan Times, 24 December 2008: a public holiday from that year", "url": "https://thehimalayantimes.com/ampArticle/65940"},
+    {"first": 2073, "last": 2073, "kept": true, "source": "The Kathmandu Post, 24 December 2016: the government's decision, an earlier withdrawal reversed", "url": "https://kathmandupost.com/valley/2016/12/24/govt-announces-holiday-on-christmas"}
+  ]}
+]
