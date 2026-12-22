@@ -20,19 +20,19 @@ is therefore one nothing touches.
 
 | surface | declares | exercised | untouched |
 |---|---:|---:|---:|
-| Node | 109 | 105 | 4 |
-| Dart | 91 | 87 | 4 |
+| Node | 109 | 106 | 3 |
+| Dart | 91 | 88 | 3 |
 | Rust | 238 | 230 | 8 |
-| Python | 246 | 238 | 8 |
+| Python | 246 | 239 | 7 |
 
-**24 members nothing names**, of 684 members the four surfaces declare.
+**21 members nothing names**, of 684 members the four surfaces declare.
 They are listed rather than counted, because a member that stops being
 exercised has to change this page and one that starts has to as well.
 
-- **Node**: `changes`, `expected`, `loadZones`, `zoneDatabase`
-- **Dart**: `callJson`, `expected`, `loadZones`, `zoneDatabase`
+- **Node**: `expected`, `loadZones`, `zoneDatabase`
+- **Dart**: `callJson`, `loadZones`, `zoneDatabase`
 - **Rust**: `dates`, `days_omitted`, `holiday_sets`, `in_words`, `lookup`, `named_dossier`, `tibetan_year_in_full`, `with_product`
-- **Python**: `call_json`, `changes`, `gowri`, `load_zones`, `manifest_json`, `markers`, `velas`, `zone_database`
+- **Python**: `call_json`, `gowri`, `load_zones`, `manifest_json`, `markers`, `velas`, `zone_database`
 
 | proposed rule | verdict | measured |
 |---|---|---|

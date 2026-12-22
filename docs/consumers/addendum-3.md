@@ -239,9 +239,9 @@ is scheduled in the roadmap (`07-roadmap/00-roadmap.md`, "SR-145").
 | SR-116 | P1 | done | rc.6, batch B | `festivals.observer` (`FestivalObserver`): whose reading a festival keeps. |
 | SR-117 | P1 | done | rc.15 | Every closed value named and three more knobs measured in `settings.describe`. |
 | SR-118 | P1 | done | rc.6, on main | More coherence rules, the basis's among them. |
-| SR-119 | P1 | open | [#539](https://github.com/teispace/teistro-sdk/issues/539) | Change-point packs. |
+| SR-119 | P1 | in progress | rc.17 ([#539](https://github.com/teispace/teistro-sdk/issues/539)) | Change-point packs. |
 | SR-120 | P1 | in part | rc.15 | Nutation on a 12-hour grid, within 0.01 mas of IAU 2000B from 1800 to 2400; the panchanga scenario runs on half the instructions (`03-design/nutation-grid.md`). The wasm module is timed against the Node addon on every request and held to 3× it (`05-testing/wasm-speed-measured.md`: 1.55× to 2.38×). The low-end Android gate and the next speed levers are open: [#541](https://github.com/teispace/teistro-sdk/issues/541). |
-| SR-121 | P2 | open | [#540](https://github.com/teispace/teistro-sdk/issues/540) | Sunrise packs for Nepal's local levels and the world's cities. |
+| SR-121 | P2 | open | rc.17 ([#540](https://github.com/teispace/teistro-sdk/issues/540)) | Sunrise packs for Nepal's local levels and the world's cities. |
 | SR-122 | P2 | done | on main, next release | Fifty people's anniversaries over a decade on the built-in series fall from 3.94 s to 1.85 s (four-day Earth, growing stores, precession once per instant). Threads keep at least 0.91 of linear speed up to four on the maintainer's Mac. |
 
 ## 15. Addendum 9's requests (2026-11-17)
@@ -309,7 +309,7 @@ rows that shipped before the change, and points to the open ones.
 | SR-161 | P1 | done | rc.12 | Hijri months and era in Nepali Devanagari. |
 | SR-162, SR-163 | P1 | done | rc.12 | A score band named for its period; a holiday notice's clauses, changes, documents and rest days. |
 | SR-164 | P1 | done | rc.12 | A place's id line, on teigeodata 1.3. |
-| SR-165 | P1 | open | [#530](https://github.com/teispace/teistro-sdk/issues/530) | Festival descriptions in Hindi and Sanskrit, with reader-facing sources. |
+| SR-165 | P1 | done | rc.16 ([#530](https://github.com/teispace/teistro-sdk/issues/530)) | Festival descriptions in Hindi and Sanskrit, with reader-facing sources. |
 | SR-166 | P1 | done | rc.16 ([#531](https://github.com/teispace/teistro-sdk/issues/531)) | A rashifal area's score pinned to its floor. |
 | SR-167 | P1 | done | rc.16 ([#532](https://github.com/teispace/teistro-sdk/issues/532)) | The ephemeris kit leaves teistro's features to its consumer (Teimeris's half: teimeris#7). |
 | SR-168 | P1 | done | rc.16 ([#533](https://github.com/teispace/teistro-sdk/issues/533)) | Barbela, kaalbela and kaalratri. |
