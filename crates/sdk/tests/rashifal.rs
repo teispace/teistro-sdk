@@ -948,3 +948,66 @@ fn every_band_is_named_for_every_period() {
         Some("A year for care")
     );
 }
+
+#[test]
+fn each_signs_sade_sati_is_dated_over_a_span_without_a_chart() {
+    let sdk = context();
+    let text = r#"{"periods": [{"first": {"year": 2020, "month": 1, "day": 1},
+        "last": {"year": 2032, "month": 12, "day": 31},
+        "latitudeDeg": 27.7172, "longitudeDeg": 85.324, "altitudeM": 1400,
+        "utcOffsetSeconds": 20700}], "sadeSati": true}"#;
+    let batch = RashifalBatch::from_json(text).unwrap();
+    let read = sdk.chart().rashifal_answers(&batch).unwrap().value;
+    let signs = read[0].sade_sati.as_ref().unwrap();
+    assert_eq!(signs.len(), 12);
+    // Saturn entered Pisces on 29 March 2025: the 12th from Aries, where
+    // its Sade Sati begins.
+    let aries = &signs[Rashi::Aries as usize];
+    let begins = aries.sade_sati[0].begins().unwrap();
+    assert_eq!(ymd(&civil_day(&sdk, begins)), (2025, 3, 29));
+    // A chart with its Moon in each sign answers the same spells.
+    let window = teistro::SadeSatiRequest::between(
+        JulianDay::literal(2_458_849.260_416_666_5),
+        JulianDay::literal(2_463_598.260_416_666_5),
+    );
+    let request = teistro::ChartRequest::at(kathmandu(), UtcOffset::literal(5, 45, 0));
+    let natal = sdk
+        .chart()
+        .reading(JulianDay::literal(2_451_545.0), &request)
+        .unwrap()
+        .value;
+    let by_chart = sdk.chart().sade_sati(&natal, &window).unwrap().value;
+    let by_sign = &sdk
+        .chart()
+        .sade_sati_of_signs(&kathmandu(), &window)
+        .unwrap()
+        .value[by_chart.reference.sign as usize];
+    assert_eq!(&by_chart, by_sign);
+    // Not asked for, not answered.
+    let plain = RashifalBatch {
+        sade_sati: false,
+        ..batch
+    };
+    assert!(
+        sdk.chart().rashifal_answers(&plain).unwrap().value[0]
+            .sade_sati
+            .is_none()
+    );
+}
+
+#[test]
+fn a_sign_has_no_degree_to_reckon_a_sade_sati_from() {
+    let sdk = context();
+    let at = teistro::SadeSatiRequest::at(JulianDay::literal(2_461_000.5));
+    let refused = |request| {
+        sdk.chart()
+            .sade_sati_of_signs(&kathmandu(), &request)
+            .unwrap_err()
+            .field()
+            .map(ToString::to_string)
+    };
+    let degree = at.clone().reckoned(teistro::sade_sati::Reckoning::Degree);
+    assert_eq!(refused(degree).as_deref(), Some("reckoning"));
+    let lagna = at.counted_from(teistro::GocharFrom::Lagna);
+    assert_eq!(refused(lagna).as_deref(), Some("countedFrom"));
+}

@@ -3,7 +3,7 @@
 
 use teistro_aspect::Aspects;
 use teistro_astro::eclipse::{Eclipses, ShadowRule, Visible};
-use teistro_astro::events::{FrameLongitudes, StationKind};
+use teistro_astro::events::{FrameLongitudes, Lattice, StationKind};
 use teistro_astro::scale::tt_of;
 use teistro_astro::sky::{Spherical, altitude_by_midheaven_deg};
 use teistro_astro::stars::{Options as StarOptions, place_of};
@@ -2085,8 +2085,8 @@ impl<'a> ChartArea<'a> {
         request: &crate::sade_sati_request::SadeSatiRequest,
     ) -> Result<Envelope<Vec<teistro_gochar::sade_sati::Report>>, Error> {
         use crate::hit_request::groups;
-        use crate::sade_sati_request::{Widening, crossings_of, lattices_of};
-        use teistro_gochar::sade_sati::{self, Outcome, Report, Searched};
+        use crate::sade_sati_request::lattices_of;
+        use teistro_gochar::sade_sati::Report;
 
         request.check()?;
         let natals: Vec<&Document> = natals.into_iter().collect();
@@ -2107,45 +2107,14 @@ impl<'a> ChartArea<'a> {
         let mut provenance = None;
         for (place, members) in groups(&natals, topocentric) {
             let (lattices, charts) = lattices_of(request, &natals, &members)?;
-            let mut widening = Widening::new((request.start(), request.end()), coverage);
-            let (found, periods) = loop {
-                let (start, end) = widening.window();
-                let found = self.transiting(|founder| {
-                    founder.transit_events(&place, &[Graha::Saturn], &lattices, false, (start, end))
-                })?;
-                let crossings = crossings_of(&found.value, lattices.len());
-                let (before, after) = widening.at_coverage();
-                let mut periods = Vec::with_capacity(charts.len());
-                let (mut wider_before, mut wider_after) = (false, false);
-                for chart in &charts {
-                    let searched = Searched::new(
-                        crossings.get(chart.lattice).map_or(&[][..], Vec::as_slice),
-                        chart.origin_deg,
-                    )
-                    .at_coverage(before, after);
-                    match sade_sati::periods(
-                        &searched,
-                        (request.start(), request.end()),
-                        request.spells(),
-                    )? {
-                        Outcome::Found(found) => periods.push(found),
-                        Outcome::Widen { before, after } => {
-                            wider_before |= before;
-                            wider_after |= after;
-                        }
-                    }
-                }
-                if !(wider_before || wider_after) {
-                    break (found, periods);
-                }
-                widening.widen(wider_before, wider_after)?;
-            };
+            let (periods, founded) =
+                self.saturn_periods(&place, request, &lattices, &charts, coverage)?;
             for (chart, periods) in charts.iter().zip(periods) {
                 if let Some(slot) = reports.get_mut(chart.index) {
                     *slot = Some(Report::new(chart.reference, request.reckoning(), periods));
                 }
             }
-            provenance.get_or_insert(found.provenance);
+            provenance.get_or_insert(founded);
         }
         let reports = reports
             .into_iter()
@@ -2153,6 +2122,136 @@ impl<'a> ChartArea<'a> {
             .collect::<Result<Vec<_>, Error>>()?;
         let provenance = provenance
             .ok_or_else(|| Error::internal("a batch of charts was searched in no group"))?;
+        Ok(Envelope::sealing(reports, self.transit_stamped(provenance)))
+    }
+
+    /// The periods of `request` for each of `charts`, from one scan of
+    /// Saturn at `place`, widened until every one is whole or the
+    /// ephemeris ends.
+    fn saturn_periods(
+        self,
+        place: &Place,
+        request: &crate::sade_sati_request::SadeSatiRequest,
+        lattices: &[Lattice],
+        charts: &[crate::sade_sati_request::Charted],
+        coverage: (f64, f64),
+    ) -> Result<(Vec<teistro_gochar::sade_sati::Periods>, Provenance), Error> {
+        use crate::sade_sati_request::{Widening, crossings_of};
+        use teistro_gochar::sade_sati::{self, Outcome, Searched};
+
+        let asked = (request.start(), request.end());
+        let mut widening = Widening::new(asked, coverage);
+        loop {
+            let window = widening.window();
+            let found = self.transiting(|founder| {
+                founder.transit_events(place, &[Graha::Saturn], lattices, false, window)
+            })?;
+            let crossings = crossings_of(&found.value, lattices.len());
+            let (before, after) = widening.at_coverage();
+            let mut periods = Vec::with_capacity(charts.len());
+            let (mut wider_before, mut wider_after) = (false, false);
+            for chart in charts {
+                let searched = Searched::new(
+                    crossings.get(chart.lattice).map_or(&[][..], Vec::as_slice),
+                    chart.origin_deg,
+                )
+                .at_coverage(before, after);
+                match sade_sati::periods(&searched, asked, request.spells())? {
+                    Outcome::Found(found) => periods.push(found),
+                    Outcome::Widen { before, after } => {
+                        wider_before |= before;
+                        wider_after |= after;
+                    }
+                }
+            }
+            if !(wider_before || wider_after) {
+                return Ok((periods, found.provenance));
+            }
+            widening.widen(wider_before, wider_after)?;
+        }
+    }
+
+    /// Saturn's spells over a window for each of the twelve signs taken as
+    /// a janma rashi, Aries to Pisces, with no birth chart: each Sade Sati
+    /// and each smaller spell reaching into the window, whole, with its
+    /// phases' dates (#542). One scan of Saturn answers all twelve.
+    ///
+    /// The houses are counted from the sign, so the request's reference is
+    /// the Moon's sign and its reckoning whole signs; a degree reckoning
+    /// needs a birth chart, [`ChartArea::sade_sati`]'s.
+    ///
+    /// ```no_run
+    /// # #[cfg(feature = "builtin-ephemeris")] {
+    /// # use teistro::catalogue::Rashi;
+    /// # use teistro::quantity::{Altitude, JulianDay, Latitude, Longitude, Place};
+    /// # use teistro::{Context, Ephemeris, SadeSatiRequest};
+    /// let sdk = Context::builder().ephemeris([Ephemeris::Builtin]).build()?;
+    /// let kathmandu = Place::new(
+    ///     Latitude::literal(27.7172),
+    ///     Longitude::literal(85.324),
+    ///     Altitude::literal(1400.0),
+    /// );
+    /// // 2020 to 2032.
+    /// let window = SadeSatiRequest::between(
+    ///     JulianDay::literal(2_458_849.5),
+    ///     JulianDay::literal(2_463_232.5),
+    /// );
+    /// let signs = sdk.chart().sade_sati_of_signs(&kathmandu, &window)?.value;
+    /// let pisces = &signs[Rashi::Pisces as usize];
+    /// println!("{:?}", pisces.sade_sati[0].begins());
+    /// # }
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// As [`ChartArea::sade_sati`]; a reckoning by degree, or a reference
+    /// other than the Moon, is `INVALID_ARG` naming `reckoning` or
+    /// `countedFrom`.
+    pub fn sade_sati_of_signs(
+        self,
+        place: &Place,
+        request: &crate::sade_sati_request::SadeSatiRequest,
+    ) -> Result<Envelope<Vec<teistro_gochar::sade_sati::Report>>, Error> {
+        use crate::sade_sati_request::Charted;
+        use teistro_gochar::sade_sati::{Reckoning, Report};
+        use teistro_gochar::{GocharFrom, Reference};
+
+        request.check()?;
+        if request.reckoning() != Reckoning::Sign {
+            return Err(Error::invalid_arg(
+                "a sign has no degree to reckon from: ask with a birth chart",
+            )
+            .with_field("reckoning"));
+        }
+        if request.from() != GocharFrom::Moon {
+            return Err(
+                Error::invalid_arg("a sign is read as the Moon's").with_field("countedFrom")
+            );
+        }
+        let coverage = self
+            .context
+            .ephemeris()
+            .ok_or_else(no_ephemeris)?
+            .capabilities()
+            .jd_range;
+        let charts: Vec<Charted> = Rashi::ALL
+            .iter()
+            .enumerate()
+            .map(|(index, rashi)| Charted {
+                index,
+                reference: Reference::moon(*rashi),
+                origin_deg: f64::from(*rashi as u16) * 30.0,
+                lattice: 0,
+            })
+            .collect();
+        let (periods, provenance) =
+            self.saturn_periods(place, request, &[Lattice::SIGNS], &charts, coverage)?;
+        let reports = charts
+            .iter()
+            .zip(periods)
+            .map(|(chart, periods)| Report::new(chart.reference, Reckoning::Sign, periods))
+            .collect();
         Ok(Envelope::sealing(reports, self.transit_stamped(provenance)))
     }
 
