@@ -1348,6 +1348,8 @@ enum FestivalKey {
   intersexAwarenessDay('festival.INTERSEX_AWARENESS_DAY'),
   worldScienceDayForPeaceAndDevelopment('festival.WORLD_SCIENCE_DAY_FOR_PEACE_AND_DEVELOPMENT'),
   worldPneumoniaDay('festival.WORLD_PNEUMONIA_DAY'),
+  peopleSWarDay('festival.PEOPLE_S_WAR_DAY'),
+  internationalDignifiedMenstruationDay('festival.INTERNATIONAL_DIGNIFIED_MENSTRUATION_DAY'),
   worldPhotographyDay('festival.WORLD_PHOTOGRAPHY_DAY'),
   worldPhilosophyDay('festival.WORLD_PHILOSOPHY_DAY'),
   worldMeditationDay('festival.WORLD_MEDITATION_DAY'),
@@ -4528,6 +4530,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get internationalDayOfUnitedNationsPeacekeepers => _r.entity('festival.INTERNATIONAL_DAY_OF_UNITED_NATIONS_PEACEKEEPERS');
   EntityForms get internationalDayOfWomenAndGirlsInScience => _r.entity('festival.INTERNATIONAL_DAY_OF_WOMEN_AND_GIRLS_IN_SCIENCE');
   EntityForms get internationalDayOfYoga => _r.entity('festival.INTERNATIONAL_DAY_OF_YOGA');
+  EntityForms get internationalDignifiedMenstruationDay => _r.entity('festival.INTERNATIONAL_DIGNIFIED_MENSTRUATION_DAY');
   EntityForms get internationalLabourDay => _r.entity('festival.INTERNATIONAL_LABOUR_DAY');
   EntityForms get internationalLiteracyDay => _r.entity('festival.INTERNATIONAL_LITERACY_DAY');
   EntityForms get internationalMigrantsDay => _r.entity('festival.INTERNATIONAL_MIGRANTS_DAY');
@@ -4749,6 +4752,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get pashupatiHalesiMela => _r.entity('festival.PASHUPATI_HALESI_MELA');
   EntityForms get paushaPutradaEkadashi => _r.entity('festival.PAUSHA_PUTRADA_EKADASHI');
   EntityForms get pausheAunsi => _r.entity('festival.PAUSHE_AUNSI');
+  EntityForms get peopleSWarDay => _r.entity('festival.PEOPLE_S_WAR_DAY');
   EntityForms get pharpingHarishankarJatra => _r.entity('festival.PHARPING_HARISHANKAR_JATRA');
   EntityForms get phulpati => _r.entity('festival.PHULPATI');
   EntityForms get pishachamochanaShraddha => _r.entity('festival.PISHACHAMOCHANA_SHRADDHA');

@@ -13025,6 +13025,15 @@ public final class Messages {
                 }
 
                 /**
+                 * The forms of `festival.INTERNATIONAL_DIGNIFIED_MENSTRUATION_DAY` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms internationalDignifiedMenstruationDay() {
+                    return r.entity("festival.INTERNATIONAL_DIGNIFIED_MENSTRUATION_DAY");
+                }
+
+                /**
                  * The forms of `festival.INTERNATIONAL_LABOUR_DAY` in the current locale.
                  *
                  * @return the forms
@@ -15011,6 +15020,15 @@ public final class Messages {
                  */
                 public EntityForms pausheAunsi() {
                     return r.entity("festival.PAUSHE_AUNSI");
+                }
+
+                /**
+                 * The forms of `festival.PEOPLE_S_WAR_DAY` in the current locale.
+                 *
+                 * @return the forms
+                 */
+                public EntityForms peopleSWarDay() {
+                    return r.entity("festival.PEOPLE_S_WAR_DAY");
                 }
 
                 /**

@@ -491,6 +491,8 @@ The other unprinted days wait for a source of their own (C1603): Safer Internet 
 
 One more ships in `KEEPERS_DAYS`: `WORLD_PHOTOGRAPHY_DAY` on 19 August, the date worldphotographyday.com gives for its next edition (read 2026-12-01, rank 3, the site naming no organiser), and the day all three calendars published in Nepal print it in the years checked, as the consumer keeps it (C2443, which closes C1811).
 
+Two more ship from the last sourced names of that read (#538, each source read 2026-12-22): `PEOPLE_S_WAR_DAY` in `MORE_KEPT_DAYS` on Falgun 1, the day the CPN (Maoist Centre) marks, whose public holiday the Supreme Court annulled on 29 December 2023 (C2449), and `INTERNATIONAL_DIGNIFIED_MENSTRUATION_DAY` in `KEEPERS_DAYS` on 8 December, the date its founding coalition gives (C2450). Neither is a holiday.
+
 `GURU_GOBIND_SINGH_JAYANTI` ships in `KEEPERS_DAYS` on 5 January, 23 Poh of the original Nanakshahi calendar (2003), the day the committee prints in both editions (Poush 21) and all three calendars published in Nepal print in the years checked; the consumer's two days on 4 and 6 January, which kept it out, are its own (C2444). Nepal's group is Sikh, `RELIGIOUS_CULTURAL`: no notice gives it a holiday.
 
 | key | name |

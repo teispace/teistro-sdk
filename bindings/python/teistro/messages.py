@@ -1286,6 +1286,8 @@ class FestivalKey(enum.StrEnum):
     INTERSEX_AWARENESS_DAY = "festival.INTERSEX_AWARENESS_DAY"
     WORLD_SCIENCE_DAY_FOR_PEACE_AND_DEVELOPMENT = "festival.WORLD_SCIENCE_DAY_FOR_PEACE_AND_DEVELOPMENT"
     WORLD_PNEUMONIA_DAY = "festival.WORLD_PNEUMONIA_DAY"
+    PEOPLE_S_WAR_DAY = "festival.PEOPLE_S_WAR_DAY"
+    INTERNATIONAL_DIGNIFIED_MENSTRUATION_DAY = "festival.INTERNATIONAL_DIGNIFIED_MENSTRUATION_DAY"
     WORLD_PHOTOGRAPHY_DAY = "festival.WORLD_PHOTOGRAPHY_DAY"
     WORLD_PHILOSOPHY_DAY = "festival.WORLD_PHILOSOPHY_DAY"
     WORLD_MEDITATION_DAY = "festival.WORLD_MEDITATION_DAY"
@@ -17917,6 +17919,11 @@ class MessagesSdkEntityFestival:
         return self._r.entity("festival.INTERNATIONAL_DAY_OF_YOGA")
 
     @property
+    def international_dignified_menstruation_day(self) -> EntityForms:
+        """The forms of `festival.INTERNATIONAL_DIGNIFIED_MENSTRUATION_DAY` in the current locale."""
+        return self._r.entity("festival.INTERNATIONAL_DIGNIFIED_MENSTRUATION_DAY")
+
+    @property
     def international_labour_day(self) -> EntityForms:
         """The forms of `festival.INTERNATIONAL_LABOUR_DAY` in the current locale."""
         return self._r.entity("festival.INTERNATIONAL_LABOUR_DAY")
@@ -19020,6 +19027,11 @@ class MessagesSdkEntityFestival:
     def paushe_aunsi(self) -> EntityForms:
         """The forms of `festival.PAUSHE_AUNSI` in the current locale."""
         return self._r.entity("festival.PAUSHE_AUNSI")
+
+    @property
+    def people_s_war_day(self) -> EntityForms:
+        """The forms of `festival.PEOPLE_S_WAR_DAY` in the current locale."""
+        return self._r.entity("festival.PEOPLE_S_WAR_DAY")
 
     @property
     def pharping_harishankar_jatra(self) -> EntityForms:
