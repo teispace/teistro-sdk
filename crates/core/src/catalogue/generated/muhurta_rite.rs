@@ -113,7 +113,7 @@ static ATTRIBUTES: [MuhurtaRiteAttributes; 21] = [
     MuhurtaRiteAttributes { activities: &[], nepal_barred: &[], nepal_kept: &[], },
     MuhurtaRiteAttributes { activities: &[], nepal_barred: &[], nepal_kept: &[BlackoutKind::Chaturmas], },
     MuhurtaRiteAttributes { activities: &[], nepal_barred: &[BlackoutKind::AdhikaMasa, BlackoutKind::PitruPaksha], nepal_kept: &[BlackoutKind::Chaturmas, BlackoutKind::Kharmas], },
-    MuhurtaRiteAttributes { activities: &[], nepal_barred: &[BlackoutKind::AdhikaMasa], nepal_kept: &[BlackoutKind::Chaturmas, BlackoutKind::Kharmas, BlackoutKind::PitruPaksha], },
+    MuhurtaRiteAttributes { activities: &[], nepal_barred: &[BlackoutKind::AdhikaMasa], nepal_kept: &[BlackoutKind::Chaturmas, BlackoutKind::Kharmas], },
 ];
 
 const BY_KEY: [(&str, MuhurtaRite); 21] = [

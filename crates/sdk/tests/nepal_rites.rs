@@ -200,6 +200,10 @@ const PERIODS: [BlackoutKind; 4] = [
 /// their missing it to be read as the practice.
 const BY_CHANCE: f64 = 0.05;
 
+/// How near a period's end a day settles nothing, in days: whether a list
+/// counts the day a period opens on as in it is not known.
+const EDGE: f64 = 1.0;
+
 /// A day's 06:00 in Nepal, about its sunrise, as a Julian day.
 fn morning(year: i32, month: u8, day: u8) -> f64 {
     let date = CalendarDate::defined(Calendar::BikramSambat, year, month, day);
@@ -242,21 +246,26 @@ fn each_rite_heeds_the_periods_the_published_lists_leave_empty() {
     for rite in MuhurtaRite::ALL {
         let (mut barred, mut kept) = (Vec::new(), Vec::new());
         for kind in PERIODS {
-            let (mut inside, mut chance) = (0, 1.0_f64);
+            let (mut inside, mut well_inside, mut chance) = (0, 0, 1.0_f64);
             for (year, _, months) in LISTS.iter().filter(|(_, of, _)| *of == rite) {
                 let (spans, length) = spans(&sdk, *year, kind);
                 let share = spans.iter().map(|(from, to)| to - from).sum::<f64>() / length;
                 for (month, days) in *months {
                     for day in *days {
                         let at = morning(*year, *month, *day);
-                        inside += i32::from(spans.iter().any(|(from, to)| *from <= at && at < *to));
+                        if let Some((from, to)) =
+                            spans.iter().find(|(from, to)| *from <= at && at < *to)
+                        {
+                            inside += 1;
+                            well_inside += i32::from(at - from >= EDGE && to - at >= EDGE);
+                        }
                         chance *= 1.0 - share;
                     }
                 }
             }
-            if inside > 0 {
+            if well_inside > 0 {
                 kept.push(kind);
-            } else if chance < BY_CHANCE {
+            } else if inside == 0 && chance < BY_CHANCE {
                 barred.push(kind);
             }
         }

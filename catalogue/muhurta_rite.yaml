@@ -198,7 +198,7 @@ members:
   - key: AGNI_KARYA
     id: 20
     doc: "A fire ritual, agni karya: a homa, for which an almanac prints the agni vasa"
-    attributes: { activities: [], nepal_barred: [ADHIKA_MASA], nepal_kept: [CHATURMAS, KHARMAS, PITRU_PAKSHA] }
+    attributes: { activities: [], nepal_barred: [ADHIKA_MASA], nepal_kept: [CHATURMAS, KHARMAS] }
     sources:
       - text: "Nepal Panchanga Nirnayak Samiti, muhurta sheet (VS 2083)"
         ref: "the days printed for the rite, read against its year's periods (`nepal_barred`, `nepal_kept`)"
