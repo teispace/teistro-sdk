@@ -234,6 +234,8 @@ Future<void> givesBack(
 
   await run(cycles);
   final grown = [for (var at = 0; at < runs; at += 1) await run(cycles)];
+  // Said whether it passes or not: a control that passes explains nothing.
+  print('leaks: a run grew ${grown.map(counted).join(', ')}');
   final least = grown.map((one) => one.bytes).reduce((a, b) => a < b ? a : b);
   if (least <= budget) {
     return;
@@ -263,6 +265,7 @@ Future<void> givesBack(
   final leastLonger = longer
       .map((one) => one.bytes)
       .reduce((a, b) => a < b ? a : b);
+  print('leaks: a longer run grew ${longer.map(counted).join(', ')}');
   if (leastLonger < 3 * least) {
     return;
   }
@@ -284,15 +287,18 @@ void main() {
           : null;
 
   test('a cycle that frees nothing is a leak', skip: skip, () async {
-    // The control: 4 KiB a cycle grows every run 32 times past the budget
-    // and leaves a block a cycle, so the gate must refuse it. At 256 bytes
-    // the VM's own noise in all three short runs could exceed the leak, and
-    // the longer runs' rule then passed it (linux-arm64, 2026-12-04); the
-    // binding's contexts and answers hold kilobytes, not a few hundred bytes.
+    // The control: a leak the gate must refuse, so it has to stand clear of
+    // the VM's own noise. Where blocks are counted, 4 KiB a cycle does: it
+    // leaves a block a cycle. Where only bytes are, a run's noise has read
+    // 4 MiB and once 12 MiB, and 4 KiB a cycle is 2 MiB a run, so the noise
+    // could hide it (linux-arm64, 2026-12-04 at 256 bytes and 2026-12-22 at
+    // 4 KiB); 64 KiB a cycle is 32 MiB a run. A smaller leak may pass there
+    // by the same noise, and macOS is what refuses it.
+    final leaked = inUse!().blocks == null ? 64 * 1024 : 4096;
     final kept = <Pointer<Uint8>>[];
     try {
       await expectLater(
-        givesBack(() => kept.add(malloc<Uint8>(4096))),
+        givesBack(() => kept.add(malloc<Uint8>(leaked))),
         throwsA(
           isA<TestFailure>().having(
             (TestFailure failure) => failure.message,
