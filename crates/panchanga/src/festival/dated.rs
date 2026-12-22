@@ -901,7 +901,13 @@ const ORGANISERS_DAYS: [(&str, u8, i8, &str); 16] = [
 /// press names, every source opened on 2026-11-14: key, month, day, and the
 /// source read (C1800, C1802). Each gives every day a patro printed in Nepal
 /// verified for it from VS 2070 to 2083.
-const MORE_KEPT_DAYS: [(&str, u8, i8, &str); 13] = [
+const MORE_KEPT_DAYS: [(&str, u8, i8, &str); 14] = [
+    (
+        "PEOPLE_S_WAR_DAY",
+        11,
+        1,
+        "Kathmandu Post, 12 February 2023, \"Government announces public holiday on Monday to mark People's War Day\": the cabinet gave Falgun 1, VS 2079, as a holiday for the day the CPN (Maoist Centre) marks each Falgun 1; the Supreme Court annulled the holiday on 29 December 2023, so the day is kept and is no holiday (rank 3, C2449)",
+    ),
     (
         "DURA_MHAIPRU_NAKUMA",
         9,
@@ -1253,7 +1259,13 @@ const LISTED_UN_DAYS: [(&str, u8, i8, &str); 22] = [
 /// on the date the keeping body's own page gives: key, month, day, and the
 /// body, its page, the line read and when, and the source's rank (C2345,
 /// C2346).
-const KEEPERS_DAYS: [(&str, u8, i8, &str); 10] = [
+const KEEPERS_DAYS: [(&str, u8, i8, &str); 11] = [
+    (
+        "INTERNATIONAL_DIGNIFIED_MENSTRUATION_DAY",
+        12,
+        8,
+        "the Global South Coalition for Dignified Menstruation, dignifiedmenstruation.org, \"December 8, International Dignified Menstruation Day\": it \"was initiated by RPF/GSCDM and inaugurated in 2019\" (read 2026-12-22, rank 2, C2450)",
+    ),
     (
         "GLOBAL_TIGER_DAY",
         7,
