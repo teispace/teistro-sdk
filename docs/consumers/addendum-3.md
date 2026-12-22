@@ -296,7 +296,7 @@ rows that shipped before the change, and points to the open ones.
 | SR | Wave | Status | Where | Note |
 |---|---|---|---|---|
 | SR-146 | P1 | open | [#528](https://github.com/teispace/teistro-sdk/issues/528) | One Bala Chaturdashi. |
-| SR-148 | P2 | open | [#529](https://github.com/teispace/teistro-sdk/issues/529) | The blackouts each rite heeds, by Nepal's practice. |
+| SR-148 | P2 | done | rc.16 ([#529](https://github.com/teispace/teistro-sdk/issues/529)) | The blackouts each rite heeds, by Nepal's practice. |
 | SR-149 | P0 | done | Teimeris | A Teimeris commit gated against a release; the consumer pairs Teimeris with rc.13. |
 | SR-150 | P1 | done | rc.8 | A build chooses its locales; a release ships each as a bundle. |
 | SR-152 | P1 | done | rc.10 to rc.12 | The rashifal's reading voice (S1, S2), in Hindi and Sanskrit (S3). |
@@ -310,9 +310,10 @@ rows that shipped before the change, and points to the open ones.
 | SR-162, SR-163 | P1 | done | rc.12 | A score band named for its period; a holiday notice's clauses, changes, documents and rest days. |
 | SR-164 | P1 | done | rc.12 | A place's id line, on teigeodata 1.3. |
 | SR-165 | P1 | open | [#530](https://github.com/teispace/teistro-sdk/issues/530) | Festival descriptions in Hindi and Sanskrit, with reader-facing sources. |
-| SR-166 | P1 | open | [#531](https://github.com/teispace/teistro-sdk/issues/531) | A rashifal area's score pinned to its floor. |
+| SR-166 | P1 | done | rc.16 ([#531](https://github.com/teispace/teistro-sdk/issues/531)) | A rashifal area's score pinned to its floor. |
 | SR-167 | P1 | done | rc.16 ([#532](https://github.com/teispace/teistro-sdk/issues/532)) | The ephemeris kit leaves teistro's features to its consumer (Teimeris's half: teimeris#7). |
 | SR-168 | P1 | done | rc.16 ([#533](https://github.com/teispace/teistro-sdk/issues/533)) | Barbela, kaalbela and kaalratri. |
 | SR-169 | P2 | done | rc.16 ([#534](https://github.com/teispace/teistro-sdk/issues/534)) | A nature for each choghadiya and kaala. |
-| SR-170 | P1 | open | [#535](https://github.com/teispace/teistro-sdk/issues/535) | Since when each holiday has been kept. |
+| SR-170 | P1 | done | rc.16 ([#535](https://github.com/teispace/teistro-sdk/issues/535)) | Since when each holiday has been kept. |
 | SR-171 | P1 | done | rc.16 ([#536](https://github.com/teispace/teistro-sdk/issues/536)) | What the geo port can't ask yet. |
+| SR-183 | P1 | done | rc.16 ([#580](https://github.com/teispace/teistro-sdk/issues/580)) | The holidays expected for a year with no notice, each break placed at both ends. |
