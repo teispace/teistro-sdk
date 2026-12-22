@@ -385,6 +385,10 @@ pub(crate) struct BatchAsked {
     /// period `baseline` names (`03-design/rashifal-reading.md`).
     #[serde(default)]
     readings: bool,
+    /// Whether each sign's Sade Satis and smaller spells reaching into the
+    /// period are answered, whole and with their phases' dates.
+    #[serde(default)]
+    sade_sati: bool,
 }
 
 /// Periods to read, as a binding asks them: each a [`RashifalRequest`],
@@ -405,6 +409,12 @@ pub struct RashifalBatch {
     /// (`03-design/rashifal-reading.md`, SR-152), for the period
     /// [`baseline`](Self::baseline) names, which it then needs.
     pub readings: bool,
+    /// Whether each sign's Sade Satis and smaller spells (each period's
+    /// [`spells`](RashifalRequest::spells)) reaching into the period are
+    /// answered, as
+    /// [`ChartArea::sade_sati_of_signs`](crate::ChartArea::sade_sati_of_signs)
+    /// answers them; a period may run for years.
+    pub sade_sati: bool,
 }
 
 impl RashifalBatch {
@@ -417,7 +427,8 @@ impl RashifalBatch {
     /// [`Period`](teistro_rashifal::baseline::Period), when the baseline
     /// engine's score is wanted; and `plans: true` for each sign's reading
     /// in words; and `readings: true` for each sign in the reading voice,
-    /// for the period `baseline` names.
+    /// for the period `baseline` names; and `sadeSati: true` for each sign's
+    /// Sade Satis and smaller spells over the period, with their dates.
     ///
     /// ```
     /// use teistro::{RashifalBatch, Snapshot};
@@ -476,6 +487,7 @@ impl RashifalBatch {
             baseline: asked.baseline,
             plans: asked.plans,
             readings: asked.readings,
+            sade_sati: asked.sade_sati,
         })
     }
 }
@@ -527,4 +539,9 @@ pub struct RashifalAnswer {
     /// facts it rests on (`03-design/rashifal-reading.md`, SR-152).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub readings: Option<Vec<teistro_interpret::rashifal_reading::ReadingPlan>>,
+    /// Each sign's Sade Satis and smaller spells reaching into the period,
+    /// Aries to Pisces, when the batch asked for them: each whole, with
+    /// its phases' dates (#542).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sade_sati: Option<Vec<teistro_gochar::sade_sati::Report>>,
 }

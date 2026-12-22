@@ -93,7 +93,19 @@ does this:
   and bands that mean (C2422, `rashifal-reading.md`). The year's own
   reading keeps its key influences and lucky elements.
 - **Life areas.** Eight are scored, each from a fixed house map, and the
-  overall area counts the 1st and 4th houses twice.
+  overall area counts the 1st and 4th houses twice. The scale is the
+  SDK's (#531). The baseline maps an area's sum from [−0.6·Σw − 6.3, Σw],
+  which leaves out the retrograde factor, and two grahas could carry an
+  area to 2 while the day read mixed. The SDK does two things:
+  - the floor is the area's worst case, −0.75·Σw − 6.3, so no reachable
+    sum is clamped;
+  - the area is then averaged with the overall score, the area by the
+    weight Σw feeding it and the overall by a third of the sky's weight.
+    The fewer grahas feed an area, the nearer it stays to the day.
+
+  An area therefore keeps at least a quarter of the overall's score, and
+  reads below 5 only when the overall is below 20. No text supports
+  either scale; both are unsourced, as the whole score is (C361).
 - **Key influences.** Five grahas with weight 8 or more are named, and
   the stable sort always drops Mars.
 - **Lucky elements.** A colour, number, direction and day are looked up

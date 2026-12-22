@@ -439,3 +439,71 @@ fn the_catalogue_kinds_are_the_values_the_baseline_computes() {
         .collect();
     assert_eq!(bands.into_iter().collect::<Vec<_>>(), ScoreBand::ALL);
 }
+
+#[test]
+fn an_area_two_unfavourable_grahas_feed_is_not_pinned_to_its_floor() {
+    // #531's sky, from Aries: the Sun in the 8th and Saturn, retrograde,
+    // in the 12th feed health alone, and both are not good.
+    let sky = sky(&[
+        (Graha::Sun, Rashi::Scorpio),
+        (Graha::Saturn, Rashi::Pisces),
+        (Graha::Moon, Rashi::Taurus),
+        (Graha::Mars, Rashi::Gemini),
+        (Graha::Mercury, Rashi::Libra),
+        (Graha::Venus, Rashi::Libra),
+        (Graha::Jupiter, Rashi::Leo),
+        (Graha::Rahu, Rashi::Aquarius),
+        (Graha::Ketu, Rashi::Leo),
+    ]);
+    let read = &rashifal(&sky, &[], &rules())[0];
+    let mut back = [false; 9];
+    back[Graha::Saturn as usize] = true;
+    let score = baseline_score(read, &[], &back, QUIET, Period::Weekly, ScoreBands::DEFAULT);
+    let health = score.areas[LifeArea::Health as usize];
+    assert_eq!(health.0, LifeArea::Health);
+    assert!(
+        health.1 < score.overall,
+        "two bad transits lower it: {health:?}"
+    );
+    assert!(health.1 >= 15, "but not to nothing: {health:?}");
+}
+
+#[test]
+fn no_area_falls_below_a_quarter_of_the_whole() {
+    // Every place of the slow grahas and the Sun, the rest beside the Sun,
+    // everything retrograde that can be: the reachable worst cases.
+    let mut back = [true; 9];
+    back[Graha::Sun as usize] = false;
+    back[Graha::Moon as usize] = false;
+    for sun in Rashi::ALL {
+        for saturn in Rashi::ALL {
+            for rahu in Rashi::ALL {
+                let sky = sky(&[
+                    (Graha::Sun, sun),
+                    (Graha::Moon, sun),
+                    (Graha::Mars, saturn),
+                    (Graha::Mercury, sun),
+                    (Graha::Venus, sun),
+                    (Graha::Jupiter, saturn),
+                    (Graha::Saturn, saturn),
+                    (Graha::Rahu, rahu),
+                    (Graha::Ketu, Rashi::ALL[(rahu as usize + 6) % 12]),
+                ]);
+                for read in &rashifal(&sky, &[], &rules()) {
+                    for period in [Period::Daily, Period::Weekly, Period::Yearly] {
+                        let score =
+                            baseline_score(read, &[], &back, QUIET, period, ScoreBands::DEFAULT);
+                        for (area, value) in score.areas {
+                            assert!(
+                                value + 1 >= score.overall / 4,
+                                "{area:?} {value} under {}",
+                                score.overall
+                            );
+                            assert!(value >= 5 || score.overall < 20, "{area:?} {value}");
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

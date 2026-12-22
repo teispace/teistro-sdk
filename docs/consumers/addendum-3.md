@@ -285,7 +285,7 @@ Batch 1 is the first three.
 
 | SR | Wave | Status | Where | Note |
 |---|---|---|---|---|
-| SR-151 | P2 | in progress | lane | Batch 1 built: a score independent of the events reported (C2331), the signs named as Nepal's English press names them in `en-Latn-NP` (C2332), the rashifal's four lines in `sa-Deva`, derived to `sa-Latn` (C2333). Sade Sati over a span and a yearly score are batches to come.  Batches 2 and 3: [#542](https://github.com/teispace/teistro-sdk/issues/542). |
+| SR-151 | P2 | done | rc.16 | Batch 1 built: a score independent of the events reported (C2331), the signs named as Nepal's English press names them in `en-Latn-NP` (C2332), the rashifal's four lines in `sa-Deva`, derived to `sa-Latn` (C2333). The yearly score is the mean of its months (C2422); Sade Sati over a span answers each sign (`sade_sati_of_signs`, `sadeSati` on a rashifal batch, [#542](https://github.com/teispace/teistro-sdk/issues/542)), in rc.16. |
 
 ## 18. Requests from 2026-11-24 onward: tracked as issues
 

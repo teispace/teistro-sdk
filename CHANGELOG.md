@@ -26,6 +26,21 @@ precession and the equinoxes' complementary terms are read on grids.
 Because computed numbers move, the calculation version is now 3. It is
 released on GitHub only; no package goes to a registry.
 
+- **A rashifal area keeps to a believable range (#531).** An area's
+  scale now ends at its own worst case, retrograde included, and is
+  averaged with the overall score as if a third of the sky's weight stood
+  beside the grahas feeding it. An area keeps at least a quarter of the
+  overall's score, so it reads below 5 only when the overall is below 20;
+  Mesha's health on 2026-11-25 no longer reads 2 on a mixed day.
+  **Numbers:** every baseline score's `areas` move; `overall`, `band` and
+  the key influences do not.
+- **Sade Sati over a span for the twelve signs (#542).**
+  `ChartArea::sade_sati_of_signs` answers each sign's Sade Satis and
+  smaller spells (the dhaiya) reaching into a window, whole, with each
+  phase's dates and no birth chart, from one scan of Saturn. A binding
+  asks `sadeSati: true` on a rashifal batch, whose period may run for
+  years, and reads `sadeSati` beside each period. The yearly score is
+  C2422's, shipped in rc.12. **Numbers:** none.
 - **A low-end Android phone has a gate of its own (#541).**
   `cargo xtask app-speed-device` reads an Android device's cores from
   `/proc/cpuinfo` and stamps its record `low-end` when every core is a

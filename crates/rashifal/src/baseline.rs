@@ -9,7 +9,9 @@
 //! them. It reads them over the SDK's own reading — Phaladeepika's tables,
 //! the events found exactly, the reference day's panchanga — so where the
 //! baseline's own tables or its event scan differ, the numbers differ, and
-//! `rashifal-measured.md` counts by how much.
+//! `rashifal-measured.md` counts by how much. One formula is the SDK's own:
+//! an area's scale, which the baseline let fall to nothing on two grahas
+//! (`area_score`, #531).
 
 use serde::{Deserialize, Serialize};
 use teistro_core::catalogue::{Direction, Graha, Rashi, Tithi, TithiClass, Vara, Yoga};
@@ -412,6 +414,22 @@ fn scaled(value: f64, lo: f64, hi: f64) -> f64 {
     ((value - lo) / (hi - lo) * 100.0).clamp(0.0, 100.0)
 }
 
+/// An area's score: `value`, what the `of` of weight feeding it came to,
+/// on a scale whose floor is that weight's own worst case (every graha not
+/// good and retrograde, and Saturn's standing), so no reachable area is
+/// clamped; then drawn towards the `overall` score as if a third of the
+/// sky's weight `most` stood there beside it (#531).
+///
+/// The baseline's own floor left the retrograde factor out and let one or
+/// two grahas carry an area to either end. An area is fed by at most the
+/// whole sky, so it keeps at least a quarter of the overall's score: it
+/// reads below 5 only under an overall below 20.
+fn area_score(value: f64, of: f64, overall: f64, most: f64) -> f64 {
+    let own = scaled(value, -0.6 * 1.25 * of - 6.3, of);
+    let prior = most / 3.0;
+    (own * of + overall * prior) / (of + prior)
+}
+
 /// A score rounded as the baseline rounds it, half up.
 fn rounded(score: f64) -> u8 {
     #[expect(
@@ -524,7 +542,7 @@ pub fn baseline_score(
             overall
         } else {
             let sum = area_raw.get(at).copied().unwrap_or(0.0);
-            scaled(sum + 0.3 * saturn, -0.6 * of - 6.3, of)
+            area_score(sum + 0.3 * saturn, of, overall, most)
         };
         (area, rounded(score))
     });

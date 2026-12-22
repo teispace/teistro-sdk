@@ -238,6 +238,21 @@ impl ChartArea<'_> {
                 .collect::<Result<Vec<_>, Error>>()?,
             None => vec![None; value.len()],
         };
+        let sade_sati = batch
+            .periods
+            .iter()
+            .map(|request| {
+                if !batch.sade_sati {
+                    return Ok(None);
+                }
+                let (from, to) = self.prepared(request)?.window;
+                let window = crate::SadeSatiRequest::between(from, to)
+                    .with_spells(request.spells().iter().copied());
+                let read = self.sade_sati_of_signs(request.place(), &window)?;
+                Ok(Some(read.value))
+            })
+            .collect::<Result<Vec<_>, Error>>()?;
+        let mut sade_sati = sade_sati.into_iter();
         let mut readings = readings.into_iter();
         let mut scores = scores.into_iter();
         let answers = value
@@ -252,6 +267,7 @@ impl ChartArea<'_> {
                         .collect()
                 }),
                 baseline: scores.next().flatten(),
+                sade_sati: sade_sati.next().flatten(),
                 period,
             })
             .collect();
