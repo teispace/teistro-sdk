@@ -532,7 +532,7 @@ fn every_festival_an_era_names_is_one_a_notice_lists() {
             let first = era.first.unwrap_or(i32::MIN + 1);
             assert!(before < first && first <= era.last, "{era:?}");
             assert!(era.last < set.years()[0] || !era.kept, "{era:?}");
-            assert!(!era.source.is_empty());
+            assert_ne!(era.source, "");
             before = era.last;
         }
     }
