@@ -56,7 +56,9 @@ released on GitHub only; no package goes to a registry.
   two runs (Tihar, VS 2085). A `Holiday` names the break's `group`. Before
   the first notice, a holiday not yet begun is left out where a source says
   so (`holidaysSince` in a pack's listing) and is `UNATTESTED` where none
-  does. **Numbers:** none.
+  does. Every binding asks for the set and reads the holidays typed; a
+  holiday's `scope` is written in full (`holiday_scope.NATIONAL`), as the
+  answer's other members are. **Numbers:** none.
 - **Which periods each rite heeds, by Nepal's lists (#529).** Each of
   the rites' catalogue rows now carries `nepal_barred` and `nepal_kept`:
   the periods of `almanac.blackouts` whose days Nepal's published lists of

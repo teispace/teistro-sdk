@@ -19540,6 +19540,7 @@ final class FestivalRequest extends _Facade {
     this.meta = const {},
     this.order,
     this.groups = const [],
+    this.holidays,
   });
 
   /// A [FestivalPack], or a list of packs and rules spelt out.
@@ -19612,6 +19613,17 @@ final class FestivalRequest extends _Facade {
   /// ```
   final List<Map<String, Object?>> groups;
 
+  /// The government's list whose holidays the answer gives on the
+  /// festivals' own days; none when null.
+  ///
+  /// ```dart
+  /// const FestivalRequest(
+  ///   rules: FestivalPack.nepalPanchanga,
+  ///   holidays: HolidaySet.nepalGazette,
+  /// );
+  /// ```
+  final HolidaySet? holidays;
+
   /// Its JSON, as the SDK reads it.
   @override
   Object? get _wire => <String, Object?>{
@@ -19633,6 +19645,7 @@ final class FestivalRequest extends _Facade {
     if (order case final listed?) 'order': listed.key,
     if (groups.isNotEmpty)
       'groups': [for (final group in groups) _written(group)],
+    if (holidays case final set?) 'holidays': set.key,
   };
 
   String get _json => jsonEncode(_wire);
@@ -20765,6 +20778,7 @@ final class FestivalAnswer {
     this.unplaced = const [],
     this.applied = const [],
     this.groups = const [],
+    this.holidays = const [],
     required this.provenance,
   });
 
@@ -20795,6 +20809,10 @@ final class FestivalAnswer {
   /// their first days (`03-design/festival-groups.md`); empty when the
   /// request names no group.
   final List<GroupSpan> groups;
+
+  /// The holidays of the set the request names that reach the range, each
+  /// on its days; empty when it names none.
+  final List<KeptHoliday> holidays;
 
   /// What computed it: the widened days among the applied conventions as
   /// `festival.days`, and the hash of the value.
@@ -20831,6 +20849,206 @@ final class GroupSpan {
 
   /// Every day from [first] to [last], in order.
   final List<GroupDay> days;
+}
+
+/// What a holiday's days in a year rest on.
+enum HolidayBasis {
+  /// The year's own notice lists it.
+  published('PUBLISHED'),
+
+  /// The year has no notice read; the nearest notice's clause, on the
+  /// year's own days.
+  expected('EXPECTED'),
+
+  /// As [expected], in a year before the notices for which no source read
+  /// says whether the holiday was yet kept.
+  unattested('UNATTESTED');
+
+  const HolidayBasis(this.key);
+
+  /// The key the wire spells it with.
+  final String key;
+}
+
+/// A government's holiday on its days in one year
+/// (`03-design/nepal-gazette-holidays.md` §7).
+final class KeptHoliday {
+  const KeptHoliday({
+    required this.basis,
+    this.follows,
+    required this.holiday,
+    required this.runs,
+    this.parted = false,
+  });
+
+  /// What its days rest on.
+  final HolidayBasis basis;
+
+  /// The Bikram Sambat year whose notice's clause it follows, for one no
+  /// notice of its own year lists.
+  final int? follows;
+
+  /// The holiday: of an expected one, the followed clause with its year the
+  /// year asked and no printed days.
+  final Holiday holiday;
+
+  /// Its days, in order: one run, or two where a leap month parts a break.
+  final List<HolidayRun> runs;
+
+  /// Whether a leap month parts it. No notice read lists such a year, so
+  /// how the days between are granted is not known.
+  final bool parted;
+}
+
+/// Days in a row of one holiday.
+final class HolidayRun {
+  const HolidayRun({required this.first, required this.last});
+
+  /// The first day.
+  final CalendarDate first;
+
+  /// The last, [first] for a single day.
+  final CalendarDate last;
+}
+
+/// One holiday of a government's notice.
+final class Holiday {
+  const Holiday({
+    required this.set,
+    required this.year,
+    required this.notice,
+    this.clause,
+    required this.festivals,
+    this.group,
+    required this.scope,
+    this.regions = const [],
+    this.districts = const [],
+    this.communities = const [],
+    this.first,
+    this.last,
+    required this.source,
+    this.changes = const [],
+  });
+
+  /// The set it is of, as `NEPAL_GAZETTE`.
+  final String set;
+
+  /// The Bikram Sambat year whose notice lists it.
+  final int year;
+
+  /// Its clause's words.
+  final HolidayNotice notice;
+
+  /// The notice's clause; null for a holiday a later decision added.
+  final String? clause;
+
+  /// The festivals the clause names, by key, in its order.
+  final List<String> festivals;
+
+  /// The festival group a holiday of several days is the break of, as
+  /// `DASHAIN`.
+  final String? group;
+
+  /// Whom it is for.
+  final HolidayScope scope;
+
+  /// Where it is kept, for one limited to a part of the country no ISO code
+  /// names.
+  final List<String> regions;
+
+  /// The districts the clause names, as `NP_JHAPA`.
+  final List<String> districts;
+
+  /// The community the clause names, as `NEWAR`.
+  final List<String> communities;
+
+  /// The first day the notice prints; null when it gives the day as the
+  /// festival's own.
+  final CalendarDay? first;
+
+  /// The last day printed, for a holiday of several days.
+  final CalendarDay? last;
+
+  /// The notice and its clause, and the later notice that dated or added it.
+  final String source;
+
+  /// What later decisions did to it, in their order.
+  final List<HolidayChange> changes;
+}
+
+/// A holiday clause's words.
+final class HolidayNotice {
+  const HolidayNotice({required this.ne, required this.en});
+
+  /// As the notice prints it, in Nepali.
+  final String ne;
+
+  /// In English.
+  final String en;
+}
+
+/// What a later decision did to a holiday.
+enum HolidayChangeKind {
+  /// A holiday the notice did not list.
+  added('ADDED'),
+
+  /// The day of a clause that gave it as the festival's own.
+  dated('DATED'),
+
+  /// The clause withdrawn.
+  cancelled('CANCELLED'),
+
+  /// Whom it is for.
+  rescoped('RESCOPED');
+
+  const HolidayChangeKind(this.key);
+
+  /// The key the wire spells it with.
+  final String key;
+}
+
+/// A later decision's change to one holiday, with the decision.
+final class HolidayChange {
+  const HolidayChange({
+    required this.kind,
+    required this.document,
+    this.scopeBefore,
+  });
+
+  /// What it did.
+  final HolidayChangeKind kind;
+
+  /// The decision.
+  final HolidayDocument document;
+
+  /// For a holiday rescoped, the scope its clause gave.
+  final HolidayScope? scopeBefore;
+}
+
+/// A notice or a decision as it was read: where, when, and the file.
+final class HolidayDocument {
+  const HolidayDocument({
+    required this.citation,
+    this.url,
+    this.sha256,
+    this.retrieved,
+    this.decided,
+  });
+
+  /// Its citation, as a holiday's source writes it.
+  final String citation;
+
+  /// The address it was read at.
+  final String? url;
+
+  /// The SHA-256 of the file read, lowercase hex; null for a page.
+  final String? sha256;
+
+  /// The civil day it was retrieved, ISO 8601.
+  final String? retrieved;
+
+  /// The Bikram Sambat day it was decided or published.
+  final CalendarDay? decided;
 }
 
 /// One member of a group's span, in the group's order.
@@ -21997,7 +22215,97 @@ FestivalAnswer _festivalAnswer(String json) {
       for (final raw in _festivalEach(value['groups'] ?? const <Object?>[]))
         _groupSpan(raw),
     ]),
+    holidays: List.unmodifiable([
+      for (final raw in _festivalEach(value['holidays'] ?? const <Object?>[]))
+        _keptHoliday(raw),
+    ]),
     provenance: Provenance.fromJson(_festivalAt(envelope['provenance'])),
+  );
+}
+
+/// A holiday on its days as a festival answer writes it.
+KeptHoliday _keptHoliday(Map<String, Object?> raw) {
+  final listed = _festivalAt(raw['holiday']);
+  final notice = _festivalAt(listed['notice']);
+  List<String> keys(String field) => List.unmodifiable(
+    ((listed[field] ?? const <Object?>[]) as List<Object?>).cast<String>(),
+  );
+  return KeptHoliday(
+    basis: HolidayBasis.values.firstWhere((b) => b.key == raw['basis']),
+    follows: raw['follows'] as int?,
+    holiday: Holiday(
+      set: listed['set']! as String,
+      year: listed['year']! as int,
+      notice: HolidayNotice(
+        ne: notice['ne']! as String,
+        en: notice['en']! as String,
+      ),
+      clause: listed['clause'] as String?,
+      festivals: keys('festivals'),
+      group: listed['group'] as String?,
+      scope: _key(listed['scope'], HolidayScope.byKey, HolidayScope.unknown),
+      regions: keys('regions'),
+      districts: keys('districts'),
+      communities: keys('communities'),
+      first: _calendarDay(listed['first']),
+      last: _calendarDay(listed['last']),
+      source: listed['source']! as String,
+      changes: List.unmodifiable([
+        for (final change in _festivalEach(
+          listed['changes'] ?? const <Object?>[],
+        ))
+          HolidayChange(
+            kind: HolidayChangeKind.values.firstWhere(
+              (k) => k.key == change['kind'],
+            ),
+            document: _holidayDocument(_festivalAt(change['document'])),
+            scopeBefore: switch (change['scopeBefore']) {
+              null => null,
+              final before => _key(
+                before,
+                HolidayScope.byKey,
+                HolidayScope.unknown,
+              ),
+            },
+          ),
+      ]),
+    ),
+    runs: List.unmodifiable([
+      for (final run in _festivalEach(raw['runs']))
+        HolidayRun(
+          first: _serdeDate(_festivalAt(run['first'])),
+          last: _serdeDate(_festivalAt(run['last'])),
+        ),
+    ]),
+    parted: raw['parted'] as bool? ?? false,
+  );
+}
+
+HolidayDocument _holidayDocument(Map<String, Object?> raw) => HolidayDocument(
+  citation: raw['citation']! as String,
+  url: raw['url'] as String?,
+  sha256: raw['sha256'] as String?,
+  retrieved: raw['retrieved'] as String?,
+  decided: _calendarDay(raw['decided']),
+);
+
+/// A day as a notice prints it, or null where it prints none.
+CalendarDay? _calendarDay(Object? json) {
+  if (json == null) return null;
+  final raw = _festivalAt(json);
+  return CalendarDay(
+    calendar: _key(raw['calendar'], Calendar.byKey, Calendar.unknown),
+    era: switch (raw['era']) {
+      null => null,
+      final Object era => EraNumber(
+        era: _key(_festivalAt(era)['era'], Era.byKey, Era.unknown),
+        year: _festivalAt(era)['year']! as int,
+      ),
+    },
+    year: raw['year']! as int,
+    month: raw['month']! as int,
+    day: raw['day']! as int,
+    leap: raw['leap'] == null ? null : Leap.byKey(raw['leap']! as String),
   );
 }
 

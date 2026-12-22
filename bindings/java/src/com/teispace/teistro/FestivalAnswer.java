@@ -26,6 +26,8 @@ import com.teispace.teistro.record.Provenance;
  * @param applied the published sets laid over the answer, in order
  * @param groups each festival group's spans that reach the range, in the order of their first days
  *     ({@code 03-design/festival-groups.md}); empty when the request names no group
+ * @param holidays the holidays of the set the request names that reach the range, each on its
+ *     days; empty when it names none
  * @param provenance what computed it: the widened days among the applied
  *     conventions as {@code festival.days}, and the hash of the value
  */
@@ -33,7 +35,7 @@ public record FestivalAnswer(
         List<FestivalObservance> observances, List<EkadashiFast> ekadashis, List<FestivalUnjudged> unjudged,
         List<DatedObservance> dated, List<AnniversaryDay> anniversaries, List<Published.Added> added,
         List<Published.Unplaced> unplaced, List<Published.Applied> applied, List<GroupSpan> groups,
-        Provenance provenance) {
+        List<KeptHoliday> holidays, Provenance provenance) {
     /** Keeps the lists unmodifiable. */
     public FestivalAnswer {
         observances = List.copyOf(observances);
@@ -45,6 +47,29 @@ public record FestivalAnswer(
         unplaced = List.copyOf(unplaced);
         applied = List.copyOf(applied);
         groups = List.copyOf(groups);
+        holidays = List.copyOf(holidays);
+    }
+
+    /**
+     * An answer with no holidays, as one was written before holidays were.
+     *
+     * @param observances each rule's day
+     * @param ekadashis each Ekadashi rule's fasts
+     * @param unjudged the occurrences no day could be given to
+     * @param dated each dated rule's days
+     * @param anniversaries each anniversary's days
+     * @param added the days published sets added
+     * @param unplaced the published entries in range no occurrence took
+     * @param applied the published sets laid over the answer
+     * @param groups each festival group's spans
+     * @param provenance what computed it
+     */
+    public FestivalAnswer(List<FestivalObservance> observances, List<EkadashiFast> ekadashis,
+            List<FestivalUnjudged> unjudged, List<DatedObservance> dated, List<AnniversaryDay> anniversaries,
+            List<Published.Added> added, List<Published.Unplaced> unplaced, List<Published.Applied> applied,
+            List<GroupSpan> groups, Provenance provenance) {
+        this(observances, ekadashis, unjudged, dated, anniversaries, added, unplaced, applied, groups, List.of(),
+                provenance);
     }
 
     /**

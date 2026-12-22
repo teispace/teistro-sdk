@@ -134,7 +134,74 @@ final class AlmanacReads {
                 value.containsKey("groups")
                         ? Reads.each(value, "groups", AlmanacReads::groupSpan)
                         : java.util.List.of(),
+                // Left out of the answer when the request names no set of holidays.
+                each(value, "holidays", AlmanacReads::keptHoliday),
                 provenance(envelope));
+    }
+
+    /** A list an answer leaves out when it is empty. */
+    private static <T> List<T> each(Map<?, ?> object, String key, java.util.function.Function<Object, T> read) {
+        return object.containsKey(key) ? Reads.each(object, key, read) : List.of();
+    }
+
+    /** A holiday on its days, as a festival answer writes it. */
+    private static KeptHoliday keptHoliday(Object raw) {
+        Map<?, ?> kept = Reads.object(raw);
+        Map<?, ?> h = Reads.object(kept, "holiday");
+        Map<?, ?> notice = Reads.object(h, "notice");
+        return new KeptHoliday(
+                KeptHoliday.Basis.valueOf(Reads.string(kept, "basis")),
+                Reads.optionalInteger(kept, "follows"),
+                new Holiday(
+                        Reads.string(h, "set"),
+                        Reads.integer(h, "year"),
+                        new Holiday.Notice(Reads.string(notice, "ne"), Reads.string(notice, "en")),
+                        Reads.optionalString(h, "clause"),
+                        Reads.each(h, "festivals", Reads::string),
+                        Reads.optionalString(h, "group"),
+                        member(h, "scope", "HolidayScope", HolidayScope::byKey),
+                        each(h, "regions", Reads::string),
+                        each(h, "districts", Reads::string),
+                        each(h, "communities", Reads::string),
+                        calendarDay(h, "first"),
+                        calendarDay(h, "last"),
+                        Reads.string(h, "source"),
+                        each(h, "changes", AlmanacReads::holidayChange)),
+                Reads.each(kept, "runs", r -> {
+                    Map<?, ?> run = Reads.object(r);
+                    return new KeptHoliday.Run(Reads.serdeDate(Reads.field(run, "first")),
+                            Reads.serdeDate(Reads.field(run, "last")));
+                }),
+                kept.containsKey("parted") && Reads.flag(kept, "parted"));
+    }
+
+    private static Holiday.Change holidayChange(Object raw) {
+        Map<?, ?> c = Reads.object(raw);
+        Map<?, ?> d = Reads.object(c, "document");
+        return new Holiday.Change(
+                Holiday.ChangeKind.valueOf(Reads.string(c, "kind")),
+                new Holiday.Document(Reads.string(d, "citation"), Reads.optionalString(d, "url"),
+                        Reads.optionalString(d, "sha256"), Reads.optionalString(d, "retrieved"),
+                        calendarDay(d, "decided")),
+                c.get("scopeBefore") == null ? null
+                        : member(c, "scopeBefore", "HolidayScope", HolidayScope::byKey));
+    }
+
+    /** A day as a notice prints it, or null where it prints none. */
+    private static com.teispace.teistro.request.CalendarDay calendarDay(Map<?, ?> holder, String key) {
+        if (holder.get(key) == null) {
+            return null;
+        }
+        Map<?, ?> day = Reads.object(holder, key);
+        Map<?, ?> era = day.get("era") == null ? null : Reads.object(day, "era");
+        return new com.teispace.teistro.request.CalendarDay(
+                member(day, "calendar", "Calendar", Calendar::byKey),
+                Reads.integer(day, "day"),
+                era == null ? null : new com.teispace.teistro.request.EraNumber(
+                        member(era, "era", "Era", Era::byKey), Reads.integer(era, "year")),
+                day.get("leap") == null ? null : Leap.valueOf(Reads.string(day, "leap")),
+                Reads.integer(day, "month"),
+                Reads.integer(day, "year"));
     }
 
     /** A festival group's span, as a festival answer writes it. */

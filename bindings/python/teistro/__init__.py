@@ -156,6 +156,7 @@ from ._requests import (
     AlmanacDaysRequest as AlmanacDaysRequest,
     SettingsDiffQuery as SettingsDiffQuery,
     SettingsQuery as SettingsQuery,
+    HolidaySet as HolidaySet,
     HorizonSample as HorizonSample,
     ChangeKind as ChangeKind,
     AnniversariesRequest as AnniversariesRequest,
@@ -1684,7 +1685,13 @@ __all__ = [
     "FastEnd",
     "FastStart",
     "FastKind",
+    "Holiday",
+    "HolidayChange",
+    "HolidayDocument",
+    "HolidayNotice",
+    "HolidayRun",
     "HolidayScope",
+    "KeptHoliday",
     "PackRequest",
     "SubjectTo",
     "Tradition",
@@ -11942,6 +11949,10 @@ class FestivalAnswer:
     their first days (`03-design/festival-groups.md`); empty when the
     request names no group."""
 
+    holidays: Tuple["KeptHoliday", ...] = ()
+    """The holidays of the set the request names that reach the range, each
+    on its days; empty when it names none."""
+
 
 @dataclass(frozen=True)
 class GroupMember:
@@ -11995,6 +12006,140 @@ class GroupSpan:
 
     days: Tuple[GroupDay, ...]
     """Every day from `first` to `last`, in order."""
+
+
+@dataclass(frozen=True)
+class HolidayNotice:
+    """A holiday clause's words, as printed and in English."""
+
+    ne: str
+    en: str
+
+
+@dataclass(frozen=True)
+class HolidayDocument:
+    """A notice or a decision as it was read: where, when, and the file."""
+
+    citation: str
+    """Its citation, as a holiday's `source` writes it."""
+
+    url: Optional[str] = None
+    """The address it was read at."""
+
+    sha256: Optional[str] = None
+    """The SHA-256 of the file read, lowercase hex; None for a page."""
+
+    retrieved: Optional[str] = None
+    """The civil day it was retrieved, ISO 8601."""
+
+    decided: Optional[CalendarDay] = None
+    """The Bikram Sambat day it was decided or published."""
+
+
+@dataclass(frozen=True)
+class HolidayChange:
+    """A later decision's change to one holiday, with the decision."""
+
+    kind: str
+    """``ADDED``, ``DATED``, ``CANCELLED`` or ``RESCOPED``."""
+
+    document: HolidayDocument
+    """The decision."""
+
+    scope_before: Optional[HolidayScope] = None
+    """For a holiday rescoped, the scope its clause gave."""
+
+
+@dataclass(frozen=True)
+class Holiday:
+    """One holiday of a government's notice."""
+
+    set: str
+    """The set it is of, as ``NEPAL_GAZETTE``."""
+
+    year: int
+    """The Bikram Sambat year whose notice lists it."""
+
+    notice: HolidayNotice
+    """Its clause's words."""
+
+    clause: Optional[str]
+    """The notice's clause; None for a holiday a later decision added."""
+
+    festivals: Tuple[str, ...]
+    """The festivals the clause names, by key, in its order."""
+
+    group: Optional[str]
+    """The festival group a holiday of several days is the break of, as
+    ``DASHAIN``."""
+
+    scope: HolidayScope
+    """Whom it is for."""
+
+    regions: Tuple[str, ...]
+    """Where it is kept, for one limited to a part of the country no ISO
+    code names."""
+
+    districts: Tuple[str, ...]
+    """The districts the clause names, as ``NP_JHAPA``."""
+
+    communities: Tuple[str, ...]
+    """The community the clause names, as ``NEWAR``."""
+
+    first: Optional[CalendarDay]
+    """The first day the notice prints; None when it gives the day as the
+    festival's own."""
+
+    last: Optional[CalendarDay]
+    """The last day printed, for a holiday of several days."""
+
+    source: str
+    """The notice and its clause, and the later notice that dated or added
+    it."""
+
+    changes: Tuple[HolidayChange, ...]
+    """What later decisions did to it, in their order."""
+
+
+@dataclass(frozen=True)
+class HolidayRun:
+    """Days in a row of one holiday."""
+
+    first: CalendarDate
+    last: CalendarDate
+    """The last, `first` for a single day."""
+
+
+@dataclass(frozen=True)
+class KeptHoliday:
+    """A government's holiday on its days in one year
+    (`03-design/nepal-gazette-holidays.md` §7).
+
+    >>> # asked = {"rules": "NEPAL_PANCHANGA", "holidays": "NEPAL_GAZETTE"}
+    >>> # ctx.almanac.festivals(..., festivals=asked).holidays[0].basis
+    """
+
+    basis: str
+    """What its days rest on: ``PUBLISHED``, the year's own notice;
+    ``EXPECTED``, the nearest notice's clause on the year's own days; or
+    ``UNATTESTED``, that clause in a year before the notices, for which no
+    source read says whether it was yet kept."""
+
+    follows: Optional[int]
+    """The Bikram Sambat year whose notice's clause it follows, for one no
+    notice of its own year lists."""
+
+    holiday: Holiday
+    """The holiday: of an expected one, the followed clause with `year` the
+    year asked and no printed days."""
+
+    runs: Tuple[HolidayRun, ...]
+    """Its days, in order: one run, or two where a leap month parts a
+    break."""
+
+    parted: bool
+    """Whether a leap month parts it. No notice read lists such a year, so
+    how the days between are granted is not known."""
 
 
 @dataclass(frozen=True)
@@ -19955,6 +20100,52 @@ def _festivals_answer(text: str) -> FestivalAnswer:
             for a in value.get("applied", ())
         ),
         groups=tuple(_group_span(g) for g in value.get("groups", ())),
+        holidays=tuple(_kept_holiday(h) for h in value.get("holidays", ())),
+    )
+
+
+def _holiday_document(raw: Mapping[str, Any]) -> HolidayDocument:
+    """A notice or a decision as a holiday writes it."""
+    return HolidayDocument(
+        citation=raw["citation"],
+        url=raw.get("url"),
+        sha256=raw.get("sha256"),
+        retrieved=raw.get("retrieved"),
+        decided=raw.get("decided"),
+    )
+
+
+def _kept_holiday(raw: Mapping[str, Any]) -> KeptHoliday:
+    """A holiday on its days as a festival answer writes it."""
+    listed = raw["holiday"]
+    return KeptHoliday(
+        basis=raw["basis"],
+        follows=raw.get("follows"),
+        holiday=Holiday(
+            set=listed["set"],
+            year=int(listed["year"]),
+            notice=HolidayNotice(ne=listed["notice"]["ne"], en=listed["notice"]["en"]),
+            clause=listed.get("clause"),
+            festivals=tuple(listed["festivals"]),
+            group=listed.get("group"),
+            scope=_member(HolidayScope, listed["scope"]),
+            regions=tuple(listed.get("regions", ())),
+            districts=tuple(listed.get("districts", ())),
+            communities=tuple(listed.get("communities", ())),
+            first=listed.get("first"),
+            last=listed.get("last"),
+            source=listed["source"],
+            changes=tuple(
+                HolidayChange(
+                    kind=c["kind"],
+                    document=_holiday_document(c["document"]),
+                    scope_before=_member(HolidayScope, c["scopeBefore"]) if c.get("scopeBefore") is not None else None,
+                )
+                for c in listed.get("changes", ())
+            ),
+        ),
+        runs=tuple(HolidayRun(first=_serde_date(r["first"]), last=_serde_date(r["last"])) for r in raw["runs"]),
+        parted=bool(raw.get("parted", False)),
     )
 
 

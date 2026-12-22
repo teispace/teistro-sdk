@@ -1113,7 +1113,9 @@ test('every catalogue enum has a complete id table', () => {
   // (#533), each with its member of `TsKind`.
   // 1674 since the nakshatras' figures, `nakshatra_symbol`'s twenty-two,
   // with its member of `TsKind` (#557).
-  assert.equal(entries, 1674, 'every member of every enum is in a table');
+  // 1678 since what a rule's day rests on, `rule_basis`'s three, with its
+  // member of `TsKind`.
+  assert.equal(entries, 1678, 'every member of every enum is in a table');
 });
 
 test('a birth with no time is refused, or reported, but never guessed', () => {
@@ -5413,6 +5415,38 @@ test('the next sankranti and a pack\'s festival are found', () => {
     () => ctx.almanac.next({ ...asked, rule: 'VIJAYA_DASHAMI', festivals: { rules: 'NEPAL_PANCHANGA' }, limitDays: 20 }),
     (e) => e instanceof TeistroError && e.field === 'limitDays',
   );
+  ctx.dispose();
+});
+
+/**
+ * A government's holidays on their days (`03-design/nepal-gazette-holidays.md`
+ * §7): BS 2083's Dashain as its notice prints it, Asoj 31 to Kartik 6, and
+ * BS 2085's Tihar, which no notice lists, parted by the leap Kartik.
+ */
+test('a festival answer carries the holidays it was asked for', () => {
+  const ctx = new Context({ profile: 'nepali-committee', ephemeris: catalogue.Ephemeris.SuryaSiddhanta });
+  const break_ = (year, group, asked) =>
+    ctx.almanac
+      .festivals({
+        from: date(Calendar.BikramSambat, year, 7, 1),
+        to: date(Calendar.BikramSambat, year, 7, 1),
+        place: { latitude: 27.7172, longitude: 85.324, altitude: 1400 },
+        utcOffsetSeconds: 20700,
+        festivals: { rules: 'NEPAL_PANCHANGA', ...asked },
+      })
+      .holidays.filter((kept) => kept.holiday.group === group);
+  const days = (kept) => kept.runs.map((r) => [r.first.month, r.first.day, r.last.month, r.last.day]);
+  const [dashain] = break_(2083, 'DASHAIN', { holidays: 'NEPAL_GAZETTE' });
+  assert.deepEqual([dashain.basis, dashain.follows, dashain.parted], ['PUBLISHED', undefined, false]);
+  assert.deepEqual(days(dashain), [[6, 31, 7, 6]]);
+  assert.equal(dashain.holiday.scope, catalogue.HolidayScope.National);
+  assert.deepEqual([dashain.holiday.first.calendar, dashain.holiday.first.day], [Calendar.BikramSambat, 31]);
+  assert.deepEqual(dashain.holiday.changes, []);
+  const [tihar] = break_(2085, 'TIHAR', { holidays: 'NEPAL_GAZETTE' });
+  assert.deepEqual([tihar.basis, tihar.follows, tihar.parted], ['EXPECTED', 2083, true]);
+  assert.deepEqual(days(tihar), [[7, 1, 7, 1], [8, 2, 8, 4]]);
+  assert.equal(tihar.holiday.first, undefined);
+  assert.deepEqual(break_(2083, 'DASHAIN', {}), []);
   ctx.dispose();
 });
 

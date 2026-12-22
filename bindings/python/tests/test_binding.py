@@ -1972,6 +1972,41 @@ class AnEngine(WithLibrary):
                 )
             self.assertEqual(short.exception.field, "limitDays")
 
+    def test_a_festival_answer_carries_the_holidays_it_was_asked_for(self) -> None:
+        """BS 2083's Dashain as its notice prints it, Asoj 31 to Kartik 6,
+        and BS 2085's Tihar, which no notice lists, parted by the leap
+        Kartik (`03-design/nepal-gazette-holidays.md` §7)."""
+        from teistro import FestivalRequest, KeptHoliday, date
+        from teistro.catalogue import Calendar, HolidayScope
+
+        kathmandu = Observer(latitude_deg=Latitude(27.7172), longitude_deg=Longitude(85.324), altitude_m=Altitude(1400))
+        asked: FestivalRequest = {"rules": "NEPAL_PANCHANGA", "holidays": "NEPAL_GAZETTE"}
+
+        def days(kept: KeptHoliday) -> "list[tuple[int, int, int, int]]":
+            return [(r.first.month, r.first.day, r.last.month, r.last.day) for r in kept.runs]
+
+        with self.teistro.context(**nepal_official()) as sky:
+
+            def held(year: int, group: str, festivals: FestivalRequest) -> "list[KeptHoliday]":
+                day = date(Calendar.BIKRAM_SAMBAT, year, 7, 1)
+                answer = sky.almanac.festivals(
+                    from_date=day, to_date=day, place=kathmandu, utc_offset_seconds=20700, festivals=festivals
+                )
+                return [kept for kept in answer.holidays if kept.holiday.group == group]
+
+            (dashain,) = held(2083, "DASHAIN", asked)
+            self.assertEqual((dashain.basis, dashain.follows, dashain.parted), ("PUBLISHED", None, False))
+            self.assertEqual(days(dashain), [(6, 31, 7, 6)])
+            self.assertIs(dashain.holiday.scope, HolidayScope.NATIONAL)
+            assert dashain.holiday.first is not None
+            self.assertEqual((dashain.holiday.first["month"], dashain.holiday.first["day"]), (6, 31))
+            self.assertEqual(dashain.holiday.changes, ())
+            (tihar,) = held(2085, "TIHAR", asked)
+            self.assertEqual((tihar.basis, tihar.follows, tihar.parted), ("EXPECTED", 2083, True))
+            self.assertEqual(days(tihar), [(7, 1, 7, 1), (8, 2, 8, 4)])
+            self.assertIsNone(tihar.holiday.first)
+            self.assertEqual(held(2083, "DASHAIN", {"rules": "NEPAL_PANCHANGA"}), [])
+
     def test_a_festival_group_spans_its_members_and_marks_a_gap_day(self) -> None:
         """BS 2083's Tihar, 7 to 11 November 2026, asked of Kartik 23 alone:
         the span is whole and the 9th is the cows' worship (C2301); and the

@@ -2142,7 +2142,7 @@ fn every_reading(parana: &mut Vec<VrataParanaTime>, era: Option<EraNumber>) {
 }
 
 /// The string paths of a festival answer that name no catalogue member.
-const NOT_MEMBERS: [&str; 96] = [
+const NOT_MEMBERS: [&str; 94] = [
     "observances.rule",
     "observances.decidedBy.rule",
     "observances.day.resolution.kind",
@@ -2217,7 +2217,6 @@ const NOT_MEMBERS: [&str; 96] = [
     "holidays.holiday.changes.document.retrieved",
     "holidays.holiday.changes.document.url",
     "holidays.holiday.changes.kind",
-    "holidays.holiday.changes.scopeBefore",
     "holidays.holiday.clause",
     "holidays.holiday.communities",
     "holidays.holiday.districts",
@@ -2226,7 +2225,6 @@ const NOT_MEMBERS: [&str; 96] = [
     "holidays.holiday.notice.en",
     "holidays.holiday.notice.ne",
     "holidays.holiday.regions",
-    "holidays.holiday.scope",
     "holidays.holiday.set",
     "holidays.holiday.source",
     "holidays.runs.first.resolution.kind",
