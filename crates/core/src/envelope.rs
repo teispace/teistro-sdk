@@ -529,6 +529,19 @@ impl Hash {
         Hash(Sha256::digest(bytes).into())
     }
 
+    /// A hash from its bytes, as [`Hash::bytes`] gives them.
+    ///
+    /// ```
+    /// use teistro_core::envelope::Hash;
+    ///
+    /// let hash = Hash::of(b"abc");
+    /// assert_eq!(Hash::from_bytes(*hash.bytes()), hash);
+    /// ```
+    #[must_use]
+    pub const fn from_bytes(bytes: [u8; 32]) -> Hash {
+        Hash(bytes)
+    }
+
     /// The bytes.
     ///
     /// ```

@@ -44,6 +44,7 @@ pub mod almanac;
 pub mod ashauch;
 pub mod cell;
 pub mod change;
+pub mod change_pack;
 pub mod death_time;
 pub mod festival;
 pub mod first_year;
@@ -68,6 +69,7 @@ pub mod vedha;
 pub mod year;
 
 pub use almanac::{Almanac, Panchanga};
+pub use change_pack::ChangePack;
 pub use limb::{Limbs, karana_of};
 pub use month::LunarMonth;
 pub use nepal_sambat::NepalSambatDate;

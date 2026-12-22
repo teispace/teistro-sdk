@@ -176,7 +176,13 @@ impl<P: EphemerisProvider + ?Sized> Almanac<'_, P> {
         let window = self.window(&day)?;
         let completion = self.completion();
         let (frame, zodiac, longitudes) = self.limb_sky(&completion, window.from, place)?;
-        let known = memo.crossings(&longitudes, (zodiac, frame), window, fixed)?;
+        let known = self.crossings(
+            memo,
+            crate::limb::Reach::Whole,
+            &longitudes,
+            (zodiac, frame),
+            (window, fixed),
+        )?;
         let limbs = limb::limbs_with(&longitudes, window, zodiac, known.as_ref())?;
         memo.known = known.map(|known| (frame, known));
         let (sunrise, next_sunrise) = (day.sunrise, day.next_sunrise);
