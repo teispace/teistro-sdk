@@ -52,6 +52,7 @@ use crate::ashauch::{
 };
 use crate::cell::{self, CellDay, DayCell};
 use crate::change::{ChangeDay, ChangePoints};
+use crate::change_pack::{ChangePack, Stream};
 use crate::death_time::{self, DeathInstant, DeathTime, DeathTimeTable};
 use crate::festival::{
     FestivalDay, Half, MoonArc, MoonArcs, Moonrise, MoonriseAt, Origin, OriginFound, SunEntry,
@@ -1579,6 +1580,7 @@ pub struct Almanac<'a, P: EphemerisProvider + ?Sized> {
     clock: &'a dyn LocalClock,
     precession: PrecessionModel,
     delta_t: DeltaTModel,
+    changes: Option<&'a ChangePack>,
 }
 
 impl<P: EphemerisProvider + ?Sized> core::fmt::Debug for Almanac<'_, P> {
@@ -1653,7 +1655,121 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
             clock,
             precession,
             delta_t,
+            changes: None,
         }
+    }
+
+    /// This almanac, reading its days' change points from a pack where the
+    /// pack's run holds them (`03-design/change-packs.md`). The pack is
+    /// taken to be of this almanac's sky, which [`Almanac::sky`] and
+    /// [`ChangePack::sky`] tell once for a context rather than here for
+    /// every question.
+    #[must_use]
+    pub const fn with_changes<'b>(&self, changes: Option<&'b ChangePack>) -> Almanac<'b, P>
+    where
+        'a: 'b,
+    {
+        Almanac {
+            provider: self.provider,
+            resolved: self.resolved,
+            model: self.model,
+            calendar: self.calendar,
+            clock: self.clock,
+            precession: self.precession,
+            delta_t: self.delta_t,
+            changes,
+        }
+    }
+
+    /// The hash of all that shapes the sky this almanac's change points are
+    /// found in: the calculation version, the provider and its data, the
+    /// frame, and the settings that complete it.
+    ///
+    /// # Errors
+    ///
+    /// The provider's, for an ayanamsha it defines.
+    pub fn sky(&self) -> Result<Hash, Error> {
+        #[derive(serde::Serialize)]
+        struct Sky<'s> {
+            calculation_version: u32,
+            provider: &'s teistro_port_ephemeris::Identity,
+            read_in: String,
+            overrides: teistro_core::settings::OverridePolicy,
+            frame: &'s teistro_core::settings::Frame,
+            time: &'s teistro_core::settings::Time,
+        }
+        let settings = self.settings();
+        let (frame, _) = self.at_instant(&self.completion(), JulianDay::<Utc>::literal(J2000))?;
+        Ok(content_hash(&Sky {
+            calculation_version: teistro_core::envelope::CALCULATION_VERSION,
+            provider: &self.provider.capabilities().identity,
+            read_in: frame.key(),
+            overrides: settings.provider.overrides,
+            frame: &settings.frame,
+            time: &settings.time,
+        }))
+    }
+
+    /// A pack of this almanac's change points over a run
+    /// (`03-design/change-packs.md`): what [`Almanac::with_changes`] reads.
+    ///
+    /// Found a year at a time. The searches walk an anchored grid, so a
+    /// year's crossings are the whole run's to the bit, and the years'
+    /// overlap is dropped by the instant alone.
+    ///
+    /// # Errors
+    ///
+    /// `INVALID_ARG` on `panchanga.centre` for a topocentric almanac, whose
+    /// Moon moves with the place; otherwise as [`limb::limbs`].
+    pub fn change_pack(&self, run: Interval) -> Result<ChangePack, Error> {
+        if self.settings().panchanga.centre == Centre::Topocentric {
+            return Err(Error::invalid_arg(
+                "a topocentric panchanga's Moon moves with the place, so no pack holds its change points",
+            )
+            .with_field("panchanga.centre"));
+        }
+        let completion = self.completion();
+        let (frame, zodiac) = self.at_instant(&completion, run.from)?;
+        let longitudes = completion.longitudes(frame);
+        let mut streams: Option<[Stream; 5]> = None;
+        let mut from = run.from.get();
+        while from < run.to.get() {
+            let to = (from + PACK_STEP_DAYS).min(run.to.get());
+            let year = RangeCrossings::over(&longitudes, zodiac, Interval::literal(from, to))?;
+            match &mut streams {
+                None => streams = Some(year.streams()),
+                Some(streams) => {
+                    for (stream, more) in streams.iter_mut().zip(year.streams()) {
+                        let last = stream.at.last().copied().unwrap_or(f64::NEG_INFINITY);
+                        stream
+                            .at
+                            .extend(more.at.into_iter().filter(|at| *at > last));
+                    }
+                }
+            }
+            from = to;
+        }
+        let streams = streams.ok_or_else(|| Error::internal("a run of no days"))?;
+        ChangePack::of(self.sky()?, run, streams)
+    }
+
+    /// The crossings a day reads: the pack's where its run holds the
+    /// window, and the range's own otherwise ([`Memo::crossings_for`]).
+    fn crossings<S: teistro_astro::events::Longitudes + ?Sized>(
+        &self,
+        memo: &mut Memo,
+        reach: Reach,
+        longitudes: &S,
+        (zodiac, frame): (Zodiac, Frame),
+        (window, day): (Interval, FixedDay),
+    ) -> Result<Option<RangeCrossings>, Error> {
+        if let Some(known) = self
+            .changes
+            .and_then(|pack| RangeCrossings::from_pack(pack, zodiac, window))
+        {
+            return Ok(Some(known));
+        }
+        memo.crossings_for(reach, longitudes, (zodiac, frame), window, day)
     }
 
     /// The resolved settings every part reads.
@@ -3981,7 +4097,13 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
         Interval::new(day.sunset, day.next_sunrise)?;
         let completion = self.completion();
         let (frame, zodiac, longitudes) = self.limb_sky(&completion, window.from, place)?;
-        let known = memo.crossings(&longitudes, (zodiac, frame), window, fixed)?;
+        let known = self.crossings(
+            memo,
+            Reach::Whole,
+            &longitudes,
+            (zodiac, frame),
+            (window, fixed),
+        )?;
         let limbs = limb::limbs_with(&longitudes, window, zodiac, known.as_ref())?
             .with_margins(day.sunrise, day.next_sunrise);
         let month = self.month(&longitudes, window, &limbs.tithi, (zodiac, frame), memo)?;
@@ -4010,12 +4132,12 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
         Interval::new(day.sunset, day.next_sunrise)?;
         let completion = self.completion();
         let (frame, zodiac, longitudes) = self.limb_sky(&completion, window.from, place)?;
-        let known = memo.crossings_for(
+        let known = self.crossings(
+            memo,
             Reach::Elongation,
             &longitudes,
             (zodiac, frame),
-            window,
-            fixed,
+            (window, fixed),
         )?;
         let tithi = limb::with_margins(
             limb::tithis_with(&longitudes, window, zodiac, known.as_ref())?,
@@ -4042,7 +4164,13 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
         let window = self.window(&day)?;
         let completion = self.completion();
         let (frame, zodiac, longitudes) = self.limb_sky(&completion, window.from, place)?;
-        let known = memo.crossings(&longitudes, (zodiac, frame), window, fixed)?;
+        let known = self.crossings(
+            memo,
+            Reach::Whole,
+            &longitudes,
+            (zodiac, frame),
+            (window, fixed),
+        )?;
         let limbs = limb::limbs_with(&longitudes, window, zodiac, known.as_ref())?
             .with_margins(day.sunrise, day.next_sunrise);
         // As a day's own: the Moon's signs geocentric, whatever the limbs'
@@ -4096,7 +4224,13 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
         // One ayanamsha evaluation for the day; everything below reads
         // it rather than asking again at the same instant.
         let (frame, zodiac, longitudes) = self.limb_sky(&completion, window.from, place)?;
-        let known = memo.crossings(&longitudes, (zodiac, frame), window, fixed)?;
+        let known = self.crossings(
+            memo,
+            Reach::Whole,
+            &longitudes,
+            (zodiac, frame),
+            (window, fixed),
+        )?;
         let limbs = limb::limbs_with(&longitudes, window, zodiac, known.as_ref())?
             .with_margins(day.sunrise, day.next_sunrise);
 
@@ -4856,6 +4990,12 @@ enum Moon {
     Unread,
 }
 
+/// How much of a pack's run is searched at a time, in days: about a year.
+const PACK_STEP_DAYS: f64 = 366.0;
+
+/// The epoch a sky's frame is read at to name it.
+const J2000: f64 = 2_451_545.0;
+
 /// What one day of a range leaves for the next, so that the next reads it
 /// rather than searching for it again. Every field is a value the next
 /// day would compute from the same arguments, so a range's days are the
@@ -4927,17 +5067,6 @@ impl Memo {
     /// or under another zodiac, is searched for alone, so a crossing set
     /// that does not cover a day never changes it; a single day asked for
     /// alone has no range and searches as it always did.
-    fn crossings<S: teistro_astro::events::Longitudes + ?Sized>(
-        &mut self,
-        longitudes: &S,
-        (zodiac, frame): (Zodiac, Frame),
-        window: Interval,
-        day: FixedDay,
-    ) -> Result<Option<RangeCrossings>, Error> {
-        self.crossings_for(Reach::Whole, longitudes, (zodiac, frame), window, day)
-    }
-
-    /// As [`Memo::crossings`], found for no more than `reach`.
     fn crossings_for<S: teistro_astro::events::Longitudes + ?Sized>(
         &mut self,
         reach: Reach,

@@ -41,6 +41,7 @@ use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Ut1, Utc};
 use teistro_port_ephemeris::{Body, Centre, Frame, Lattice, Quantity};
 
+use crate::change_pack::{ChangePack, Stream};
 use crate::span::Span;
 
 /// The longest a member of any limb can run, days.
@@ -938,6 +939,19 @@ fn quantity_key(quantity: Quantity) -> Option<u8> {
     }
 }
 
+/// Which of a circle's equal places a boundary's degrees are.
+fn place_of(degrees: f64, places: u32) -> u32 {
+    let place = (degrees * f64::from(places) / 360.0).round();
+    // A few tens at most, and never below nothing once reduced.
+    #[allow(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "a whole number from nought to a circle's few places"
+    )]
+    let place = place.rem_euclid(f64::from(places)) as u32;
+    place
+}
+
 /// The instant a span is named at: its middle, reckoned as every span's
 /// is, so that a span read for a run and the same span read for a day
 /// are read at the same bits.
@@ -1077,6 +1091,105 @@ impl RangeCrossings {
             sun_signs,
             middles,
         })
+    }
+
+    /// The crossings a window reads, cut from a pack rather than searched
+    /// for: `None` for a window the pack's run does not hold.
+    ///
+    /// A span's middle is read off the lattice, half a division past the
+    /// boundary it opens at: the reading only names the span's member, and
+    /// the two boundaries either side of it have already done so.
+    pub(crate) fn from_pack(
+        pack: &ChangePack,
+        zodiac: Zodiac,
+        window: Interval,
+    ) -> Option<RangeCrossings> {
+        let run = pack.run();
+        if window.from.get() < run.from.get() || run.to.get() < window.to.get() {
+            return None;
+        }
+        let [elongation, nakshatra, yoga, moon_signs, sun_signs] = pack.streams();
+        let mut middles = BTreeMap::new();
+        // One stream's crossings over the window widened by `reach`, each
+        // with its boundary; every `every`th boundary from the circle's
+        // start opens a span of its own, as a tithi is two karanas.
+        let mut cut = |stream: &Stream, places: u32, reach: f64, quantity, every: &[u32]| {
+            let (first, at) = stream.within(
+                JulianDay::<Ut1>::literal(window.from.get() - reach).get(),
+                JulianDay::<Ut1>::literal(window.to.get() + reach).get(),
+                places,
+            );
+            let width = 360.0 / f64::from(places);
+            let placed: Vec<(u32, f64)> = (first..)
+                .zip(at)
+                .map(|(place, at)| (place % places, *at))
+                .collect();
+            if let Some(key) = quantity_key(quantity) {
+                for every in every {
+                    let edges: Vec<(u32, f64)> = placed
+                        .iter()
+                        .copied()
+                        .filter(|(place, _)| place % every == 0)
+                        .collect();
+                    for pair in edges.windows(2) {
+                        if let [(place, from), (_, to)] = pair {
+                            let degrees = (f64::from(*place) + f64::from(*every) * 0.5) * width;
+                            middles.insert((key, from.to_bits(), to.to_bits()), degrees);
+                        }
+                    }
+                }
+            }
+            placed
+                .into_iter()
+                .map(|(place, at)| (at, f64::from(place) * width))
+                .collect::<Vec<_>>()
+        };
+        let moon = Quantity::Longitude(Body::Moon);
+        let sun = Quantity::Longitude(Body::Sun);
+        Some(RangeCrossings {
+            zodiac,
+            reach: Reach::Whole,
+            run: window,
+            elongation: cut(
+                elongation,
+                60,
+                LONGEST_SPAN_DAYS,
+                Quantity::ELONGATION,
+                &[1, 2],
+            ),
+            nakshatra: cut(nakshatra, 27, LONGEST_SPAN_DAYS, moon, &[1]),
+            yoga: cut(yoga, 27, LONGEST_SPAN_DAYS, Quantity::MOON_PLUS_SUN, &[1]),
+            moon_signs: instants(cut(moon_signs, 12, sign_reach_days(Body::Moon), moon, &[1])),
+            sun_signs: instants(cut(sun_signs, 12, sign_reach_days(Body::Sun), sun, &[1])),
+            middles,
+        })
+    }
+
+    /// These crossings as a pack's streams, for its writer.
+    pub(crate) fn streams(&self) -> [Stream; 5] {
+        let placed = |found: &[(f64, f64)], places: u32| Stream {
+            first: found
+                .first()
+                .map_or(0, |(_, degrees)| place_of(*degrees, places)),
+            at: found.iter().map(|(at, _)| *at).collect(),
+        };
+        // A sign's crossing is the boundary the span after it opens at.
+        let signs = |body: Body, at: &[f64]| Stream {
+            first: match at {
+                [from, to, ..] => self
+                    .middle(Quantity::Longitude(body), *from, *to)
+                    .map_or(0, |degrees| place_of(degrees - 15.0, 12)),
+                _ => 0,
+            },
+            at: at.to_vec(),
+        };
+        [
+            placed(&self.elongation, 60),
+            placed(&self.nakshatra, 27),
+            placed(&self.yoga, 27),
+            signs(Body::Moon, &self.moon_signs),
+            signs(Body::Sun, &self.sun_signs),
+        ]
     }
 
     /// What the span from `from` to `to` reads at its middle, when it is
