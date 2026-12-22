@@ -41,6 +41,29 @@ released on GitHub only; no package goes to a registry.
   asks `sadeSati: true` on a rashifal batch, whose period may run for
   years, and reads `sadeSati` beside each period. The yearly score is
   C2422's, shipped in rc.12. **Numbers:** none.
+- **A year's holidays, with or without its notice (#580, #535).** A
+  festivals request naming `"holidays": "NEPAL_GAZETTE"` answers the
+  range's holidays: the year's own notice, or the nearest notice's clauses
+  on that year's days, marked `EXPECTED` and naming the notice followed.
+  Dashain's and Tihar's breaks are placed at both ends by festivals, which
+  gives all fourteen breaks the notices print; one a leap month parts is
+  two runs (Tihar, VS 2085). A `Holiday` names the break's `group`. Before
+  the first notice, a holiday not yet begun is left out where a source says
+  so (`holidaysSince` in a pack's listing) and is `UNATTESTED` where none
+  does. **Numbers:** none.
+- **Which periods each rite heeds, by Nepal's lists (#529).** Each of
+  the rites' catalogue rows now carries `nepal_barred` and `nepal_kept`:
+  the periods of `almanac.blackouts` whose days Nepal's published lists of
+  the rite leave empty, and those they give days in. A period in neither
+  is one the lists do not settle. Marriage and the sacred thread heed
+  Chaturmas and marriage alone Kharmas; the first feeding is given days in
+  all three periods. Read from the committee's VS 2083 muhurta sheet and
+  the Surya Panchanga's VS 2082 lists, and held to them by a test. It
+  needs no `muhurta` feature. **Numbers:** none.
+- **Two more kept days (#538).** `PEOPLE_S_WAR_DAY` on Falgun 1, whose
+  public holiday the Supreme Court annulled in 2023, and
+  `INTERNATIONAL_DIGNIFIED_MENSTRUATION_DAY` on 8 December. Neither is a
+  holiday. **Numbers:** none; each year's festival list gains two days.
 - **A low-end Android phone has a gate of its own (#541).**
   `cargo xtask app-speed-device` reads an Android device's cores from
   `/proc/cpuinfo` and stamps its record `low-end` when every core is a
