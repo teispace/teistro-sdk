@@ -124,6 +124,12 @@ pub enum PunyaRule {
 
 impl PunyaRule {
     /// Where the step is stated.
+    ///
+    /// ```
+    /// use teistro_panchanga::punya::PunyaRule;
+    ///
+    /// assert!(PunyaRule::Daytime.source().starts_with("Dharmasindhu"));
+    /// ```
     #[must_use]
     pub const fn source(self) -> &'static str {
         match self {

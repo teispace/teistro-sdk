@@ -3596,6 +3596,7 @@ fn words_are_spelt_as_keys(root: &Path, outcome: &mut Outcome) {
                     .map(|(_, next)| {
                         next.trim_start()
                             .trim_start_matches("pub(crate) ")
+                            .trim_start_matches("pub(super) ")
                             .trim_start_matches("pub ")
                     })
                     .find(|next| next.starts_with("enum ") || next.starts_with("struct "));
