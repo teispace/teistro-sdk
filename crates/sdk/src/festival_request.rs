@@ -1352,43 +1352,13 @@ impl FestivalRequest {
             hijri_offset: self.hijri_offset,
             order: self.order,
             holidays: None,
-            rules: self
-                .rules
-                .iter()
-                .filter(|r| kept(&r.key))
-                .cloned()
-                .collect(),
-            ekadashis: self
-                .ekadashis
-                .iter()
-                .filter(|r| kept(&r.key))
-                .cloned()
-                .collect(),
-            following: self
-                .following
-                .iter()
-                .filter(|r| kept(&r.key))
-                .cloned()
-                .collect(),
-            dated: self
-                .dated
-                .iter()
-                .filter(|r| kept(&r.key))
-                .cloned()
-                .collect(),
-            anniversaries: self
-                .anniversaries
-                .iter()
-                .filter(|r| kept(&r.key))
-                .cloned()
-                .collect(),
+            rules: kept_of(&self.rules, &wanted, |rule| &rule.key),
+            ekadashis: kept_of(&self.ekadashis, &wanted, |rule| &rule.key),
+            following: kept_of(&self.following, &wanted, |rule| &rule.key),
+            dated: kept_of(&self.dated, &wanted, |rule| &rule.key),
+            anniversaries: kept_of(&self.anniversaries, &wanted, |rule| &rule.key),
             published,
-            saits: self
-                .saits
-                .iter()
-                .filter(|s| kept(&s.rule))
-                .cloned()
-                .collect(),
+            saits: kept_of(&self.saits, &wanted, |sait| &sait.rule),
         }
     }
 
@@ -1735,39 +1705,21 @@ impl FestivalRequest {
                 Value::Object(spelt) if listed => {
                     request = match told(spelt, &field)? {
                         Some(Spelt::Sait) => {
-                            let sait: SaitRule = teistro_core::strict::read_value(item, &field)?;
-                            sait.check().map_err(|why| why.under(&field))?;
-                            request.with_sait(sait)
+                            request.with_sait(spelt_out(item, &field, SaitRule::check)?)
                         }
                         Some(Spelt::Ekadashi) => {
-                            let rule: EkadashiRule =
-                                teistro_core::strict::read_value(item, &field)?;
-                            rule.check().map_err(|why| why.under(&field))?;
-                            request.with_ekadashi(rule)
+                            request.with_ekadashi(spelt_out(item, &field, EkadashiRule::check)?)
                         }
                         Some(Spelt::Anniversary) => {
-                            let asked: Anniversary =
-                                teistro_core::strict::read_value(item, &field)?;
-                            asked.check().map_err(|why| why.under(&field))?;
-                            request.with_anniversary(asked)
+                            request.with_anniversary(spelt_out(item, &field, Anniversary::check)?)
                         }
                         Some(Spelt::Following) => {
-                            let rule: FollowingRule =
-                                teistro_core::strict::read_value(item, &field)?;
-                            rule.check().map_err(|why| why.under(&field))?;
-                            request.with_following(rule)
+                            request.with_following(spelt_out(item, &field, FollowingRule::check)?)
                         }
                         Some(Spelt::Dated) => {
-                            let rule: DatedRule = teistro_core::strict::read_value(item, &field)?;
-                            rule.check().map_err(|why| why.under(&field))?;
-                            request.with_dated(rule)
+                            request.with_dated(spelt_out(item, &field, DatedRule::check)?)
                         }
-                        None => {
-                            let rule: FestivalRule =
-                                teistro_core::strict::read_value(item, &field)?;
-                            rule.check().map_err(|why| why.under(&field))?;
-                            request.with_rule(rule)
-                        }
+                        None => request.with_rule(spelt_out(item, &field, FestivalRule::check)?),
                     };
                 }
                 _ => {
@@ -1817,6 +1769,27 @@ impl FestivalRequest {
         request.check().map_err(|why| why.under(FESTIVALS))?;
         Ok(request)
     }
+}
+
+/// The rules of one kind whose key is `wanted`, in their order.
+fn kept_of<T: Clone>(rules: &[T], wanted: &[&str], key: impl Fn(&T) -> &str) -> Vec<T> {
+    rules
+        .iter()
+        .filter(|rule| wanted.contains(&key(rule)))
+        .cloned()
+        .collect()
+}
+
+/// A rule of one kind read from the request's JSON and checked, a refusal
+/// named under `field`.
+fn spelt_out<T: Serialize + serde::de::DeserializeOwned>(
+    item: &Value,
+    field: &str,
+    check: impl Fn(&T) -> Result<(), Error>,
+) -> Result<T, Error> {
+    let rule: T = teistro_core::strict::read_value(item, field)?;
+    check(&rule).map_err(|why| why.under(field))?;
+    Ok(rule)
 }
 
 /// The record every binding writes the request as.
