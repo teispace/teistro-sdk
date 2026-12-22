@@ -327,6 +327,8 @@ fn year_of(
             .cloned()
             .collect(),
         applied: found.applied.clone(),
+        // A key's occurrences ask for no holiday.
+        holidays: Vec::new(),
         // Whole, as a range over the year answers a span reaching it.
         groups: found
             .groups

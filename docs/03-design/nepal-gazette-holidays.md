@@ -248,3 +248,50 @@ the Rasuwa flood's dead, the flag at half mast, which is not a holiday and
 is listed as clause 8's days are, offices open, `ADDED`. The consumer's
 own list read Bhadra 22 as a public holiday; the decision as reported
 says mourning only (C2419).
+
+## 7. The holidays of any year (#580, #535)
+
+A festivals request that names a set (`"holidays": "NEPAL_GAZETTE"`,
+`FestivalRequest::with_holidays`) answers its holidays beside the
+festivals, in `holidays`, each `{basis, follows, holiday, runs, parted}`:
+
+| Basis | When | Its days |
+|---|---|---|
+| `PUBLISHED` | the year has a notice | the notice's; its festival's day for a clause that prints none |
+| `EXPECTED` | no notice for the year | the nearest notice's clause on the year's own days; `follows` names the notice's year |
+| `UNATTESTED` | as `EXPECTED`, before the first notice | the same, and no source read says the holiday was yet kept |
+
+An expected holiday is never one a government published. Its clause is
+read as the followed notice had it: a holiday a later decision added, or a
+scope it changed, was that year's alone. A clause whose festivals the
+request's rules do not reckon has no day, so it is left out.
+
+**A break's ends are festivals.** The notices say "फूलपातीदेखि द्वादशीसम्म"
+and "लक्ष्मीपूजा देखि भाइटिकाको भोलिपल्टसम्म", so each such row carries a
+`span`: the group it is the break of, the festival it begins on, and the
+one its last day is counted from. A test holds the reading to all
+fourteen printed breaks.
+
+| Break | Years | From | To |
+|---|---|---|---|
+| `DASHAIN` | 2076–2078 | Phulpati | the day after Vijaya Dashami |
+| `DASHAIN` | 2079–2083 | Phulpati | two days after Vijaya Dashami |
+| `TIHAR` | 2078–2083 | Lakshmi Puja | the day after Yama Dwitiya (Bhai Tika) |
+
+**A leap Kartik parts Tihar.** In VS 2085 Lakshmi Puja is on Kartik 1 and
+the bright fortnight's days a leap month later. The break is then two runs,
+Lakshmi Puja's day and Govardhan Puja's to the day after Bhai Tika, with
+`parted` true. No notice read lists such a year, so whether the government
+would grant a day between is unknown, and `parted` is how the answer says
+so.
+
+**Since when.** `since.json` holds, by festival, the years before the
+notices a source says a day was or was not a holiday; the pack listing
+gives it as `holidaysSince`. A day tied to an event is no holiday in the
+event's own year or before it: the republic's (2065), the constitution's
+(2072), democracy's (2007), the Gen Z martyrs' (2082). Christmas was first
+kept in 2065, and in 2073 after a withdrawal; the years between are not
+known. A known "not kept" leaves the holiday out; an unknown year answers
+it as `UNATTESTED`. Still to find: the first holiday years of Republic Day
+and Constitution Day, and any year of Women's Day, Labour Day, Prithvi
+Jayanti and the Lhosars before 2076.

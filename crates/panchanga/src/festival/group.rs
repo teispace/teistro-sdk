@@ -569,7 +569,7 @@ fn standing(published: Option<&super::Published>) -> bool {
 
 /// Each rule's standing days in an answer, by key: the observances, the
 /// fasts, the dated days, the anniversaries and the days a set added.
-fn days_by_key(found: &Observances) -> Vec<(&str, &CalendarDate)> {
+pub(super) fn days_by_key(found: &Observances) -> Vec<(&str, &CalendarDate)> {
     found
         .observances
         .iter()

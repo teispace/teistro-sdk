@@ -31,8 +31,9 @@ use teistro_panchanga::death_time::{DeathTime, DeathTimeTable};
 use teistro_panchanga::festival::PublishedSet;
 use teistro_panchanga::festival::{
     Anniversary, AnniversaryKind, DatedRule, EkadashiRule, FestivalDay, FestivalGroup,
-    FestivalRule, GroupSpan, InAdhika, InSamsarpa, Observances, Origin, anniversaries,
-    apply_published, dated, dated_with, ekadashis, following, group_spans, observances,
+    FestivalRule, GroupSpan, HolidaySet, InAdhika, InSamsarpa, KeptHoliday, MetaFilter,
+    Observances, Origin, anniversaries, apply_published, dated, dated_with, ekadashis, following,
+    group_spans, observances,
 };
 use teistro_panchanga::first_year::{FirstYear, FirstYearSchedule};
 use teistro_panchanga::nepal_sambat::NepalSambatDate;
@@ -789,6 +790,44 @@ impl<'a> AlmanacArea<'a> {
         Ok(spans)
     }
 
+    /// The holidays of `set` with a day from `first` to `last`, on the
+    /// days `found` gives (`03-design/nepal-gazette-holidays.md` §7). In a
+    /// year without a notice a break reaching past the range is placed by
+    /// festivals outside it, so their days are reckoned a leap month and a
+    /// break to each side.
+    fn kept_holidays(
+        self,
+        (set, request): (HolidaySet, &FestivalRequest),
+        found: &Observances,
+        (calendar, place, offset): (&dyn CalendarSystem, &Place, UtcOffset),
+        (first, last): (FixedDay, FixedDay),
+        answered: Answered,
+    ) -> Result<Vec<KeptHoliday>, Error> {
+        const REACH: i64 = 45;
+        let mut seen = found.clone();
+        // The days past the range are judged by a part of their window.
+        trim(&mut seen, calendar, (first, last), (None, None));
+        let (from, to) = (first.plus_days(-REACH), last.plus_days(REACH));
+        if !set.lists(from, to)? {
+            let breaks = request
+                .narrowed_by(&set.break_festivals(), Vec::new())
+                .keeping(MetaFilter::default());
+            for (from, to) in [(from, first.plus_days(-1)), (last.plus_days(1), to)] {
+                if let Some((from, to)) = answered_run(answered, from, to) {
+                    let more = self.festivals(
+                        &calendar.date_of(from)?,
+                        &calendar.date_of(to)?,
+                        place,
+                        offset,
+                        &breaks,
+                    )?;
+                    seen = seen.merged(more.value);
+                }
+            }
+        }
+        set.kept(&seen, calendar, (first, last))
+    }
+
     /// The observances over the range's own `days`, stamped with their
     /// provenance. The widening is founded as runs of its own on each
     /// side, so the range's run is exactly the one [`AlmanacArea::of_each`]
@@ -951,6 +990,15 @@ impl<'a> AlmanacArea<'a> {
                 (calendar, place, offset),
                 (first, last),
                 seen,
+            )?;
+        }
+        if let Some(set) = request.holidays() {
+            found.holidays = self.kept_holidays(
+                (set, request),
+                &found,
+                (system, place, offset),
+                (first, last),
+                answered,
             )?;
         }
         trim(&mut found, system, (first, last), (start, end));

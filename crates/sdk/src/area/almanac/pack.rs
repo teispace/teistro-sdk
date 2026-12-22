@@ -6,8 +6,8 @@
 use serde::{Deserialize, Serialize};
 use teistro_core::error::Error;
 use teistro_panchanga::festival::{
-    FestivalMeta, Holiday, HolidaySet, HolidayYear, PublishedEntry, RestDay, Significance,
-    SubjectTo,
+    FestivalMeta, Holiday, HolidaySet, HolidaySince, HolidayYear, PublishedEntry, RestDay,
+    Significance, SubjectTo,
 };
 
 use super::AlmanacArea;
@@ -161,6 +161,15 @@ pub struct PackListing {
     /// whom and since when (§6).
     #[serde(default, rename = "restDays", skip_serializing_if = "Vec::is_empty")]
     pub rest_days: Vec<RestDay>,
+    /// Since when a holiday has been kept, for the years before the
+    /// notices, where a source says (§7): a festival or a year it does
+    /// not name is unknown.
+    #[serde(
+        default,
+        rename = "holidaysSince",
+        skip_serializing_if = "Vec::is_empty"
+    )]
+    pub holidays_since: Vec<HolidaySince>,
     /// Asked with `about`, each of the pack's rules and groups the SDK
     /// describes, its rules first, by key (`03-design/festival-about.md`).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -249,6 +258,11 @@ impl FestivalPack {
                 .holiday_sets()
                 .iter()
                 .flat_map(|set| set.rest_days())
+                .collect(),
+            holidays_since: self
+                .holiday_sets()
+                .iter()
+                .flat_map(|set| set.since())
                 .collect(),
             about: Vec::new(),
             unwritten: Vec::new(),
