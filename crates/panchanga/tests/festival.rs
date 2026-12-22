@@ -25,11 +25,11 @@ use teistro_core::settings::LunarMonth as Convention;
 use teistro_panchanga::festival::{
     AddedDay, AnniversaryDay, AnniversaryKind, Case, Choice, Dated, DatedObservance, DatedRule,
     DayClause, DayPart, DayRule, Decided, Edge, EkadashiRule, FestivalDay, FestivalRule,
-    FollowingRule, GroupDay, GroupMember, GroupSpan, Guard, Half, InAdhika, InMonth, MonthClause,
-    MoonArcs, Moonrise, MoonriseAt, NakshatraBar, Observances, Occurs, OriginFound, ParanaBarred,
-    Predicate, Published, PublishedStatus, Sait, SaitCandidate, SunEntry, TithiShape, Unjudged,
-    Unplaced, VrataEdge, VrataParana, VrataParanaTime, Which, Window, dated, ekadashis, following,
-    observances, yugma,
+    FollowingRule, GroupDay, GroupMember, GroupSpan, Guard, Half, HolidayBasis, HolidayRun,
+    HolidaySet, InAdhika, InMonth, KeptHoliday, MonthClause, MoonArcs, Moonrise, MoonriseAt,
+    NakshatraBar, Observances, Occurs, OriginFound, ParanaBarred, Predicate, Published,
+    PublishedStatus, Sait, SaitCandidate, SunEntry, TithiShape, Unjudged, Unplaced, VrataEdge,
+    VrataParana, VrataParanaTime, Which, Window, dated, ekadashis, following, observances, yugma,
 };
 use teistro_panchanga::month;
 
@@ -2142,7 +2142,7 @@ fn every_reading(parana: &mut Vec<VrataParanaTime>, era: Option<EraNumber>) {
 }
 
 /// The string paths of a festival answer that name no catalogue member.
-const NOT_MEMBERS: [&str; 77] = [
+const NOT_MEMBERS: [&str; 96] = [
     "observances.rule",
     "observances.decidedBy.rule",
     "observances.day.resolution.kind",
@@ -2212,6 +2212,25 @@ const NOT_MEMBERS: [&str; 77] = [
     "unplaced.rule",
     "unplaced.set",
     "unplaced.day.resolution.kind",
+    "holidays.basis",
+    "holidays.holiday.changes.document.citation",
+    "holidays.holiday.changes.document.retrieved",
+    "holidays.holiday.changes.document.url",
+    "holidays.holiday.changes.kind",
+    "holidays.holiday.changes.scopeBefore",
+    "holidays.holiday.clause",
+    "holidays.holiday.communities",
+    "holidays.holiday.districts",
+    "holidays.holiday.festivals",
+    "holidays.holiday.group",
+    "holidays.holiday.notice.en",
+    "holidays.holiday.notice.ne",
+    "holidays.holiday.regions",
+    "holidays.holiday.scope",
+    "holidays.holiday.set",
+    "holidays.holiday.source",
+    "holidays.runs.first.resolution.kind",
+    "holidays.runs.last.resolution.kind",
     "groups.group",
     "groups.main",
     "groups.first.resolution.kind",
@@ -2273,6 +2292,23 @@ fn mark_published(answer: &mut Observances) {
         rule: "JANMASHTAMI".to_owned(),
         day: answer.dated[0].day.clone(),
     });
+}
+
+/// Every shipped holiday kept on the answer's first day, so each field one
+/// may carry is written.
+fn every_holiday(answer: &mut Observances) {
+    let day = answer.observances[0].day.clone();
+    let shipped = HolidaySet::ALL.iter().flat_map(|set| set.holidays());
+    answer.holidays.extend(shipped.map(|holiday| KeptHoliday {
+        basis: HolidayBasis::Published,
+        follows: None,
+        parted: false,
+        holiday,
+        runs: vec![HolidayRun {
+            first: day.clone(),
+            last: day.clone(),
+        }],
+    }));
 }
 
 #[test]
@@ -2366,6 +2402,7 @@ fn an_answer_names_its_catalogue_members_where_its_table_says() {
     mark_published(&mut answer);
     // A sait, its candidate's lagna and navamsa named.
     answer.observances[0].sait = Some(elected());
+    every_holiday(&mut answer);
     // A group's span, a member on its one day.
     answer
         .groups

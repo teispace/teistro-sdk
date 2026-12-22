@@ -12,14 +12,20 @@ the previous release, not by nobody having looked.
 
 ## 1.0.0-rc.16
 
-The sixteenth release candidate of 1.0.0, the consumer's W0 and W1:
+The sixteenth release candidate of 1.0.0. It holds the consumer's W0 and W1,
+and the festival, holiday, rite and rashifal work planned for the two after it:
 - a day's every window in one answer, with each one's nature;
 - the velas;
 - the Sun's crossings of any altitude, and the sky state at a place now;
 - each limb explained, and a range's spans by kind;
 - the rites a muhurta is sought for, named;
 - what the geo port can ask;
-- a provider kit that leaves teistro's features to its consumer.
+- a provider kit that leaves teistro's features to its consumer;
+- what each Nepal festival rule rests on, and its description in Hindi and
+  Sanskrit;
+- Nepal's holidays for a year no notice read covers, marked as expected;
+- the periods that bar a rite;
+- rashifal areas that keep to a believable range.
 
 A year of almanac days runs on 10% fewer instructions, since Vondrák's
 precession and the equinoxes' complementary terms are read on grids.

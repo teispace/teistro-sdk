@@ -4,7 +4,34 @@ The living tracker. Read this first in any session; update it before ending
 one. It answers four questions: what is done, what is being done now, what
 comes next, and what happened in each session.
 
-## Read this first: the handover of 2026-12-21
+## Read this first: rc.16 is one release (2026-12-22)
+
+Work resumed on 2026-12-22. This block supersedes the handover of 2026-12-21 below where they
+disagree, above all its split into rc.16, rc.17 and rc.18.
+
+**The plan.** `release/rc.16` ([#579](https://github.com/teispace/teistro-sdk/pull/579)) carries
+everything that was finished for the three releases:
+- the consumer's W0 and W1;
+- [#578](https://github.com/teispace/teistro-sdk/pull/578)'s batch, which #579 now contains;
+- #529 (rites), #531 and #542 (rashifal), #535 and #580 (holidays), and #538's two new days;
+- #537's two last findings: C2452 is settled, C2453 is open, and neither changes a rule.
+
+**Moved to rc.17:** the packs, #539 and #540. #539's first part is on `feat/change-packs`: a
+packed day equals the computed day exactly over 125 days at three places, and a year takes about
+5 KB. In an unoptimised test build a day took 4.3 ms from the pack against 6.5 ms computed, so
+the target of 0.1 ms needs an optimised measurement and probably #540's sunrise packs as well.
+The pack has no public interface yet.
+
+**To finish rc.16:**
+1. apply `regen.yml`'s patch, and commit it;
+2. bring `panchanga` back over its branch coverage floor of 87%;
+3. dispatch `verify.yml` on the branch, and fix what it finds in one pass;
+4. run the adapter gate (`06-cicd/adapter-gate.md`);
+5. merge, run `verified.sh`, tag, re-pin Teimeris and tell the consumer, as listed below.
+
+1.0.0 follows rc.17: #545's checklist, and a decision on #541's low-end phone recording.
+
+## The handover of 2026-12-21
 
 This block supersedes the handover of 2026-12-16 below where they disagree. Work stopped
 cleanly on 2026-12-21: everything is committed and pushed, and no local state is needed.

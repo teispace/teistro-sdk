@@ -659,7 +659,7 @@ pub(super) struct Row {
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 enum Amendment {
     /// A holiday the notice adds.
-    Adds(Added),
+    Adds(Box<Added>),
     /// The day the notice fixes for a clause that gave none.
     Dates(Dated),
     /// A clause the notice cancels.
@@ -764,8 +764,8 @@ impl Listing {
                 scope_before,
             };
             match amendment {
-                Amendment::Adds(Added { holiday, .. }) => listed.push(Listed {
-                    row: holiday,
+                Amendment::Adds(added) => listed.push(Listed {
+                    row: added.holiday,
                     clause_source: notice.clone(),
                     source: notice,
                     changes: vec![change(None)],

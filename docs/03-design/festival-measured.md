@@ -730,8 +730,6 @@ against the print it was not chosen to meet.
 | 2083 | GUHYESHWARI_JATRA | 3 Dec | p. 18: गुह्येश्वरीयात्रा | 3 Dec | 3 Dec |
 | 2082 | UTPATTIKA_EKADASHI | 15 Nov | p. 16: उत्पत्तिका एकादशीव्रत | 15 Nov | 15 Nov |
 | 2083 | UTPATTIKA_EKADASHI | 4 Dec | p. 18: उत्पत्तिका एकादशीव्रत | 4 Dec | 4 Dec |
-| 2082 | BALA_CHATURDASHI_BALA | 19 Nov | p. 16: बालाचतुर्दशी | 19 Nov | 19 Nov |
-| 2083 | BALA_CHATURDASHI_BALA | 7 Dec | p. 18: बालाचतुर्दशी | 7 Dec | 7 Dec |
 | 2082 | SHADANANDA_JAYANTI | 25 Nov | p. 17: आबाल ब्रह्मचारी षडानन्दजयन्ती | 25 Nov | 25 Nov |
 | 2083 | SHADANANDA_JAYANTI | 14 Dec | p. 19: आबाल ब्रह्मचारी षडानन्दजयन्ती | 14 Dec | 14 Dec |
 | 2082 | VIVAH_PANCHAMI | 25 Nov | p. 17: विवाहपञ्चमी | 25 Nov | 25 Nov |
@@ -883,15 +881,15 @@ against the print it was not chosen to meet.
 
 | proposed rule | verdict | measured |
 |---|---|---|
-| the `NEPAL_PANCHANGA` pack over the committee's sky falls on the printed day | falsified | 3 of 634 disagree; each parting is named below with its cause |
-| the same over the modern sky falls on the printed day | falsified | 61 of 634 disagree; the sky decides these: a tithi's end moves the day where the two skies part |
+| the `NEPAL_PANCHANGA` pack over the committee's sky falls on the printed day | falsified | 3 of 632 disagree; each parting is named below with its cause |
+| the same over the modern sky falls on the printed day | falsified | 61 of 632 disagree; the sky decides these: a tithi's end moves the day where the two skies part |
 
 By what each rule's day rests on:
 
 | basis | printed rows | on the print, committee sky | on the print, modern sky |
 |---|---:|---:|---:|
 | TEXT | 51 | 50 | 46 |
-| FITTED | 583 | 581 | 527 |
+| FITTED | 581 | 579 | 525 |
 | PUBLISHED_ONLY | 0 | 0 | 0 |
 
 Where the pack over the committee's sky parts from the print, and why:
@@ -913,8 +911,8 @@ gives is the publisher's own.
 
 | proposed rule | verdict | measured |
 |---|---|---|
-| the set laid over the modern sky gives every printed day it places | **holds** | 0 of 628 disagree |
-| every entry is placed on its rule's occurrence | falsified | 6 of 634 disagree |
+| the set laid over the modern sky gives every printed day it places | **holds** | 0 of 626 disagree |
+| every entry is placed on its rule's occurrence | falsified | 6 of 632 disagree |
 | the committee's sky gives every day the set moved | falsified | 3 of 55 disagree; the others' reasons are below |
 
 Of the 55 days the set moved, the committee's sky gives 52, and no change tried 3.
