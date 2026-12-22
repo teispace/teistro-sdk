@@ -12,7 +12,7 @@ import java.util.Objects;
  * An observance on the day a number of civil days after another rule's, or before it.
  *
  * @param after The key of the karmakala rule whose day it counts from.
- * @param basis What the rule's day rests on (#537), as `FestivalRule::basis` says: a counted day rests on the print that counts it, or on a text that does. Null leaves the SDK's default.
+ * @param basis What the rule's day rests on (#537), as `super::FestivalRule::basis` says: a counted day rests on the print that counts it, or on a text that does. Null leaves the SDK's default.
  * @param days How many civil days after that day, 0 for the same day and a negative count for the days before it, at most `FollowingRule::MOST_DAYS` either way.
  * @param key The rule's key in its pack, `"HOLI_TERAI"`.
  * @param meta What the rule's festival is, as sourced (`03-design/festival-metadata.md`); a field no source gives stays unset, and a rule with none leaves it out. Null leaves the SDK's default.
@@ -81,7 +81,7 @@ public record FollowingRule(String after, com.teispace.teistro.RuleBasis basis, 
         /**
          * Sets {@code basis}.
          *
-         * @param basis What the rule's day rests on (#537), as `FestivalRule::basis` says: a counted day rests on the print that counts it, or on a text that does. Null leaves the SDK's default.
+         * @param basis What the rule's day rests on (#537), as `super::FestivalRule::basis` says: a counted day rests on the print that counts it, or on a text that does. Null leaves the SDK's default.
          * @return this builder
          */
         public Builder basis(com.teispace.teistro.RuleBasis basis) {

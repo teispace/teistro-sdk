@@ -6999,9 +6999,17 @@
     "PunyaKala": {
       "description": "A sankranti's punya kala, on the day it falls.",
       "properties": {
+        "ayana": {
+          "$ref": "#/$defs/Ayana",
+          "description": "The half of the year the entry opens or continues: the uttarayana from Makara to Mithuna, the dakshinayana from Karka to Dhanu (#561)."
+        },
         "maha": {
           "$ref": "#/$defs/Interval",
           "description": "The maha punya kala: the five ghatis of the window nearest the entry, or the whole window when it is shorter (the module's step 4). After the entry for a window that follows it, before it for one that precedes it, and around it for the equinoxes."
+        },
+        "rule": {
+          "$ref": "#/$defs/PunyaRule",
+          "description": "The step of the rule that set the window; its `PunyaRule::source` says where it is stated (#561)."
         },
         "sankranti": {
           "$ref": "#/$defs/JulianDay",
@@ -7015,9 +7023,41 @@
       "required": [
         "sankranti",
         "span",
-        "maha"
+        "maha",
+        "ayana",
+        "rule"
       ],
       "type": "object"
+    },
+    "PunyaRule": {
+      "description": "The step of the punya kala's rule that set a window (the module's steps 1 to 3, #561).",
+      "oneOf": [
+        {
+          "const": "DAYTIME",
+          "description": "A daytime entry: the sign's ghatis, their part in the daylight.",
+          "type": "string"
+        },
+        {
+          "const": "TURNED_OVER",
+          "description": "A daytime entry too near a twilight: the side turned over.",
+          "type": "string"
+        },
+        {
+          "const": "NIGHT_BEFORE_MIDNIGHT",
+          "description": "A night entry before midnight: the afternoon before it.",
+          "type": "string"
+        },
+        {
+          "const": "NIGHT_AFTER_MIDNIGHT",
+          "description": "A night entry after midnight: the morning after it.",
+          "type": "string"
+        },
+        {
+          "const": "AYANA_AT_NIGHT",
+          "description": "Makara or Karka entered at night: the next day or the day before, but for the twilights.",
+          "type": "string"
+        }
+      ]
     },
     "Quadrant": {
       "description": "Which third of the wheel a house stands in.",

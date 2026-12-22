@@ -306,6 +306,7 @@
           }
         ],
         "hijriOffset": 1,
+        "holidays": "NEPAL_GAZETTE",
         "meta": {
           "x": {
             "communities": [
@@ -902,6 +903,7 @@
           }
         ],
         "hijriOffset": 1,
+        "holidays": "NEPAL_GAZETTE",
         "meta": {
           "x": {
             "communities": [
@@ -1747,6 +1749,7 @@
           }
         ],
         "hijriOffset": 1,
+        "holidays": "NEPAL_GAZETTE",
         "meta": {
           "x": {
             "communities": [
@@ -2292,6 +2295,7 @@
           }
         ],
         "hijriOffset": 1,
+        "holidays": "NEPAL_GAZETTE",
         "meta": {
           "x": {
             "communities": [
@@ -3122,6 +3126,7 @@
           }
         ],
         "hijriOffset": 1,
+        "holidays": "NEPAL_GAZETTE",
         "meta": {
           "x": {
             "communities": [
@@ -3928,6 +3933,7 @@
           }
         ],
         "hijriOffset": 1,
+        "holidays": "NEPAL_GAZETTE",
         "meta": {
           "x": {
             "communities": [
@@ -4485,6 +4491,7 @@
               }
             ],
             "hijriOffset": 1,
+            "holidays": "NEPAL_GAZETTE",
             "meta": {
               "x": {
                 "communities": [
@@ -5028,6 +5035,7 @@
           }
         ],
         "hijriOffset": 1,
+        "holidays": "NEPAL_GAZETTE",
         "meta": {
           "x": {
             "communities": [
@@ -5642,6 +5650,7 @@
           }
         ],
         "hijriOffset": 1,
+        "holidays": "NEPAL_GAZETTE",
         "meta": {
           "x": {
             "communities": [
@@ -7944,7 +7953,8 @@
         }
       ],
       "plans": true,
-      "readings": true
+      "readings": true,
+      "sadeSati": true
     }
   },
   {
