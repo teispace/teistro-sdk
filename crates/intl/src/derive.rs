@@ -577,7 +577,7 @@ mod tests {
         // (SR-38).
         assert_eq!(derived.files.len(), 2 + DERIVED_MESSAGES.len());
         assert_eq!(
-            derived.entities, 2223,
+            derived.entities, 2227,
             "408 until the 18 dasha systems were named, 426 until the six ritus, \
              432 until the year's six offices, two texts and four rules, 444 until \
              every listed member was named (SR-12), 792 until the round and petalled \
@@ -614,7 +614,7 @@ mod tests {
              2140 until Chasukhel's Chandeshwari jatra (C2429), \
              2141 until Gai Tihar and Aamako Mukh Herne Din (C2440, C2441), \
              2143 until World Photography Day (C2443), \
-             2144 until the adhika month's first day (C2445), 2145 until the panchanga's words and Saturn's spells (#550), 2162 until a period's nature, the rites and the velas (#534, #549, #533), 2189 until the nakshatras' figures (#557), 2211 until the rules' bases (#537), 2214 until the seven traditions' Sanskrit names (#530), 2221 until two more kept days (#538)"
+             2144 until the adhika month's first day (C2445), 2145 until the panchanga's words and Saturn's spells (#550), 2162 until a period's nature, the rites and the velas (#534, #549, #533), 2189 until the nakshatras' figures (#557), 2211 until the rules' bases (#537), 2214 until the seven traditions' Sanskrit names (#530), 2221 until two more kept days (#538), 2223 until four festival groups were named (#538)"
         );
         assert!(derived.stale.is_empty(), "{:?}", derived.stale);
 
@@ -687,9 +687,10 @@ mod tests {
         // closed compounds उत्तरायणारम्भ and दक्षिणायनारम्भ; 574 with
         // मोहरात्रि; 576 with the festival groups दशहरा and यमपञ्चक (SR-153);
         // 585 with six limbs, choghadiya, Sade Sati and dhaiya (#550);
-        // 608 with the rites and the velas (#549, #533).
+        // 608 with the rites and the velas (#549, #533); 610 with the
+        // festival groups नवरात्र and दीपावली (#538).
         assert_eq!(
-            derived.agreeing, 608,
+            derived.agreeing, 610,
             "the derived names that are letter for letter the sources' own iast form"
         );
     }
