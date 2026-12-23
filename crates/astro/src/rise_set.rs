@@ -284,6 +284,28 @@ pub const fn declination_chord_margin(body: Body) -> Option<f64> {
     }
 }
 
+/// The most a body's right ascension takes from its hour angle's rate,
+/// degrees a day: the Moon's 15.4° of ecliptic motion at its perigee over
+/// the cosine of its greatest declination, 28.7°, is 17.6.
+const OWN_TURN_CEILING_DEG_PER_DAY: f64 = 20.0;
+
+/// The latitude the turn's proof is claimed to: past it the Moon grazes.
+const TURN_PROOF_LATITUDE_DEG: f64 = 60.0;
+
+/// The least sine of the event's hour angle the turn's proof takes. Over
+/// it the hour angle's rate, `tan φ sec² δ / sin h` times a declination's
+/// 7° a day, stays under 70° a day, a fifth of the turn's own.
+const TURN_PROOF_SINE: f64 = 0.25;
+
+/// How near an event, in degrees of turn, an end may stand before the
+/// proof leaves the window to the search: 2.4 seconds, well over the
+/// search's own tolerance and well under the minute an event loop steps.
+const TURN_PROOF_MARGIN_DEG: f64 = 0.01;
+
+/// The most the event's own hour angle may move in a day's window, over
+/// what [`TURN_PROOF_SINE`] allows it.
+const TURN_PROOF_SHIFT_DEG: f64 = 75.0;
+
 /// The mean radius of a body, kilometres, for its apparent semidiameter:
 /// the Sun's nominal radius (IAU 2015 Resolution B3), the others from the
 /// IAU Working Group on Cartographic Coordinates (Archinal et al., 2018);
@@ -960,13 +982,25 @@ pub struct Solver<'a> {
     /// Whether to try proving no event of the kind asked for in a window
     /// before walking it ([`Solver::proves_none`]).
     none_proof: bool,
-    /// The last instant read alone and its reading, by the instant's
-    /// bits. A day's moonrise and moonset searches open at the same
-    /// instant and are polled one after the other, so the second reads
-    /// the first's reading rather than reckoning the sidereal time again;
+    /// The last instants read alone and their readings, by the instants'
+    /// bits, the oldest written over. A day's moonrise and moonset
+    /// searches open and close at the same instants, so the second reads
+    /// the first's readings rather than reckoning the sidereal time again;
     /// a reading is a function of the instant alone, so it is the same
     /// to the bit.
-    last: Cell<Option<(u64, Sample)>>,
+    last: Cell<Kept>,
+}
+
+/// The readings a solver keeps: a search takes about eight, so a day's
+/// second search finds the first's two ends.
+const KEPT_READINGS: usize = 12;
+
+/// The last readings taken alone ([`Solver::keep`]).
+#[derive(Clone, Copy, Default)]
+struct Kept {
+    readings: [Option<(u64, Sample)>; KEPT_READINGS],
+    /// Where the next is written.
+    next: usize,
 }
 
 impl fmt::Debug for Solver<'_> {
@@ -1016,7 +1050,7 @@ impl<'a> Solver<'a> {
             chunk: SCAN_CHUNK,
             absence_check: true,
             none_proof: true,
-            last: Cell::new(None),
+            last: Cell::new(Kept::default()),
         }
     }
 
@@ -1381,20 +1415,29 @@ impl<'a> Solver<'a> {
         self.keep(t, self.reading(ut1, &apparent)?)
     }
 
-    /// The reading [`Solver::keep`] last kept, when it was of `t`.
+    /// The reading [`Solver::keep`] keeps of `t`, when it does.
     fn kept(&self, t: f64) -> Option<Sample> {
-        self.last
-            .get()
-            .and_then(|(bits, sample)| (bits == t.to_bits()).then_some(sample))
+        let bits = t.to_bits();
+        let kept = self.last.get().readings;
+        kept.into_iter()
+            .flatten()
+            .find_map(|(at, sample)| (at == bits).then_some(sample))
     }
 
-    /// Keeps a reading of `t` as the last read alone, and answers it.
+    /// Keeps a reading of `t` among the last read alone, and answers it.
     #[expect(
         clippy::unnecessary_wraps,
         reason = "it closes the paths that read, each of which may fail"
     )]
     fn keep(&self, t: f64, sample: Sample) -> Result<Sample, Error> {
-        self.last.set(Some((t.to_bits(), sample)));
+        let Kept { mut readings, next } = self.last.get();
+        if let Some(slot) = readings.get_mut(next) {
+            *slot = Some((t.to_bits(), sample));
+        }
+        self.last.set(Kept {
+            readings,
+            next: (next + 1) % KEPT_READINGS,
+        });
         Ok(sample)
     }
 
@@ -1706,6 +1749,13 @@ impl<'a> Solver<'a> {
         // The window's first reading, which the iteration starts from and
         // the scan's proofs start from too: read once for both.
         let first = self.sample_in(round, start, &mut evaluations).await?;
+        if self.none_proof
+            && self
+                .turns_past_none(round, kind, (start, &first), end, &mut evaluations)
+                .await?
+        {
+            return Ok(None);
+        }
         // Behind a terrain the first crossing is wanted, which the scan
         // finds and the iteration does not promise ([`Solver::with_terrain`]).
         let iterated = if self.terrain.is_some() {
@@ -1852,6 +1902,72 @@ impl<'a> Solver<'a> {
             t += reach;
         }
         Ok(false)
+    }
+
+    /// Whether the window certainly holds no event of the kind asked for,
+    /// by how far the body turns in it: proved from the window's two ends,
+    /// before the iteration is tried.
+    ///
+    /// A body stands on the event altitude where its hour angle `H` is
+    /// `−h` for a rise and `+h` for a set, `h` being the hour angle the
+    /// altitude is reached at under the instant's own declination and
+    /// target ([`Solver::event_hour_angle_deg`]). `H` grows by at least
+    /// `360.98° −` [`OWN_TURN_CEILING_DEG_PER_DAY`] a day. `h` changes far
+    /// slower wherever the body does not graze, so `H ± h` only grows, and
+    /// an event is that sum passing a whole turn. So the sums at the two
+    /// ends say whether one is between them, and nothing between has to be
+    /// read.
+    ///
+    /// This settles what a day's event loop asks after each event it
+    /// finds, whether another follows before the day ends: the Moon's next
+    /// rise is most of an hour past a whole day on. The iteration found
+    /// that next rise in full, outside the window, and the walk then
+    /// proved the window empty again.
+    ///
+    /// The end is read only where the start says an absence is likely, so
+    /// a window with an event in it is not charged for the question.
+    /// `false` says only that this could not settle it.
+    async fn turns_past_none(
+        &self,
+        round: Option<&Lockstep<'a>>,
+        kind: HorizonEventKind,
+        (start, first): (f64, &Sample),
+        end: f64,
+        evaluations: &mut u32,
+    ) -> Result<bool, Error> {
+        let latitude = self.place.latitude.get().abs();
+        if !matches!(kind, HorizonEventKind::Rise | HorizonEventKind::Set)
+            || self.terrain.is_some()
+            || latitude > TURN_PROOF_LATITUDE_DEG
+            || end - start > 1.0
+            // Only the Sun and the Moon have a measured declination.
+            || declination_chord_margin(self.body).is_none()
+        {
+            return Ok(false);
+        }
+        // How far past the event the body stands, while the event's hour
+        // angle is well clear of a graze.
+        let past = |sample: &Sample| {
+            self.event_hour_angle_deg(kind, sample)
+                .filter(|event| math::sin(event.abs() * DEG2RAD) > TURN_PROOF_SINE)
+                .map(|event| (sample.hour_angle_deg - event).rem_euclid(360.0))
+        };
+        let Some(opening) = past(first) else {
+            return Ok(false);
+        };
+        let turn = (HOUR_ANGLE_RATE_DEG_PER_DAY - OWN_TURN_CEILING_DEG_PER_DAY) * (end - start);
+        // On the event itself, or certain to reach the next.
+        if opening < TURN_PROOF_MARGIN_DEG || opening + turn > 360.0 {
+            return Ok(false);
+        }
+        let last = self.sample_in(round, end, evaluations).await?;
+        // The sum grew by less than a turn and a half, so where it has not
+        // passed one it is ahead of where it opened by at least the turn,
+        // less what the event's own hour angle can have moved.
+        Ok(past(&last).is_some_and(|closing| {
+            closing > opening + turn - TURN_PROOF_SHIFT_DEG
+                && closing < 360.0 - TURN_PROOF_MARGIN_DEG
+        }))
     }
 
     async fn cannot_cross(
@@ -2835,6 +2951,74 @@ mod tests {
             .unwrap();
         assert!(dawn.instant.get() < previous_rise);
         assert!(solver.horizon().altitude_deg < 0.0);
+    }
+
+    #[test]
+    fn a_turn_that_passes_no_event_is_what_the_search_finds() {
+        // What a day's event loop asks: from a minute past each event to
+        // a day after the day began, the search alone and by the turn,
+        // over the whole of the proof's latitudes and a year of Moons.
+        let provider = TestProvider::new();
+        let sky = Completion::new(
+            &provider,
+            OverridePolicy::SdkOnly,
+            DeltaTModel::TableThenModel,
+        );
+        let (mut proved, mut read) = (0_u32, 0_u32);
+        for latitude in [-60.0, -33.9, -0.4, 0.0, 0.4, 27.7, 45.0, 55.0, 60.0, 62.0] {
+            for body in [Body::Moon, Body::Sun] {
+                let solver = || {
+                    Solver::new(
+                        &sky,
+                        body,
+                        place(latitude, 85.3),
+                        Horizon::UPPER_LIMB_REFRACTION,
+                        DeltaTModel::TableThenModel,
+                    )
+                };
+                let walker = solver().with_none_proof(false);
+                let solver = solver();
+                for day in 0..60 {
+                    let begins = 2_460_310.5 + f64::from(day) * 6.1;
+                    for kind in [HorizonEventKind::Rise, HorizonEventKind::Set] {
+                        let from = JulianDay::<Ut1>::literal(begins);
+                        let Some(first) = solver.event(kind, from, 1.0).unwrap() else {
+                            continue;
+                        };
+                        let next = first.instant.get() + 1.0 / 1440.0;
+                        // To the day's end, and to one near enough the
+                        // next event to stand on either side of it.
+                        for end in [begins + 1.0, next + 0.99, next + 0.999] {
+                            let from = JulianDay::<Ut1>::literal(next);
+                            let length = end - next;
+                            if length <= 0.0 {
+                                continue;
+                            }
+                            let fast = solver.event(kind, from, length).unwrap();
+                            let slow = walker.event(kind, from, length).unwrap();
+                            assert_eq!(
+                                fast.map(|e| e.instant.get().to_bits()),
+                                slow.map(|e| e.instant.get().to_bits()),
+                                "{body:?} {kind:?} at {latitude} from {next} for {length}"
+                            );
+                            let opens = solver.sample(next, &mut read).unwrap();
+                            let settled = crate::lockstep::finished(solver.turns_past_none(
+                                None,
+                                kind,
+                                (next, &opens),
+                                end,
+                                &mut read,
+                            ))
+                            .unwrap()
+                            .unwrap();
+                            assert!(!settled || slow.is_none());
+                            proved += u32::from(settled);
+                        }
+                    }
+                }
+            }
+        }
+        assert!(proved > 3_000, "{proved}");
     }
 
     #[test]
