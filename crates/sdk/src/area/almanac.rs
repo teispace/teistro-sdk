@@ -24,6 +24,8 @@ use teistro_core::time::{LocalClock, UtcOffset};
 use teistro_muhurta::Answer;
 #[cfg(feature = "change-packs")]
 use teistro_panchanga::ChangePack;
+#[cfg(feature = "sunrise-packs")]
+use teistro_panchanga::SunrisePack;
 use teistro_panchanga::almanac::{Almanac, Panchanga};
 use teistro_panchanga::ashauch::{
     Ashauch, AshauchRequest, AshauchTable, Household, HouseholdAnswer,
@@ -66,6 +68,23 @@ pub struct ChangePackInfo {
     /// The run it holds; a day outside it is computed.
     pub run: Interval,
     /// The sky it was written over, which is this context's.
+    pub sky: Hash,
+    /// The SHA-256 of its bytes: which pack it is.
+    pub hash: Hash,
+}
+
+/// The sunrise pack a context's days read (`03-design/sunrise-packs.md`
+/// §4): what [`AlmanacArea::sunrise_pack`] answers.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct SunrisePackInfo {
+    /// The first and the last instant of its days, at the prime meridian; a
+    /// day outside it is computed.
+    pub run: Interval,
+    /// How many places it holds; another place's days are computed.
+    pub places: usize,
+    /// The sky and horizon it was written over, which are this context's.
     pub sky: Hash,
     /// The SHA-256 of its bytes: which pack it is.
     pub hash: Hash,
@@ -1939,6 +1958,116 @@ impl<'a> AlmanacArea<'a> {
         self.context.install_change_pack(pack)?;
         self.change_pack()
             .ok_or_else(|| Error::internal("a change pack installed and not held"))
+    }
+
+    /// The sunrise pack this context reads its places' sunrises from, when
+    /// it holds one (`03-design/sunrise-packs.md`). As a change pack, it
+    /// changes no value and no answer names it.
+    ///
+    /// ```
+    /// use teistro::Context;
+    ///
+    /// let sdk = Context::builder().build()?;
+    /// assert_eq!(sdk.almanac().sunrise_pack(), None);
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    #[must_use]
+    pub fn sunrise_pack(self) -> Option<SunrisePackInfo> {
+        self.context.sunrise_pack().map(|pack| {
+            let (first, last) = pack.run();
+            // The days of a pack are far below 2^53.
+            #[allow(clippy::cast_precision_loss, reason = "a day number")]
+            let midnight = |day: FixedDay| day.get() as f64 + FixedDay::JD_EPOCH;
+            SunrisePackInfo {
+                run: Interval::literal(midnight(first), midnight(last.plus_days(1))),
+                places: pack.places(),
+                sky: pack.sky(),
+                hash: pack.hash(),
+            }
+        })
+    }
+
+    /// Writes the pack of some places' sunrises and sunsets for the days
+    /// from one date to another, both included, under this context's sky,
+    /// sunrise convention and horizon (`03-design/sunrise-packs.md`). Two
+    /// days more are held at each end, since a day reads its neighbours'
+    /// sunrises. Its bytes are [`SunrisePack::to_bytes`], for a publisher to
+    /// sign.
+    ///
+    /// A day reads the pack for a place of exactly these coordinates, the
+    /// altitude included, and computes any other's.
+    ///
+    /// ```
+    /// # #[cfg(feature = "builtin-ephemeris")] {
+    /// use teistro::catalogue::Calendar;
+    /// use teistro::quantity::{Altitude, Latitude, Longitude, Place};
+    /// use teistro::{CalendarDate, Context, Ephemeris, SunrisePack};
+    ///
+    /// let kathmandu = Place::new(Latitude::try_new(27.7172)?, Longitude::try_new(85.324)?, Altitude::try_new(1300.0)?);
+    /// let day = |day| CalendarDate::defined(Calendar::Gregorian, 2026, 1, day);
+    /// let sdk = Context::builder().ephemeris([Ephemeris::Builtin]).build()?;
+    /// let pack = sdk.almanac().write_sunrise_pack(&[kathmandu], &day(1), &day(9))?;
+    /// assert_eq!(SunrisePack::from_bytes(&pack.to_bytes())?, pack);
+    /// # }
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// `CAPABILITY` with no ephemeris; a calendar the SDK does not ship, or a
+    /// date it does not hold; otherwise as [`SunrisePack::found`].
+    #[cfg(feature = "sunrise-packs")]
+    pub fn write_sunrise_pack(
+        self,
+        places: &[Place],
+        from: &CalendarDate,
+        to: &CalendarDate,
+    ) -> Result<SunrisePack, Error> {
+        const NEIGHBOURS: i64 = 2;
+        let first = system_of(from.calendar)?.fixed_of(from)?;
+        let last = system_of(to.calendar)?.fixed_of(to)?;
+        self.with_utc_almanac(|almanac| {
+            almanac.sunrise_pack(
+                places,
+                first.plus_days(-NEIGHBOURS),
+                last.plus_days(NEIGHBOURS),
+            )
+        })
+    }
+
+    /// Puts a signed sunrise pack under this context, as
+    /// [`SunrisePack::from_signed`] reads it, and answers what it holds: the
+    /// same terms as [`AlmanacArea::load_change_pack`], beside it.
+    ///
+    /// ```
+    /// use teistro::Context;
+    ///
+    /// let sdk = Context::builder().build()?;
+    /// // A key whose y-coordinate, 2, has no curve point is refused before
+    /// // any signature is checked.
+    /// let mut key = [0_u8; 32];
+    /// key[0] = 2;
+    /// let refused = sdk.almanac().load_sunrise_pack(b"", &[0; 64], &key).unwrap_err();
+    /// assert_eq!(refused.field(), Some("key"));
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// As [`SunrisePack::from_signed`]; `INVALID_ARG` on `sky` for a pack of
+    /// another sky or horizon than this context's; `CAPABILITY` with no
+    /// ephemeris.
+    #[cfg(all(feature = "sunrise-packs", feature = "signed-packs"))]
+    pub fn load_sunrise_pack(
+        self,
+        pack: &[u8],
+        signature: &[u8],
+        key: &[u8],
+    ) -> Result<SunrisePackInfo, Error> {
+        let pack = std::sync::Arc::new(SunrisePack::from_signed(pack, signature, key)?);
+        self.context.install_sunrise_pack(pack)?;
+        self.sunrise_pack()
+            .ok_or_else(|| Error::internal("a sunrise pack installed and not held"))
     }
 
     /// One day: the run of one, unwrapped.

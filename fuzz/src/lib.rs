@@ -1172,6 +1172,21 @@ pub fn change_pack(data: &[u8]) {
     }
 }
 
+/// The `sunrise_pack` target: as [`change_pack`], the bytes as everything of
+/// a sunrise pack but its closing hash.
+pub fn sunrise_pack(data: &[u8]) {
+    let mut sealed = data.to_vec();
+    sealed.extend_from_slice(teistro_core::envelope::Hash::of(data).bytes());
+    let Ok(pack) = teistro_panchanga::SunrisePack::from_bytes(&sealed) else {
+        return;
+    };
+    let written = pack.to_bytes();
+    match teistro_panchanga::SunrisePack::from_bytes(&written) {
+        Ok(again) => assert_eq!(again.to_bytes(), written, "a pack changed when written"),
+        Err(why) => panic!("a pack this SDK wrote is refused: {why}"),
+    }
+}
+
 /// The `key` target: the text as a key, an entity, a locale and a text to
 /// transliterate.
 pub fn key(data: &[u8]) {

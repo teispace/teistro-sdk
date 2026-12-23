@@ -23,7 +23,7 @@ use teistro_intl::locales::Locales;
 use teistro_intl::{Intl, Params};
 #[cfg(feature = "chart")]
 use teistro_matching::{BookId, NameBook};
-use teistro_panchanga::ChangePack;
+use teistro_panchanga::{ChangePack, SunrisePack};
 use teistro_port_ephemeris::{
     Astronomy, CachingProvider, EphemerisProvider, Frame, Models, PositionRequest, TimeScale,
 };
@@ -97,6 +97,9 @@ pub struct Context {
     /// The change pack the almanac reads, of this context's own sky
     /// (`03-design/change-packs.md`).
     change_pack: RefCell<Option<Arc<ChangePack>>>,
+    /// The sunrise pack every solar model reads, of this context's own sky
+    /// and horizon (`03-design/sunrise-packs.md`).
+    sunrise_pack: RefCell<Option<Arc<SunrisePack>>>,
     /// The name books loaded into this context, by their identity: the
     /// one thing a context gains after it is built, and only by
     /// [`NamingArea::load`], which adds and never replaces (the same book
@@ -141,6 +144,7 @@ struct State {
     zones: Zones,
     geo: Option<Arc<dyn GeoProvider>>,
     change_pack: Option<Arc<ChangePack>>,
+    sunrise_pack: Option<Arc<SunrisePack>>,
     #[cfg(feature = "chart")]
     books: Books,
 }
@@ -260,6 +264,7 @@ impl Context {
             zones: RefCell::new(state.zones),
             geo: RefCell::new(state.geo),
             change_pack: RefCell::new(state.change_pack),
+            sunrise_pack: RefCell::new(state.sunrise_pack),
             #[cfg(feature = "chart")]
             books: RefCell::new(state.books),
         }
@@ -272,6 +277,7 @@ impl Context {
             zones: self.zones.borrow().clone(),
             geo: self.geo.borrow().clone(),
             change_pack: self.change_pack.borrow().clone(),
+            sunrise_pack: self.sunrise_pack.borrow().clone(),
             #[cfg(feature = "chart")]
             books: self.books.borrow().clone(),
         }
@@ -491,14 +497,21 @@ impl Context {
                 .map(drop)
                 .map_err(|e| crate::area::intl::refused_locale(&state.intl, tag, &e.to_string()))?;
         }
-        // Other settings may be another sky, which the pack does not hold.
+        // Other settings may be another sky, which a pack does not hold.
         // A context's own are not asked again.
         let held = state.change_pack.take();
+        let sunrises = state.sunrise_pack.take();
         let derived = Context::of(Arc::new(core), state);
         if let Some(pack) = held
             && (derived.settings_hash() == self.settings_hash() || derived.reads_sky_of(&pack)?)
         {
             *derived.change_pack.borrow_mut() = Some(pack);
+        }
+        if let Some(pack) = sunrises
+            && (derived.settings_hash() == self.settings_hash()
+                || derived.reads_sunrises_of(&pack)?)
+        {
+            *derived.sunrise_pack.borrow_mut() = Some(pack);
         }
         Ok(derived)
     }
@@ -685,6 +698,32 @@ impl Context {
             .with_field("sky"));
         }
         *self.change_pack.borrow_mut() = Some(pack);
+        Ok(())
+    }
+
+    /// The sunrise pack this context's solar models read, when it has one.
+    pub(crate) fn sunrise_pack(&self) -> Option<Arc<SunrisePack>> {
+        self.sunrise_pack.borrow().clone()
+    }
+
+    /// Whether a pack was written over the sky and horizon this context's
+    /// sunrises are read in.
+    fn reads_sunrises_of(&self, pack: &SunrisePack) -> Result<bool, Error> {
+        self.almanac()
+            .with_utc_almanac(|almanac| Ok(almanac.sunrise_sky() == pack.sky()))
+    }
+
+    /// Puts a sunrise pack under every solar model from here on, or refuses
+    /// one of another sky or horizon, as [`Context::install_change_pack`].
+    #[cfg(feature = "sunrise-packs")]
+    pub(crate) fn install_sunrise_pack(&self, pack: Arc<SunrisePack>) -> Result<(), Error> {
+        if !self.reads_sunrises_of(&pack)? {
+            return Err(Error::invalid_arg(
+                "the sunrise pack is of another sky: another ephemeris or data release, calculation version, sunrise convention, horizon, frame or time settings than this context's",
+            )
+            .with_field("sky"));
+        }
+        *self.sunrise_pack.borrow_mut() = Some(pack);
         Ok(())
     }
 
@@ -1135,6 +1174,8 @@ pub struct ContextBuilder {
     geo: Option<Arc<dyn GeoProvider>>,
     #[cfg(feature = "change-packs")]
     change_pack: Option<Arc<ChangePack>>,
+    #[cfg(feature = "sunrise-packs")]
+    sunrise_pack: Option<Arc<SunrisePack>>,
     #[cfg(feature = "chart")]
     dashas: Vec<DashaDefinition>,
 }
@@ -1226,6 +1267,33 @@ impl ContextBuilder {
     #[must_use]
     pub fn change_pack(mut self, pack: Arc<ChangePack>) -> ContextBuilder {
         self.change_pack = Some(pack);
+        self
+    }
+
+    /// A sunrise pack this context reads its places' sunrises from
+    /// (`03-design/sunrise-packs.md`), checked when the context is built and
+    /// shared as [`ContextBuilder::change_pack`]'s is.
+    ///
+    /// ```
+    /// # #[cfg(feature = "builtin-ephemeris")] {
+    /// use std::sync::Arc;
+    /// use teistro::catalogue::Calendar;
+    /// use teistro::quantity::{Altitude, Latitude, Longitude, Place};
+    /// use teistro::{CalendarDate, Context, Ephemeris};
+    ///
+    /// let kathmandu = Place::new(Latitude::try_new(27.7172)?, Longitude::try_new(85.324)?, Altitude::try_new(1300.0)?);
+    /// let day = |day| CalendarDate::defined(Calendar::Gregorian, 2026, 1, day);
+    /// let sdk = Context::builder().ephemeris([Ephemeris::Builtin]).build()?;
+    /// let pack = Arc::new(sdk.almanac().write_sunrise_pack(&[kathmandu], &day(1), &day(9))?);
+    /// let reader = Context::builder().ephemeris([Ephemeris::Builtin]).sunrise_pack(Arc::clone(&pack)).build()?;
+    /// assert_eq!(reader.almanac().sunrise_pack().map(|held| held.hash), Some(pack.hash()));
+    /// # }
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    #[cfg(feature = "sunrise-packs")]
+    #[must_use]
+    pub fn sunrise_pack(mut self, pack: Arc<SunrisePack>) -> ContextBuilder {
+        self.sunrise_pack = Some(pack);
         self
     }
 
@@ -1500,6 +1568,7 @@ impl ContextBuilder {
                 zones,
                 geo: self.geo,
                 change_pack: None,
+                sunrise_pack: None,
                 #[cfg(feature = "chart")]
                 books: Books::new(),
             },
@@ -1509,6 +1578,12 @@ impl ContextBuilder {
             context
                 .install_change_pack(pack)
                 .map_err(|error| error.under("change_pack"))?;
+        }
+        #[cfg(feature = "sunrise-packs")]
+        if let Some(pack) = self.sunrise_pack {
+            context
+                .install_sunrise_pack(pack)
+                .map_err(|error| error.under("sunrise_pack"))?;
         }
         Ok(context)
     }

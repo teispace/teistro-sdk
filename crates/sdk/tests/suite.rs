@@ -241,6 +241,7 @@ mod signed_pack;
 mod sky_pose;
 #[cfg(feature = "builtin-ephemeris")]
 mod sky_view;
+mod sunrise_pack;
 #[cfg(feature = "builtin-ephemeris")]
 mod synastry;
 #[cfg(feature = "builtin-ephemeris")]

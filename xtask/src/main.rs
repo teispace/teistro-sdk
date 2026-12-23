@@ -10,8 +10,8 @@
 //!   adapter named by its directory (`docs/06-cicd/adapter-gate.md`).
 //! - `relock-adapter [--adapter DIR]`: the adapter's committed
 //!   `Cargo.lock` resolved again after an SDK crate's dependencies change.
-//! - `change-pack`: a sky's change points over some years, as a file its
-//!   publisher signs.
+//! - `change-pack` and `sunrise-pack`: a sky's change points, or some
+//!   places' sunrises, over some years, as a file its publisher signs.
 //! - `check-dco BASE HEAD`: every commit in `BASE..HEAD` carries a sign-off.
 //! - `check-fixtures`: the golden-vector corpus is well formed and listed.
 //! - `check-catalogue` and `gen catalogue`: the entity catalogue's generated
@@ -298,7 +298,6 @@ mod c_binding;
 mod calendars;
 mod catalogue;
 mod chalit;
-mod change_pack;
 mod chebyshev;
 mod classical;
 mod classical_chart;
@@ -368,6 +367,7 @@ mod nepal_sambat;
 mod node_binding;
 mod outer_planets;
 mod package;
+mod packs;
 mod panchanga;
 mod parity;
 mod platform;
@@ -701,7 +701,7 @@ fn pass_with_arguments(command: &str, args: &[String]) -> Option<i32> {
         )),
         "cofiring-probe" => Some(cofiring::probe(args)),
         "zone-pack" => Some(zone_pack::run(args)),
-        "change-pack" => Some(change_pack::run(args)),
+        "change-pack" | "sunrise-pack" => Some(packs::run(args)),
         "conformance" | "check-conformance" => {
             Some(conformance::recorded(&repo_root(), command, args))
         }
@@ -884,7 +884,7 @@ fn usage() -> i32 {
          check-dco BASE HEAD | check-fixtures | check-catalogue | check-calendars | \
          check-time | check-accuracy | check-intl | check-ffi | check-c | check-node | check-asan [node|python] | check-wasm | \
          check-dart | check-flutter [android|ios|ios-simulator|android-emulator] | check-pub [--dist DIR] | check-published VERSION | check-python | check-java | check-rust | check-parity | check-lints | \
-         check-versions | check-packages | zone-pack --from DIR --version V --out FILE | change-pack --profile P [--settings FILE] --years FROM..TO --out FILE | measure-mobile [ROW...] | measure-ffi-cost | measure-micro | measure-wasm-speed | measure-ab | app-speed-device ROW | \
+         check-versions | check-packages | zone-pack --from DIR --version V --out FILE | change-pack --profile P [--settings FILE] --years FROM..TO --out FILE | sunrise-pack --profile P [--settings FILE] --places FILE --years FROM..TO --out FILE | measure-mobile [ROW...] | measure-ffi-cost | measure-micro | measure-wasm-speed | measure-ab | app-speed-device ROW | \
          conformance --from DIR | check-conformance --from DIR | \
          check-package | sizes --from DIR [--why SENTENCE] | sizes --measure | sizes --render | check-sizes [--from DIR] | coverage --from FILE | coverage --bindings DIR | check-coverage [--from FILE] [--bindings DIR] | check-doc-examples | mutants --from DIR | mutants --matrix | check-mutants [--from DIR] | check-abi [--against REF] | check-site | check-guides | check-adapter [--adapter DIR] | relock-adapter [--adapter DIR] | check-properties | check-tag TAG | version [X] | changelog-entry X | \
          package [TARGET] | package wasm | package stage [--partial] | \

@@ -77,6 +77,13 @@ doc = false
 bench = false
 
 [[bin]]
+name = "sunrise_pack"
+path = "fuzz_targets/sunrise_pack.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
 name = "blob"
 path = "fuzz_targets/blob.rs"
 test = false
