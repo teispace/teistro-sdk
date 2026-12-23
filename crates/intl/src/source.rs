@@ -360,7 +360,19 @@ pub struct Entity {
     pub gender: Option<String>,
     /// The glyph.
     pub glyph: Option<String>,
+    /// The other names the member goes by in the locale (`बृहस्पति` for
+    /// `गुरु`): read by a lookup, never rendered.
+    pub also: Vec<String>,
+    /// The names, of the record's own, that are everyday words too
+    /// (`गुरु`, a teacher).
+    pub everyday: Vec<String>,
 }
+
+/// The field of a record listing the other names it goes by.
+pub(crate) const ALSO: &str = "also";
+
+/// The field of a record listing its names that are everyday words.
+const EVERYDAY: &str = "everyday";
 
 impl Entity {
     /// A form by name; `glyph` is a form too.
@@ -424,6 +436,11 @@ impl Entity {
         }
         if let Some(gender) = &self.gender {
             object.insert(String::from("gender"), Json::String(gender.clone()));
+        }
+        for (field, names) in [(ALSO, &self.also), (EVERYDAY, &self.everyday)] {
+            if !names.is_empty() {
+                object.insert(field.to_owned(), Json::from(names.clone()));
+            }
         }
         Json::Object(object)
     }
@@ -491,6 +508,8 @@ impl Entity {
             forms,
             gender: overlay.gender.clone().or_else(|| self.gender.clone()),
             glyph: overlay.glyph.clone().or_else(|| self.glyph.clone()),
+            also: united(&self.also, &overlay.also),
+            everyday: united(&self.everyday, &overlay.everyday),
         }
     }
 
@@ -519,7 +538,23 @@ impl Entity {
             .any(|form| !overlay.forms.contains_key(form))
             || (self.gender.is_some() && overlay.gender.is_none())
             || (self.glyph.is_some() && overlay.glyph.is_none())
+            || self.also.iter().any(|name| !overlay.also.contains(name))
+            || self
+                .everyday
+                .iter()
+                .any(|name| !overlay.everyday.contains(name))
     }
+}
+
+/// The names of both lists, each once, the first's first.
+fn united(first: &[String], second: &[String]) -> Vec<String> {
+    let mut names = first.to_vec();
+    for name in second {
+        if !names.contains(name) {
+            names.push(name.clone());
+        }
+    }
+    names
 }
 
 /// A leaf of a namespace.
@@ -1360,15 +1395,15 @@ fn flatten(
             format!("`{prefix}` must be an object of keys"),
         ));
     };
-    // A record's fields are text and a group's children are objects, so
-    // the shape decides which this is. It is not the `name` field that
+    // A record's fields are text, or lists of it, and a group's children
+    // are objects, so the shape decides which this is. It is not the `name` field that
     // decides, because an **overlay** root carries records that add a form
     // to one another root already names — a nakshatra's `phala` beside its
     // name — and those have no name of their own
     // (`03-design/state-readings.md` §3).
     if namespace == ENTITY_NAMESPACE
         && !object.is_empty()
-        && object.values().all(serde_json::Value::is_string)
+        && !object.values().any(serde_json::Value::is_object)
     {
         out.insert(
             prefix.to_string(),
@@ -1412,6 +1447,19 @@ fn flatten(
     Ok(())
 }
 
+/// A list of names, each once and none empty.
+fn names(value: &serde_json::Value) -> Option<Vec<String>> {
+    let mut names: Vec<String> = Vec::new();
+    for name in value.as_array()? {
+        let name = name.as_str()?;
+        if name.trim().is_empty() || names.iter().any(|known| known == name) {
+            return None;
+        }
+        names.push(name.to_owned());
+    }
+    (!names.is_empty()).then_some(names)
+}
+
 fn entity(
     file: &Path,
     key: &str,
@@ -1419,6 +1467,20 @@ fn entity(
 ) -> Result<Entity, SourceError> {
     let mut entity = Entity::default();
     for (field, value) in object {
+        if field == ALSO || field == EVERYDAY {
+            let names = names(value).ok_or_else(|| {
+                SourceError::new(
+                    file,
+                    format!("`{key}.{field}` must be a list of names, each once and none empty"),
+                )
+            })?;
+            if field == ALSO {
+                entity.also = names;
+            } else {
+                entity.everyday = names;
+            }
+            continue;
+        }
         let serde_json::Value::String(text) = value else {
             return Err(SourceError::new(
                 file,

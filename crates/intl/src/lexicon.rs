@@ -27,7 +27,8 @@ use serde::{Deserialize, Serialize};
 use teistro_core::error::Error;
 use teistro_core::key::KeyId;
 
-use crate::source::{ENTITY_NAMESPACE, Entry, LocaleSource};
+use crate::derive::capitalised;
+use crate::source::{ALSO, ENTITY_NAMESPACE, Entry, LocaleSource};
 use crate::translit::devanagari_to_iast;
 use crate::{BASE_LOCALE, Intl};
 
@@ -43,6 +44,26 @@ const LONGEST_NAME: usize = 4;
 /// The forms a locale writes, in the order a listing gives them; any other
 /// form the locale adds follows, by name.
 const FORMS: [&str; 5] = ["name", "prose", "short", "abbrev", "iast"];
+
+/// The endings of a Sanskrit word's locative and genitive singular, in
+/// IAST, each with the finals of the stem it is put on: `siṃhe` and
+/// `siṃhasya` are `siṃha`'s. The longest is tried first (Whitney,
+/// *Sanskrit Grammar*, §§ 330, 339, 341, 364 and 414).
+const CASES: [(&str, &[&str]); 13] = [
+    ("āyām", &["ā"]),
+    ("āyāḥ", &["ā"]),
+    ("asya", &["a"]),
+    ("uṣaḥ", &["u"]),
+    ("asaḥ", &["ā"]),
+    ("uṣi", &["u"]),
+    ("asi", &["ā"]),
+    ("yām", &["ī", "i"]),
+    ("yāḥ", &["ī", "i"]),
+    ("eḥ", &["i"]),
+    ("oḥ", &["u"]),
+    ("au", &["i", "u"]),
+    ("e", &["a"]),
+];
 
 /// The derived form: the name in the Latin letters a person types.
 pub const ROMANISED: &str = "romanised";
@@ -169,7 +190,12 @@ impl LookupRequest {
 /// ```
 /// use teistro_intl::lexicon::LexiconForm;
 ///
-/// let form = LexiconForm { form: "name".into(), text: "रोहिणी".into(), locale: "ne-Deva-NP".into() };
+/// let form = LexiconForm {
+///     form: "name".into(),
+///     text: "रोहिणी".into(),
+///     locale: "ne-Deva-NP".into(),
+///     everyday: false,
+/// };
 /// assert_eq!(serde_json::to_value(&form)?["locale"], "ne-Deva-NP");
 /// # Ok::<(), serde_json::Error>(())
 /// ```
@@ -177,13 +203,19 @@ impl LookupRequest {
 #[cfg_attr(feature = "words-schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct LexiconForm {
-    /// The form: `name`, `prose`, `short`, `abbrev`, `iast`, any the locale adds, or
-    /// `romanised`, derived.
+    /// The form: `name`, `prose`, `short`, `abbrev`, `iast`, any the locale
+    /// adds, `also` for another name the member goes by, or `romanised`,
+    /// derived.
     pub form: String,
     /// Its text.
     pub text: String,
     /// The locale that gave it: the one asked for, or a fallback.
     pub locale: String,
+    /// Whether the text is an everyday word of its language too: `गुरु` a
+    /// teacher, `कन्या` a girl, *Sun*. A span that met only such forms may
+    /// not be naming the member.
+    #[serde(default)]
+    pub everyday: bool,
 }
 
 /// A member and its forms.
@@ -200,7 +232,7 @@ pub struct LexiconForm {
 pub struct LexiconEntry {
     /// The catalogue key, `kind.MEMBER`.
     pub key: String,
-    /// Its forms, each text once, the locale's own first.
+    /// Its forms, each text once a locale, the locale's own first.
     pub forms: Vec<LexiconForm>,
 }
 
@@ -318,6 +350,16 @@ pub(crate) struct Index {
 impl Index {
     /// The entries whose forms fold to `folded`, each with the forms met.
     pub(crate) fn candidates(&self, folded: &str, kinds: &Kinds) -> Vec<LookupCandidate> {
+        self.candidates_in(folded, kinds, |_| true)
+    }
+
+    /// The same, of the forms `admits` keeps.
+    fn candidates_in(
+        &self,
+        folded: &str,
+        kinds: &Kinds,
+        admits: impl Fn(&LexiconForm) -> bool,
+    ) -> Vec<LookupCandidate> {
         let Some(found) = self.folded.get(folded) else {
             return Vec::new();
         };
@@ -329,7 +371,7 @@ impl Index {
             if !kinds.admits(entry.kind()) {
                 continue;
             }
-            if let Some(form) = entry.forms.get(form) {
+            if let Some(form) = entry.forms.get(form).filter(|form| admits(form)) {
                 by_key.entry(&entry.key).or_default().push(form.clone());
             }
         }
@@ -355,7 +397,16 @@ impl Index {
                 continue;
             }
             let slot = self.folded.entry(folded).or_default();
-            if !slot.iter().any(|&(entry, _)| entry == at) {
+            // One form of each locale: what a span met says every language
+            // it may be read in, and whether it is an everyday word there.
+            let met = slot.iter().any(|&(known, known_form)| {
+                known == at
+                    && entry
+                        .forms
+                        .get(known_form)
+                        .is_some_and(|known| known.locale == form.locale)
+            });
+            if !met {
                 slot.push((at, form_at));
             }
         }
@@ -568,10 +619,13 @@ impl Intl {
                 };
                 let vernacular = source.tag.contains("-Deva")
                     && source.meta.term_style.as_deref() == Some("vernacular");
+                let everyday: Vec<String> = entity.everyday.iter().map(|word| fold(word)).collect();
                 let named = |form: &str, text: &str| LexiconForm {
                     form: form.to_owned(),
                     text: text.to_owned(),
                     locale: source.tag.clone(),
+                    // By the fold, so the romanised spelling is one too.
+                    everyday: !everyday.is_empty() && everyday.contains(&fold(text)),
                 };
                 let ordered = FORMS.iter().copied().chain(
                     entity
@@ -589,13 +643,19 @@ impl Intl {
                     let name = entity.forms.get("name")?;
                     is_devanagari(name).then(|| devanagari_to_iast(name))
                 });
-                if let Some(iast) = iast {
-                    push(&mut forms, named(ROMANISED, &romanised(&iast)));
+                let romanise = |forms: &mut Vec<LexiconForm>, iast: &str| {
+                    push(forms, named(ROMANISED, &romanised(iast)));
                     if vernacular {
-                        push(
-                            &mut forms,
-                            named(ROMANISED, &romanised(&schwa_dropped(&iast))),
-                        );
+                        push(forms, named(ROMANISED, &romanised(&schwa_dropped(iast))));
+                    }
+                };
+                if let Some(iast) = iast {
+                    romanise(&mut forms, &iast);
+                }
+                for name in &entity.also {
+                    push(&mut forms, named(ALSO, name));
+                    if is_devanagari(name) {
+                        romanise(&mut forms, &capitalised(&devanagari_to_iast(name)));
                     }
                 }
                 if tag.is_some() {
@@ -613,11 +673,49 @@ impl Intl {
     }
 }
 
-/// Adds a form unless its text is already there.
+/// Adds a form unless its locale already gave its text. A text two locales
+/// share is each one's: they may differ on whether it is an everyday word.
 fn push(forms: &mut Vec<LexiconForm>, form: LexiconForm) {
-    if !form.text.is_empty() && !forms.iter().any(|known| known.text == form.text) {
+    if !form.text.is_empty()
+        && !forms
+            .iter()
+            .any(|known| known.text == form.text && known.locale == form.locale)
+    {
         forms.push(form);
     }
+}
+
+/// Whether a form is a Sanskrit locale's.
+fn is_sanskrit(form: &LexiconForm) -> bool {
+    form.locale.split('-').next() == Some("sa")
+}
+
+/// The stems a Sanskrit word may be the locative or the genitive of, in
+/// IAST, the longest ending's first. A word in plain Latin letters has
+/// none: without its diacritics an ending is an English word's as well.
+fn declined(word: &str) -> impl Iterator<Item = String> + use<> {
+    let iast = if word.is_ascii() {
+        None
+    } else if is_devanagari(word) {
+        Some(devanagari_to_iast(word))
+    } else {
+        Some(word.to_lowercase())
+    };
+    // The locative's m is the anusvara before a consonant (`कन्यायां`).
+    let iast = iast.map(|word| match word.strip_suffix('ṃ') {
+        Some(stem) => format!("{stem}m"),
+        None => word,
+    });
+    CASES.iter().flat_map(move |(ending, finals)| {
+        let stem = iast
+            .as_deref()
+            .and_then(|word| word.strip_suffix(ending))
+            .filter(|stem| !stem.is_empty())
+            .map(str::to_owned);
+        finals
+            .iter()
+            .filter_map(move |last| stem.as_ref().map(|stem| format!("{stem}{last}")))
+    })
 }
 
 /// Whether a text holds a Devanagari letter.
@@ -707,6 +805,12 @@ pub(crate) fn matches(index: &Index, text: &str, kinds: &Kinds) -> Vec<LookupMat
                 let candidates = index.candidates(&fold(stem), kinds);
                 (!stem.is_empty() && !candidates.is_empty())
                     .then(|| (1, first.start + stem.chars().count(), candidates))
+            });
+        }
+        if found.is_none() {
+            found = declined(first.text).find_map(|stem| {
+                let candidates = index.candidates_in(&fold(&stem), kinds, is_sanskrit);
+                (!candidates.is_empty()).then_some((1, first.end, candidates))
             });
         }
         match found {

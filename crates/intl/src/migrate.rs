@@ -561,6 +561,7 @@ pub fn plan(dump: &Dump, skeleton: Option<&Json>) -> Migration {
                         forms,
                         gender: gender.clone(),
                         glyph: glyph.clone(),
+                        ..Entity::default()
                     },
                 );
             }
@@ -1246,8 +1247,7 @@ pub fn plan_readings(dump: &ReadingsDump) -> Migration {
                 full.clone(),
                 Entity {
                     forms,
-                    gender: None,
-                    glyph: None,
+                    ..Entity::default()
                 },
             );
             written_any = true;
@@ -1738,8 +1738,7 @@ pub fn plan_states(dump: &StatesDump) -> Migration {
                     full.clone(),
                     Entity {
                         forms,
-                        gender: None,
-                        glyph: None,
+                        ..Entity::default()
                     },
                 );
                 written_any = true;

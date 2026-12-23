@@ -606,6 +606,11 @@ public final class BindingTest {
                         .text("आज एकादशी हो").kinds(java.util.List.of("tithi")).build());
                 same(2, found.matches().get(0).candidates().size(), "both fortnights' Ekadashi");
                 same(3, found.matches().get(0).start(), "counted in code points");
+                Lookup named = sky.intl().lookup(com.teispace.teistro.request.LookupRequest.builder()
+                        .text("बृहस्पति, गुरु").locale("ne").kinds(java.util.List.of("graha")).build());
+                same("also", named.matches().get(0).candidates().get(0).via().get(0).form(), "another name it goes by");
+                check(!named.matches().get(0).candidates().get(0).via().get(0).everyday(), "and only its name");
+                check(named.matches().get(1).candidates().get(0).via().get(0).everyday(), "a teacher too");
                 FoundDates dated = sky.intl().dates(com.teispace.teistro.request.DatesRequest.builder()
                         .text("आज २०८२ कात्तिक १५ गते हो").build());
                 FoundDates.Reading reading = dated.dates().get(0).readings().get(0);

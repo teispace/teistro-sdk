@@ -339,8 +339,7 @@ fn overlay_pack() -> Vec<u8> {
         String::from("graha.SUN"),
         Entry::Entity(Entity {
             forms,
-            gender: None,
-            glyph: None,
+            ..Entity::default()
         }),
     );
     let locale = LocaleSource {

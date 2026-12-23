@@ -14697,10 +14697,11 @@ final class LexiconForm extends _Value {
     required this.form,
     required this.text,
     required this.locale,
+    required this.everyday,
   });
 
-  /// `name`, `prose`, `short`, `iast`, any the locale adds, or
-  /// `romanised`, derived.
+  /// `name`, `prose`, `short`, `iast`, any the locale adds, `also`,
+  /// another name it goes by, or `romanised`, derived.
   final String form;
 
   /// Its text.
@@ -14709,10 +14710,15 @@ final class LexiconForm extends _Value {
   /// The locale that gave it: the one asked for, or a fallback.
   final String locale;
 
+  /// Whether its text is an everyday word or a person's name too,
+  /// as `गुरु` is a teacher.
+  final bool everyday;
+
   static LexiconForm _of(Map<String, Object?> raw) => LexiconForm(
     form: raw['form']! as String,
     text: raw['text']! as String,
     locale: raw['locale']! as String,
+    everyday: raw['everyday']! as bool,
   );
 
   static List<LexiconForm> _list(Object? raw) => List.unmodifiable(
@@ -14720,7 +14726,7 @@ final class LexiconForm extends _Value {
   );
 
   @override
-  List<Object?> get _fields => [form, text, locale];
+  List<Object?> get _fields => [form, text, locale, everyday];
 }
 
 /// A member and its forms.
@@ -14730,7 +14736,7 @@ final class LexiconEntry extends _Value {
   /// The catalogue key, `kind.MEMBER`.
   final String key;
 
-  /// Its forms, each text once, the locale's own first.
+  /// Its forms, each text once a locale, the locale's own first.
   final List<LexiconForm> forms;
 
   @override

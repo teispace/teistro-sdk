@@ -189,7 +189,12 @@ i18n/<locale>/<namespace>.json     one file per namespace, nested objects
   :msg}`). Era names are `sdk.entity.era` records.
 - **Entity records** are objects with named forms (`short`, `name`,
   `prose`, `iast`, and any a locale adds; `name` is required), an
-  optional `gender` from the `gender` context, and an optional `glyph`.
+  optional `gender` from the `gender` context, an optional `glyph`, and
+  two optional lists of text: `also`, the other names the member goes by,
+  and `everyday`, which of its names are everyday words too
+  ([`lexicon.md`](lexicon.md) §1.5). Rendering reads neither. A pack holds
+  them after the glyph only where a record has them, so the format's
+  version stands.
   An object is a record when it has a string `name`; otherwise it is a
   group.
 - **Source order** is kept and followed by the generators (the Sun

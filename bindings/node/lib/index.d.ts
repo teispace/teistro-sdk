@@ -2494,19 +2494,21 @@ export interface CivilPart {
 
 /** One form of a name: what it is, its text, and the locale that gave it. */
 export interface LexiconForm {
-  /** `name`, `prose`, `short`, `iast`, any the locale adds, or `romanised`, derived. */
+  /** `name`, `prose`, `short`, `iast`, any the locale adds, `also`, another name it goes by, or `romanised`, derived. */
   readonly form: string;
   /** Its text. */
   readonly text: string;
   /** The locale that gave it: the one asked for, or a fallback. */
   readonly locale: string;
+  /** Whether its text is an everyday word or a person's name too, as `गुरु` is a teacher. */
+  readonly everyday: boolean;
 }
 
 /** A member and its forms. */
 export interface LexiconEntry {
   /** The catalogue key, `kind.MEMBER`. */
   readonly key: string;
-  /** Its forms, each text once, the locale's own first. */
+  /** Its forms, each text once a locale, the locale's own first. */
   readonly forms: readonly LexiconForm[];
 }
 

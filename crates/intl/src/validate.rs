@@ -668,6 +668,22 @@ fn check_entity(
     } else if entity.forms.is_empty() && entity.glyph.is_none() {
         findings.error(tag, key, "a record with no form says nothing");
     }
+    for name in &entity.also {
+        if entity.forms.get("name") == Some(name) {
+            findings.error(tag, key, format!("`{name}` is the name, not another one"));
+        }
+    }
+    // An everyday word is said of a name the record has, so a word that
+    // is none of them marks nothing.
+    for word in &entity.everyday {
+        if !entity.also.contains(word) && !entity.forms.values().any(|form| form == word) {
+            findings.error(
+                tag,
+                key,
+                format!("`{word}` is marked everyday and is none of the record's names"),
+            );
+        }
+    }
     // The full key is the namespace and the catalogue key; the catalogue
     // knows the latter.
     let catalogue_key = key
@@ -1149,7 +1165,7 @@ mod tests {
                             .into_iter()
                             .collect(),
                         gender: Some("x".into()),
-                        glyph: None,
+                        ..Entity::default()
                     }),
                 );
         }
@@ -1165,7 +1181,7 @@ mod tests {
                             .into_iter()
                             .collect(),
                         gender: None,
-                        glyph: None,
+                        ..Entity::default()
                     }),
                 );
         }

@@ -399,7 +399,13 @@
       "prose": "सूर्य",
       "iast": "Sūrya",
       "glyph": "☉",
-      "gender": "m"
+      "gender": "m",
+      "also": [
+        "रवि"
+      ],
+      "everyday": [
+        "रवि"
+      ]
     },
     "MOON": {
       "short": "च",
@@ -407,7 +413,10 @@
       "prose": "चन्द्र",
       "iast": "Candra",
       "glyph": "☽",
-      "gender": "f"
+      "gender": "f",
+      "also": [
+        "चंद्रमा"
+      ]
     },
     "MARS": {
       "short": "मं",
@@ -415,7 +424,10 @@
       "prose": "मंगल",
       "iast": "Maṅgala",
       "glyph": "♂",
-      "gender": "m"
+      "gender": "m",
+      "everyday": [
+        "मंगल"
+      ]
     },
     "MERCURY": {
       "short": "बु",
@@ -423,7 +435,10 @@
       "prose": "बुध",
       "iast": "Budha",
       "glyph": "☿",
-      "gender": "n"
+      "gender": "n",
+      "everyday": [
+        "बुध"
+      ]
     },
     "JUPITER": {
       "short": "गु",
@@ -431,7 +446,13 @@
       "prose": "गुरु",
       "iast": "Guru",
       "glyph": "♃",
-      "gender": "m"
+      "gender": "m",
+      "also": [
+        "बृहस्पति"
+      ],
+      "everyday": [
+        "गुरु"
+      ]
     },
     "VENUS": {
       "short": "शु",
@@ -439,7 +460,10 @@
       "prose": "शुक्र",
       "iast": "Śukra",
       "glyph": "♀",
-      "gender": "f"
+      "gender": "f",
+      "everyday": [
+        "शुक्र"
+      ]
     },
     "SATURN": {
       "short": "शं",
@@ -447,7 +471,10 @@
       "prose": "शनि",
       "iast": "Śani",
       "glyph": "♄",
-      "gender": "n"
+      "gender": "n",
+      "everyday": [
+        "शनि"
+      ]
     },
     "RAHU": {
       "short": "रा",
@@ -463,7 +490,10 @@
       "prose": "केतु",
       "iast": "Ketu",
       "glyph": "☋",
-      "gender": "n"
+      "gender": "n",
+      "everyday": [
+        "केतु"
+      ]
     },
     "URANUS": {
       "short": "अरु",
@@ -471,7 +501,10 @@
       "prose": "अरुण",
       "iast": "Aruṇa",
       "glyph": "♅",
-      "gender": "m"
+      "gender": "m",
+      "everyday": [
+        "अरुण"
+      ]
     },
     "NEPTUNE": {
       "short": "वरु",
@@ -479,7 +512,10 @@
       "prose": "वरुण",
       "iast": "Varuṇa",
       "glyph": "♆",
-      "gender": "m"
+      "gender": "m",
+      "everyday": [
+        "वरुण"
+      ]
     },
     "PLUTO": {
       "short": "यम",
@@ -487,7 +523,10 @@
       "prose": "यम",
       "iast": "Yama",
       "glyph": "♇",
-      "gender": "m"
+      "gender": "m",
+      "everyday": [
+        "यम"
+      ]
     }
   },
   "point": {
@@ -802,7 +841,10 @@
       "abbrev": "अश्वि.",
       "name": "अश्विनी",
       "prose": "अश्विनी",
-      "iast": "Aśvinī"
+      "iast": "Aśvinī",
+      "everyday": [
+        "अश्विनी"
+      ]
     },
     "BHARANI": {
       "short": "भर",
@@ -816,14 +858,20 @@
       "abbrev": "कृत्ति.",
       "name": "कृत्तिका",
       "prose": "कृत्तिका",
-      "iast": "Kṛttikā"
+      "iast": "Kṛttikā",
+      "everyday": [
+        "कृत्तिका"
+      ]
     },
     "ROHINI": {
       "short": "रो",
       "abbrev": "रोहि.",
       "name": "रोहिणी",
       "prose": "रोहिणी",
-      "iast": "Rohiṇī"
+      "iast": "Rohiṇī",
+      "everyday": [
+        "रोहिणी"
+      ]
     },
     "MRIGASHIRA": {
       "short": "मृ",
@@ -886,7 +934,10 @@
       "abbrev": "हस्त",
       "name": "हस्त",
       "prose": "हस्त",
-      "iast": "Hasta"
+      "iast": "Hasta",
+      "everyday": [
+        "हस्त"
+      ]
     },
     "CHITRA": {
       "short": "चि",
@@ -907,7 +958,10 @@
       "abbrev": "विशा.",
       "name": "विशाखा",
       "prose": "विशाखा",
-      "iast": "Viśākhā"
+      "iast": "Viśākhā",
+      "everyday": [
+        "विशाखा"
+      ]
     },
     "ANURADHA": {
       "short": "अनु",
@@ -928,7 +982,10 @@
       "abbrev": "मूल",
       "name": "मूल",
       "prose": "मूल",
-      "iast": "Mūla"
+      "iast": "Mūla",
+      "everyday": [
+        "मूल"
+      ]
     },
     "PURVA_ASHADHA": {
       "short": "पूआ",
@@ -984,7 +1041,10 @@
       "abbrev": "रेव.",
       "name": "रेवती",
       "prose": "रेवती",
-      "iast": "Revatī"
+      "iast": "Revatī",
+      "everyday": [
+        "रेवती"
+      ]
     }
   },
   "paksha": {
@@ -992,13 +1052,19 @@
       "short": "शुक्ल",
       "name": "शुक्ल",
       "prose": "शुक्ल",
-      "iast": "Śukla Pakṣa"
+      "iast": "Śukla Pakṣa",
+      "everyday": [
+        "शुक्ल"
+      ]
     },
     "KRISHNA": {
       "short": "कृष्ण",
       "name": "कृष्ण",
       "prose": "कृष्ण",
-      "iast": "Kṛṣṇa Pakṣa"
+      "iast": "Kṛṣṇa Pakṣa",
+      "everyday": [
+        "कृष्ण"
+      ]
     }
   },
   "relationship": {
@@ -1200,7 +1266,10 @@
       "iast": "Meṣa",
       "indic": "मेष",
       "glyph": "♈",
-      "gender": "m"
+      "gender": "m",
+      "everyday": [
+        "मेष"
+      ]
     },
     "TAURUS": {
       "short": "वृ",
@@ -1209,7 +1278,14 @@
       "iast": "Vṛṣabha",
       "indic": "वृषभ",
       "glyph": "♉",
-      "gender": "f"
+      "gender": "f",
+      "also": [
+        "वृष"
+      ],
+      "everyday": [
+        "वृषभ",
+        "वृष"
+      ]
     },
     "GEMINI": {
       "short": "मि",
@@ -1218,7 +1294,10 @@
       "iast": "Mithuna",
       "indic": "मिथुन",
       "glyph": "♊",
-      "gender": "m"
+      "gender": "m",
+      "everyday": [
+        "मिथुन"
+      ]
     },
     "CANCER": {
       "short": "क",
@@ -1227,7 +1306,10 @@
       "iast": "Karka",
       "indic": "कर्क",
       "glyph": "♋",
-      "gender": "f"
+      "gender": "f",
+      "everyday": [
+        "कर्क"
+      ]
     },
     "LEO": {
       "short": "सिं",
@@ -1236,7 +1318,10 @@
       "iast": "Siṃha",
       "indic": "सिंह",
       "glyph": "♌",
-      "gender": "m"
+      "gender": "m",
+      "everyday": [
+        "सिंह"
+      ]
     },
     "VIRGO": {
       "short": "कन्",
@@ -1245,7 +1330,10 @@
       "iast": "Kanyā",
       "indic": "कन्या",
       "glyph": "♍",
-      "gender": "f"
+      "gender": "f",
+      "everyday": [
+        "कन्या"
+      ]
     },
     "LIBRA": {
       "short": "तु",
@@ -1254,7 +1342,10 @@
       "iast": "Tulā",
       "indic": "तुला",
       "glyph": "♎",
-      "gender": "m"
+      "gender": "m",
+      "everyday": [
+        "तुला"
+      ]
     },
     "SCORPIO": {
       "short": "वृश्",
@@ -1263,7 +1354,10 @@
       "iast": "Vṛścika",
       "indic": "वृश्चिक",
       "glyph": "♏",
-      "gender": "f"
+      "gender": "f",
+      "everyday": [
+        "वृश्चिक"
+      ]
     },
     "SAGITTARIUS": {
       "short": "ध",
@@ -1272,7 +1366,14 @@
       "iast": "Dhanu",
       "indic": "धनु",
       "glyph": "♐",
-      "gender": "m"
+      "gender": "m",
+      "also": [
+        "धनुष"
+      ],
+      "everyday": [
+        "धनु",
+        "धनुष"
+      ]
     },
     "CAPRICORN": {
       "short": "मक",
@@ -1281,7 +1382,10 @@
       "iast": "Makara",
       "indic": "मकर",
       "glyph": "♑",
-      "gender": "f"
+      "gender": "f",
+      "everyday": [
+        "मकर"
+      ]
     },
     "AQUARIUS": {
       "short": "कुं",
@@ -1290,7 +1394,10 @@
       "iast": "Kumbha",
       "indic": "कुम्भ",
       "glyph": "♒",
-      "gender": "m"
+      "gender": "m",
+      "everyday": [
+        "कुम्भ"
+      ]
     },
     "PISCES": {
       "short": "मी",
@@ -1299,7 +1406,10 @@
       "iast": "Mīna",
       "indic": "मीन",
       "glyph": "♓",
-      "gender": "f"
+      "gender": "f",
+      "everyday": [
+        "मीन"
+      ]
     }
   },
   "samvatsara": {
@@ -1735,7 +1845,15 @@
       "abbrev": "पू.",
       "name": "पूर्णिमा",
       "prose": "पूर्णिमा",
-      "iast": "Pūrṇimā"
+      "iast": "Pūrṇimā",
+      "also": [
+        "पूर्णमासी",
+        "पूनम"
+      ],
+      "everyday": [
+        "पूर्णिमा",
+        "पूनम"
+      ]
     },
     "KRISHNA_PRATIPADA": {
       "short": "प्र",
@@ -1840,7 +1958,10 @@
       "abbrev": "अमा.",
       "name": "अमावस्या",
       "prose": "अमावस्या",
-      "iast": "Amāvasyā"
+      "iast": "Amāvasyā",
+      "also": [
+        "अमावस"
+      ]
     }
   },
   "vara": {
@@ -1848,7 +1969,12 @@
       "short": "रवि",
       "name": "रविवार",
       "prose": "रविवार",
-      "iast": "Ravivāra"
+      "iast": "Ravivāra",
+      "also": [
+        "इतवार",
+        "एतवार",
+        "आदित्यवार"
+      ]
     },
     "SOMAVARA": {
       "short": "सोम",
@@ -1872,7 +1998,11 @@
       "short": "गुरु",
       "name": "गुरुवार",
       "prose": "गुरुवार",
-      "iast": "Guruvāra"
+      "iast": "Guruvāra",
+      "also": [
+        "बृहस्पतिवार",
+        "वीरवार"
+      ]
     },
     "SHUKRAVARA": {
       "short": "शुक्र",
@@ -2538,7 +2668,10 @@
       "abbrev": "चै.",
       "name": "चैत्र",
       "prose": "चैत्र",
-      "iast": "Caitra"
+      "iast": "Caitra",
+      "also": [
+        "चैत"
+      ]
     },
     "VAISHAKHA": {
       "abbrev": "वै.",
@@ -2550,7 +2683,14 @@
       "abbrev": "ज्ये.",
       "name": "ज्येष्ठ",
       "prose": "ज्येष्ठ",
-      "iast": "Jyeṣṭha"
+      "iast": "Jyeṣṭha",
+      "also": [
+        "जेठ"
+      ],
+      "everyday": [
+        "ज्येष्ठ",
+        "जेठ"
+      ]
     },
     "ASHADHA": {
       "abbrev": "आषा.",
@@ -2562,13 +2702,23 @@
       "abbrev": "श्रा.",
       "name": "श्रावण",
       "prose": "श्रावण",
-      "iast": "Śrāvaṇa"
+      "iast": "Śrāvaṇa",
+      "also": [
+        "सावन"
+      ],
+      "everyday": [
+        "सावन"
+      ]
     },
     "BHADRAPADA": {
       "abbrev": "भा.",
       "name": "भाद्रपद",
       "prose": "भाद्रपद",
-      "iast": "Bhādrapada"
+      "iast": "Bhādrapada",
+      "also": [
+        "भादों",
+        "भाद्र"
+      ]
     },
     "ASHWINA": {
       "abbrev": "आश्वि.",
@@ -2580,13 +2730,22 @@
       "abbrev": "का.",
       "name": "कार्तिक",
       "prose": "कार्तिक",
-      "iast": "Kārtika"
+      "iast": "Kārtika",
+      "also": [
+        "कातिक"
+      ],
+      "everyday": [
+        "कार्तिक"
+      ]
     },
     "MARGASHIRSHA": {
       "abbrev": "मार्ग.",
       "name": "मार्गशीर्ष",
       "prose": "मार्गशीर्ष",
-      "iast": "Mārgaśīrṣa"
+      "iast": "Mārgaśīrṣa",
+      "also": [
+        "अगहन"
+      ]
     },
     "PAUSHA": {
       "abbrev": "पौ.",
@@ -2604,7 +2763,10 @@
       "abbrev": "फा.",
       "name": "फाल्गुन",
       "prose": "फाल्गुन",
-      "iast": "Phālguna"
+      "iast": "Phālguna",
+      "also": [
+        "फागुन"
+      ]
     }
   },
   "dasha_system": {

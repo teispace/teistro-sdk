@@ -225,6 +225,28 @@ void main() {
       'tithi.SHUKLA_EKADASHI',
     ]);
     expect([found.matches.single.start, found.matches.single.end], [3, 9]);
+    // Another name it goes by, and a name that is an everyday word too.
+    final named = ctx.intl.lookup(
+      const LookupRequest(
+        text: 'बृहस्पति, गुरु',
+        locale: 'ne',
+        kinds: ['graha'],
+      ),
+    );
+    expect(
+      [
+        for (final match in named.matches)
+          [
+            match.candidates.single.key,
+            match.candidates.single.via.first.form,
+            match.candidates.single.via.first.everyday,
+          ],
+      ],
+      [
+        ['graha.JUPITER', 'also', false],
+        ['graha.JUPITER', 'name', true],
+      ],
+    );
   });
 
   test('the dates a text names, every reading of each', () {
