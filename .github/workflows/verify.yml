@@ -782,6 +782,10 @@ jobs:
           workspaces: adapters/geo-teigeodata/rust
       - name: Formatted
         run: cargo fmt --check
+      # First, since it compiles nothing: a consumer that patches a later 1.x
+      # in shares one engine with the adapter (SR-185).
+      - name: One engine for a consumer on a later teigeodata
+        run: ../../../xtask/geo-one-engine.sh
       - name: Clippy, warnings denied
         run: cargo clippy --locked --all-targets -- -D warnings
       # Each feature set a consumer builds (geo-port.md §13.3): lookup-only
