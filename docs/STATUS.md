@@ -34,8 +34,8 @@ goes in it; 1.0.0 follows. In so far: #538's group names, #583, #584, #586, #587
   build without the JSON readers and the stamped hashes. Held by `tests/left_out_documents.rs` and two
   lints. Its size is to be measured in the consumer's package after the tag.
 - **#539's speed** beyond the packs: the last lunar month kept, the settings hashed once, sankrantis from
-  two readings, the canonical form written with fewer moves. **Not measured yet**: `change-packs.md` §6 and
-  `cargo bench -p teistro --bench packs` when a machine is free.
+  two readings, the canonical form written with fewer moves. With both packs a day is 3.0 times faster than
+  rc.18's and a month's grid 2.1 times (`change-packs.md` §6), still short of SR-119's target.
 - **Moved to milestone v1.1** by the maintainer (2026-12-23), begun as soon as 1.0.0 is pushed: #537, the
   rest of #538, #543 (Ketaki), #544 (Rajasthan) and #588 (the low-end Android recording).
 
