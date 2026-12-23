@@ -178,25 +178,24 @@ jobs:
           BASE: ${{ inputs.base }}
         run: |
           git worktree add ../base "$BASE"
-          $BENCH --no-run
-          cd ../base && CARGO_TARGET_DIR="$GITHUB_WORKSPACE/target/base" $BENCH --no-run
+          mkdir -p target/packs-timed
+          # Cargo names the binary: where it builds one is its own affair.
+          built() { $BENCH --no-run --message-format=json | jq -r 'select(.executable != null) | .executable' | tail -1; }
+          cp "$(built)" target/packs-timed/head
+          cd ../base
+          export CARGO_TARGET_DIR="$GITHUB_WORKSPACE/target/base"
+          cp "$(built)" "$GITHUB_WORKSPACE/target/packs-timed/base"
       # Base, branch, base, branch: a neighbour's noise shows as two readings
       # of one side that disagree.
       - name: Time both sides, twice
         run: |
-          mkdir -p packs
-          head=$(find target/release/deps -name 'packs-*' -type f -executable | head -1)
-          base=$(find target/base/release/deps -name 'packs-*' -type f -executable | head -1)
           for round in 1 2; do
             for side in base head; do
               echo "== $side, reading $round"
-              binary=$head
-              if [ "$side" = base ]; then binary=$base; fi
-              "$binary" --bench --noplot | grep -E 'time:'
+              "target/packs-timed/$side" --bench --noplot | grep -E 'time:'
             done
-          done | tee packs/times.txt
-          { echo '```'; cat packs/times.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          cp "$head" packs/bench
+          done | tee target/packs-timed/times.txt
+          { echo '```'; cat target/packs-timed/times.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Profile the branch
         run: |
           sudo apt-get update -qq
@@ -204,14 +203,15 @@ jobs:
           sudo sysctl -q kernel.perf_event_paranoid=-1 kernel.kptr_restrict=0
           for name in day month; do
             perf record -q -F 997 -e cpu-clock --call-graph fp -o "$name.data" \
-              packs/bench --bench "^$name.*both packs" --profile-time 15 > /dev/null
-            perf script -i "$name.data" -F comm,ip,sym 2> /dev/null | gzip > "packs/$name.txt.gz"
+              target/packs-timed/head --bench "^$name.*both packs" --profile-time 15 > /dev/null
+            perf script -i "$name.data" -F comm,ip,sym 2> /dev/null | gzip > "target/packs-timed/$name.txt.gz"
           done
-          rm packs/bench
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: packs
-          path: packs
+          path: |
+            target/packs-timed/*.txt
+            target/packs-timed/*.gz
           if-no-files-found: warn
           retention-days: 7
