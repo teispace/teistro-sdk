@@ -18,7 +18,9 @@
 //! SDK already has.
 
 use serde::{Deserialize, Serialize};
-use teistro_core::catalogue::{Choghadiya, Gowri, Graha, Kaala, Muhurta, PeriodNature, Vara, Vela};
+use teistro_core::catalogue::{
+    Choghadiya, Gowri, Graha, Kaala, MuhurtaName, PeriodNature, Vara, Vela,
+};
 use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Utc};
@@ -500,16 +502,16 @@ pub fn muhurtas(
 /// Prakarana* vv. 50 and 51; `03-design/panchanga-day.md` §21.7).
 ///
 /// ```
-/// use teistro_core::catalogue::Muhurta;
+/// use teistro_core::catalogue::MuhurtaName;
 /// use teistro_panchanga::period::muhurta_of;
 ///
-/// assert_eq!(muhurta_of(true, 8), Some(Muhurta::Abhijit));
-/// assert_eq!(muhurta_of(false, 1), Some(Muhurta::Shiva));
+/// assert_eq!(muhurta_of(true, 8), Some(MuhurtaName::Abhijit));
+/// assert_eq!(muhurta_of(false, 1), Some(MuhurtaName::Shiva));
 /// assert_eq!(muhurta_of(true, 16), None);
 /// ```
 #[must_use]
-pub fn muhurta_of(is_daytime: bool, number: u8) -> Option<Muhurta> {
-    Muhurta::ALL.iter().copied().find(|muhurta| {
+pub fn muhurta_of(is_daytime: bool, number: u8) -> Option<MuhurtaName> {
+    MuhurtaName::ALL.iter().copied().find(|muhurta| {
         let is = muhurta.attributes();
         is.is_daytime == is_daytime && is.number == number
     })
@@ -876,7 +878,7 @@ mod tests {
         DAY_STEP, NIGHT_START, NIGHT_STEP, choghadiya, choghadiya_at, choghadiya_of, durmuhurtas,
         godhuli, is_inauspicious, kaalas, muhurta_of, muhurtas, walk, walk_vara,
     };
-    use teistro_core::catalogue::{Choghadiya, Deity, Graha, Kaala, Muhurta, Nakshatra, Vara};
+    use teistro_core::catalogue::{Choghadiya, Deity, Graha, Kaala, MuhurtaName, Nakshatra, Vara};
     use teistro_core::interval::Interval;
     use teistro_core::quantity::{JulianDay, Utc};
     use teistro_core::settings::{DurmuhurtaTable, GodhuliSpan};
@@ -1176,8 +1178,11 @@ mod tests {
     /// ninth as the lords of the eight stars from Purva Bhadrapada.
     #[test]
     fn the_thirty_names_are_the_verses() {
-        assert_eq!(Muhurta::ALL.len(), 30);
-        for (is_daytime, half) in [(true, &Muhurta::ALL[..15]), (false, &Muhurta::ALL[15..])] {
+        assert_eq!(MuhurtaName::ALL.len(), 30);
+        for (is_daytime, half) in [
+            (true, &MuhurtaName::ALL[..15]),
+            (false, &MuhurtaName::ALL[15..]),
+        ] {
             for (number, muhurta) in (1_u8..).zip(half) {
                 assert_eq!(muhurta_of(is_daytime, number), Some(*muhurta));
             }
@@ -1196,13 +1201,19 @@ mod tests {
                 .collect::<Vec<_>>()
         };
         for (vara, names) in [
-            (Vara::Ravivara, &[Muhurta::Aryaman][..]),
-            (Vara::Somavara, &[Muhurta::Vidhata, Muhurta::Nirriti]),
-            (Vara::Mangalavara, &[Muhurta::Pitru, Muhurta::Agni]),
-            (Vara::Budhavara, &[Muhurta::Abhijit]),
-            (Vara::Guruvara, &[Muhurta::Ambu, Muhurta::Nirriti]),
-            (Vara::Shukravara, &[Muhurta::Pitru, Muhurta::Vidhata]),
-            (Vara::Shanivara, &[Muhurta::Girisha, Muhurta::Sarpa]),
+            (Vara::Ravivara, &[MuhurtaName::Aryaman][..]),
+            (
+                Vara::Somavara,
+                &[MuhurtaName::Vidhata, MuhurtaName::Nirriti],
+            ),
+            (Vara::Mangalavara, &[MuhurtaName::Pitru, MuhurtaName::Agni]),
+            (Vara::Budhavara, &[MuhurtaName::Abhijit]),
+            (Vara::Guruvara, &[MuhurtaName::Ambu, MuhurtaName::Nirriti]),
+            (
+                Vara::Shukravara,
+                &[MuhurtaName::Pitru, MuhurtaName::Vidhata],
+            ),
+            (Vara::Shanivara, &[MuhurtaName::Girisha, MuhurtaName::Sarpa]),
         ] {
             assert_eq!(censured(vara), names, "{vara:?}");
         }
@@ -1212,14 +1223,14 @@ mod tests {
             star.attributes().deity
         });
         let named = [
-            (Muhurta::Ajapada, Deity::AjaEkapada),
-            (Muhurta::Ahirbudhnya, Deity::Ahirbudhnya),
-            (Muhurta::Pushan, Deity::Pushan),
-            (Muhurta::Ashvin, Deity::AshwiniKumara),
-            (Muhurta::Yama, Deity::Yama),
-            (Muhurta::Agni, Deity::Agni),
-            (Muhurta::Brahma, Deity::Brahma),
-            (Muhurta::Chandra, Deity::Soma),
+            (MuhurtaName::Ajapada, Deity::AjaEkapada),
+            (MuhurtaName::Ahirbudhnya, Deity::Ahirbudhnya),
+            (MuhurtaName::Pushan, Deity::Pushan),
+            (MuhurtaName::Ashvin, Deity::AshwiniKumara),
+            (MuhurtaName::Yama, Deity::Yama),
+            (MuhurtaName::Agni, Deity::Agni),
+            (MuhurtaName::Brahma, Deity::Brahma),
+            (MuhurtaName::Chandra, Deity::Soma),
         ];
         for ((number, lord), (muhurta, deity)) in (2_u8..).zip(lords).zip(named) {
             assert_eq!(muhurta_of(false, number), Some(muhurta));

@@ -5480,8 +5480,8 @@ pub mod sdk {
         pub mod modality {
         }
 
-        /// The `muhurta` group.
-        pub mod muhurta {
+        /// The `muhurta_name` group.
+        pub mod muhurta_name {
         }
 
         /// The `muhurta_nature` group.

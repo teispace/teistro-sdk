@@ -41,7 +41,7 @@ a notice, or one following VS 2078's or later, is unchanged.
   ghatis after it, under `panchanga.godhuli`, both from *Muhurta Ganapati*.
   It is `godhuli` on the day and a `GODHULI` window of `day_series`.
   Every settings hash moves, the settings gaining `panchanga.godhuli`.
-- **The thirty muhurtas have names (#586)**, a `muhurta` kind in every
+- **The thirty muhurtas have names (#586)**, a `muhurta_name` kind in every
   locale, from *Muhurta Chintamani*. A `MUHURTA` and a `DURMUHURTA` window
   carry theirs as `member`.
 - **Each hora has a nature (#586)**, by its lord: good under the Moon,
