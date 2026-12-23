@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         # Held to fuzz/Cargo.toml's targets by `the_long_run_fuzzes_every_target`.
-        target: [json, pack, key, mf2, mcp, published, blob, digest]
+        target: [json, pack, key, mf2, mcp, published, change_pack, blob, digest]
     steps:
       - uses: actions/checkout@v5
         with:

@@ -856,6 +856,7 @@ dependencies = [
  "teistro-ffi",
  "teistro-idl",
  "teistro-mcp",
+ "teistro-panchanga",
 ]
 
 [[package]]

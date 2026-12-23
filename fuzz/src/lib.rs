@@ -1155,6 +1155,23 @@ fn signed_and_verified(data: &[u8]) -> Option<Status> {
     Some(status)
 }
 
+/// The `change_pack` target: the bytes as everything of a change pack but
+/// its closing hash, which is laid on here so the fuzzer reaches the
+/// streams behind it. A pack that is read must write bytes that read as the
+/// same pack.
+pub fn change_pack(data: &[u8]) {
+    let mut sealed = data.to_vec();
+    sealed.extend_from_slice(teistro_core::envelope::Hash::of(data).bytes());
+    let Ok(pack) = teistro_panchanga::ChangePack::from_bytes(&sealed) else {
+        return;
+    };
+    let written = pack.to_bytes();
+    match teistro_panchanga::ChangePack::from_bytes(&written) {
+        Ok(again) => assert_eq!(again.to_bytes(), written, "a pack changed when written"),
+        Err(why) => panic!("a pack this SDK wrote is refused: {why}"),
+    }
+}
+
 /// The `key` target: the text as a key, an entity, a locale and a text to
 /// transliterate.
 pub fn key(data: &[u8]) {
