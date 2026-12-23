@@ -439,9 +439,10 @@ fn a_long_range_is_its_days_to_the_bit_across_lunations() {
 /// day, a day of another month, the day before, the same day elsewhere.
 #[test]
 fn a_kept_month_changes_no_day() {
-    let tromso = Place::new(
-        Latitude::literal(69.6492),
-        Longitude::literal(18.9553),
+    // Far north, and still with a sunrise in June.
+    let reykjavik = Place::new(
+        Latitude::literal(64.1466),
+        Longitude::literal(-21.9426),
         Altitude::literal(10.0),
     );
     let months = LastMonth::default();
@@ -452,11 +453,11 @@ fn a_kept_month_changes_no_day() {
             .map(|day| (date(2024, 6, day), place()))
             .collect();
         asked.extend([
-            (date(2024, 6, 1), tromso),
+            (date(2024, 6, 1), reykjavik),
             (date(2024, 6, 1), place()),
             (date(1950, 1, 1), place()),
             (date(2024, 6, 2), place()),
-            (date(2024, 6, 2), tromso),
+            (date(2024, 6, 2), reykjavik),
         ]);
         for (day, at) in asked {
             assert_eq!(

@@ -75,22 +75,21 @@ fn a_chart_keeps_nothing_and_a_batch_costs_its_charts() {
         .map(|i| JulianDay::<Utc>::literal(2_460_483.2 + 1.37 * f64::from(i)))
         .collect();
 
-    let one = counted(|| {
-        founder
-            .found_one(
-                JulianDay::<Utc>::literal(2_460_483.2),
-                &place,
-                ChartKind::Natal,
-            )
-            .unwrap()
-    });
+    // Each founded alone: a day's searches ask the sky as often as that
+    // day needs, so ten charts are not ten times the first.
+    let alone: Vec<Counts> = instants
+        .iter()
+        .map(|at| counted(|| founder.found_one(*at, &place, ChartKind::Natal).unwrap()))
+        .collect();
+    let one = alone.first().unwrap();
+    let apart: u64 = alone.iter().map(|counts| counts.allocations).sum();
     let ten = counted(|| founder.found(&instants, &place, ChartKind::Natal).unwrap());
     println!(
-        "a chart: {} allocations, {} bytes; ten in a batch: {}",
+        "a chart: {} allocations, {} bytes; ten alone: {apart}; ten in a batch: {}",
         one.allocations, one.bytes, ten.allocations
     );
 
-    for (what, counts) in [("a chart", &one), ("a batch of ten", &ten)] {
+    for (what, counts) in [("a chart", one), ("a batch of ten", &ten)] {
         assert_eq!(
             counts.retained(),
             0,
@@ -106,11 +105,10 @@ fn a_chart_keeps_nothing_and_a_batch_costs_its_charts() {
         one.allocations
     );
     assert!(
-        20 * ten.allocations <= 21 * 10 * one.allocations,
-        "ten charts in a batch allocate {} times against {} for one: a batch \
-         should cost its charts and its own lists, within a twentieth of ten \
-         charts founded one by one",
-        ten.allocations,
-        one.allocations
+        20 * ten.allocations <= 21 * apart,
+        "ten charts in a batch allocate {} times against {apart} founded one \
+         by one: a batch should cost its charts and its own lists, within a \
+         twentieth of them",
+        ten.allocations
     );
 }
