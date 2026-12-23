@@ -76,7 +76,7 @@ jobs:
           failed=0
           for g in "gen intl" "gen ffi" "festival" "surface" "areas" "rust-surface" "exercised" "interpret" \
                    "interpretations" "schema" "document-schema" "dossier" "dossier-tokens" "locale-coverage" \
-                   "sizes --render" "muhurta" "batching" "answers" "detail-tokens" "cofiring"; do
+                   "sizes --render" "costs --render" "muhurta" "batching" "answers" "detail-tokens" "cofiring"; do
             # shellcheck disable=SC2086 # a generator's arguments split on purpose
             if ! ./target/debug/xtask $g > out.log 2>&1; then
               failed=1; echo "::error title=xtask $g::$(tail -5 out.log | tr '\n' ' ')"
