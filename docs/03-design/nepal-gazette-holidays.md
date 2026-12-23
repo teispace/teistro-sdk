@@ -140,8 +140,8 @@ for the first five, which the notice gives as "on the day of", none.
 
 - **Names.** Every festival a holiday names is named in every strict locale,
   and no two festival keys share a name in one locale (`check-intl`): a
-  name shared once hid two days, Bala Chaturdashi's two keys (now *Bala
-  Charhe* for the Newar one, as `festival-classification.md` names it) and
+  name shared once hid two days, Bala Chaturdashi's two keys (now one
+  rule, *Bala Charhe* its Newar name, #584) and
   the two Democracy Days (now *Loktantra Diwas* for Baisakh 11's).
 - **Days.** Over the committee's sky at Kathmandu, every printed day of VS 2083 holds
   the day `NEPAL_PANCHANGA` reckons for each festival of its holiday that
@@ -277,6 +277,17 @@ fourteen printed breaks.
 | `DASHAIN` | 2076–2078 | Phulpati | the day after Vijaya Dashami |
 | `DASHAIN` | 2079–2083 | Phulpati | two days after Vijaya Dashami |
 | `TIHAR` | 2078–2083 | Lakshmi Puja | the day after Yama Dwitiya (Bhai Tika) |
+
+**Festivals that fell on one day.** Most clauses naming several festivals
+name one day several ways: Baisakh's full moon is Chandi Purnima, Buddha
+Jayanti and Ubhauli. In three, festivals with days of their own fell
+together that year, and the row lists those in `apart`: Bhai Tika and
+Nepal Sambat's new year beside Govardhan Puja (7 (ग), VS 2076 and 2077),
+and Tamu Lhosar beside the full moon (2.2 (छ), VS 2077). In a year they
+part, each is kept on its own day, since the clause grants the holiday to
+each festival it names. That is the SDK's reading: no notice says what it
+would grant had they parted, but VS 2078's and later grant all of Tihar's
+days (#583).
 
 **A leap Kartik parts Tihar.** In VS 2085 Lakshmi Puja is on Kartik 1 and
 the bright fortnight's days a leap month later. The break is then two runs,

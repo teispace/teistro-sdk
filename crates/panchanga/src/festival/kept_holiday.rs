@@ -343,7 +343,7 @@ impl HolidaySet {
                 };
                 place(holiday, vec![(from, to)]);
             } else {
-                for &day in own_days(&holiday.festivals, on) {
+                for day in own_days(&holiday.festivals, &[], on) {
                     place(holiday.clone(), vec![(day, day)]);
                 }
             }
@@ -383,7 +383,7 @@ impl HolidaySet {
                     place(runs, parted);
                 }
             } else {
-                for &day in own_days(&listed.row.festivals, on) {
+                for day in own_days(&listed.row.festivals, &listed.row.apart, on) {
                     place(vec![(day, day)], false);
                 }
             }
@@ -427,12 +427,23 @@ impl HolidaySet {
 }
 
 /// The days a clause without an own span is kept on: those of the first
-/// festival it names that the year has.
-fn own_days<'a>(festivals: &[String], on: &'a YearDays<'_>) -> &'a [FixedDay] {
-    festivals
+/// festival naming its day that the year has, and of each festival in
+/// `apart`, which has a day of its own. Festivals of one day give it once.
+fn own_days(festivals: &[String], apart: &[String], on: &YearDays<'_>) -> Vec<FixedDay> {
+    let days = |key: &String| on.get(key.as_str());
+    let named = festivals
         .iter()
-        .find_map(|key| on.get(key.as_str()))
-        .map_or(&[], Vec::as_slice)
+        .filter(|key| !apart.contains(key))
+        .find_map(days);
+    let mut kept: Vec<FixedDay> = named
+        .into_iter()
+        .chain(apart.iter().filter_map(days))
+        .flatten()
+        .copied()
+        .collect();
+    kept.sort_unstable();
+    kept.dedup();
+    kept
 }
 
 impl Break {

@@ -630,6 +630,11 @@ pub(super) struct Row {
     pub(super) clause: Option<String>,
     scope: HolidayScope,
     pub(super) festivals: Vec<String>,
+    /// Of `festivals`, those with a day of their own that fell on the
+    /// clause's one day in the notice's year: in a year they part, each is
+    /// kept on its own. The rest name one day several ways.
+    #[serde(default)]
+    pub(super) apart: Vec<String>,
     #[serde(default)]
     regions: Vec<String>,
     #[serde(default)]
@@ -842,6 +847,15 @@ impl Listing {
             )?;
             named(forward, "a span that does not run forward")?;
             named(
+                row.apart.iter().all(|key| row.festivals.contains(key))
+                    && (row.apart.is_empty() || row.apart.len() < row.festivals.len()),
+                "festivals apart that are not some of its own",
+            )?;
+            named(
+                row.apart.is_empty() || row.span.is_none(),
+                "a break placed by its ends and its festivals apart",
+            )?;
+            named(
                 row.days_of.iter().all(|&(_, on)| real(on)),
                 "a festival's day the year does not have",
             )?;
@@ -986,6 +1000,13 @@ mod tests {
             ))
             .contains("a key not written as one")
         );
+        // Another festival's key, and every one of its own.
+        for apart in [r#"["C"]"#, r#"["A", "B"]"#] {
+            let clause = format!(
+                r#"{{"clause": "1", "scope": "NATIONAL", "festivals": ["A", "B"], "apart": {apart}, "ne": "न", "en": "N"}}"#
+            );
+            assert!(refused(&file(&clause, "")).contains("festivals apart"));
+        }
         assert!(
             refused(&file(
                 r#"{"scope": "NATIONAL", "festivals": [], "ne": "न", "en": "N"}"#,
