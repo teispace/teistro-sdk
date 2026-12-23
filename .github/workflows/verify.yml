@@ -39,7 +39,7 @@ env:
 
 jobs:
   bindings:
-    name: bindings (${{ matrix.platform }})
+    name: ${{ matrix.part || 'bindings' }} (${{ matrix.platform }})
     runs-on: ${{ matrix.os }}
     # Each binding's layer under its own coverage tool, on one row: the
     # figure is the layer's, not the platform's
@@ -49,6 +49,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # A row with a `part` runs that part alone. The packages installed
+        # took 19 of darwin-x64's 75 minutes, the run's longest path, and
+        # build all they need themselves, so on the three slowest platforms
+        # they are a job of their own beside the bindings (2026-12-23).
         include:
           # The one row that builds the wasm package too, so
           # `check-parity` compares its runner with the other five. The
@@ -68,10 +72,22 @@ jobs:
           # that fails.
           - os: macos-15-intel
             platform: darwin-x64
+            part: bindings
+          - os: macos-15-intel
+            platform: darwin-x64
+            part: packages
           - os: windows-latest
             platform: win32-x64
+            part: bindings
+          - os: windows-latest
+            platform: win32-x64
+            part: packages
           - os: windows-11-arm
             platform: win32-arm64
+            part: bindings
+          - os: windows-11-arm
+            platform: win32-arm64
+            part: packages
     # Every check after the first runs when one before it failed
     # (`!cancelled()`), as the fast check's do, so one run names every
     # failure: a job that stopped at its first hid the next behind it, and
@@ -126,19 +142,19 @@ jobs:
       - name: One version across the workspace and both packages
         run: cargo xtask check-versions
       - name: The C binding against the generated header
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part != 'packages' }}
         run: cargo xtask check-c
       - name: The Node binding, its decoders and a strict consumer
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part != 'packages' }}
         run: cargo xtask check-node
       - name: The Dart binding against the real library
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part != 'packages' }}
         run: cargo xtask check-dart
       - name: The Python binding, its sizes and a strict type check
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part != 'packages' }}
         run: cargo xtask check-python
       - name: The Java binding at its floor's release, against the real library
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part != 'packages' }}
         run: cargo xtask check-java
       # The floor itself: the binding is compiled for 22, so one row runs it
       # on a JDK 22 too (`03-design/java-binding.md` §11); FFM's API has not
@@ -160,15 +176,15 @@ jobs:
           TEISTRO_BINDING_COVERAGE: ""
         run: cargo xtask check-java
       - name: The bindings against each other, value by value (and the wasm package, where built)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part != 'packages' }}
         run: cargo xtask check-parity
       - name: The packages installed into throwaway projects and run
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part != 'bindings' }}
         run: cargo xtask check-package
       # What the row built and measured, for `SIZES.md` (the `sizes` job),
       # kept when a later step fails, as the wasm row's is: a test failing
       # on one platform must not leave the record unable to move.
-      - if: ${{ !cancelled() }}
+      - if: ${{ !cancelled() && matrix.part != 'bindings' }}
         uses: actions/upload-artifact@v4
         with:
           name: sizes-${{ matrix.platform }}
