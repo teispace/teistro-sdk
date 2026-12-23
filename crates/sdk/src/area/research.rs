@@ -12,7 +12,7 @@ use std::collections::BTreeMap;
 
 use serde::Serialize;
 use teistro_core::catalogue::Graha;
-use teistro_core::envelope::{Envelope, Hash, Provenance, content_hash};
+use teistro_core::envelope::{Envelope, Hash, Provenance, stamp};
 use teistro_core::error::Error;
 use teistro_core::key::KeyId;
 use teistro_core::quantity::{Depth, JulianDay, Place, Utc};
@@ -638,7 +638,8 @@ fn seal<T: Serialize, Q: Serialize>(
     test: Option<&Q>,
 ) -> Envelope<T> {
     let mut provenance = read.provenance;
-    provenance.input_hash = content_hash(&StudyInput {
+    // The study's registration; the `research` family turns `documents` on.
+    provenance.input_hash = stamp(&StudyInput {
         births: study.births,
         rules: study
             .rules
@@ -1007,7 +1008,7 @@ impl ResearchArea<'_> {
                 .with_field("subjects")
         })?;
         let registered = test.registered();
-        provenance.input_hash = content_hash(&EventInput {
+        provenance.input_hash = stamp(&EventInput {
             subjects: study.subjects,
             rules: study
                 .rules

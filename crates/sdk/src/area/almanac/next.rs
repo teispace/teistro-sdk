@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use teistro_calendar::{CalendarDate, FixedDay};
 use teistro_core::catalogue::{Calendar, Kind, write_in_full};
-use teistro_core::envelope::{Convention, Envelope, content_hash};
+use teistro_core::envelope::{Convention, Envelope, stamp};
 use teistro_core::error::Error;
 use teistro_core::quantity::{JulianDay, Place, Utc};
 use teistro_core::time::UtcOffset;
@@ -577,7 +577,7 @@ impl AlmanacArea<'_> {
                 "limitDays": request.limit_days,
             });
             request.clock.seal_into(&mut input);
-            provenance.input_hash = content_hash(&input);
+            provenance.input_hash = stamp(&input);
             provenance.applied_conventions.push(Convention {
                 knob: String::from("festival.next"),
                 value: format!("{first}+{searched}d"),

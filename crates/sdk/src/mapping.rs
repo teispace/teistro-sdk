@@ -5,7 +5,7 @@
 use serde::{Deserialize, Serialize};
 use teistro_chart::foundation::{ChartFoundation, angles_of, cusps_of};
 use teistro_core::catalogue::{ChartKind, Graha, HouseSystem};
-use teistro_core::envelope::{Envelope, content_hash};
+use teistro_core::envelope::{Envelope, stamp};
 use teistro_core::error::Error;
 use teistro_core::quantity::{JulianDay, Utc};
 use teistro_core::time::UtcOffset;
@@ -346,7 +346,7 @@ impl ChartArea<'_> {
                 house_system,
             });
         }
-        provenance.input_hash = content_hash(asked);
+        provenance.input_hash = stamp(asked);
         Ok(Envelope::sealing(
             Relocation {
                 instant: at,
@@ -441,7 +441,7 @@ impl ChartArea<'_> {
             obliquity_deg: angles.obliquity_deg,
         };
         let drawn = lines(sky, &bodies, asked.sampling())?;
-        provenance.input_hash = content_hash(asked);
+        provenance.input_hash = stamp(asked);
         Ok(Envelope::sealing(
             Astrocartography {
                 instant: at,

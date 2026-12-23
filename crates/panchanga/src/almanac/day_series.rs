@@ -11,7 +11,7 @@
 use serde::Serialize;
 use teistro_calendar::CalendarDate;
 use teistro_core::catalogue::{Catalogued, Kaala, Nakshatra, PeriodNature, Vela};
-use teistro_core::envelope::{Envelope, content_hash};
+use teistro_core::envelope::{Envelope, stamp};
 use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Place, Utc};
@@ -230,7 +230,7 @@ impl<P: EphemerisProvider + ?Sized> Almanac<'_, P> {
             mut provenance,
         } = self.day(date, place)?;
         day.divide_velas()?;
-        provenance.input_hash = content_hash(&SeriesInput {
+        provenance.input_hash = stamp(&SeriesInput {
             answer: "daySeries",
             date: date.to_string(),
             latitude_deg: place.latitude.get(),

@@ -211,10 +211,15 @@ jobs:
         run: cargo test -p teistro-ffi --no-default-features --features builtin-compact,chart --test families
       - name: A locale left out refused by name and loaded from its bundle (SR-150)
         if: ${{ !cancelled() }}
-        run: cargo test -p teistro --no-default-features --features builtin-compact --test left_out_locale
+        run: cargo test -p teistro --no-default-features --features builtin-compact,documents --test left_out_locale
       - name: A text left out refused by name and carrying no words (core#241)
         if: ${{ !cancelled() }}
-        run: cargo test -p teistro --no-default-features --features builtin-compact --test left_out_text
+        run: cargo test -p teistro --no-default-features --features builtin-compact,documents --test left_out_text
+      - name: A typed build that reads no document and stamps no hash (SR-190)
+        if: ${{ !cancelled() }}
+        run: |
+          cargo clippy -p teistro --lib --test left_out_documents --no-default-features --features builtin-compact,muhurta,chart,change-packs -- -D warnings
+          cargo test -p teistro --no-default-features --features builtin-compact,muhurta,chart,change-packs --test left_out_documents
 
   # The measured pages in five shards, balanced by each step's median
   # time over four green runs (about 18 minutes each; three shards ran 20

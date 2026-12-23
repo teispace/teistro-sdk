@@ -25,7 +25,7 @@ teistro-aspect = { path = "../aspect", version = "=1.0.0-rc.18" }
 teistro-astro = { path = "../astro", version = "=1.0.0-rc.18" }
 teistro-calendar = { path = "../calendar", version = "=1.0.0-rc.18" }
 teistro-chart = { path = "../chart", version = "=1.0.0-rc.18" }
-teistro-core = { path = "../core", version = "=1.0.0-rc.18" }
+teistro-core = { path = "../core", version = "=1.0.0-rc.18", default-features = false }
 teistro-dasha = { path = "../dasha", version = "=1.0.0-rc.18", optional = true }
 teistro-hellenistic = { path = "../hellenistic", version = "=1.0.0-rc.18", optional = true }
 teistro-matching = { path = "../matching", version = "=1.0.0-rc.18", optional = true }
@@ -51,7 +51,7 @@ teistro-kp = { path = "../kp", version = "=1.0.0-rc.18", optional = true }
 teistro-muhurta = { path = "../muhurta", version = "=1.0.0-rc.18", optional = true }
 teistro-port-ephemeris = { path = "../port-ephemeris", version = "=1.0.0-rc.18" }
 teistro-port-geo = { path = "../port-geo", version = "=1.0.0-rc.18" }
-teistro-serial = { path = "../serial", version = "=1.0.0-rc.18", optional = true }
+teistro-serial = { path = "../serial", version = "=1.0.0-rc.18", optional = true, default-features = false }
 teistro-siddhanta = { path = "../siddhanta", version = "=1.0.0-rc.18" }
 teistro-geometry = { path = "../geometry", version = "=1.0.0-rc.18" }
 teistro-render-svg = { path = "../render-svg", version = "=1.0.0-rc.18", optional = true }
@@ -90,6 +90,14 @@ change-packs = []
 # Reads some places' sunrises from a pack, and writes one
 # (`03-design/sunrise-packs.md`). The same switch over its own doors.
 sunrise-packs = []
+# Reads a request or a settings document from JSON, and stamps an answer
+# with the hashes of what was asked and of itself
+# (`03-design/documents-switch.md`, SR-190). A build that hands in values
+# and reads values back leaves out every type's reader and writer with it:
+# a `from_json` answers `UNSUPPORTED` naming it, the two hashes are
+# `Hash::NOT_MADE`, and every figure is what it was. `full` names it, so a
+# build that names its families alone names this too when it reads JSON.
+documents = ["teistro-core/documents", "teistro-serial?/documents"]
 # The locales the library embeds beside `en-Latn`, which every other falls
 # back on and which is always embedded (SR-150). Each is one feature,
 # `locale-` and its tag in lower case; `locales` names them all and is the
@@ -123,7 +131,7 @@ rashifal-reading = []
 # without a family keeps every other answer; the boundary refuses a call
 # into the family as `CAPABILITY`. `full` names them all and is the
 # default, so a build that names none is the `panchanga` profile.
-full = ["locales", "texts", "chart", "kp", "lalkitab", "muhurta", "numerology", "pakshi", "prashna", "rashifal", "rectification", "remedies", "research", "svg", "tajika", "western"]
+full = ["documents", "locales", "texts", "chart", "kp", "lalkitab", "muhurta", "numerology", "pakshi", "prashna", "rashifal", "rectification", "remedies", "research", "svg", "tajika", "western"]
 # The chart area: `ChartArea`, the interpretation area and the crates only
 # they reach. Every family read off a chart requires it.
 chart = [
@@ -146,7 +154,8 @@ rectification = ["chart", "dep:teistro-rectification"]
 # The rashifal, with its reading voice (`03-design/rashifal-reading.md`, SR-152).
 rashifal = ["chart", "dep:teistro-rashifal", "teistro-interpret/rashifal", "teistro-interpret/rashifal-reading"]
 remedies = ["chart", "dep:teistro-remedies"]
-research = ["chart", "dep:teistro-research"]
+# A study is registered by the hash of its request, so it needs the hashes.
+research = ["chart", "documents", "dep:teistro-research"]
 svg = ["chart", "dep:teistro-render-svg"]
 tajika = ["chart", "dep:teistro-tajika"]
 western = ["chart", "dep:teistro-western"]

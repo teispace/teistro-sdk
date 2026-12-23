@@ -23,6 +23,10 @@
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
+/// The switch over the strict reader and the stamped hashes
+/// (`docs/03-design/documents-switch.md`), which no crate stands behind.
+const DOCUMENTS: &str = "documents";
+
 /// The crates whose code computes an answer: what they iterate, read and
 /// round is what a chart is made of. The tooling crates (`idl`, `xtask`)
 /// and the two surfaces (`ffi`, the C boundary, and `sdk`, the Rust
@@ -2278,6 +2282,12 @@ fn families_are_forwarded(root: &Path, outcome: &mut Outcome) {
         })
         .cloned()
         .collect();
+    // The boundary has the documents whatever it is built with, so its
+    // `full` has nothing to forward for them.
+    let sdk_full: Vec<String> = std::iter::once(String::from(DOCUMENTS))
+        .chain(families.iter().cloned())
+        .chain(GROUPS.map(String::from))
+        .collect();
     let in_full: Vec<String> = families
         .iter()
         .cloned()
@@ -2289,7 +2299,7 @@ fn families_are_forwarded(root: &Path, outcome: &mut Outcome) {
         )
         .collect();
     let mut wanted: Vec<(&Manifest, &str, Vec<String>)> = vec![
-        (sdk, "full", in_full.clone()),
+        (sdk, "full", sdk_full),
         (ffi, "full", {
             let mut full = in_full;
             full.push(String::from("teistro/full"));
@@ -2453,7 +2463,7 @@ fn providers_leave_switches(root: &Path, outcome: &mut Outcome) {
         });
         return;
     };
-    let refused: Vec<String> = ["full", "texts", "locales"]
+    let refused: Vec<String> = ["full", "texts", "locales", DOCUMENTS]
         .into_iter()
         .map(String::from)
         .chain(sdk.list("texts"))
@@ -2505,6 +2515,64 @@ fn providers_leave_switches(root: &Path, outcome: &mut Outcome) {
                     rule: RULE,
                 });
             }
+        }
+    }
+}
+
+/// That no crate decides for its consumer whether documents are read and
+/// answers hashed (`docs/03-design/documents-switch.md`).
+///
+/// `teistro-core`'s `documents` is on by default, for whoever depends on
+/// that crate alone, and cargo unifies features: one library of the SDK's
+/// taking the core with its defaults links every type's reader and writer
+/// into a build that asked for neither, and nothing but its size would say
+/// so. So each library's own line takes the core without them. The boundary
+/// and the server always have the documents, and are not held to it; a
+/// test's line, in `[dev-dependencies]`, never reaches a consumer.
+fn documents_are_the_consumers(root: &Path, outcome: &mut Outcome) {
+    const RULE: &str = "documents-are-the-consumer-s";
+    const ALWAYS: [&str; 2] = ["ffi", "mcp"];
+    let adapters = std::fs::read_dir(root.join("adapters"))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|entry| entry.path().join("rust/Cargo.toml"));
+    let mut manifests: Vec<PathBuf> = every_crate(root)
+        .iter()
+        .filter(|name| !ALWAYS.contains(&name.as_str()))
+        .map(|name| root.join("crates").join(name).join("Cargo.toml"))
+        .chain(adapters)
+        .filter(|path| path.is_file())
+        .collect();
+    manifests.sort();
+    for path in manifests {
+        let Ok(text) = std::fs::read_to_string(&path) else {
+            continue;
+        };
+        let Ok(parsed) = text.parse::<toml::Table>() else {
+            continue;
+        };
+        let Some(line) = parsed
+            .get("dependencies")
+            .and_then(toml::Value::as_table)
+            .and_then(|dependencies| dependencies.get("teistro-core"))
+        else {
+            continue;
+        };
+        let bare = line.get("default-features").and_then(toml::Value::as_bool) == Some(false);
+        let named = line
+            .get("features")
+            .and_then(toml::Value::as_array)
+            .is_some_and(|features| features.iter().any(|one| one.as_str() == Some(DOCUMENTS)));
+        if !bare || named {
+            outcome.failures.push(Finding {
+                file: crate::rel(root, &path),
+                line: line_of(&text, "teistro-core = "),
+                text: String::from(
+                    "turns on `teistro-core/documents` for every consumer of this crate; take the core with `default-features = false`",
+                ),
+                rule: RULE,
+            });
         }
     }
 }
@@ -2587,8 +2655,10 @@ impl Manifest {
         let feature_of = |entry: &str| {
             entry.starts_with("teistro-") && entry.contains('/') && !entry.contains("ephemeris")
         };
+        // A study is registered by its request's hash, so its family turns
+        // the documents on.
         // Narrowed until every entry of every family is a crate, a crate's
-        // feature or a family, so a feature that also turns on a tier is
+        // feature, the documents or a family, so a feature that also turns on a tier is
         // not one.
         loop {
             let before = families.len();
@@ -2596,7 +2666,10 @@ impl Manifest {
                 .iter()
                 .filter(|name| {
                     self.list(name).iter().all(|entry| {
-                        crate_of(entry) || feature_of(entry) || families.contains(entry)
+                        crate_of(entry)
+                            || feature_of(entry)
+                            || entry == DOCUMENTS
+                            || families.contains(entry)
                     })
                 })
                 .cloned()
@@ -3983,7 +4056,7 @@ fn no_private_engine(root: &Path, outcome: &mut Outcome) {
     }
 }
 
-const RULES: [&str; 31] = [
+const RULES: [&str; 33] = [
     "deterministic-iteration",
     "ambient-input",
     "unsafe-inventory",
@@ -4015,6 +4088,8 @@ const RULES: [&str; 31] = [
     "generated-page-is-gated",
     "readme-example-runs",
     "no-private-engine",
+    "documents-are-the-consumer-s",
+    "a-stamp-is-stamped",
 ];
 
 pub(crate) fn check(root: &Path) -> i32 {
@@ -4068,6 +4143,18 @@ pub(crate) fn check(root: &Path) -> i32 {
     tiers_turn_on_their_base(root, &mut outcome);
     families_are_forwarded(root, &mut outcome);
     providers_leave_switches(root, &mut outcome);
+    documents_are_the_consumers(root, &mut outcome);
+    // A provenance's hash is made by `envelope::stamp`, which a build
+    // without `documents` leaves unmade: a `content_hash` in its place links
+    // the request's or the answer's whole writer again. One that decides
+    // something is excused by name.
+    scan(
+        root,
+        &["chart", "panchanga", "sdk"],
+        "a-stamp-is-stamped",
+        &["content_hash(&", "hash_of(&"],
+        &mut outcome,
+    );
     entry_points_reachable(root, &mut outcome);
     gate_runners(root, &mut outcome);
     python_in_utf8(root, &mut outcome);

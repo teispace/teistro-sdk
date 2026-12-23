@@ -29,7 +29,7 @@ use teistro_core::catalogue::{
     Ritu, ShivaVasa, Tithi, Vara,
 };
 use teistro_core::coverage::{Clipped, Coverage};
-use teistro_core::envelope::{Envelope, Hash, Provenance, Version, content_hash};
+use teistro_core::envelope::{Envelope, Hash, Provenance, Version, content_hash, stamp};
 use teistro_core::error::{Error, Status};
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Place, Ut1, Utc};
@@ -1815,14 +1815,15 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
         }
         let settings = self.settings();
         let (frame, _) = self.at_instant(&self.completion(), JulianDay::<Utc>::literal(J2000))?;
-        Ok(content_hash(&Sky {
+        let sky = Sky {
             calculation_version: teistro_core::envelope::CALCULATION_VERSION,
             provider: &self.provider.capabilities().identity,
             read_in: frame.key(),
             overrides: settings.provider.overrides,
             frame: &settings.frame,
             time: &settings.time,
-        }))
+        };
+        Ok(content_hash(&sky)) // lint: a-stamp-is-stamped (decides whose pack this is)
     }
 
     /// The hash of all that shapes a sunrise here: the calculation version,
@@ -1881,7 +1882,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
             id: teistro_core::catalogue::Ayanamsha::Lahiri,
         };
         frame.ayanamsha_basis = teistro_core::settings::AyanamshaBasis::Mean;
-        content_hash(&Sky {
+        let sky = Sky {
             calculation_version: teistro_core::envelope::CALCULATION_VERSION,
             provider: &self.provider.capabilities().identity,
             convention: self.model.convention(),
@@ -1889,7 +1890,8 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
             overrides: settings.provider.overrides,
             frame,
             time: &settings.time,
-        })
+        };
+        content_hash(&sky) // lint: a-stamp-is-stamped (decides whose pack this is)
     }
 
     /// A pack of the sunrises and sunsets of some places, over the local
@@ -2091,7 +2093,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
         let (value, frame) = self.value(date, place, &mut memo)?;
         self.keep(place, &memo);
         let mut provenance = self.provenance_from(
-            content_hash(&Input {
+            stamp(&Input {
                 date: date.to_string(),
                 latitude_deg: place.latitude.get(),
                 longitude_deg: place.longitude.get(),
@@ -3239,7 +3241,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
             return Err(Error::internal("a range of days answered no day"));
         };
         let provenance = self.provenance_from(
-            content_hash(&RangeInput {
+            stamp(&RangeInput {
                 from: stamp_from.to_string(),
                 to: stamp_to.to_string(),
                 latitude_deg: place.latitude.get(),
@@ -3508,7 +3510,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
             .map(|at| limb::angles_at(&longitudes, *at, zodiac))
             .collect::<Result<Vec<_>, Error>>()?;
         let provenance = self.provenance_at(
-            content_hash(&AnglesInput {
+            stamp(&AnglesInput {
                 jds_utc: instants.iter().map(|at| at.get()).collect(),
                 latitude_deg: place.latitude.get(),
                 longitude_deg: place.longitude.get(),
@@ -3639,7 +3641,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
             next_sunrise: day.day.next_sunrise,
         };
         let provenance = self.provenance_at(
-            content_hash(&SankalpaInput {
+            stamp(&SankalpaInput {
                 at: at.get(),
                 latitude_deg: place.latitude.get(),
                 longitude_deg: place.longitude.get(),
@@ -3747,7 +3749,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
         }
         let mut provenance =
             stamp.ok_or_else(|| Error::internal("an ashauch request named no instant"))?;
-        provenance.input_hash = content_hash(&AshauchInput {
+        provenance.input_hash = stamp(&AshauchInput {
             table,
             request,
             latitude_deg: place.latitude.get(),
@@ -3843,7 +3845,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
         }
         let mut provenance: Provenance =
             stamp.ok_or_else(|| Error::internal("a checked household named no tie"))?;
-        provenance.input_hash = content_hash(&HouseholdInput {
+        provenance.input_hash = stamp(&HouseholdInput {
             table,
             household,
             latitude_deg: place.latitude.get(),
@@ -3925,7 +3927,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
         let cremation = cremated_at
             .map(|instant| read(instant).map(|(reading, _)| reading))
             .transpose()?;
-        provenance.input_hash = content_hash(&DeathTimeInput {
+        provenance.input_hash = stamp(&DeathTimeInput {
             table,
             at: at.get(),
             cremated_at: cremated_at.map(JulianDay::get),
@@ -4018,7 +4020,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
             .value,
         );
         let mut provenance = days.provenance;
-        provenance.input_hash = content_hash(&FirstYearInput {
+        provenance.input_hash = stamp(&FirstYearInput {
             request,
             latitude_deg: place.latitude.get(),
             longitude_deg: place.longitude.get(),
@@ -4129,7 +4131,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
         let opened = run.first().map_or(start, |year| year.opened());
         let frame = self.at_instant(&completion, opened)?.0;
         let mut provenance = self.provenance(
-            content_hash(&RangeInput {
+            stamp(&RangeInput {
                 from: from.to_string(),
                 to: to.to_string(),
                 latitude_deg: place.latitude.get(),

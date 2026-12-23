@@ -26,7 +26,8 @@ serde_json = "1"
 # boundary keeps what only a C caller needs -- the handles, the
 # `struct_size` handshake, the blob writer, the panic guard, the
 # `last_error` slot -- and the composition has one home.
-teistro = { path = "../sdk", version = "=1.0.0-rc.18", default-features = false }
+# Every binding speaks JSON, so the boundary always has the documents.
+teistro = { path = "../sdk", version = "=1.0.0-rc.18", default-features = false, features = ["documents"] }
 teistro-aspect = { path = "../aspect", version = "=1.0.0-rc.18" }
 teistro-astro = { path = "../astro", version = "=1.0.0-rc.18" }
 teistro-calendar = { path = "../calendar", version = "=1.0.0-rc.18" }

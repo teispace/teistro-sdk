@@ -23,7 +23,7 @@ use serde::Serialize;
 use teistro_chart::foundation::Founder;
 use teistro_chart::zodiac::ChartZodiac;
 use teistro_core::catalogue::{ChartKind, Graha, HouseSystem};
-use teistro_core::envelope::{Envelope, content_hash};
+use teistro_core::envelope::{Envelope, stamp};
 use teistro_core::error::Error;
 use teistro_core::quantity::{JulianDay, Place, Utc};
 use teistro_core::time::LocalClock as _;
@@ -413,7 +413,7 @@ impl ChartArea<'_> {
             };
             let answer = read(&sky)?;
             let mut provenance = chart.provenance;
-            provenance.input_hash = content_hash(input);
+            provenance.input_hash = stamp(input);
             provenance.time.state_clock(clock, founded_at);
             Ok(Envelope::sealing(answer, provenance))
         })

@@ -47,6 +47,15 @@ a notice, or one following VS 2078's or later, is unchanged.
 - **Each hora has a nature (#586)**, by its lord: good under the Moon,
   Mercury, Jupiter and Venus, bad under the Sun, Mars and Saturn
   (*Kalaprakasika*).
+- **A typed Rust build can leave out the JSON readers and the stamped hashes
+  (#589)** with the feature `documents`, which is on by default and in `full`.
+  Without it a `from_json` answers `UNSUPPORTED` naming it, an answer's
+  `input_hash` and `content_hash` are `Hash::NOT_MADE`, and no figure changes.
+  **A build that sets `default-features = false` and names its families must
+  add `documents`** to go on reading JSON or keeping answers under
+  `cache_key` and `answer_key`. An engine's adapter takes `teistro-core`
+  with `default-features = false`, or it turns the feature on for its
+  consumer.
 - **Nirriti is spelt निर्ऋति** in Hindi, Nepali and Sanskrit, not निऋति.
 
 ## 1.0.0-rc.18

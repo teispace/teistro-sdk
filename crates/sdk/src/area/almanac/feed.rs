@@ -804,12 +804,15 @@ impl AlmanacArea<'_> {
         options: &FeedOptions,
     ) -> Result<Envelope<String>, Error> {
         let Envelope { value, provenance } = self.festivals(from, to, place, offset, festivals)?;
+        // A build without `documents` names no answer.
+        let answer = if provenance.content_hash.is_made() {
+            format!("; answer {}", provenance.content_hash)
+        } else {
+            String::new()
+        };
         let answered = format!(
-            "the Teistro SDK {} under the {} profile with the {} ephemeris; answer {}.",
-            provenance.sdk_version,
-            provenance.profile,
-            provenance.provider.name,
-            provenance.content_hash,
+            "the Teistro SDK {} under the {} profile with the {} ephemeris{}.",
+            provenance.sdk_version, provenance.profile, provenance.provider.name, answer,
         );
         let about = format!("Computed by {answered}");
         let occurrences = kept_days(&value);

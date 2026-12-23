@@ -6,6 +6,8 @@
 //! [`VerifyArea::issue`] runs a record and returns its receipt, and
 //! [`VerifyArea::receipt`] takes a receipt and returns a verdict, with no
 //! judgement in it but digests compared.
+//!
+//! lint: a-stamp-is-stamped (a receipt is its digests, made in every build)
 
 use serde::{Deserialize, Serialize};
 use teistro_core::envelope::{Version, canonical_json, content_hash};

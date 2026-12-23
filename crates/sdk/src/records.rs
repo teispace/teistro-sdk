@@ -2161,7 +2161,7 @@ fn engine_answer<T: serde::Serialize>(
     value: serde_json::Value,
 ) -> Result<Answered, Error> {
     let provenance = context.stamped(
-        teistro_core::envelope::content_hash(asked),
+        teistro_core::envelope::stamp(asked),
         teistro_port_ephemeris::Frame::CANONICAL,
         vec![format!("engine.{step}")],
     );

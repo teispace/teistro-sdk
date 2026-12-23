@@ -5,7 +5,7 @@
 use serde::{Deserialize, Serialize};
 use teistro_calendar::CalendarDate;
 use teistro_core::catalogue::Calendar;
-use teistro_core::envelope::{Envelope, Provenance, content_hash};
+use teistro_core::envelope::{Envelope, Provenance, stamp};
 use teistro_core::error::Error;
 use teistro_core::quantity::Place;
 use teistro_core::time::UtcOffset;
@@ -123,7 +123,7 @@ impl DayClock {
     /// offset seal apart; an offset leaves the hash as it was (C1252).
     pub(crate) fn seal_answer(&self, provenance: &mut Provenance) {
         if let DayClock::Zone(zone) = self {
-            provenance.input_hash = content_hash(&serde_json::json!({
+            provenance.input_hash = stamp(&serde_json::json!({
                 "inputHash": provenance.input_hash.to_string(),
                 "zone": zone,
             }));

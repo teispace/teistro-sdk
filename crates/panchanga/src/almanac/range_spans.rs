@@ -14,7 +14,7 @@ use teistro_calendar::CalendarDate;
 use teistro_calendar::lunisolar::MonthKind;
 use teistro_core::catalogue::{Karana, Panchaka, Rashi, Tithi, TithiClass};
 use teistro_core::coverage::Clipped;
-use teistro_core::envelope::{Envelope, content_hash};
+use teistro_core::envelope::{Envelope, stamp};
 use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Place, Utc};
@@ -179,7 +179,7 @@ impl<P: EphemerisProvider + ?Sized> Almanac<'_, P> {
             seen.push(*kind);
             spans.extend(spans_of(*kind, &days, after.as_ref())?);
         }
-        provenance.input_hash = content_hash(&RangeSpansInput {
+        provenance.input_hash = stamp(&RangeSpansInput {
             from: from.to_string(),
             to: to.to_string(),
             latitude_deg: place.latitude.get(),

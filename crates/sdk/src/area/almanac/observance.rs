@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use teistro_calendar::CalendarDate;
 use teistro_core::catalogue::{Calendar, Masa};
-use teistro_core::envelope::{Envelope, Hash, ProviderStamp, content_hash};
+use teistro_core::envelope::{Envelope, Hash, ProviderStamp, stamp};
 use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 use teistro_core::quantity::Place;
@@ -702,7 +702,7 @@ impl AlmanacArea<'_> {
             "skies": skies,
         });
         request.clock.seal_into(&mut input);
-        provenance.input_hash = content_hash(&input);
+        provenance.input_hash = stamp(&input);
         let parted = occurrences.iter().filter(|one| !one.agree).count();
         Ok(Envelope::sealing(
             ObservanceFinding {

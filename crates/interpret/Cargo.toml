@@ -28,7 +28,7 @@ rashifal-reading = ["rashifal"]
 [dependencies]
 teistro-aspect = { path = "../aspect", version = "=1.0.0-rc.18" }
 teistro-chart = { path = "../chart", version = "=1.0.0-rc.18" }
-teistro-core = { path = "../core", version = "=1.0.0-rc.18" }
+teistro-core = { path = "../core", version = "=1.0.0-rc.18", default-features = false }
 teistro-gochar = { path = "../gochar", version = "=1.0.0-rc.18" }
 teistro-houses = { path = "../houses", version = "=1.0.0-rc.18" }
 teistro-rashifal = { path = "../rashifal", version = "=1.0.0-rc.18", optional = true }
@@ -42,6 +42,9 @@ schemars = { version = "1.2", optional = true }
 serde_json = { version = "1", optional = true }
 
 [dev-dependencies]
+# The crate's own tests and examples read documents and compare hashes,
+# which a build may leave out (`docs/03-design/documents-switch.md`).
+teistro-core = { path = "../core", features = ["documents"] }
 serde_json = "1"
 
 [lints]

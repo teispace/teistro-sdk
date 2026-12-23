@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use teistro_calendar::CalendarDate;
 use teistro_chart::zodiac::ChartZodiac;
 use teistro_core::catalogue::{BlackoutKind, Calendar, Kind, write_in_full};
-use teistro_core::envelope::{Convention, Envelope, content_hash};
+use teistro_core::envelope::{Convention, Envelope, stamp};
 use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Utc};
@@ -209,7 +209,7 @@ impl AlmanacArea<'_> {
                 .filter(|b| kinds.is_empty() || kinds.contains(&b.kind))
                 .collect();
         let mut provenance = self.context().stamped(
-            content_hash(&BlackoutsInput {
+            stamp(&BlackoutsInput {
                 first: first.to_string(),
                 last: last.to_string(),
                 utc_offset_seconds: offset.seconds(),

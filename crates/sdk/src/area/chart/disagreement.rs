@@ -7,7 +7,7 @@
 use serde::Serialize;
 use serde_json::Value;
 use teistro_core::catalogue::{DashaSystem, Graha, Kind, Nakshatra, Rashi, write_in_full};
-use teistro_core::envelope::{Envelope, Hash, content_hash};
+use teistro_core::envelope::{Envelope, Hash, stamp};
 use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Utc};
@@ -258,7 +258,7 @@ impl ChartDisagreementRequest {
                 .with_field(DISAGREEMENTS)
                 .with_hint(EXAMPLE_HINT));
         };
-        let input = content_hash(&Value::Object(fields.clone()));
+        let input = stamp(&Value::Object(fields.clone()));
         let chart = |name: &str, value: Value| -> Result<FoundRequest, Error> {
             let found = FoundRequest::from_json(&value.to_string())
                 .map_err(|why| why.under(name).under(DISAGREEMENTS))?;

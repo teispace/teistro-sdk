@@ -22,7 +22,7 @@ use teistro_calendar::{CalendarSystem, Gregorian};
 use teistro_chart::foundation::ChartFoundation;
 use teistro_chart::zodiac::ChartZodiac;
 use teistro_core::catalogue::{ChartKind, MundaneKind};
-use teistro_core::envelope::{Envelope, Provenance, content_hash};
+use teistro_core::envelope::{Envelope, Provenance, stamp};
 use teistro_core::error::{Error, Status};
 use teistro_core::quantity::{JulianDay, Place, Tt, Ut1, Utc};
 use teistro_core::settings::Settings;
@@ -485,7 +485,7 @@ impl ChartArea<'_> {
             value: chart,
             mut provenance,
         } = self.found(moment.instant, &place, clock, chart_kind)?;
-        provenance.input_hash = content_hash(&asked.sealed());
+        provenance.input_hash = stamp(&asked.sealed());
         Ok((moment, chart, provenance))
     }
 

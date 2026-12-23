@@ -251,7 +251,7 @@ impl PublishedSet {
     /// `INVALID_ARG` naming the field that is not JSON of its kind or not
     /// a field, or as [`PublishedSet::check`].
     pub fn from_json(text: &str) -> Result<PublishedSet, Error> {
-        let set: PublishedSet = teistro_core::strict::read(text, "published")?;
+        let set: PublishedSet = teistro_core::strict::read_pack(text, "published")?;
         set.check()?;
         Ok(set)
     }

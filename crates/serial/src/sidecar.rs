@@ -129,8 +129,15 @@ impl GocharSidecar {
     /// # Errors
     ///
     /// `INVALID_ARG` naming `provenance.content_hash` when the provenance's
-    /// content hash is not the document's.
+    /// content hash is not the document's, and `UNSUPPORTED` naming it when
+    /// the build that founded the chart made none (`documents` off).
     pub fn cut(document: &Document, provenance: &Provenance) -> Result<GocharSidecar, Error> {
+        if !provenance.content_hash.is_made() {
+            return Err(Error::unsupported(
+                "a sidecar names its chart by the document's hash, which this build does not make: build with the feature `documents`, or with `full`",
+            )
+            .with_field("provenance.content_hash"));
+        }
         let chart = hash_of(document);
         if provenance.content_hash != chart {
             return Err(Error::invalid_arg(format!(

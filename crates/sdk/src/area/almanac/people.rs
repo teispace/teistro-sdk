@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 use teistro_calendar::CalendarDate;
 use teistro_core::angle::Nas;
 use teistro_core::catalogue::{Calendar, DashaSystem, Graha, Nakshatra, Rashi};
-use teistro_core::envelope::{Envelope, content_hash};
+use teistro_core::envelope::{Envelope, stamp};
 use teistro_core::error::Error;
 use teistro_core::quantity::{Depth, JulianDay, Place, Utc};
 use teistro_core::time::UtcOffset;
@@ -452,7 +452,7 @@ impl AlmanacArea<'_> {
             }).collect::<Vec<_>>(),
         });
         request.clock.seal_into(&mut input);
-        provenance.input_hash = content_hash(&input);
+        provenance.input_hash = stamp(&input);
         Ok(Envelope::sealing(
             PeopleDigest {
                 day: request.day.clone(),
