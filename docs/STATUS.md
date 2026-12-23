@@ -4,22 +4,24 @@ The living tracker. Read this first in any session; update it before ending
 one. It answers four questions: what is done, what is being done now, what
 comes next, and what happened in each session.
 
-## Read this first: rc.17 is the geo pin's fix, the packs are rc.18 (2026-12-23)
+## Read this first: rc.17 is released, rc.18 is the packs (2026-12-23)
 
-**v1.0.0-rc.16 is tagged** (2026-12-23, `d8415b0bd`,
-[#579](https://github.com/teispace/teistro-sdk/pull/579)). It holds everything the handover of
-2026-12-21 below had split into rc.16, rc.17 and rc.18, except the packs. This block supersedes
-that handover where they disagree.
+**v1.0.0-rc.17 is tagged** (2026-12-23, `90395d182`,
+[#582](https://github.com/teispace/teistro-sdk/pull/582)), and Teimeris is pinned to it. It is
+rc.16 (`d8415b0bd`) and one fix, released alone on the maintainer's decision: the geo adapter asks
+for teigeodata 1.5 or a later 1.x
+([#581](https://github.com/teispace/teistro-sdk/issues/581)), held by `xtask/geo-one-engine.sh`
+in verify. This block supersedes the handover of 2026-12-21 below where they disagree.
 
-**v1.0.0-rc.17 is rc.16 and one fix**, released alone on the maintainer's decision
-([#582](https://github.com/teispace/teistro-sdk/pull/582)). The geo adapter asks for teigeodata
-1.5 or a later 1.x, where rc.16 asked for exactly 1.3.0 and gave a consumer on a later one two
-engines ([#581](https://github.com/teispace/teistro-sdk/issues/581)).
-`xtask/geo-one-engine.sh`, in verify, holds it.
-
-**Next, rc.18: the packs**, [#539](https://github.com/teispace/teistro-sdk/issues/539) and
-[#540](https://github.com/teispace/teistro-sdk/issues/540), on `feat/change-packs`, whose copy of
-this page says where they stand.
+**Next, rc.18: the packs**, on `feat/change-packs`
+([#585](https://github.com/teispace/teistro-sdk/pull/585)). The change pack
+([#539](https://github.com/teispace/teistro-sdk/issues/539)) and the sunrise pack
+([#540](https://github.com/teispace/teistro-sdk/issues/540)) are written in Rust, at the C boundary
+and in every binding, and the parity gate signs a real pair for each binding to load.
+- **SR-119's target is not met.** A day falls from 0.89 to 0.32 ms and a 42-day grid from 11.6 to
+  6.7 ms, against 0.1 and 2 ms. The Moon's rise and set and the content hash are most of the rest
+  ([`change-packs.md`](03-design/change-packs.md) §6), so #539 stays open past rc.18.
+- **Left before the tag:** the two items below, a full verify, and the Teimeris gate.
 
 **Still open on Nepal's festivals.** [#537](https://github.com/teispace/teistro-sdk/issues/537):
 C2453 is open and changes no rule. [#538](https://github.com/teispace/teistro-sdk/issues/538):
@@ -27,6 +29,12 @@ the coverage count is to be measured again.
 
 1.0.0 follows rc.18: [#545](https://github.com/teispace/teistro-sdk/issues/545)'s checklist, and a
 decision on [#541](https://github.com/teispace/teistro-sdk/issues/541)'s low-end phone recording.
+
+**What the last verify runs taught.**
+- A `flutter (android)` hang while installing the app is the emulator, and a macOS job cancelled
+  with no steps had no runner: rerun either alone (`gh run rerun ID --failed`).
+- The Dart leak control leaks 64 KiB a cycle where only bytes are counted, since a run's noise
+  there has read 12 MiB.
 
 ## The handover of 2026-12-21
 
