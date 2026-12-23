@@ -2,7 +2,7 @@
 //! run of years, found once and read back (`03-design/change-packs.md`,
 //! SR-119): a day read from a pack is the day computed, to the bit.
 //!
-//! None of the five quantities ever goes backwards, so a stream is its
+//! None of these quantities ever goes backwards, so a stream is its
 //! first boundary's place on the lattice and its instants in order. The
 //! instants are kept whole: their bits, differenced, in variable-length
 //! integers.
@@ -23,14 +23,20 @@ const MOST_ORDER: u8 = 6;
 /// The bytes of the hash that closes a pack.
 const HASH_BYTES: usize = 32;
 
+/// How many streams a pack holds.
+pub(crate) const STREAM_COUNT: usize = 6;
+
 /// The streams a pack holds, in the order they are written, each with how
 /// many boundaries its circle has.
-pub(crate) const STREAMS: [(&str, u32); 5] = [
+pub(crate) const STREAMS: [(&str, u32); STREAM_COUNT] = [
     ("elongation", 60),
     ("nakshatra", 27),
     ("yoga", 27),
     ("moon_signs", 12),
     ("sun_signs", 12),
+    // Not the elongation's boundary at nought: the month looks for its new
+    // moons on a coarser grid, and the two refine to different last bits.
+    ("new_moons", 1),
 ];
 
 /// One quantity's crossings: the lattice place of the first, each later one
@@ -61,7 +67,7 @@ impl Stream {
 pub struct ChangePack {
     sky: Hash,
     run: Interval,
-    streams: [Stream; 5],
+    streams: [Stream; STREAM_COUNT],
     hash: Hash,
 }
 
@@ -171,7 +177,11 @@ fn packed(at: &[f64]) -> (u8, Vec<u8>) {
 
 impl ChangePack {
     /// A pack over what was found, for the writer.
-    pub(crate) fn of(sky: Hash, run: Interval, streams: [Stream; 5]) -> Result<ChangePack, Error> {
+    pub(crate) fn of(
+        sky: Hash,
+        run: Interval,
+        streams: [Stream; STREAM_COUNT],
+    ) -> Result<ChangePack, Error> {
         let mut pack = ChangePack {
             sky,
             run,
@@ -328,7 +338,7 @@ impl ChangePack {
         self.hash
     }
 
-    pub(crate) const fn streams(&self) -> &[Stream; 5] {
+    pub(crate) const fn streams(&self) -> &[Stream; STREAM_COUNT] {
         &self.streams
     }
 }
@@ -357,6 +367,7 @@ mod tests {
                 stream(26, 0.94, 100),
                 stream(0, 2.3, 40),
                 stream(11, 30.4, 4),
+                stream(0, 29.5, 6),
             ],
         )
         .unwrap()
@@ -396,6 +407,24 @@ mod tests {
         assert_eq!((first, at), (1, &stream.at[2..=4]));
         assert!(stream.within(0.0, 1.0, 60).1.is_empty());
         assert!(stream.within(5.0, 1.0, 60).1.is_empty());
+    }
+
+    #[test]
+    fn a_month_is_read_between_the_new_moons_either_side() {
+        let pack = pack();
+        let [.., moons] = pack.streams();
+        let month = |from: f64| {
+            crate::limb::lunar_month_packed(&pack, Interval::literal(from, from + 1.0))
+                .map(|month| (month.span.from.get(), month.span.to.get()))
+        };
+        let (one, two) = (moons.at[1], moons.at[2]);
+        assert_eq!(month(one), Some((one, two)));
+        assert_eq!(month(two - 0.25), Some((one, two)));
+        assert_eq!(month(two), Some((two, moons.at[3])));
+        // Outside the run the month is searched for, whatever the stream
+        // holds there.
+        assert_eq!(month(2_415_021.5), None);
+        assert_eq!(month(2_415_101.5), None);
     }
 
     #[test]

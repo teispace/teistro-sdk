@@ -23,6 +23,7 @@ The range's crossings the almanac already keeps for a run of days
 | the Moon and the Sun together | 13°20′, the yogas | 38,800 |
 | the Moon | 30°, its signs | 16,000 |
 | the Sun | 30°, the sankrantis | 1,200 |
+| the Moon less the Sun | 360°, the new moons | 1,240 |
 
 About 166,000 instants a century, 333,000 over 1900 to 2100, from the mean
 motions.
@@ -33,8 +34,9 @@ on the lattice. The middle reading that names a span's member
 (`RangeCrossings`' `middles`) is not stored either: it only chooses the
 division, and the division is the one its opening boundary begins.
 
-**What it does not hold.** Sunrise, moonrise and the lunar month belong to a
-place or to another search, and are computed as before. Sunrise at a named
+**What it does not hold.** Sunrise and moonrise belong to a place, and the
+lunar month's kind and margin to the calendar's own sky; they are computed as
+before. Sunrise at a named
 place is the sunrise packs' (SR-121,
 [#540](https://github.com/teispace/teistro-sdk/issues/540)).
 
@@ -128,7 +130,11 @@ M2 Pro, where the grid takes 16.9 ms today.
 
 **A pack alone may not reach that**, because the lunar month and the day's
 sunrise are still searched for. The month's new moons are elongation
-crossings at 0°, which the pack holds, so the month reads them from it too.
-Sunrise is what remains. The measurement is taken before the bindings are
+crossings at 0°, but not the ones the tithis read: the month searches on a
+grid sized for one line in the circle, the tithis on one sized for sixty, and
+the two refine to different last bits. So the pack holds the new moons as a
+stream of their own, found as the month finds them, and the month reads its
+span from it. Its kind and margin are still reckoned on the calendar's own
+sky. Those and the sunrise are what remain. The measurement is taken before the bindings are
 written, and if sunrise is the rest of the budget the page says so and the
 target is met together with SR-121.

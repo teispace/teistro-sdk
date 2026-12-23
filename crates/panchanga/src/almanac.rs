@@ -52,7 +52,7 @@ use crate::ashauch::{
 };
 use crate::cell::{self, CellDay, DayCell};
 use crate::change::{ChangeDay, ChangePoints};
-use crate::change_pack::{ChangePack, Stream};
+use crate::change_pack::{ChangePack, STREAM_COUNT, Stream};
 use crate::death_time::{self, DeathInstant, DeathTime, DeathTimeTable};
 use crate::festival::{
     FestivalDay, Half, MoonArc, MoonArcs, Moonrise, MoonriseAt, Origin, OriginFound, SunEntry,
@@ -1731,15 +1731,20 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
         let completion = self.completion();
         let (frame, zodiac) = self.at_instant(&completion, run.from)?;
         let longitudes = completion.longitudes(frame);
-        let mut streams: Option<[Stream; 5]> = None;
+        let mut streams: Option<[Stream; STREAM_COUNT]> = None;
         let mut from = run.from.get();
         while from < run.to.get() {
             let to = (from + PACK_STEP_DAYS).min(run.to.get());
-            let year = RangeCrossings::over(&longitudes, zodiac, Interval::literal(from, to))?;
+            let step = Interval::literal(from, to);
+            let year = RangeCrossings::over(&longitudes, zodiac, step)?.streams(limb::new_moons(
+                &longitudes,
+                step,
+                zodiac,
+            )?);
             match &mut streams {
-                None => streams = Some(year.streams()),
+                None => streams = Some(year),
                 Some(streams) => {
-                    for (stream, more) in streams.iter_mut().zip(year.streams()) {
+                    for (stream, more) in streams.iter_mut().zip(year) {
                         let last = stream.at.last().copied().unwrap_or(f64::NEG_INFINITY);
                         stream
                             .at
@@ -4486,7 +4491,13 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
                 // A lunation the coverage cuts is named and kinded from
                 // the edge (SR-136, C2246), and has no margin: the new moon
                 // it would be read at is outside what was computed.
-                let cut = limb::lunar_month_cut(longitudes, window, zodiac)?;
+                let packed = self
+                    .changes
+                    .and_then(|pack| limb::lunar_month_packed(pack, window));
+                let cut = match packed {
+                    Some(cut) => cut,
+                    None => limb::lunar_month_cut(longitudes, window, zodiac)?,
+                };
                 let span = cut.span;
                 let found = Lunation {
                     span,
