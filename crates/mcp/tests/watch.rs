@@ -16,6 +16,7 @@ use std::io::{BufRead as _, BufReader, Lines, Write as _};
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
+use std::time::Duration;
 
 use serde_json::{Value, json};
 use teistro::Ephemeris;
@@ -37,17 +38,20 @@ fn meta(token: Option<&str>) -> Value {
     meta
 }
 
-/// A year of days at Kathmandu, about the most one call may ask (366):
-/// long past the first progress notification (`EVERY`, 250 ms), so a
-/// token hears progress and a cancel lands while the call computes. A
-/// quarter once took seconds; the cheaper days made it end inside the
-/// window under load.
+/// A year of days at Kathmandu, about the most one call may ask (366),
+/// with its eclipses and no memo: long past the first progress
+/// notification (`EVERY`, 250 ms), so a token hears progress and a cancel
+/// lands while the call computes. Each time the days grow cheaper the call
+/// nears that window: a quarter once took seconds, and a year with the
+/// memo on came to ask nine tenths of its instants inside it.
 fn days(id: u64, token: Option<&str>) -> Value {
     json!({ "jsonrpc": "2.0", "id": id, "method": "tools/call", "params": {
-        "_meta": meta(token), "name": "almanac.days", "arguments": { "request": {
+        "_meta": meta(token), "name": "almanac.days", "arguments": {
+            "settings": { "provider": { "cache_cells": 0 } }, "request": {
             "first": { "year": 2026, "month": 1, "day": 1 },
             "last": { "year": 2026, "month": 12, "day": 31 },
-            "latitudeDeg": 27.7, "longitudeDeg": 85.3, "utcOffsetSeconds": 20_700 } } } })
+            "latitudeDeg": 27.7, "longitudeDeg": 85.3, "utcOffsetSeconds": 20_700,
+            "eclipses": true } } } })
 }
 
 fn ping(id: u64) -> Value {
@@ -213,8 +217,10 @@ struct Counted {
 }
 
 /// A year of days asked of a fresh in-process server whose engine counts
-/// what it is asked for, under a progress token, and cancelled from
-/// inside its first progress notification when `cancel`.
+/// what it is asked for, under a progress token, and cancelled from inside
+/// its first progress notification when `cancel`. The engine is slow to
+/// answer its first request, so that notification comes as the work begins
+/// however fast the machine is.
 fn counted(id: u64, cancel: bool) -> Counted {
     let asked = Arc::new(AtomicU64::new(0));
     let open_asked = Arc::clone(&asked);
@@ -256,7 +262,8 @@ fn counted(id: u64, cancel: bool) -> Counted {
 }
 
 /// An engine that counts what it is asked for, as the server's watch
-/// counts it, and answers as the one it wraps.
+/// counts it, and answers as the one it wraps, the first request after
+/// longer than the server waits between two notifications.
 struct Asked {
     inner: Box<dyn EphemerisProvider>,
     asked: Arc<AtomicU64>,
@@ -264,8 +271,10 @@ struct Asked {
 
 impl Asked {
     fn ask(&self, instants: usize) {
-        self.asked
-            .fetch_add(u64::try_from(instants.max(1)).unwrap(), Ordering::SeqCst);
+        let instants = u64::try_from(instants.max(1)).unwrap();
+        if self.asked.fetch_add(instants, Ordering::SeqCst) == 0 {
+            std::thread::sleep(Duration::from_millis(300));
+        }
     }
 }
 

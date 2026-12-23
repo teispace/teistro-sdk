@@ -621,10 +621,12 @@ mod tests {
     #![allow(
         clippy::expect_used,
         clippy::panic,
+        clippy::unwrap_used,
         reason = "a test fails by panicking and names the month at fault"
     )]
 
-    use super::{LunarModel, MonthKind, month_at};
+    use super::{LunarModel, MonthKind, month_at, sankrantis_in, sankrantis_searched, sign_at};
+    use crate::solar::sankranti::find_sankranti;
     use teistro_core::quantity::{JulianDay, Utc};
     use teistro_siddhanta::{Parameters, SuryaSiddhanta, Trig};
 
