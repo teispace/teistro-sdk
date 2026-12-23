@@ -225,11 +225,14 @@ impl ChangePack {
         out
     }
 
-    /// The pack's bytes, which [`ChangePack::from_bytes`] reads.
+    /// The pack's bytes, which [`ChangePack::from_bytes`] reads. Sealed over
+    /// what is written here rather than with the hash read: one instant has
+    /// more than one spelling, and another writer's need not be this one's.
     #[must_use]
     pub fn to_bytes(&self) -> Vec<u8> {
         let mut out = self.body();
-        out.extend_from_slice(self.hash.bytes());
+        let hash = Hash::of(&out);
+        out.extend_from_slice(hash.bytes());
         out
     }
 
