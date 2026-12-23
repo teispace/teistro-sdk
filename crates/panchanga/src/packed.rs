@@ -240,4 +240,16 @@ mod tests {
             assert_eq!(unzigzag(Reader(&bytes).varint("n").unwrap()), value);
         }
     }
+
+    #[test]
+    fn a_number_past_64_bits_is_refused() {
+        let ending = |last: u8| {
+            let mut bytes = [0xff_u8; 10];
+            bytes[9] = last;
+            Reader(&bytes).varint("n")
+        };
+        assert_eq!(ending(1).unwrap(), u64::MAX);
+        assert!(ending(2).is_err());
+        assert!(ending(0x81).is_err());
+    }
 }
