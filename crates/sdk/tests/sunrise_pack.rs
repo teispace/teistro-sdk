@@ -68,7 +68,7 @@ fn pack() -> SunrisePack {
 }
 
 /// Days from before the run to past its end.
-fn days(sdk: &Context, place: &Place, hours: i8) -> Envelope<Vec<Panchanga>> {
+fn days(sdk: &Context, place: &Place, hours: i32) -> Envelope<Vec<Panchanga>> {
     sdk.almanac()
         .of(
             &date(2023, 12, 28),
