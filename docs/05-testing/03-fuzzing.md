@@ -25,6 +25,7 @@ reaches as written, and miss the boundary's own copying and checks.
 | `blob` | the result-blob reader (`teistro_idl::blob::Reader`) | the bytes as a blob, read under the schema its header names: every section by its kind, every field of each |
 | `digest` | the digest's C reader (`bindings/c/digest`) | the bytes with the header's length and the seal made right, so a mutant reaches the checks behind them; every day, span, observance and name is walked and each name's bytes read |
 | `published` | `ts_published_verify` | the first byte as the newest version applied, the rest as a publisher's pack, signed by the harness with a key made from a fixed seed, so the fuzzer reaches the reader behind the signature: a hostile publisher's bytes |
+| `change_pack` | `ChangePack::from_bytes` | the bytes as a pack without its closing hash, which the harness lays on, so the fuzzer reaches the streams; a pack that is read must write bytes that read as the same pack |
 | `mcp` | `teistro_mcp::Server::handle_bytes`, the one entry both transports read a message through | the bytes as one message, to a fresh server over the built-in ephemeris that runs no task in the background |
 
 The MF2 engine and the blob reader have targets of their own because
