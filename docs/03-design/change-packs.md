@@ -153,26 +153,31 @@ stream of their own, found as the month finds them, and the month reads its
 span from it. Its kind and margin are still reckoned on the calendar's own
 sky.
 
-**Measured, and not yet met** (M2 Pro, 2026-12-23, `nepali-drik` at
-Kathmandu over the built-in sky, `cargo bench -p teistro --bench packs`, on a
-machine doing other work):
+**Measured, and not yet met.** Timed on one GitHub runner, 1.0.0-rc.18 and
+rc.19 in turn, twice (`gh workflow run benchmarks.yml -f packs=true`, run
+51456192684, 2026-12-24; `nepali-drik` at Kathmandu over the built-in sky):
 
-| | Computed | Change pack | Both packs | Target |
-|---|---|---|---|---|
-| A day | 0.89 ms | 0.43 ms | 0.32 ms | 0.1 ms |
-| A 42-day grid | 11.6 ms | 7.7 ms | 6.7 ms | 2 ms |
+| | rc.18 | rc.19 | |
+|---|---|---|---|
+| A day, computed | 1.43 ms | 0.93 ms | 1.5 times faster |
+| A day, both packs | 0.55 ms | 0.18 ms | 3.0 times |
+| A 42-day grid, computed | 18.7 ms | 12.7 ms | 1.5 times |
+| A 42-day grid, both packs | 11.3 ms | 5.3 ms | 2.1 times |
 
-A sampled profile of what both packs leave, as shares of the time:
+The M2 Pro took 0.32 ms and 6.7 ms for rc.18 with both packs, 0.6 of the
+runner's time. At that rate rc.19 is about 0.11 ms a day and 3.1 ms a grid
+there, *estimate*: near the target for a day, half as long again for a grid.
+
+What both packs leave in rc.19, as shares of the time:
 
 | | A day | A grid |
 |---|---|---|
-| The Moon's rise and set | 37% | 56% |
-| The Sun's ingresses beside the month's new moons | 24% | small |
-| The answer's content hash | 16% | 32% |
+| The Moon's rise and set | 37% | 45% |
+| The answer's content hash | 29% | 40% |
 
-So neither pack reaches SR-119's target, and it stays open. The Moon's events
-are the largest part and no pack holds them: a search's last bits depend on
-the window it starts from, so they would be held a day and place at a time,
-and only for the windows the pack's own sunrises bound. What that adds to a
-place and year is to be measured first. The hash alone takes about the grid's
-whole budget, so the target needs it cheaper too.
+The rest is each day's own reading of the sky. A Rust build without the
+`documents` feature stamps no hash ([`documents-switch.md`](documents-switch.md))
+and so has that share back. The Moon's events are the largest part and no pack
+holds them: a search's last bits depend on the window it starts from, so they
+would be held a day and place at a time, and only for the windows the pack's
+own sunrises bound.
