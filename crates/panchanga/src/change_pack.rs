@@ -238,6 +238,7 @@ impl ChangePack {
 )]
 mod tests {
     use super::*;
+    use crate::packed::HASH_BYTES;
 
     fn stream(first: u32, step: f64, count: u32) -> Stream {
         Stream {
