@@ -502,16 +502,16 @@ impl Context {
         let held = state.change_pack.take();
         let sunrises = state.sunrise_pack.take();
         let derived = Context::of(Arc::new(core), state);
-        if let Some(pack) = held
-            && (derived.settings_hash() == self.settings_hash() || derived.reads_sky_of(&pack)?)
-        {
-            *derived.change_pack.borrow_mut() = Some(pack);
+        let same = derived.settings_hash() == self.settings_hash();
+        if let Some(pack) = held {
+            if same || derived.reads_sky_of(&pack)? {
+                *derived.change_pack.borrow_mut() = Some(pack);
+            }
         }
-        if let Some(pack) = sunrises
-            && (derived.settings_hash() == self.settings_hash()
-                || derived.reads_sunrises_of(&pack)?)
-        {
-            *derived.sunrise_pack.borrow_mut() = Some(pack);
+        if let Some(pack) = sunrises {
+            if same || derived.reads_sunrises_of(&pack)? {
+                *derived.sunrise_pack.borrow_mut() = Some(pack);
+            }
         }
         Ok(derived)
     }
