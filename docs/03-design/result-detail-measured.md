@@ -26,9 +26,9 @@ pays each figure twice.
 
 | | full | brief | brief against full |
 |---|---|---|---|
-| the envelope | 407 046 | 144 625 | 35.5% |
-| the value | 377 576 | 139 936 | 37.1% |
-| the provenance | 28 672 | 3511 | 12.2% |
+| the envelope | 407 019 | 144 598 | 35.5% |
+| the value | 377 566 | 139 935 | 37.1% |
+| the provenance | 28 655 | 3485 | 12.2% |
 
 21 of the 76 records answered keep fields in brief; the rest answer their whole value, and every one writes the brief provenance (`Brief::PROVENANCE`).
 
@@ -47,51 +47,51 @@ value.
 | record | full | brief | brief against full | the brief keeps |
 |---|---|---|---|---|
 | `almanac.aayadi` | 888 | 888 | 100.0% | the whole value |
-| `almanac.anniversaries` | 17 370 | 6370 | 36.7% | `anniversaries.key`, `anniversaries.kind`, `anniversaries.origin`, `anniversaries.observance.rule`, `anniversaries.observance.day`, `anniversaries.observance.tithi`, `anniversaries.observance.month`, `anniversaries.observance.adhika`, `anniversaries.observance.case`, `anniversaries.observance.choice`, `ekadashis`, `observances`, `unjudged` |
-| `almanac.ashauch` | 1022 | 193 | 18.9% | `key`, `kind`, `relation`, `start`, `end`, `length`, `days` |
+| `almanac.anniversaries` | 17 371 | 6371 | 36.7% | `anniversaries.key`, `anniversaries.kind`, `anniversaries.origin`, `anniversaries.observance.rule`, `anniversaries.observance.day`, `anniversaries.observance.tithi`, `anniversaries.observance.month`, `anniversaries.observance.adhika`, `anniversaries.observance.case`, `anniversaries.observance.choice`, `ekadashis`, `observances`, `unjudged` |
+| `almanac.ashauch` | 1020 | 191 | 18.7% | `key`, `kind`, `relation`, `start`, `end`, `length`, `days` |
 | `almanac.ashauchKin` | 144 | 144 | 100.0% | the whole value |
 | `almanac.ashauchRite` | 106 | 106 | 100.0% | the whole value |
-| `almanac.blackouts` | 905 | 258 | 28.5% | the whole value |
-| `almanac.cells` | 14 102 | 13 523 | 95.9% | the whole value |
+| `almanac.blackouts` | 908 | 261 | 28.7% | the whole value |
+| `almanac.cells` | 14 111 | 13 532 | 95.9% | the whole value |
 | `almanac.changes` | 836 | 251 | 30.0% | the whole value |
-| `almanac.daySeries` | 7613 | 6876 | 90.3% | the whole value |
-| `almanac.days` | 153 334 | 12 569 | 8.2% | `days.day`, `days.limbs`, `days.kaalas`, `days.durmuhurtas`, `days.month`, `days.moon`, `days.sun`, `days.omens`, `festivals.value`, `years.value`, `eclipses.value`, `nepalSambat.value`, `muhurta.value.windows.at`, `muhurta.value.windows.barredBy`, `muhurta.value.windows.score`, `muhurta.value.closed`, `muhurta.value.daysJudged`, `muhurta.value.daysCut`, `muhurta.value.windowsBlackedOut`, `muhurta.value.ranking`, `muhurta.value.unjudged`, `sky.value.from`, `sky.value.to`, `sky.value.sun.state`, `sky.value.moon.state`, `visible.value` |
-| `almanac.deathTime` | 878 | 310 | 35.3% | the whole value |
-| `almanac.digest` | 3588 | 181 | 5.0% | `format`, `days`, `size`, `seal` |
-| `almanac.disagreements` | 1900 | 115 | 6.1% | `days.value.otherProfile`, `days.value.compared`, `days.value.months.first`, `days.value.months.last`, `days.value.months.official.amanta`, `days.value.months.official.kind`, `days.value.months.other.amanta`, `days.value.months.other.kind`, `days.value.months.reason`, `days.value.months.marginMinutes`, `days.value.days.date`, `days.value.days.tithi.official.member`, `days.value.days.tithi.other.member`, `days.value.days.tithi.reason`, `days.value.days.tithi.marginMinutes`, `festivals.value.otherProfile`, `festivals.value.compared`, `festivals.value.observances.rule`, `festivals.value.observances.official.day`, `festivals.value.observances.other.day`, `festivals.value.observances.reason`, `festivals.value.observances.marginMinutes`, `festivals.value.ekadashis.rule`, `festivals.value.ekadashis.official.day`, `festivals.value.ekadashis.other.day`, `festivals.value.ekadashis.reason`, `festivals.value.ekadashis.marginMinutes` |
-| `almanac.elect` | 2641 | 880 | 33.3% | `windows.rank`, `windows.at`, `windows.open`, `windows.holds.clause`, `windows.holds.grade`, `windows.fails.clause`, `windows.barredBy`, `closed`, `daysJudged`, `daysCut`, `windowsBlackedOut`, `ranking`, `unjudged` |
+| `almanac.daySeries` | 7620 | 6883 | 90.3% | the whole value |
+| `almanac.days` | 153 340 | 12 565 | 8.2% | `days.day`, `days.limbs`, `days.kaalas`, `days.durmuhurtas`, `days.month`, `days.moon`, `days.sun`, `days.omens`, `festivals.value`, `years.value`, `eclipses.value`, `nepalSambat.value`, `muhurta.value.windows.at`, `muhurta.value.windows.barredBy`, `muhurta.value.windows.score`, `muhurta.value.closed`, `muhurta.value.daysJudged`, `muhurta.value.daysCut`, `muhurta.value.windowsBlackedOut`, `muhurta.value.ranking`, `muhurta.value.unjudged`, `sky.value.from`, `sky.value.to`, `sky.value.sun.state`, `sky.value.moon.state`, `visible.value` |
+| `almanac.deathTime` | 879 | 311 | 35.4% | the whole value |
+| `almanac.digest` | 3577 | 176 | 4.9% | `format`, `days`, `size`, `seal` |
+| `almanac.disagreements` | 1901 | 115 | 6.0% | `days.value.otherProfile`, `days.value.compared`, `days.value.months.first`, `days.value.months.last`, `days.value.months.official.amanta`, `days.value.months.official.kind`, `days.value.months.other.amanta`, `days.value.months.other.kind`, `days.value.months.reason`, `days.value.months.marginMinutes`, `days.value.days.date`, `days.value.days.tithi.official.member`, `days.value.days.tithi.other.member`, `days.value.days.tithi.reason`, `days.value.days.tithi.marginMinutes`, `festivals.value.otherProfile`, `festivals.value.compared`, `festivals.value.observances.rule`, `festivals.value.observances.official.day`, `festivals.value.observances.other.day`, `festivals.value.observances.reason`, `festivals.value.observances.marginMinutes`, `festivals.value.ekadashis.rule`, `festivals.value.ekadashis.official.day`, `festivals.value.ekadashis.other.day`, `festivals.value.ekadashis.reason`, `festivals.value.ekadashis.marginMinutes` |
+| `almanac.elect` | 2638 | 877 | 33.2% | `windows.rank`, `windows.at`, `windows.open`, `windows.holds.clause`, `windows.holds.grade`, `windows.fails.clause`, `windows.barredBy`, `closed`, `daysJudged`, `daysCut`, `windowsBlackedOut`, `ranking`, `unjudged` |
 | `almanac.festivalPack` | 3520 | 1644 | 46.7% | `pack`, `rules.key`, `rules.form`, `rules.meta`, `rules.subjectTo`, `rules.lastYear` |
-| `almanac.festival_calendar` | 6632 | 5884 | 88.7% | the whole value |
-| `almanac.firstYear` | 12 561 | 4194 | 33.4% | `key`, `origin`, `dayOne`, `eleventhDay`, `sapindana`, `rites.rite`, `rites.place`, `rites.month`, `rites.adhika`, `rites.day`, `rites.form`, `rites.year`, `rites.observance.day` |
-| `almanac.household` | 1453 | 314 | 21.6% | `observers.key`, `observers.pureAt`, `observers.periods.key`, `observers.periods.kind`, `observers.periods.relation`, `observers.periods.start`, `observers.periods.end`, `observers.periods.length`, `observers.periods.days` |
-| `almanac.limbAngles` | 816 | 248 | 30.4% | the whole value |
-| `almanac.limbDetails` | 4333 | 3755 | 86.7% | the whole value |
+| `almanac.festival_calendar` | 6628 | 5880 | 88.7% | the whole value |
+| `almanac.firstYear` | 12 560 | 4193 | 33.4% | `key`, `origin`, `dayOne`, `eleventhDay`, `sapindana`, `rites.rite`, `rites.place`, `rites.month`, `rites.adhika`, `rites.day`, `rites.form`, `rites.year`, `rites.observance.day` |
+| `almanac.household` | 1450 | 311 | 21.4% | `observers.key`, `observers.pureAt`, `observers.periods.key`, `observers.periods.kind`, `observers.periods.relation`, `observers.periods.start`, `observers.periods.end`, `observers.periods.length`, `observers.periods.days` |
+| `almanac.limbAngles` | 817 | 249 | 30.5% | the whole value |
+| `almanac.limbDetails` | 4331 | 3753 | 86.7% | the whole value |
 | `almanac.navatara` | 1221 | 1221 | 100.0% | the whole value |
-| `almanac.next` | 1651 | 489 | 29.6% | `day`, `keys`, `from`, `searchedDays`, `festivals.observances.rule`, `festivals.observances.day`, `festivals.observances.tithi`, `festivals.observances.month`, `festivals.observances.choice`, `festivals.ekadashis`, `festivals.unjudged` |
-| `almanac.observance` | 36 035 | 18 130 | 50.3% | `traditions.name`, `traditions.rule`, `traditions.reckoning`, `traditions.profile`, `occurrences.month`, `occurrences.adhika`, `occurrences.kept.tradition`, `occurrences.kept.day`, `occurrences.kept.fast.rule`, `occurrences.kept.fast.tithi`, `occurrences.kept.fast.month`, `occurrences.kept.fast.adhika`, `occurrences.kept.fast.choice`, `occurrences.kept.fast.day`, `occurrences.kept.fast.parana.day`, `occurrences.kept.fast.parana.kept.span`, `occurrences.agree`, `occurrences.differs`, `occurrences.reason`, `unjudged`, `parted` |
-| `almanac.occurrences` | 4088 | 1316 | 32.2% | `keys`, `years.year`, `years.days`, `years.festivals.observances.rule`, `years.festivals.observances.day`, `years.festivals.observances.tithi`, `years.festivals.observances.month`, `years.festivals.ekadashis`, `years.festivals.unjudged` |
-| `almanac.pakshi` | 14 024 | 2730 | 19.5% | `date`, `reading.day`, `reading.bird`, `reading.deathBird`, `reading.deadToday`, `reading.eaters`, `reading.yamas.half`, `reading.yamas.yama`, `reading.yamas.span`, `reading.yamas.activity`, `reading.yamas.quality` |
-| `almanac.people` | 3820 | 1750 | 45.8% | `day`, `sunrise`, `nextSunrise`, `nakshatra`, `moonSign`, `dasha`, `people.name`, `people.birthStar`, `people.moonSign`, `people.lagna`, `people.dasha`, `people.tara`, `people.chandraHouse`, `people.chandrashtama`, `people.sadeSati`, `people.transits.graha`, `people.transits.house`, `people.transits.verdict`, `people.hits` |
-| `almanac.publishedReasons` | 877 | 128 | 14.6% | the whole value |
-| `almanac.rangeSpans` | 1530 | 872 | 57.0% | the whole value |
-| `almanac.sankalpa` | 1392 | 818 | 58.8% | the whole value |
-| `almanac.sankalpaWords` | 1852 | 1286 | 69.4% | the whole value |
-| `almanac.sentences` | 3697 | 1008 | 27.3% | `sentences.text`, `locale`, `withheld`, `draft` |
-| `almanac.skyPose` | 5697 | 783 | 13.7% | `pose`, `sky.at`, `sky.grahas`, `sky.stars`, `screen.grahas`, `screen.stars` |
-| `almanac.skyState` | 1281 | 701 | 54.7% | the whole value |
-| `almanac.skyView` | 3761 | 619 | 16.5% | `at`, `grahas`, `stars` |
-| `almanac.sunCrossings` | 1298 | 713 | 54.9% | the whole value |
+| `almanac.next` | 1653 | 491 | 29.7% | `day`, `keys`, `from`, `searchedDays`, `festivals.observances.rule`, `festivals.observances.day`, `festivals.observances.tithi`, `festivals.observances.month`, `festivals.observances.choice`, `festivals.ekadashis`, `festivals.unjudged` |
+| `almanac.observance` | 36 028 | 18 125 | 50.3% | `traditions.name`, `traditions.rule`, `traditions.reckoning`, `traditions.profile`, `occurrences.month`, `occurrences.adhika`, `occurrences.kept.tradition`, `occurrences.kept.day`, `occurrences.kept.fast.rule`, `occurrences.kept.fast.tithi`, `occurrences.kept.fast.month`, `occurrences.kept.fast.adhika`, `occurrences.kept.fast.choice`, `occurrences.kept.fast.day`, `occurrences.kept.fast.parana.day`, `occurrences.kept.fast.parana.kept.span`, `occurrences.agree`, `occurrences.differs`, `occurrences.reason`, `unjudged`, `parted` |
+| `almanac.occurrences` | 4091 | 1319 | 32.2% | `keys`, `years.year`, `years.days`, `years.festivals.observances.rule`, `years.festivals.observances.day`, `years.festivals.observances.tithi`, `years.festivals.observances.month`, `years.festivals.ekadashis`, `years.festivals.unjudged` |
+| `almanac.pakshi` | 14 023 | 2729 | 19.5% | `date`, `reading.day`, `reading.bird`, `reading.deathBird`, `reading.deadToday`, `reading.eaters`, `reading.yamas.half`, `reading.yamas.yama`, `reading.yamas.span`, `reading.yamas.activity`, `reading.yamas.quality` |
+| `almanac.people` | 3816 | 1746 | 45.8% | `day`, `sunrise`, `nextSunrise`, `nakshatra`, `moonSign`, `dasha`, `people.name`, `people.birthStar`, `people.moonSign`, `people.lagna`, `people.dasha`, `people.tara`, `people.chandraHouse`, `people.chandrashtama`, `people.sadeSati`, `people.transits.graha`, `people.transits.house`, `people.transits.verdict`, `people.hits` |
+| `almanac.publishedReasons` | 874 | 125 | 14.3% | the whole value |
+| `almanac.rangeSpans` | 1535 | 877 | 57.1% | the whole value |
+| `almanac.sankalpa` | 1393 | 819 | 58.8% | the whole value |
+| `almanac.sankalpaWords` | 1851 | 1285 | 69.4% | the whole value |
+| `almanac.sentences` | 3695 | 1006 | 27.2% | `sentences.text`, `locale`, `withheld`, `draft` |
+| `almanac.skyPose` | 5695 | 781 | 13.7% | `pose`, `sky.at`, `sky.grahas`, `sky.stars`, `screen.grahas`, `screen.stars` |
+| `almanac.skyState` | 1280 | 700 | 54.7% | the whole value |
+| `almanac.skyView` | 3763 | 621 | 16.5% | `at`, `grahas`, `stars` |
+| `almanac.sunCrossings` | 1288 | 703 | 54.6% | the whole value |
 | `calendar.add` | 149 | 149 | 100.0% | the whole value |
 | `calendar.between` | 28 | 28 | 100.0% | the whole value |
 | `calendar.convert` | 149 | 149 | 100.0% | the whole value |
 | `calendar.in_era` | 151 | 151 | 100.0% | the whole value |
-| `chart.astrocartography` | 4329 | 3688 | 85.2% | the whole value |
-| `chart.disagreements` | 1565 | 883 | 56.4% | `otherProfile`, `at`, `compared`, `lagna`, `grahas`, `nakshatra`, `dashas`, `yogas` |
-| `chart.found` | 33 407 | 17 488 | 52.3% | `charts.foundation.instant`, `charts.foundation.place`, `charts.foundation.kind`, `charts.foundation.zodiac`, `charts.foundation.lagna_deg`, `charts.foundation.houses`, `charts.foundation.grahas.graha`, `charts.foundation.grahas.longitude_deg`, `charts.foundation.grahas.speed_deg_per_day`, `charts.foundation.grahas.placement`, `charts.foundation.grahas.house`, `charts.panchanga`, `charts.vargas`, `charts.state`, `charts.aspects`, `charts.points`, `charts.houses`, `charts.ashtakavarga`, `charts.vimshopaka`, `charts.vaiseshikamsa`, `charts.shadbala.grahas.graha`, `charts.shadbala.grahas.rupas`, `charts.shadbala.grahas.required_rupas`, `charts.shadbala.grahas.strong`, `charts.bhava_bala`, `charts.dasha_phala`, `charts.jaimini`, `charts.avakahada`, `charts.moment`, `charts.drawings`, `charts.dashas`, `readings`, `plans`, `sade_sati`, `gochar`, `hits`, `sarvatobhadra`, `dossier`, `dignities`, `fortitudes.scores`, `fortitudes.planets`, `fortitudes.almutens`, `lots.sect`, `lots.lots`, `considerations`, `perfections`, `matchings`, `svgs`, `kp.chart.planets`, `kp.significators`, `kp.ruling`, `prashna`, `remedies`, `lalkitab`, `rectification`, `varsha`, `tithi_pravesha`, `masa_pravesha`, `western` |
-| `chart.mundane` | 815 | 185 | 22.7% | the whole value |
-| `chart.rashifal` | 18 104 | 4873 | 26.9% | `period.first`, `period.last`, `period.instant`, `period.transits`, `period.retrograde`, `period.panchanga`, `period.readings.rashi`, `period.readings.saturn`, `period.readings.events`, `baseline`, `plans` |
-| `chart.relocated` | 1127 | 499 | 44.3% | the whole value |
-| `frame.positions` | 1469 | 907 | 61.7% | the whole value |
+| `chart.astrocartography` | 4336 | 3695 | 85.2% | the whole value |
+| `chart.disagreements` | 1561 | 879 | 56.3% | `otherProfile`, `at`, `compared`, `lagna`, `grahas`, `nakshatra`, `dashas`, `yogas` |
+| `chart.found` | 33 407 | 17 491 | 52.4% | `charts.foundation.instant`, `charts.foundation.place`, `charts.foundation.kind`, `charts.foundation.zodiac`, `charts.foundation.lagna_deg`, `charts.foundation.houses`, `charts.foundation.grahas.graha`, `charts.foundation.grahas.longitude_deg`, `charts.foundation.grahas.speed_deg_per_day`, `charts.foundation.grahas.placement`, `charts.foundation.grahas.house`, `charts.panchanga`, `charts.vargas`, `charts.state`, `charts.aspects`, `charts.points`, `charts.houses`, `charts.ashtakavarga`, `charts.vimshopaka`, `charts.vaiseshikamsa`, `charts.shadbala.grahas.graha`, `charts.shadbala.grahas.rupas`, `charts.shadbala.grahas.required_rupas`, `charts.shadbala.grahas.strong`, `charts.bhava_bala`, `charts.dasha_phala`, `charts.jaimini`, `charts.avakahada`, `charts.moment`, `charts.drawings`, `charts.dashas`, `readings`, `plans`, `sade_sati`, `gochar`, `hits`, `sarvatobhadra`, `dossier`, `dignities`, `fortitudes.scores`, `fortitudes.planets`, `fortitudes.almutens`, `lots.sect`, `lots.lots`, `considerations`, `perfections`, `matchings`, `svgs`, `kp.chart.planets`, `kp.significators`, `kp.ruling`, `prashna`, `remedies`, `lalkitab`, `rectification`, `varsha`, `tithi_pravesha`, `masa_pravesha`, `western` |
+| `chart.mundane` | 807 | 177 | 21.9% | the whole value |
+| `chart.rashifal` | 18 093 | 4862 | 26.9% | `period.first`, `period.last`, `period.instant`, `period.transits`, `period.retrograde`, `period.panchanga`, `period.readings.rashi`, `period.readings.saturn`, `period.readings.events`, `baseline`, `plans` |
+| `chart.relocated` | 1122 | 494 | 44.0% | the whole value |
+| `frame.positions` | 1475 | 913 | 61.9% | the whole value |
 | `geo.list` | 442 | 442 | 100.0% | the whole value |
 | `geo.names` | 316 | 316 | 100.0% | the whole value |
 | `geo.place` | 274 | 274 | 100.0% | the whole value |
@@ -113,14 +113,14 @@ value.
 | `naming.suggest` | 584 | 584 | 100.0% | the whole value |
 | `naming.syllables` | 1323 | 1323 | 100.0% | the whole value |
 | `numerology.profile` | 889 | 889 | 100.0% | the whole value |
-| `research.study` | 1477 | 848 | 57.4% | the whole value |
+| `research.study` | 1482 | 853 | 57.6% | the whole value |
 | `settings.diff` | 141 | 141 | 100.0% | the whole value |
 | `settings.explain` | 4951 | 4951 | 100.0% | the whole value |
 | `time.civil` | 263 | 263 | 100.0% | the whole value |
 | `time.convert` | 104 | 104 | 100.0% | the whole value |
 | `time.resolve` | 210 | 210 | 100.0% | the whole value |
-| `verify.claims` | 975 | 412 | 42.3% | the whole value |
-| `verify.issue` | 3659 | 322 | 8.8% | `answer`, `receipt.format`, `receipt.record`, `receipt.requestDigest`, `receipt.outputDigest`, `receipt.digest` |
+| `verify.claims` | 974 | 411 | 42.2% | the whole value |
+| `verify.issue` | 3658 | 321 | 8.8% | `answer`, `receipt.format`, `receipt.record`, `receipt.requestDigest`, `receipt.outputDigest`, `receipt.digest` |
 | `verify.receipt` | 335 | 335 | 100.0% | the whole value |
 
 ## What each brief leaves out
@@ -167,10 +167,10 @@ marked.
 - `almanac.cells`: `cells` 13 408 (kept).
 - `almanac.changes`: `points` 101 (kept), `window` 32 (kept).
 - `almanac.daySeries`: `windows` 6638 (kept), `date` 77 (kept), `nextSunrise` 14 (kept), `sunset` 13 (kept), `sunrise` 12 (kept).
-- `almanac.days`: `sky` 96 798 (kept), `muhurta` 33 895 (kept), `days` 16 124 (kept), `years` 2520 (kept), `festivals` 1358 (kept), `nepalSambat` 979 (kept), `eclipses` 701 (kept), `dayHashes` 109.
+- `almanac.days`: `sky` 96 794 (kept), `muhurta` 33 897 (kept), `days` 16 124 (kept), `years` 2516 (kept), `festivals` 1361 (kept), `nepalSambat` 975 (kept), `eclipses` 701 (kept), `dayHashes` 126.
 - `almanac.deathTime`: `death` 88 (kept), `cremation` 86 (kept), `table` 10 (kept), `rites` 7 (kept).
-- `almanac.digest`: `base64` 2688, `seal` 41 (kept), `format` 6 (kept), `size` 6 (kept), `days` 5 (kept).
-- `almanac.disagreements`: `festivals` 963 (kept), `days` 927 (kept).
+- `almanac.digest`: `base64` 2683, `seal` 41 (kept), `format` 6 (kept), `size` 6 (kept), `days` 5 (kept).
+- `almanac.disagreements`: `festivals` 965 (kept), `days` 926 (kept).
 - `almanac.elect`: `windows` 1467 (kept), `unjudged` 122 (kept), `ranking` 9 (kept), `windowsBlackedOut` 9 (kept), `closed` 7 (kept), `daysJudged` 7 (kept), `daysCut` 6 (kept).
 - `almanac.festivalPack`: `rules` 3499 (kept), `pack` 11 (kept).
 - `almanac.festival_calendar`: .
@@ -195,7 +195,7 @@ marked.
 - `almanac.sunCrossings`: `altitudes` 428 (kept), `date` 154 (kept).
 - `chart.astrocartography`: `lines` 3494 (kept), `greenwichRamcDeg` 14 (kept), `obliquityDeg` 13 (kept), `projection` 12 (kept), `instant` 10 (kept), `toleranceDeg` 10 (kept), `latitudeLimitDeg` 8 (kept), `stepDeg` 6 (kept).
 - `chart.disagreements`: `dashas` 387 (kept), `yogas` 157 (kept), `lagna` 96 (kept), `nakshatra` 83 (kept), `otherSettingsHash` 47, `otherProfile` 15 (kept), `at` 9 (kept), `grahas` 7 (kept), `compared` 6 (kept).
-- `chart.found`: `charts` 12 057 (kept), `kp` 10 476 (kept), `fortitudes` 6979 (kept), `lots` 1719 (kept), `western` 930 (kept), `varsha` 251 (kept), `hashes` 90, `tithi_pravesha` 10 (kept), `considerations` 9 (kept), `masa_pravesha` 9 (kept), `rectification` 9 (kept), `sarvatobhadra` 9 (kept), `dignities` 8 (kept), `matchings` 8 (kept), `perfections` 8 (kept), `sade_sati` 8 (kept), `dossier` 7 (kept), `gochar` 7 (kept), `lalkitab` 7 (kept), `plans` 7 (kept), `prashna` 7 (kept), `readings` 7 (kept), `remedies` 7 (kept), `hits` 6 (kept), `svgs` 6 (kept).
+- `chart.found`: `charts` 12 057 (kept), `kp` 10 476 (kept), `fortitudes` 6979 (kept), `lots` 1719 (kept), `western` 930 (kept), `varsha` 251 (kept), `hashes` 75, `tithi_pravesha` 10 (kept), `considerations` 9 (kept), `masa_pravesha` 9 (kept), `rectification` 9 (kept), `sarvatobhadra` 9 (kept), `dignities` 8 (kept), `matchings` 8 (kept), `perfections` 8 (kept), `sade_sati` 8 (kept), `dossier` 7 (kept), `gochar` 7 (kept), `lalkitab` 7 (kept), `plans` 7 (kept), `prashna` 7 (kept), `readings` 7 (kept), `remedies` 7 (kept), `hits` 6 (kept), `svgs` 6 (kept).
 - `chart.mundane`: `instant` 12 (kept), `kind` 12 (kept), `latitudeDeg` 10 (kept), `longitudeDeg` 9 (kept), `utcOffsetSeconds` 9 (kept), `altitudeM` 8 (kept).
 - `chart.rashifal`: `period` 13 587 (kept), `baseline` 3711 (kept).
 - `chart.relocated`: `places` 353 (kept), `obliquityDeg` 13 (kept), `instant` 10 (kept).
@@ -213,4 +213,4 @@ marked.
 - `research.study`: `rows` 733 (kept).
 - `settings.explain`: `knobs` 4881 (kept), `settingsHash` 45 (kept), `profile` 14 (kept).
 - `verify.claims`: `claims` 297 (kept).
-- `verify.issue`: `receipt` 3502 (kept), `answer` 147 (kept).
+- `verify.issue`: `receipt` 3501 (kept), `answer` 147 (kept).
