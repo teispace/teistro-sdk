@@ -4,32 +4,29 @@ The living tracker. Read this first in any session; update it before ending
 one. It answers four questions: what is done, what is being done now, what
 comes next, and what happened in each session.
 
-## Read this first: rc.16 is one release (2026-12-22)
+## Read this first: rc.17 is the geo pin's fix, the packs are rc.18 (2026-12-23)
 
-Work resumed on 2026-12-22. This block supersedes the handover of 2026-12-21 below where they
-disagree, above all its split into rc.16, rc.17 and rc.18.
+**v1.0.0-rc.16 is tagged** (2026-12-23, `d8415b0bd`,
+[#579](https://github.com/teispace/teistro-sdk/pull/579)). It holds everything the handover of
+2026-12-21 below had split into rc.16, rc.17 and rc.18, except the packs. This block supersedes
+that handover where they disagree.
 
-**The plan.** `release/rc.16` ([#579](https://github.com/teispace/teistro-sdk/pull/579)) carries
-everything that was finished for the three releases:
-- the consumer's W0 and W1;
-- [#578](https://github.com/teispace/teistro-sdk/pull/578)'s batch, which #579 now contains;
-- #529 (rites), #531 and #542 (rashifal), #535 and #580 (holidays), and #538's two new days;
-- #537's two last findings: C2452 is settled, C2453 is open, and neither changes a rule.
+**v1.0.0-rc.17 is rc.16 and one fix**, released alone on the maintainer's decision
+([#582](https://github.com/teispace/teistro-sdk/pull/582)). The geo adapter asks for teigeodata
+1.5 or a later 1.x, where rc.16 asked for exactly 1.3.0 and gave a consumer on a later one two
+engines ([#581](https://github.com/teispace/teistro-sdk/issues/581)).
+`xtask/geo-one-engine.sh`, in verify, holds it.
 
-**Moved to rc.17:** the packs, #539 and #540. #539's first part is on `feat/change-packs`: a
-packed day equals the computed day exactly over 125 days at three places, and a year takes about
-5 KB. In an unoptimised test build a day took 4.3 ms from the pack against 6.5 ms computed, so
-the target of 0.1 ms needs an optimised measurement and probably #540's sunrise packs as well.
-The pack has no public interface yet.
+**Next, rc.18: the packs**, [#539](https://github.com/teispace/teistro-sdk/issues/539) and
+[#540](https://github.com/teispace/teistro-sdk/issues/540), on `feat/change-packs`, whose copy of
+this page says where they stand.
 
-**To finish rc.16:**
-1. apply `regen.yml`'s patch, and commit it;
-2. bring `panchanga` back over its branch coverage floor of 87%;
-3. dispatch `verify.yml` on the branch, and fix what it finds in one pass;
-4. run the adapter gate (`06-cicd/adapter-gate.md`);
-5. merge, run `verified.sh`, tag, re-pin Teimeris and tell the consumer, as listed below.
+**Still open on Nepal's festivals.** [#537](https://github.com/teispace/teistro-sdk/issues/537):
+C2453 is open and changes no rule. [#538](https://github.com/teispace/teistro-sdk/issues/538):
+the coverage count is to be measured again.
 
-1.0.0 follows rc.17: #545's checklist, and a decision on #541's low-end phone recording.
+1.0.0 follows rc.18: [#545](https://github.com/teispace/teistro-sdk/issues/545)'s checklist, and a
+decision on [#541](https://github.com/teispace/teistro-sdk/issues/541)'s low-end phone recording.
 
 ## The handover of 2026-12-21
 
