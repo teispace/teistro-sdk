@@ -41,7 +41,7 @@ use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Ut1, Utc};
 use teistro_port_ephemeris::{Body, Centre, Frame, Lattice, Quantity};
 
-use crate::change_pack::{ChangePack, Stream};
+use crate::change_pack::{ChangePack, STREAM_COUNT, Stream};
 use crate::span::Span;
 
 /// The longest a member of any limb can run, days.
@@ -1108,7 +1108,7 @@ impl RangeCrossings {
         if window.from.get() < run.from.get() || run.to.get() < window.to.get() {
             return None;
         }
-        let [elongation, nakshatra, yoga, moon_signs, sun_signs] = pack.streams();
+        let [elongation, nakshatra, yoga, moon_signs, sun_signs, _] = pack.streams();
         let mut middles = BTreeMap::new();
         // One stream's crossings over the window widened by `reach`, each
         // with its boundary; every `every`th boundary from the circle's
@@ -1165,8 +1165,9 @@ impl RangeCrossings {
         })
     }
 
-    /// These crossings as a pack's streams, for its writer.
-    pub(crate) fn streams(&self) -> [Stream; 5] {
+    /// These crossings and the run's new moons ([`new_moons`]) as a pack's
+    /// streams, for its writer.
+    pub(crate) fn streams(&self, new_moons: Vec<f64>) -> [Stream; STREAM_COUNT] {
         let placed = |found: &[(f64, f64)], places: u32| Stream {
             first: found
                 .first()
@@ -1189,6 +1190,10 @@ impl RangeCrossings {
             placed(&self.yoga, 27),
             signs(Body::Moon, &self.moon_signs),
             signs(Body::Sun, &self.sun_signs),
+            Stream {
+                first: 0,
+                at: new_moons,
+            },
         ]
     }
 
@@ -2141,6 +2146,40 @@ pub fn lunar_month_cut<S: Longitudes + ?Sized>(
         clipped: Clipped::of(before.is_some(), after.is_some()),
         before,
         after,
+    })
+}
+
+/// Every new moon a day of the run could open or close its month with, on
+/// the grid [`lunar_month_cut`] searches, so to the same bits.
+pub(crate) fn new_moons<S: Longitudes + ?Sized>(
+    tropical: &S,
+    run: Interval,
+    zodiac: Zodiac,
+) -> Result<Vec<f64>, Error> {
+    let source = Sidereal::over(tropical, zodiac);
+    let events = Search::new(&source, Quantity::ELONGATION, Lattice::single(0.0)).between(
+        JulianDay::<Ut1>::literal(run.from.get() - SYNODIC_SEARCH_DAYS),
+        JulianDay::<Ut1>::literal(run.to.get() + SYNODIC_SEARCH_DAYS),
+    )?;
+    Ok(events.iter().map(|event| event.instant.get()).collect())
+}
+
+/// [`lunar_month_cut`] read from a pack: `None` where the pack's run does
+/// not hold the window's start, or the coverage cut one of its new moons.
+pub(crate) fn lunar_month_packed(pack: &ChangePack, window: Interval) -> Option<MonthCut> {
+    let (run, from) = (pack.run(), window.from.get());
+    if from < run.from.get() || run.to.get() < from {
+        return None;
+    }
+    let [.., new_moons] = pack.streams();
+    let next = new_moons.at.partition_point(|at| *at <= from);
+    let opened = *new_moons.at.get(next.checked_sub(1)?)?;
+    let closed = *new_moons.at.get(next)?;
+    Some(MonthCut {
+        span: Interval::literal(opened, closed),
+        clipped: None,
+        before: None,
+        after: None,
     })
 }
 
