@@ -369,7 +369,7 @@ class Kind(Member):
     rule_basis = 177
     """What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited."""
 
-    muhurta = 178
+    muhurta_name = 178
     """The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52)."""
 
 
@@ -4504,8 +4504,8 @@ class RuleBasis(Catalogued):
     """
 
 
-class Muhurta(Catalogued):
-    """The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52). Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA << 16) | member`."""
+class MuhurtaName(Catalogued):
+    """The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52). Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA_NAME << 16) | member`."""
 
     GIRISHA = 0
     """The daylight's muhurta 1: Shiva as Girisha"""
@@ -6927,7 +6927,7 @@ _KEYS: dict[str, dict[int, str]] = {
         175: "vela",
         176: "nakshatra_symbol",
         177: "rule_basis",
-        178: "muhurta",
+        178: "muhurta_name",
     },
     "Graha": {
         0: "SUN",
@@ -8306,7 +8306,7 @@ _KEYS: dict[str, dict[int, str]] = {
         2: "PUBLISHED_ONLY",
         -1: "UNKNOWN",
     },
-    "Muhurta": {
+    "MuhurtaName": {
         0: "GIRISHA",
         1: "SARPA",
         2: "MITRA",
@@ -9136,5 +9136,5 @@ _KINDS: dict[str, str] = {
     "Vela": "vela",
     "NakshatraSymbol": "nakshatra_symbol",
     "RuleBasis": "rule_basis",
-    "Muhurta": "muhurta",
+    "MuhurtaName": "muhurta_name",
 }

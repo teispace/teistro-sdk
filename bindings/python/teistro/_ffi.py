@@ -122,7 +122,7 @@ from .catalogue import (
     MoonEvent,
     MoonPhase,
     Motion,
-    Muhurta,
+    MuhurtaName,
     MuhurtaNature,
     MuhurtaRite,
     MuhurtaYoga,

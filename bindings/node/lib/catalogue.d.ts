@@ -353,7 +353,7 @@ export type Kind =
   | 'vela'
   | 'nakshatra_symbol'
   | 'rule_basis'
-  | 'muhurta';
+  | 'muhurta_name';
 
 /** Every Kind by name; the values are the strings the union accepts. */
 export declare const Kind: {
@@ -748,7 +748,7 @@ export declare const Kind: {
   /**
    * The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52).
    */
-  readonly Muhurta: 'muhurta';
+  readonly MuhurtaName: 'muhurta_name';
 };
 
 /**
@@ -7546,170 +7546,170 @@ export declare const RuleBasis: {
 export declare const RuleBasisById: ReadonlyMap<number, RuleBasis>;
 
 /**
- * The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52). Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA << 16) | member`.
+ * The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52). Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA_NAME << 16) | member`.
  */
-export type Muhurta =
-  | 'muhurta.GIRISHA'
-  | 'muhurta.SARPA'
-  | 'muhurta.MITRA'
-  | 'muhurta.PITRU'
-  | 'muhurta.VASU'
-  | 'muhurta.AMBU'
-  | 'muhurta.VISHVEDEVA'
-  | 'muhurta.ABHIJIT'
-  | 'muhurta.VIDHATA'
-  | 'muhurta.INDRA'
-  | 'muhurta.INDRAGNI'
-  | 'muhurta.NIRRITI'
-  | 'muhurta.VARUNA'
-  | 'muhurta.ARYAMAN'
-  | 'muhurta.BHAGA'
-  | 'muhurta.SHIVA'
-  | 'muhurta.AJAPADA'
-  | 'muhurta.AHIRBUDHNYA'
-  | 'muhurta.PUSHAN'
-  | 'muhurta.ASHVIN'
-  | 'muhurta.YAMA'
-  | 'muhurta.AGNI'
-  | 'muhurta.BRAHMA'
-  | 'muhurta.CHANDRA'
-  | 'muhurta.ADITI'
-  | 'muhurta.BRIHASPATI'
-  | 'muhurta.VISHNU'
-  | 'muhurta.ARKA'
-  | 'muhurta.TVASHTA'
-  | 'muhurta.VAYU'
+export type MuhurtaName =
+  | 'muhurta_name.GIRISHA'
+  | 'muhurta_name.SARPA'
+  | 'muhurta_name.MITRA'
+  | 'muhurta_name.PITRU'
+  | 'muhurta_name.VASU'
+  | 'muhurta_name.AMBU'
+  | 'muhurta_name.VISHVEDEVA'
+  | 'muhurta_name.ABHIJIT'
+  | 'muhurta_name.VIDHATA'
+  | 'muhurta_name.INDRA'
+  | 'muhurta_name.INDRAGNI'
+  | 'muhurta_name.NIRRITI'
+  | 'muhurta_name.VARUNA'
+  | 'muhurta_name.ARYAMAN'
+  | 'muhurta_name.BHAGA'
+  | 'muhurta_name.SHIVA'
+  | 'muhurta_name.AJAPADA'
+  | 'muhurta_name.AHIRBUDHNYA'
+  | 'muhurta_name.PUSHAN'
+  | 'muhurta_name.ASHVIN'
+  | 'muhurta_name.YAMA'
+  | 'muhurta_name.AGNI'
+  | 'muhurta_name.BRAHMA'
+  | 'muhurta_name.CHANDRA'
+  | 'muhurta_name.ADITI'
+  | 'muhurta_name.BRIHASPATI'
+  | 'muhurta_name.VISHNU'
+  | 'muhurta_name.ARKA'
+  | 'muhurta_name.TVASHTA'
+  | 'muhurta_name.VAYU'
   | 'unknown';
 
-/** Every Muhurta by name; the values are the strings the union accepts. */
-export declare const Muhurta: {
+/** Every MuhurtaName by name; the values are the strings the union accepts. */
+export declare const MuhurtaName: {
   /**
    * The daylight's muhurta 1: Shiva as Girisha
    */
-  readonly Girisha: 'muhurta.GIRISHA';
+  readonly Girisha: 'muhurta_name.GIRISHA';
   /**
    * The daylight's muhurta 2: the serpents (Bhujaga)
    */
-  readonly Sarpa: 'muhurta.SARPA';
+  readonly Sarpa: 'muhurta_name.SARPA';
   /**
    * The daylight's muhurta 3: Mitra
    */
-  readonly Mitra: 'muhurta.MITRA';
+  readonly Mitra: 'muhurta_name.MITRA';
   /**
    * The daylight's muhurta 4: the fathers
    */
-  readonly Pitru: 'muhurta.PITRU';
+  readonly Pitru: 'muhurta_name.PITRU';
   /**
    * The daylight's muhurta 5: the Vasus
    */
-  readonly Vasu: 'muhurta.VASU';
+  readonly Vasu: 'muhurta_name.VASU';
   /**
    * The daylight's muhurta 6: the waters
    */
-  readonly Ambu: 'muhurta.AMBU';
+  readonly Ambu: 'muhurta_name.AMBU';
   /**
    * The daylight's muhurta 7: the Vishvedevas
    */
-  readonly Vishvedeva: 'muhurta.VISHVEDEVA';
+  readonly Vishvedeva: 'muhurta_name.VISHVEDEVA';
   /**
    * The daylight's muhurta 8: Abhijit, about midday
    */
-  readonly Abhijit: 'muhurta.ABHIJIT';
+  readonly Abhijit: 'muhurta_name.ABHIJIT';
   /**
    * The daylight's muhurta 9: Brahma as Vidhata
    */
-  readonly Vidhata: 'muhurta.VIDHATA';
+  readonly Vidhata: 'muhurta_name.VIDHATA';
   /**
    * The daylight's muhurta 10: Indra
    */
-  readonly Indra: 'muhurta.INDRA';
+  readonly Indra: 'muhurta_name.INDRA';
   /**
    * The daylight's muhurta 11: Indra and Agni together
    */
-  readonly Indragni: 'muhurta.INDRAGNI';
+  readonly Indragni: 'muhurta_name.INDRAGNI';
   /**
    * The daylight's muhurta 12: Nirriti, the rakshasa
    */
-  readonly Nirriti: 'muhurta.NIRRITI';
+  readonly Nirriti: 'muhurta_name.NIRRITI';
   /**
    * The daylight's muhurta 13: Varuna, lord of the waters
    */
-  readonly Varuna: 'muhurta.VARUNA';
+  readonly Varuna: 'muhurta_name.VARUNA';
   /**
    * The daylight's muhurta 14: Aryaman
    */
-  readonly Aryaman: 'muhurta.ARYAMAN';
+  readonly Aryaman: 'muhurta_name.ARYAMAN';
   /**
    * The daylight's muhurta 15: Bhaga
    */
-  readonly Bhaga: 'muhurta.BHAGA';
+  readonly Bhaga: 'muhurta_name.BHAGA';
   /**
    * The night's muhurta 1: Shiva
    */
-  readonly Shiva: 'muhurta.SHIVA';
+  readonly Shiva: 'muhurta_name.SHIVA';
   /**
    * The night's muhurta 2: Ajapada, the lord of Purva Bhadrapada
    */
-  readonly Ajapada: 'muhurta.AJAPADA';
+  readonly Ajapada: 'muhurta_name.AJAPADA';
   /**
    * The night's muhurta 3: Ahirbudhnya, the lord of Uttara Bhadrapada
    */
-  readonly Ahirbudhnya: 'muhurta.AHIRBUDHNYA';
+  readonly Ahirbudhnya: 'muhurta_name.AHIRBUDHNYA';
   /**
    * The night's muhurta 4: Pushan, the lord of Revati
    */
-  readonly Pushan: 'muhurta.PUSHAN';
+  readonly Pushan: 'muhurta_name.PUSHAN';
   /**
    * The night's muhurta 5: the Ashvins, the lords of Ashwini
    */
-  readonly Ashvin: 'muhurta.ASHVIN';
+  readonly Ashvin: 'muhurta_name.ASHVIN';
   /**
    * The night's muhurta 6: Yama, the lord of Bharani
    */
-  readonly Yama: 'muhurta.YAMA';
+  readonly Yama: 'muhurta_name.YAMA';
   /**
    * The night's muhurta 7: Agni, the lord of Krittika
    */
-  readonly Agni: 'muhurta.AGNI';
+  readonly Agni: 'muhurta_name.AGNI';
   /**
    * The night's muhurta 8: Brahma, the lord of Rohini
    */
-  readonly Brahma: 'muhurta.BRAHMA';
+  readonly Brahma: 'muhurta_name.BRAHMA';
   /**
    * The night's muhurta 9: the Moon, the lord of Mrigashira
    */
-  readonly Chandra: 'muhurta.CHANDRA';
+  readonly Chandra: 'muhurta_name.CHANDRA';
   /**
    * The night's muhurta 10: Aditi
    */
-  readonly Aditi: 'muhurta.ADITI';
+  readonly Aditi: 'muhurta_name.ADITI';
   /**
    * The night's muhurta 11: Brihaspati (Jiva)
    */
-  readonly Brihaspati: 'muhurta.BRIHASPATI';
+  readonly Brihaspati: 'muhurta_name.BRIHASPATI';
   /**
    * The night's muhurta 12: Vishnu
    */
-  readonly Vishnu: 'muhurta.VISHNU';
+  readonly Vishnu: 'muhurta_name.VISHNU';
   /**
    * The night's muhurta 13: the Sun (Arka)
    */
-  readonly Arka: 'muhurta.ARKA';
+  readonly Arka: 'muhurta_name.ARKA';
   /**
    * The night's muhurta 14: Tvashta
    */
-  readonly Tvashta: 'muhurta.TVASHTA';
+  readonly Tvashta: 'muhurta_name.TVASHTA';
   /**
    * The night's muhurta 15: Vayu (Marut)
    */
-  readonly Vayu: 'muhurta.VAYU';
+  readonly Vayu: 'muhurta_name.VAYU';
 };
 
 /**
- * Every Muhurta by the id the boundary carries, so a column of ids or a
+ * Every MuhurtaName by the id the boundary carries, so a column of ids or a
  * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
  */
-export declare const MuhurtaById: ReadonlyMap<number, Muhurta>;
+export declare const MuhurtaNameById: ReadonlyMap<number, MuhurtaName>;
 
 /**
  * The status of a call, with the code it has at the C boundary.

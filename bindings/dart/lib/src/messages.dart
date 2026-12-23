@@ -1628,39 +1628,39 @@ enum ModalityKey {
   final String key;
 }
 
-enum MuhurtaKey {
-  girisha('muhurta.GIRISHA'),
-  sarpa('muhurta.SARPA'),
-  mitra('muhurta.MITRA'),
-  pitru('muhurta.PITRU'),
-  vasu('muhurta.VASU'),
-  ambu('muhurta.AMBU'),
-  vishvedeva('muhurta.VISHVEDEVA'),
-  abhijit('muhurta.ABHIJIT'),
-  vidhata('muhurta.VIDHATA'),
-  indra('muhurta.INDRA'),
-  indragni('muhurta.INDRAGNI'),
-  nirriti('muhurta.NIRRITI'),
-  varuna('muhurta.VARUNA'),
-  aryaman('muhurta.ARYAMAN'),
-  bhaga('muhurta.BHAGA'),
-  shiva('muhurta.SHIVA'),
-  ajapada('muhurta.AJAPADA'),
-  ahirbudhnya('muhurta.AHIRBUDHNYA'),
-  pushan('muhurta.PUSHAN'),
-  ashvin('muhurta.ASHVIN'),
-  yama('muhurta.YAMA'),
-  agni('muhurta.AGNI'),
-  brahma('muhurta.BRAHMA'),
-  chandra('muhurta.CHANDRA'),
-  aditi('muhurta.ADITI'),
-  brihaspati('muhurta.BRIHASPATI'),
-  vishnu('muhurta.VISHNU'),
-  arka('muhurta.ARKA'),
-  tvashta('muhurta.TVASHTA'),
-  vayu('muhurta.VAYU');
+enum MuhurtaNameKey {
+  girisha('muhurta_name.GIRISHA'),
+  sarpa('muhurta_name.SARPA'),
+  mitra('muhurta_name.MITRA'),
+  pitru('muhurta_name.PITRU'),
+  vasu('muhurta_name.VASU'),
+  ambu('muhurta_name.AMBU'),
+  vishvedeva('muhurta_name.VISHVEDEVA'),
+  abhijit('muhurta_name.ABHIJIT'),
+  vidhata('muhurta_name.VIDHATA'),
+  indra('muhurta_name.INDRA'),
+  indragni('muhurta_name.INDRAGNI'),
+  nirriti('muhurta_name.NIRRITI'),
+  varuna('muhurta_name.VARUNA'),
+  aryaman('muhurta_name.ARYAMAN'),
+  bhaga('muhurta_name.BHAGA'),
+  shiva('muhurta_name.SHIVA'),
+  ajapada('muhurta_name.AJAPADA'),
+  ahirbudhnya('muhurta_name.AHIRBUDHNYA'),
+  pushan('muhurta_name.PUSHAN'),
+  ashvin('muhurta_name.ASHVIN'),
+  yama('muhurta_name.YAMA'),
+  agni('muhurta_name.AGNI'),
+  brahma('muhurta_name.BRAHMA'),
+  chandra('muhurta_name.CHANDRA'),
+  aditi('muhurta_name.ADITI'),
+  brihaspati('muhurta_name.BRIHASPATI'),
+  vishnu('muhurta_name.VISHNU'),
+  arka('muhurta_name.ARKA'),
+  tvashta('muhurta_name.TVASHTA'),
+  vayu('muhurta_name.VAYU');
 
-  const MuhurtaKey(this.key);
+  const MuhurtaNameKey(this.key);
 
   final String key;
 }
@@ -5295,41 +5295,41 @@ final class MessagesSdkEntityModality {
   EntityForms get sthira => _r.entity('modality.STHIRA');
 }
 
-final class MessagesSdkEntityMuhurta {
-  const MessagesSdkEntityMuhurta(this._r);
+final class MessagesSdkEntityMuhurtaName {
+  const MessagesSdkEntityMuhurtaName(this._r);
 
   final Renderer _r;
 
-  EntityForms get abhijit => _r.entity('muhurta.ABHIJIT');
-  EntityForms get aditi => _r.entity('muhurta.ADITI');
-  EntityForms get agni => _r.entity('muhurta.AGNI');
-  EntityForms get ahirbudhnya => _r.entity('muhurta.AHIRBUDHNYA');
-  EntityForms get ajapada => _r.entity('muhurta.AJAPADA');
-  EntityForms get ambu => _r.entity('muhurta.AMBU');
-  EntityForms get arka => _r.entity('muhurta.ARKA');
-  EntityForms get aryaman => _r.entity('muhurta.ARYAMAN');
-  EntityForms get ashvin => _r.entity('muhurta.ASHVIN');
-  EntityForms get bhaga => _r.entity('muhurta.BHAGA');
-  EntityForms get brahma => _r.entity('muhurta.BRAHMA');
-  EntityForms get brihaspati => _r.entity('muhurta.BRIHASPATI');
-  EntityForms get chandra => _r.entity('muhurta.CHANDRA');
-  EntityForms get girisha => _r.entity('muhurta.GIRISHA');
-  EntityForms get indra => _r.entity('muhurta.INDRA');
-  EntityForms get indragni => _r.entity('muhurta.INDRAGNI');
-  EntityForms get mitra => _r.entity('muhurta.MITRA');
-  EntityForms get nirriti => _r.entity('muhurta.NIRRITI');
-  EntityForms get pitru => _r.entity('muhurta.PITRU');
-  EntityForms get pushan => _r.entity('muhurta.PUSHAN');
-  EntityForms get sarpa => _r.entity('muhurta.SARPA');
-  EntityForms get shiva => _r.entity('muhurta.SHIVA');
-  EntityForms get tvashta => _r.entity('muhurta.TVASHTA');
-  EntityForms get varuna => _r.entity('muhurta.VARUNA');
-  EntityForms get vasu => _r.entity('muhurta.VASU');
-  EntityForms get vayu => _r.entity('muhurta.VAYU');
-  EntityForms get vidhata => _r.entity('muhurta.VIDHATA');
-  EntityForms get vishnu => _r.entity('muhurta.VISHNU');
-  EntityForms get vishvedeva => _r.entity('muhurta.VISHVEDEVA');
-  EntityForms get yama => _r.entity('muhurta.YAMA');
+  EntityForms get abhijit => _r.entity('muhurta_name.ABHIJIT');
+  EntityForms get aditi => _r.entity('muhurta_name.ADITI');
+  EntityForms get agni => _r.entity('muhurta_name.AGNI');
+  EntityForms get ahirbudhnya => _r.entity('muhurta_name.AHIRBUDHNYA');
+  EntityForms get ajapada => _r.entity('muhurta_name.AJAPADA');
+  EntityForms get ambu => _r.entity('muhurta_name.AMBU');
+  EntityForms get arka => _r.entity('muhurta_name.ARKA');
+  EntityForms get aryaman => _r.entity('muhurta_name.ARYAMAN');
+  EntityForms get ashvin => _r.entity('muhurta_name.ASHVIN');
+  EntityForms get bhaga => _r.entity('muhurta_name.BHAGA');
+  EntityForms get brahma => _r.entity('muhurta_name.BRAHMA');
+  EntityForms get brihaspati => _r.entity('muhurta_name.BRIHASPATI');
+  EntityForms get chandra => _r.entity('muhurta_name.CHANDRA');
+  EntityForms get girisha => _r.entity('muhurta_name.GIRISHA');
+  EntityForms get indra => _r.entity('muhurta_name.INDRA');
+  EntityForms get indragni => _r.entity('muhurta_name.INDRAGNI');
+  EntityForms get mitra => _r.entity('muhurta_name.MITRA');
+  EntityForms get nirriti => _r.entity('muhurta_name.NIRRITI');
+  EntityForms get pitru => _r.entity('muhurta_name.PITRU');
+  EntityForms get pushan => _r.entity('muhurta_name.PUSHAN');
+  EntityForms get sarpa => _r.entity('muhurta_name.SARPA');
+  EntityForms get shiva => _r.entity('muhurta_name.SHIVA');
+  EntityForms get tvashta => _r.entity('muhurta_name.TVASHTA');
+  EntityForms get varuna => _r.entity('muhurta_name.VARUNA');
+  EntityForms get vasu => _r.entity('muhurta_name.VASU');
+  EntityForms get vayu => _r.entity('muhurta_name.VAYU');
+  EntityForms get vidhata => _r.entity('muhurta_name.VIDHATA');
+  EntityForms get vishnu => _r.entity('muhurta_name.VISHNU');
+  EntityForms get vishvedeva => _r.entity('muhurta_name.VISHVEDEVA');
+  EntityForms get yama => _r.entity('muhurta_name.YAMA');
 }
 
 final class MessagesSdkEntityMuhurtaNature {
@@ -6738,7 +6738,7 @@ final class MessagesSdkEntity {
   MessagesSdkEntityLunarEclipseKind get lunarEclipseKind => MessagesSdkEntityLunarEclipseKind(_r);
   MessagesSdkEntityMasa get masa => MessagesSdkEntityMasa(_r);
   MessagesSdkEntityModality get modality => MessagesSdkEntityModality(_r);
-  MessagesSdkEntityMuhurta get muhurta => MessagesSdkEntityMuhurta(_r);
+  MessagesSdkEntityMuhurtaName get muhurtaName => MessagesSdkEntityMuhurtaName(_r);
   MessagesSdkEntityMuhurtaNature get muhurtaNature => MessagesSdkEntityMuhurtaNature(_r);
   MessagesSdkEntityMuhurtaRite get muhurtaRite => MessagesSdkEntityMuhurtaRite(_r);
   MessagesSdkEntityMuhurtaYoga get muhurtaYoga => MessagesSdkEntityMuhurtaYoga(_r);

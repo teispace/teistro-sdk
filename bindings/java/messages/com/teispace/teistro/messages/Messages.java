@@ -1846,72 +1846,72 @@ public final class Messages {
         }
     }
 
-    /** A `muhurta` as a message names it: the full catalogue key. */
-    public enum MuhurtaKey {
-        /** `muhurta.GIRISHA`. */
-        GIRISHA("muhurta.GIRISHA"),
-        /** `muhurta.SARPA`. */
-        SARPA("muhurta.SARPA"),
-        /** `muhurta.MITRA`. */
-        MITRA("muhurta.MITRA"),
-        /** `muhurta.PITRU`. */
-        PITRU("muhurta.PITRU"),
-        /** `muhurta.VASU`. */
-        VASU("muhurta.VASU"),
-        /** `muhurta.AMBU`. */
-        AMBU("muhurta.AMBU"),
-        /** `muhurta.VISHVEDEVA`. */
-        VISHVEDEVA("muhurta.VISHVEDEVA"),
-        /** `muhurta.ABHIJIT`. */
-        ABHIJIT("muhurta.ABHIJIT"),
-        /** `muhurta.VIDHATA`. */
-        VIDHATA("muhurta.VIDHATA"),
-        /** `muhurta.INDRA`. */
-        INDRA("muhurta.INDRA"),
-        /** `muhurta.INDRAGNI`. */
-        INDRAGNI("muhurta.INDRAGNI"),
-        /** `muhurta.NIRRITI`. */
-        NIRRITI("muhurta.NIRRITI"),
-        /** `muhurta.VARUNA`. */
-        VARUNA("muhurta.VARUNA"),
-        /** `muhurta.ARYAMAN`. */
-        ARYAMAN("muhurta.ARYAMAN"),
-        /** `muhurta.BHAGA`. */
-        BHAGA("muhurta.BHAGA"),
-        /** `muhurta.SHIVA`. */
-        SHIVA("muhurta.SHIVA"),
-        /** `muhurta.AJAPADA`. */
-        AJAPADA("muhurta.AJAPADA"),
-        /** `muhurta.AHIRBUDHNYA`. */
-        AHIRBUDHNYA("muhurta.AHIRBUDHNYA"),
-        /** `muhurta.PUSHAN`. */
-        PUSHAN("muhurta.PUSHAN"),
-        /** `muhurta.ASHVIN`. */
-        ASHVIN("muhurta.ASHVIN"),
-        /** `muhurta.YAMA`. */
-        YAMA("muhurta.YAMA"),
-        /** `muhurta.AGNI`. */
-        AGNI("muhurta.AGNI"),
-        /** `muhurta.BRAHMA`. */
-        BRAHMA("muhurta.BRAHMA"),
-        /** `muhurta.CHANDRA`. */
-        CHANDRA("muhurta.CHANDRA"),
-        /** `muhurta.ADITI`. */
-        ADITI("muhurta.ADITI"),
-        /** `muhurta.BRIHASPATI`. */
-        BRIHASPATI("muhurta.BRIHASPATI"),
-        /** `muhurta.VISHNU`. */
-        VISHNU("muhurta.VISHNU"),
-        /** `muhurta.ARKA`. */
-        ARKA("muhurta.ARKA"),
-        /** `muhurta.TVASHTA`. */
-        TVASHTA("muhurta.TVASHTA"),
-        /** `muhurta.VAYU`. */
-        VAYU("muhurta.VAYU");
+    /** A `muhurta_name` as a message names it: the full catalogue key. */
+    public enum MuhurtaNameKey {
+        /** `muhurta_name.GIRISHA`. */
+        GIRISHA("muhurta_name.GIRISHA"),
+        /** `muhurta_name.SARPA`. */
+        SARPA("muhurta_name.SARPA"),
+        /** `muhurta_name.MITRA`. */
+        MITRA("muhurta_name.MITRA"),
+        /** `muhurta_name.PITRU`. */
+        PITRU("muhurta_name.PITRU"),
+        /** `muhurta_name.VASU`. */
+        VASU("muhurta_name.VASU"),
+        /** `muhurta_name.AMBU`. */
+        AMBU("muhurta_name.AMBU"),
+        /** `muhurta_name.VISHVEDEVA`. */
+        VISHVEDEVA("muhurta_name.VISHVEDEVA"),
+        /** `muhurta_name.ABHIJIT`. */
+        ABHIJIT("muhurta_name.ABHIJIT"),
+        /** `muhurta_name.VIDHATA`. */
+        VIDHATA("muhurta_name.VIDHATA"),
+        /** `muhurta_name.INDRA`. */
+        INDRA("muhurta_name.INDRA"),
+        /** `muhurta_name.INDRAGNI`. */
+        INDRAGNI("muhurta_name.INDRAGNI"),
+        /** `muhurta_name.NIRRITI`. */
+        NIRRITI("muhurta_name.NIRRITI"),
+        /** `muhurta_name.VARUNA`. */
+        VARUNA("muhurta_name.VARUNA"),
+        /** `muhurta_name.ARYAMAN`. */
+        ARYAMAN("muhurta_name.ARYAMAN"),
+        /** `muhurta_name.BHAGA`. */
+        BHAGA("muhurta_name.BHAGA"),
+        /** `muhurta_name.SHIVA`. */
+        SHIVA("muhurta_name.SHIVA"),
+        /** `muhurta_name.AJAPADA`. */
+        AJAPADA("muhurta_name.AJAPADA"),
+        /** `muhurta_name.AHIRBUDHNYA`. */
+        AHIRBUDHNYA("muhurta_name.AHIRBUDHNYA"),
+        /** `muhurta_name.PUSHAN`. */
+        PUSHAN("muhurta_name.PUSHAN"),
+        /** `muhurta_name.ASHVIN`. */
+        ASHVIN("muhurta_name.ASHVIN"),
+        /** `muhurta_name.YAMA`. */
+        YAMA("muhurta_name.YAMA"),
+        /** `muhurta_name.AGNI`. */
+        AGNI("muhurta_name.AGNI"),
+        /** `muhurta_name.BRAHMA`. */
+        BRAHMA("muhurta_name.BRAHMA"),
+        /** `muhurta_name.CHANDRA`. */
+        CHANDRA("muhurta_name.CHANDRA"),
+        /** `muhurta_name.ADITI`. */
+        ADITI("muhurta_name.ADITI"),
+        /** `muhurta_name.BRIHASPATI`. */
+        BRIHASPATI("muhurta_name.BRIHASPATI"),
+        /** `muhurta_name.VISHNU`. */
+        VISHNU("muhurta_name.VISHNU"),
+        /** `muhurta_name.ARKA`. */
+        ARKA("muhurta_name.ARKA"),
+        /** `muhurta_name.TVASHTA`. */
+        TVASHTA("muhurta_name.TVASHTA"),
+        /** `muhurta_name.VAYU`. */
+        VAYU("muhurta_name.VAYU");
 
         private final String value;
 
-        MuhurtaKey(String value) {
+        MuhurtaNameKey(String value) {
             this.value = value;
         }
 
@@ -18900,290 +18900,290 @@ public final class Messages {
 
 
             /**
-             * The messages under `muhurta`.
+             * The messages under `muhurta_name`.
              *
              * @return the group
              */
-            public SdkEntityMuhurta muhurta() {
-                return new SdkEntityMuhurta(r);
+            public SdkEntityMuhurtaName muhurtaName() {
+                return new SdkEntityMuhurtaName(r);
             }
 
-            /** The messages under `SdkEntityMuhurta`, each rendered by its own key. */
-            public static final class SdkEntityMuhurta {
+            /** The messages under `SdkEntityMuhurtaName`, each rendered by its own key. */
+            public static final class SdkEntityMuhurtaName {
                 private final Renderer r;
 
-                SdkEntityMuhurta(Renderer r) {
+                SdkEntityMuhurtaName(Renderer r) {
                     this.r = r;
                 }
 
                 /**
-                 * The forms of `muhurta.ABHIJIT` in the current locale.
+                 * The forms of `muhurta_name.ABHIJIT` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms abhijit() {
-                    return r.entity("muhurta.ABHIJIT");
+                    return r.entity("muhurta_name.ABHIJIT");
                 }
 
                 /**
-                 * The forms of `muhurta.ADITI` in the current locale.
+                 * The forms of `muhurta_name.ADITI` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms aditi() {
-                    return r.entity("muhurta.ADITI");
+                    return r.entity("muhurta_name.ADITI");
                 }
 
                 /**
-                 * The forms of `muhurta.AGNI` in the current locale.
+                 * The forms of `muhurta_name.AGNI` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms agni() {
-                    return r.entity("muhurta.AGNI");
+                    return r.entity("muhurta_name.AGNI");
                 }
 
                 /**
-                 * The forms of `muhurta.AHIRBUDHNYA` in the current locale.
+                 * The forms of `muhurta_name.AHIRBUDHNYA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms ahirbudhnya() {
-                    return r.entity("muhurta.AHIRBUDHNYA");
+                    return r.entity("muhurta_name.AHIRBUDHNYA");
                 }
 
                 /**
-                 * The forms of `muhurta.AJAPADA` in the current locale.
+                 * The forms of `muhurta_name.AJAPADA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms ajapada() {
-                    return r.entity("muhurta.AJAPADA");
+                    return r.entity("muhurta_name.AJAPADA");
                 }
 
                 /**
-                 * The forms of `muhurta.AMBU` in the current locale.
+                 * The forms of `muhurta_name.AMBU` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms ambu() {
-                    return r.entity("muhurta.AMBU");
+                    return r.entity("muhurta_name.AMBU");
                 }
 
                 /**
-                 * The forms of `muhurta.ARKA` in the current locale.
+                 * The forms of `muhurta_name.ARKA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms arka() {
-                    return r.entity("muhurta.ARKA");
+                    return r.entity("muhurta_name.ARKA");
                 }
 
                 /**
-                 * The forms of `muhurta.ARYAMAN` in the current locale.
+                 * The forms of `muhurta_name.ARYAMAN` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms aryaman() {
-                    return r.entity("muhurta.ARYAMAN");
+                    return r.entity("muhurta_name.ARYAMAN");
                 }
 
                 /**
-                 * The forms of `muhurta.ASHVIN` in the current locale.
+                 * The forms of `muhurta_name.ASHVIN` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms ashvin() {
-                    return r.entity("muhurta.ASHVIN");
+                    return r.entity("muhurta_name.ASHVIN");
                 }
 
                 /**
-                 * The forms of `muhurta.BHAGA` in the current locale.
+                 * The forms of `muhurta_name.BHAGA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms bhaga() {
-                    return r.entity("muhurta.BHAGA");
+                    return r.entity("muhurta_name.BHAGA");
                 }
 
                 /**
-                 * The forms of `muhurta.BRAHMA` in the current locale.
+                 * The forms of `muhurta_name.BRAHMA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms brahma() {
-                    return r.entity("muhurta.BRAHMA");
+                    return r.entity("muhurta_name.BRAHMA");
                 }
 
                 /**
-                 * The forms of `muhurta.BRIHASPATI` in the current locale.
+                 * The forms of `muhurta_name.BRIHASPATI` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms brihaspati() {
-                    return r.entity("muhurta.BRIHASPATI");
+                    return r.entity("muhurta_name.BRIHASPATI");
                 }
 
                 /**
-                 * The forms of `muhurta.CHANDRA` in the current locale.
+                 * The forms of `muhurta_name.CHANDRA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms chandra() {
-                    return r.entity("muhurta.CHANDRA");
+                    return r.entity("muhurta_name.CHANDRA");
                 }
 
                 /**
-                 * The forms of `muhurta.GIRISHA` in the current locale.
+                 * The forms of `muhurta_name.GIRISHA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms girisha() {
-                    return r.entity("muhurta.GIRISHA");
+                    return r.entity("muhurta_name.GIRISHA");
                 }
 
                 /**
-                 * The forms of `muhurta.INDRA` in the current locale.
+                 * The forms of `muhurta_name.INDRA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms indra() {
-                    return r.entity("muhurta.INDRA");
+                    return r.entity("muhurta_name.INDRA");
                 }
 
                 /**
-                 * The forms of `muhurta.INDRAGNI` in the current locale.
+                 * The forms of `muhurta_name.INDRAGNI` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms indragni() {
-                    return r.entity("muhurta.INDRAGNI");
+                    return r.entity("muhurta_name.INDRAGNI");
                 }
 
                 /**
-                 * The forms of `muhurta.MITRA` in the current locale.
+                 * The forms of `muhurta_name.MITRA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms mitra() {
-                    return r.entity("muhurta.MITRA");
+                    return r.entity("muhurta_name.MITRA");
                 }
 
                 /**
-                 * The forms of `muhurta.NIRRITI` in the current locale.
+                 * The forms of `muhurta_name.NIRRITI` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms nirriti() {
-                    return r.entity("muhurta.NIRRITI");
+                    return r.entity("muhurta_name.NIRRITI");
                 }
 
                 /**
-                 * The forms of `muhurta.PITRU` in the current locale.
+                 * The forms of `muhurta_name.PITRU` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms pitru() {
-                    return r.entity("muhurta.PITRU");
+                    return r.entity("muhurta_name.PITRU");
                 }
 
                 /**
-                 * The forms of `muhurta.PUSHAN` in the current locale.
+                 * The forms of `muhurta_name.PUSHAN` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms pushan() {
-                    return r.entity("muhurta.PUSHAN");
+                    return r.entity("muhurta_name.PUSHAN");
                 }
 
                 /**
-                 * The forms of `muhurta.SARPA` in the current locale.
+                 * The forms of `muhurta_name.SARPA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms sarpa() {
-                    return r.entity("muhurta.SARPA");
+                    return r.entity("muhurta_name.SARPA");
                 }
 
                 /**
-                 * The forms of `muhurta.SHIVA` in the current locale.
+                 * The forms of `muhurta_name.SHIVA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms shiva() {
-                    return r.entity("muhurta.SHIVA");
+                    return r.entity("muhurta_name.SHIVA");
                 }
 
                 /**
-                 * The forms of `muhurta.TVASHTA` in the current locale.
+                 * The forms of `muhurta_name.TVASHTA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms tvashta() {
-                    return r.entity("muhurta.TVASHTA");
+                    return r.entity("muhurta_name.TVASHTA");
                 }
 
                 /**
-                 * The forms of `muhurta.VARUNA` in the current locale.
+                 * The forms of `muhurta_name.VARUNA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms varuna() {
-                    return r.entity("muhurta.VARUNA");
+                    return r.entity("muhurta_name.VARUNA");
                 }
 
                 /**
-                 * The forms of `muhurta.VASU` in the current locale.
+                 * The forms of `muhurta_name.VASU` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms vasu() {
-                    return r.entity("muhurta.VASU");
+                    return r.entity("muhurta_name.VASU");
                 }
 
                 /**
-                 * The forms of `muhurta.VAYU` in the current locale.
+                 * The forms of `muhurta_name.VAYU` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms vayu() {
-                    return r.entity("muhurta.VAYU");
+                    return r.entity("muhurta_name.VAYU");
                 }
 
                 /**
-                 * The forms of `muhurta.VIDHATA` in the current locale.
+                 * The forms of `muhurta_name.VIDHATA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms vidhata() {
-                    return r.entity("muhurta.VIDHATA");
+                    return r.entity("muhurta_name.VIDHATA");
                 }
 
                 /**
-                 * The forms of `muhurta.VISHNU` in the current locale.
+                 * The forms of `muhurta_name.VISHNU` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms vishnu() {
-                    return r.entity("muhurta.VISHNU");
+                    return r.entity("muhurta_name.VISHNU");
                 }
 
                 /**
-                 * The forms of `muhurta.VISHVEDEVA` in the current locale.
+                 * The forms of `muhurta_name.VISHVEDEVA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms vishvedeva() {
-                    return r.entity("muhurta.VISHVEDEVA");
+                    return r.entity("muhurta_name.VISHVEDEVA");
                 }
 
                 /**
-                 * The forms of `muhurta.YAMA` in the current locale.
+                 * The forms of `muhurta_name.YAMA` in the current locale.
                  *
                  * @return the forms
                  */
                 public EntityForms yama() {
-                    return r.entity("muhurta.YAMA");
+                    return r.entity("muhurta_name.YAMA");
                 }
             }
 

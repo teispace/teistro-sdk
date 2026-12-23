@@ -1530,39 +1530,39 @@ class ModalityKey(enum.StrEnum):
     DWISWABHAVA = "modality.DWISWABHAVA"
 
 
-class MuhurtaKey(enum.StrEnum):
-    """A `muhurta` as a message names it: the full catalogue key."""
+class MuhurtaNameKey(enum.StrEnum):
+    """A `muhurta_name` as a message names it: the full catalogue key."""
 
-    GIRISHA = "muhurta.GIRISHA"
-    SARPA = "muhurta.SARPA"
-    MITRA = "muhurta.MITRA"
-    PITRU = "muhurta.PITRU"
-    VASU = "muhurta.VASU"
-    AMBU = "muhurta.AMBU"
-    VISHVEDEVA = "muhurta.VISHVEDEVA"
-    ABHIJIT = "muhurta.ABHIJIT"
-    VIDHATA = "muhurta.VIDHATA"
-    INDRA = "muhurta.INDRA"
-    INDRAGNI = "muhurta.INDRAGNI"
-    NIRRITI = "muhurta.NIRRITI"
-    VARUNA = "muhurta.VARUNA"
-    ARYAMAN = "muhurta.ARYAMAN"
-    BHAGA = "muhurta.BHAGA"
-    SHIVA = "muhurta.SHIVA"
-    AJAPADA = "muhurta.AJAPADA"
-    AHIRBUDHNYA = "muhurta.AHIRBUDHNYA"
-    PUSHAN = "muhurta.PUSHAN"
-    ASHVIN = "muhurta.ASHVIN"
-    YAMA = "muhurta.YAMA"
-    AGNI = "muhurta.AGNI"
-    BRAHMA = "muhurta.BRAHMA"
-    CHANDRA = "muhurta.CHANDRA"
-    ADITI = "muhurta.ADITI"
-    BRIHASPATI = "muhurta.BRIHASPATI"
-    VISHNU = "muhurta.VISHNU"
-    ARKA = "muhurta.ARKA"
-    TVASHTA = "muhurta.TVASHTA"
-    VAYU = "muhurta.VAYU"
+    GIRISHA = "muhurta_name.GIRISHA"
+    SARPA = "muhurta_name.SARPA"
+    MITRA = "muhurta_name.MITRA"
+    PITRU = "muhurta_name.PITRU"
+    VASU = "muhurta_name.VASU"
+    AMBU = "muhurta_name.AMBU"
+    VISHVEDEVA = "muhurta_name.VISHVEDEVA"
+    ABHIJIT = "muhurta_name.ABHIJIT"
+    VIDHATA = "muhurta_name.VIDHATA"
+    INDRA = "muhurta_name.INDRA"
+    INDRAGNI = "muhurta_name.INDRAGNI"
+    NIRRITI = "muhurta_name.NIRRITI"
+    VARUNA = "muhurta_name.VARUNA"
+    ARYAMAN = "muhurta_name.ARYAMAN"
+    BHAGA = "muhurta_name.BHAGA"
+    SHIVA = "muhurta_name.SHIVA"
+    AJAPADA = "muhurta_name.AJAPADA"
+    AHIRBUDHNYA = "muhurta_name.AHIRBUDHNYA"
+    PUSHAN = "muhurta_name.PUSHAN"
+    ASHVIN = "muhurta_name.ASHVIN"
+    YAMA = "muhurta_name.YAMA"
+    AGNI = "muhurta_name.AGNI"
+    BRAHMA = "muhurta_name.BRAHMA"
+    CHANDRA = "muhurta_name.CHANDRA"
+    ADITI = "muhurta_name.ADITI"
+    BRIHASPATI = "muhurta_name.BRIHASPATI"
+    VISHNU = "muhurta_name.VISHNU"
+    ARKA = "muhurta_name.ARKA"
+    TVASHTA = "muhurta_name.TVASHTA"
+    VAYU = "muhurta_name.VAYU"
 
 
 class MuhurtaNatureKey(enum.StrEnum):
@@ -10122,9 +10122,9 @@ class MessagesSdkEntity:
         return MessagesSdkEntityModality(self._r)
 
     @property
-    def muhurta(self) -> MessagesSdkEntityMuhurta:
-        """The messages under `muhurta`."""
-        return MessagesSdkEntityMuhurta(self._r)
+    def muhurta_name(self) -> MessagesSdkEntityMuhurtaName:
+        """The messages under `muhurta_name`."""
+        return MessagesSdkEntityMuhurtaName(self._r)
 
     @property
     def muhurta_nature(self) -> MessagesSdkEntityMuhurtaNature:
@@ -15760,8 +15760,8 @@ class MessagesSdkEntityMuhurtaNature:
         return self._r.entity("muhurta_nature.UGRA")
 
 
-class MessagesSdkEntityMuhurta:
-    """The messages under `MessagesSdkEntityMuhurta`, each rendered by its own key."""
+class MessagesSdkEntityMuhurtaName:
+    """The messages under `MessagesSdkEntityMuhurtaName`, each rendered by its own key."""
 
     def __init__(self, renderer: Renderer) -> None:
         self._r = renderer
@@ -15769,153 +15769,153 @@ class MessagesSdkEntityMuhurta:
 
     @property
     def abhijit(self) -> EntityForms:
-        """The forms of `muhurta.ABHIJIT` in the current locale."""
-        return self._r.entity("muhurta.ABHIJIT")
+        """The forms of `muhurta_name.ABHIJIT` in the current locale."""
+        return self._r.entity("muhurta_name.ABHIJIT")
 
     @property
     def aditi(self) -> EntityForms:
-        """The forms of `muhurta.ADITI` in the current locale."""
-        return self._r.entity("muhurta.ADITI")
+        """The forms of `muhurta_name.ADITI` in the current locale."""
+        return self._r.entity("muhurta_name.ADITI")
 
     @property
     def agni(self) -> EntityForms:
-        """The forms of `muhurta.AGNI` in the current locale."""
-        return self._r.entity("muhurta.AGNI")
+        """The forms of `muhurta_name.AGNI` in the current locale."""
+        return self._r.entity("muhurta_name.AGNI")
 
     @property
     def ahirbudhnya(self) -> EntityForms:
-        """The forms of `muhurta.AHIRBUDHNYA` in the current locale."""
-        return self._r.entity("muhurta.AHIRBUDHNYA")
+        """The forms of `muhurta_name.AHIRBUDHNYA` in the current locale."""
+        return self._r.entity("muhurta_name.AHIRBUDHNYA")
 
     @property
     def ajapada(self) -> EntityForms:
-        """The forms of `muhurta.AJAPADA` in the current locale."""
-        return self._r.entity("muhurta.AJAPADA")
+        """The forms of `muhurta_name.AJAPADA` in the current locale."""
+        return self._r.entity("muhurta_name.AJAPADA")
 
     @property
     def ambu(self) -> EntityForms:
-        """The forms of `muhurta.AMBU` in the current locale."""
-        return self._r.entity("muhurta.AMBU")
+        """The forms of `muhurta_name.AMBU` in the current locale."""
+        return self._r.entity("muhurta_name.AMBU")
 
     @property
     def arka(self) -> EntityForms:
-        """The forms of `muhurta.ARKA` in the current locale."""
-        return self._r.entity("muhurta.ARKA")
+        """The forms of `muhurta_name.ARKA` in the current locale."""
+        return self._r.entity("muhurta_name.ARKA")
 
     @property
     def aryaman(self) -> EntityForms:
-        """The forms of `muhurta.ARYAMAN` in the current locale."""
-        return self._r.entity("muhurta.ARYAMAN")
+        """The forms of `muhurta_name.ARYAMAN` in the current locale."""
+        return self._r.entity("muhurta_name.ARYAMAN")
 
     @property
     def ashvin(self) -> EntityForms:
-        """The forms of `muhurta.ASHVIN` in the current locale."""
-        return self._r.entity("muhurta.ASHVIN")
+        """The forms of `muhurta_name.ASHVIN` in the current locale."""
+        return self._r.entity("muhurta_name.ASHVIN")
 
     @property
     def bhaga(self) -> EntityForms:
-        """The forms of `muhurta.BHAGA` in the current locale."""
-        return self._r.entity("muhurta.BHAGA")
+        """The forms of `muhurta_name.BHAGA` in the current locale."""
+        return self._r.entity("muhurta_name.BHAGA")
 
     @property
     def brahma(self) -> EntityForms:
-        """The forms of `muhurta.BRAHMA` in the current locale."""
-        return self._r.entity("muhurta.BRAHMA")
+        """The forms of `muhurta_name.BRAHMA` in the current locale."""
+        return self._r.entity("muhurta_name.BRAHMA")
 
     @property
     def brihaspati(self) -> EntityForms:
-        """The forms of `muhurta.BRIHASPATI` in the current locale."""
-        return self._r.entity("muhurta.BRIHASPATI")
+        """The forms of `muhurta_name.BRIHASPATI` in the current locale."""
+        return self._r.entity("muhurta_name.BRIHASPATI")
 
     @property
     def chandra(self) -> EntityForms:
-        """The forms of `muhurta.CHANDRA` in the current locale."""
-        return self._r.entity("muhurta.CHANDRA")
+        """The forms of `muhurta_name.CHANDRA` in the current locale."""
+        return self._r.entity("muhurta_name.CHANDRA")
 
     @property
     def girisha(self) -> EntityForms:
-        """The forms of `muhurta.GIRISHA` in the current locale."""
-        return self._r.entity("muhurta.GIRISHA")
+        """The forms of `muhurta_name.GIRISHA` in the current locale."""
+        return self._r.entity("muhurta_name.GIRISHA")
 
     @property
     def indra(self) -> EntityForms:
-        """The forms of `muhurta.INDRA` in the current locale."""
-        return self._r.entity("muhurta.INDRA")
+        """The forms of `muhurta_name.INDRA` in the current locale."""
+        return self._r.entity("muhurta_name.INDRA")
 
     @property
     def indragni(self) -> EntityForms:
-        """The forms of `muhurta.INDRAGNI` in the current locale."""
-        return self._r.entity("muhurta.INDRAGNI")
+        """The forms of `muhurta_name.INDRAGNI` in the current locale."""
+        return self._r.entity("muhurta_name.INDRAGNI")
 
     @property
     def mitra(self) -> EntityForms:
-        """The forms of `muhurta.MITRA` in the current locale."""
-        return self._r.entity("muhurta.MITRA")
+        """The forms of `muhurta_name.MITRA` in the current locale."""
+        return self._r.entity("muhurta_name.MITRA")
 
     @property
     def nirriti(self) -> EntityForms:
-        """The forms of `muhurta.NIRRITI` in the current locale."""
-        return self._r.entity("muhurta.NIRRITI")
+        """The forms of `muhurta_name.NIRRITI` in the current locale."""
+        return self._r.entity("muhurta_name.NIRRITI")
 
     @property
     def pitru(self) -> EntityForms:
-        """The forms of `muhurta.PITRU` in the current locale."""
-        return self._r.entity("muhurta.PITRU")
+        """The forms of `muhurta_name.PITRU` in the current locale."""
+        return self._r.entity("muhurta_name.PITRU")
 
     @property
     def pushan(self) -> EntityForms:
-        """The forms of `muhurta.PUSHAN` in the current locale."""
-        return self._r.entity("muhurta.PUSHAN")
+        """The forms of `muhurta_name.PUSHAN` in the current locale."""
+        return self._r.entity("muhurta_name.PUSHAN")
 
     @property
     def sarpa(self) -> EntityForms:
-        """The forms of `muhurta.SARPA` in the current locale."""
-        return self._r.entity("muhurta.SARPA")
+        """The forms of `muhurta_name.SARPA` in the current locale."""
+        return self._r.entity("muhurta_name.SARPA")
 
     @property
     def shiva(self) -> EntityForms:
-        """The forms of `muhurta.SHIVA` in the current locale."""
-        return self._r.entity("muhurta.SHIVA")
+        """The forms of `muhurta_name.SHIVA` in the current locale."""
+        return self._r.entity("muhurta_name.SHIVA")
 
     @property
     def tvashta(self) -> EntityForms:
-        """The forms of `muhurta.TVASHTA` in the current locale."""
-        return self._r.entity("muhurta.TVASHTA")
+        """The forms of `muhurta_name.TVASHTA` in the current locale."""
+        return self._r.entity("muhurta_name.TVASHTA")
 
     @property
     def varuna(self) -> EntityForms:
-        """The forms of `muhurta.VARUNA` in the current locale."""
-        return self._r.entity("muhurta.VARUNA")
+        """The forms of `muhurta_name.VARUNA` in the current locale."""
+        return self._r.entity("muhurta_name.VARUNA")
 
     @property
     def vasu(self) -> EntityForms:
-        """The forms of `muhurta.VASU` in the current locale."""
-        return self._r.entity("muhurta.VASU")
+        """The forms of `muhurta_name.VASU` in the current locale."""
+        return self._r.entity("muhurta_name.VASU")
 
     @property
     def vayu(self) -> EntityForms:
-        """The forms of `muhurta.VAYU` in the current locale."""
-        return self._r.entity("muhurta.VAYU")
+        """The forms of `muhurta_name.VAYU` in the current locale."""
+        return self._r.entity("muhurta_name.VAYU")
 
     @property
     def vidhata(self) -> EntityForms:
-        """The forms of `muhurta.VIDHATA` in the current locale."""
-        return self._r.entity("muhurta.VIDHATA")
+        """The forms of `muhurta_name.VIDHATA` in the current locale."""
+        return self._r.entity("muhurta_name.VIDHATA")
 
     @property
     def vishnu(self) -> EntityForms:
-        """The forms of `muhurta.VISHNU` in the current locale."""
-        return self._r.entity("muhurta.VISHNU")
+        """The forms of `muhurta_name.VISHNU` in the current locale."""
+        return self._r.entity("muhurta_name.VISHNU")
 
     @property
     def vishvedeva(self) -> EntityForms:
-        """The forms of `muhurta.VISHVEDEVA` in the current locale."""
-        return self._r.entity("muhurta.VISHVEDEVA")
+        """The forms of `muhurta_name.VISHVEDEVA` in the current locale."""
+        return self._r.entity("muhurta_name.VISHVEDEVA")
 
     @property
     def yama(self) -> EntityForms:
-        """The forms of `muhurta.YAMA` in the current locale."""
-        return self._r.entity("muhurta.YAMA")
+        """The forms of `muhurta_name.YAMA` in the current locale."""
+        return self._r.entity("muhurta_name.YAMA")
 
 
 class MessagesSdkEntityModality:
