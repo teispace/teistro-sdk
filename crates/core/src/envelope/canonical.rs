@@ -45,13 +45,24 @@ pub(super) fn write<T: Serialize + ?Sized>(
     Ok(out)
 }
 
-/// What serde reported it could not write.
+/// What serde reported it could not write. One pointer wide, for every
+/// type serialised carries the code that hands it on.
 #[derive(Debug)]
-pub(super) struct Unwritable(String);
+pub(super) struct Unwritable(Box<Reason>);
+
+#[derive(Debug)]
+struct Reason(String);
+
+impl Unwritable {
+    #[cold]
+    fn new(reason: impl Into<String>) -> Unwritable {
+        Unwritable(Box::new(Reason(reason.into())))
+    }
+}
 
 impl fmt::Display for Unwritable {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(&self.0)
+        f.write_str(&self.0.0)
     }
 }
 
@@ -59,12 +70,12 @@ impl std::error::Error for Unwritable {}
 
 impl ser::Error for Unwritable {
     fn custom<T: fmt::Display>(message: T) -> Unwritable {
-        Unwritable(message.to_string())
+        Unwritable::new(message.to_string())
     }
 }
 
 fn key_must_be_a_string() -> Unwritable {
-    Unwritable(String::from("key must be a string"))
+    Unwritable::new("key must be a string")
 }
 
 /// What the writer reuses from object to object.
@@ -206,7 +217,7 @@ impl<'a> ser::Serializer for Sink<'a> {
             self.integer(value);
             Ok(())
         } else {
-            Err(Unwritable(String::from("number out of range")))
+            Err(Unwritable::new("number out of range"))
         }
     }
 
@@ -235,7 +246,7 @@ impl<'a> ser::Serializer for Sink<'a> {
             self.integer(value);
             Ok(())
         } else {
-            Err(Unwritable(String::from("number out of range")))
+            Err(Unwritable::new("number out of range"))
         }
     }
 
@@ -474,49 +485,54 @@ struct Object<'a> {
     pending: Option<Key>,
 }
 
+/// The largest object rewritten whole when its members are out of order, in
+/// bytes. Two plain copies of so little cost less than moving the text
+/// around a member left in place.
+const REWRITTEN_WHOLE: usize = 4096;
+
 impl Object<'_> {
+    /// A member, in three calls whatever its type: all but the middle one
+    /// are shared, so each type serialised costs only its call.
     fn member<T: Serialize + ?Sized>(&mut self, key: Key, value: &T) -> Result<(), Unwritable> {
-        let from = self.open(key);
-        value.serialize(Sink {
-            out: &mut *self.out,
-            work: &mut *self.work,
-            digits: self.digits,
-        })?;
-        self.written(key, from);
-        Ok(())
+        let written = value.serialize(self.enter(key));
+        self.leave(written)
     }
 
-    /// Writes a member's `"key":` and says where the member begins: the
-    /// half of `member` before its value, kept out of the generic `member`
-    /// so each type serialised costs only its call.
+    /// Writes a member's `"key":`, notes where the member begins and points
+    /// at where its value goes.
     #[inline(never)]
-    fn open(&mut self, key: Key) -> usize {
+    fn enter(&mut self, key: Key) -> Sink<'_> {
         if !self.members.entries.is_empty() {
             self.out.push(',');
         }
         let from = self.out.len();
-        push_string(
-            self::key(
-                &self.members.keys,
-                &Member {
-                    key,
-                    from,
-                    to: from,
-                },
-            ),
-            self.out,
-        );
+        let member = Member {
+            key,
+            from,
+            to: from,
+        };
+        push_string(self::key(&self.members.keys, &member), self.out);
         self.out.push(':');
-        from
+        self.members.entries.push(member);
+        Sink {
+            out: &mut *self.out,
+            work: &mut *self.work,
+            digits: self.digits,
+        }
     }
 
-    /// Records a member written from `from` to where the text now ends.
+    /// Ends the member [`Object::enter`] began where the text now ends. One
+    /// that could not be written ends the whole text, so where it lies is
+    /// nobody's to read.
     #[inline(never)]
-    fn written(&mut self, key: Key, from: usize) {
-        let to = self.out.len();
-        self.members.entries.push(Member { key, from, to });
+    fn leave(&mut self, written: Result<(), Unwritable>) -> Result<(), Unwritable> {
+        if let Some(member) = self.members.entries.last_mut() {
+            member.to = self.out.len();
+        }
+        written
     }
 
+    #[inline(never)]
     fn close(mut self) {
         let Members { keys, entries } = &mut self.members;
         let ordered = entries.windows(2).all(|pair| match pair {
@@ -534,16 +550,18 @@ impl Object<'_> {
                 }
                 same
             });
-            // The largest member is left where it was written and the
-            // rest are written around it: an object holding a large one (a
-            // dasha's periods, a document's dashas) is unordered because
-            // its small members came first, and a copy out and back of the
-            // whole object cost a chart a 3 MB move at every level.
-            let largest = entries
+            // In a large object the largest member is left where it was
+            // written and the rest are written around it: an object holding
+            // a large one (a dasha's periods, a document's dashas) is
+            // unordered because its small members came first, and a copy out
+            // and back of the whole object cost a chart a 3 MB move at every
+            // level.
+            let stays = entries
                 .iter()
                 .enumerate()
                 .max_by_key(|(_, entry)| entry.to - entry.from)
-                .map_or(0, |(index, _)| index);
+                .filter(|_| self.out.len() - self.body > REWRITTEN_WHOLE)
+                .map(|(index, _)| index);
             let scratch = &mut self.work.scratch;
             scratch.clear();
             let (mut split, mut kept) = (0, (self.body, self.body));
@@ -551,7 +569,7 @@ impl Object<'_> {
                 if index > 0 {
                     scratch.push(',');
                 }
-                if index == largest {
+                if Some(index) == stays {
                     split = scratch.len();
                     kept = (entry.from, entry.to);
                     continue;
@@ -559,8 +577,11 @@ impl Object<'_> {
                 scratch.push_str(self.out.get(entry.from..entry.to).unwrap_or_default());
             }
             let (before, after) = scratch.split_at(split);
-            self.out.replace_range(kept.1.., after);
-            self.out.replace_range(self.body..kept.0, before);
+            self.out.truncate(kept.1);
+            self.out.push_str(after);
+            if stays.is_some() {
+                self.out.replace_range(self.body..kept.0, before);
+            }
         }
         self.out.push('}');
         if self.variant {
@@ -587,7 +608,7 @@ impl ser::SerializeMap for Object<'_> {
         let key = self
             .pending
             .take()
-            .ok_or_else(|| Unwritable(String::from("a map value with no key")))?;
+            .ok_or_else(|| Unwritable::new("a map value with no key"))?;
         self.member(key, value)
     }
 
@@ -664,7 +685,7 @@ impl KeySink<'_> {
                 Ok(())
             }
             Ok(_) => Err(key_must_be_a_string()),
-            Err(error) => Err(Unwritable(error.to_string())),
+            Err(error) => Err(Unwritable::new(error.to_string())),
         }
     }
 }
@@ -1091,6 +1112,36 @@ mod tests {
             let keyed = Keyed(pairs);
             assert_eq!(written(&keyed), expected);
             agree(&keyed);
+        }
+    }
+
+    /// Past what is rewritten whole, an object's largest member stays where
+    /// it is: first, last or between, and named twice.
+    #[test]
+    fn a_large_object_is_put_in_order_around_its_largest_member() {
+        for long in ["a", "m", "z"] {
+            for first in [true, false] {
+                let mut pairs = vec![("y", Value::from(1)), ("b", Value::from("two"))];
+                let large = Value::from("x".repeat(REWRITTEN_WHOLE));
+                pairs.insert(if first { 0 } else { 2 }, (long, large));
+                pairs.push(("c", Value::Null));
+                agree(&Entries(pairs.clone()));
+                pairs.push((long, Value::from("short")));
+                agree(&Entries(pairs));
+            }
+        }
+    }
+
+    /// A map of what it is given, in that order.
+    struct Entries(Vec<(&'static str, Value)>);
+
+    impl Serialize for Entries {
+        fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+            let mut map = serializer.serialize_map(None)?;
+            for (key, value) in &self.0 {
+                map.serialize_entry(key, value)?;
+            }
+            map.end()
         }
     }
 

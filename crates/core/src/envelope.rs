@@ -194,6 +194,7 @@ pub fn content_hashes<T: serde::Serialize>(items: &[T]) -> (Hash, Vec<Hash>) {
 }
 
 mod canonical;
+mod julian_day;
 
 /// A value in the canonical form, at a given number of decimals, written
 /// from a `serde_json::Value` tree: the writer the form was first defined
@@ -287,6 +288,9 @@ fn push_decimal(value: f64, digits: Digits, out: &mut String) {
         // answer. `Derived::at` and its like refuse such a value long
         // before this.
         out.push('0');
+        return;
+    }
+    if digits == Digits::Shortest && julian_day::push(value, out) {
         return;
     }
     let start = out.len();
