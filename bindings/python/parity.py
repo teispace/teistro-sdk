@@ -3264,6 +3264,8 @@ def main() -> None:
         assert stated is not None
         offsets = " ".join(str(zoned_charts.at(k).utc_offset_seconds) for k in range(len(zoned_charts)))
         put("chart-in-zone", f"{offsets} {stated.offset} {stated.tzdb_version}")
+        packs = (zoned.almanac.change_pack(), zoned.almanac.sunrise_pack())
+        put("almanac-packs-held", " ".join("none" if pack is None else pack.hash for pack in packs))
         loaded = zoned.time.load_zones(
             '{"format":"teistro.zones/1","version":"2099a","zones":{"Asia/Kathmandu":"VFppZjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAVFppZjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAwAAABD/////ofJ9hAAAAAAeGDCoAQIAAE/8AAAAAE1YAAQAAFDcAApMTVQAKzA1MzAAKzA1NDUACjwrMDU0NT4tNTo0NQo="},"links":{"Asia/Katmandu":"Asia/Kathmandu"}}'.encode(),
             bytes.fromhex("73a4a729d2d30fdf174da7411bf20d8ff297231d816d0004b7435b6e7b70449d2e128616f7fb7cdcb2d6d0aecab2e1a287f806da782520c99bfe770dd0b9b406"),
@@ -3731,6 +3733,10 @@ def main() -> None:
         ("almanac.aayadi", ctx.almanac.aayadi),
         ("almanac.published_reasons", ctx.almanac.published_reasons),
         ("almanac.published_from_signed", ctx.almanac.published_from_signed),
+        ("almanac.change_pack", ctx.almanac.change_pack),
+        ("almanac.load_change_pack", ctx.almanac.load_change_pack),
+        ("almanac.sunrise_pack", ctx.almanac.sunrise_pack),
+        ("almanac.load_sunrise_pack", ctx.almanac.load_sunrise_pack),
         ("almanac.changes", ctx.almanac.changes),
         ("almanac.cells", ctx.almanac.cells),
         ("almanac.in_zone", ctx.almanac.in_zone),

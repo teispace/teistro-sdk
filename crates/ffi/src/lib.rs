@@ -83,6 +83,7 @@ pub mod mundane;
 pub mod naming;
 pub mod navatara;
 pub mod numerology;
+pub mod packs;
 pub mod pakshi;
 pub mod panchanga;
 pub mod positions;

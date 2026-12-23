@@ -8330,6 +8330,28 @@ export declare class TimeArea {
   loadZones(pack: Uint8Array, signature: Uint8Array, key: Uint8Array, atLeast?: string): ZoneDatabase;
 }
 
+/** The change pack a context's almanac reads (`03-design/change-packs.md` §4). */
+export interface ChangePackInfo {
+  /** The run it holds, in UTC Julian days; a day outside it is computed. */
+  readonly run: Interval;
+  /** The hash of the sky it was written over, which is this context's. */
+  readonly sky: string;
+  /** The SHA-256 of its bytes: which pack it is. */
+  readonly hash: string;
+}
+
+/** The sunrise pack a context's days read (`03-design/sunrise-packs.md` §4). */
+export interface SunrisePackInfo {
+  /** Its days, in UTC Julian days at the prime meridian. */
+  readonly run: Interval;
+  /** How many places it holds; another place's sunrises are computed. */
+  readonly places: number;
+  /** The hash of the sky and horizon it was written over. */
+  readonly sky: string;
+  /** The SHA-256 of its bytes: which pack it is. */
+  readonly hash: string;
+}
+
 /** The zone database a context reads. */
 export interface ZoneDatabase {
   /** Where it comes from. */
@@ -8634,6 +8656,44 @@ export declare class AlmanacArea {
     key: Uint8Array | ArrayBuffer | readonly number[],
     atLeast?: number,
   ): PublishedSet;
+  /**
+   * The change pack this context's almanac reads its days from
+   * (`03-design/change-packs.md`), or `null`. A pack changes no value, only how soon
+   * a day is answered.
+   */
+  changePack(): ChangePackInfo | null;
+  /**
+   * Puts a signed change pack under this context, in place of any it had:
+   * `pack` its exact bytes, `signature` the publisher's
+   * detached Ed25519 signature over them (64 bytes), `key` the publisher's
+   * public key (32 bytes), which the app fixes at its own build.
+   *
+   * @throws {TeistroError} `INVALID_ARG` naming `key`, `signature`, the pack's own part, or `sky` for a pack of another sky; the context stays as it was
+   */
+  loadChangePack(
+    pack: Uint8Array | ArrayBuffer | readonly number[],
+    signature: Uint8Array | ArrayBuffer | readonly number[],
+    key: Uint8Array | ArrayBuffer | readonly number[],
+  ): ChangePackInfo;
+  /**
+   * The sunrise pack this context's days read their places' sunrises from
+   * (`03-design/sunrise-packs.md`), or `null`. A pack changes no value, only how soon
+   * a day is answered.
+   */
+  sunrisePack(): SunrisePackInfo | null;
+  /**
+   * Puts a signed sunrise pack under this context, beside a change pack and in place of any sunrise pack it had:
+   * `pack` its exact bytes, `signature` the publisher's
+   * detached Ed25519 signature over them (64 bytes), `key` the publisher's
+   * public key (32 bytes), which the app fixes at its own build.
+   *
+   * @throws {TeistroError} `INVALID_ARG` naming `key`, `signature`, the pack's own part, or `sky` for a pack of another sky, sunrise convention or horizon; the context stays as it was
+   */
+  loadSunrisePack(
+    pack: Uint8Array | ArrayBuffer | readonly number[],
+    signature: Uint8Array | ArrayBuffer | readonly number[],
+    key: Uint8Array | ArrayBuffer | readonly number[],
+  ): SunrisePackInfo;
   /**
    * A native's bird read over every day of a range under Pancha Pakshi
    * (`03-design/pakshi.md`). A day the Sun does not both rise and set has

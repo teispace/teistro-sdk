@@ -1261,6 +1261,8 @@ __all__ = [
     "Occurrences",
     "DaySentence",
     "DaySentences",
+    "ChangePackInfo",
+    "SunrisePackInfo",
     "ZoneDatabase",
     "Status",
     "Teistro",
@@ -3504,6 +3506,51 @@ def _zone_database(text: str) -> ZoneDatabase:
     )
 
 
+@dataclass(frozen=True)
+class ChangePackInfo:
+    """The change pack a context's almanac reads
+    (`03-design/change-packs.md` §4)."""
+
+    run: "Interval"
+    """The run it holds; a day outside it is computed."""
+
+    sky: str
+    """The hash of the sky it was written over, which is this context's."""
+
+    hash: str
+    """The SHA-256 of its bytes: which pack it is."""
+
+
+def _change_pack_info(raw: Any) -> ChangePackInfo:
+    return ChangePackInfo(run=_run_of(raw), sky=raw["sky"], hash=raw["hash"])
+
+
+@dataclass(frozen=True)
+class SunrisePackInfo:
+    """The sunrise pack a context's days read
+    (`03-design/sunrise-packs.md` §4)."""
+
+    run: "Interval"
+    """Its days, at the prime meridian; a day outside them is computed."""
+
+    places: int
+    """How many places it holds; another place's sunrises are computed."""
+
+    sky: str
+    """The hash of the sky and horizon it was written over."""
+
+    hash: str
+    """The SHA-256 of its bytes: which pack it is."""
+
+
+def _sunrise_pack_info(raw: Any) -> SunrisePackInfo:
+    return SunrisePackInfo(run=_run_of(raw), places=int(raw["places"]), sky=raw["sky"], hash=raw["hash"])
+
+
+def _run_of(raw: Any) -> "Interval":
+    return Interval(from_jd=raw["run"]["from"], to_jd=raw["run"]["to"])
+
+
 def _chart_clock(utc_offset_seconds: Optional[int], zone: Optional[ZoneSpec]) -> Tuple[int, Optional[str]]:
     """A chart request's clock as the boundary reads it: the offset, or a
     zone each birth is read on, never both."""
@@ -4612,6 +4659,46 @@ class AlmanacArea(_Area):
             self._context.inner.published_verify(pack, signature, key, at_least)
         )
         return verified
+
+    def change_pack(self) -> Optional["ChangePackInfo"]:
+        """The change pack this context's almanac reads its days from
+        (`03-design/change-packs.md`), or `None`. A pack changes no value, only how
+        soon a day is answered."""
+        raw = json.loads(self._context.inner.almanac_change_pack())
+        return None if raw is None else _change_pack_info(raw)
+
+    def load_change_pack(self, pack: bytes, signature: bytes, key: bytes) -> "ChangePackInfo":
+        """Puts a signed change pack under this context, in place of any it had:
+        `pack` its exact bytes, `signature` the
+        publisher's detached Ed25519 signature over them (64 bytes) and
+        `key` the publisher's public key (32 bytes), which the app fixes at
+        its own build; the SDK embeds none.
+
+        Raises :class:`TeistroError` `INVALID_ARG` on `key`, `signature`,
+        the pack's own part, or `sky` for a pack of another sky;
+        `CAPABILITY` with no ephemeris. The context
+        stays as it was."""
+        return _change_pack_info(json.loads(self._context.inner.almanac_load_change_pack(pack, signature, key)))
+
+    def sunrise_pack(self) -> Optional["SunrisePackInfo"]:
+        """The sunrise pack this context's days read their places' sunrises from
+        (`03-design/sunrise-packs.md`), or `None`. A pack changes no value, only how
+        soon a day is answered."""
+        raw = json.loads(self._context.inner.almanac_sunrise_pack())
+        return None if raw is None else _sunrise_pack_info(raw)
+
+    def load_sunrise_pack(self, pack: bytes, signature: bytes, key: bytes) -> "SunrisePackInfo":
+        """Puts a signed sunrise pack under this context, beside a change pack and in place of any sunrise pack it had:
+        `pack` its exact bytes, `signature` the
+        publisher's detached Ed25519 signature over them (64 bytes) and
+        `key` the publisher's public key (32 bytes), which the app fixes at
+        its own build; the SDK embeds none.
+
+        Raises :class:`TeistroError` `INVALID_ARG` on `key`, `signature`,
+        the pack's own part, or `sky` for a pack of another sky, sunrise convention or horizon;
+        `CAPABILITY` with no ephemeris. The context
+        stays as it was."""
+        return _sunrise_pack_info(json.loads(self._context.inner.almanac_load_sunrise_pack(pack, signature, key)))
 
     def day(
         self,

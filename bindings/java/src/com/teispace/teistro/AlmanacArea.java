@@ -374,6 +374,72 @@ public final class AlmanacArea {
     }
 
     /**
+     * The change pack this context's almanac reads its days from
+     * ({@code 03-design/change-packs.md}), or empty. A pack changes no value, only
+     * how soon a day is answered.
+     *
+     * @return the pack held, if any
+     */
+    public java.util.Optional<ChangePackInfo> changePack() {
+        Object held = Json.read(context.locked((lib, raw) -> Calls.almanacChangePack(lib, raw)));
+        return held == null ? java.util.Optional.empty()
+                : java.util.Optional.of(ChangePackInfo.of(Reads.object(held)));
+    }
+
+    /**
+     * Puts a signed change pack under this context, in place of any it had.
+     * The SDK embeds no publisher's key.
+     *
+     * @param pack the pack's exact bytes
+     * @param signature the publisher's detached Ed25519 signature over them, 64 bytes
+     * @param key the publisher's public key, 32 bytes, which the app fixes at its own build
+     * @return the pack now read
+     * @throws TeistroException {@code INVALID_ARG} naming {@code key}, {@code signature},
+     *     the pack's own part, or {@code sky} for a pack of another sky;
+     *     {@code CAPABILITY} with no ephemeris; the context stays as it was
+     */
+    public ChangePackInfo loadChangePack(byte[] pack, byte[] signature, byte[] key) {
+        byte[] bytes = pack.clone();
+        byte[] signed = signature.clone();
+        byte[] publisher = key.clone();
+        String json = context.locked((lib, raw) -> Calls.almanacLoadChangePack(lib, raw, bytes, signed, publisher));
+        return ChangePackInfo.of(Reads.object(Json.read(json)));
+    }
+
+    /**
+     * The sunrise pack this context's days read their places' sunrises from
+     * ({@code 03-design/sunrise-packs.md}), or empty. A pack changes no value, only
+     * how soon a day is answered.
+     *
+     * @return the pack held, if any
+     */
+    public java.util.Optional<SunrisePackInfo> sunrisePack() {
+        Object held = Json.read(context.locked((lib, raw) -> Calls.almanacSunrisePack(lib, raw)));
+        return held == null ? java.util.Optional.empty()
+                : java.util.Optional.of(SunrisePackInfo.of(Reads.object(held)));
+    }
+
+    /**
+     * Puts a signed sunrise pack under this context, beside a change pack and in place of any sunrise pack it had.
+     * The SDK embeds no publisher's key.
+     *
+     * @param pack the pack's exact bytes
+     * @param signature the publisher's detached Ed25519 signature over them, 64 bytes
+     * @param key the publisher's public key, 32 bytes, which the app fixes at its own build
+     * @return the pack now read
+     * @throws TeistroException {@code INVALID_ARG} naming {@code key}, {@code signature},
+     *     the pack's own part, or {@code sky} for a pack of another sky, sunrise convention or horizon;
+     *     {@code CAPABILITY} with no ephemeris; the context stays as it was
+     */
+    public SunrisePackInfo loadSunrisePack(byte[] pack, byte[] signature, byte[] key) {
+        byte[] bytes = pack.clone();
+        byte[] signed = signature.clone();
+        byte[] publisher = key.clone();
+        String json = context.locked((lib, raw) -> Calls.almanacLoadSunrisePack(lib, raw, bytes, signed, publisher));
+        return SunrisePackInfo.of(Reads.object(Json.read(json)));
+    }
+
+    /**
      * {@code of} on a zone's clock: each day on the offset of its own noon,
      * and the provenance names the zone's offset, source and era at the
      * first day ({@code 03-design/time-and-timezone.md} §3.4).

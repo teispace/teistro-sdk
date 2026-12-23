@@ -46,7 +46,7 @@ pub const ABI_VERSION_CONSTANT: &str = "TS_ABI_VERSION";
 /// assert_eq!(SOURCES[0], "crates/core/src/error.rs");
 /// assert!(SOURCES.iter().all(|relative| root.join(relative).is_file()));
 /// ```
-pub const SOURCES: [&str; 37] = [
+pub const SOURCES: [&str; 38] = [
     "crates/core/src/error.rs",
     "crates/port-ephemeris/src/body.rs",
     "crates/port-ephemeris/src/capabilities.rs",
@@ -67,6 +67,7 @@ pub const SOURCES: [&str; 37] = [
     "crates/ffi/src/intl.rs",
     "crates/ffi/src/positions.rs",
     "crates/ffi/src/panchanga.rs",
+    "crates/ffi/src/packs.rs",
     "crates/ffi/src/naam.rs",
     "crates/ffi/src/mapping.rs",
     "crates/ffi/src/mundane.rs",
