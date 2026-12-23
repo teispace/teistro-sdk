@@ -152,7 +152,8 @@ teigeodata-format = "1.6"
 The adapter asks for `1.5` or any later 1.x. A patch outside that range is
 left unused without an error and builds a second engine, so check that
 `cargo tree -d` lists no `teigeodata-engine` (SR-185). The source's
-`version` stays the one the adapter was built against.
+`version` stays the one the adapter was built against. `xtask/geo-one-engine.sh`
+resolves such an application in verify, and fails on a second engine.
 
 ## Tests and the gate
 
