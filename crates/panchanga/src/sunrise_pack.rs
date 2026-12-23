@@ -57,6 +57,39 @@ struct Entry {
 }
 
 /// Sunrises and sunsets of a list of places over a run of days.
+///
+/// ```
+/// # use teistro_astro::delta_t::DeltaTModel;
+/// # use teistro_astro::precession::PrecessionModel;
+/// # use teistro_calendar::solar::drik::DrikSun;
+/// # use teistro_calendar::{CalendarDate, FixedDay, Gregorian};
+/// # use teistro_core::catalogue::{Ayanamsha, Calendar};
+/// # use teistro_core::interval::Interval;
+/// # use teistro_core::quantity::{Altitude, Latitude, Longitude, Place};
+/// # use teistro_core::settings::{DEFAULT_PROFILE, OverridePolicy, Profile, SettingsPatch, Sunrise};
+/// # use teistro_core::time::UtcOffset;
+/// # use teistro_panchanga::{Almanac, ChangePack, PackedSun, SunrisePack};
+/// # use teistro_port_ephemeris::TestProvider;
+/// #
+/// # // Kathmandu on the Nepal clock, over the analytic test provider: fixed
+/// # // elements that need no engine. A real provider reads the real sky.
+/// # let kathmandu = Place::new(Latitude::literal(27.7172), Longitude::literal(85.324), Altitude::literal(1400.0));
+/// # let provider = TestProvider;
+/// # let resolved = Profile::shipped(DEFAULT_PROFILE)
+/// #     .ok_or("a shipped profile")?
+/// #     .resolve(&SettingsPatch::default())
+/// #     .map_err(|d| format!("{d:?}"))?;
+/// # let (delta_t, precession) = (DeltaTModel::TableThenModel, PrecessionModel::Vondrak2011);
+/// # let model = DrikSun::new(&provider, Ayanamsha::Lahiri, Sunrise::CentreNoRefraction.into(), OverridePolicy::PreferNative, delta_t);
+/// # let clock = UtcOffset::literal(5, 45, 0);
+/// # let almanac = Almanac::new(&provider, &resolved, &model, &Gregorian, &clock, precession, delta_t);
+/// // January 2026, as local mean days.
+/// let (first, last) = (FixedDay::new(739_617), FixedDay::new(739_647));
+/// let pack = almanac.sunrise_pack(&[kathmandu], first, last)?;
+/// // Written once, and read wherever the same sky is asked about.
+/// assert_eq!(SunrisePack::from_bytes(&pack.to_bytes())?, pack);
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
 #[derive(Debug)]
 pub struct SunrisePack {
     sky: Hash,
@@ -185,11 +218,43 @@ impl SunrisePack {
     /// both included, as local mean days (the days
     /// [`SolarModel::day_light`] is asked for).
     ///
+    /// ```
+    /// # use teistro_astro::delta_t::DeltaTModel;
+    /// # use teistro_astro::precession::PrecessionModel;
+    /// # use teistro_calendar::solar::drik::DrikSun;
+    /// # use teistro_calendar::{CalendarDate, FixedDay, Gregorian};
+    /// # use teistro_core::catalogue::{Ayanamsha, Calendar};
+    /// # use teistro_core::interval::Interval;
+    /// # use teistro_core::quantity::{Altitude, Latitude, Longitude, Place};
+    /// # use teistro_core::settings::{DEFAULT_PROFILE, OverridePolicy, Profile, SettingsPatch, Sunrise};
+    /// # use teistro_core::time::UtcOffset;
+    /// # use teistro_panchanga::{Almanac, ChangePack, PackedSun, SunrisePack};
+    /// # use teistro_port_ephemeris::TestProvider;
+    /// #
+    /// # // Kathmandu on the Nepal clock, over the analytic test provider: fixed
+    /// # // elements that need no engine. A real provider reads the real sky.
+    /// # let kathmandu = Place::new(Latitude::literal(27.7172), Longitude::literal(85.324), Altitude::literal(1400.0));
+    /// # let provider = TestProvider;
+    /// # let resolved = Profile::shipped(DEFAULT_PROFILE)
+    /// #     .ok_or("a shipped profile")?
+    /// #     .resolve(&SettingsPatch::default())
+    /// #     .map_err(|d| format!("{d:?}"))?;
+    /// # let (delta_t, precession) = (DeltaTModel::TableThenModel, PrecessionModel::Vondrak2011);
+    /// # let model = DrikSun::new(&provider, Ayanamsha::Lahiri, Sunrise::CentreNoRefraction.into(), OverridePolicy::PreferNative, delta_t);
+    /// # let clock = UtcOffset::literal(5, 45, 0);
+    /// # let almanac = Almanac::new(&provider, &resolved, &model, &Gregorian, &clock, precession, delta_t);
+    /// let (first, last) = (FixedDay::new(739_617), FixedDay::new(739_647));
+    /// let pack = SunrisePack::found(almanac.sunrise_sky(), &model, &[kathmandu], first, last)?;
+    /// assert_eq!(pack, almanac.sunrise_pack(&[kathmandu], first, last)?);
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    ///
     /// # Errors
     ///
     /// `INVALID_ARG` on `places` for none, and on `run` for a run that ends
     /// before it begins; `LIMIT` on `run` past 250,000 days, and on `places`
-    /// for more places than a pack of that run holds; otherwise the model's, for a day its data does not cover.
+    /// for more places than a pack of that run holds; otherwise the
+    /// model's, for a day its data does not cover.
     pub fn found(
         sky: Hash,
         model: &dyn SolarModel,
@@ -276,6 +341,38 @@ impl SunrisePack {
     }
 
     /// The pack's bytes, which [`SunrisePack::from_bytes`] reads.
+    ///
+    /// ```
+    /// # use teistro_astro::delta_t::DeltaTModel;
+    /// # use teistro_astro::precession::PrecessionModel;
+    /// # use teistro_calendar::solar::drik::DrikSun;
+    /// # use teistro_calendar::{CalendarDate, FixedDay, Gregorian};
+    /// # use teistro_core::catalogue::{Ayanamsha, Calendar};
+    /// # use teistro_core::interval::Interval;
+    /// # use teistro_core::quantity::{Altitude, Latitude, Longitude, Place};
+    /// # use teistro_core::settings::{DEFAULT_PROFILE, OverridePolicy, Profile, SettingsPatch, Sunrise};
+    /// # use teistro_core::time::UtcOffset;
+    /// # use teistro_panchanga::{Almanac, ChangePack, PackedSun, SunrisePack};
+    /// # use teistro_port_ephemeris::TestProvider;
+    /// #
+    /// # // Kathmandu on the Nepal clock, over the analytic test provider: fixed
+    /// # // elements that need no engine. A real provider reads the real sky.
+    /// # let kathmandu = Place::new(Latitude::literal(27.7172), Longitude::literal(85.324), Altitude::literal(1400.0));
+    /// # let provider = TestProvider;
+    /// # let resolved = Profile::shipped(DEFAULT_PROFILE)
+    /// #     .ok_or("a shipped profile")?
+    /// #     .resolve(&SettingsPatch::default())
+    /// #     .map_err(|d| format!("{d:?}"))?;
+    /// # let (delta_t, precession) = (DeltaTModel::TableThenModel, PrecessionModel::Vondrak2011);
+    /// # let model = DrikSun::new(&provider, Ayanamsha::Lahiri, Sunrise::CentreNoRefraction.into(), OverridePolicy::PreferNative, delta_t);
+    /// # let clock = UtcOffset::literal(5, 45, 0);
+    /// # let almanac = Almanac::new(&provider, &resolved, &model, &Gregorian, &clock, precession, delta_t);
+    /// // January 2026, as local mean days.
+    /// let (first, last) = (FixedDay::new(739_617), FixedDay::new(739_647));
+    /// let pack = almanac.sunrise_pack(&[kathmandu], first, last)?;
+    /// assert!(pack.to_bytes().starts_with(b"TSTRSP"));
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
     #[must_use]
     pub fn to_bytes(&self) -> Vec<u8> {
         sealed(self.body())
@@ -309,6 +406,13 @@ impl SunrisePack {
     /// A pack from its bytes, unsigned: for a caller whose own transport has
     /// checked who wrote them. Every place is read once here and not kept,
     /// so a bad one refuses the pack and never a later answer.
+    ///
+    /// ```
+    /// use teistro_panchanga::SunrisePack;
+    ///
+    /// let refused = SunrisePack::from_bytes(b"{}").unwrap_err();
+    /// assert_eq!(refused.field(), Some("format"));
+    /// ```
     ///
     /// # Errors
     ///
@@ -365,6 +469,41 @@ impl SunrisePack {
 
     /// The light of a day at a place, where the pack holds both. The place
     /// is met to the bit: the nearest one's sunrise is another place's.
+    ///
+    /// ```
+    /// # use teistro_astro::delta_t::DeltaTModel;
+    /// # use teistro_astro::precession::PrecessionModel;
+    /// # use teistro_calendar::solar::drik::DrikSun;
+    /// # use teistro_calendar::{CalendarDate, FixedDay, Gregorian};
+    /// # use teistro_core::catalogue::{Ayanamsha, Calendar};
+    /// # use teistro_core::interval::Interval;
+    /// # use teistro_core::quantity::{Altitude, Latitude, Longitude, Place};
+    /// # use teistro_core::settings::{DEFAULT_PROFILE, OverridePolicy, Profile, SettingsPatch, Sunrise};
+    /// # use teistro_core::time::UtcOffset;
+    /// # use teistro_panchanga::{Almanac, ChangePack, PackedSun, SunrisePack};
+    /// # use teistro_port_ephemeris::TestProvider;
+    /// #
+    /// # // Kathmandu on the Nepal clock, over the analytic test provider: fixed
+    /// # // elements that need no engine. A real provider reads the real sky.
+    /// # let kathmandu = Place::new(Latitude::literal(27.7172), Longitude::literal(85.324), Altitude::literal(1400.0));
+    /// # let provider = TestProvider;
+    /// # let resolved = Profile::shipped(DEFAULT_PROFILE)
+    /// #     .ok_or("a shipped profile")?
+    /// #     .resolve(&SettingsPatch::default())
+    /// #     .map_err(|d| format!("{d:?}"))?;
+    /// # let (delta_t, precession) = (DeltaTModel::TableThenModel, PrecessionModel::Vondrak2011);
+    /// # let model = DrikSun::new(&provider, Ayanamsha::Lahiri, Sunrise::CentreNoRefraction.into(), OverridePolicy::PreferNative, delta_t);
+    /// # let clock = UtcOffset::literal(5, 45, 0);
+    /// # let almanac = Almanac::new(&provider, &resolved, &model, &Gregorian, &clock, precession, delta_t);
+    /// // January 2026, as local mean days.
+    /// let (first, last) = (FixedDay::new(739_617), FixedDay::new(739_647));
+    /// let pack = almanac.sunrise_pack(&[kathmandu], first, last)?;
+    /// use teistro_calendar::solar::SolarModel;
+    ///
+    /// assert_eq!(pack.light(last, &kathmandu), Some(model.day_light(last, &kathmandu)?));
+    /// assert_eq!(pack.light(last.plus_days(1), &kathmandu), None);
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
     #[must_use]
     pub fn light(&self, day: FixedDay, place: &Place) -> Option<DayLight> {
         let index = usize::try_from(self.first.days_until(day)).ok()?;
@@ -387,24 +526,152 @@ impl SunrisePack {
     }
 
     /// The first and the last local mean day it answers for.
+    ///
+    /// ```
+    /// # use teistro_astro::delta_t::DeltaTModel;
+    /// # use teistro_astro::precession::PrecessionModel;
+    /// # use teistro_calendar::solar::drik::DrikSun;
+    /// # use teistro_calendar::{CalendarDate, FixedDay, Gregorian};
+    /// # use teistro_core::catalogue::{Ayanamsha, Calendar};
+    /// # use teistro_core::interval::Interval;
+    /// # use teistro_core::quantity::{Altitude, Latitude, Longitude, Place};
+    /// # use teistro_core::settings::{DEFAULT_PROFILE, OverridePolicy, Profile, SettingsPatch, Sunrise};
+    /// # use teistro_core::time::UtcOffset;
+    /// # use teistro_panchanga::{Almanac, ChangePack, PackedSun, SunrisePack};
+    /// # use teistro_port_ephemeris::TestProvider;
+    /// #
+    /// # // Kathmandu on the Nepal clock, over the analytic test provider: fixed
+    /// # // elements that need no engine. A real provider reads the real sky.
+    /// # let kathmandu = Place::new(Latitude::literal(27.7172), Longitude::literal(85.324), Altitude::literal(1400.0));
+    /// # let provider = TestProvider;
+    /// # let resolved = Profile::shipped(DEFAULT_PROFILE)
+    /// #     .ok_or("a shipped profile")?
+    /// #     .resolve(&SettingsPatch::default())
+    /// #     .map_err(|d| format!("{d:?}"))?;
+    /// # let (delta_t, precession) = (DeltaTModel::TableThenModel, PrecessionModel::Vondrak2011);
+    /// # let model = DrikSun::new(&provider, Ayanamsha::Lahiri, Sunrise::CentreNoRefraction.into(), OverridePolicy::PreferNative, delta_t);
+    /// # let clock = UtcOffset::literal(5, 45, 0);
+    /// # let almanac = Almanac::new(&provider, &resolved, &model, &Gregorian, &clock, precession, delta_t);
+    /// // January 2026, as local mean days.
+    /// let (first, last) = (FixedDay::new(739_617), FixedDay::new(739_647));
+    /// let pack = almanac.sunrise_pack(&[kathmandu], first, last)?;
+    /// assert_eq!(pack.run(), (first, last));
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
     #[must_use]
     pub fn run(&self) -> (FixedDay, FixedDay) {
         (self.first, self.first.plus_days(i64::from(self.days) - 1))
     }
 
     /// How many places it holds.
+    ///
+    /// ```
+    /// # use teistro_astro::delta_t::DeltaTModel;
+    /// # use teistro_astro::precession::PrecessionModel;
+    /// # use teistro_calendar::solar::drik::DrikSun;
+    /// # use teistro_calendar::{CalendarDate, FixedDay, Gregorian};
+    /// # use teistro_core::catalogue::{Ayanamsha, Calendar};
+    /// # use teistro_core::interval::Interval;
+    /// # use teistro_core::quantity::{Altitude, Latitude, Longitude, Place};
+    /// # use teistro_core::settings::{DEFAULT_PROFILE, OverridePolicy, Profile, SettingsPatch, Sunrise};
+    /// # use teistro_core::time::UtcOffset;
+    /// # use teistro_panchanga::{Almanac, ChangePack, PackedSun, SunrisePack};
+    /// # use teistro_port_ephemeris::TestProvider;
+    /// #
+    /// # // Kathmandu on the Nepal clock, over the analytic test provider: fixed
+    /// # // elements that need no engine. A real provider reads the real sky.
+    /// # let kathmandu = Place::new(Latitude::literal(27.7172), Longitude::literal(85.324), Altitude::literal(1400.0));
+    /// # let provider = TestProvider;
+    /// # let resolved = Profile::shipped(DEFAULT_PROFILE)
+    /// #     .ok_or("a shipped profile")?
+    /// #     .resolve(&SettingsPatch::default())
+    /// #     .map_err(|d| format!("{d:?}"))?;
+    /// # let (delta_t, precession) = (DeltaTModel::TableThenModel, PrecessionModel::Vondrak2011);
+    /// # let model = DrikSun::new(&provider, Ayanamsha::Lahiri, Sunrise::CentreNoRefraction.into(), OverridePolicy::PreferNative, delta_t);
+    /// # let clock = UtcOffset::literal(5, 45, 0);
+    /// # let almanac = Almanac::new(&provider, &resolved, &model, &Gregorian, &clock, precession, delta_t);
+    /// // January 2026, as local mean days.
+    /// let (first, last) = (FixedDay::new(739_617), FixedDay::new(739_647));
+    /// let pack = almanac.sunrise_pack(&[kathmandu], first, last)?;
+    /// assert_eq!(pack.places(), 1);
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
     #[must_use]
     pub fn places(&self) -> usize {
         self.places.len()
     }
 
     /// The sky it was found in: the hash of all that shapes a sunrise.
+    ///
+    /// ```
+    /// # use teistro_astro::delta_t::DeltaTModel;
+    /// # use teistro_astro::precession::PrecessionModel;
+    /// # use teistro_calendar::solar::drik::DrikSun;
+    /// # use teistro_calendar::{CalendarDate, FixedDay, Gregorian};
+    /// # use teistro_core::catalogue::{Ayanamsha, Calendar};
+    /// # use teistro_core::interval::Interval;
+    /// # use teistro_core::quantity::{Altitude, Latitude, Longitude, Place};
+    /// # use teistro_core::settings::{DEFAULT_PROFILE, OverridePolicy, Profile, SettingsPatch, Sunrise};
+    /// # use teistro_core::time::UtcOffset;
+    /// # use teistro_panchanga::{Almanac, ChangePack, PackedSun, SunrisePack};
+    /// # use teistro_port_ephemeris::TestProvider;
+    /// #
+    /// # // Kathmandu on the Nepal clock, over the analytic test provider: fixed
+    /// # // elements that need no engine. A real provider reads the real sky.
+    /// # let kathmandu = Place::new(Latitude::literal(27.7172), Longitude::literal(85.324), Altitude::literal(1400.0));
+    /// # let provider = TestProvider;
+    /// # let resolved = Profile::shipped(DEFAULT_PROFILE)
+    /// #     .ok_or("a shipped profile")?
+    /// #     .resolve(&SettingsPatch::default())
+    /// #     .map_err(|d| format!("{d:?}"))?;
+    /// # let (delta_t, precession) = (DeltaTModel::TableThenModel, PrecessionModel::Vondrak2011);
+    /// # let model = DrikSun::new(&provider, Ayanamsha::Lahiri, Sunrise::CentreNoRefraction.into(), OverridePolicy::PreferNative, delta_t);
+    /// # let clock = UtcOffset::literal(5, 45, 0);
+    /// # let almanac = Almanac::new(&provider, &resolved, &model, &Gregorian, &clock, precession, delta_t);
+    /// // January 2026, as local mean days.
+    /// let (first, last) = (FixedDay::new(739_617), FixedDay::new(739_647));
+    /// let pack = almanac.sunrise_pack(&[kathmandu], first, last)?;
+    /// assert_eq!(pack.sky(), almanac.sunrise_sky());
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
     #[must_use]
     pub const fn sky(&self) -> Hash {
         self.sky
     }
 
     /// The hash its bytes close with.
+    ///
+    /// ```
+    /// # use teistro_astro::delta_t::DeltaTModel;
+    /// # use teistro_astro::precession::PrecessionModel;
+    /// # use teistro_calendar::solar::drik::DrikSun;
+    /// # use teistro_calendar::{CalendarDate, FixedDay, Gregorian};
+    /// # use teistro_core::catalogue::{Ayanamsha, Calendar};
+    /// # use teistro_core::interval::Interval;
+    /// # use teistro_core::quantity::{Altitude, Latitude, Longitude, Place};
+    /// # use teistro_core::settings::{DEFAULT_PROFILE, OverridePolicy, Profile, SettingsPatch, Sunrise};
+    /// # use teistro_core::time::UtcOffset;
+    /// # use teistro_panchanga::{Almanac, ChangePack, PackedSun, SunrisePack};
+    /// # use teistro_port_ephemeris::TestProvider;
+    /// #
+    /// # // Kathmandu on the Nepal clock, over the analytic test provider: fixed
+    /// # // elements that need no engine. A real provider reads the real sky.
+    /// # let kathmandu = Place::new(Latitude::literal(27.7172), Longitude::literal(85.324), Altitude::literal(1400.0));
+    /// # let provider = TestProvider;
+    /// # let resolved = Profile::shipped(DEFAULT_PROFILE)
+    /// #     .ok_or("a shipped profile")?
+    /// #     .resolve(&SettingsPatch::default())
+    /// #     .map_err(|d| format!("{d:?}"))?;
+    /// # let (delta_t, precession) = (DeltaTModel::TableThenModel, PrecessionModel::Vondrak2011);
+    /// # let model = DrikSun::new(&provider, Ayanamsha::Lahiri, Sunrise::CentreNoRefraction.into(), OverridePolicy::PreferNative, delta_t);
+    /// # let clock = UtcOffset::literal(5, 45, 0);
+    /// # let almanac = Almanac::new(&provider, &resolved, &model, &Gregorian, &clock, precession, delta_t);
+    /// // January 2026, as local mean days.
+    /// let (first, last) = (FixedDay::new(739_617), FixedDay::new(739_647));
+    /// let pack = almanac.sunrise_pack(&[kathmandu], first, last)?;
+    /// assert!(pack.to_bytes().ends_with(pack.hash().bytes()));
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
     #[must_use]
     pub const fn hash(&self) -> Hash {
         self.hash
@@ -415,6 +682,43 @@ impl SunrisePack {
 /// computed otherwise. The pack is taken to be of the model's own sky, which
 /// [`crate::Almanac::sunrise_sky`] and [`SunrisePack::sky`] tell once for a
 /// context rather than here for every day.
+///
+/// ```
+/// # use teistro_astro::delta_t::DeltaTModel;
+/// # use teistro_astro::precession::PrecessionModel;
+/// # use teistro_calendar::solar::drik::DrikSun;
+/// # use teistro_calendar::{CalendarDate, FixedDay, Gregorian};
+/// # use teistro_core::catalogue::{Ayanamsha, Calendar};
+/// # use teistro_core::interval::Interval;
+/// # use teistro_core::quantity::{Altitude, Latitude, Longitude, Place};
+/// # use teistro_core::settings::{DEFAULT_PROFILE, OverridePolicy, Profile, SettingsPatch, Sunrise};
+/// # use teistro_core::time::UtcOffset;
+/// # use teistro_panchanga::{Almanac, ChangePack, PackedSun, SunrisePack};
+/// # use teistro_port_ephemeris::TestProvider;
+/// #
+/// # // Kathmandu on the Nepal clock, over the analytic test provider: fixed
+/// # // elements that need no engine. A real provider reads the real sky.
+/// # let kathmandu = Place::new(Latitude::literal(27.7172), Longitude::literal(85.324), Altitude::literal(1400.0));
+/// # let provider = TestProvider;
+/// # let resolved = Profile::shipped(DEFAULT_PROFILE)
+/// #     .ok_or("a shipped profile")?
+/// #     .resolve(&SettingsPatch::default())
+/// #     .map_err(|d| format!("{d:?}"))?;
+/// # let (delta_t, precession) = (DeltaTModel::TableThenModel, PrecessionModel::Vondrak2011);
+/// # let model = DrikSun::new(&provider, Ayanamsha::Lahiri, Sunrise::CentreNoRefraction.into(), OverridePolicy::PreferNative, delta_t);
+/// # let clock = UtcOffset::literal(5, 45, 0);
+/// # let almanac = Almanac::new(&provider, &resolved, &model, &Gregorian, &clock, precession, delta_t);
+/// // January 2026, as local mean days.
+/// let (first, last) = (FixedDay::new(739_617), FixedDay::new(739_647));
+/// let pack = almanac.sunrise_pack(&[kathmandu], first, last)?;
+/// use std::sync::Arc;
+/// use teistro_calendar::solar::SolarModel;
+///
+/// let computed = model.day_light(first, &kathmandu)?;
+/// let sun = PackedSun::new(model, Some(Arc::new(pack)));
+/// assert_eq!(sun.day_light(first, &kathmandu)?, computed);
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
 #[derive(Debug)]
 pub struct PackedSun<M> {
     model: M,
@@ -426,6 +730,39 @@ pub struct PackedSun<M> {
 
 impl<M: SolarModel> PackedSun<M> {
     /// A model over a pack, or over none.
+    ///
+    /// ```
+    /// # use teistro_astro::delta_t::DeltaTModel;
+    /// # use teistro_astro::precession::PrecessionModel;
+    /// # use teistro_calendar::solar::drik::DrikSun;
+    /// # use teistro_calendar::{CalendarDate, FixedDay, Gregorian};
+    /// # use teistro_core::catalogue::{Ayanamsha, Calendar};
+    /// # use teistro_core::interval::Interval;
+    /// # use teistro_core::quantity::{Altitude, Latitude, Longitude, Place};
+    /// # use teistro_core::settings::{DEFAULT_PROFILE, OverridePolicy, Profile, SettingsPatch, Sunrise};
+    /// # use teistro_core::time::UtcOffset;
+    /// # use teistro_panchanga::{Almanac, ChangePack, PackedSun, SunrisePack};
+    /// # use teistro_port_ephemeris::TestProvider;
+    /// #
+    /// # // Kathmandu on the Nepal clock, over the analytic test provider: fixed
+    /// # // elements that need no engine. A real provider reads the real sky.
+    /// # let kathmandu = Place::new(Latitude::literal(27.7172), Longitude::literal(85.324), Altitude::literal(1400.0));
+    /// # let provider = TestProvider;
+    /// # let resolved = Profile::shipped(DEFAULT_PROFILE)
+    /// #     .ok_or("a shipped profile")?
+    /// #     .resolve(&SettingsPatch::default())
+    /// #     .map_err(|d| format!("{d:?}"))?;
+    /// # let (delta_t, precession) = (DeltaTModel::TableThenModel, PrecessionModel::Vondrak2011);
+    /// # let model = DrikSun::new(&provider, Ayanamsha::Lahiri, Sunrise::CentreNoRefraction.into(), OverridePolicy::PreferNative, delta_t);
+    /// # let clock = UtcOffset::literal(5, 45, 0);
+    /// # let almanac = Almanac::new(&provider, &resolved, &model, &Gregorian, &clock, precession, delta_t);
+    /// use teistro_calendar::solar::SolarModel;
+    ///
+    /// // Over no pack, it is the model.
+    /// let described = model.describe();
+    /// assert_eq!(PackedSun::new(model, None).describe(), described);
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
     pub const fn new(model: M, pack: Option<Arc<SunrisePack>>) -> PackedSun<M> {
         PackedSun {
             model,
@@ -658,6 +995,45 @@ mod tests {
         let mut longer = body.to_vec();
         longer.push(0);
         assert_eq!(field(&sealed(longer)), named("pack"));
+        // More places than a run that long may have.
+        let mut crowded = body[..49].to_vec();
+        crowded.extend_from_slice(&MOST_DAYS.to_le_bytes());
+        push_varint(&mut crowded, 269);
+        assert_eq!(field(&sealed(crowded)), named("places"));
+    }
+
+    #[test]
+    fn a_places_days_that_are_none_are_refused() {
+        // One run without a sunrise: the days before it, its length, its kind.
+        let run = |skipped: u8, length: u8, kind: u8| read(&[1, skipped, length, kind, 0, 0], 4);
+        assert_eq!(run(0, 4, NEVER_UP).unwrap(), [DayLight::NeverUp; 4]);
+        assert!(run(0, 4, 3).is_err(), "a kind there is not");
+        assert!(run(0, 0, ALWAYS_UP).is_err(), "an empty run");
+        assert!(run(1, 4, ALWAYS_UP).is_err(), "a run past the pack's");
+        let day = |rise: f64, set: f64| {
+            let mut bytes = vec![0];
+            push_series(&mut bytes, &[rise]);
+            push_series(&mut bytes, &[set]);
+            read(&bytes, 1)
+        };
+        assert!(day(2_461_042.0, 2_461_042.5).is_ok());
+        assert!(day(f64::NAN, 2_461_042.5).is_err());
+        assert!(day(2_461_042.0, f64::INFINITY).is_err());
+    }
+
+    #[test]
+    fn who_defined_the_sunrise_is_the_packs_word_once_it_is_read() {
+        let good = pack().to_bytes();
+        let mut body = good[..good.len() - HASH_BYTES].to_vec();
+        body[40] = 1;
+        let defined = SunrisePack::from_bytes(&sealed(body)).unwrap();
+        let sun = PackedSun::new(Toy, Some(Arc::new(defined)));
+        let kathmandu = place(27.7, 85.3);
+        sun.day_light(FIRST.plus_days(-1), &kathmandu).unwrap();
+        assert!(!sun.defines_sunrise(), "the model answered");
+        sun.day_light(FIRST, &kathmandu).unwrap();
+        assert!(sun.defines_sunrise(), "the pack answered");
+        assert!(!PackedSun::new(Toy, None).defines_sunrise());
     }
 
     #[test]
@@ -677,5 +1053,8 @@ mod tests {
         assert_eq!(found(&[], 3).as_deref(), Some("places"));
         assert_eq!(found(&[place(1.0, 1.0)], -1).as_deref(), Some("run"));
         assert_eq!(found(&[place(1.0, 1.0)], 300_000).as_deref(), Some("run"));
+        let crowd = vec![place(1.0, 1.0); 269];
+        let longest = i64::from(MOST_DAYS) - 1;
+        assert_eq!(found(&crowd, longest).as_deref(), Some("places"));
     }
 }

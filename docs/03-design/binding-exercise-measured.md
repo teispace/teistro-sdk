@@ -23,16 +23,16 @@ is therefore one nothing touches.
 | Node | 113 | 106 | 7 |
 | Dart | 95 | 88 | 7 |
 | Rust | 244 | 236 | 8 |
-| Python | 250 | 239 | 11 |
+| Python | 250 | 245 | 5 |
 
-**33 members nothing names**, of 702 members the four surfaces declare.
+**27 members nothing names**, of 702 members the four surfaces declare.
 They are listed rather than counted, because a member that stops being
 exercised has to change this page and one that starts has to as well.
 
 - **Node**: `changePack`, `expected`, `loadChangePack`, `loadSunrisePack`, `loadZones`, `sunrisePack`, `zoneDatabase`
 - **Dart**: `callJson`, `changePack`, `loadChangePack`, `loadSunrisePack`, `loadZones`, `sunrisePack`, `zoneDatabase`
 - **Rust**: `dates`, `days_omitted`, `holiday_sets`, `in_words`, `lookup`, `named_dossier`, `tibetan_year_in_full`, `with_product`
-- **Python**: `call_json`, `change_pack`, `gowri`, `load_change_pack`, `load_sunrise_pack`, `load_zones`, `manifest_json`, `markers`, `sunrise_pack`, `velas`, `zone_database`
+- **Python**: `call_json`, `gowri`, `manifest_json`, `markers`, `velas`
 
 | proposed rule | verdict | measured |
 |---|---|---|
