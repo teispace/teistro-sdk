@@ -9,6 +9,7 @@
 // its length and its FNV-1a hash, because the point is that the two
 // bindings agree, not that they agree with a literal written here.
 
+import { readFileSync } from 'node:fs';
 import {
   Body,
   Calendar,
@@ -2498,6 +2499,30 @@ geo.dispose();
     `${cells.length} ${cells[0].tithi} ${cells[0].kind} ${counted('KSHAYA')} ${counted('VRIDDHI')} ${cells.reduce((sum, cell) => sum + cell.ends.length, 0)}`,
   );
   sky.dispose();
+}
+{
+  // Both packs, signed by the gate over the standard tier's sky
+  // (`03-design/change-packs.md`): each loaded and named, and a day read
+  // from them the day computed. The wasm module's own tier is another sky,
+  // so there each is refused by name.
+  const file = (name) => readFileSync(`${process.env.TEISTRO_PARITY_PACKS}/${name}`);
+  const key = file('publisher.key');
+  const computed = new Context({ profile: 'nepali-drik', ephemeris: 'BUILTIN' });
+  const packed = new Context({ profile: 'nepali-drik', ephemeris: 'BUILTIN' });
+  const loaded = (load, line) => {
+    try {
+      return line(load());
+    } catch (error) {
+      return `refused ${error.field}`;
+    }
+  };
+  put('packs-swapped', loaded(() => packed.almanac.loadChangePack(file('change.pack'), file('sunrise.sig'), key), (held) => held.hash));
+  put('packs-change', loaded(() => packed.almanac.loadChangePack(file('change.pack'), file('change.sig'), key), (held) => `${held.run.from} ${held.run.to} ${held.sky} ${held.hash}`));
+  put('packs-sunrise', loaded(() => packed.almanac.loadSunrisePack(file('sunrise.pack'), file('sunrise.sig'), key), (held) => `${held.run.from} ${held.run.to} ${held.places} ${held.sky} ${held.hash}`));
+  const day = (sky) => sky.almanac.day({ date: gregorian(2026, 11, 1), place, utcOffsetSeconds: 20700 }).provenance.contentHash;
+  put('packs-day', day(packed) === day(computed) ? 'as computed' : 'another day');
+  computed.dispose();
+  packed.dispose();
 }
 {
   const sky = new Context({ profile: 'western-tropical-default', ephemeris: 'BUILTIN' });

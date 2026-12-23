@@ -2154,6 +2154,94 @@ final class Calls {
     }
 
     /**
+     * `ts_almanac_change_pack`: The change pack this context's almanac reads, as canonical JSON
+     * `{run: {from, to}, sky, hash}`, or `null` when it holds none. `run` is
+     * the UTC Julian days the pack holds (a day outside it is computed), `sky`
+     * the hash of the sky it was written over and `hash` the SHA-256 of its
+     * bytes.
+     */
+    static String almanacChangePack(Native lib, MemorySegment context) {
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment outJson = arena.allocate(Native.TsString.LAYOUT);
+            int status = Boundary.call(() -> (int) lib.ts_almanac_change_pack.invokeExact(context, outJson));
+            if (status != 0) {
+                throw refused(lib, context, status);
+            }
+            return owned(lib, outJson);
+        }
+    }
+
+    /**
+     * `ts_almanac_sunrise_pack`: The sunrise pack this context's days read, as canonical JSON
+     * `{run: {from, to}, places, sky, hash}`, or `null` when it holds none.
+     * `run` is as `ts_almanac_change_pack`'s, at the prime meridian, and
+     * `places` how many places the pack holds: another place's sunrises are
+     * computed.
+     */
+    static String almanacSunrisePack(Native lib, MemorySegment context) {
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment outJson = arena.allocate(Native.TsString.LAYOUT);
+            int status = Boundary.call(() -> (int) lib.ts_almanac_sunrise_pack.invokeExact(context, outJson));
+            if (status != 0) {
+                throw refused(lib, context, status);
+            }
+            return owned(lib, outJson);
+        }
+    }
+
+    /**
+     * `ts_almanac_load_change_pack`: Verifies a signed change pack and puts it under this context's almanac,
+     * in place of any it had, answering what `ts_almanac_change_pack` then
+     * does. `pack` is the file's exact bytes, `signature` the publisher's
+     * detached Ed25519 signature over them (64 bytes) and `key` the
+     * publisher's public key (32 bytes), which the caller fixes at its own
+     * build: the library embeds none. A refused pack leaves the context as it
+     * was.
+     *
+     * A key that is no curve point is `INVALID_ARG` on `key`; a signature
+     * that is not 64 bytes or does not verify, `INVALID_ARG` on `signature`;
+     * bytes that are not a pack, `INVALID_ARG` on the part that is wrong
+     * (`format`, `hash`); a pack of another sky than this context's,
+     * `INVALID_ARG` on `sky`; a context with no ephemeris, or a build without
+     * `signed-packs`, `CAPABILITY`.
+     */
+    static String almanacLoadChangePack(Native lib, MemorySegment context, byte[] pack, byte[] signature, byte[] key) {
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment packRaw = arena.allocateFrom(JAVA_BYTE, Objects.requireNonNull(pack, "pack"));
+            MemorySegment signatureRaw = arena.allocateFrom(JAVA_BYTE, Objects.requireNonNull(signature, "signature"));
+            MemorySegment keyRaw = arena.allocateFrom(JAVA_BYTE, Objects.requireNonNull(key, "key"));
+            MemorySegment outJson = arena.allocate(Native.TsString.LAYOUT);
+            int status = Boundary.call(() -> (int) lib.ts_almanac_load_change_pack.invokeExact(context, packRaw, (long) pack.length, signatureRaw, (long) signature.length, keyRaw, (long) key.length, outJson));
+            if (status != 0) {
+                throw refused(lib, context, status);
+            }
+            return owned(lib, outJson);
+        }
+    }
+
+    /**
+     * `ts_almanac_load_sunrise_pack`: Verifies a signed sunrise pack and puts it under this context's days,
+     * beside a change pack and in place of any sunrise pack it had, answering
+     * what `ts_almanac_sunrise_pack` then does. The bytes, the signature, the
+     * key and every refusal are `ts_almanac_load_change_pack`'s, `sky` naming
+     * a pack of another sky, sunrise convention or horizon than this
+     * context's.
+     */
+    static String almanacLoadSunrisePack(Native lib, MemorySegment context, byte[] pack, byte[] signature, byte[] key) {
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment packRaw = arena.allocateFrom(JAVA_BYTE, Objects.requireNonNull(pack, "pack"));
+            MemorySegment signatureRaw = arena.allocateFrom(JAVA_BYTE, Objects.requireNonNull(signature, "signature"));
+            MemorySegment keyRaw = arena.allocateFrom(JAVA_BYTE, Objects.requireNonNull(key, "key"));
+            MemorySegment outJson = arena.allocate(Native.TsString.LAYOUT);
+            int status = Boundary.call(() -> (int) lib.ts_almanac_load_sunrise_pack.invokeExact(context, packRaw, (long) pack.length, signatureRaw, (long) signature.length, keyRaw, (long) key.length, outJson));
+            if (status != 0) {
+                throw refused(lib, context, status);
+            }
+            return owned(lib, outJson);
+        }
+    }
+
+    /**
      * `ts_naam_milan`: Matches two names star to star (naam milan) and answers with the
      * `naam` blob: each name's first syllable in the śatapada cakra, the
      * varga koota, and the Ashta Koota and the ten considerations of the two

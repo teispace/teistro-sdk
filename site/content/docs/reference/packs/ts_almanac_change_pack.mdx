@@ -1,0 +1,70 @@
+---
+title: ts_almanac_change_pack
+description: "The change pack this context's almanac reads, as canonical JSON `{run: {from, to}, sky, hash}`, or `null` when it holds none."
+---
+
+The change pack this context's almanac reads, as canonical JSON `{run: {from, to}, sky, hash}`, or `null` when it holds none. `run` is the UTC Julian days the pack holds (a day outside it is computed), `sky` the hash of the sky it was written over and `hash` the SHA-256 of its bytes.
+
+<Tabs items={['Node', 'Python', 'Dart', 'Java', 'Rust', 'C']}>
+<Tab value="Node">
+
+```js
+ctx.almanac.changePack
+```
+
+</Tab>
+<Tab value="Python">
+
+```python
+ctx.almanac.change_pack
+```
+
+</Tab>
+<Tab value="Dart">
+
+```dart
+ctx.almanac.changePack
+```
+
+</Tab>
+<Tab value="Java">
+
+```java
+ctx.almanac().changePack
+```
+
+</Tab>
+<Tab value="Rust">
+
+```rust
+sdk.almanac().change_pack
+```
+
+</Tab>
+<Tab value="C">
+
+```c
+ts_status ts_almanac_change_pack(const ts_context * context, ts_string * out_json);
+```
+
+</Tab>
+</Tabs>
+
+Reached from `almanac.change_pack` on the surface; [the surface](/docs/surface) says how each binding spells a path.
+
+## Parameters
+
+| name | type | role | what it carries |
+|---|---|---|---|
+| `context` | `const ts_context *` | the handle | — |
+| `out_json` | `ts_string *` | receives a string | — |
+
+## What it hands back
+
+`json`. The call returns a status; a status other than `TS_STATUS_OK` means nothing was written.
+
+## Safety
+
+`context` must be a live handle; `out_json` valid for a write.
+
+Declared in `crates/ffi/src/packs.rs`.

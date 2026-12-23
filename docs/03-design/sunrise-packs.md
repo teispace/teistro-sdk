@@ -168,4 +168,5 @@ and not guessed, with the pack's size printed by the tool.
    2026-12-23).
 2. The shared module, then the pack and the wrapping model.
 3. The doors in Rust, the tool, and the fuzz target.
-4. The C boundary and the bindings, together with the change pack's.
+4. The C boundary and the bindings, together with the change pack's, held by
+   the parity gate (`change-packs.md` §5).

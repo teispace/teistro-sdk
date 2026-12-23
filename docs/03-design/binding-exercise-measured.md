@@ -20,19 +20,19 @@ is therefore one nothing touches.
 
 | surface | declares | exercised | untouched |
 |---|---:|---:|---:|
-| Node | 109 | 106 | 3 |
-| Dart | 91 | 88 | 3 |
+| Node | 113 | 106 | 7 |
+| Dart | 95 | 88 | 7 |
 | Rust | 244 | 236 | 8 |
-| Python | 246 | 239 | 7 |
+| Python | 250 | 239 | 11 |
 
-**21 members nothing names**, of 690 members the four surfaces declare.
+**33 members nothing names**, of 702 members the four surfaces declare.
 They are listed rather than counted, because a member that stops being
 exercised has to change this page and one that starts has to as well.
 
-- **Node**: `expected`, `loadZones`, `zoneDatabase`
-- **Dart**: `callJson`, `loadZones`, `zoneDatabase`
+- **Node**: `changePack`, `expected`, `loadChangePack`, `loadSunrisePack`, `loadZones`, `sunrisePack`, `zoneDatabase`
+- **Dart**: `callJson`, `changePack`, `loadChangePack`, `loadSunrisePack`, `loadZones`, `sunrisePack`, `zoneDatabase`
 - **Rust**: `dates`, `days_omitted`, `holiday_sets`, `in_words`, `lookup`, `named_dossier`, `tibetan_year_in_full`, `with_product`
-- **Python**: `call_json`, `gowri`, `load_zones`, `manifest_json`, `markers`, `velas`, `zone_database`
+- **Python**: `call_json`, `change_pack`, `gowri`, `load_change_pack`, `load_sunrise_pack`, `load_zones`, `manifest_json`, `markers`, `sunrise_pack`, `velas`, `zone_database`
 
 | proposed rule | verdict | measured |
 |---|---|---|

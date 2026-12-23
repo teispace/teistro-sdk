@@ -19,6 +19,8 @@ from dataclasses import fields as dataclass_fields
 from typing import Any, Iterable, Optional, Sequence, cast
 
 import json
+import os
+import pathlib
 
 from teistro import (
     Detail,
@@ -3250,6 +3252,32 @@ def main() -> None:
     # it can only have come from the pack (`03-design/zone-packs.md`).
     def zones_line(zones: ZoneDatabase) -> str:
         return f"{zones.source} {zones.version} {zones.zones} {zones.bundled}"
+
+    # Both packs, signed by the gate over this build's sky
+    # (`03-design/change-packs.md`): each loaded and named, and a day read
+    # from them the day computed.
+    packs_at = pathlib.Path(os.environ["TEISTRO_PARITY_PACKS"])
+    publisher = (packs_at / "publisher.key").read_bytes()
+
+    def signed_pack(pack: str, signature: str) -> tuple[bytes, bytes, bytes]:
+        return (packs_at / f"{pack}.pack").read_bytes(), (packs_at / f"{signature}.sig").read_bytes(), publisher
+
+    def pack_day(sky: teistro.Context) -> str:
+        day = sky.almanac.day(date=date(Calendar.GREGORIAN, 2026, 11, 1), place=place, utc_offset_seconds=20700)
+        return day.provenance.content_hash
+
+    with teistro.context(profile="nepali-drik", ephemeris=Ephemeris.BUILTIN) as computed, teistro.context(
+        profile="nepali-drik", ephemeris=Ephemeris.BUILTIN
+    ) as packed:
+        try:
+            put("packs-swapped", packed.almanac.load_change_pack(*signed_pack("change", "sunrise")).hash)
+        except TeistroError as error:
+            put("packs-swapped", f"refused {error.field}")
+        change = packed.almanac.load_change_pack(*signed_pack("change", "change"))
+        put("packs-change", f"{change.run.from_jd} {change.run.to_jd} {change.sky} {change.hash}")
+        suns = packed.almanac.load_sunrise_pack(*signed_pack("sunrise", "sunrise"))
+        put("packs-sunrise", f"{suns.run.from_jd} {suns.run.to_jd} {suns.places} {suns.sky} {suns.hash}")
+        put("packs-day", "as computed" if pack_day(packed) == pack_day(computed) else "another day")
 
     with teistro.context(profile="nepali-drik", ephemeris=Ephemeris.BUILTIN) as zoned:
         put("time-zone-database", zones_line(zoned.time.zone_database()))

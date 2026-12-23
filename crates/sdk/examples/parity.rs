@@ -9133,7 +9133,116 @@ fn settings(report: &mut Report) {
     );
 }
 
+/// The days and the place the gate's two packs hold: a week about 1
+/// November 2026.
+fn the_packs_written(at: &std::path::Path, place: &Place) {
+    use ed25519_dalek::Signer as _;
+
+    let sky = the_packs_sky();
+    let run = Interval::literal(2_461_342.5, 2_461_349.5);
+    let day = |day| CalendarDate::defined(Calendar::Gregorian, 2026, 11, day);
+    let change = sky
+        .almanac()
+        .write_change_pack(run)
+        .expect("a week of the built-in sky");
+    let sunrise = sky
+        .almanac()
+        .write_sunrise_pack(&[*place], &day(1), &day(2))
+        .expect("two days of one place");
+    let publisher = ed25519_dalek::SigningKey::from_bytes(&[7; 32]);
+    let write = |name: &str, bytes: &[u8]| {
+        std::fs::write(at.join(name), bytes).expect("the gate's own directory");
+    };
+    write("publisher.key", &publisher.verifying_key().to_bytes());
+    for (name, bytes) in [
+        ("change", change.to_bytes()),
+        ("sunrise", sunrise.to_bytes()),
+    ] {
+        write(&format!("{name}.pack"), &bytes);
+        write(&format!("{name}.sig"), &publisher.sign(&bytes).to_bytes());
+    }
+}
+
+/// The context both packs are written by and read under.
+fn the_packs_sky() -> Context {
+    Context::builder()
+        .profile("nepali-drik")
+        .ephemeris([Ephemeris::Builtin])
+        .build()
+        .expect("a context over the built-in sky")
+}
+
+/// Both packs read (`03-design/change-packs.md`): each loaded and named, a
+/// signature of the other's bytes refused, and a day read from them the day
+/// computed.
+fn the_packs_read(report: &mut Report, at: &std::path::Path, place: &Place, offset: UtcOffset) {
+    let file = |name: &str| std::fs::read(at.join(name)).expect("the gate wrote it");
+    let key = file("publisher.key");
+    let (computed, packed) = (the_packs_sky(), the_packs_sky());
+    let swapped =
+        packed
+            .almanac()
+            .load_change_pack(&file("change.pack"), &file("sunrise.sig"), &key);
+    put(
+        report,
+        "packs-swapped",
+        match swapped {
+            Ok(held) => held.hash.to_string(),
+            Err(error) => format!("refused {}", error.field().unwrap_or("null")),
+        },
+    );
+    let held = packed
+        .almanac()
+        .load_change_pack(&file("change.pack"), &file("change.sig"), &key)
+        .expect("a pack of this sky");
+    let (from, to) = (held.run.from.get(), held.run.to.get());
+    put(
+        report,
+        "packs-change",
+        format!("{from} {to} {} {}", held.sky, held.hash),
+    );
+    let held = packed
+        .almanac()
+        .load_sunrise_pack(&file("sunrise.pack"), &file("sunrise.sig"), &key)
+        .expect("a pack of this sky");
+    let (from, to) = (held.run.from.get(), held.run.to.get());
+    put(
+        report,
+        "packs-sunrise",
+        format!("{from} {to} {} {} {}", held.places, held.sky, held.hash),
+    );
+    let date = CalendarDate::defined(Calendar::Gregorian, 2026, 11, 1);
+    let day = |sky: &Context| {
+        sky.almanac()
+            .day(&date, place, offset)
+            .expect("a day of the built-in sky")
+            .provenance
+            .content_hash
+    };
+    put(
+        report,
+        "packs-day",
+        if day(&packed) == day(&computed) {
+            "as computed"
+        } else {
+            "another day"
+        }
+        .to_owned(),
+    );
+}
+
 fn main() {
+    let place = Place::new(
+        Latitude::try_new(27.7172).expect("a latitude"),
+        Longitude::try_new(85.324).expect("a longitude"),
+        Altitude::try_new(1400.0).expect("an altitude"),
+    );
+    // The gate's packs: written on its first call, read by every runner.
+    let packs = std::env::var("TEISTRO_PARITY_PACKS").expect("`check-parity` names the directory");
+    let packs = std::path::Path::new(&packs);
+    if std::env::args().any(|asked| asked == "--write-packs") {
+        return the_packs_written(packs, &place);
+    }
     let mut report = Report::new();
     // The **test** provider, as the other three runners use: the
     // point is that four layers agree, not that they agree with the
@@ -9156,11 +9265,6 @@ fn main() {
     the_naam(&mut report);
     the_naming(&mut report, &sdk);
     the_numerology(&mut report);
-    let place = Place::new(
-        Latitude::try_new(27.7172).expect("a latitude"),
-        Longitude::try_new(85.324).expect("a longitude"),
-        Altitude::try_new(1400.0).expect("an altitude"),
-    );
     let offset = UtcOffset::try_from_seconds(20700).expect("+05:45");
     a_topocentric_chart(&mut report, &sdk, &place, offset);
     a_classical_chart(&mut report, &place, offset);
@@ -9190,6 +9294,7 @@ fn main() {
     aayadi(&mut report, &geo);
     the_lilith(&mut report, &place, offset);
     the_zones(&mut report, &place, offset);
+    the_packs_read(&mut report, packs, &place, offset);
     a_varga_scheme(&mut report, &place, offset);
 
     for (key, value) in &report {

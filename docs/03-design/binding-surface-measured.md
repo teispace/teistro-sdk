@@ -8,15 +8,15 @@ design written from it is [`python-binding.md`](python-binding.md).
 ## 1. What a binding must marshal
 
 The description carries 30 exported constants, 199 enums of 1678 members
-in all, 2 opaque handle types, 10 callback types, 30 structs, 129 entry
-points and 6 result-blob schemas, extracted from 37 source files. A
+in all, 2 opaque handle types, 10 callback types, 30 structs, 133 entry
+points and 6 result-blob schemas, extracted from 38 source files. A
 binding's mechanical layer is a rule per **role**, not a rule per entry
 point, which is why a third binding costs what it costs.
 
 | parameter role | how often |
 |---|---|
 | `value` | 28 |
-| `handle` | 118 |
+| `handle` | 122 |
 | `handle_out` | 4 |
 | `struct_in` | 16 |
 | `struct_out` | 19 |
@@ -25,13 +25,13 @@ point, which is why a third binding costs what it costs.
 | `blob_out` | 6 |
 | `blob_free` | 1 |
 | `string_in` | 91 |
-| `string_out` | 78 |
+| `string_out` | 82 |
 | `string_free` | 1 |
 | `str_out` | 6 |
 | `error_free` | 1 |
-| `bytes_in` | 7 |
+| `bytes_in` | 13 |
 | `array_in` | **none** |
-| `length` | 7 |
+| `length` | 13 |
 | `scalar_out` | 8 |
 
 | struct role | how many |
@@ -69,21 +69,21 @@ a call gets in the binding.
 
 | target | identifiers | members | fields | parameters | calls |
 |---|---|---|---|---|---|
-| Dart | 2458 | 2 | 0 | 0 | 0 |
-| TypeScript | 780 | 0 | 0 | 1 | 0 |
-| Python | 2458 | 0 | 1 | 3 | 0 |
-| Java | 2458 | 0 | 1 | 0 | 0 |
+| Dart | 2482 | 2 | 0 | 0 | 0 |
+| TypeScript | 804 | 0 | 0 | 1 | 0 |
+| Python | 2482 | 0 | 1 | 3 | 0 |
+| Java | 2482 | 0 | 1 | 0 | 0 |
 
 | proposed rule | verdict | measured |
 |---|---|---|
-| no identifier the Dart emitter writes is a reserved word there | **holds** | 2 caught and renamed, 0 left; 2458 looked at |
-| no identifier the TypeScript emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 780 looked at |
-| no identifier the Python emitter writes is a reserved word there | **holds** | 4 caught and renamed, 0 left; 2458 looked at |
-| no identifier the Java emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 2458 looked at |
-| renaming leaves no two names alike in one scope in Dart | **holds** | 0 of 2458 disagree |
-| renaming leaves no two names alike in one scope in TypeScript | **holds** | 0 of 780 disagree |
-| renaming leaves no two names alike in one scope in Python | **holds** | 0 of 2458 disagree |
-| renaming leaves no two names alike in one scope in Java | **holds** | 0 of 2458 disagree |
+| no identifier the Dart emitter writes is a reserved word there | **holds** | 2 caught and renamed, 0 left; 2482 looked at |
+| no identifier the TypeScript emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 804 looked at |
+| no identifier the Python emitter writes is a reserved word there | **holds** | 4 caught and renamed, 0 left; 2482 looked at |
+| no identifier the Java emitter writes is a reserved word there | **holds** | 1 caught and renamed, 0 left; 2482 looked at |
+| renaming leaves no two names alike in one scope in Dart | **holds** | 0 of 2482 disagree |
+| renaming leaves no two names alike in one scope in TypeScript | **holds** | 0 of 804 disagree |
+| renaming leaves no two names alike in one scope in Python | **holds** | 0 of 2482 disagree |
+| renaming leaves no two names alike in one scope in Java | **holds** | 0 of 2482 disagree |
 
 What Dart renames:
 
@@ -183,7 +183,7 @@ the class of mistake a generated binding exists to make impossible.
 
 | scalar | `ctypes` | format | at the boundary | in a column |
 |---|---|---|---|---|
-| `u8` | `c_uint8` | `B` | 87 | 531 |
+| `u8` | `c_uint8` | `B` | 93 | 531 |
 | `u16` | `c_uint16` | `H` | 21 | 308 |
 | `u32` | `c_uint32` | `I` | 54 | 88 |
 | `u64` | `c_uint64` | `Q` | 1 | 0 |
@@ -193,7 +193,7 @@ the class of mistake a generated binding exists to make impossible.
 | `i64` | `c_int64` | `q` | 4 | 1 |
 | `f32` | `c_float` | `f` | 0 | 0 |
 | `f64` | `c_double` | `d` | 58 | 414 |
-| `usize` | `c_size_t` | `n` | 22 | 0 |
+| `usize` | `c_size_t` | `n` | 28 | 0 |
 | `isize` | `c_ssize_t` | `N` | 0 | 0 |
 | `bool` | `c_bool` | `?` | 0 | 0 |
 
