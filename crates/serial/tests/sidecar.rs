@@ -118,6 +118,19 @@ fn a_provenance_of_another_document_cuts_nothing() {
     assert_eq!(refused.field(), Some("provenance.content_hash"));
 }
 
+/// A chart founded by a build without the `documents` feature carries no
+/// hash, so there is nothing for a sidecar to name it by.
+#[test]
+fn a_chart_whose_hash_was_not_made_cuts_nothing() {
+    let (sealed, _) = cut(chart());
+    let mut unmade = sealed.provenance().clone();
+    unmade.content_hash = Hash::NOT_MADE;
+    let refused = GocharSidecar::cut(sealed.value(), &unmade).unwrap_err();
+    assert_eq!(refused.status, Status::Unsupported);
+    assert_eq!(refused.field(), Some("provenance.content_hash"));
+    assert!(refused.to_string().contains("`documents`"), "{refused}");
+}
+
 #[test]
 fn an_edited_foundation_is_refused_by_its_hash() {
     let (_, sidecar) = cut(chart());

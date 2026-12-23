@@ -1796,6 +1796,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "teistro-core",
  "trybuild",
 ]
 
@@ -2258,6 +2259,7 @@ dependencies = [
  "teistro-panchanga",
  "teistro-points",
  "teistro-port-ephemeris",
+ "teistro-serial",
  "teistro-state",
  "teistro-strength",
  "teistro-vargas",
