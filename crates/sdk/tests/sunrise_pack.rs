@@ -150,6 +150,32 @@ fn both_packs_and_a_polar_night_answer_as_computed() {
     }
 }
 
+/// What one more place adds to a year's pack, which is what an app pays for
+/// each place it ships (`03-design/sunrise-packs.md` §2 and §5). Read as the
+/// difference of two packs, so the header is not counted against a place.
+#[test]
+fn a_place_and_year_stays_within_its_budget() {
+    const BUDGET: usize = 1_024;
+    let sdk = builder().build().unwrap();
+    let written = |places: &[Place]| {
+        sdk.almanac()
+            .write_sunrise_pack(places, &date(2026, 1, 1), &date(2026, 12, 31))
+            .unwrap()
+            .to_bytes()
+            .len()
+    };
+    let janakpur = Place::new(
+        Latitude::literal(26.7288),
+        Longitude::literal(85.9263),
+        Altitude::literal(74.0),
+    );
+    let added = written(&[kathmandu(), janakpur]) - written(&[kathmandu()]);
+    assert!(
+        added <= BUDGET,
+        "a place and year takes {added} bytes, over its budget of {BUDGET}"
+    );
+}
+
 #[test]
 fn a_signed_pack_is_loaded_and_a_refused_one_changes_nothing() {
     let sdk = builder().build().unwrap();

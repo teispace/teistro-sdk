@@ -1,10 +1,9 @@
 # Change points from a pack
 
-Status: `design`, 2026-12-22. For the almanac app's SR-119
-(`consumers/addendum-3.md`,
+Status: `built`, 2026-12-24, in 1.0.0-rc.18; the target of §6 is not met.
+For the almanac app's SR-119 (`consumers/addendum-3.md`,
 [#539](https://github.com/teispace/teistro-sdk/issues/539)), written before
-the code. Every size and time below marked *estimate* is replaced by a
-measurement when the code is built.
+the code.
 
 A widget or a Live Activity has a few milliseconds to say today's tithi, and
 the search for its ends is most of a drik day's cost. The ends do not depend
