@@ -94,8 +94,8 @@ The key is the shipped rule's. `NEPAL_PANCHANGA` holds `NEPAL`, so every key bel
 | `BAKHUMADA` | Bakhumada | बखुमद |  | NEPAL_PANCHANGA |
 | `BALAJU_BAISDHARA_MELA` | Balaju Baisdhara Mela | बालाजु बाइसधारा मेला |  | NEPAL_PANCHANGA |
 | `BALAMBU_MAHALAXMI_JATRA` | Balambu Mahalaxmi Jatra | बलम्बु महालक्ष्मी जात्रा | Newar | NEPAL_PANCHANGA |
-| `BALA_CHATURDASHI` | Bala Charhe | बाला चह्रे | Newar | NEPAL_PANCHANGA |
-| `BALA_CHATURDASHI_BALA` | Bala Chaturdashi | बाला चतुर्दशी |  | NEPAL_PANCHANGA |
+| `BALA_CHATURDASHI` | Bala Chaturdashi | बाला चतुर्दशी |  | NEPAL_PANCHANGA |
+| `BALA_CHATURDASHI_BALA` | Bala Charhe | बाला चह्रे | Newar | NEPAL_PANCHANGA |
 | `BALI_PRATIPADA` | Bali Puja | बलि पूजा |  | NEPAL |
 | `BASANTA_PANCHAMI` | Basanta Panchami | वसन्त पञ्चमी |  | NEPAL_PANCHANGA |
 | `BHAKTAPUR_CHANDI_BHAGAWATI_JATRA` | Bhaktapur Chandi Bhagawati Jatra | भक्तपुर चण्डी भगवती जात्रा | Newar | NEPAL_PANCHANGA |

@@ -10,6 +10,24 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
+## Unreleased
+
+**Numbers: a followed holiday clause can keep more days (#583).** In a year
+without a notice that follows VS 2076's or 2077's, Bhai Tika and Nepal
+Sambat's new year are holidays on their own days when they part from
+Govardhan Puja, and Tamu Lhosar when it parts from the full moon. A year with
+a notice, or one following VS 2078's or later, is unchanged.
+
+- **Every festival of a joint clause keeps its day (#583).** A notice's clause
+  naming festivals that fell together gave a later year the first one's day
+  alone, so VS 2057, following 2076's, had no holiday on Bhai Tika.
+- **Bala Chaturdashi leads with its own name again (#584).** The merge of
+  #528 left `BALA_CHATURDASHI` the Newar entry's name and group. It is "Bala
+  Chaturdashi" / बाला चतुर्दशी and no community's; "Bala Charhe" / बाला चह्रे
+  is its Newar name beside it, under `BALA_CHATURDASHI_BALA`.
+- **Every shipped festival group has a name (#538)**: Sorha Shraddha, Durga
+  Puja, Navaratri and Deepawali, in every locale.
+
 ## 1.0.0-rc.18
 
 **Numbers: none.** A pack changes how soon a day is answered, never what it
