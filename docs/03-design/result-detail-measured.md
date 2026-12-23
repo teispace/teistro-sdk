@@ -26,8 +26,8 @@ pays each figure twice.
 
 | | full | brief | brief against full |
 |---|---|---|---|
-| the envelope | 406 982 | 144 561 | 35.5% |
-| the value | 377 512 | 139 872 | 37.1% |
+| the envelope | 407 046 | 144 625 | 35.5% |
+| the value | 377 576 | 139 936 | 37.1% |
 | the provenance | 28 672 | 3511 | 12.2% |
 
 21 of the 76 records answered keep fields in brief; the rest answer their whole value, and every one writes the brief provenance (`Brief::PROVENANCE`).
@@ -54,7 +54,7 @@ value.
 | `almanac.blackouts` | 905 | 258 | 28.5% | the whole value |
 | `almanac.cells` | 14 102 | 13 523 | 95.9% | the whole value |
 | `almanac.changes` | 836 | 251 | 30.0% | the whole value |
-| `almanac.daySeries` | 7549 | 6812 | 90.2% | the whole value |
+| `almanac.daySeries` | 7613 | 6876 | 90.3% | the whole value |
 | `almanac.days` | 153 334 | 12 569 | 8.2% | `days.day`, `days.limbs`, `days.kaalas`, `days.durmuhurtas`, `days.month`, `days.moon`, `days.sun`, `days.omens`, `festivals.value`, `years.value`, `eclipses.value`, `nepalSambat.value`, `muhurta.value.windows.at`, `muhurta.value.windows.barredBy`, `muhurta.value.windows.score`, `muhurta.value.closed`, `muhurta.value.daysJudged`, `muhurta.value.daysCut`, `muhurta.value.windowsBlackedOut`, `muhurta.value.ranking`, `muhurta.value.unjudged`, `sky.value.from`, `sky.value.to`, `sky.value.sun.state`, `sky.value.moon.state`, `visible.value` |
 | `almanac.deathTime` | 878 | 310 | 35.3% | the whole value |
 | `almanac.digest` | 3588 | 181 | 5.0% | `format`, `days`, `size`, `seal` |
@@ -166,7 +166,7 @@ marked.
 - `almanac.blackouts`: `at` 91 (kept), `kind` 42 (kept).
 - `almanac.cells`: `cells` 13 408 (kept).
 - `almanac.changes`: `points` 101 (kept), `window` 32 (kept).
-- `almanac.daySeries`: `windows` 6574 (kept), `date` 77 (kept), `nextSunrise` 14 (kept), `sunset` 13 (kept), `sunrise` 12 (kept).
+- `almanac.daySeries`: `windows` 6638 (kept), `date` 77 (kept), `nextSunrise` 14 (kept), `sunset` 13 (kept), `sunrise` 12 (kept).
 - `almanac.days`: `sky` 96 798 (kept), `muhurta` 33 895 (kept), `days` 16 124 (kept), `years` 2520 (kept), `festivals` 1358 (kept), `nepalSambat` 979 (kept), `eclipses` 701 (kept), `dayHashes` 109.
 - `almanac.deathTime`: `death` 88 (kept), `cremation` 86 (kept), `table` 10 (kept), `rites` 7 (kept).
 - `almanac.digest`: `base64` 2688, `seal` 41 (kept), `format` 6 (kept), `size` 6 (kept), `days` 5 (kept).

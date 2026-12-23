@@ -497,7 +497,7 @@ public enum Kind implements Member {
     /**
      * The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52).
      */
-    MUHURTA(178, "muhurta");
+    MUHURTA_NAME(178, "muhurta_name");
 
     private static final Kind[] MEMBERS = values();
 

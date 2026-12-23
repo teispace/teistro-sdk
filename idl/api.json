@@ -858,10 +858,10 @@
           "key": "rule_basis"
         },
         {
-          "name": "Muhurta",
+          "name": "MuhurtaName",
           "value": 178,
           "doc": "The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52).",
-          "key": "muhurta"
+          "key": "muhurta_name"
         }
       ],
       "source": "catalogue/catalogue.json"
@@ -8256,10 +8256,10 @@
       "source": "catalogue/catalogue.json"
     },
     {
-      "name": "Muhurta",
-      "doc": "The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52). Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA << 16) | member`.",
+      "name": "MuhurtaName",
+      "doc": "The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52). Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA_NAME << 16) | member`.",
       "repr": "u16",
-      "kind": "muhurta",
+      "kind": "muhurta_name",
       "values": [
         {
           "name": "Girisha",

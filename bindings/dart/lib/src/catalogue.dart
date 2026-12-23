@@ -399,7 +399,7 @@ enum Kind {
   /// What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited.
   ruleBasis(177, 'rule_basis'),
   /// The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52).
-  muhurta(178, 'muhurta');
+  muhurtaName(178, 'muhurta_name');
 
   const Kind(this.id, this.key);
 
@@ -6189,8 +6189,8 @@ enum RuleBasis implements KeyOf<RuleBasis> {
   }
 }
 
-/// The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52). Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA << 16) | member`.
-enum Muhurta implements KeyOf<Muhurta> {
+/// The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52). Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA_NAME << 16) | member`.
+enum MuhurtaName implements KeyOf<MuhurtaName> {
   /// The daylight's muhurta 1: Shiva as Girisha
   girisha(0, 'GIRISHA'),
   /// The daylight's muhurta 2: the serpents (Bhujaga)
@@ -6256,7 +6256,7 @@ enum Muhurta implements KeyOf<Muhurta> {
   /// registered at run time.
   unknown(-1, 'UNKNOWN');
 
-  const Muhurta(this.id, this.key);
+  const MuhurtaName(this.id, this.key);
 
   /// The id the C boundary carries.
   final int id;
@@ -6266,18 +6266,18 @@ enum Muhurta implements KeyOf<Muhurta> {
 
   /// The full key, as every pack and fixture spells it.
   @override
-  String get fullKey => 'muhurta.$key';
+  String get fullKey => 'muhurta_name.$key';
 
   /// A member a context registered under `key`, bare (`ACME_KERALA`).
-  static Registered<Muhurta> registered(String key) => Registered._('muhurta.$key');
+  static Registered<MuhurtaName> registered(String key) => Registered._('muhurta_name.$key');
 
   /// The member with an id; one this build does not know is
   /// [unknown], so a `switch` over the result stays exhaustive.
-  static Muhurta byId(int id) =>
-      values.firstWhere((member) => member.id == id, orElse: () => Muhurta.unknown);
+  static MuhurtaName byId(int id) =>
+      values.firstWhere((member) => member.id == id, orElse: () => MuhurtaName.unknown);
 
   /// The member with a key, or `null` for one this build does not know.
-  static Muhurta? byKey(String key) {
+  static MuhurtaName? byKey(String key) {
     final wanted = key.contains('.') ? key.split('.').last : key;
     for (final member in values) {
       if (member.key == wanted) return member;
