@@ -224,6 +224,7 @@ the rise and set solver when the port was promoted.
 | [`geo-port.md`](geo-port.md) | the geo port: a provider's IANA zone, ground height and ISO 3166 admin codes at a point, never consulted implicitly, its answer carried in a chart request so a receipt replays without it (built, SR-87) |
 | [`change-packs.md`](change-packs.md) | the ends of tithis, nakshatras, yogas, karanas and signs from a signed pack, for one sky and a run of years: the bits of a computed day, computed outside the run (design, SR-119) |
 | [`sunrise-packs.md`](sunrise-packs.md) | sunrises and sunsets of a list of places from a signed pack, for one sky, one horizon and a run of days (design, SR-121) |
+| [`documents-switch.md`](documents-switch.md) | the JSON readers and the stamped hashes behind one feature, on by default, for a typed build that reads no document (design, SR-190) |
 | [`zone-packs.md`](zone-packs.md) | the zone database from a signed pack: IANA's compiled TZif as data, the shared signature check, the per-context fallback (built, SR-09) |
 | [`day-in-sentences.md`](day-in-sentences.md) | one day's facts as short sentences from templates, every value from the answer, in `en` and `ne`; a locale without templates refused; what a polar day says (built, SR-13) |
 | [`next-occurrence.md`](next-occurrence.md) | the next day a festival rule or a kind of day (Ekadashi, Purnima, Amavasya, Sankranti) falls on after an instant, with no year asked: the kinds' rules, the 400-day limit, the growing windows (built, SR-06) |

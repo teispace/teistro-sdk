@@ -240,7 +240,7 @@ is scheduled in the roadmap (`07-roadmap/00-roadmap.md`, "SR-145").
 | SR-117 | P1 | done | rc.15 | Every closed value named and three more knobs measured in `settings.describe`. |
 | SR-118 | P1 | done | rc.6, on main | More coherence rules, the basis's among them. |
 | SR-119 | P1 | in progress | rc.17 ([#539](https://github.com/teispace/teistro-sdk/issues/539)) | Change-point packs. |
-| SR-120 | P1 | in part | rc.15 | Nutation on a 12-hour grid, within 0.01 mas of IAU 2000B from 1800 to 2400; the panchanga scenario runs on half the instructions (`03-design/nutation-grid.md`). The wasm module is timed against the Node addon on every request and held to 3× it (`05-testing/wasm-speed-measured.md`: 1.55× to 2.38×). The low-end Android gate and the next speed levers are open: [#541](https://github.com/teispace/teistro-sdk/issues/541). |
+| SR-120 | P1 | in part | rc.15 | Nutation on a 12-hour grid, within 0.01 mas of IAU 2000B from 1800 to 2400; the panchanga scenario runs on half the instructions (`03-design/nutation-grid.md`). The wasm module is timed against the Node addon on every request and held to 3× it (`05-testing/wasm-speed-measured.md`: 1.55× to 2.38×). The planets are fitted since (`03-design/planet-fits.md`). Open: a month grid profiled on the built-in series and the wasm size levers ([#541](https://github.com/teispace/teistro-sdk/issues/541)), and the low-end Android gate, in 1.1 ([#588](https://github.com/teispace/teistro-sdk/issues/588)). |
 | SR-121 | P2 | open | rc.17 ([#540](https://github.com/teispace/teistro-sdk/issues/540)) | Sunrise packs for Nepal's local levels and the world's cities. |
 | SR-122 | P2 | done | on main, next release | Fifty people's anniversaries over a decade on the built-in series fall from 3.94 s to 1.85 s (four-day Earth, growing stores, precession once per instant). Threads keep at least 0.91 of linear speed up to four on the maintainer's Mac. |
 
@@ -317,3 +317,8 @@ rows that shipped before the change, and points to the open ones.
 | SR-170 | P1 | done | rc.16 ([#535](https://github.com/teispace/teistro-sdk/issues/535)) | Since when each holiday has been kept. |
 | SR-171 | P1 | done | rc.16 ([#536](https://github.com/teispace/teistro-sdk/issues/536)) | What the geo port can't ask yet. |
 | SR-183 | P1 | done | rc.16 ([#580](https://github.com/teispace/teistro-sdk/issues/580)) | The holidays expected for a year with no notice, each break placed at both ends. |
+| SR-186 | P3 | on the branch | rc.19 ([#583](https://github.com/teispace/teistro-sdk/issues/583)) | A followed clause keeps every festival it names in a year they part. |
+| SR-187 | P2 | on the branch | rc.19 ([#584](https://github.com/teispace/teistro-sdk/issues/584)) | The merged Bala Chaturdashi leads with its Nepali name in Nepal. |
+| SR-188 | P2 | on the branch | rc.19 ([#586](https://github.com/teispace/teistro-sdk/issues/586)) | Each hora's nature, godhuli's span and the thirty muhurtas' names. |
+| SR-189 | P2 | on the branch | rc.19 ([#587](https://github.com/teispace/teistro-sdk/issues/587)) | The other names a graha, rashi, tithi, vara or masa goes by, for lookup. |
+| SR-190 | P2 | on the branch | rc.19 ([#589](https://github.com/teispace/teistro-sdk/issues/589)) | The JSON readers and the stamped hashes behind the `documents` switch ([`documents-switch.md`](../03-design/documents-switch.md)); its saving is not measured yet. |

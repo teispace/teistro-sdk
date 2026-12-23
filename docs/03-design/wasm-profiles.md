@@ -247,6 +247,10 @@ answers as before.
      checked against the bundles the build wrote) and the time-zone
      database. Both are needed by every profile, and gzip already takes
      them to a fraction.
+   - **The third lever (SR-190).** A Rust program compiled to wasm that
+     calls the typed API can leave out the JSON readers and the stamped
+     hashes ([`documents-switch.md`](documents-switch.md)). The modules
+     built here keep both: their boundary is JSON.
 
 ## Open questions
 
