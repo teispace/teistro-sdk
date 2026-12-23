@@ -4,7 +4,7 @@ The living tracker. Read this first in any session; update it before ending
 one. It answers four questions: what is done, what is being done now, what
 comes next, and what happened in each session.
 
-## Read this first: rc.17 is released, rc.18 is the packs (2026-12-23)
+## Read this first: rc.17 is released, rc.18 is the packs, rc.19 is the last (2026-12-23)
 
 **v1.0.0-rc.17 is tagged** (2026-12-23, `90395d182`,
 [#582](https://github.com/teispace/teistro-sdk/pull/582)), and Teimeris is pinned to it. It is
@@ -32,8 +32,19 @@ which have their own call, are left out. The most printed days still unnamed are
 days of rest from the plough, whose rule no source gives, then days whose keeper's date is not
 found (C1806 to C1810).
 
-1.0.0 follows rc.18: [#545](https://github.com/teispace/teistro-sdk/issues/545)'s checklist, and a
-decision on [#541](https://github.com/teispace/teistro-sdk/issues/541)'s low-end phone recording.
+**rc.19 is the last candidate** and is on `fix/group-names`
+([#590](https://github.com/teispace/teistro-sdk/pull/590)), stacked on #585. Everything code can close
+goes in it; 1.0.0 follows. In so far: #538's group names, #583, #584, #586, #587, #589 and more of #539.
+- **#589, the `documents` switch** ([`documents-switch.md`](03-design/documents-switch.md)): a typed Rust
+  build without the JSON readers and the stamped hashes. Held by `tests/left_out_documents.rs` and two
+  lints. Its size is to be measured in the consumer's package after the tag.
+- **#539's speed** beyond the packs: the last lunar month kept, the settings hashed once, sankrantis from
+  two readings, the canonical form written with fewer moves. **Not measured yet**: `change-packs.md` §6 and
+  `cargo bench -p teistro --bench packs` when a machine is free.
+- **Moved to milestone v1.1** by the maintainer (2026-12-23), begun as soon as 1.0.0 is pushed: #537, the
+  rest of #538, #543 (Ketaki), #544 (Rajasthan) and #588 (the low-end Android recording).
+
+1.0.0 follows rc.19: [#545](https://github.com/teispace/teistro-sdk/issues/545)'s checklist.
 
 **What the last verify runs taught.**
 - A `flutter (android)` hang while installing the app is the emulator, and a macOS job cancelled
