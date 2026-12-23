@@ -37,7 +37,7 @@ division, and the division is the one its opening boundary begins.
 **What it does not hold.** Sunrise and moonrise belong to a place, and the
 lunar month's kind and margin to the calendar's own sky; they are computed as
 before. Sunrise at a named
-place is the sunrise packs' (SR-121,
+place is the sunrise packs' ([`sunrise-packs.md`](sunrise-packs.md), SR-121,
 [#540](https://github.com/teispace/teistro-sdk/issues/540)).
 
 ## 2. The bits
