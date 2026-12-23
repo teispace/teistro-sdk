@@ -1592,17 +1592,60 @@ mod tests {
         assert!(packs > 0, "no pack seed");
     }
 
-    /// The weekly long run's matrix names every target the manifest
-    /// builds, so a target added is run for an hour too.
+    /// The bytes of the committed seed `name` of `target`.
+    fn seed(target: &str, name: &str) -> Vec<u8> {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("corpus")
+            .join(target)
+            .join(name);
+        std::fs::read(&path).unwrap_or_else(|why| panic!("{}: {why}", path.display()))
+    }
+
+    /// Each pack target starts from a pack its reader takes whole once the
+    /// harness seals it, and from the same one cut short, which is refused:
+    /// a format that moves leaves neither target to test the header alone.
     #[test]
-    fn the_long_run_fuzzes_every_target() {
-        let manifest = include_str!("../Cargo.toml");
-        let mut built: Vec<&str> = manifest
+    fn a_pack_seed_is_read_whole_and_a_cut_one_is_refused() {
+        fn reads<P, E>(target: &str, name: &str, read: impl Fn(&[u8]) -> Result<P, E>) -> bool {
+            let mut sealed = seed(target, name);
+            let hash = teistro_core::envelope::Hash::of(&sealed);
+            sealed.extend_from_slice(hash.bytes());
+            read(&sealed).is_ok()
+        }
+        use teistro_panchanga::{ChangePack, SunrisePack};
+        assert!(reads("change_pack", "a-year", ChangePack::from_bytes));
+        assert!(!reads("change_pack", "cut-short", ChangePack::from_bytes));
+        assert!(reads("sunrise_pack", "a-year", SunrisePack::from_bytes));
+        assert!(!reads("sunrise_pack", "cut-short", SunrisePack::from_bytes));
+    }
+
+    /// The targets the manifest builds.
+    fn targets() -> Vec<&'static str> {
+        include_str!("../Cargo.toml")
             .split("[[bin]]")
             .skip(1)
             .filter_map(|bin| bin.lines().find_map(|line| line.strip_prefix("name = ")))
             .map(|name| name.trim_matches('"'))
-            .collect();
+            .collect()
+    }
+
+    /// Every target has a committed seed: libFuzzer stops at a corpus
+    /// directory that is not there, so a target without one is not fuzzed.
+    #[test]
+    fn every_target_has_a_seed() {
+        let corpus = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("corpus");
+        for target in targets() {
+            let seeded = std::fs::read_dir(corpus.join(target))
+                .is_ok_and(|mut seeds| seeds.next().is_some());
+            assert!(seeded, "fuzz/corpus/{target} holds no seed");
+        }
+    }
+
+    /// The weekly long run's matrix names every target the manifest
+    /// builds, so a target added is run for an hour too.
+    #[test]
+    fn the_long_run_fuzzes_every_target() {
+        let mut built = targets();
         let workflow = include_str!("../../.github/workflows/fuzz.yml");
         let mut run: Vec<&str> = workflow
             .lines()

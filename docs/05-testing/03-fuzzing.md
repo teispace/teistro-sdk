@@ -113,7 +113,11 @@ counts as a finding on every record that server would accept.
   answer, and `the_mcp_corpus_is_the_seed_table` to the committed files.
 - The nightly smoke runs every target `cargo fuzz list` names, and
   `the_long_run_fuzzes_every_target` holds the weekly matrix to the
-  manifest, so a target added is run by both.
+  manifest, so a target added is run by both; `every_target_has_a_seed`
+  holds it to a committed seed, without which libFuzzer stops before its
+  first input. `change_pack` and `sunrise_pack` start from a year's pack
+  that `cargo xtask change-pack` and `sunrise-pack` wrote, less its closing
+  hash, and from the same one cut short.
 - **Nightly smoke** (`verify.yml`): each target for 60 seconds from the
   committed corpus. A crash fails verify and uploads its input.
 - **Weekly long run** (`fuzz.yml`): each target for an hour; new coverage
