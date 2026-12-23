@@ -491,6 +491,66 @@ fn a_leap_kartik_parts_tihar_in_two() {
     assert_eq!(runs(tihar[0]), [((7, 1), (7, 1)), ((8, 2), (8, 4))]);
 }
 
+/// The days the clause naming `key` is kept on in `year` as the notice of
+/// `follows` has it, over all of the year's festivals.
+fn clause_days(year: i32, follows: i32, key: &str) -> Vec<(u8, u8)> {
+    let (sdk, place, offset) = kathmandu();
+    let bs = |month, day| CalendarDate::defined(Calendar::BikramSambat, year, month, day);
+    let request = FestivalRequest::from(FestivalPack::NepalPanchanga);
+    let found = sdk
+        .almanac()
+        .festivals(&bs(1, 1), &bs(12, 29), &place, offset, &request)
+        .unwrap()
+        .value;
+    let calendar = teistro_calendar::BikramSambat::shipped();
+    let kept = HolidaySet::NepalGazette
+        .expected(year, follows, &found, calendar)
+        .unwrap();
+    kept.iter()
+        .filter(|kept| kept.holiday.festivals.iter().any(|held| held == key))
+        .flat_map(runs)
+        .map(|(first, last)| {
+            assert_eq!(first, last);
+            first
+        })
+        .collect()
+}
+
+#[test]
+fn a_clause_of_festivals_with_days_of_their_own_keeps_each_when_they_part() {
+    // The clause's festivals fell together in the notices' own years.
+    assert_eq!(clause_days(2076, 2076, "YAMA_DWITIYA"), [(7, 12)]);
+    assert_eq!(clause_days(2077, 2077, "YAMA_DWITIYA"), [(8, 1)]);
+    // In VS 2057 they parted, and Bhai Tika keeps its own day (#583).
+    let days = clause_days(2057, 2076, "YAMA_DWITIYA");
+    let tika = reckoned_day(2057, "YAMA_DWITIYA");
+    let govardhan = reckoned_day(2057, "GOVARDHAN_PUJA");
+    assert_ne!(tika, govardhan);
+    assert_eq!(days, [govardhan, tika]);
+}
+
+/// The day the pack reckons a festival of a year's Kartik or Mangsir.
+fn reckoned_day(year: i32, key: &str) -> (u8, u8) {
+    with_holidays((year, 7, 1), (year, 8, 15))
+        .observances
+        .iter()
+        .find(|day| day.rule == key)
+        .map(|day| (day.day.month, day.day.day))
+        .unwrap()
+}
+
+#[test]
+fn a_clause_naming_one_full_moon_several_ways_is_one_day() {
+    for year in [2070, 2074, 2084, 2086] {
+        assert_eq!(clause_days(year, 2083, "UBHAULI").len(), 1, "VS {year}");
+        assert_eq!(
+            clause_days(year, 2083, "YOMARI_PUNHI").len(),
+            1,
+            "VS {year}"
+        );
+    }
+}
+
 #[test]
 fn a_year_before_the_notices_leaves_out_what_had_not_begun() {
     let basis = |year, (month, first, last): (u8, u8, u8), key: &str| {

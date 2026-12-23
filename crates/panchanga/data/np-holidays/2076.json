@@ -30,7 +30,7 @@
     {"clause": "6", "scope": "NATIONAL", "festivals": ["VIJAYA_DASHAMI", "PHULPATI"], "first": [6, 18], "last": [6, 22], "daysOf": [["PHULPATI", [6, 18]]], "span": {"group": "DASHAIN", "from": "PHULPATI", "to": "VIJAYA_DASHAMI", "after": 1}, "ne": "दशैं बिदा (फूलपातीदेखि एकादशीसम्म)", "en": "The Dashain holiday (from Phulpati to the 11th)"},
     {"clause": "7 (क)", "scope": "NATIONAL", "festivals": ["LAKSHMI_PUJA"], "first": [7, 10], "ne": "लक्ष्मी पूजा", "en": "Lakshmi Puja"},
     {"clause": "7 (ख)", "scope": "NATIONAL", "festivals": ["MHA_PUJA"], "first": [7, 11], "ne": "म्हपूजा", "en": "Mha Puja"},
-    {"clause": "7 (ग)", "scope": "NATIONAL", "festivals": ["GOVARDHAN_PUJA", "YAMA_DWITIYA", "NEPAL_SAMBAT_NEW_YEAR"], "first": [7, 12], "ne": "गोवर्द्धन पूजा, भाइटीका, नेपाल संवत प्रारम्भ", "en": "Govardhan Puja, Bhai Tika and the beginning of Nepal Sambat"},
+    {"clause": "7 (ग)", "scope": "NATIONAL", "festivals": ["GOVARDHAN_PUJA", "YAMA_DWITIYA", "NEPAL_SAMBAT_NEW_YEAR"], "apart": ["YAMA_DWITIYA", "NEPAL_SAMBAT_NEW_YEAR"], "first": [7, 12], "ne": "गोवर्द्धन पूजा, भाइटीका, नेपाल संवत प्रारम्भ", "en": "Govardhan Puja, Bhai Tika and the beginning of Nepal Sambat"},
     {"clause": "8.1 (क)", "scope": "NATIONAL", "festivals": ["INTERNATIONAL_LABOUR_DAY"], "first": [1, 18], "ne": "विश्व मजदुर दिवस, (मे १)", "en": "World Labour Day (1 May)"},
     {"clause": "8.1 (ख)", "scope": "NATIONAL", "festivals": ["CONSTITUTION_DAY"], "first": [6, 3], "ne": "संविधान दिवस (राष्ट्रिय दिवस)", "en": "Constitution Day (the National Day)"},
     {"clause": "8.1 (ग)", "scope": "NATIONAL", "festivals": ["INTERNATIONAL_WOMEN_S_DAY"], "first": [11, 25], "ne": "अन्तर्राष्ट्रिय महिला दिवस, (मार्च ८)", "en": "International Women's Day (8 March)"},
