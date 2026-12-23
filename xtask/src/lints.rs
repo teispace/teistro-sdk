@@ -2519,6 +2519,20 @@ fn providers_leave_switches(root: &Path, outcome: &mut Outcome) {
     }
 }
 
+/// A provenance's hash is made by `envelope::stamp`, which a build without
+/// `documents` leaves unmade: a `content_hash` in its place links the
+/// request's or the answer's whole writer again. One that decides something
+/// is excused by name.
+fn stamps_are_stamped(root: &Path, outcome: &mut Outcome) {
+    scan(
+        root,
+        &["chart", "panchanga", "sdk"],
+        "a-stamp-is-stamped",
+        &["content_hash(&", "hash_of(&"],
+        outcome,
+    );
+}
+
 /// That no crate decides for its consumer whether documents are read and
 /// answers hashed (`docs/03-design/documents-switch.md`).
 ///
@@ -4144,17 +4158,7 @@ pub(crate) fn check(root: &Path) -> i32 {
     families_are_forwarded(root, &mut outcome);
     providers_leave_switches(root, &mut outcome);
     documents_are_the_consumers(root, &mut outcome);
-    // A provenance's hash is made by `envelope::stamp`, which a build
-    // without `documents` leaves unmade: a `content_hash` in its place links
-    // the request's or the answer's whole writer again. One that decides
-    // something is excused by name.
-    scan(
-        root,
-        &["chart", "panchanga", "sdk"],
-        "a-stamp-is-stamped",
-        &["content_hash(&", "hash_of(&"],
-        &mut outcome,
-    );
+    stamps_are_stamped(root, &mut outcome);
     entry_points_reachable(root, &mut outcome);
     gate_runners(root, &mut outcome);
     python_in_utf8(root, &mut outcome);
