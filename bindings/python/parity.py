@@ -3262,7 +3262,7 @@ def main() -> None:
     def signed_pack(pack: str, signature: str) -> tuple[bytes, bytes, bytes]:
         return (packs_at / f"{pack}.pack").read_bytes(), (packs_at / f"{signature}.sig").read_bytes(), publisher
 
-    def pack_day(sky: teistro.Context) -> str:
+    def pack_day(sky: Context) -> str:
         day = sky.almanac.day(date=date(Calendar.GREGORIAN, 2026, 11, 1), place=place, utc_offset_seconds=20700)
         return day.provenance.content_hash
 
@@ -3292,8 +3292,8 @@ def main() -> None:
         assert stated is not None
         offsets = " ".join(str(zoned_charts.at(k).utc_offset_seconds) for k in range(len(zoned_charts)))
         put("chart-in-zone", f"{offsets} {stated.offset} {stated.tzdb_version}")
-        packs = (zoned.almanac.change_pack(), zoned.almanac.sunrise_pack())
-        put("almanac-packs-held", " ".join("none" if pack is None else pack.hash for pack in packs))
+        held_packs = (zoned.almanac.change_pack(), zoned.almanac.sunrise_pack())
+        put("almanac-packs-held", " ".join("none" if held is None else held.hash for held in held_packs))
         loaded = zoned.time.load_zones(
             '{"format":"teistro.zones/1","version":"2099a","zones":{"Asia/Kathmandu":"VFppZjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAVFppZjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAwAAABD/////ofJ9hAAAAAAeGDCoAQIAAE/8AAAAAE1YAAQAAFDcAApMTVQAKzA1MzAAKzA1NDUACjwrMDU0NT4tNTo0NQo="},"links":{"Asia/Katmandu":"Asia/Kathmandu"}}'.encode(),
             bytes.fromhex("73a4a729d2d30fdf174da7411bf20d8ff297231d816d0004b7435b6e7b70449d2e128616f7fb7cdcb2d6d0aecab2e1a287f806da782520c99bfe770dd0b9b406"),

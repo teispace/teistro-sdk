@@ -231,11 +231,6 @@ public final class ParityRunner {
         return String.format(Locale.ROOT, "%08x", digest);
     }
 
-    /**
-     * Python's {@code put}: a flag as {@code true} or {@code false}, an int
-     * plainly, a float by {@link #number(double)}, none as {@code null} and
-     * anything else as its text.
-     */
     /** One of the two packs the gate signed, or its signature or key. */
     private static byte[] packFile(String name) {
         try {
@@ -245,6 +240,11 @@ public final class ParityRunner {
         }
     }
 
+    /**
+     * Python's {@code put}: a flag as {@code true} or {@code false}, an int
+     * plainly, a float by {@link #number(double)}, none as {@code null} and
+     * anything else as its text.
+     */
     private static void put(String key, Object value) {
         String text;
         if (value == null) {
