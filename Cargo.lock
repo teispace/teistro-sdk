@@ -1840,6 +1840,7 @@ dependencies = [
 name = "teistro-ffi"
 version = "1.0.0-rc.17"
 dependencies = [
+ "ed25519-dalek",
  "serde",
  "serde_json",
  "teistro",

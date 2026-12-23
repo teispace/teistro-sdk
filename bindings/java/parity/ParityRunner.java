@@ -1606,6 +1606,8 @@ public final class ParityRunner {
                 }
                 put("chart-in-zone", offsets + "" + stated.offset() + " " + stated.tzdbVersion());
                 java.util.HexFormat hex = java.util.HexFormat.of();
+                put("almanac-packs-held", zoned.almanac().changePack().map(ChangePackInfo::hash).orElse("none") + " "
+                        + zoned.almanac().sunrisePack().map(SunrisePackInfo::hash).orElse("none"));
                 put("time-zone-pack", zonesLine.apply(zoned.time().loadZones(
                         "{\"format\":\"teistro.zones/1\",\"version\":\"2099a\",\"zones\":{\"Asia/Kathmandu\":\"VFppZjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAVFppZjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAwAAABD/////ofJ9hAAAAAAeGDCoAQIAAE/8AAAAAE1YAAQAAFDcAApMTVQAKzA1MzAAKzA1NDUACjwrMDU0NT4tNTo0NQo=\"},\"links\":{\"Asia/Katmandu\":\"Asia/Kathmandu\"}}"
                                 .getBytes(StandardCharsets.UTF_8),
@@ -1980,6 +1982,10 @@ public final class ParityRunner {
             surface("time.zone_database", () -> ctx.time().zoneDatabase());
             surface("almanac.published_from_signed", () -> ctx.almanac().publishedFromSigned(new byte[0],
                     new byte[0], new byte[0], 0));
+            surface("almanac.change_pack", () -> ctx.almanac().changePack());
+            surface("almanac.load_change_pack", () -> ctx.almanac().loadChangePack(new byte[0], new byte[0], new byte[0]));
+            surface("almanac.sunrise_pack", () -> ctx.almanac().sunrisePack());
+            surface("almanac.load_sunrise_pack", () -> ctx.almanac().loadSunrisePack(new byte[0], new byte[0], new byte[0]));
             surface("calendar.tibetan_year", () -> ctx.calendar().tibetanYear(2026));
             surface("research.counts", () -> ctx.research().counts(List.of(), null, new ResearchDesign(List.of(), null), null));
             surface("research.compare", () -> ctx.research().compare(List.of(), null, new ResearchDesign(List.of(), null),

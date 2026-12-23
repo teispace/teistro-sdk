@@ -865,6 +865,10 @@ fn the_surface(report: &mut Report) {
         ("almanac.aayadi", "present"),
         ("almanac.published_reasons", "present"),
         ("almanac.published_from_signed", "present"),
+        ("almanac.change_pack", "present"),
+        ("almanac.load_change_pack", "present"),
+        ("almanac.sunrise_pack", "present"),
+        ("almanac.load_sunrise_pack", "present"),
         ("calendar.tibetan_year", "present"),
         ("time.load_zones", "present"),
         ("time.zone_database", "present"),
@@ -7662,6 +7666,12 @@ fn the_zones(report: &mut Report, place: &Place, offset: UtcOffset) {
     );
     // Before the pack replaces the database.
     the_chart_in_zone(report, &sky, place);
+    let packs = [
+        sky.almanac().change_pack().map(|pack| pack.hash),
+        sky.almanac().sunrise_pack().map(|pack| pack.hash),
+    ]
+    .map(|hash| hash.map_or_else(|| "none".to_owned(), |hash| hash.to_string()));
+    put(report, "almanac-packs-held", packs.join(" "));
     let loaded = sky
         .time()
         .load_zones(

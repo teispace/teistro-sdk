@@ -8483,6 +8483,74 @@ export class AlmanacArea extends Area {
   }
 
   /**
+   * The change pack this context's almanac reads its days from
+   * (`03-design/change-packs.md`), or `null`. A pack changes no value, only how soon
+   * a day is answered.
+   *
+   * @returns {object | null} its `run` in UTC Julian days, `sky` and `hash`
+   */
+  changePack() {
+    return deepFreeze(JSON.parse(run(this, (inner) => inner.almanacChangePack())));
+  }
+
+  /**
+   * Puts a signed change pack under this context, in place of any it had.
+   * The publisher's key is the app's to fix at its own build; the SDK
+   * embeds none.
+   *
+   * @param {Uint8Array} pack the pack's exact bytes
+   * @param {Uint8Array} signature the publisher's detached Ed25519
+   *   signature over them, 64 bytes
+   * @param {Uint8Array} key the publisher's public key, 32 bytes
+   * @returns {object} the pack now read, as `changePack` answers it
+   * @throws {TeistroError} `INVALID_ARG` naming `key`, `signature`, the
+   *   pack's own part, or `sky` for a pack of another sky;
+   *   `CAPABILITY` with no ephemeris. The context stays as it was
+   */
+  loadChangePack(pack, signature, key) {
+    const [bytes, signed, publisher] = [
+      bytesOf(pack, 'pack'),
+      bytesOf(signature, 'signature'),
+      bytesOf(key, 'key'),
+    ];
+    return deepFreeze(JSON.parse(run(this, (inner) => inner.almanacLoadChangePack(bytes, signed, publisher))));
+  }
+
+  /**
+   * The sunrise pack this context's days read their places' sunrises from
+   * (`03-design/sunrise-packs.md`), or `null`. A pack changes no value, only how soon
+   * a day is answered.
+   *
+   * @returns {object | null} its `run` in UTC Julian days, `sky` and `hash`, and how many `places` it holds
+   */
+  sunrisePack() {
+    return deepFreeze(JSON.parse(run(this, (inner) => inner.almanacSunrisePack())));
+  }
+
+  /**
+   * Puts a signed sunrise pack under this context, beside a change pack and in place of any sunrise pack it had.
+   * The publisher's key is the app's to fix at its own build; the SDK
+   * embeds none.
+   *
+   * @param {Uint8Array} pack the pack's exact bytes
+   * @param {Uint8Array} signature the publisher's detached Ed25519
+   *   signature over them, 64 bytes
+   * @param {Uint8Array} key the publisher's public key, 32 bytes
+   * @returns {object} the pack now read, as `sunrisePack` answers it
+   * @throws {TeistroError} `INVALID_ARG` naming `key`, `signature`, the
+   *   pack's own part, or `sky` for a pack of another sky, sunrise convention or horizon;
+   *   `CAPABILITY` with no ephemeris. The context stays as it was
+   */
+  loadSunrisePack(pack, signature, key) {
+    const [bytes, signed, publisher] = [
+      bytesOf(pack, 'pack'),
+      bytesOf(signature, 'signature'),
+      bytesOf(key, 'key'),
+    ];
+    return deepFreeze(JSON.parse(run(this, (inner) => inner.almanacLoadSunrisePack(bytes, signed, publisher))));
+  }
+
+  /**
    * The almanac of one day, which is the range of one unwrapped.
    *
    * @param {object} request

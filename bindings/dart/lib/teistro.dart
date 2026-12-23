@@ -908,6 +908,68 @@ final class ZoneDatabase {
   final String bundled;
 }
 
+/// The change pack a context reads (`03-design/change-packs.md` §4).
+final class ChangePackInfo {
+  const ChangePackInfo({
+    required this.run,
+    required this.sky,
+    required this.hash,
+  });
+
+  factory ChangePackInfo._of(Map<String, Object?> raw) => ChangePackInfo(
+    run: _runOf(raw),
+    sky: raw['sky']! as String,
+    hash: raw['hash']! as String,
+  );
+
+  /// The run it holds; a day outside it is computed.
+  final Interval run;
+
+  /// The hash of the sky it was written over, which is this context's.
+  final String sky;
+
+  /// The SHA-256 of its bytes: which pack it is.
+  final String hash;
+}
+
+/// The sunrise pack a context reads (`03-design/sunrise-packs.md` §4).
+final class SunrisePackInfo {
+  const SunrisePackInfo({
+    required this.run,
+    required this.places,
+    required this.sky,
+    required this.hash,
+  });
+
+  factory SunrisePackInfo._of(Map<String, Object?> raw) => SunrisePackInfo(
+    run: _runOf(raw),
+    places: raw['places']! as int,
+    sky: raw['sky']! as String,
+    hash: raw['hash']! as String,
+  );
+
+  /// The run it holds; a day outside it is computed.
+  final Interval run;
+
+  /// How many places it holds; another place's sunrises are computed.
+  final int places;
+
+  /// The hash of the sky it was written over, which is this context's.
+  final String sky;
+
+  /// The SHA-256 of its bytes: which pack it is.
+  final String hash;
+}
+
+/// A pack's `run`, which JSON may write as whole numbers.
+Interval _runOf(Map<String, Object?> pack) {
+  final run = pack['run']! as Map<String, Object?>;
+  return Interval(
+    from: (run['from']! as num).toDouble(),
+    to: (run['to']! as num).toDouble(),
+  );
+}
+
 /// A chart request's offset as the boundary reads it: the one stated, or
 /// zero beside a [zone], which the boundary reads in its place; both, or
 /// neither, is refused.
@@ -2078,6 +2140,72 @@ final class AlmanacArea extends _Area {
     int atLeast = 0,
   }) => Map.unmodifiable(
     jsonDecode(_context._inner.publishedVerify(pack, signature, key, atLeast))
+        as Map<String, Object?>,
+  );
+
+  /// The change pack this context's almanac reads its days from
+  /// (`03-design/change-packs.md`), or null. A pack changes no value, only how soon a
+  /// day is answered.
+  ChangePackInfo? changePack() {
+    final raw = jsonDecode(
+      _context._guarded(_context._inner.almanacChangePack),
+    );
+    return raw == null ? null : ChangePackInfo._of(raw as Map<String, Object?>);
+  }
+
+  /// Puts a signed change pack under this context, in place of any it had:
+  /// [pack] its exact bytes, [signature] the publisher's
+  /// detached Ed25519 signature over them (64 bytes) and [key] the
+  /// publisher's public key (32 bytes), which the app fixes at its own
+  /// build; the SDK embeds none.
+  ///
+  /// Throws a [TeistroException] `INVALID_ARG` naming `key`, `signature`,
+  /// the pack's own part, or `sky` for a pack of another sky;
+  /// `CAPABILITY` with no ephemeris. The context stays as it was.
+  ChangePackInfo loadChangePack(
+    Uint8List pack,
+    Uint8List signature,
+    Uint8List key,
+  ) => ChangePackInfo._of(
+    jsonDecode(
+          _context._guarded(
+            () => _context._inner.almanacLoadChangePack(pack, signature, key),
+          ),
+        )
+        as Map<String, Object?>,
+  );
+
+  /// The sunrise pack this context's days read their places' sunrises from
+  /// (`03-design/sunrise-packs.md`), or null. A pack changes no value, only how soon a
+  /// day is answered.
+  SunrisePackInfo? sunrisePack() {
+    final raw = jsonDecode(
+      _context._guarded(_context._inner.almanacSunrisePack),
+    );
+    return raw == null
+        ? null
+        : SunrisePackInfo._of(raw as Map<String, Object?>);
+  }
+
+  /// Puts a signed sunrise pack under this context, beside a change pack and in place of any sunrise pack it had:
+  /// [pack] its exact bytes, [signature] the publisher's
+  /// detached Ed25519 signature over them (64 bytes) and [key] the
+  /// publisher's public key (32 bytes), which the app fixes at its own
+  /// build; the SDK embeds none.
+  ///
+  /// Throws a [TeistroException] `INVALID_ARG` naming `key`, `signature`,
+  /// the pack's own part, or `sky` for a pack of another sky, sunrise convention or horizon;
+  /// `CAPABILITY` with no ephemeris. The context stays as it was.
+  SunrisePackInfo loadSunrisePack(
+    Uint8List pack,
+    Uint8List signature,
+    Uint8List key,
+  ) => SunrisePackInfo._of(
+    jsonDecode(
+          _context._guarded(
+            () => _context._inner.almanacLoadSunrisePack(pack, signature, key),
+          ),
+        )
         as Map<String, Object?>,
   );
 

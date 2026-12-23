@@ -59,9 +59,11 @@ teistro-port-ephemeris = { path = "../port-ephemeris", version = "=1.0.0-rc.17",
 # in force rather than a conflict.
 [features]
 default = ["builtin-standard", "full", "signed-packs", "fields"]
-# `ts_published_verify`; a build without it answers `CAPABILITY`. Not a
+# The entry points that take a signed file (`ts_published_verify`,
+# `ts_time_load_zones`, the almanac's two packs, which cross only signed);
+# a build without it answers `CAPABILITY`. Not a
 # module family (it turns on no crate), so the default names it.
-signed-packs = ["teistro/signed-packs"]
+signed-packs = ["teistro/signed-packs", "teistro/change-packs", "teistro/sunrise-packs"]
 # A caller's field mask at `ts_record_answer`, checked against the shapes
 # of the records' answers the façade embeds (`teistro/masks`, written by
 # `cargo xtask answers`), not against schemars, which grew the library by
@@ -168,6 +170,8 @@ name = "description"
 required-features = ["full"]
 
 [dev-dependencies]
+# Signs the packs the tests load.
+ed25519-dalek = { version = "3", default-features = false }
 teistro-idl = { path = "../idl" }
 teistro-test-adapter = { path = "../test-adapter" }
 teistro-test-allocator = { path = "../test-allocator" }

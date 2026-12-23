@@ -3871,6 +3871,11 @@ void main() {
     for (final chart in zonedCharts.each) chart.utcOffsetSeconds,
   ].join(' ');
   put('chart-in-zone', '$offsets ${stated.offset} ${stated.tzdbVersion}');
+  put(
+    'almanac-packs-held',
+    '${zoned.almanac.changePack()?.hash ?? 'none'} '
+        '${zoned.almanac.sunrisePack()?.hash ?? 'none'}',
+  );
   final loaded = zoned.time.loadZones(
     Uint8List.fromList(
       utf8.encode(
@@ -4465,6 +4470,10 @@ void main() {
     ('almanac.aayadi', ctx.almanac.aayadi),
     ('almanac.published_reasons', ctx.almanac.publishedReasons),
     ('almanac.published_from_signed', ctx.almanac.publishedFromSigned),
+    ('almanac.change_pack', ctx.almanac.changePack),
+    ('almanac.load_change_pack', ctx.almanac.loadChangePack),
+    ('almanac.sunrise_pack', ctx.almanac.sunrisePack),
+    ('almanac.load_sunrise_pack', ctx.almanac.loadSunrisePack),
     ('almanac.changes', ctx.almanac.changes),
     ('almanac.cells', ctx.almanac.cells),
     ('almanac.in_zone', ctx.almanac.inZone),

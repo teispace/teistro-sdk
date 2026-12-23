@@ -2462,6 +2462,7 @@ geo.dispose();
   const stated = zonedCharts.provenance.time.clock;
   const offsets = [...zonedCharts].map((chart) => chart.utcOffsetSeconds).join(' ');
   put('chart-in-zone', `${offsets} ${stated.offset} ${stated.tzdbVersion}`);
+  put('almanac-packs-held', `${sky.almanac.changePack()?.hash ?? 'none'} ${sky.almanac.sunrisePack()?.hash ?? 'none'}`);
   const loaded = sky.time.loadZones(
     new TextEncoder().encode(
       '{"format":"teistro.zones/1","version":"2099a","zones":{"Asia/Kathmandu":"VFppZjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAVFppZjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAwAAABD/////ofJ9hAAAAAAeGDCoAQIAAE/8AAAAAE1YAAQAAFDcAApMTVQAKzA1MzAAKzA1NDUACjwrMDU0NT4tNTo0NQo="},"links":{"Asia/Katmandu":"Asia/Kathmandu"}}',
@@ -2857,6 +2858,10 @@ for (const [path, member] of [
   ['almanac.aayadi', shape.almanac.aayadi],
   ['almanac.published_reasons', shape.almanac.publishedReasons],
   ['almanac.published_from_signed', shape.almanac.publishedFromSigned],
+  ['almanac.change_pack', shape.almanac.changePack],
+  ['almanac.load_change_pack', shape.almanac.loadChangePack],
+  ['almanac.sunrise_pack', shape.almanac.sunrisePack],
+  ['almanac.load_sunrise_pack', shape.almanac.loadSunrisePack],
   ['almanac.changes', shape.almanac.changes],
   ['almanac.cells', shape.almanac.cells],
   ['almanac.in_zone', shape.almanac.inZone],
