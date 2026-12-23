@@ -266,6 +266,17 @@ fn sign_at(sun: &dyn SolarModel, jd: f64) -> Result<u8, Error> {
 /// entry into the sign after the one it stands in; asking for that in
 /// turn walks the span without a scan.
 fn sankrantis_in(sun: &dyn SolarModel, from: f64, to: f64) -> Result<Vec<u8>, Error> {
+    if from < to && to - from < SHORT_SPAN_DAYS && to <= sun.coverage().to {
+        let end = sun.sidereal_sun_deg(to)?.rem_euclid(30.0);
+        if (CLEAR_DEG..=30.0 - CLEAR_DEG).contains(&end) {
+            return Ok(entered_between(sign_at(sun, from)?, sign_at(sun, to)?));
+        }
+    }
+    sankrantis_searched(sun, from, to)
+}
+
+/// [`sankrantis_in`] by each sankranti's own instant.
+fn sankrantis_searched(sun: &dyn SolarModel, from: f64, to: f64) -> Result<Vec<u8>, Error> {
     let mut found = Vec::new();
     let mut at = from;
     let last = sun.coverage().to;
@@ -280,12 +291,7 @@ fn sankrantis_in(sun: &dyn SolarModel, from: f64, to: f64) -> Result<Vec<u8>, Er
             // a sign in a month, so the signs it entered by the span's end
             // are the ones between the sign it stands in now and the one
             // it stands in then, read at the two instants alone.
-            let end = sign_at(sun, to.min(last))?;
-            let mut next = sign;
-            while next != end && found.len() <= 2 {
-                next = (next + 1) % 12;
-                found.push(next);
-            }
+            found.extend(entered_between(sign, sign_at(sun, to.min(last))?));
             break;
         }
         let next = (sign + 1) % 12;
@@ -300,6 +306,23 @@ fn sankrantis_in(sun: &dyn SolarModel, from: f64, to: f64) -> Result<Vec<u8>, Er
     }
     Ok(found)
 }
+
+/// The signs the Sun entered going from one to another, three at most.
+fn entered_between(from: u8, to: u8) -> Vec<u8> {
+    let steps = (to + 12 - from) % 12;
+    (1..=steps.min(3)).map(|step| (from + step) % 12).collect()
+}
+
+/// The longest span whose sankrantis are counted from the Sun at its two
+/// ends, days: he goes about two signs in it, far short of the circle that
+/// would make two readings one.
+const SHORT_SPAN_DAYS: f64 = 60.0;
+
+/// How far from a sign boundary the Sun stands at a span's end for the two
+/// ends to count its sankrantis, degrees: a minute and a half of his
+/// motion, where a search places a sankranti to within a tenth of a second.
+/// Nearer than this the sankranti is searched for and its instant compared.
+const CLEAR_DEG: f64 = 0.001;
 
 /// How far ahead the search for the next sankranti may read, days: the
 /// Sun at his slowest takes 31.6 days over a sign, and the bracketing
@@ -677,6 +700,41 @@ mod tests {
             previous_end = Some(month.to.get());
             at = JulianDay::literal(month.to.get() + 1.0);
         }
+    }
+
+    /// Counting a span's sankrantis from the Sun at its two ends is
+    /// counting the ones a search finds: for every length a lunar month
+    /// has and more, and with either end close about a sankranti, where the
+    /// two readings alone would not do.
+    #[test]
+    fn two_readings_count_the_sankrantis_a_search_finds() {
+        let model = text();
+        let same = |from: f64, to: f64| {
+            assert_eq!(
+                sankrantis_in(&model, from, to).unwrap(),
+                sankrantis_searched(&model, from, to).unwrap(),
+                "{from} to {to}"
+            );
+        };
+        let mut near = 0;
+        for step in 0..400_u32 {
+            let from = 2_440_000.5 + f64::from(step) * 7.3;
+            same(from, from + 29.53);
+            same(from, from + f64::from(step % 60) + 0.5);
+            let sign = (sign_at(&model, from).unwrap() + 1) % 12;
+            let entry = find_sankranti(&model, sign, JulianDay::literal(from))
+                .unwrap()
+                .instant
+                .get();
+            for off in [-2e-3, -5e-4, -1e-5, 0.0, 1e-5, 5e-4, 2e-3] {
+                same(entry + off - 29.53, entry + off);
+                same(entry + off, entry + off + 29.53);
+                near += 1;
+            }
+        }
+        assert_eq!(near, 2_800);
+        same(2_440_000.5, 2_440_000.5);
+        same(2_440_000.5, 2_440_100.5);
     }
 
     /// A kshaya month is found where the measurement says one is.
