@@ -112,7 +112,7 @@ around one place, asked of its own search
 
 As change packs, name for name: a feature `sunrise-packs` over the doors
 alone, `ContextBuilder::sunrise_pack`, and on `sdk.almanac()`
-`write_sunrise_pack(places, run)`, `load_sunrise_pack(pack, signature, key)`
+`write_sunrise_pack(places, from, to)`, `load_sunrise_pack(pack, signature, key)`
 and `sunrise_pack()`. A fork keeps it, and a derived context keeps it while
 its own key matches.
 
@@ -125,10 +125,15 @@ The header, the hash, the signature and the refusals are the change pack's.
 The code they share (the integer coding, the bounded reader, the sealed body)
 moves to one module both packs use, rather than being written twice.
 
-**Two sizes of reader.** A change pack is unpacked whole when it is read. A
-country's sunrises would be unpacked for the one place shown, so the header
-indexes each place's bytes and a place is unpacked when it is first asked
-for. The hash is still checked over the whole file at the start.
+**A place is unpacked when it is first asked for.** A country's sunrises
+kept unpacked would be held for the one place shown. Every place is still
+read once when the pack is, and let go: a malformed place is then refused by
+name with the pack, and no later answer has an error of the pack's to give.
+
+**Who defined the sunrise.** A provider may refuse the convention, which a
+model learns only by asking it. The pack keeps what the writer's model
+learned, and a day read from the pack answers with that, so the provenance is
+the computed one's.
 
 ## 5. The builder
 
@@ -138,9 +143,9 @@ engine**, by calling `write_sunrise_pack` in its own build, since a pack is of
 one sky: the SDK names no engine, and holds no engine's pack.
 
 The list of places comes from the geo port's `list`, below a country and of
-one level. The file records the geo data's version beside the coordinates, and
-the pack carries that text for `sunrise_pack()` to answer. A place whose
-coordinates move in later geo data is computed until the pack is rebuilt.
+one level. A place whose coordinates move in later geo data is computed until
+the pack is rebuilt, so the pack needs no word of the geo data's version: a
+stale one is slower and never wrong.
 
 A budget in bytes a place and year is held by the pack's own test, measured
 and not guessed, with the pack's size printed by the tool.

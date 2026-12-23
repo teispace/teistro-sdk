@@ -67,6 +67,7 @@ use crate::rulers::{self, Office, YearRuler};
 use crate::sankalpa::{self, AyanaReckoning, Sankalpa};
 use crate::sky::{self, MoonDay, SunDay};
 use crate::span::{self, Span, Sunrises};
+use crate::sunrise_pack::SunrisePack;
 use crate::year::{LunarYear, name_counts};
 use teistro_calendar::samvatsara::JovianYear;
 
@@ -1708,6 +1709,56 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
             frame: &settings.frame,
             time: &settings.time,
         }))
+    }
+
+    /// The hash of all that shapes a sunrise here: the calculation version,
+    /// the provider and its data, the convention and the horizon, and the
+    /// settings that complete the Sun's place. Not the ayanamsha, which
+    /// moves no sunrise, so profiles that differ in it alone share a pack
+    /// (`03-design/sunrise-packs.md` §3).
+    #[must_use]
+    pub fn sunrise_sky(&self) -> Hash {
+        #[derive(serde::Serialize)]
+        struct Sky<'s> {
+            calculation_version: u32,
+            provider: &'s teistro_port_ephemeris::Identity,
+            convention: teistro_core::settings::SunriseConvention,
+            horizon: &'s teistro_core::settings::HorizonModel,
+            overrides: teistro_core::settings::OverridePolicy,
+            frame: teistro_core::settings::Frame,
+            time: &'s teistro_core::settings::Time,
+        }
+        let settings = self.settings();
+        let mut frame = settings.frame.clone();
+        frame.ayanamsha = teistro_core::settings::AyanamshaChoice::Catalogued {
+            id: teistro_core::catalogue::Ayanamsha::Lahiri,
+        };
+        frame.ayanamsha_basis = teistro_core::settings::AyanamshaBasis::Mean;
+        content_hash(&Sky {
+            calculation_version: teistro_core::envelope::CALCULATION_VERSION,
+            provider: &self.provider.capabilities().identity,
+            convention: self.model.convention(),
+            horizon: &settings.day.horizon,
+            overrides: settings.provider.overrides,
+            frame,
+            time: &settings.time,
+        })
+    }
+
+    /// A pack of the sunrises and sunsets of some places, over the local
+    /// mean days from `first` to `last`, both included
+    /// (`03-design/sunrise-packs.md`).
+    ///
+    /// # Errors
+    ///
+    /// As [`SunrisePack::found`].
+    pub fn sunrise_pack(
+        &self,
+        places: &[Place],
+        first: FixedDay,
+        last: FixedDay,
+    ) -> Result<SunrisePack, Error> {
+        SunrisePack::found(self.sunrise_sky(), self.model, places, first, last)
     }
 
     /// A pack of this almanac's change points over a run

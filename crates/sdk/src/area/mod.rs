@@ -44,6 +44,7 @@ use teistro_calendar::solar::drik::DrikSun;
 use teistro_calendar::{CalendarSystem, shipped};
 use teistro_core::catalogue::{Ayanamsha, Calendar};
 use teistro_core::error::Error;
+use teistro_panchanga::PackedSun;
 use teistro_port_ephemeris::{EphemerisProvider, Models};
 
 use crate::context::Context;
@@ -62,7 +63,8 @@ pub(crate) fn system_of(id: Calendar) -> Result<&'static dyn CalendarSystem, Err
 }
 
 /// The solar model a context reckons its days with: its ayanamsha and its
-/// basis, sunrise convention, override policy and Delta T model.
+/// basis, sunrise convention, override policy and Delta T model, over the
+/// context's sunrise pack where it holds one.
 ///
 /// One construction, because the chart founder, the almanac and the
 /// muhurta search each need it and must agree on it. A custom ayanamsha
@@ -74,9 +76,9 @@ pub(crate) fn system_of(id: Calendar) -> Result<&'static dyn CalendarSystem, Err
 pub(crate) fn drik_sun<'p>(
     context: &Context,
     provider: &'p (dyn EphemerisProvider + 'p),
-) -> DrikSun<'p, dyn EphemerisProvider + 'p> {
+) -> PackedSun<DrikSun<'p, dyn EphemerisProvider + 'p>> {
     let settings = context.settings();
-    DrikSun::new(
+    let sun = DrikSun::new(
         provider,
         Ayanamsha::Lahiri,
         settings.day.sunrise,
@@ -91,7 +93,8 @@ pub(crate) fn drik_sun<'p>(
     .with_ayanamsha_basis(settings.frame.ayanamsha_basis)
     // The engine's models and the horizon's (boundary audit, ranks 3
     // and 4): the sunrise and the sankrantis under the context's own.
-    .under(Models::of(settings), settings.day.horizon)
+    .under(Models::of(settings), settings.day.horizon);
+    PackedSun::new(sun, context.sunrise_pack())
 }
 
 #[cfg(feature = "schema")]
@@ -143,6 +146,7 @@ pub use almanac::ChangePackInfo;
 #[cfg(feature = "schema")]
 pub(crate) use almanac::DaySeriesAsked;
 pub use almanac::DaySeriesRequest;
+pub use almanac::SunrisePackInfo;
 pub use almanac::{FestivalAbout, PackForm, PackListing, PackRequest, PackRow};
 pub use almanac::{
     HIMAVATKHANDE, Pitris, SANKALPA_TRADITIONS, SankalpaFor, SankalpaWords, sankalpa_params,

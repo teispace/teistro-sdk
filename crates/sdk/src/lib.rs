@@ -402,6 +402,10 @@ pub use teistro_panchanga::change::{ChangeKind, ChangePoint, ChangePoints};
 // the one it reads (`03-design/change-packs.md`).
 pub use area::ChangePackInfo;
 pub use teistro_panchanga::ChangePack;
+// Some places' sunrises over a run of days, and what a context answers of
+// the ones it reads (`03-design/sunrise-packs.md`).
+pub use area::SunrisePackInfo;
+pub use teistro_panchanga::SunrisePack;
 // What a month grid prints of a date: `sdk.almanac().cells` answers with
 // these (`03-design/month-cells.md`).
 pub use teistro_panchanga::cell::{CellKind, DayCell, TithiEnd};

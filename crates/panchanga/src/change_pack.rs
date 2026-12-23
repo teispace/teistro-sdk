@@ -11,17 +11,13 @@ use teistro_core::envelope::Hash;
 use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 
+use crate::packed::{opened, push_series, push_varint, refused, sealed};
+
 /// The first bytes of a pack, its format and version.
 const MAGIC: &[u8; 8] = b"TSTRCP\x00\x01";
 
 /// The largest pack read, in bytes.
 const LARGEST_PACK: usize = 16 << 20;
-
-/// The highest order of differences a stream is written in.
-const MOST_ORDER: u8 = 6;
-
-/// The bytes of the hash that closes a pack.
-const HASH_BYTES: usize = 32;
 
 /// How many streams a pack holds.
 pub(crate) const STREAM_COUNT: usize = 6;
@@ -71,125 +67,6 @@ pub struct ChangePack {
     hash: Hash,
 }
 
-fn refused(message: impl Into<String>, field: &str) -> Error {
-    Error::invalid_arg(message.into()).with_field(field)
-}
-
-/// The same bits, signed. `u64::cast_signed` is newer than the oldest Rust
-/// this crate builds on.
-const fn signed(bits: u64) -> i64 {
-    i64::from_ne_bytes(bits.to_ne_bytes())
-}
-
-/// The same bits, unsigned.
-const fn unsigned(value: i64) -> u64 {
-    u64::from_ne_bytes(value.to_ne_bytes())
-}
-
-/// A signed integer as an unsigned one that is small when it is.
-const fn zigzag(value: i64) -> u64 {
-    unsigned((value << 1) ^ (value >> 63))
-}
-
-const fn unzigzag(value: u64) -> i64 {
-    signed(value >> 1) ^ -signed(value & 1)
-}
-
-fn push_varint(out: &mut Vec<u8>, mut value: u64) {
-    loop {
-        let [low, ..] = value.to_le_bytes();
-        value >>= 7;
-        if value == 0 {
-            out.push(low);
-            return;
-        }
-        out.push(low | 0x80);
-    }
-}
-
-/// What is left of a pack to read.
-struct Reader<'a>(&'a [u8]);
-
-impl<'a> Reader<'a> {
-    fn take(&mut self, count: usize, field: &str) -> Result<&'a [u8], Error> {
-        let (taken, rest) = self
-            .0
-            .split_at_checked(count)
-            .ok_or_else(|| refused("the pack ends before this is read", field))?;
-        self.0 = rest;
-        Ok(taken)
-    }
-
-    fn array<const N: usize>(&mut self, field: &str) -> Result<[u8; N], Error> {
-        <[u8; N]>::try_from(self.take(N, field)?)
-            .map_err(|_| Error::internal("a slice of another length than was taken"))
-    }
-
-    fn varint(&mut self, field: &str) -> Result<u64, Error> {
-        let mut value = 0_u64;
-        for shift in (0..64).step_by(7) {
-            let [byte] = self.array::<1>(field)?;
-            let bits = u64::from(byte & 0x7f);
-            if shift == 63 && bits > 1 {
-                break;
-            }
-            value |= bits << shift;
-            if byte & 0x80 == 0 {
-                return Ok(value);
-            }
-        }
-        Err(refused("a number runs past 64 bits", field))
-    }
-}
-
-/// The instants' bits differenced `order` times. Wrapping throughout, so
-/// that summing back is exact whatever the bits are.
-fn differenced(at: &[f64], order: u8) -> Vec<i64> {
-    let mut values: Vec<i64> = at.iter().map(|at| signed(at.to_bits())).collect();
-    for _ in 0..order {
-        let mut before = 0_i64;
-        for value in &mut values {
-            let here = *value;
-            *value = here.wrapping_sub(before);
-            before = here;
-        }
-    }
-    values
-}
-
-fn summed(mut values: Vec<i64>, order: u8) -> Vec<f64> {
-    for _ in 0..order {
-        let mut sum = 0_i64;
-        for value in &mut values {
-            sum = sum.wrapping_add(*value);
-            *value = sum;
-        }
-    }
-    values
-        .into_iter()
-        .map(|bits| f64::from_bits(unsigned(bits)))
-        .collect()
-}
-
-/// A stream's instants in the order of differences that writes them
-/// smallest.
-fn packed(at: &[f64]) -> (u8, Vec<u8>) {
-    let mut best: Option<(u8, Vec<u8>)> = None;
-    for order in 0..=MOST_ORDER {
-        let mut bytes = Vec::new();
-        for value in differenced(at, order) {
-            push_varint(&mut bytes, zigzag(value));
-        }
-        if best
-            .as_ref()
-            .is_none_or(|(_, least)| bytes.len() < least.len())
-        {
-            best = Some((order, bytes));
-        }
-    }
-    best.unwrap_or_default()
-}
-
 impl ChangePack {
     /// A pack over what was found, for the writer.
     pub(crate) fn of(
@@ -216,11 +93,9 @@ impl ChangePack {
         out.extend_from_slice(&self.run.from.get().to_le_bytes());
         out.extend_from_slice(&self.run.to.get().to_le_bytes());
         for stream in &self.streams {
-            let (order, bytes) = packed(&stream.at);
             push_varint(&mut out, stream.at.len() as u64);
             push_varint(&mut out, u64::from(stream.first));
-            out.push(order);
-            out.extend_from_slice(&bytes);
+            push_series(&mut out, &stream.at);
         }
         out
     }
@@ -230,10 +105,7 @@ impl ChangePack {
     /// more than one spelling, and another writer's need not be this one's.
     #[must_use]
     pub fn to_bytes(&self) -> Vec<u8> {
-        let mut out = self.body();
-        let hash = Hash::of(&out);
-        out.extend_from_slice(hash.bytes());
-        out
+        sealed(self.body())
     }
 
     /// A pack from its bytes and the publisher's detached Ed25519 signature
@@ -277,30 +149,7 @@ impl ChangePack {
     /// ones written, on `run` for a run that is not one, and on the
     /// stream's name for a stream that is not one.
     pub fn from_bytes(bytes: &[u8]) -> Result<ChangePack, Error> {
-        if bytes.len() > LARGEST_PACK {
-            return Err(Error::limit(format!(
-                "a change pack of {} bytes is past the {LARGEST_PACK} this SDK reads",
-                bytes.len()
-            ))
-            .with_field("pack"));
-        }
-        if !bytes.starts_with(MAGIC) {
-            return Err(refused(
-                "these bytes are no change pack this SDK reads",
-                "format",
-            ));
-        }
-        let (body, hash) = bytes
-            .split_last_chunk::<HASH_BYTES>()
-            .ok_or_else(|| refused("the pack ends before its hash", "hash"))?;
-        if Hash::of(body).bytes() != hash {
-            return Err(refused(
-                "the pack's bytes are not the ones it was written with",
-                "hash",
-            ));
-        }
-        let mut reader = Reader(body);
-        reader.take(MAGIC.len(), "format")?;
+        let (mut reader, hash) = opened(bytes, MAGIC, LARGEST_PACK, "change pack")?;
         let sky = Hash::from_bytes(reader.array("sky")?);
         let from = f64::from_le_bytes(reader.array("run")?);
         let to = f64::from_le_bytes(reader.array("run")?);
@@ -316,7 +165,7 @@ impl ChangePack {
                 .ok()
                 // Each instant is a byte at least, so a count past what is
                 // left is refused before anything is allocated for it.
-                .filter(|count| *count <= reader.0.len())
+                .filter(|count| *count <= reader.left())
                 .ok_or_else(|| {
                     refused(format!("`{name}` counts more than the pack holds"), name)
                 })?;
@@ -326,24 +175,14 @@ impl ChangePack {
                 .ok_or_else(|| {
                     refused(format!("`{name}` begins past its {places} places"), name)
                 })?;
-            let [order] = reader.array::<1>(name)?;
-            if order > MOST_ORDER {
-                return Err(refused(format!("`{name}` is of order {order}"), name));
-            }
-            let mut values = Vec::with_capacity(count);
-            for _ in 0..count {
-                values.push(unzigzag(reader.varint(name)?));
-            }
-            stream.at = summed(values, order);
+            stream.at = reader.series(count, name)?;
         }
-        if !reader.0.is_empty() {
-            return Err(refused("the pack goes on past its last stream", "pack"));
-        }
+        reader.finished()?;
         let pack = ChangePack {
             sky,
             run: Interval::literal(from, to),
             streams,
-            hash: Hash::from_bytes(*hash),
+            hash,
         };
         pack.check()?;
         Ok(pack)
@@ -424,31 +263,10 @@ mod tests {
         .unwrap()
     }
 
-    /// Bytes with their closing hash made right again, so that a test
-    /// reaches the check past it.
-    fn sealed(mut body: Vec<u8>) -> Vec<u8> {
-        let hash = Hash::of(&body);
-        body.extend_from_slice(hash.bytes());
-        body
-    }
-
     #[test]
     fn a_pack_reads_back_to_the_bit() {
         let pack = pack();
         assert_eq!(ChangePack::from_bytes(&pack.to_bytes()).unwrap(), pack);
-    }
-
-    #[test]
-    fn every_order_sums_back() {
-        let at = stream(0, 0.49, 50).at;
-        for order in 0..=MOST_ORDER {
-            assert_eq!(summed(differenced(&at, order), order), at);
-        }
-        for value in [0, 1, -1, i64::MAX, i64::MIN] {
-            let mut bytes = Vec::new();
-            push_varint(&mut bytes, zigzag(value));
-            assert_eq!(unzigzag(Reader(&bytes).varint("n").unwrap()), value);
-        }
     }
 
     #[test]
