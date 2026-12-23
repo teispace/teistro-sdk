@@ -75,21 +75,36 @@ fn refused(message: impl Into<String>, field: &str) -> Error {
     Error::invalid_arg(message.into()).with_field(field)
 }
 
+/// The same bits, signed. `u64::cast_signed` is newer than the oldest Rust
+/// this crate builds on.
+const fn signed(bits: u64) -> i64 {
+    i64::from_ne_bytes(bits.to_ne_bytes())
+}
+
+/// The same bits, unsigned.
+const fn unsigned(value: i64) -> u64 {
+    u64::from_ne_bytes(value.to_ne_bytes())
+}
+
 /// A signed integer as an unsigned one that is small when it is.
 const fn zigzag(value: i64) -> u64 {
-    ((value << 1) ^ (value >> 63)).cast_unsigned()
+    unsigned((value << 1) ^ (value >> 63))
 }
 
 const fn unzigzag(value: u64) -> i64 {
-    (value >> 1).cast_signed() ^ -((value & 1).cast_signed())
+    signed(value >> 1) ^ -signed(value & 1)
 }
 
 fn push_varint(out: &mut Vec<u8>, mut value: u64) {
-    while value >= 0x80 {
-        out.push((value & 0x7f) as u8 | 0x80);
+    loop {
+        let [low, ..] = value.to_le_bytes();
         value >>= 7;
+        if value == 0 {
+            out.push(low);
+            return;
+        }
+        out.push(low | 0x80);
     }
-    out.push(value as u8);
 }
 
 /// What is left of a pack to read.
@@ -130,7 +145,7 @@ impl<'a> Reader<'a> {
 /// The instants' bits differenced `order` times. Wrapping throughout, so
 /// that summing back is exact whatever the bits are.
 fn differenced(at: &[f64], order: u8) -> Vec<i64> {
-    let mut values: Vec<i64> = at.iter().map(|at| at.to_bits().cast_signed()).collect();
+    let mut values: Vec<i64> = at.iter().map(|at| signed(at.to_bits())).collect();
     for _ in 0..order {
         let mut before = 0_i64;
         for value in &mut values {
@@ -152,7 +167,7 @@ fn summed(mut values: Vec<i64>, order: u8) -> Vec<f64> {
     }
     values
         .into_iter()
-        .map(|bits| f64::from_bits(bits.cast_unsigned()))
+        .map(|bits| f64::from_bits(unsigned(bits)))
         .collect()
 }
 
@@ -216,6 +231,35 @@ impl ChangePack {
         let mut out = self.body();
         out.extend_from_slice(self.hash.bytes());
         out
+    }
+
+    /// A pack from its bytes and the publisher's detached Ed25519 signature
+    /// over them, against the key the caller fixes at its own build (the SDK
+    /// embeds none). The signature is checked before a byte is read. There
+    /// is no oldest version to hold it to, as a zone pack has: every pack of
+    /// a sky holds the instants the SDK would find, so a replayed one only
+    /// covers other years.
+    ///
+    /// ```
+    /// use teistro_panchanga::ChangePack;
+    ///
+    /// // A key whose y-coordinate, 2, has no curve point is refused before
+    /// // any signature is checked.
+    /// let mut key = [0_u8; 32];
+    /// key[0] = 2;
+    /// let refused = ChangePack::from_signed(b"", &[0; 64], &key).unwrap_err();
+    /// assert_eq!(refused.field(), Some("key"));
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// `INVALID_ARG` on `key` and `signature`, as
+    /// [`teistro_core::signed::verify`]; otherwise as
+    /// [`ChangePack::from_bytes`].
+    #[cfg(feature = "signed-packs")]
+    pub fn from_signed(pack: &[u8], signature: &[u8], key: &[u8]) -> Result<ChangePack, Error> {
+        teistro_core::signed::verify(pack, signature, key)?;
+        ChangePack::from_bytes(pack)
     }
 
     /// A pack from its bytes, unsigned: for a caller whose own transport
@@ -344,7 +388,11 @@ impl ChangePack {
 }
 
 #[cfg(test)]
-#[allow(clippy::unwrap_used, reason = "a test fails by panicking")]
+#[allow(
+    clippy::unwrap_used,
+    clippy::indexing_slicing,
+    reason = "a test fails by panicking"
+)]
 mod tests {
     use super::*;
 
@@ -405,8 +453,8 @@ mod tests {
         let stream = stream(59, 1.0, 10);
         let (first, at) = stream.within(stream.at[2], stream.at[4], 60);
         assert_eq!((first, at), (1, &stream.at[2..=4]));
-        assert!(stream.within(0.0, 1.0, 60).1.is_empty());
-        assert!(stream.within(5.0, 1.0, 60).1.is_empty());
+        assert_eq!(stream.within(0.0, 1.0, 60).1, [0.0; 0]);
+        assert_eq!(stream.within(5.0, 1.0, 60).1, [0.0; 0]);
     }
 
     #[test]

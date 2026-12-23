@@ -22,6 +22,8 @@ use teistro_core::settings::LunarMonth;
 use teistro_core::time::{LocalClock, UtcOffset};
 #[cfg(feature = "muhurta")]
 use teistro_muhurta::Answer;
+#[cfg(feature = "change-packs")]
+use teistro_panchanga::ChangePack;
 use teistro_panchanga::almanac::{Almanac, Panchanga};
 use teistro_panchanga::ashauch::{
     Ashauch, AshauchRequest, AshauchTable, Household, HouseholdAnswer,
@@ -54,6 +56,20 @@ use crate::ephemeris::no_ephemeris;
 use crate::festival_request::FestivalRequest;
 #[cfg(feature = "muhurta")]
 use crate::muhurta_request::MuhurtaRequest;
+
+/// The change pack a context's almanac reads (`03-design/change-packs.md`
+/// §4): what [`AlmanacArea::change_pack`] answers.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct ChangePackInfo {
+    /// The run it holds; a day outside it is computed.
+    pub run: Interval,
+    /// The sky it was written over, which is this context's.
+    pub sky: Hash,
+    /// The SHA-256 of its bytes: which pack it is.
+    pub hash: Hash,
+}
 
 /// `sdk.almanac`: what a Nepali or Indian almanac prints — each day's
 /// tithi, nakshatra, yoga, karana and vara, and the periods that divide
@@ -475,15 +491,19 @@ impl<'a> AlmanacArea<'a> {
         let provider = self.context.ephemeris().ok_or_else(no_ephemeris)?;
         let calendar = system_of(calendar)?;
         let model = drik_sun(self.context, provider);
-        work(&Almanac::new(
-            provider,
-            self.context.resolved(),
-            &model,
-            calendar,
-            self.clock.unwrap_or(&offset),
-            self.context.precession()?,
-            self.context.delta_t(),
-        ))
+        let pack = self.context.change_pack();
+        work(
+            &Almanac::new(
+                provider,
+                self.context.resolved(),
+                &model,
+                calendar,
+                self.clock.unwrap_or(&offset),
+                self.context.precession()?,
+                self.context.delta_t(),
+            )
+            .with_changes(pack.as_deref()),
+        )
     }
 
     /// The days a set of festival rules falls on between two dates,
@@ -1838,6 +1858,87 @@ impl<'a> AlmanacArea<'a> {
         at_least: u32,
     ) -> Result<PublishedSet, Error> {
         PublishedSet::from_signed(pack, signature, key, at_least)
+    }
+
+    /// The change pack this context reads its days from, when it holds one
+    /// (`03-design/change-packs.md`). A pack changes no value, only how soon
+    /// a day is answered, so no answer names it.
+    ///
+    /// ```
+    /// use teistro::Context;
+    ///
+    /// let sdk = Context::builder().build()?;
+    /// assert_eq!(sdk.almanac().change_pack(), None);
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    #[must_use]
+    pub fn change_pack(self) -> Option<ChangePackInfo> {
+        self.context.change_pack().map(|pack| ChangePackInfo {
+            run: pack.run(),
+            sky: pack.sky(),
+            hash: pack.hash(),
+        })
+    }
+
+    /// Writes the change pack of this context's sky over a run: every end of
+    /// a tithi, karana, nakshatra, yoga and sign, and every new moon, a day
+    /// of the run could read (`03-design/change-packs.md`). Its bytes are
+    /// [`ChangePack::to_bytes`], for a publisher to sign.
+    ///
+    /// ```
+    /// # #[cfg(feature = "builtin-ephemeris")] {
+    /// use teistro::{ChangePack, Context, Ephemeris, Interval};
+    ///
+    /// let sdk = Context::builder().ephemeris([Ephemeris::Builtin]).build()?;
+    /// let pack = sdk.almanac().write_change_pack(Interval::literal(2_460_310.5, 2_460_340.5))?;
+    /// assert_eq!(ChangePack::from_bytes(&pack.to_bytes())?, pack);
+    /// # }
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// `CAPABILITY` with no ephemeris; `INVALID_ARG` on `panchanga.centre`
+    /// for a topocentric almanac, whose Moon moves with the place; otherwise
+    /// the ephemeris's own.
+    #[cfg(feature = "change-packs")]
+    pub fn write_change_pack(self, run: Interval) -> Result<ChangePack, Error> {
+        self.with_utc_almanac(|almanac| almanac.change_pack(run))
+    }
+
+    /// Puts a signed change pack under this context's almanac, as
+    /// [`ChangePack::from_signed`] reads it, and answers what it holds. The
+    /// caller fixes the publisher's key at its own build. A refused pack
+    /// leaves the context as it was, and a second one replaces the first.
+    ///
+    /// ```
+    /// use teistro::Context;
+    ///
+    /// let sdk = Context::builder().build()?;
+    /// // A key whose y-coordinate, 2, has no curve point is refused before
+    /// // any signature is checked.
+    /// let mut key = [0_u8; 32];
+    /// key[0] = 2;
+    /// let refused = sdk.almanac().load_change_pack(b"", &[0; 64], &key).unwrap_err();
+    /// assert_eq!(refused.field(), Some("key"));
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    ///
+    /// # Errors
+    ///
+    /// As [`ChangePack::from_signed`]; `INVALID_ARG` on `sky` for a pack of
+    /// another sky than this context's; `CAPABILITY` with no ephemeris.
+    #[cfg(all(feature = "change-packs", feature = "signed-packs"))]
+    pub fn load_change_pack(
+        self,
+        pack: &[u8],
+        signature: &[u8],
+        key: &[u8],
+    ) -> Result<ChangePackInfo, Error> {
+        let pack = std::sync::Arc::new(ChangePack::from_signed(pack, signature, key)?);
+        self.context.install_change_pack(pack)?;
+        self.change_pack()
+            .ok_or_else(|| Error::internal("a change pack installed and not held"))
     }
 
     /// One day: the run of one, unwrapped.

@@ -35,6 +35,7 @@ mod bhava_bala;
 mod bihar;
 #[cfg(feature = "builtin-ephemeris")]
 mod cells;
+mod change_pack;
 #[cfg(feature = "builtin-ephemeris")]
 mod changes;
 #[cfg(feature = "builtin-ephemeris")]

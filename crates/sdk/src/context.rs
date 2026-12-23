@@ -23,6 +23,7 @@ use teistro_intl::locales::Locales;
 use teistro_intl::{Intl, Params};
 #[cfg(feature = "chart")]
 use teistro_matching::{BookId, NameBook};
+use teistro_panchanga::ChangePack;
 use teistro_port_ephemeris::{
     Astronomy, CachingProvider, EphemerisProvider, Frame, Models, PositionRequest, TimeScale,
 };
@@ -93,6 +94,9 @@ pub struct Context {
     /// The geo provider a caller resolves places through, when it was given
     /// one: never consulted on its own (`03-design/geo-port.md`).
     geo: RefCell<Option<Arc<dyn GeoProvider>>>,
+    /// The change pack the almanac reads, of this context's own sky
+    /// (`03-design/change-packs.md`).
+    change_pack: RefCell<Option<Arc<ChangePack>>>,
     /// The name books loaded into this context, by their identity: the
     /// one thing a context gains after it is built, and only by
     /// [`NamingArea::load`], which adds and never replaces (the same book
@@ -136,6 +140,7 @@ struct State {
     intl: Intl,
     zones: Zones,
     geo: Option<Arc<dyn GeoProvider>>,
+    change_pack: Option<Arc<ChangePack>>,
     #[cfg(feature = "chart")]
     books: Books,
 }
@@ -254,6 +259,7 @@ impl Context {
             intl: RefCell::new(state.intl),
             zones: RefCell::new(state.zones),
             geo: RefCell::new(state.geo),
+            change_pack: RefCell::new(state.change_pack),
             #[cfg(feature = "chart")]
             books: RefCell::new(state.books),
         }
@@ -265,6 +271,7 @@ impl Context {
             intl: self.intl.borrow().clone(),
             zones: self.zones.borrow().clone(),
             geo: self.geo.borrow().clone(),
+            change_pack: self.change_pack.borrow().clone(),
             #[cfg(feature = "chart")]
             books: self.books.borrow().clone(),
         }
@@ -309,7 +316,8 @@ impl Context {
     /// **This context under other settings**: the snapshot's settings and
     /// profile, in `locale` when one is named, over this context's
     /// ephemeris (behind the same cache), layouts, dasha systems, zone
-    /// database, packs and name books. What re-runs a receipt and runs a
+    /// database, packs and name books. A change pack is kept while the
+    /// settings read its sky and dropped when they read another. What re-runs a receipt and runs a
     /// dataset's study under the settings it was written under
     /// (`03-design/receipts-and-datasets.md` §1.4).
     ///
@@ -483,7 +491,16 @@ impl Context {
                 .map(drop)
                 .map_err(|e| crate::area::intl::refused_locale(&state.intl, tag, &e.to_string()))?;
         }
-        Ok(Context::of(Arc::new(core), state))
+        // Other settings may be another sky, which the pack does not hold.
+        // A context's own are not asked again.
+        let held = state.change_pack.take();
+        let derived = Context::of(Arc::new(core), state);
+        if let Some(pack) = held
+            && (derived.settings_hash() == self.settings_hash() || derived.reads_sky_of(&pack)?)
+        {
+            *derived.change_pack.borrow_mut() = Some(pack);
+        }
+        Ok(derived)
     }
 
     /// Whether a context under `settings` can be **derived** from this one
@@ -643,6 +660,32 @@ impl Context {
             .borrow_mut()
             .set_time_zones(Arc::clone(&zones.provider));
         *self.zones.borrow_mut() = zones;
+    }
+
+    /// The change pack this context's almanac reads, when it has one.
+    pub(crate) fn change_pack(&self) -> Option<Arc<ChangePack>> {
+        self.change_pack.borrow().clone()
+    }
+
+    /// Whether a pack was written over the sky this context reads.
+    fn reads_sky_of(&self, pack: &ChangePack) -> Result<bool, Error> {
+        self.almanac()
+            .with_utc_almanac(|almanac| Ok(almanac.sky()? == pack.sky()))
+    }
+
+    /// Puts a change pack under the almanac, for every answer from here on.
+    /// One of another sky is refused rather than kept unread, since an
+    /// application would find that only by its slowness.
+    #[cfg(feature = "change-packs")]
+    pub(crate) fn install_change_pack(&self, pack: Arc<ChangePack>) -> Result<(), Error> {
+        if !self.reads_sky_of(&pack)? {
+            return Err(Error::invalid_arg(
+                "the change pack is of another sky: another ephemeris or data release, calculation version, frame or time settings than this context's",
+            )
+            .with_field("sky"));
+        }
+        *self.change_pack.borrow_mut() = Some(pack);
+        Ok(())
     }
 
     /// The geo provider this context resolves places through, when it has
@@ -1090,6 +1133,8 @@ pub struct ContextBuilder {
     layouts: Vec<Layout>,
     zones: Option<Zones>,
     geo: Option<Arc<dyn GeoProvider>>,
+    #[cfg(feature = "change-packs")]
+    change_pack: Option<Arc<ChangePack>>,
     #[cfg(feature = "chart")]
     dashas: Vec<DashaDefinition>,
 }
@@ -1157,6 +1202,30 @@ impl ContextBuilder {
     #[must_use]
     pub fn zones(mut self, pack: Arc<ZonePack>) -> ContextBuilder {
         self.zones = Some(Zones::pack(pack));
+        self
+    }
+
+    /// A change pack this context's almanac reads its days from
+    /// (`03-design/change-packs.md`), checked when the context is built.
+    /// Shared, so a worker's context takes the pack one thread verified and
+    /// read.
+    ///
+    /// ```
+    /// # #[cfg(feature = "builtin-ephemeris")] {
+    /// use std::sync::Arc;
+    /// use teistro::{Context, Ephemeris, Interval};
+    ///
+    /// let sdk = Context::builder().ephemeris([Ephemeris::Builtin]).build()?;
+    /// let pack = Arc::new(sdk.almanac().write_change_pack(Interval::literal(2_460_310.5, 2_460_340.5))?);
+    /// let reader = Context::builder().ephemeris([Ephemeris::Builtin]).change_pack(Arc::clone(&pack)).build()?;
+    /// assert_eq!(reader.almanac().change_pack().map(|held| held.hash), Some(pack.hash()));
+    /// # }
+    /// # Ok::<(), teistro::Error>(())
+    /// ```
+    #[cfg(feature = "change-packs")]
+    #[must_use]
+    pub fn change_pack(mut self, pack: Arc<ChangePack>) -> ContextBuilder {
+        self.change_pack = Some(pack);
         self
     }
 
@@ -1424,16 +1493,24 @@ impl ContextBuilder {
             #[cfg(feature = "chart")]
             dashas,
         };
-        Ok(Context::of(
+        let context = Context::of(
             Arc::new(core),
             State {
                 intl,
                 zones,
                 geo: self.geo,
+                change_pack: None,
                 #[cfg(feature = "chart")]
                 books: Books::new(),
             },
-        ))
+        );
+        #[cfg(feature = "change-packs")]
+        if let Some(pack) = self.change_pack {
+            context
+                .install_change_pack(pack)
+                .map_err(|error| error.under("change_pack"))?;
+        }
+        Ok(context)
     }
 }
 

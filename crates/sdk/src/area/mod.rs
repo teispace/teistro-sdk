@@ -139,6 +139,7 @@ pub use almanac::{DaySentence, DaySentences, SentencesRequest};
 pub(crate) use almanac::SkyStateAsked;
 pub use almanac::SkyStateRequest;
 // A day's full series from sunrise to sunrise (#556).
+pub use almanac::ChangePackInfo;
 #[cfg(feature = "schema")]
 pub(crate) use almanac::DaySeriesAsked;
 pub use almanac::DaySeriesRequest;

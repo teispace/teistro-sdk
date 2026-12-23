@@ -76,13 +76,17 @@ teistro-intl = { path = "../intl", version = "=1.0.0-rc.17", default-features = 
 # 2026-09-25, when a wasm module asked for `compact` and was 3 KB from
 # `standard`; the tier test in `crates/ffi/tests/tier.rs` now holds it.
 [features]
-default = ["builtin-standard", "full", "signed-packs"]
+default = ["builtin-standard", "full", "signed-packs", "change-packs"]
 # Reads a published set from a signed pack, verified against the key the
 # caller fixes at its own build (`03-design/published-overrides.md` §5):
 # `PublishedSet::from_signed`. Off, a consumer verifies with its own
 # transport and passes the set. Not a module family, since it turns on no
 # crate of its own, so the default names it beside `full`.
 signed-packs = ["teistro-panchanga/signed-packs", "teistro-time/signed-packs"]
+# Reads an almanac's days from a pack of change points, and writes one
+# (`03-design/change-packs.md`). A switch over the doors alone: the almanac
+# asks for a pack either way, and without this none can be given.
+change-packs = []
 # The locales the library embeds beside `en-Latn`, which every other falls
 # back on and which is always embedded (SR-150). Each is one feature,
 # `locale-` and its tag in lower case; `locales` names them all and is the

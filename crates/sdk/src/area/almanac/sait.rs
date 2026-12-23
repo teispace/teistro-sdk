@@ -42,9 +42,11 @@ impl AlmanacArea<'_> {
         let model = drik_sun(self.context, provider);
         // A zone's days read each instant at its own offset (C1252).
         let clock = self.clock_or(&offset);
+        let pack = self.context.change_pack();
         let almanac = Almanac::new(
             provider, resolved, &model, system, clock, precession, delta_t,
-        );
+        )
+        .with_changes(pack.as_deref());
         let settings = &resolved.settings;
         let completion = self.context.completion_over(provider);
         let founder = Founder::new(

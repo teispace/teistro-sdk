@@ -83,17 +83,28 @@ ships a pack would otherwise find it unused only by its slowness.
 ## 4. Into a context
 
 As a zone pack (`zone-packs.md` §4), behind a feature of its own,
-`change-packs`:
+`change-packs`, which is over the doors alone: the almanac asks for a pack
+either way, and without the feature none can be given.
 
-- `ContextBuilder::changes(Arc<ChangePack>)` shares one read pack among
-  worker contexts. `ChangePack::from_bytes` is the door for a consumer whose
-  own transport verified the bytes.
-- `sdk.almanac().load_changes(pack, signature, key)` verifies an Ed25519
+- `ContextBuilder::change_pack(Arc<ChangePack>)` shares one read pack among
+  worker contexts, and refuses it on `change_pack.sky` when the context is
+  built. `ChangePack::from_bytes` is the door for a consumer whose own
+  transport verified the bytes.
+- `sdk.almanac().load_change_pack(pack, signature, key)` verifies an Ed25519
   signature over the exact bytes and then installs it. It needs
   `signed-packs` too, and is the only door at the C boundary and in the
-  bindings.
-- `ChangePack::write` is the one writer, and `cargo xtask change-pack` runs
-  it for a profile and a span of years.
+  bindings. It takes no oldest version, as a zone pack's does: every pack of
+  a sky holds the instants the SDK would find, so a replayed one only covers
+  other years.
+- `sdk.almanac().write_change_pack(run)` is the one writer, over the
+  context's own sky, and `cargo xtask change-pack` runs it for a profile and
+  a span of years.
+
+**A fork and a shared context keep the pack. A context derived under other
+settings** keeps it while those settings read its sky, as another sunrise
+does, and drops it when they read another, as another ayanamsha does. It is
+dropped and not refused there, because the caller asked for settings and not
+for a pack; `change_pack()` then answers none.
 
 The bytes are a header, the streams, and a SHA-256 over both. The header
 gives the format, the key and its parts, and the run; then for each stream
@@ -109,8 +120,9 @@ run the day is computed**, and a window that straddles its end is computed
 whole, never half and half.
 
 **Provenance.** A pack changes no value, so the answer's hash does not move
-and the settings hash does not change. `almanac().changes()` answers what is
-loaded: its run, its key and its hash.
+and the settings hash does not change. `almanac().change_pack()` answers what is
+loaded: its run, its key and its hash. (`almanac().changes` is taken: it lists
+a range's change points.)
 
 ## 5. The gate
 
