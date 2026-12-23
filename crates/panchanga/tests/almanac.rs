@@ -33,7 +33,7 @@ use teistro_core::settings::{
     Sunrise,
 };
 use teistro_core::time::UtcOffset;
-use teistro_panchanga::{Almanac, Panchanga};
+use teistro_panchanga::{Almanac, LastMonth, Panchanga};
 use teistro_port_ephemeris::test_provider::TestProvider;
 
 /// Kathmandu, where the corpus's own charts are.
@@ -431,6 +431,41 @@ fn a_long_range_is_its_days_to_the_bit_across_lunations() {
             }
         }
         assert!(months.len() >= 4, "{months:?}");
+    });
+}
+
+/// An almanac that keeps its last lunar month answers each day as one that
+/// keeps none, in whatever order the days and the places come: the next
+/// day, a day of another month, the day before, the same day elsewhere.
+#[test]
+fn a_kept_month_changes_no_day() {
+    let tromso = Place::new(
+        Latitude::literal(69.6492),
+        Longitude::literal(18.9553),
+        Altitude::literal(10.0),
+    );
+    let months = LastMonth::default();
+    with_almanac(&SettingsPatch::default(), |almanac| {
+        let remembering = almanac.with_last_month(Some(&months));
+        let mut asked: Vec<(CalendarDate, Place)> = (1..=30)
+            .chain((1..=30).rev())
+            .map(|day| (date(2024, 6, day), place()))
+            .collect();
+        asked.extend([
+            (date(2024, 6, 1), tromso),
+            (date(2024, 6, 1), place()),
+            (date(1950, 1, 1), place()),
+            (date(2024, 6, 2), place()),
+            (date(2024, 6, 2), tromso),
+        ]);
+        for (day, at) in asked {
+            assert_eq!(
+                remembering.day(&day, &at).unwrap(),
+                almanac.day(&day, &at).unwrap(),
+                "{day} at {}",
+                at.latitude.get()
+            );
+        }
     });
 }
 
