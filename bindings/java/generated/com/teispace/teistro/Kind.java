@@ -492,7 +492,12 @@ public enum Kind implements Member {
     /**
      * What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited.
      */
-    RULE_BASIS(177, "rule_basis");
+    RULE_BASIS(177, "rule_basis"),
+
+    /**
+     * The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52).
+     */
+    MUHURTA(178, "muhurta");
 
     private static final Kind[] MEMBERS = values();
 

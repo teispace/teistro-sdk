@@ -123,12 +123,12 @@ context's cache, over Raman's search:
 
 | asked | provider calls |
 |---|---:|
-| the search alone | 22 488 |
-| the almanac alone | 319 |
-| the two apart | 22 807 |
-| the two together | 17 194 |
+| the search alone | 20 071 |
+| the almanac alone | 285 |
+| the two apart | 20 356 |
+| the two together | 17 149 |
 
-Together they are spared 5613 calls, 24.6% of the two apart: the
+Together they are spared 3207 calls, 15.8% of the two apart: the
 almanac beside the search adds 0.0% to the search's own.
 
 | proposed rule | verdict | measured |

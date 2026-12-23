@@ -6,14 +6,14 @@ A **member** is a catalogue key a document can carry (its schema names the kind)
 
 | locale | completeness | members named | | messages translated | |
 |---|---|---:|---:|---:|---:|
-| `en-Latn` | strict | 675 of 675 | 100.0% | 1003 of 1003 | 100.0% |
-| `en-Latn-NP` | base | 12 of 675 | 1.8% | 0 of 1003 | 0.0% |
-| `hi-Deva-IN` | base | 665 of 675 | 98.5% | 909 of 1003 | 90.6% |
-| `ne-Deva-NP` | strict | 675 of 675 | 100.0% | 1003 of 1003 | 100.0% |
-| `sa-Deva` | base | 664 of 675 | 98.4% | 909 of 1003 | 90.6% |
-| `sa-Latn` | base | 664 of 675 | 98.4% | 811 of 1003 | 80.9% |
+| `en-Latn` | strict | 675 of 675 | 100.0% | 1008 of 1008 | 100.0% |
+| `en-Latn-NP` | base | 12 of 675 | 1.8% | 0 of 1008 | 0.0% |
+| `hi-Deva-IN` | base | 665 of 675 | 98.5% | 914 of 1008 | 90.7% |
+| `ne-Deva-NP` | strict | 675 of 675 | 100.0% | 1008 of 1008 | 100.0% |
+| `sa-Deva` | base | 664 of 675 | 98.4% | 914 of 1008 | 90.7% |
+| `sa-Latn` | base | 664 of 675 | 98.4% | 816 of 1008 | 81.0% |
 
-675 members of 46 kinds, 1003 messages.
+675 members of 46 kinds, 1008 messages.
 
 ## By kind
 

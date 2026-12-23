@@ -856,6 +856,12 @@
           "value": 177,
           "doc": "What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited.",
           "key": "rule_basis"
+        },
+        {
+          "name": "Muhurta",
+          "value": 178,
+          "doc": "The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52).",
+          "key": "muhurta"
         }
       ],
       "source": "catalogue/catalogue.json"
@@ -8245,6 +8251,195 @@
           "value": 2,
           "doc": "Published only: no text rules the day, and the printed days disagree or are too few to fit, so the rule keeps the day the calendars print most and says so; it is never guessed past them",
           "key": "PUBLISHED_ONLY"
+        }
+      ],
+      "source": "catalogue/catalogue.json"
+    },
+    {
+      "name": "Muhurta",
+      "doc": "The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52). Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA << 16) | member`.",
+      "repr": "u16",
+      "kind": "muhurta",
+      "values": [
+        {
+          "name": "Girisha",
+          "value": 0,
+          "doc": "The daylight's muhurta 1: Shiva as Girisha",
+          "key": "GIRISHA"
+        },
+        {
+          "name": "Sarpa",
+          "value": 1,
+          "doc": "The daylight's muhurta 2: the serpents (Bhujaga)",
+          "key": "SARPA"
+        },
+        {
+          "name": "Mitra",
+          "value": 2,
+          "doc": "The daylight's muhurta 3: Mitra",
+          "key": "MITRA"
+        },
+        {
+          "name": "Pitru",
+          "value": 3,
+          "doc": "The daylight's muhurta 4: the fathers",
+          "key": "PITRU"
+        },
+        {
+          "name": "Vasu",
+          "value": 4,
+          "doc": "The daylight's muhurta 5: the Vasus",
+          "key": "VASU"
+        },
+        {
+          "name": "Ambu",
+          "value": 5,
+          "doc": "The daylight's muhurta 6: the waters",
+          "key": "AMBU"
+        },
+        {
+          "name": "Vishvedeva",
+          "value": 6,
+          "doc": "The daylight's muhurta 7: the Vishvedevas",
+          "key": "VISHVEDEVA"
+        },
+        {
+          "name": "Abhijit",
+          "value": 7,
+          "doc": "The daylight's muhurta 8: Abhijit, about midday",
+          "key": "ABHIJIT"
+        },
+        {
+          "name": "Vidhata",
+          "value": 8,
+          "doc": "The daylight's muhurta 9: Brahma as Vidhata",
+          "key": "VIDHATA"
+        },
+        {
+          "name": "Indra",
+          "value": 9,
+          "doc": "The daylight's muhurta 10: Indra",
+          "key": "INDRA"
+        },
+        {
+          "name": "Indragni",
+          "value": 10,
+          "doc": "The daylight's muhurta 11: Indra and Agni together",
+          "key": "INDRAGNI"
+        },
+        {
+          "name": "Nirriti",
+          "value": 11,
+          "doc": "The daylight's muhurta 12: Nirriti, the rakshasa",
+          "key": "NIRRITI"
+        },
+        {
+          "name": "Varuna",
+          "value": 12,
+          "doc": "The daylight's muhurta 13: Varuna, lord of the waters",
+          "key": "VARUNA"
+        },
+        {
+          "name": "Aryaman",
+          "value": 13,
+          "doc": "The daylight's muhurta 14: Aryaman",
+          "key": "ARYAMAN"
+        },
+        {
+          "name": "Bhaga",
+          "value": 14,
+          "doc": "The daylight's muhurta 15: Bhaga",
+          "key": "BHAGA"
+        },
+        {
+          "name": "Shiva",
+          "value": 15,
+          "doc": "The night's muhurta 1: Shiva",
+          "key": "SHIVA"
+        },
+        {
+          "name": "Ajapada",
+          "value": 16,
+          "doc": "The night's muhurta 2: Ajapada, the lord of Purva Bhadrapada",
+          "key": "AJAPADA"
+        },
+        {
+          "name": "Ahirbudhnya",
+          "value": 17,
+          "doc": "The night's muhurta 3: Ahirbudhnya, the lord of Uttara Bhadrapada",
+          "key": "AHIRBUDHNYA"
+        },
+        {
+          "name": "Pushan",
+          "value": 18,
+          "doc": "The night's muhurta 4: Pushan, the lord of Revati",
+          "key": "PUSHAN"
+        },
+        {
+          "name": "Ashvin",
+          "value": 19,
+          "doc": "The night's muhurta 5: the Ashvins, the lords of Ashwini",
+          "key": "ASHVIN"
+        },
+        {
+          "name": "Yama",
+          "value": 20,
+          "doc": "The night's muhurta 6: Yama, the lord of Bharani",
+          "key": "YAMA"
+        },
+        {
+          "name": "Agni",
+          "value": 21,
+          "doc": "The night's muhurta 7: Agni, the lord of Krittika",
+          "key": "AGNI"
+        },
+        {
+          "name": "Brahma",
+          "value": 22,
+          "doc": "The night's muhurta 8: Brahma, the lord of Rohini",
+          "key": "BRAHMA"
+        },
+        {
+          "name": "Chandra",
+          "value": 23,
+          "doc": "The night's muhurta 9: the Moon, the lord of Mrigashira",
+          "key": "CHANDRA"
+        },
+        {
+          "name": "Aditi",
+          "value": 24,
+          "doc": "The night's muhurta 10: Aditi",
+          "key": "ADITI"
+        },
+        {
+          "name": "Brihaspati",
+          "value": 25,
+          "doc": "The night's muhurta 11: Brihaspati (Jiva)",
+          "key": "BRIHASPATI"
+        },
+        {
+          "name": "Vishnu",
+          "value": 26,
+          "doc": "The night's muhurta 12: Vishnu",
+          "key": "VISHNU"
+        },
+        {
+          "name": "Arka",
+          "value": 27,
+          "doc": "The night's muhurta 13: the Sun (Arka)",
+          "key": "ARKA"
+        },
+        {
+          "name": "Tvashta",
+          "value": 28,
+          "doc": "The night's muhurta 14: Tvashta",
+          "key": "TVASHTA"
+        },
+        {
+          "name": "Vayu",
+          "value": 29,
+          "doc": "The night's muhurta 15: Vayu (Marut)",
+          "key": "VAYU"
         }
       ],
       "source": "catalogue/catalogue.json"
@@ -19339,7 +19534,7 @@
     },
     {
       "name": "ts_intl_lexicon",
-      "doc": "Every catalogue member's names in a locale, romanised forms too\n(`03-design/lexicon.md` §1), answered as canonical JSON: `{locale,\nentries}`, each entry `{key, forms}` and each form `{form, text,\nlocale}`, the form `name`, `prose`, `short`, `iast`, any the locale adds,\nor `romanised`, and `locale` the one in the chain that gave it.\n\n`request_json` is `{}`, with `\"locale\"` (a loaded tag or one that means\none, `ne`; the context's when left out) and `\"kinds\"` (`[\"tithi\",\n\"nakshatra\"]`; every kind when left out). A key it does not read or a\nkind no member's name has is `INVALID_ARG`, named under `lexicon`; a\nlocale no loaded one answers is `UNSUPPORTED`. The lexicon is built the\nfirst time a locale is asked for and kept on the context.",
+      "doc": "Every catalogue member's names in a locale, romanised forms too\n(`03-design/lexicon.md` §1), answered as canonical JSON: `{locale,\nentries}`, each entry `{key, forms}` and each form `{form, text,\nlocale, everyday}`, the form `name`, `prose`, `short`, `iast`, any the\nlocale adds, `also` for another name the member goes by, or `romanised`,\n`locale` the one in the chain that gave it and `everyday` whether the\ntext is an everyday word too.\n\n`request_json` is `{}`, with `\"locale\"` (a loaded tag or one that means\none, `ne`; the context's when left out) and `\"kinds\"` (`[\"tithi\",\n\"nakshatra\"]`; every kind when left out). A key it does not read or a\nkind no member's name has is `INVALID_ARG`, named under `lexicon`; a\nlocale no loaded one answers is `UNSUPPORTED`. The lexicon is built the\nfirst time a locale is asked for and kept on the context.",
       "safety": "`context` must be a live handle; `request_json` NUL-terminated;\n`out_json` valid for a write.",
       "params": [
         {
@@ -21249,7 +21444,7 @@
     },
     {
       "name": "ts_almanac_day_series",
-      "doc": "A day's full series from sunrise to sunrise (#556), answered with\n`{value, provenance}` as canonical JSON.\n\n`value` is `{date, sunrise, sunset, nextSunrise, windows}`: each window\n`{kind, member?, number?, from, to, daytime, nature?, counted?}` in the\norder they begin, `kind` one of `CHOGHADIYA`, `MUHURTA`, `RAHU_KAALA`,\n`YAMAGHANDA`, `GULIKA_KAALA`, `ABHIJIT`, `BRAHMA_MUHURTA`,\n`DURMUHURTA`, `VARJYAM`, `AMRIT_KALAM`, `HORA`, `VARA_VELA`,\n`KAALA_VELA`, `KAALA_RATRI`, `AGNI_VASA`, `SHIVA_VASA`, `CHANDRA_VASA`,\n`RAHU_VASA` and `BHADRA_VASA`; `member` a catalogue full key, `nature`\na `period_nature` key and `counted` how a vasa is counted.\n\n`request_json` is `{\"date\", \"calendar\"?, \"latitudeDeg\", \"longitudeDeg\",\n\"altitudeM\", \"utcOffsetSeconds\" | \"zone\"}`. A refusal is `INVALID_ARG`\nnamed under `daySeries`; a context without an ephemeris is\n`CAPABILITY`.",
+      "doc": "A day's full series from sunrise to sunrise (#556), answered with\n`{value, provenance}` as canonical JSON.\n\n`value` is `{date, sunrise, sunset, nextSunrise, windows}`: each window\n`{kind, member?, number?, from, to, daytime, nature?, counted?}` in the\norder they begin, `kind` one of `CHOGHADIYA`, `MUHURTA`, `RAHU_KAALA`,\n`YAMAGHANDA`, `GULIKA_KAALA`, `ABHIJIT`, `BRAHMA_MUHURTA`,\n`DURMUHURTA`, `GODHULI`, `VARJYAM`, `AMRIT_KALAM`, `HORA`,\n`VARA_VELA`, `KAALA_VELA`, `KAALA_RATRI`, `AGNI_VASA`, `SHIVA_VASA`,\n`CHANDRA_VASA`, `RAHU_VASA` and `BHADRA_VASA`; `member` a catalogue full key, `nature`\na `period_nature` key and `counted` how a vasa is counted.\n\n`request_json` is `{\"date\", \"calendar\"?, \"latitudeDeg\", \"longitudeDeg\",\n\"altitudeM\", \"utcOffsetSeconds\" | \"zone\"}`. A refusal is `INVALID_ARG`\nnamed under `daySeries`; a context without an ephemeris is\n`CAPABILITY`.",
       "safety": "`context` must be a live handle; `request_json` NUL-terminated;\n`out_json` valid for a write.",
       "params": [
         {

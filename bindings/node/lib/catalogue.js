@@ -352,6 +352,7 @@ export const Kind = /* @__PURE__ */ Object.freeze({
   Vela: 'vela',
   NakshatraSymbol: 'nakshatra_symbol',
   RuleBasis: 'rule_basis',
+  Muhurta: 'muhurta',
 });
 
 /**
@@ -456,6 +457,7 @@ export const KindById = /* @__PURE__ */ new Map([
   [175, 'vela'],
   [176, 'nakshatra_symbol'],
   [177, 'rule_basis'],
+  [178, 'muhurta'],
 ]);
 
 /** Every Graha by name. */
@@ -3695,6 +3697,77 @@ export const RuleBasisById = /* @__PURE__ */ new Map([
   [0, 'rule_basis.TEXT'],
   [1, 'rule_basis.FITTED'],
   [2, 'rule_basis.PUBLISHED_ONLY'],
+]);
+
+/** Every Muhurta by name. */
+export const Muhurta = /* @__PURE__ */ Object.freeze({
+  Girisha: 'muhurta.GIRISHA',
+  Sarpa: 'muhurta.SARPA',
+  Mitra: 'muhurta.MITRA',
+  Pitru: 'muhurta.PITRU',
+  Vasu: 'muhurta.VASU',
+  Ambu: 'muhurta.AMBU',
+  Vishvedeva: 'muhurta.VISHVEDEVA',
+  Abhijit: 'muhurta.ABHIJIT',
+  Vidhata: 'muhurta.VIDHATA',
+  Indra: 'muhurta.INDRA',
+  Indragni: 'muhurta.INDRAGNI',
+  Nirriti: 'muhurta.NIRRITI',
+  Varuna: 'muhurta.VARUNA',
+  Aryaman: 'muhurta.ARYAMAN',
+  Bhaga: 'muhurta.BHAGA',
+  Shiva: 'muhurta.SHIVA',
+  Ajapada: 'muhurta.AJAPADA',
+  Ahirbudhnya: 'muhurta.AHIRBUDHNYA',
+  Pushan: 'muhurta.PUSHAN',
+  Ashvin: 'muhurta.ASHVIN',
+  Yama: 'muhurta.YAMA',
+  Agni: 'muhurta.AGNI',
+  Brahma: 'muhurta.BRAHMA',
+  Chandra: 'muhurta.CHANDRA',
+  Aditi: 'muhurta.ADITI',
+  Brihaspati: 'muhurta.BRIHASPATI',
+  Vishnu: 'muhurta.VISHNU',
+  Arka: 'muhurta.ARKA',
+  Tvashta: 'muhurta.TVASHTA',
+  Vayu: 'muhurta.VAYU',
+});
+
+/**
+ * Every Muhurta by the id the boundary carries, so a column of ids or a
+ * computed index reads as a member: `RashiById.get(Math.floor(lon / 30))`.
+ */
+export const MuhurtaById = /* @__PURE__ */ new Map([
+  [0, 'muhurta.GIRISHA'],
+  [1, 'muhurta.SARPA'],
+  [2, 'muhurta.MITRA'],
+  [3, 'muhurta.PITRU'],
+  [4, 'muhurta.VASU'],
+  [5, 'muhurta.AMBU'],
+  [6, 'muhurta.VISHVEDEVA'],
+  [7, 'muhurta.ABHIJIT'],
+  [8, 'muhurta.VIDHATA'],
+  [9, 'muhurta.INDRA'],
+  [10, 'muhurta.INDRAGNI'],
+  [11, 'muhurta.NIRRITI'],
+  [12, 'muhurta.VARUNA'],
+  [13, 'muhurta.ARYAMAN'],
+  [14, 'muhurta.BHAGA'],
+  [15, 'muhurta.SHIVA'],
+  [16, 'muhurta.AJAPADA'],
+  [17, 'muhurta.AHIRBUDHNYA'],
+  [18, 'muhurta.PUSHAN'],
+  [19, 'muhurta.ASHVIN'],
+  [20, 'muhurta.YAMA'],
+  [21, 'muhurta.AGNI'],
+  [22, 'muhurta.BRAHMA'],
+  [23, 'muhurta.CHANDRA'],
+  [24, 'muhurta.ADITI'],
+  [25, 'muhurta.BRIHASPATI'],
+  [26, 'muhurta.VISHNU'],
+  [27, 'muhurta.ARKA'],
+  [28, 'muhurta.TVASHTA'],
+  [29, 'muhurta.VAYU'],
 ]);
 
 /** Every Status by name. */
