@@ -10,7 +10,7 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
-## Unreleased
+## 1.0.0-rc.18
 
 **Numbers: none.** A pack changes how soon a day is answered, never what it
 says.

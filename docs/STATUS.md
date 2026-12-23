@@ -21,11 +21,16 @@ and in every binding, and the parity gate signs a real pair for each binding to 
 - **SR-119's target is not met.** A day falls from 0.89 to 0.32 ms and a 42-day grid from 11.6 to
   6.7 ms, against 0.1 and 2 ms. The Moon's rise and set and the content hash are most of the rest
   ([`change-packs.md`](03-design/change-packs.md) §6), so #539 stays open past rc.18.
-- **Left before the tag:** the two items below, a full verify, and the Teimeris gate.
+- **Left before the tag:** a full verify and the Teimeris gate.
 
 **Still open on Nepal's festivals.** [#537](https://github.com/teispace/teistro-sdk/issues/537):
 C2453 is open and changes no rule. [#538](https://github.com/teispace/teistro-sdk/issues/538):
-the coverage count is to be measured again.
+measured again on 2026-12-23 over the 8,214 festival names Nepal's three calendars print in VS 2076
+to 2083: 91.4% are named on the printed day, 1.9% on a day within three of it, and 6.7% not at all
+(by calendar, 93%, 92% and 86% on the day). Exams, elections, office holidays and the eclipses,
+which have their own call, are left out. The most printed days still unnamed are the farmers'
+days of rest from the plough, whose rule no source gives, then days whose keeper's date is not
+found (C1806 to C1810).
 
 1.0.0 follows rc.18: [#545](https://github.com/teispace/teistro-sdk/issues/545)'s checklist, and a
 decision on [#541](https://github.com/teispace/teistro-sdk/issues/541)'s low-end phone recording.
@@ -91,7 +96,7 @@ rc.18 is #529, #539, #542, #531 and #540. 1.0.0 is #545.
 - Never skip compiling, an item's own tests, green CI before a merge, or verify before a tag.
 
 **Where the open rc.17 items stand.**
-- **#538 (coverage):** next, measure coverage again. The last measure (2026-11-23) found
+- **#538 (coverage):** measured on 2026-12-23 (the block above). The measure of 2026-11-23 found
   81 to 89% of the calendars' printed names on the same day after aliases. The method:
   1. Dump `NEPAL_PANCHANGA`'s days for VS 2076 to 2083 through `teistro-mcp`'s
      `almanac.days` (Kathmandu, the `nepali-committee` profile).
