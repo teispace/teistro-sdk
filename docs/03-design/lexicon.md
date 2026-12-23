@@ -39,6 +39,12 @@ the base locale (the catalogue being the authority for every key,
   dropped, since Nepali and Hindi do not say it (`मंसिर` is *Mangsir*, not
   *Mangsira*).
 
+- `also`, the other names the member goes by in that locale (§1.5), each
+  followed by its own romanised spelling.
+
+Each form says whether its text is an everyday word too (`everyday`,
+§1.5).
+
 `kinds` narrows the list to some kinds (`["tithi", "nakshatra"]`); left
 out, every kind is listed. A key no locale in the chain names is not
 listed: the lexicon lists names, and *catalogued is not named*.
@@ -90,6 +96,26 @@ again without a postposition fused to it: Nepali writes `रोहिणीम�
 `का`, `की`, `ले`, `लाई`, `बाट`, `देखि`, `सम्म`, `हरू` and Hindi's `में`, `का`,
 `की`, `के`, `से`, `ने`, and their romanised spellings after a Latin word.
 
+**Sanskrit declines its names**, so an ending is not fused to the word but
+changes its last letter: `सिंह` is `सिंहे` in the sign and `सिंहस्य` of it.
+A word that still names nothing is read as the locative or the genitive
+singular of a stem, by the endings below, and only against a Sanskrit
+locale's names. The span is the whole word.
+
+| stem in | locative | genitive | Whitney | example |
+|---|---|---|---|---|
+| a | -e | -asya | § 330 | `सिंहे`, `सिंहस्य` |
+| i | -au, -yām | -eḥ, -yāḥ | § 339 | `शनौ`, `बृहस्पतेः` |
+| u | -au | -oḥ | § 341 | `गुरौ`, `गुरोः` |
+| ā | -āyām | -āyāḥ | § 364 | `कन्यायाम्`, `तुलायाः` |
+| ī | -yām | -yāḥ | § 364 | `रोहिण्याम्`, `रोहिण्याः` |
+| as, us | -asi, -uṣi | -asaḥ, -uṣaḥ | § 414 | `चन्द्रमसि`, `धनुषि` |
+
+A locative's final m may be written as the anusvara (`कन्यायां`). The other
+cases, the plural and the sandhi of a following word are not read. A word
+in plain Latin letters (*simhe*) is not read this way: without its
+diacritics the ending is an English word's as well.
+
 `locale` narrows the forms searched to that locale's chain, each member
 by the first locale in the chain that names it (as `intl.lexicon` lists
 it): under `ne`, *Monday* is not searched, since Nepali names Monday
@@ -105,12 +131,53 @@ A span's `start` and `end` count **Unicode scalar values** (code points),
 not bytes and not UTF-16 units, and the span's own `text` is answered
 beside them (C1092).
 
+A form two locales share is each one's, so a candidate's `via` gives one
+form for each locale the span may be read in.
+
 ### 1.4 Built once
 
 The lexicon and its reverse index are built the first time a locale (or
 "every locale") is asked for, and kept on the engine, so one context
 builds each once; loading a pack or setting an override forgets them, as
 it forgets parsed messages. §5 has the measured cost.
+
+### 1.5 Other names, and everyday words (#587)
+
+A locale prints one name for a member, and prose uses others: Nepali
+writes `बृहस्पति` for `गुरु` and `साउन` for `श्रावण`. They are data beside
+the name in `sdk.entity.json`:
+
+```json
+"JUPITER": { "name": "गुरु", "also": ["बृहस्पति"], "everyday": ["गुरु"] }
+```
+
+`also` is read by the lookup and listed by the lexicon, and is no form a
+message can ask for: rendering keeps `name`. `everyday` marks which of the
+record's own names a reader of the language also meets as another word, or
+as a person's name: `गुरु` a teacher, `कन्या` a girl, `मूल` main, `हस्त` a
+hand, *Sun*, *Cancer*. The romanised spelling of a marked name is marked
+too, by the fold. The lookup drops nothing for it: it answers the span,
+and the caller decides what a span that met only everyday words is worth.
+Validation refuses an `also` that is the name and an `everyday` that is
+none of the record's names.
+
+Where they come from:
+
+- the Nepali months are the vernacular names the `ne-Deva-NP` pack already
+  prints for the Bikram Sambat (§2.2), and the Sanskrit weekdays in
+  `-वासरः` the ones `sa-Deva` prints; `माघे`, `वीरवार`, `औंसी`, `शनिश्चर` and
+  the English *Aunsi* are the application's report of the prose it reads
+  (#587);
+- the rest are Wiktionary's Nepali, Hindi and Sanskrit entries, read
+  2026-12-23, whose Sanskrit glosses follow Monier-Williams; `शनैश्चर` is
+  Wikipedia's *Shani*;
+- `everyday` follows the same entries: a sense other than the member and
+  its deity, or a given name. A name whose entry is missing is left
+  unmarked, so an unmarked name is **not** a promise that it is no other
+  word.
+
+A Nepali month name is read as the lunar month, as `Shrawan` already was
+(C1097).
 
 ## 2. Dates in text (SR-61)
 
@@ -333,6 +400,11 @@ measured here.
 C1090 to C1097 in `01-research/feature-universe/19-verification-cruxes.md`.
 
 ## Sources
+
+- W. D. Whitney, *Sanskrit Grammar* (2nd ed., 1889), §§ 330, 339, 341,
+  364 and 414 (en.wikisource.org): the case endings §1.3 reads.
+- Wiktionary, the Nepali, Hindi, Sanskrit and English entries of the
+  names §1.5 adds or marks (en.wiktionary.org, read 2026-12-23).
 
 - IAST: the *Transliteration* convention of the Tenth International
   Congress of Orientalists (Geneva, 1894); ISO 15919:2001,

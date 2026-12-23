@@ -6,7 +6,10 @@
       "prose": "the Sun",
       "iast": "Sūrya",
       "glyph": "☉",
-      "gender": "m"
+      "gender": "m",
+      "everyday": [
+        "Sun"
+      ]
     },
     "MOON": {
       "short": "Mo",
@@ -14,7 +17,10 @@
       "prose": "the Moon",
       "iast": "Candra",
       "glyph": "☽",
-      "gender": "f"
+      "gender": "f",
+      "everyday": [
+        "Moon"
+      ]
     },
     "MARS": {
       "short": "Ma",
@@ -30,7 +36,10 @@
       "prose": "Mercury",
       "iast": "Budha",
       "glyph": "☿",
-      "gender": "n"
+      "gender": "n",
+      "everyday": [
+        "Mercury"
+      ]
     },
     "JUPITER": {
       "short": "Ju",
@@ -38,7 +47,13 @@
       "prose": "Jupiter",
       "iast": "Guru",
       "glyph": "♃",
-      "gender": "m"
+      "gender": "m",
+      "also": [
+        "Brihaspati"
+      ],
+      "everyday": [
+        "Guru"
+      ]
     },
     "VENUS": {
       "short": "Ve",
@@ -46,7 +61,10 @@
       "prose": "Venus",
       "iast": "Śukra",
       "glyph": "♀",
-      "gender": "f"
+      "gender": "f",
+      "everyday": [
+        "Venus"
+      ]
     },
     "SATURN": {
       "short": "Sa",
@@ -136,7 +154,10 @@
       "indic": "Karka",
       "western": "Cancer",
       "glyph": "♋",
-      "gender": "f"
+      "gender": "f",
+      "everyday": [
+        "Cancer"
+      ]
     },
     "LEO": {
       "short": "Le",
@@ -146,7 +167,10 @@
       "indic": "Simha",
       "western": "Leo",
       "glyph": "♌",
-      "gender": "m"
+      "gender": "m",
+      "everyday": [
+        "Leo"
+      ]
     },
     "VIRGO": {
       "short": "Vi",
@@ -239,14 +263,20 @@
       "abbrev": "Krit.",
       "name": "Krittika",
       "prose": "Krittika",
-      "iast": "Kṛttikā"
+      "iast": "Kṛttikā",
+      "everyday": [
+        "Krittika"
+      ]
     },
     "ROHINI": {
       "short": "Roh",
       "abbrev": "Roh.",
       "name": "Rohini",
       "prose": "Rohini",
-      "iast": "Rohiṇī"
+      "iast": "Rohiṇī",
+      "everyday": [
+        "Rohini"
+      ]
     },
     "MRIGASHIRA": {
       "short": "Mri",
@@ -330,7 +360,10 @@
       "abbrev": "Vish.",
       "name": "Vishakha",
       "prose": "Vishakha",
-      "iast": "Viśākhā"
+      "iast": "Viśākhā",
+      "everyday": [
+        "Vishakha"
+      ]
     },
     "ANURADHA": {
       "short": "Anu",
@@ -407,7 +440,10 @@
       "abbrev": "Rev.",
       "name": "Revati",
       "prose": "Revati",
-      "iast": "Revatī"
+      "iast": "Revatī",
+      "everyday": [
+        "Revati"
+      ]
     }
   },
   "point": {
@@ -1940,7 +1976,10 @@
       "abbrev": "Ba. 15",
       "name": "Amavasya",
       "prose": "Amavasya",
-      "iast": "Amāvasyā"
+      "iast": "Amāvasyā",
+      "also": [
+        "Aunsi"
+      ]
     }
   },
   "vara": {

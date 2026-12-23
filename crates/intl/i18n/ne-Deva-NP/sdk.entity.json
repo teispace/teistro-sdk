@@ -6,7 +6,10 @@
       "prose": "सूर्य",
       "iast": "Sūrya",
       "glyph": "☉",
-      "gender": "m"
+      "gender": "m",
+      "also": [
+        "रवि"
+      ]
     },
     "MOON": {
       "short": "च",
@@ -14,7 +17,10 @@
       "prose": "चन्द्र",
       "iast": "Candra",
       "glyph": "☽",
-      "gender": "f"
+      "gender": "f",
+      "also": [
+        "चन्द्रमा"
+      ]
     },
     "MARS": {
       "short": "मं",
@@ -38,7 +44,13 @@
       "prose": "गुरु",
       "iast": "Guru",
       "glyph": "♃",
-      "gender": "m"
+      "gender": "m",
+      "also": [
+        "बृहस्पति"
+      ],
+      "everyday": [
+        "गुरु"
+      ]
     },
     "VENUS": {
       "short": "शु",
@@ -54,7 +66,11 @@
       "prose": "शनि",
       "iast": "Śani",
       "glyph": "♄",
-      "gender": "n"
+      "gender": "n",
+      "also": [
+        "शनिश्चर",
+        "शनैश्चर"
+      ]
     },
     "RAHU": {
       "short": "रा",
@@ -114,7 +130,10 @@
       "iast": "Vṛṣabha",
       "indic": "वृषभ",
       "glyph": "♉",
-      "gender": "f"
+      "gender": "f",
+      "also": [
+        "वृष"
+      ]
     },
     "GEMINI": {
       "short": "मि",
@@ -141,7 +160,10 @@
       "iast": "Siṃha",
       "indic": "सिंह",
       "glyph": "♌",
-      "gender": "m"
+      "gender": "m",
+      "everyday": [
+        "सिंह"
+      ]
     },
     "VIRGO": {
       "short": "कन्",
@@ -150,7 +172,10 @@
       "iast": "Kanyā",
       "indic": "कन्या",
       "glyph": "♍",
-      "gender": "f"
+      "gender": "f",
+      "everyday": [
+        "कन्या"
+      ]
     },
     "LIBRA": {
       "short": "तु",
@@ -168,7 +193,10 @@
       "iast": "Vṛścika",
       "indic": "वृश्चिक",
       "glyph": "♏",
-      "gender": "f"
+      "gender": "f",
+      "everyday": [
+        "वृश्चिक"
+      ]
     },
     "SAGITTARIUS": {
       "short": "ध",
@@ -297,7 +325,10 @@
       "abbrev": "हस्त",
       "name": "हस्त",
       "prose": "हस्त",
-      "iast": "Hasta"
+      "iast": "Hasta",
+      "everyday": [
+        "हस्त"
+      ]
     },
     "CHITRA": {
       "short": "चि",
@@ -339,7 +370,10 @@
       "abbrev": "मूल",
       "name": "मूल",
       "prose": "मूल",
-      "iast": "Mūla"
+      "iast": "Mūla",
+      "everyday": [
+        "मूल"
+      ]
     },
     "PURVA_ASHADHA": {
       "short": "पूआ",
@@ -1920,7 +1954,11 @@
       "abbrev": "अमा.",
       "name": "अमावस्या",
       "prose": "अमावस्या",
-      "iast": "Amāvasyā"
+      "iast": "Amāvasyā",
+      "also": [
+        "औंसी",
+        "औँसी"
+      ]
     }
   },
   "vara": {
@@ -2618,7 +2656,10 @@
       "abbrev": "चै",
       "name": "चैत्र",
       "prose": "चैत्र",
-      "iast": "Caitra"
+      "iast": "Caitra",
+      "also": [
+        "चैत"
+      ]
     },
     "VAISHAKHA": {
       "abbrev": "बै",
@@ -2630,61 +2671,93 @@
       "abbrev": "जे",
       "name": "ज्येष्ठ",
       "prose": "ज्येष्ठ",
-      "iast": "Jyeṣṭha"
+      "iast": "Jyeṣṭha",
+      "also": [
+        "जेठ"
+      ]
     },
     "ASHADHA": {
       "abbrev": "अ",
       "name": "आषाढ",
       "prose": "आषाढ",
-      "iast": "Āṣāḍha"
+      "iast": "Āṣāḍha",
+      "also": [
+        "असार"
+      ]
     },
     "SHRAVANA": {
       "abbrev": "श्रा",
       "name": "श्रावण",
       "prose": "श्रावण",
-      "iast": "Śrāvaṇa"
+      "iast": "Śrāvaṇa",
+      "also": [
+        "साउन"
+      ]
     },
     "BHADRAPADA": {
       "abbrev": "भा",
       "name": "भाद्रपद",
       "prose": "भाद्रपद",
-      "iast": "Bhādrapada"
+      "iast": "Bhādrapada",
+      "also": [
+        "भदौ",
+        "भाद्र"
+      ]
     },
     "ASHWINA": {
       "abbrev": "अश्वि",
       "name": "आश्विन",
       "prose": "आश्विन",
-      "iast": "Āśvina"
+      "iast": "Āśvina",
+      "also": [
+        "असोज"
+      ]
     },
     "KARTIKA": {
       "abbrev": "का",
       "name": "कार्तिक",
       "prose": "कार्तिक",
-      "iast": "Kārtika"
+      "iast": "Kārtika",
+      "also": [
+        "कात्तिक"
+      ]
     },
     "MARGASHIRSHA": {
       "abbrev": "मं",
       "name": "मार्गशीर्ष",
       "prose": "मार्गशीर्ष",
-      "iast": "Mārgaśīrṣa"
+      "iast": "Mārgaśīrṣa",
+      "also": [
+        "मंसिर"
+      ]
     },
     "PAUSHA": {
       "abbrev": "पौ",
       "name": "पौष",
       "prose": "पौष",
-      "iast": "Pauṣa"
+      "iast": "Pauṣa",
+      "also": [
+        "पुष",
+        "पुस"
+      ]
     },
     "MAGHA": {
       "abbrev": "मा",
       "name": "माघ",
       "prose": "माघ",
-      "iast": "Māgha"
+      "iast": "Māgha",
+      "also": [
+        "माघे"
+      ]
     },
     "PHALGUNA": {
       "abbrev": "फा",
       "name": "फाल्गुन",
       "prose": "फाल्गुन",
-      "iast": "Phālguna"
+      "iast": "Phālguna",
+      "also": [
+        "फागुन"
+      ]
     }
   },
   "dasha_system": {

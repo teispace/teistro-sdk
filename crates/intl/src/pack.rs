@@ -444,6 +444,19 @@ fn encode_entity(entity: &Entity, out: &mut Vec<u8>) -> Result<(), PackError> {
     }
     push_short(out, entity.gender.as_deref().unwrap_or_default())?;
     push_short(out, entity.glyph.as_deref().unwrap_or_default())?;
+    // The other names follow, and only where there are any: a record
+    // without them is the bytes it was, and a reader from before them
+    // stops at the glyph.
+    if !(entity.also.is_empty() && entity.everyday.is_empty()) {
+        for names in [&entity.also, &entity.everyday] {
+            let count = u8::try_from(names.len())
+                .map_err(|_| PackError(String::from("too many other names")))?;
+            out.push(count);
+            for name in names {
+                push_str(out, name)?;
+            }
+        }
+    }
     Ok(())
 }
 
@@ -954,11 +967,25 @@ fn decode_entity(bytes: &[u8]) -> Result<Entity, PackError> {
     }
     let gender = cursor.short_str()?;
     let glyph = cursor.short_str()?;
+    let (also, everyday) = if cursor.pos < bytes.len() {
+        (decode_names(&mut cursor)?, decode_names(&mut cursor)?)
+    } else {
+        (Vec::new(), Vec::new())
+    };
     Ok(Entity {
         forms,
         gender: (!gender.is_empty()).then(|| gender.to_string()),
         glyph: (!glyph.is_empty()).then(|| glyph.to_string()),
+        also,
+        everyday,
     })
+}
+
+fn decode_names(cursor: &mut Cursor<'_>) -> Result<Vec<String>, PackError> {
+    let count = cursor.u8()?;
+    (0..count)
+        .map(|_| cursor.u16_str().map(str::to_string))
+        .collect()
 }
 
 /// A parsed bundle: one locale's metadata and its namespaces as packs.

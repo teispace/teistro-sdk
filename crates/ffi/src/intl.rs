@@ -458,8 +458,10 @@ pub unsafe extern "C" fn ts_intl_date(
 /// Every catalogue member's names in a locale, romanised forms too
 /// (`03-design/lexicon.md` §1), answered as canonical JSON: `{locale,
 /// entries}`, each entry `{key, forms}` and each form `{form, text,
-/// locale}`, the form `name`, `prose`, `short`, `iast`, any the locale adds,
-/// or `romanised`, and `locale` the one in the chain that gave it.
+/// locale, everyday}`, the form `name`, `prose`, `short`, `iast`, any the
+/// locale adds, `also` for another name the member goes by, or `romanised`,
+/// `locale` the one in the chain that gave it and `everyday` whether the
+/// text is an everyday word too.
 ///
 /// `request_json` is `{}`, with `"locale"` (a loaded tag or one that means
 /// one, `ne`; the context's when left out) and `"kinds"` (`["tithi",

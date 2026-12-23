@@ -913,6 +913,13 @@ class TheLocaleEngine(WithLibrary):
             [candidate.key for candidate in first.candidates],
             ["tithi.KRISHNA_EKADASHI", "tithi.SHUKLA_EKADASHI"],
         )
+        # Another name it goes by, and a name that is an everyday word too.
+        both: LookupRequest = {"text": "बृहस्पति, गुरु", "locale": "ne", "kinds": ["graha"]}
+        named = [match.candidates[0] for match in self.ctx.intl.lookup(both).matches]
+        self.assertEqual(
+            [(one.key, one.via[0].form, one.via[0].everyday) for one in named],
+            [("graha.JUPITER", "also", False), ("graha.JUPITER", "name", True)],
+        )
         with self.assertRaises(TeistroError) as refused:
             self.ctx.intl.lookup({"text": "x", "kinds": ["planet"]})
         self.assertEqual(refused.exception.field, "lookup.kinds")

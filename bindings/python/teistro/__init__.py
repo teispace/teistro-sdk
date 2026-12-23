@@ -10247,8 +10247,8 @@ class LexiconForm:
     it."""
 
     form: str
-    """`name`, `prose`, `short`, `iast`, any the locale adds, or
-    `romanised`, derived."""
+    """`name`, `prose`, `short`, `iast`, any the locale adds, `also`,
+    another name it goes by, or `romanised`, derived."""
 
     text: str
     """Its text."""
@@ -10256,9 +10256,18 @@ class LexiconForm:
     locale: str
     """The locale that gave it: the one asked for, or a fallback."""
 
+    everyday: bool
+    """Whether its text is an everyday word or a person's name too,
+    as `गुरु` is a teacher."""
+
     @staticmethod
     def _of(raw: Mapping[str, Any]) -> "LexiconForm":
-        return LexiconForm(form=raw["form"], text=raw["text"], locale=raw["locale"])
+        return LexiconForm(
+            form=raw["form"],
+            text=raw["text"],
+            locale=raw["locale"],
+            everyday=raw["everyday"],
+        )
 
 
 @dataclass(frozen=True)
@@ -10269,7 +10278,7 @@ class LexiconEntry:
     """The catalogue key, `kind.MEMBER`."""
 
     forms: Tuple[LexiconForm, ...]
-    """Its forms, each text once, the locale's own first."""
+    """Its forms, each text once a locale, the locale's own first."""
 
 
 @dataclass(frozen=True)

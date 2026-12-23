@@ -172,6 +172,12 @@ pub fn derive(
     let Some(namespace) = source.namespaces.get(ENTITY_NAMESPACE) else {
         return Ok(out);
     };
+    let names = |names: &[String]| -> Result<Vec<String>, String> {
+        names
+            .iter()
+            .map(|name| Ok(cased(&latin(name)?, casing)))
+            .collect()
+    };
     let mut document = Map::new();
     for key in &namespace.order {
         let Some(Entry::Entity(entity)) = namespace.entries.get(key) else {
@@ -184,6 +190,8 @@ pub fn derive(
             forms: BTreeMap::new(),
             gender: entity.gender.clone(),
             glyph: entity.glyph.clone(),
+            also: names(&entity.also)?,
+            everyday: names(&entity.everyday)?,
         };
         for (form, text) in &entity.forms {
             // `iast` is already in the target's script; the rest are
@@ -441,7 +449,7 @@ fn cased(text: &str, casing: Casing) -> String {
 /// A name as a Latin script writes one: every word's first letter a
 /// capital, which is how the sources' own `iast` forms are written
 /// (`Aśvinī Kumāra`, not `Aśvinī kumāra`).
-fn capitalised(text: &str) -> String {
+pub(crate) fn capitalised(text: &str) -> String {
     text.split(' ')
         .map(|word| {
             let mut letters = word.chars();

@@ -15,17 +15,22 @@ public record Lexicon(String locale, List<Entry> entries) {
     /**
      * One form of a name.
      *
-     * @param form {@code name}, {@code prose}, {@code short}, {@code iast}, any the locale adds, or
-     *     {@code romanised}, derived
+     * @param form {@code name}, {@code prose}, {@code short}, {@code iast}, any the locale adds,
+     *     {@code also}, another name it goes by, or {@code romanised}, derived
      * @param text its text
      * @param locale the locale that gave it: the one asked for, or a fallback
+     * @param everyday whether its text is an everyday word or a person's name too, as गुरु is a teacher
      */
-    public record Form(String form, String text, String locale) {
+    public record Form(String form, String text, String locale, boolean everyday) {
 
         static List<Form> list(Map<?, ?> o, String key) {
             return Reads.array(o, key).stream().map(raw -> {
                 Map<?, ?> f = Reads.object(raw);
-                return new Form(Reads.string(f, "form"), Reads.string(f, "text"), Reads.string(f, "locale"));
+                return new Form(
+                        Reads.string(f, "form"),
+                        Reads.string(f, "text"),
+                        Reads.string(f, "locale"),
+                        Reads.flag(f, "everyday"));
             }).toList();
         }
     }
@@ -34,7 +39,7 @@ public record Lexicon(String locale, List<Entry> entries) {
      * A member and its forms.
      *
      * @param key the catalogue key, {@code kind.MEMBER}
-     * @param forms its forms, each text once, the locale's own first
+     * @param forms its forms, each text once a locale, the locale's own first
      */
     public record Entry(String key, List<Form> forms) {}
 

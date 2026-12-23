@@ -3749,13 +3749,21 @@ test('a locale\'s names, and the members a text may name', () => {
   assert.ok(Object.isFrozen(months) && Object.isFrozen(months.entries), 'frozen');
   assert.equal(months.locale, 'ne-Deva-NP');
   assert.equal(months.entries.length, 12);
-  assert.deepEqual(months.entries[0].forms[0], { form: 'name', text: 'चैत्र', locale: 'ne-Deva-NP' });
+  assert.deepEqual(months.entries[0].forms[0], {
+    form: 'name', text: 'चैत्र', locale: 'ne-Deva-NP', everyday: false,
+  });
   const found = ctx.intl.lookup({ text: 'आज एकादशी हो', kinds: ['tithi'] });
   assert.deepEqual(
     found.matches[0].candidates.map((candidate) => candidate.key),
     ['tithi.KRISHNA_EKADASHI', 'tithi.SHUKLA_EKADASHI'],
   );
   assert.deepEqual([found.matches[0].start, found.matches[0].end, found.matches[0].text], [3, 9, 'एकादशी']);
+  // Another name it goes by, and a name that is an everyday word too.
+  const named = ctx.intl.lookup({ text: 'बृहस्पति, गुरु', locale: 'ne', kinds: ['graha'] });
+  assert.deepEqual(
+    named.matches.map(({ candidates: [{ key, via }] }) => [key, via[0].form, via[0].everyday]),
+    [['graha.JUPITER', 'also', false], ['graha.JUPITER', 'name', true]],
+  );
   assert.throws(
     () => ctx.intl.lookup({ text: 'x', kinds: ['planet'] }),
     (error) => error instanceof TeistroError && error.field === 'lookup.kinds',

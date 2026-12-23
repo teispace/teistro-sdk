@@ -27,6 +27,15 @@ a notice, or one following VS 2078's or later, is unchanged.
   is its Newar name beside it, under `BALA_CHATURDASHI_BALA`.
 - **Every shipped festival group has a name (#538)**: Sorha Shraddha, Durga
   Puja, Navaratri and Deepawali, in every locale.
+- **A lookup reads the other names prose uses (#587).** बृहस्पति, औंसी, साउन,
+  वीरवार, *Aunsi* and more are data beside a member's name (`also`): `lookup`
+  finds them, `lexicon` lists them, and rendering keeps `name`.
+- **And Sanskrit's locative and genitive (#587)**: सिंहे, सिंहस्य, कन्यायाम्,
+  चन्द्रमसि, against Sanskrit names alone.
+- **A name says when it is an everyday word too (#587).** Every form of a
+  `lexicon` or `lookup` answer has `everyday`: गुरु a teacher, कन्या a girl,
+  *Sun*. With no locale asked, a match's `via` now gives one form for each
+  locale it may be read in, where a spelling two share was given once.
 
 ## 1.0.0-rc.18
 
