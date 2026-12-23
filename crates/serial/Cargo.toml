@@ -44,6 +44,7 @@ schemars = { version = "1.2", optional = true }
 # The crate's own tests and examples read documents and compare hashes,
 # which a build may leave out (`docs/03-design/documents-switch.md`).
 teistro-core = { path = "../core", features = ["documents"] }
+teistro-serial = { path = ".", features = ["documents"] }
 # A draft 2020-12 validator for the schema gate; no network, no runtime
 # dependencies, and a test-only one (`docs/03-design/document-schema.md` §5).
 boon = "0.6"
