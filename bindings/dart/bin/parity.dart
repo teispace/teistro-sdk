@@ -3846,6 +3846,63 @@ void main() {
   // The osculating apogee of two charts over the built-in sky, which the
   // test provider cannot place: every column moves, and a wrong stride
   // shows (`03-design/lilith.md`).
+  // Both packs, signed by the gate over this build's sky
+  // (`03-design/change-packs.md`): each loaded and named, and a day read
+  // from them the day computed.
+  Uint8List packFile(String name) =>
+      File(
+        '${Platform.environment['TEISTRO_PARITY_PACKS']}/$name',
+      ).readAsBytesSync();
+  Context packSky() => teistro.context(
+    profile: 'nepali-drik',
+    ephemeris: const [NamedEphemeris(Ephemeris.builtin)],
+  );
+  String packDay(Context sky) =>
+      sky.almanac
+          .day(
+            date: Calendar.gregorian.date(2026, 11, 1),
+            place: place,
+            utcOffsetSeconds: 20700,
+          )
+          .provenance
+          .contentHash;
+  final publisher = packFile('publisher.key');
+  final computed = packSky();
+  final packed = packSky();
+  try {
+    final swapped = packed.almanac.loadChangePack(
+      packFile('change.pack'),
+      packFile('sunrise.sig'),
+      publisher,
+    );
+    put('packs-swapped', swapped.hash);
+  } on TeistroException catch (error) {
+    put('packs-swapped', 'refused ${error.field}');
+  }
+  final change = packed.almanac.loadChangePack(
+    packFile('change.pack'),
+    packFile('change.sig'),
+    publisher,
+  );
+  put(
+    'packs-change',
+    '${change.run.from} ${change.run.to} ${change.sky} ${change.hash}',
+  );
+  final suns = packed.almanac.loadSunrisePack(
+    packFile('sunrise.pack'),
+    packFile('sunrise.sig'),
+    publisher,
+  );
+  put(
+    'packs-sunrise',
+    '${suns.run.from} ${suns.run.to} ${suns.places} ${suns.sky} ${suns.hash}',
+  );
+  put(
+    'packs-day',
+    packDay(packed) == packDay(computed) ? 'as computed' : 'another day',
+  );
+  computed.dispose();
+  packed.dispose();
   // A signed one-zone pack of an imagined release, so a provenance naming
   // it can only have come from the pack (`03-design/zone-packs.md`).
   final zoned = teistro.context(

@@ -138,8 +138,13 @@ const WASM_TIER: [&str; 9] = [
 ];
 
 /// The wasm runner's own values: its build's target, which must be a
-/// wasm32 one, and is the one line it may not share.
-const WASM_OWN: [(&str, &str); 1] = [("build-target", "wasm32-")];
+/// wasm32 one, and the two packs signed over the standard tier's sky,
+/// which its compact tier must refuse as another sky's.
+const WASM_OWN: [(&str, &str); 3] = [
+    ("build-target", "wasm32-"),
+    ("packs-change", "refused sky"),
+    ("packs-sunrise", "refused sky"),
+];
 
 /// Every key the Rust runner does not print, and why each one is not a
 /// gap.
@@ -349,12 +354,13 @@ fn compare(left: &Report, right: &Report) -> usize {
 /// Runs one binding's report, or `None` when the runner failed, which is
 /// printed either way. Each caller sets the directory its runner expects.
 fn run(
+    packs: &Path,
     binding: &'static str,
     command: &mut Command,
     absences: &'static [&'static str],
     own: &'static [(&'static str, &'static str)],
 ) -> Option<Report> {
-    match command.output() {
+    match command.env(PACKS, packs).output() {
         Ok(output) if output.status.success() => {
             let text = String::from_utf8_lossy(&output.stdout).to_string();
             let report = Report::read(binding, &text, absences, own);
@@ -394,6 +400,7 @@ fn collect(
     python: &str,
     has_python: bool,
 ) -> Option<(Vec<Report>, usize)> {
+    let packs = signed_packs(root)?;
     let mut reports = Vec::new();
     let mut attempted = 0usize;
     if has_node {
@@ -409,6 +416,7 @@ fn collect(
         }
         attempted += 1;
         reports.extend(run(
+            &packs,
             "Node",
             Command::new("node").arg(NODE).current_dir(root),
             &[],
@@ -421,6 +429,7 @@ fn collect(
         let library = root.join("target/release").join(library_artefact());
         attempted += 1;
         reports.extend(run(
+            &packs,
             "Dart",
             Command::new("dart")
                 .args(["run", "bin/parity.dart"])
@@ -436,6 +445,7 @@ fn collect(
         let library = root.join("target/release").join(library_artefact());
         attempted += 1;
         reports.extend(run(
+            &packs,
             "Python",
             crate::binding::python_command(python)
                 .arg("parity.py")
@@ -448,13 +458,14 @@ fn collect(
     } else {
         crate::skip::skip(format_args!("{PYTHON}: no `{python}` on this machine"));
     }
-    reports.extend(java(root, &mut attempted));
+    reports.extend(java(root, &packs, &mut attempted));
     // The Rust surface's own runner. No `present` check: it is an
     // example of a workspace crate, so a machine that can run this gate
     // can run it.
     println!("run   {RUST}");
     attempted += 1;
     reports.extend(run(
+        &packs,
         "Rust",
         Command::new(crate::binding::cargo())
             .args(["run", "--quiet", "-p", "teistro", "--example", "parity"])
@@ -477,6 +488,7 @@ fn collect(
         if ran.is_ok() {
             reports.extend(
                 run(
+                    &packs,
                     "wasm",
                     Command::new("node").arg("parity.mjs").current_dir(&staged),
                     &[],
@@ -495,6 +507,31 @@ fn collect(
     Some((reports, attempted))
 }
 
+/// The variable naming the directory of the two signed packs.
+const PACKS: &str = "TEISTRO_PARITY_PACKS";
+
+/// Has the Rust runner write and sign a change pack and a sunrise pack of
+/// this build's sky, for every runner to load: a pack is of one library's
+/// sky, so none can be pinned in the runners as the zone pack is.
+fn signed_packs(root: &Path) -> Option<std::path::PathBuf> {
+    let packs = root.join("target/parity-packs");
+    if let Err(error) = std::fs::create_dir_all(&packs) {
+        println!("FAIL  {}: {error}", packs.display());
+        return None;
+    }
+    let written = Command::new(crate::binding::cargo())
+        .args(["run", "--quiet", "-p", "teistro", "--example", "parity"])
+        .args(["--", "--write-packs"])
+        .env(PACKS, &packs)
+        .current_dir(root)
+        .status();
+    if written.is_ok_and(|status| status.success()) {
+        return Some(packs);
+    }
+    println!("FAIL  the Rust runner wrote no signed packs");
+    None
+}
+
 /// Whether this machine has a JDK to compile and run the Java runner.
 fn has_java() -> bool {
     present("javac", "--version") && present("java", "--version")
@@ -502,7 +539,7 @@ fn has_java() -> bool {
 
 /// The Java runner's report, counted as attempted when this machine has a
 /// JDK to try it with; `None` when it was skipped or failed.
-fn java(root: &Path, attempted: &mut usize) -> Option<Report> {
+fn java(root: &Path, packs: &Path, attempted: &mut usize) -> Option<Report> {
     if !has_java() {
         crate::skip::skip(format_args!(
             "{JAVA}: no `javac` and `java` on this machine"
@@ -515,7 +552,7 @@ fn java(root: &Path, attempted: &mut usize) -> Option<Report> {
         println!("FAIL  the Java runner did not compile");
         return None;
     };
-    run("Java", &mut command, &[], &[])
+    run(packs, "Java", &mut command, &[], &[])
 }
 
 pub(crate) fn check(root: &Path) -> i32 {

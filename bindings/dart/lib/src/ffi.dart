@@ -2274,6 +2274,14 @@ typedef TsAlmanacSkyStateNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.P
 typedef TsAlmanacSkyStateDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsAlmanacDaySeriesNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
 typedef TsAlmanacDaySeriesDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
+typedef TsAlmanacChangePackNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<StringStruct>);
+typedef TsAlmanacChangePackDart = int Function(ffi.Pointer<Context>, ffi.Pointer<StringStruct>);
+typedef TsAlmanacSunrisePackNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<StringStruct>);
+typedef TsAlmanacSunrisePackDart = int Function(ffi.Pointer<Context>, ffi.Pointer<StringStruct>);
+typedef TsAlmanacLoadChangePackNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Uint8>, ffi.Size, ffi.Pointer<ffi.Uint8>, ffi.Size, ffi.Pointer<ffi.Uint8>, ffi.Size, ffi.Pointer<StringStruct>);
+typedef TsAlmanacLoadChangePackDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Uint8>, int, ffi.Pointer<ffi.Uint8>, int, ffi.Pointer<ffi.Uint8>, int, ffi.Pointer<StringStruct>);
+typedef TsAlmanacLoadSunrisePackNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Uint8>, ffi.Size, ffi.Pointer<ffi.Uint8>, ffi.Size, ffi.Pointer<ffi.Uint8>, ffi.Size, ffi.Pointer<StringStruct>);
+typedef TsAlmanacLoadSunrisePackDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Uint8>, int, ffi.Pointer<ffi.Uint8>, int, ffi.Pointer<ffi.Uint8>, int, ffi.Pointer<StringStruct>);
 typedef TsNaamMilanNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<BlobStruct>);
 typedef TsNaamMilanDart = int Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<BlobStruct>);
 typedef TsMatchingBandNative = ffi.Int32 Function(ffi.Pointer<Context>, ffi.Pointer<ffi.Char>, ffi.Pointer<StringStruct>);
@@ -2440,6 +2448,10 @@ final class TeistroLibrary {
         ts_almanac_blackouts = library.lookupFunction<TsAlmanacBlackoutsNative, TsAlmanacBlackoutsDart>('ts_almanac_blackouts'),
         ts_almanac_sky_state = library.lookupFunction<TsAlmanacSkyStateNative, TsAlmanacSkyStateDart>('ts_almanac_sky_state'),
         ts_almanac_day_series = library.lookupFunction<TsAlmanacDaySeriesNative, TsAlmanacDaySeriesDart>('ts_almanac_day_series'),
+        ts_almanac_change_pack = library.lookupFunction<TsAlmanacChangePackNative, TsAlmanacChangePackDart>('ts_almanac_change_pack'),
+        ts_almanac_sunrise_pack = library.lookupFunction<TsAlmanacSunrisePackNative, TsAlmanacSunrisePackDart>('ts_almanac_sunrise_pack'),
+        ts_almanac_load_change_pack = library.lookupFunction<TsAlmanacLoadChangePackNative, TsAlmanacLoadChangePackDart>('ts_almanac_load_change_pack'),
+        ts_almanac_load_sunrise_pack = library.lookupFunction<TsAlmanacLoadSunrisePackNative, TsAlmanacLoadSunrisePackDart>('ts_almanac_load_sunrise_pack'),
         ts_naam_milan = library.lookupFunction<TsNaamMilanNative, TsNaamMilanDart>('ts_naam_milan'),
         ts_matching_band = library.lookupFunction<TsMatchingBandNative, TsMatchingBandDart>('ts_matching_band'),
         ts_chart_relocated = library.lookupFunction<TsChartRelocatedNative, TsChartRelocatedDart>('ts_chart_relocated'),
@@ -3676,6 +3688,44 @@ final class TeistroLibrary {
   /// named under `daySeries`; a context without an ephemeris is
   /// `CAPABILITY`.
   final TsAlmanacDaySeriesDart ts_almanac_day_series;
+
+  /// The change pack this context's almanac reads, as canonical JSON
+  /// `{run: {from, to}, sky, hash}`, or `null` when it holds none. `run` is
+  /// the UTC Julian days the pack holds (a day outside it is computed), `sky`
+  /// the hash of the sky it was written over and `hash` the SHA-256 of its
+  /// bytes.
+  final TsAlmanacChangePackDart ts_almanac_change_pack;
+
+  /// The sunrise pack this context's days read, as canonical JSON
+  /// `{run: {from, to}, places, sky, hash}`, or `null` when it holds none.
+  /// `run` is as `ts_almanac_change_pack`'s, at the prime meridian, and
+  /// `places` how many places the pack holds: another place's sunrises are
+  /// computed.
+  final TsAlmanacSunrisePackDart ts_almanac_sunrise_pack;
+
+  /// Verifies a signed change pack and puts it under this context's almanac,
+  /// in place of any it had, answering what `ts_almanac_change_pack` then
+  /// does. `pack` is the file's exact bytes, `signature` the publisher's
+  /// detached Ed25519 signature over them (64 bytes) and `key` the
+  /// publisher's public key (32 bytes), which the caller fixes at its own
+  /// build: the library embeds none. A refused pack leaves the context as it
+  /// was.
+  ///
+  /// A key that is no curve point is `INVALID_ARG` on `key`; a signature
+  /// that is not 64 bytes or does not verify, `INVALID_ARG` on `signature`;
+  /// bytes that are not a pack, `INVALID_ARG` on the part that is wrong
+  /// (`format`, `hash`); a pack of another sky than this context's,
+  /// `INVALID_ARG` on `sky`; a context with no ephemeris, or a build without
+  /// `signed-packs`, `CAPABILITY`.
+  final TsAlmanacLoadChangePackDart ts_almanac_load_change_pack;
+
+  /// Verifies a signed sunrise pack and puts it under this context's days,
+  /// beside a change pack and in place of any sunrise pack it had, answering
+  /// what `ts_almanac_sunrise_pack` then does. The bytes, the signature, the
+  /// key and every refusal are `ts_almanac_load_change_pack`'s, `sky` naming
+  /// a pack of another sky, sunrise convention or horizon than this
+  /// context's.
+  final TsAlmanacLoadSunrisePackDart ts_almanac_load_sunrise_pack;
 
   /// Matches two names star to star (naam milan) and answers with the
   /// `naam` blob: each name's first syllable in the śatapada cakra, the
@@ -9182,6 +9232,88 @@ final class TeistroContext implements ffi.Finalizable {
         final rawrequestJson = requestJson.toNativeUtf8(allocator: arena).cast<ffi.Char>();
         final outJson = arena<StringStruct>();
         final status = _lib.ts_almanac_day_series(_handle, rawrequestJson, outJson);
+        if (status != 0) _fail(status);
+        return _takeString(_lib, outJson);
+    });
+  }
+
+  /// The change pack this context's almanac reads, as canonical JSON
+  /// `{run: {from, to}, sky, hash}`, or `null` when it holds none. `run` is
+  /// the UTC Julian days the pack holds (a day outside it is computed), `sky`
+  /// the hash of the sky it was written over and `hash` the SHA-256 of its
+  /// bytes.
+  String almanacChangePack() {
+    _alive();
+    return pkg_ffi.using((arena) {
+        final outJson = arena<StringStruct>();
+        final status = _lib.ts_almanac_change_pack(_handle, outJson);
+        if (status != 0) _fail(status);
+        return _takeString(_lib, outJson);
+    });
+  }
+
+  /// The sunrise pack this context's days read, as canonical JSON
+  /// `{run: {from, to}, places, sky, hash}`, or `null` when it holds none.
+  /// `run` is as `ts_almanac_change_pack`'s, at the prime meridian, and
+  /// `places` how many places the pack holds: another place's sunrises are
+  /// computed.
+  String almanacSunrisePack() {
+    _alive();
+    return pkg_ffi.using((arena) {
+        final outJson = arena<StringStruct>();
+        final status = _lib.ts_almanac_sunrise_pack(_handle, outJson);
+        if (status != 0) _fail(status);
+        return _takeString(_lib, outJson);
+    });
+  }
+
+  /// Verifies a signed change pack and puts it under this context's almanac,
+  /// in place of any it had, answering what `ts_almanac_change_pack` then
+  /// does. `pack` is the file's exact bytes, `signature` the publisher's
+  /// detached Ed25519 signature over them (64 bytes) and `key` the
+  /// publisher's public key (32 bytes), which the caller fixes at its own
+  /// build: the library embeds none. A refused pack leaves the context as it
+  /// was.
+  ///
+  /// A key that is no curve point is `INVALID_ARG` on `key`; a signature
+  /// that is not 64 bytes or does not verify, `INVALID_ARG` on `signature`;
+  /// bytes that are not a pack, `INVALID_ARG` on the part that is wrong
+  /// (`format`, `hash`); a pack of another sky than this context's,
+  /// `INVALID_ARG` on `sky`; a context with no ephemeris, or a build without
+  /// `signed-packs`, `CAPABILITY`.
+  String almanacLoadChangePack(Uint8List pack, Uint8List signature, Uint8List key) {
+    _alive();
+    return pkg_ffi.using((arena) {
+        final rawpack = arena<ffi.Uint8>(pack.length);
+        rawpack.asTypedList(pack.length).setAll(0, pack);
+        final rawsignature = arena<ffi.Uint8>(signature.length);
+        rawsignature.asTypedList(signature.length).setAll(0, signature);
+        final rawkey = arena<ffi.Uint8>(key.length);
+        rawkey.asTypedList(key.length).setAll(0, key);
+        final outJson = arena<StringStruct>();
+        final status = _lib.ts_almanac_load_change_pack(_handle, rawpack, pack.length, rawsignature, signature.length, rawkey, key.length, outJson);
+        if (status != 0) _fail(status);
+        return _takeString(_lib, outJson);
+    });
+  }
+
+  /// Verifies a signed sunrise pack and puts it under this context's days,
+  /// beside a change pack and in place of any sunrise pack it had, answering
+  /// what `ts_almanac_sunrise_pack` then does. The bytes, the signature, the
+  /// key and every refusal are `ts_almanac_load_change_pack`'s, `sky` naming
+  /// a pack of another sky, sunrise convention or horizon than this
+  /// context's.
+  String almanacLoadSunrisePack(Uint8List pack, Uint8List signature, Uint8List key) {
+    _alive();
+    return pkg_ffi.using((arena) {
+        final rawpack = arena<ffi.Uint8>(pack.length);
+        rawpack.asTypedList(pack.length).setAll(0, pack);
+        final rawsignature = arena<ffi.Uint8>(signature.length);
+        rawsignature.asTypedList(signature.length).setAll(0, signature);
+        final rawkey = arena<ffi.Uint8>(key.length);
+        rawkey.asTypedList(key.length).setAll(0, key);
+        final outJson = arena<StringStruct>();
+        final status = _lib.ts_almanac_load_sunrise_pack(_handle, rawpack, pack.length, rawsignature, signature.length, rawkey, key.length, outJson);
         if (status != 0) _fail(status);
         return _takeString(_lib, outJson);
     });

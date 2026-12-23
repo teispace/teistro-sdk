@@ -10,6 +10,22 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
+## Unreleased
+
+**Numbers: none.** A pack changes how soon a day is answered, never what it
+says.
+
+- **An almanac can read its boundaries from a signed file (#539).** A change
+  pack holds every end of a tithi, karana, nakshatra, yoga and sign, and every
+  new moon, over a run of years. `almanac().write_change_pack` and
+  `cargo xtask change-pack` make one, and `load_change_pack` verifies and
+  loads it in Rust, C, Node, Python, Dart and Java. A pack of another sky is
+  refused by name, and a day outside the run is computed as before.
+- **And its places' sunrises (#540).** A sunrise pack holds the sunrise and
+  sunset of each listed place, day by day, loaded by `load_sunrise_pack`
+  beside the other. Its key leaves the ayanamsha out, so profiles that differ
+  in it alone share one.
+
 ## 1.0.0-rc.17
 
 The seventeenth release candidate of 1.0.0, and a small one: rc.16 with the

@@ -134,6 +134,11 @@ a range's change points.)
 - **Refusals.** Another ayanamsha, another provider version, a topocentric
   centre, a changed byte, another key and each malformed stream are refused by
   name, and the context stays as it was.
+- **Every language.** The parity gate has the Rust runner write and sign a
+  change pack and a sunrise pack; each binding loads both, names them alike,
+  refuses one under the other's signature, and reads a day equal to the one it
+  computes. The wasm module carries another tier of the ephemeris, so there
+  both are refused as another sky's.
 
 ## 6. The target
 

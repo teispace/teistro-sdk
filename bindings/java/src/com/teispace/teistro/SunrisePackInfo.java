@@ -12,6 +12,7 @@ import java.util.Map;
  */
 public record SunrisePackInfo(Interval run, int places, String sky, String hash) {
     static SunrisePackInfo of(Map<?, ?> raw) {
-        return new SunrisePackInfo(Reads.interval(raw.get("run")), Reads.integer(raw, "places"), Reads.string(raw, "sky"), Reads.string(raw, "hash"));
+        return new SunrisePackInfo(Reads.interval(raw.get("run")), Reads.integer(raw, "places"),
+                Reads.string(raw, "sky"), Reads.string(raw, "hash"));
     }
 }

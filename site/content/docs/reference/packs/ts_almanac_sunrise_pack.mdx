@@ -1,0 +1,70 @@
+---
+title: ts_almanac_sunrise_pack
+description: "The sunrise pack this context's days read, as canonical JSON `{run: {from, to}, places, sky, hash}`, or `null` when it holds none."
+---
+
+The sunrise pack this context's days read, as canonical JSON `{run: {from, to}, places, sky, hash}`, or `null` when it holds none. `run` is as `ts_almanac_change_pack`'s, at the prime meridian, and `places` how many places the pack holds: another place's sunrises are computed.
+
+<Tabs items={['Node', 'Python', 'Dart', 'Java', 'Rust', 'C']}>
+<Tab value="Node">
+
+```js
+ctx.almanac.sunrisePack
+```
+
+</Tab>
+<Tab value="Python">
+
+```python
+ctx.almanac.sunrise_pack
+```
+
+</Tab>
+<Tab value="Dart">
+
+```dart
+ctx.almanac.sunrisePack
+```
+
+</Tab>
+<Tab value="Java">
+
+```java
+ctx.almanac().sunrisePack
+```
+
+</Tab>
+<Tab value="Rust">
+
+```rust
+sdk.almanac().sunrise_pack
+```
+
+</Tab>
+<Tab value="C">
+
+```c
+ts_status ts_almanac_sunrise_pack(const ts_context * context, ts_string * out_json);
+```
+
+</Tab>
+</Tabs>
+
+Reached from `almanac.sunrise_pack` on the surface; [the surface](/docs/surface) says how each binding spells a path.
+
+## Parameters
+
+| name | type | role | what it carries |
+|---|---|---|---|
+| `context` | `const ts_context *` | the handle | — |
+| `out_json` | `ts_string *` | receives a string | — |
+
+## What it hands back
+
+`json`. The call returns a status; a status other than `TS_STATUS_OK` means nothing was written.
+
+## Safety
+
+`context` must be a live handle; `out_json` valid for a write.
+
+Declared in `crates/ffi/src/packs.rs`.

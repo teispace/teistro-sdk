@@ -236,6 +236,15 @@ public final class ParityRunner {
      * plainly, a float by {@link #number(double)}, none as {@code null} and
      * anything else as its text.
      */
+    /** One of the two packs the gate signed, or its signature or key. */
+    private static byte[] packFile(String name) {
+        try {
+            return java.nio.file.Files.readAllBytes(java.nio.file.Path.of(System.getenv("TEISTRO_PARITY_PACKS"), name));
+        } catch (java.io.IOException error) {
+            throw new java.io.UncheckedIOException(error);
+        }
+    }
+
     private static void put(String key, Object value) {
         String text;
         if (value == null) {
@@ -1588,6 +1597,30 @@ public final class ParityRunner {
             }
 
             // ── The zones ─────────────────────────────────────────────────
+            // Both packs, signed by the gate over this build's sky
+            // (03-design/change-packs.md): each loaded and named, and a day
+            // read from them the day computed.
+            ContextOptions packSky = ContextOptions.builder().profile("nepali-drik").ephemeris(Ephemeris.BUILTIN).build();
+            try (Context computed = teistro.context(packSky); Context packed = teistro.context(packSky)) {
+                byte[] publisher = packFile("publisher.key");
+                try {
+                    put("packs-swapped", packed.almanac().loadChangePack(packFile("change.pack"),
+                            packFile("sunrise.sig"), publisher).hash());
+                } catch (TeistroException error) {
+                    put("packs-swapped", "refused " + error.field());
+                }
+                ChangePackInfo change = packed.almanac().loadChangePack(packFile("change.pack"),
+                        packFile("change.sig"), publisher);
+                put("packs-change", change.run().fromJd() + " " + change.run().toJd() + " " + change.sky() + " "
+                        + change.hash());
+                SunrisePackInfo suns = packed.almanac().loadSunrisePack(packFile("sunrise.pack"),
+                        packFile("sunrise.sig"), publisher);
+                put("packs-sunrise", suns.run().fromJd() + " " + suns.run().toJd() + " " + suns.places() + " "
+                        + suns.sky() + " " + suns.hash());
+                String packDay = packed.almanac().day(date(2026, 11, 1), place, 20700).provenance().contentHash();
+                put("packs-day", packDay.equals(computed.almanac().day(date(2026, 11, 1), place, 20700).provenance()
+                        .contentHash()) ? "as computed" : "another day");
+            }
             // A signed one-zone pack of an imagined release, so a provenance
             // naming it can only have come from the pack (03-design/zone-packs.md).
             try (Context zoned = teistro.context(ContextOptions.builder()

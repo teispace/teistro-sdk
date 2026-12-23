@@ -5035,6 +5035,42 @@ class TeistroLibrary:
             ctypes.POINTER(_StringStruct),
         ]
         self.ts_almanac_day_series.restype = ctypes.c_int32
+        self.ts_almanac_change_pack: Any = library.ts_almanac_change_pack
+        self.ts_almanac_change_pack.argtypes = [
+            ctypes.POINTER(_Context),
+            ctypes.POINTER(_StringStruct),
+        ]
+        self.ts_almanac_change_pack.restype = ctypes.c_int32
+        self.ts_almanac_sunrise_pack: Any = library.ts_almanac_sunrise_pack
+        self.ts_almanac_sunrise_pack.argtypes = [
+            ctypes.POINTER(_Context),
+            ctypes.POINTER(_StringStruct),
+        ]
+        self.ts_almanac_sunrise_pack.restype = ctypes.c_int32
+        self.ts_almanac_load_change_pack: Any = library.ts_almanac_load_change_pack
+        self.ts_almanac_load_change_pack.argtypes = [
+            ctypes.POINTER(_Context),
+            ctypes.POINTER(ctypes.c_uint8),
+            ctypes.c_size_t,
+            ctypes.POINTER(ctypes.c_uint8),
+            ctypes.c_size_t,
+            ctypes.POINTER(ctypes.c_uint8),
+            ctypes.c_size_t,
+            ctypes.POINTER(_StringStruct),
+        ]
+        self.ts_almanac_load_change_pack.restype = ctypes.c_int32
+        self.ts_almanac_load_sunrise_pack: Any = library.ts_almanac_load_sunrise_pack
+        self.ts_almanac_load_sunrise_pack.argtypes = [
+            ctypes.POINTER(_Context),
+            ctypes.POINTER(ctypes.c_uint8),
+            ctypes.c_size_t,
+            ctypes.POINTER(ctypes.c_uint8),
+            ctypes.c_size_t,
+            ctypes.POINTER(ctypes.c_uint8),
+            ctypes.c_size_t,
+            ctypes.POINTER(_StringStruct),
+        ]
+        self.ts_almanac_load_sunrise_pack.restype = ctypes.c_int32
         self.ts_naam_milan: Any = library.ts_naam_milan
         self.ts_naam_milan.argtypes = [
             ctypes.POINTER(_Context),
@@ -7787,6 +7823,116 @@ class TeistroContext:
             status = Status(self._lib.ts_almanac_day_series(
                 self._raw,
                 _request_json,
+                ctypes.byref(_out_json),
+            ))
+            if status != Status.OK:
+                self._raise(status)
+            owned.clear()
+            json = _take_string(self._lib, _out_json)
+            return json
+
+    def almanac_change_pack(self) -> str:
+        """The change pack this context's almanac reads, as canonical JSON
+        `{run: {from, to}, sky, hash}`, or `null` when it holds none. `run` is
+        the UTC Julian days the pack holds (a day outside it is computed), `sky`
+        the hash of the sky it was written over and `hash` the SHA-256 of its
+        bytes.
+        """
+        with self._lock:
+            _out_json = _StringStruct()
+            status = Status(self._lib.ts_almanac_change_pack(
+                self._raw,
+                ctypes.byref(_out_json),
+            ))
+            if status != Status.OK:
+                self._raise(status)
+            json = _take_string(self._lib, _out_json)
+            return json
+
+    def almanac_sunrise_pack(self) -> str:
+        """The sunrise pack this context's days read, as canonical JSON
+        `{run: {from, to}, places, sky, hash}`, or `null` when it holds none.
+        `run` is as `ts_almanac_change_pack`'s, at the prime meridian, and
+        `places` how many places the pack holds: another place's sunrises are
+        computed.
+        """
+        with self._lock:
+            _out_json = _StringStruct()
+            status = Status(self._lib.ts_almanac_sunrise_pack(
+                self._raw,
+                ctypes.byref(_out_json),
+            ))
+            if status != Status.OK:
+                self._raise(status)
+            json = _take_string(self._lib, _out_json)
+            return json
+
+    def almanac_load_change_pack(self, pack: bytes, signature: bytes, key: bytes) -> str:
+        """Verifies a signed change pack and puts it under this context's almanac,
+        in place of any it had, answering what `ts_almanac_change_pack` then
+        does. `pack` is the file's exact bytes, `signature` the publisher's
+        detached Ed25519 signature over them (64 bytes) and `key` the
+        publisher's public key (32 bytes), which the caller fixes at its own
+        build: the library embeds none. A refused pack leaves the context as it
+        was.
+
+        A key that is no curve point is `INVALID_ARG` on `key`; a signature
+        that is not 64 bytes or does not verify, `INVALID_ARG` on `signature`;
+        bytes that are not a pack, `INVALID_ARG` on the part that is wrong
+        (`format`, `hash`); a pack of another sky than this context's,
+        `INVALID_ARG` on `sky`; a context with no ephemeris, or a build without
+        `signed-packs`, `CAPABILITY`.
+        """
+        with self._lock:
+            owned: list[Any] = []
+            _pack = (ctypes.c_uint8 * len(pack)).from_buffer_copy(pack)
+            owned.append(_pack)
+            _signature = (ctypes.c_uint8 * len(signature)).from_buffer_copy(signature)
+            owned.append(_signature)
+            _key = (ctypes.c_uint8 * len(key)).from_buffer_copy(key)
+            owned.append(_key)
+            _out_json = _StringStruct()
+            status = Status(self._lib.ts_almanac_load_change_pack(
+                self._raw,
+                _pack,
+                len(pack),
+                _signature,
+                len(signature),
+                _key,
+                len(key),
+                ctypes.byref(_out_json),
+            ))
+            if status != Status.OK:
+                self._raise(status)
+            owned.clear()
+            json = _take_string(self._lib, _out_json)
+            return json
+
+    def almanac_load_sunrise_pack(self, pack: bytes, signature: bytes, key: bytes) -> str:
+        """Verifies a signed sunrise pack and puts it under this context's days,
+        beside a change pack and in place of any sunrise pack it had, answering
+        what `ts_almanac_sunrise_pack` then does. The bytes, the signature, the
+        key and every refusal are `ts_almanac_load_change_pack`'s, `sky` naming
+        a pack of another sky, sunrise convention or horizon than this
+        context's.
+        """
+        with self._lock:
+            owned: list[Any] = []
+            _pack = (ctypes.c_uint8 * len(pack)).from_buffer_copy(pack)
+            owned.append(_pack)
+            _signature = (ctypes.c_uint8 * len(signature)).from_buffer_copy(signature)
+            owned.append(_signature)
+            _key = (ctypes.c_uint8 * len(key)).from_buffer_copy(key)
+            owned.append(_key)
+            _out_json = _StringStruct()
+            status = Status(self._lib.ts_almanac_load_sunrise_pack(
+                self._raw,
+                _pack,
+                len(pack),
+                _signature,
+                len(signature),
+                _key,
+                len(key),
                 ctypes.byref(_out_json),
             ))
             if status != Status.OK:

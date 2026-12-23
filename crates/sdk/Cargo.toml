@@ -356,7 +356,7 @@ required-features = ["builtin-ephemeris"]
 
 [[example]]
 name = "parity"
-required-features = ["builtin-ephemeris"]
+required-features = ["builtin-ephemeris", "signed-packs", "change-packs", "sunrise-packs"]
 
 [[example]]
 name = "phala"

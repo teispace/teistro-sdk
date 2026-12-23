@@ -6849,6 +6849,112 @@ impl Context {
         Ok(take_string(&mut out_json))
     }
 
+    /// The change pack this context's almanac reads, as canonical JSON
+    /// `{run: {from, to}, sky, hash}`, or `null` when it holds none. `run` is
+    /// the UTC Julian days the pack holds (a day outside it is computed), `sky`
+    /// the hash of the sky it was written over and `hash` the SHA-256 of its
+    /// bytes.
+    #[wasm_bindgen(js_name = almanacChangePack)]
+    pub fn almanac_change_pack(&self) -> Result<String> {
+        let mut out_json = ffi::string::TsString::empty();
+        self.enter();
+        // SAFETY: the handle is live and every pointer is valid for the call.
+        let status = unsafe { ffi::packs::ts_almanac_change_pack(self.handle, &raw mut out_json) };
+        self.leave()?;
+        self.check(status)?;
+        Ok(take_string(&mut out_json))
+    }
+
+    /// The sunrise pack this context's days read, as canonical JSON
+    /// `{run: {from, to}, places, sky, hash}`, or `null` when it holds none.
+    /// `run` is as `ts_almanac_change_pack`'s, at the prime meridian, and
+    /// `places` how many places the pack holds: another place's sunrises are
+    /// computed.
+    #[wasm_bindgen(js_name = almanacSunrisePack)]
+    pub fn almanac_sunrise_pack(&self) -> Result<String> {
+        let mut out_json = ffi::string::TsString::empty();
+        self.enter();
+        // SAFETY: the handle is live and every pointer is valid for the call.
+        let status = unsafe { ffi::packs::ts_almanac_sunrise_pack(self.handle, &raw mut out_json) };
+        self.leave()?;
+        self.check(status)?;
+        Ok(take_string(&mut out_json))
+    }
+
+    /// Verifies a signed change pack and puts it under this context's almanac,
+    /// in place of any it had, answering what `ts_almanac_change_pack` then
+    /// does. `pack` is the file's exact bytes, `signature` the publisher's
+    /// detached Ed25519 signature over them (64 bytes) and `key` the
+    /// publisher's public key (32 bytes), which the caller fixes at its own
+    /// build: the library embeds none. A refused pack leaves the context as it
+    /// was.
+    ///
+    /// A key that is no curve point is `INVALID_ARG` on `key`; a signature
+    /// that is not 64 bytes or does not verify, `INVALID_ARG` on `signature`;
+    /// bytes that are not a pack, `INVALID_ARG` on the part that is wrong
+    /// (`format`, `hash`); a pack of another sky than this context's,
+    /// `INVALID_ARG` on `sky`; a context with no ephemeris, or a build without
+    /// `signed-packs`, `CAPABILITY`.
+    #[wasm_bindgen(js_name = almanacLoadChangePack)]
+    pub fn almanac_load_change_pack(
+        &self,
+        pack: Vec<u8>,
+        signature: Vec<u8>,
+        key: Vec<u8>,
+    ) -> Result<String> {
+        let mut out_json = ffi::string::TsString::empty();
+        self.enter();
+        // SAFETY: the handle is live and every pointer is valid for the call.
+        let status = unsafe {
+            ffi::packs::ts_almanac_load_change_pack(
+                self.handle,
+                pack.as_ptr(),
+                pack.len(),
+                signature.as_ptr(),
+                signature.len(),
+                key.as_ptr(),
+                key.len(),
+                &raw mut out_json,
+            )
+        };
+        self.leave()?;
+        self.check(status)?;
+        Ok(take_string(&mut out_json))
+    }
+
+    /// Verifies a signed sunrise pack and puts it under this context's days,
+    /// beside a change pack and in place of any sunrise pack it had, answering
+    /// what `ts_almanac_sunrise_pack` then does. The bytes, the signature, the
+    /// key and every refusal are `ts_almanac_load_change_pack`'s, `sky` naming
+    /// a pack of another sky, sunrise convention or horizon than this
+    /// context's.
+    #[wasm_bindgen(js_name = almanacLoadSunrisePack)]
+    pub fn almanac_load_sunrise_pack(
+        &self,
+        pack: Vec<u8>,
+        signature: Vec<u8>,
+        key: Vec<u8>,
+    ) -> Result<String> {
+        let mut out_json = ffi::string::TsString::empty();
+        self.enter();
+        // SAFETY: the handle is live and every pointer is valid for the call.
+        let status = unsafe {
+            ffi::packs::ts_almanac_load_sunrise_pack(
+                self.handle,
+                pack.as_ptr(),
+                pack.len(),
+                signature.as_ptr(),
+                signature.len(),
+                key.as_ptr(),
+                key.len(),
+                &raw mut out_json,
+            )
+        };
+        self.leave()?;
+        self.check(status)?;
+        Ok(take_string(&mut out_json))
+    }
+
     /// Matches two names star to star (naam milan) and answers with the
     /// `naam` blob: each name's first syllable in the śatapada cakra, the
     /// varga koota, and the Ashta Koota and the ten considerations of the two

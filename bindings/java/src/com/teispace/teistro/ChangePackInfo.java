@@ -11,6 +11,7 @@ import java.util.Map;
  */
 public record ChangePackInfo(Interval run, String sky, String hash) {
     static ChangePackInfo of(Map<?, ?> raw) {
-        return new ChangePackInfo(Reads.interval(raw.get("run")), Reads.string(raw, "sky"), Reads.string(raw, "hash"));
+        return new ChangePackInfo(Reads.interval(raw.get("run")),
+                Reads.string(raw, "sky"), Reads.string(raw, "hash"));
     }
 }

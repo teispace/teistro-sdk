@@ -1,0 +1,76 @@
+---
+title: ts_almanac_load_sunrise_pack
+description: "Verifies a signed sunrise pack and puts it under this context's days, beside a change pack and in place of any sunrise pack it had, answering what `ts_almanac_sunrise_pack` then does."
+---
+
+Verifies a signed sunrise pack and puts it under this context's days, beside a change pack and in place of any sunrise pack it had, answering what `ts_almanac_sunrise_pack` then does. The bytes, the signature, the key and every refusal are `ts_almanac_load_change_pack`'s, `sky` naming a pack of another sky, sunrise convention or horizon than this context's.
+
+<Tabs items={['Node', 'Python', 'Dart', 'Java', 'Rust', 'C']}>
+<Tab value="Node">
+
+```js
+ctx.almanac.loadSunrisePack
+```
+
+</Tab>
+<Tab value="Python">
+
+```python
+ctx.almanac.load_sunrise_pack
+```
+
+</Tab>
+<Tab value="Dart">
+
+```dart
+ctx.almanac.loadSunrisePack
+```
+
+</Tab>
+<Tab value="Java">
+
+```java
+ctx.almanac().loadSunrisePack
+```
+
+</Tab>
+<Tab value="Rust">
+
+```rust
+sdk.almanac().load_sunrise_pack
+```
+
+</Tab>
+<Tab value="C">
+
+```c
+ts_status ts_almanac_load_sunrise_pack(const ts_context * context, const uint8_t * pack, size_t pack_len, const uint8_t * signature, size_t signature_len, const uint8_t * key, size_t key_len, ts_string * out_json);
+```
+
+</Tab>
+</Tabs>
+
+Reached from `almanac.load_sunrise_pack` on the surface; [the surface](/docs/surface) says how each binding spells a path.
+
+## Parameters
+
+| name | type | role | what it carries |
+|---|---|---|---|
+| `context` | `const ts_context *` | the handle | — |
+| `pack` | `const uint8_t *` | bytes read | — |
+| `pack_len` | `size_t` | a length | — |
+| `signature` | `const uint8_t *` | bytes read | — |
+| `signature_len` | `size_t` | a length | — |
+| `key` | `const uint8_t *` | bytes read | — |
+| `key_len` | `size_t` | a length | — |
+| `out_json` | `ts_string *` | receives a string | — |
+
+## What it hands back
+
+`json`. The call returns a status; a status other than `TS_STATUS_OK` means nothing was written.
+
+## Safety
+
+`context` must be a live handle; `pack`, `signature` and `key` valid for their lengths' reads; `out_json` valid for a write.
+
+Declared in `crates/ffi/src/packs.rs`.
