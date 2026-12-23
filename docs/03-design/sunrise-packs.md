@@ -1,10 +1,10 @@
 # Sunrises from a pack
 
-Status: `design`, 2026-12-23. For the almanac app's SR-121
+Status: `built`, 2026-12-24, in 1.0.0-rc.18. For the almanac app's SR-121
 (`consumers/addendum-3.md`,
 [#540](https://github.com/teispace/teistro-sdk/issues/540)), written before
 the code. The sizes come from ten years at five places on the built-in
-ephemeris (§2); the packs themselves are not built.
+ephemeris (§2), before any pack was written.
 
 A change pack ([`change-packs.md`](change-packs.md)) holds what does not
 depend on the place. What is left of a drik day's cost is mostly its sunrise
@@ -147,8 +147,8 @@ one level. A place whose coordinates move in later geo data is computed until
 the pack is rebuilt, so the pack needs no word of the geo data's version: a
 stale one is slower and never wrong.
 
-A budget in bytes a place and year is held by the pack's own test, measured
-and not guessed, with the pack's size printed by the tool.
+A budget of 1,024 bytes a place and year in Nepal is held by the façade's own
+test (`crates/sdk/tests/sunrise_pack.rs`), over the 740 worked out in §2.
 
 ## 6. The gate
 
