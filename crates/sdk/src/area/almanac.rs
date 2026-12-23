@@ -521,7 +521,8 @@ impl<'a> AlmanacArea<'a> {
                 self.context.precession()?,
                 self.context.delta_t(),
             )
-            .with_changes(pack.as_deref()),
+            .with_changes(pack.as_deref())
+            .with_last_month(Some(self.context.last_month())),
         )
     }
 
