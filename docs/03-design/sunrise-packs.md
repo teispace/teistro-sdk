@@ -3,8 +3,8 @@
 Status: `design`, 2026-12-23. For the almanac app's SR-121
 (`consumers/addendum-3.md`,
 [#540](https://github.com/teispace/teistro-sdk/issues/540)), written before
-the code. Every size below marked *estimate* is replaced by a measurement
-when the code is built.
+the code. The sizes come from ten years at five places on the built-in
+ephemeris (§2); the packs themselves are not built.
 
 A change pack ([`change-packs.md`](change-packs.md)) holds what does not
 depend on the place. What is left of a drik day's cost is mostly its sunrise
@@ -42,32 +42,44 @@ A day read from a pack is the day computed, to the bit, on the platform that
 made it, and within the search's tolerance elsewhere: the change packs' rule
 (§2 there), for the same reason.
 
-The rule has a premise here that must be tested first: **a day's sunrise must
-not depend on which days were asked with it.** A range solves its days in
-lockstep and a single day alone. Both start from the day's own midnight, so
-they should agree to the bit. The writer's first test holds that, since a
-pack is written from a range and read by a day.
+The rule has a premise here: **a day's sunrise must not depend on which days
+were asked with it**, since a pack is written from a range and read by a day.
+A range solves its days in lockstep and a single day alone, both from the
+day's own midnight. Measured: of 522 single days at each of Kathmandu,
+Singapore, London, Sydney and Tromso, none differs from the same day in its
+range by a bit. The pack's first test keeps it so.
 
 Instants are written as change packs write theirs, as differences of the
 order that is smallest. A sunrise is a smooth yearly curve plus the search's
-last bits, and the last bits decide the size. *Estimate:* two bytes an
-instant, so about 1.5 KB for a place and year.
+last bits, and those bits are few: away from the poles they scatter by 3 to 6
+units in the last place, about a fifth of a millisecond. Bytes an instant,
+over 2026 to 2035:
+
+| Order of difference | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Singapore | 5.00 | 2.67 | 1.93 | 1.00 |
+| Kathmandu | 5.00 | 2.64 | 1.94 | 1.01 |
+| Sydney | 5.00 | 2.66 | 1.94 | 1.02 |
+| London | 5.00 | 2.68 | 1.96 | 1.20 |
+| Tromso, on the 2,472 days it has an arc | 5.01 | 2.97 | 2.42 | 1.98 |
+
+Holding the day's length in place of its sunset saves nothing at the fourth
+order. A place and year in Nepal is therefore about 740 bytes:
 
 | Pack | Places | A year | Ten years |
 |---|---|---|---|
-| Nepal's local levels | 753 | 1.1 MB | 11 MB |
-| World cities, for each thousand | 1,000 | 1.5 MB | 15 MB |
+| Nepal's local levels | 753 | 0.56 MB | 5.6 MB |
+| World cities, for each thousand | 1,000 | 0.75 to 0.9 MB | 7.5 to 9 MB |
 
-All *estimates*. They are large enough to settle two things before any code:
+These are worked out from the bytes an instant. Another engine's search may
+leave other last bits, so its packs are measured with it. Two things follow:
 
 - **A pack is cut by place as well as by years.** The writer takes a list, so
   an app ships its default places and fetches a district's or a country's
   pack when it is chosen.
-- **The bytes are measured before the format is fixed.** If the last bits
-  cost more than half of the pack, a second, rounded form is weighed: it
-  would be smaller and would no longer be the computed day, so it would have
-  to say so in its header and in `sunrise_pack()`. It is not built unless the
-  measurement asks for it.
+- **There is one form, and it is exact.** A form rounded to a second would no
+  longer be the computed day, and at a byte an instant it has nearly nothing
+  left to save.
 
 ## 3. Which sky and which horizon
 
@@ -147,7 +159,8 @@ and not guessed, with the pack's size printed by the tool.
 
 ## 7. The order of the work
 
-1. Measure: the premise of §2, and the bytes a place and year takes.
+1. Measure: the premise of §2, and the bytes a place and year takes (done,
+   2026-12-23).
 2. The shared module, then the pack and the wrapping model.
 3. The doors in Rust, the tool, and the fuzz target.
 4. The C boundary and the bindings, together with the change pack's.
