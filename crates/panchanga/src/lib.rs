@@ -70,7 +70,7 @@ pub mod uncertainty;
 pub mod vedha;
 pub mod year;
 
-pub use almanac::{Almanac, Panchanga};
+pub use almanac::{Almanac, LastMonth, Panchanga};
 pub use change_pack::ChangePack;
 pub use limb::{Limbs, karana_of};
 pub use month::LunarMonth;

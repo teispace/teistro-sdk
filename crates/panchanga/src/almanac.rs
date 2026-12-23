@@ -1587,6 +1587,7 @@ pub struct Almanac<'a, P: EphemerisProvider + ?Sized> {
     precession: PrecessionModel,
     delta_t: DeltaTModel,
     changes: Option<&'a ChangePack>,
+    months: Option<&'a LastMonth>,
 }
 
 impl<P: EphemerisProvider + ?Sized> core::fmt::Debug for Almanac<'_, P> {
@@ -1662,6 +1663,45 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
             precession,
             delta_t,
             changes: None,
+            months: None,
+        }
+    }
+
+    /// This almanac, starting each question from the lunar month the last
+    /// one ended in, where it asks at the same place, and leaving its own
+    /// for the next: days asked for one at a time then search a month's
+    /// new moons and sankrantis once, as a range does. The memory is one
+    /// sky's, so its holder keeps one for each context.
+    #[must_use]
+    pub const fn with_last_month<'b>(&self, months: Option<&'b LastMonth>) -> Almanac<'b, P>
+    where
+        'a: 'b,
+    {
+        Almanac {
+            provider: self.provider,
+            resolved: self.resolved,
+            model: self.model,
+            calendar: self.calendar,
+            clock: self.clock,
+            precession: self.precession,
+            delta_t: self.delta_t,
+            changes: self.changes,
+            months,
+        }
+    }
+
+    /// What a question at a place starts from.
+    fn memo(&self, place: &Place) -> Memo {
+        Memo {
+            lunation: self.months.and_then(|months| months.at(place)),
+            ..Memo::default()
+        }
+    }
+
+    /// Leaves the month a question ended in for the next.
+    fn keep(&self, place: &Place, memo: &Memo) {
+        if let (Some(months), Some(lunation)) = (self.months, memo.lunation) {
+            months.set(place, lunation);
         }
     }
 
@@ -1718,6 +1758,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
             precession: self.precession,
             delta_t: self.delta_t,
             changes,
+            months: self.months,
         }
     }
 
@@ -2046,7 +2087,9 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
     /// evaluate, a provider that cannot answer for the window, or a
     /// muhurta yoga or durmuhurta table the SDK does not ship.
     pub fn day(&self, date: &CalendarDate, place: &Place) -> Result<Envelope<Panchanga>, Error> {
-        let (value, frame) = self.value(date, place, &mut Memo::default())?;
+        let mut memo = self.memo(place);
+        let (value, frame) = self.value(date, place, &mut memo)?;
+        self.keep(place, &memo);
         let mut provenance = self.provenance_from(
             content_hash(&Input {
                 date: date.to_string(),
@@ -3181,7 +3224,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
         // again: the day before's sunrise and sunset, and the lunation.
         let mut memo = Memo {
             last: Some(last),
-            ..Memo::default()
+            ..self.memo(place)
         };
         self.ahead(first, count, place, moon, &mut memo);
         for step in 0..count {
@@ -3191,6 +3234,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
             frame = frame.or(Some(asked));
             values.push(value);
         }
+        self.keep(place, &memo);
         let Some(frame) = frame else {
             return Err(Error::internal("a range of days answered no day"));
         };
@@ -5353,6 +5397,49 @@ struct Lunation {
     /// `None` on a lunation the coverage cut.
     margin: Option<teistro_calendar::lunisolar::MonthMargin>,
     clipped: Option<Clipped>,
+}
+
+/// The lunar month an almanac's last question ended in, for its next at the
+/// same place ([`Almanac::with_last_month`]). It changes no answer: a month
+/// is read from it only by a day inside it, under the frame it was found
+/// in, as a range's later days read the month of the one before.
+///
+/// ```
+/// use teistro_panchanga::LastMonth;
+///
+/// // It begins knowing none, and is one sky's: a context holds its own.
+/// let months = LastMonth::default();
+/// assert_eq!(format!("{months:?}"), "LastMonth { .. }");
+/// ```
+#[derive(Default)]
+pub struct LastMonth(std::sync::Mutex<Option<(Place, Lunation)>>);
+
+impl core::fmt::Debug for LastMonth {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.debug_struct("LastMonth").finish_non_exhaustive()
+    }
+}
+
+impl LastMonth {
+    /// The month kept for a place. A thread that finds another reading it
+    /// searches instead of waiting.
+    fn at(&self, place: &Place) -> Option<Lunation> {
+        let kept = self.0.try_lock().ok()?;
+        kept.as_ref()
+            .filter(|(at, _)| at == place)
+            .map(|(_, lunation)| *lunation)
+    }
+
+    /// Keeps a month. One the coverage cut is not kept: what is known of
+    /// it is what its own window could tell.
+    fn set(&self, place: &Place, lunation: Lunation) {
+        if lunation.clipped.is_some() {
+            return;
+        }
+        if let Ok(mut kept) = self.0.try_lock() {
+            *kept = Some((*place, lunation));
+        }
+    }
 }
 
 /// One lunar year's opening in a run of them: found, or cut by the

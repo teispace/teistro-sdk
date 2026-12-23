@@ -624,6 +624,58 @@ fn a_polar_sankranti_keeps_its_season_under_every_synthesising_policy() {
     }
 }
 
+/// A day started from the month the last question ended in is the day asked
+/// for alone, to the bit: forwards, back over a month's end, at another
+/// place between, for the Earth's centre and for the place, and after a
+/// range.
+#[test]
+fn a_day_started_from_the_last_month_is_the_day_alone() {
+    use teistro_core::settings::Centre;
+    use teistro_panchanga::LastMonth;
+
+    let delhi = Place::new(
+        Latitude::literal(28.6139),
+        Longitude::literal(77.209),
+        Altitude::literal(216.0),
+    );
+    for centre in [Centre::Geocentric, Centre::Topocentric] {
+        let mut patch = SettingsPatch::default();
+        patch.frame.centre = Some(centre);
+        with_almanac(&patch, |alone| {
+            let months = LastMonth::default();
+            let started = alone.with_last_month(Some(&months));
+            let asked = [
+                (6, 3, place()),
+                (6, 4, place()),
+                (6, 5, delhi),
+                (6, 6, place()),
+                (6, 7, place()),
+                (7, 6, place()),
+                (7, 5, place()),
+                (6, 6, place()),
+            ];
+            for (month, day, place) in asked {
+                let date = date(2024, month, day);
+                assert_eq!(
+                    started.day(&date, &place).unwrap(),
+                    alone.day(&date, &place).unwrap(),
+                    "{date} at {place}, {centre:?}"
+                );
+            }
+            let (from, to) = (date(2024, 6, 28), date(2024, 7, 9));
+            assert_eq!(
+                started.between(&from, &to, &place()).unwrap(),
+                alone.between(&from, &to, &place()).unwrap()
+            );
+            let next = date(2024, 7, 10);
+            assert_eq!(
+                started.day(&next, &place()).unwrap(),
+                alone.day(&next, &place()).unwrap()
+            );
+        });
+    }
+}
+
 /// `UNDEFINED` stands nothing in: the day itself is refused, by the day's
 /// own reason, before a month is asked for.
 #[test]

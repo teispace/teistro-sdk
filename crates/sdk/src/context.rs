@@ -23,7 +23,7 @@ use teistro_intl::locales::Locales;
 use teistro_intl::{Intl, Params};
 #[cfg(feature = "chart")]
 use teistro_matching::{BookId, NameBook};
-use teistro_panchanga::{ChangePack, SunrisePack};
+use teistro_panchanga::{ChangePack, LastMonth, SunrisePack};
 use teistro_port_ephemeris::{
     Astronomy, CachingProvider, EphemerisProvider, Frame, Models, PositionRequest, TimeScale,
 };
@@ -126,6 +126,10 @@ struct Core {
     /// Resolved once from `time.delta_t`, as the boundary resolves it,
     /// so the two agree on which model a context uses.
     delta_t: DeltaTModel,
+    /// The lunar month the last almanac asked of it ended in: a value of
+    /// these settings and this sky, so its forks share it and a context
+    /// derived under others does not.
+    months: LastMonth,
     /// The layouts a chart can be drawn in: the shipped ones and any the
     /// builder was given, sealed, so nothing changes under a context that
     /// draws.
@@ -485,6 +489,7 @@ impl Context {
             profiles: Arc::clone(&self.core.profiles),
             provider: self.core.provider.clone(),
             delta_t,
+            months: LastMonth::default(),
             layouts: self.core.layouts.clone(),
             #[cfg(feature = "chart")]
             dashas: self.core.dashas.clone(),
@@ -673,6 +678,11 @@ impl Context {
             .borrow_mut()
             .set_time_zones(Arc::clone(&zones.provider));
         *self.zones.borrow_mut() = zones;
+    }
+
+    /// The lunar month this context's almanac starts from.
+    pub(crate) fn last_month(&self) -> &LastMonth {
+        &self.core.months
     }
 
     /// The change pack this context's almanac reads, when it has one.
@@ -1557,6 +1567,7 @@ impl ContextBuilder {
             profiles: Arc::new(profiles),
             provider,
             delta_t,
+            months: LastMonth::default(),
             layouts,
             #[cfg(feature = "chart")]
             dashas,
