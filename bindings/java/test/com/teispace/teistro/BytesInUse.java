@@ -168,8 +168,10 @@ final class BytesInUse {
      * than one new block in {@link #BLOCKS_PER} cycles. A failure names every
      * run's growth and one run's over four times the cycles: a leak grows with
      * the cycles, and what the allocator keeps for itself does not.
+     *
+     * @return every measured run's growth, for a caller that expected a refusal
      */
-    static void givesBack(Supplier<Counts> inUse, Runnable cycle) {
+    static List<Counts> givesBack(Supplier<Counts> inUse, Runnable cycle) {
         java.util.function.IntFunction<Counts> run = count -> {
             try {
                 settle(inUse);
@@ -193,12 +195,12 @@ final class BytesInUse {
         }
         long least = grown.stream().mapToLong(Counts::bytes).min().orElseThrow();
         if (least <= BUDGET) {
-            return;
+            return grown;
         }
         boolean counted = grown.stream().allMatch(one -> one.blocks().isPresent());
         long fewest = counted ? grown.stream().mapToLong(one -> one.blocks().getAsLong()).min().orElseThrow() : 0;
         if (counted && fewest * BLOCKS_PER < CYCLES) {
-            return;
+            return grown;
         }
         Counts longer = run.apply(4 * CYCLES);
         throw new AssertionError("the bytes in use grew " + grown + " over " + RUNS + " runs of " + CYCLES
@@ -207,10 +209,21 @@ final class BytesInUse {
                 + (counted ? ", or fewer than one new block in " + BLOCKS_PER + " cycles" : ""));
     }
 
+    /** The blocks a cycle of the control keeps. */
+    private static final int KEPT_BLOCKS = 4;
+    /** The bytes of each block the control keeps. */
+    private static final long KEPT_BYTES = 16 * 1024;
+
     /**
-     * The control: a cycle that allocates 256 bytes and frees nothing grows
-     * every run past the budget and leaves a block a cycle, so
-     * {@link #givesBack} must refuse it. The blocks are freed afterwards.
+     * The control: a cycle that allocates and frees nothing grows every run
+     * past the budget and leaves its blocks, so {@link #givesBack} must refuse
+     * it. The blocks are freed afterwards.
+     *
+     * <p>One run that reads small passes a cycle, so the control has to stand
+     * clear of what the JVM gives back of its own in a run. At 256 bytes and
+     * one block a cycle a run grew by 128 KB, twice the budget, and one
+     * passed on a macOS runner (verify 51362196757). It now keeps 32 MiB and
+     * 2,000 blocks a run.
      */
     @SuppressWarnings("restricted")
     static void refusesAKeptBlock(Supplier<Counts> inUse) {
@@ -220,10 +233,13 @@ final class BytesInUse {
         MethodHandle free = linker.downcallHandle(linker.defaultLookup().find("free").orElseThrow(),
                 FunctionDescriptor.ofVoid(ValueLayout.ADDRESS));
         List<MemorySegment> kept = new ArrayList<>();
+        List<Counts> passed;
         try {
-            givesBack(inUse, () -> {
+            passed = givesBack(inUse, () -> {
                 try {
-                    kept.add((MemorySegment) malloc.invokeExact(256L));
+                    for (int at = 0; at < KEPT_BLOCKS; at += 1) {
+                        kept.add((MemorySegment) malloc.invokeExact(KEPT_BYTES));
+                    }
                 } catch (Throwable e) {
                     throw new AssertionError("malloc", e);
                 }
@@ -242,6 +258,6 @@ final class BytesInUse {
                 }
             }
         }
-        throw new AssertionError("a cycle that frees nothing passed the leak check");
+        throw new AssertionError("a cycle that frees nothing passed the leak check: its runs grew " + passed);
     }
 }
