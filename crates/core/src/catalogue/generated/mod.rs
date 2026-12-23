@@ -99,7 +99,7 @@ mod saturn_spell;
 mod vela;
 mod nakshatra_symbol;
 mod rule_basis;
-mod muhurta;
+mod muhurta_name;
 
 pub use kinds::Kind;
 pub use graha::*;
@@ -199,7 +199,7 @@ pub use saturn_spell::*;
 pub use vela::*;
 pub use nakshatra_symbol::*;
 pub use rule_basis::*;
-pub use muhurta::*;
+pub use muhurta_name::*;
 
 use crate::key::KeyId;
 
@@ -314,7 +314,7 @@ pub fn resolve(kind: Kind, key: &str) -> Option<KeyId> {
         Kind::Vela => Vela::from_key(key).map(Vela::key_id),
         Kind::NakshatraSymbol => NakshatraSymbol::from_key(key).map(NakshatraSymbol::key_id),
         Kind::RuleBasis => RuleBasis::from_key(key).map(RuleBasis::key_id),
-        Kind::Muhurta => Muhurta::from_key(key).map(Muhurta::key_id),
+        Kind::MuhurtaName => MuhurtaName::from_key(key).map(MuhurtaName::key_id),
         _ => None,
     }
 }
@@ -427,7 +427,7 @@ pub fn key_of(id: KeyId) -> Option<&'static str> {
         Kind::Vela => Vela::from_id(id.id()).map(Vela::key),
         Kind::NakshatraSymbol => NakshatraSymbol::from_id(id.id()).map(NakshatraSymbol::key),
         Kind::RuleBasis => RuleBasis::from_id(id.id()).map(RuleBasis::key),
-        Kind::Muhurta => Muhurta::from_id(id.id()).map(Muhurta::key),
+        Kind::MuhurtaName => MuhurtaName::from_id(id.id()).map(MuhurtaName::key),
         _ => None,
     }
 }

@@ -225,7 +225,7 @@ pub enum Kind {
     /// What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited.
     RuleBasis = 177,
     /// The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52).
-    Muhurta = 178,
+    MuhurtaName = 178,
 }
 
 const BY_NAME: [(&str, Kind); 105] = [
@@ -281,7 +281,7 @@ const BY_NAME: [(&str, Kind); 105] = [
     ("lunar_eclipse_kind", Kind::LunarEclipseKind),
     ("masa", Kind::Masa),
     ("modality", Kind::Modality),
-    ("muhurta", Kind::Muhurta),
+    ("muhurta_name", Kind::MuhurtaName),
     ("muhurta_nature", Kind::MuhurtaNature),
     ("muhurta_rite", Kind::MuhurtaRite),
     ("muhurta_yoga", Kind::MuhurtaYoga),
@@ -443,7 +443,7 @@ impl Kind {
         Kind::Vela,
         Kind::NakshatraSymbol,
         Kind::RuleBasis,
-        Kind::Muhurta,
+        Kind::MuhurtaName,
     ];
 
     /// The kind's name, the first segment of its members' full keys.
@@ -560,7 +560,7 @@ impl Kind {
             Kind::Vela => "vela",
             Kind::NakshatraSymbol => "nakshatra_symbol",
             Kind::RuleBasis => "rule_basis",
-            Kind::Muhurta => "muhurta",
+            Kind::MuhurtaName => "muhurta_name",
         }
     }
 
@@ -691,7 +691,7 @@ impl Kind {
             Kind::Vela => 3,
             Kind::NakshatraSymbol => 22,
             Kind::RuleBasis => 3,
-            Kind::Muhurta => 30,
+            Kind::MuhurtaName => 30,
         }
     }
 

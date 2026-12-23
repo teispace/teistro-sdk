@@ -744,7 +744,7 @@ make 48-minute muhurtas, so a Sunday's fourteenth runs 13 × 48 = 624 to
 672 minutes after sunrise, 16:24 to 17:12; a Tuesday's night seventh,
 from an 18:00 sunset, runs 6 × 48 = 288 minutes on, 22:48 to 23:36.
 
-The thirty names this needs are the catalogue's `muhurta` kind (§21.7).
+The thirty names this needs are the catalogue's `muhurta_name` kind (§21.7).
 
 ### 21.2 Chandrashtama, chandra vasa and the nakshatra shool
 
@@ -1040,7 +1040,7 @@ or a thirtieth of the half they lie in. Three things are the SDK's choice:
   altitude, so they are not built.
 - **A day the Sun does not set on has none.**
 
-**The thirty names.** The catalogue's `muhurta` kind holds them in the
+**The thirty names.** The catalogue's `muhurta_name` kind holds them in the
 order of *Muhurta Chintamani*, *Vivaha* vv. 50 and 51, each with whether it
 is the daylight's and its number there. The verse numbers the night's
 second to ninth by reference, as the lords of the eight stars from Purva

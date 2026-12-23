@@ -25961,7 +25961,7 @@
       ]
     },
     {
-      "kind": "muhurta",
+      "kind": "muhurta_name",
       "number": 178,
       "version": 1,
       "doc": "The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52).",

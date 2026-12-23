@@ -47,7 +47,7 @@ pub struct DayWindow {
     /// What the window is.
     pub kind: WindowKind,
     /// The catalogue member it is, as a full key (`choghadiya.AMRIT`,
-    /// `muhurta.ABHIJIT` for a muhurta and a durmuhurta, `graha.MOON` for a hora's lord, `nakshatra.ROHINI` for a varjyam's
+    /// `muhurta_name.ABHIJIT` for a muhurta and a durmuhurta, `graha.MOON` for a hora's lord, `nakshatra.ROHINI` for a varjyam's
     /// star, `direction.EAST` for a vasa's quarter). Absent where the
     /// kind says it all: Abhijit, Brahma muhurta and godhuli.
     #[serde(default, skip_serializing_if = "Option::is_none")]
