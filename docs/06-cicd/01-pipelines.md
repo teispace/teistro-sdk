@@ -16,7 +16,7 @@ red teaches people to ignore it.
 | [`hash-matrix`](../../.github/workflows/hash-matrix.yml) | nightly, on demand | the same source computes the same numbers on another architecture, value by value |
 | [`release`](../../.github/workflows/release.yml) | a `v*` tag, or a dispatch that publishes nothing | every platform built, merged, staged and published |
 | [`docs`](../../.github/workflows/docs.yml) | every push to `main`, a pull request touching the site, a tag | the site builds and renders every generated reference page; a tag publishes it |
-| [`benchmarks`](../../.github/workflows/benchmarks.yml) | every pull request, on demand | the instruction count of every section of the fixed scenario, against the base commit measured in the same job |
+| [`benchmarks`](../../.github/workflows/benchmarks.yml) | every pull request, on demand | the instruction count of every section of the fixed scenario, against the base commit measured in the same job; with `packs=true`, only the time a day and a month take from the packs, against a tag |
 | [`regen`](../../.github/workflows/regen.yml) | on demand | nothing: it regenerates a branch's generated files and measured pages and hands them back as one patch |
 
 ## The fast check
