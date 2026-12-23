@@ -257,6 +257,10 @@ name = "left_out_locale"
 name = "left_out_text"
 
 [[test]]
+name = "left_out_documents"
+required-features = ["builtin-ephemeris", "change-packs"]
+
+[[test]]
 name = "occurrences"
 required-features = ["builtin-ephemeris"]
 

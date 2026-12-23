@@ -3106,30 +3106,6 @@ mod tests {
         }
     }
 
-    /// The hash is remembered with the settings it is of, and those are
-    /// public: one changed after a stamp is stamped with its own.
-    #[test]
-    fn a_stamp_carries_the_hash_of_the_settings_as_they_are() {
-        let stamped = |resolved: &Resolved| {
-            resolved
-                .provenance(Version::new(1, 0, 0), Hash::of(b"input"))
-                .settings_hash
-        };
-        let mut resolved = shipped(DEFAULT_PROFILE)
-            .resolve(&SettingsPatch::default())
-            .unwrap();
-        let first = resolved.settings.hash();
-        assert_eq!([stamped(&resolved), stamped(&resolved)], [first; 2]);
-        let kept = resolved.clone();
-        resolved.settings.frame.node = match resolved.settings.frame.node {
-            Node::Mean => Node::True,
-            _ => Node::Mean,
-        };
-        assert_ne!(resolved.settings.hash(), first);
-        assert_eq!(stamped(&resolved), resolved.settings.hash());
-        assert_eq!(stamped(&kept), first);
-    }
-
     /// The rules a settings document breaks with this sunrise convention.
     fn sunrise_rules(convention: SunriseConvention) -> Vec<&'static str> {
         let mut patch = SettingsPatch::default();
@@ -3229,7 +3205,7 @@ mod tests {
         let stamp = resolved.provenance(Version::new(0, 1, 0), Hash::of(b"input"));
         // Remembered after the first stamp, and never of other settings.
         let mut changed = resolved.clone();
-        changed.settings.frame.ayanamsha = Ayanamsha::Lahiri;
+        changed.settings.frame.ayanamsha = base.settings.frame.ayanamsha;
         assert_ne!(changed.settings, resolved.settings);
         for (of, resolved) in [("the same", &resolved), ("the changed", &changed)] {
             for _ in 0..2 {

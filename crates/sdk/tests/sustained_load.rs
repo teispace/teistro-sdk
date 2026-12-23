@@ -3,8 +3,8 @@
 //! context, measured by the counting allocator. The memo's budget is a
 //! count of cells (`provider.cache_cells`). Once it is full a month keeps
 //! nothing more, the memory it holds is what that count of cells costs,
-//! and without the memo no month keeps anything at all, so no other cache
-//! grows behind it.
+//! and without the memo no month after the first keeps anything at all, so
+//! no other cache grows behind it.
 
 #![allow(
     clippy::unwrap_used,
@@ -35,6 +35,11 @@ const BYTES_PER_CELL: i128 = 320;
 /// 284 672, where fixed stores held 565 248 with the Earth state's 1,024
 /// segments most of it.
 const FIXED_BYTES: i128 = 1 << 20;
+
+/// What a context keeps once, on its first call, beside the memo: its
+/// settings with their hash, so a stamp does not hash them again. Measured
+/// at 1 819.
+const ONCE_BYTES: i128 = 4_096;
 
 /// Twenty-eight days of each month of 2026 and 2027, each measured.
 fn months(sdk: &Context) -> Vec<Counts> {
@@ -114,7 +119,12 @@ fn a_full_memo_keeps_nothing_more_and_holds_what_its_cells_cost() {
     );
 
     let forgotten = months(&context(0));
-    for (index, month) in forgotten.iter().enumerate() {
+    let once: i128 = forgotten.iter().take(1).map(Counts::retained).sum();
+    assert!(
+        once <= ONCE_BYTES,
+        "a context's first call keeps {once} bytes with the memo off: its budget is {ONCE_BYTES}"
+    );
+    for (index, month) in forgotten.iter().enumerate().skip(1) {
         assert_eq!(
             month.retained(),
             0,
