@@ -2154,6 +2154,7 @@ impl Settings {
             origins,
             locks: Locks::default(),
             document: None,
+            hashed: Hashed::default(),
         })
     }
 }
@@ -2441,6 +2442,36 @@ pub struct Resolved {
     /// The consumer profile's document it was resolved from, where one
     /// was: its id, version and hash.
     pub document: Option<ProfileDocument>,
+    /// The settings' hash, once a result has been stamped with it.
+    hashed: Hashed,
+}
+
+/// The hash of the settings a [`Resolved`] last stamped, beside the
+/// settings it is the hash of. Every result carries the hash and a day of an
+/// almanac spent an eighth of its time writing the same document again. The
+/// settings are public and may be changed after they were hashed, so the
+/// hash is read only while they are still the ones it was taken of.
+#[derive(Clone, Debug, Default)]
+struct Hashed(std::sync::OnceLock<Box<(Settings, Hash)>>);
+
+/// What was remembered is no part of what was resolved.
+impl PartialEq for Hashed {
+    fn eq(&self, _: &Hashed) -> bool {
+        true
+    }
+}
+
+impl Hashed {
+    fn of(&self, settings: &Settings) -> Hash {
+        let (known, hash) = &**self
+            .0
+            .get_or_init(|| Box::new((settings.clone(), settings.hash())));
+        if known == settings {
+            *hash
+        } else {
+            settings.hash()
+        }
+    }
 }
 
 impl Resolved {
@@ -2476,7 +2507,7 @@ impl Resolved {
             CALCULATION_VERSION,
             crate::catalogue::SCHEMA_VERSION,
             self.profile.as_str(),
-            self.settings.hash(),
+            self.hashed.of(&self.settings),
             input_hash,
         );
         for warning in &self.warnings {
@@ -3172,6 +3203,21 @@ mod tests {
                 .any(|w| w.rule == "ayanamsha-ignored")
         );
         let stamp = resolved.provenance(Version::new(0, 1, 0), Hash::of(b"input"));
+        // Remembered after the first stamp, and never of other settings.
+        let mut changed = resolved.clone();
+        changed.settings.frame.ayanamsha = Ayanamsha::Lahiri;
+        assert_ne!(changed.settings, resolved.settings);
+        for (of, resolved) in [("the same", &resolved), ("the changed", &changed)] {
+            for _ in 0..2 {
+                assert_eq!(
+                    resolved
+                        .provenance(Version::new(0, 1, 0), Hash::of(b"input"))
+                        .settings_hash,
+                    resolved.settings.hash(),
+                    "{of} settings"
+                );
+            }
+        }
         let warned = stamp
             .warnings
             .iter()
