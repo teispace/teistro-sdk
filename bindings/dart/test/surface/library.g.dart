@@ -125,6 +125,7 @@ final List<Catalogued<Enum>> catalogue = [
   Catalogued<c.Vela>('Vela', c.Vela.values, c.Vela.byId, c.Vela.byKey, (m) => m.id, (m) => m.key, c.Vela.registered),
   Catalogued<c.NakshatraSymbol>('NakshatraSymbol', c.NakshatraSymbol.values, c.NakshatraSymbol.byId, c.NakshatraSymbol.byKey, (m) => m.id, (m) => m.key, c.NakshatraSymbol.registered),
   Catalogued<c.RuleBasis>('RuleBasis', c.RuleBasis.values, c.RuleBasis.byId, c.RuleBasis.byKey, (m) => m.id, (m) => m.key, c.RuleBasis.registered),
+  Catalogued<c.Muhurta>('Muhurta', c.Muhurta.values, c.Muhurta.byId, c.Muhurta.byKey, (m) => m.id, (m) => m.key, c.Muhurta.registered),
   Catalogued<c.Status>('Status', c.Status.values, c.Status.byId, c.Status.byKey, (m) => m.id, (m) => m.key),
   Catalogued<c.Body>('Body', c.Body.values, c.Body.byId, c.Body.byKey, (m) => m.id, (m) => m.key),
   Catalogued<c.TimeScale>('TimeScale', c.TimeScale.values, c.TimeScale.byId, c.TimeScale.byKey, (m) => m.id, (m) => m.key),

@@ -654,6 +654,10 @@ typedef enum ts_kind {
      * What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited.
      */
     TS_KIND_RULE_BASIS = 177,
+    /**
+     * The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52).
+     */
+    TS_KIND_MUHURTA = 178,
 } ts_kind;
 
 /**
@@ -5775,6 +5779,134 @@ typedef enum ts_rule_basis {
     /** A member this build does not know: from a newer library or a runtime registration. */
     TS_RULE_BASIS_UNKNOWN = -1,
 } ts_rule_basis;
+
+/**
+ * The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52). Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA << 16) | member`.
+ */
+typedef enum ts_muhurta {
+    /**
+     * The daylight's muhurta 1: Shiva as Girisha
+     */
+    TS_MUHURTA_GIRISHA = 0,
+    /**
+     * The daylight's muhurta 2: the serpents (Bhujaga)
+     */
+    TS_MUHURTA_SARPA = 1,
+    /**
+     * The daylight's muhurta 3: Mitra
+     */
+    TS_MUHURTA_MITRA = 2,
+    /**
+     * The daylight's muhurta 4: the fathers
+     */
+    TS_MUHURTA_PITRU = 3,
+    /**
+     * The daylight's muhurta 5: the Vasus
+     */
+    TS_MUHURTA_VASU = 4,
+    /**
+     * The daylight's muhurta 6: the waters
+     */
+    TS_MUHURTA_AMBU = 5,
+    /**
+     * The daylight's muhurta 7: the Vishvedevas
+     */
+    TS_MUHURTA_VISHVEDEVA = 6,
+    /**
+     * The daylight's muhurta 8: Abhijit, about midday
+     */
+    TS_MUHURTA_ABHIJIT = 7,
+    /**
+     * The daylight's muhurta 9: Brahma as Vidhata
+     */
+    TS_MUHURTA_VIDHATA = 8,
+    /**
+     * The daylight's muhurta 10: Indra
+     */
+    TS_MUHURTA_INDRA = 9,
+    /**
+     * The daylight's muhurta 11: Indra and Agni together
+     */
+    TS_MUHURTA_INDRAGNI = 10,
+    /**
+     * The daylight's muhurta 12: Nirriti, the rakshasa
+     */
+    TS_MUHURTA_NIRRITI = 11,
+    /**
+     * The daylight's muhurta 13: Varuna, lord of the waters
+     */
+    TS_MUHURTA_VARUNA = 12,
+    /**
+     * The daylight's muhurta 14: Aryaman
+     */
+    TS_MUHURTA_ARYAMAN = 13,
+    /**
+     * The daylight's muhurta 15: Bhaga
+     */
+    TS_MUHURTA_BHAGA = 14,
+    /**
+     * The night's muhurta 1: Shiva
+     */
+    TS_MUHURTA_SHIVA = 15,
+    /**
+     * The night's muhurta 2: Ajapada, the lord of Purva Bhadrapada
+     */
+    TS_MUHURTA_AJAPADA = 16,
+    /**
+     * The night's muhurta 3: Ahirbudhnya, the lord of Uttara Bhadrapada
+     */
+    TS_MUHURTA_AHIRBUDHNYA = 17,
+    /**
+     * The night's muhurta 4: Pushan, the lord of Revati
+     */
+    TS_MUHURTA_PUSHAN = 18,
+    /**
+     * The night's muhurta 5: the Ashvins, the lords of Ashwini
+     */
+    TS_MUHURTA_ASHVIN = 19,
+    /**
+     * The night's muhurta 6: Yama, the lord of Bharani
+     */
+    TS_MUHURTA_YAMA = 20,
+    /**
+     * The night's muhurta 7: Agni, the lord of Krittika
+     */
+    TS_MUHURTA_AGNI = 21,
+    /**
+     * The night's muhurta 8: Brahma, the lord of Rohini
+     */
+    TS_MUHURTA_BRAHMA = 22,
+    /**
+     * The night's muhurta 9: the Moon, the lord of Mrigashira
+     */
+    TS_MUHURTA_CHANDRA = 23,
+    /**
+     * The night's muhurta 10: Aditi
+     */
+    TS_MUHURTA_ADITI = 24,
+    /**
+     * The night's muhurta 11: Brihaspati (Jiva)
+     */
+    TS_MUHURTA_BRIHASPATI = 25,
+    /**
+     * The night's muhurta 12: Vishnu
+     */
+    TS_MUHURTA_VISHNU = 26,
+    /**
+     * The night's muhurta 13: the Sun (Arka)
+     */
+    TS_MUHURTA_ARKA = 27,
+    /**
+     * The night's muhurta 14: Tvashta
+     */
+    TS_MUHURTA_TVASHTA = 28,
+    /**
+     * The night's muhurta 15: Vayu (Marut)
+     */
+    TS_MUHURTA_VAYU = 29,
+    /** A member this build does not know: from a newer library or a runtime registration. */
+    TS_MUHURTA_UNKNOWN = -1,
+} ts_muhurta;
 
 /**
  * The status of a call, with the code it has at the C boundary.
@@ -11604,8 +11736,10 @@ ts_status ts_intl_date(const ts_context * context, const char * request_json, ts
  * Every catalogue member's names in a locale, romanised forms too
  * (`03-design/lexicon.md` §1), answered as canonical JSON: `{locale,
  * entries}`, each entry `{key, forms}` and each form `{form, text,
- * locale}`, the form `name`, `prose`, `short`, `iast`, any the locale adds,
- * or `romanised`, and `locale` the one in the chain that gave it.
+ * locale, everyday}`, the form `name`, `prose`, `short`, `iast`, any the
+ * locale adds, `also` for another name the member goes by, or `romanised`,
+ * `locale` the one in the chain that gave it and `everyday` whether the
+ * text is an everyday word too.
  *
  * `request_json` is `{}`, with `"locale"` (a loaded tag or one that means
  * one, `ne`; the context's when left out) and `"kinds"` (`["tithi",
@@ -12427,9 +12561,9 @@ ts_status ts_almanac_sky_state(const ts_context * context, const char * request_
  * `{kind, member?, number?, from, to, daytime, nature?, counted?}` in the
  * order they begin, `kind` one of `CHOGHADIYA`, `MUHURTA`, `RAHU_KAALA`,
  * `YAMAGHANDA`, `GULIKA_KAALA`, `ABHIJIT`, `BRAHMA_MUHURTA`,
- * `DURMUHURTA`, `VARJYAM`, `AMRIT_KALAM`, `HORA`, `VARA_VELA`,
- * `KAALA_VELA`, `KAALA_RATRI`, `AGNI_VASA`, `SHIVA_VASA`, `CHANDRA_VASA`,
- * `RAHU_VASA` and `BHADRA_VASA`; `member` a catalogue full key, `nature`
+ * `DURMUHURTA`, `GODHULI`, `VARJYAM`, `AMRIT_KALAM`, `HORA`,
+ * `VARA_VELA`, `KAALA_VELA`, `KAALA_RATRI`, `AGNI_VASA`, `SHIVA_VASA`,
+ * `CHANDRA_VASA`, `RAHU_VASA` and `BHADRA_VASA`; `member` a catalogue full key, `nature`
  * a `period_nature` key and `counted` how a vasa is counted.
  *
  * `request_json` is `{"date", "calendar"?, "latitudeDeg", "longitudeDeg",

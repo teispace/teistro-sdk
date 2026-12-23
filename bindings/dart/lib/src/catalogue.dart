@@ -397,7 +397,9 @@ enum Kind {
   /// The figure a nakshatra is drawn as (#557): a horse's head for Ashwini, a razor for Krittika, and so on, as Burgess's notes to the Surya-Siddhanta give them from the Hindu authorities; a figure several nakshatras share is one member.
   nakshatraSymbol(176, 'nakshatra_symbol'),
   /// What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited.
-  ruleBasis(177, 'rule_basis');
+  ruleBasis(177, 'rule_basis'),
+  /// The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52).
+  muhurta(178, 'muhurta');
 
   const Kind(this.id, this.key);
 
@@ -6179,6 +6181,103 @@ enum RuleBasis implements KeyOf<RuleBasis> {
 
   /// The member with a key, or `null` for one this build does not know.
   static RuleBasis? byKey(String key) {
+    final wanted = key.contains('.') ? key.split('.').last : key;
+    for (final member in values) {
+      if (member.key == wanted) return member;
+    }
+    return null;
+  }
+}
+
+/// The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52). Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA << 16) | member`.
+enum Muhurta implements KeyOf<Muhurta> {
+  /// The daylight's muhurta 1: Shiva as Girisha
+  girisha(0, 'GIRISHA'),
+  /// The daylight's muhurta 2: the serpents (Bhujaga)
+  sarpa(1, 'SARPA'),
+  /// The daylight's muhurta 3: Mitra
+  mitra(2, 'MITRA'),
+  /// The daylight's muhurta 4: the fathers
+  pitru(3, 'PITRU'),
+  /// The daylight's muhurta 5: the Vasus
+  vasu(4, 'VASU'),
+  /// The daylight's muhurta 6: the waters
+  ambu(5, 'AMBU'),
+  /// The daylight's muhurta 7: the Vishvedevas
+  vishvedeva(6, 'VISHVEDEVA'),
+  /// The daylight's muhurta 8: Abhijit, about midday
+  abhijit(7, 'ABHIJIT'),
+  /// The daylight's muhurta 9: Brahma as Vidhata
+  vidhata(8, 'VIDHATA'),
+  /// The daylight's muhurta 10: Indra
+  indra(9, 'INDRA'),
+  /// The daylight's muhurta 11: Indra and Agni together
+  indragni(10, 'INDRAGNI'),
+  /// The daylight's muhurta 12: Nirriti, the rakshasa
+  nirriti(11, 'NIRRITI'),
+  /// The daylight's muhurta 13: Varuna, lord of the waters
+  varuna(12, 'VARUNA'),
+  /// The daylight's muhurta 14: Aryaman
+  aryaman(13, 'ARYAMAN'),
+  /// The daylight's muhurta 15: Bhaga
+  bhaga(14, 'BHAGA'),
+  /// The night's muhurta 1: Shiva
+  shiva(15, 'SHIVA'),
+  /// The night's muhurta 2: Ajapada, the lord of Purva Bhadrapada
+  ajapada(16, 'AJAPADA'),
+  /// The night's muhurta 3: Ahirbudhnya, the lord of Uttara Bhadrapada
+  ahirbudhnya(17, 'AHIRBUDHNYA'),
+  /// The night's muhurta 4: Pushan, the lord of Revati
+  pushan(18, 'PUSHAN'),
+  /// The night's muhurta 5: the Ashvins, the lords of Ashwini
+  ashvin(19, 'ASHVIN'),
+  /// The night's muhurta 6: Yama, the lord of Bharani
+  yama(20, 'YAMA'),
+  /// The night's muhurta 7: Agni, the lord of Krittika
+  agni(21, 'AGNI'),
+  /// The night's muhurta 8: Brahma, the lord of Rohini
+  brahma(22, 'BRAHMA'),
+  /// The night's muhurta 9: the Moon, the lord of Mrigashira
+  chandra(23, 'CHANDRA'),
+  /// The night's muhurta 10: Aditi
+  aditi(24, 'ADITI'),
+  /// The night's muhurta 11: Brihaspati (Jiva)
+  brihaspati(25, 'BRIHASPATI'),
+  /// The night's muhurta 12: Vishnu
+  vishnu(26, 'VISHNU'),
+  /// The night's muhurta 13: the Sun (Arka)
+  arka(27, 'ARKA'),
+  /// The night's muhurta 14: Tvashta
+  tvashta(28, 'TVASHTA'),
+  /// The night's muhurta 15: Vayu (Marut)
+  vayu(29, 'VAYU'),
+
+  /// A member this build does not know: from a newer library, or
+  /// registered at run time.
+  unknown(-1, 'UNKNOWN');
+
+  const Muhurta(this.id, this.key);
+
+  /// The id the C boundary carries.
+  final int id;
+
+  /// The key every pack, fixture and serialised result spells it with.
+  final String key;
+
+  /// The full key, as every pack and fixture spells it.
+  @override
+  String get fullKey => 'muhurta.$key';
+
+  /// A member a context registered under `key`, bare (`ACME_KERALA`).
+  static Registered<Muhurta> registered(String key) => Registered._('muhurta.$key');
+
+  /// The member with an id; one this build does not know is
+  /// [unknown], so a `switch` over the result stays exhaustive.
+  static Muhurta byId(int id) =>
+      values.firstWhere((member) => member.id == id, orElse: () => Muhurta.unknown);
+
+  /// The member with a key, or `null` for one this build does not know.
+  static Muhurta? byKey(String key) {
     final wanted = key.contains('.') ? key.split('.').last : key;
     for (final member in values) {
       if (member.key == wanted) return member;

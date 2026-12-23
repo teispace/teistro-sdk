@@ -369,6 +369,9 @@ class Kind(Member):
     rule_basis = 177
     """What a festival rule's day rests on (#537): a rule a text states, a rule fitted to the printed days, or the printed days alone. Every rule of Nepal's packs and of Dharmasindhu's carries one, and a pack that borrows a rule keeps it; another pack's own rule leaves it out until it is audited."""
 
+    muhurta = 178
+    """The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52)."""
+
 
 class Graha(Catalogued):
     """The nine grahas of the Parashari tradition and the three outer planets. Members are the catalogue's ids; the full key id is `(TS_KIND_GRAHA << 16) | member`."""
@@ -4501,6 +4504,105 @@ class RuleBasis(Catalogued):
     """
 
 
+class Muhurta(Catalogued):
+    """The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52). Members are the catalogue's ids; the full key id is `(TS_KIND_MUHURTA << 16) | member`."""
+
+    GIRISHA = 0
+    """The daylight's muhurta 1: Shiva as Girisha"""
+
+    SARPA = 1
+    """The daylight's muhurta 2: the serpents (Bhujaga)"""
+
+    MITRA = 2
+    """The daylight's muhurta 3: Mitra"""
+
+    PITRU = 3
+    """The daylight's muhurta 4: the fathers"""
+
+    VASU = 4
+    """The daylight's muhurta 5: the Vasus"""
+
+    AMBU = 5
+    """The daylight's muhurta 6: the waters"""
+
+    VISHVEDEVA = 6
+    """The daylight's muhurta 7: the Vishvedevas"""
+
+    ABHIJIT = 7
+    """The daylight's muhurta 8: Abhijit, about midday"""
+
+    VIDHATA = 8
+    """The daylight's muhurta 9: Brahma as Vidhata"""
+
+    INDRA = 9
+    """The daylight's muhurta 10: Indra"""
+
+    INDRAGNI = 10
+    """The daylight's muhurta 11: Indra and Agni together"""
+
+    NIRRITI = 11
+    """The daylight's muhurta 12: Nirriti, the rakshasa"""
+
+    VARUNA = 12
+    """The daylight's muhurta 13: Varuna, lord of the waters"""
+
+    ARYAMAN = 13
+    """The daylight's muhurta 14: Aryaman"""
+
+    BHAGA = 14
+    """The daylight's muhurta 15: Bhaga"""
+
+    SHIVA = 15
+    """The night's muhurta 1: Shiva"""
+
+    AJAPADA = 16
+    """The night's muhurta 2: Ajapada, the lord of Purva Bhadrapada"""
+
+    AHIRBUDHNYA = 17
+    """The night's muhurta 3: Ahirbudhnya, the lord of Uttara Bhadrapada"""
+
+    PUSHAN = 18
+    """The night's muhurta 4: Pushan, the lord of Revati"""
+
+    ASHVIN = 19
+    """The night's muhurta 5: the Ashvins, the lords of Ashwini"""
+
+    YAMA = 20
+    """The night's muhurta 6: Yama, the lord of Bharani"""
+
+    AGNI = 21
+    """The night's muhurta 7: Agni, the lord of Krittika"""
+
+    BRAHMA = 22
+    """The night's muhurta 8: Brahma, the lord of Rohini"""
+
+    CHANDRA = 23
+    """The night's muhurta 9: the Moon, the lord of Mrigashira"""
+
+    ADITI = 24
+    """The night's muhurta 10: Aditi"""
+
+    BRIHASPATI = 25
+    """The night's muhurta 11: Brihaspati (Jiva)"""
+
+    VISHNU = 26
+    """The night's muhurta 12: Vishnu"""
+
+    ARKA = 27
+    """The night's muhurta 13: the Sun (Arka)"""
+
+    TVASHTA = 28
+    """The night's muhurta 14: Tvashta"""
+
+    VAYU = 29
+    """The night's muhurta 15: Vayu (Marut)"""
+
+    UNKNOWN = -1
+    """A member this build does not know: from a newer library, or
+    registered at run time.
+    """
+
+
 class Status(Member):
     """The status of a call, with the code it has at the C boundary."""
 
@@ -6825,6 +6927,7 @@ _KEYS: dict[str, dict[int, str]] = {
         175: "vela",
         176: "nakshatra_symbol",
         177: "rule_basis",
+        178: "muhurta",
     },
     "Graha": {
         0: "SUN",
@@ -8203,6 +8306,39 @@ _KEYS: dict[str, dict[int, str]] = {
         2: "PUBLISHED_ONLY",
         -1: "UNKNOWN",
     },
+    "Muhurta": {
+        0: "GIRISHA",
+        1: "SARPA",
+        2: "MITRA",
+        3: "PITRU",
+        4: "VASU",
+        5: "AMBU",
+        6: "VISHVEDEVA",
+        7: "ABHIJIT",
+        8: "VIDHATA",
+        9: "INDRA",
+        10: "INDRAGNI",
+        11: "NIRRITI",
+        12: "VARUNA",
+        13: "ARYAMAN",
+        14: "BHAGA",
+        15: "SHIVA",
+        16: "AJAPADA",
+        17: "AHIRBUDHNYA",
+        18: "PUSHAN",
+        19: "ASHVIN",
+        20: "YAMA",
+        21: "AGNI",
+        22: "BRAHMA",
+        23: "CHANDRA",
+        24: "ADITI",
+        25: "BRIHASPATI",
+        26: "VISHNU",
+        27: "ARKA",
+        28: "TVASHTA",
+        29: "VAYU",
+        -1: "UNKNOWN",
+    },
     "Status": {
         0: "OK",
         -1: "INVALID_ARG",
@@ -9000,4 +9136,5 @@ _KINDS: dict[str, str] = {
     "Vela": "vela",
     "NakshatraSymbol": "nakshatra_symbol",
     "RuleBasis": "rule_basis",
+    "Muhurta": "muhurta",
 }

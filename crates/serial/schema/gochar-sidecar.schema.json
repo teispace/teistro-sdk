@@ -2638,6 +2638,17 @@
           "$ref": "#/$defs/GhatiReckoning",
           "description": "How the day's ghatis are counted, `day.ghati_reckoning` as applied: what `Panchanga::ghati_pala` reads."
         },
+        "godhuli": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Interval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Godhuli, the dusk of the returning cows, about the day's sunset under `panchanga.godhuli`: absent under `NONE`, and on a day the Sun does not set."
+        },
         "gowri": {
           "description": "The day's Gowri panchangam: eight Gowri of the daylight and eight of the night (`Panchanga::divide_gowri`, `03-design/gowri-panchangam.md`), a printed reading (crux C1052). **Empty unless asked for** (the façade's `AlmanacRequest::with_gowri`), and left out of the day's document when empty.",
           "items": {

@@ -5550,8 +5550,10 @@ impl Context {
     /// Every catalogue member's names in a locale, romanised forms too
     /// (`03-design/lexicon.md` §1), answered as canonical JSON: `{locale,
     /// entries}`, each entry `{key, forms}` and each form `{form, text,
-    /// locale}`, the form `name`, `prose`, `short`, `iast`, any the locale adds,
-    /// or `romanised`, and `locale` the one in the chain that gave it.
+    /// locale, everyday}`, the form `name`, `prose`, `short`, `iast`, any the
+    /// locale adds, `also` for another name the member goes by, or `romanised`,
+    /// `locale` the one in the chain that gave it and `everyday` whether the
+    /// text is an everyday word too.
     ///
     /// `request_json` is `{}`, with `"locale"` (a loaded tag or one that means
     /// one, `ne`; the context's when left out) and `"kinds"` (`["tithi",
@@ -6821,9 +6823,9 @@ impl Context {
     /// `{kind, member?, number?, from, to, daytime, nature?, counted?}` in the
     /// order they begin, `kind` one of `CHOGHADIYA`, `MUHURTA`, `RAHU_KAALA`,
     /// `YAMAGHANDA`, `GULIKA_KAALA`, `ABHIJIT`, `BRAHMA_MUHURTA`,
-    /// `DURMUHURTA`, `VARJYAM`, `AMRIT_KALAM`, `HORA`, `VARA_VELA`,
-    /// `KAALA_VELA`, `KAALA_RATRI`, `AGNI_VASA`, `SHIVA_VASA`, `CHANDRA_VASA`,
-    /// `RAHU_VASA` and `BHADRA_VASA`; `member` a catalogue full key, `nature`
+    /// `DURMUHURTA`, `GODHULI`, `VARJYAM`, `AMRIT_KALAM`, `HORA`,
+    /// `VARA_VELA`, `KAALA_VELA`, `KAALA_RATRI`, `AGNI_VASA`, `SHIVA_VASA`,
+    /// `CHANDRA_VASA`, `RAHU_VASA` and `BHADRA_VASA`; `member` a catalogue full key, `nature`
     /// a `period_nature` key and `counted` how a vasa is counted.
     ///
     /// `request_json` is `{"date", "calendar"?, "latitudeDeg", "longitudeDeg",
