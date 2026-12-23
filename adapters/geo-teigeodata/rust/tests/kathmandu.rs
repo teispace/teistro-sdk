@@ -138,3 +138,21 @@ fn the_stated_version_is_the_locked_engines() {
         "{entry}"
     );
 }
+
+/// Every teigeodata requirement admits a later 1.x: an exact pin leaves a
+/// consumer's patch unused without an error, and their build holds two
+/// engines (SR-185).
+#[test]
+fn a_later_engine_satisfies_the_requirement() {
+    let manifest =
+        std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml")).unwrap();
+    let asked: Vec<&str> = manifest
+        .lines()
+        .filter(|line| line.starts_with("teigeodata-"))
+        .map(|line| line.split("version = \"").nth(1).unwrap_or_default())
+        .collect();
+    assert_eq!(asked.len(), 3, "{asked:?}");
+    for version in asked {
+        assert!(version.starts_with("1."), "not a 1.x range: {version}");
+    }
+}

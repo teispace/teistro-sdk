@@ -26,7 +26,7 @@
 //!
 //! The adapter depends on the SDK's port and never the reverse: it is a
 //! standalone crate outside the SDK workspace (ADR-0019), built against
-//! teigeodata's `v1.3.0` tag.
+//! teigeodata's `v1.5.0` tag.
 
 #[cfg(feature = "mmap")]
 use std::path::Path;
@@ -52,10 +52,11 @@ pub use zones::TeigeodataZones;
 /// source's `name`.
 pub const NAME: &str = "teigeodata";
 
-/// The version of teigeodata's engine this adapter is built against, the
-/// tag its `Cargo.toml` names; a test holds it to the version the lock
-/// resolved.
-pub const ENGINE_VERSION: &str = "1.3.0";
+/// The version of teigeodata's engine this adapter is built and tested
+/// against, the tag its `Cargo.toml` names; a test holds it to the version
+/// the lock resolved. An application that patches a later 1.x in runs that
+/// one, which its own lock names: the engine states no version to read here.
+pub const ENGINE_VERSION: &str = "1.5.0";
 
 /// The source's `dataVersion` while the engine holds no pack: a provider
 /// over a store that has installed nothing yet (§13.2).
