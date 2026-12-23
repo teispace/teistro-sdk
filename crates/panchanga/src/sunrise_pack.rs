@@ -19,7 +19,7 @@ use teistro_core::settings::SunriseConvention;
 use crate::packed::{HASH_BYTES, Reader, opened, push_series, push_varint, refused, sealed};
 
 /// The first bytes of a pack, its format and version.
-const MAGIC: &[u8; 8] = b"TSTRSP\x00\x01";
+const MAGIC: [u8; 8] = *b"TSTRSP\x00\x01";
 
 /// The largest pack read, in bytes: a country's places over decades.
 const LARGEST_PACK: usize = 64 << 20;
@@ -502,6 +502,7 @@ impl<M: SolarModel> SolarModel for PackedSun<M> {
 }
 
 #[cfg(test)]
+#[cfg_attr(coverage_nightly, coverage(off))]
 #[allow(
     clippy::unwrap_used,
     clippy::indexing_slicing,

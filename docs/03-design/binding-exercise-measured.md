@@ -22,10 +22,10 @@ is therefore one nothing touches.
 |---|---:|---:|---:|
 | Node | 109 | 106 | 3 |
 | Dart | 91 | 88 | 3 |
-| Rust | 238 | 230 | 8 |
+| Rust | 244 | 236 | 8 |
 | Python | 246 | 239 | 7 |
 
-**21 members nothing names**, of 684 members the four surfaces declare.
+**21 members nothing names**, of 690 members the four surfaces declare.
 They are listed rather than counted, because a member that stops being
 exercised has to change this page and one that starts has to as well.
 

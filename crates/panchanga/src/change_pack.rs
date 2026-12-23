@@ -14,7 +14,7 @@ use teistro_core::interval::Interval;
 use crate::packed::{opened, push_series, push_varint, refused, sealed};
 
 /// The first bytes of a pack, its format and version.
-const MAGIC: &[u8; 8] = b"TSTRCP\x00\x01";
+const MAGIC: [u8; 8] = *b"TSTRCP\x00\x01";
 
 /// The largest pack read, in bytes.
 const LARGEST_PACK: usize = 16 << 20;
@@ -230,6 +230,7 @@ impl ChangePack {
 }
 
 #[cfg(test)]
+#[cfg_attr(coverage_nightly, coverage(off))]
 #[allow(
     clippy::unwrap_used,
     clippy::indexing_slicing,
