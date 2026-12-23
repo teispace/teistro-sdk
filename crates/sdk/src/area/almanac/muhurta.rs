@@ -4,7 +4,7 @@
 use teistro_astro::visibility::Heliacal;
 use teistro_calendar::{CalendarDate, CalendarSystem};
 use teistro_chart::foundation::Founder;
-use teistro_core::envelope::{Convention, Envelope, canonical_json, content_hash};
+use teistro_core::envelope::{Convention, Envelope, canonical_json, stamp};
 use teistro_core::error::Error;
 use teistro_core::quantity::{JulianDay, Place, Utc};
 use teistro_core::time::UtcOffset;
@@ -171,7 +171,7 @@ impl AlmanacArea<'_> {
                 reasons::of_answer(&answer, request.rules(), request.native().is_some())?;
         }
         let mut provenance = days.provenance.clone();
-        provenance.input_hash = content_hash(&MuhurtaInput {
+        provenance.input_hash = stamp(&MuhurtaInput {
             from: from.to_string(),
             to: to.to_string(),
             place: *place,

@@ -20,7 +20,7 @@ schema = ["dep:schemars", "teistro-astro/schema", "teistro-calendar/schema", "te
 teistro-astro = { path = "../astro", version = "=1.0.0-rc.18" }
 teistro-calendar = { path = "../calendar", version = "=1.0.0-rc.18" }
 teistro-chart = { path = "../chart", version = "=1.0.0-rc.18" }
-teistro-core = { path = "../core", version = "=1.0.0-rc.18" }
+teistro-core = { path = "../core", version = "=1.0.0-rc.18", default-features = false }
 # A window's reasons are intents a voice pack words (`reasons.rs`).
 teistro-intl = { path = "../intl", version = "=1.0.0-rc.18", default-features = false }
 teistro-matching = { path = "../matching", version = "=1.0.0-rc.18" }
@@ -32,6 +32,9 @@ serde_json = "1"
 schemars = { version = "1.2", optional = true }
 
 [dev-dependencies]
+# The crate's own tests and examples read documents and compare hashes,
+# which a build may leave out (`docs/03-design/documents-switch.md`).
+teistro-core = { path = "../core", features = ["documents"] }
 teistro-ephemeris-builtin = { path = "../ephemeris-builtin" }
 
 [lints]

@@ -39,10 +39,13 @@ ingest = []
 
 [dependencies]
 teistro-astro = { path = "../astro", version = "=1.0.0-rc.18" }
-teistro-core = { path = "../core", version = "=1.0.0-rc.18" }
+teistro-core = { path = "../core", version = "=1.0.0-rc.18", default-features = false }
 teistro-port-ephemeris = { path = "../port-ephemeris", version = "=1.0.0-rc.18" }
 
 [dev-dependencies]
+# The crate's own tests and examples read documents and compare hashes,
+# which a build may leave out (`docs/03-design/documents-switch.md`).
+teistro-core = { path = "../core", features = ["documents"] }
 teistro-chart = { path = "../chart" }
 teistro-calendar = { path = "../calendar" }
 teistro-ephemeris-kit = { path = "../ephemeris-kit" }

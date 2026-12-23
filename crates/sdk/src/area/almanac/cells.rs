@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use teistro_calendar::CalendarDate;
 use teistro_core::catalogue::Calendar;
-use teistro_core::envelope::{Envelope, content_hash};
+use teistro_core::envelope::{Envelope, stamp};
 use teistro_core::error::Error;
 use teistro_core::quantity::Place;
 use teistro_core::time::UtcOffset;
@@ -244,7 +244,7 @@ impl AlmanacArea<'_> {
             }
             None => None,
         };
-        provenance.input_hash = content_hash(&CellsInput {
+        provenance.input_hash = stamp(&CellsInput {
             from: first.to_string(),
             to: last.to_string(),
             place: asked.place,

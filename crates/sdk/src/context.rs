@@ -8,7 +8,7 @@ use serde::Serialize;
 use teistro_astro::DeltaTModel;
 use teistro_astro::completion::{Completed, Completion};
 use teistro_astro::precession::PrecessionModel;
-use teistro_core::envelope::{Envelope, Hash, PackStamp, Provenance, Version, content_hash};
+use teistro_core::envelope::{Envelope, Hash, PackStamp, Provenance, Version, stamp};
 use teistro_core::error::{Error, Status};
 use teistro_core::quantity::{JulianDay, Ut1};
 use teistro_core::settings::{
@@ -959,11 +959,11 @@ impl Context {
         completed: &Completed,
     ) -> Provenance {
         let mut provenance = self.stamped(
-            content_hash(&RequestRecord::of(request)),
+            stamp(&RequestRecord::of(request)),
             completed.columns.frame,
             completed.step_keys(),
         );
-        provenance.content_hash = content_hash(&completed.columns);
+        provenance.content_hash = stamp(&completed.columns);
         // Delta T at the grid's first instant, when the grid is civil time.
         if let (Ok(completion), TimeScale::Ut1, Some(first)) =
             (self.completion(), request.scale, request.jds.first())

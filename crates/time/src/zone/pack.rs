@@ -165,7 +165,7 @@ impl ZonePack {
         }
         let text = core::str::from_utf8(bytes)
             .map_err(|why| refused(format!("a zone pack is UTF-8 JSON: {why}"), "pack".into()))?;
-        let written: Written = teistro_core::strict::read(text, "pack")?;
+        let written: Written = teistro_core::strict::read_pack(text, "pack")?;
         if written.format != ZONE_PACK_FORMAT {
             return Err(refused(
                 format!(

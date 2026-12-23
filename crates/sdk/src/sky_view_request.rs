@@ -7,7 +7,7 @@ use serde_json::Value;
 use teistro_astro::sky_pose::{Pose, SkyPose, sky_pose};
 use teistro_astro::sky_view::{Atmosphere, SkyView, SkyViewOptions, sky_view};
 use teistro_core::catalogue::{Graha, Star};
-use teistro_core::envelope::{Convention, Envelope, Provenance, content_hash};
+use teistro_core::envelope::{Convention, Envelope, Provenance, stamp};
 use teistro_core::error::{Error, Status};
 use teistro_core::quantity::{JulianDay, Place, Utc};
 use teistro_port_ephemeris::Astronomy;
@@ -288,7 +288,7 @@ impl AlmanacArea<'_> {
         )?;
         let options = &asked.options;
         let mut provenance = context.stamped(
-            content_hash(&SkyViewInput {
+            stamp(&SkyViewInput {
                 place: asked.place,
                 at: asked.at.get(),
                 grahas: &options.grahas,

@@ -34,7 +34,7 @@
 //! ```
 
 use serde::{Deserialize, Serialize};
-use teistro_core::envelope::{Envelope, Hash, Provenance};
+use teistro_core::envelope::{Envelope, Hash, Provenance, stamp};
 
 use crate::canonical;
 
@@ -80,7 +80,7 @@ impl<T: Serialize> Sealed<T> {
     /// ```
     #[must_use]
     pub fn new(value: T, mut provenance: Provenance) -> Sealed<T> {
-        provenance.content_hash = canonical::hash_of(&value);
+        provenance.content_hash = stamp(&value);
         Sealed { value, provenance }
     }
 
@@ -167,6 +167,10 @@ impl<T: Serialize> Sealed<T> {
     /// let sealed = Sealed::new(vec![1.5_f64, 2.5], provenance);
     /// assert_eq!(sealed.cache_key(), sealed.provenance().cache_key());
     /// ```
+    ///
+    /// Only in a build with the `documents` feature, as
+    /// [`Provenance::cache_key`].
+    #[cfg(feature = "documents")]
     #[must_use]
     pub fn cache_key(&self) -> (Hash, Hash, u32) {
         self.provenance.cache_key()
@@ -191,7 +195,8 @@ impl<T: Serialize> Sealed<T> {
     }
 
     /// Whether the hash still belongs to the value, which is true by
-    /// construction and is asserted rather than assumed.
+    /// construction and is asserted rather than assumed. False in a build
+    /// without the `documents` feature, which makes no hash to hold to.
     ///
     /// ```
     /// use teistro_core::envelope::{Hash, Provenance, Version};

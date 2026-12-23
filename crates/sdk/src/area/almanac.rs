@@ -14,7 +14,7 @@ use teistro_calendar::hijri_sighted::SightedMonths;
 use teistro_calendar::lunisolar::MonthKind;
 use teistro_chart::foundation::Founder;
 use teistro_core::catalogue::{Calendar, Masa};
-use teistro_core::envelope::{Convention, Envelope, Hash, Provenance, content_hash};
+use teistro_core::envelope::{Convention, Envelope, Hash, Provenance, stamp};
 use teistro_core::error::{Error, Status};
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Place, Utc};
@@ -926,7 +926,7 @@ impl<'a> AlmanacArea<'a> {
             (viewed, (before, after.1)),
             &mut provenance,
         )?;
-        provenance.input_hash = content_hash(&FestivalInput {
+        provenance.input_hash = stamp(&FestivalInput {
             from: from.to_string(),
             to: to.to_string(),
             place: *place,
@@ -1560,7 +1560,7 @@ impl<'a> AlmanacArea<'a> {
             })
         })?;
         let mut provenance = self.context.stamped(
-            content_hash(&EclipseInput {
+            stamp(&EclipseInput {
                 from: from.to_string(),
                 to: to.to_string(),
                 place: *place,

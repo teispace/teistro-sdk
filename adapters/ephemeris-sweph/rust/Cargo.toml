@@ -24,7 +24,7 @@ name = "teistro-ephemeris-sweph-kit"
 path = "src/bin/kit.rs"
 
 [dependencies]
-teistro-core = { path = "../../../crates/core" }
+teistro-core = { path = "../../../crates/core", default-features = false }
 teistro-ephemeris-kit = { path = "../../../crates/ephemeris-kit" }
 teistro-port-ephemeris = { path = "../../../crates/port-ephemeris" }
 

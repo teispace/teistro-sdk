@@ -13,7 +13,7 @@
 use serde::Serialize;
 use teistro_astro::rise_set::Solver;
 use teistro_calendar::CalendarDate;
-use teistro_core::envelope::{Envelope, content_hash};
+use teistro_core::envelope::{Envelope, stamp};
 use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Place, Ut1, Utc};
@@ -190,7 +190,7 @@ impl<P: EphemerisProvider + ?Sized> Almanac<'_, P> {
         let opened = local_midnight(self.clock, first)?;
         let frame = self.at_instant(&completion, opened)?.0;
         let provenance = self.provenance_at(
-            content_hash(&CrossingsInput {
+            stamp(&CrossingsInput {
                 from: from.to_string(),
                 to: to.to_string(),
                 latitude_deg: place.latitude.get(),

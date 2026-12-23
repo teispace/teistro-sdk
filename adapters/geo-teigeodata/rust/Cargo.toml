@@ -85,7 +85,7 @@ teigeodata-core = { git = "https://github.com/teispace/teigeodata", tag = "v1.5.
 # The pack format's place flags (`places::FLAG_FORMER`, a former unit),
 # which the engine reports and does not name; already in the engine's graph.
 teigeodata-format = { git = "https://github.com/teispace/teigeodata", tag = "v1.5.0", version = "1.5", default-features = false }
-teistro-core = { path = "../../../crates/core" }
+teistro-core = { path = "../../../crates/core", default-features = false }
 teistro-port-geo = { path = "../../../crates/port-geo" }
 teistro-port-timezone = { path = "../../../crates/port-timezone" }
 
@@ -98,6 +98,7 @@ serde_json = "1"
 teistro = { path = "../../../crates/sdk", default-features = false, features = [
   "builtin-compact",
   "chart",
+  "documents",
 ] }
 
 # The same table as the SDK workspace; a standalone crate cannot inherit

@@ -87,6 +87,31 @@ pub fn read<T: Serialize + DeserializeOwned>(text: &str, root: &str) -> Result<T
     read_value(&parse(text, root)?, root)
 }
 
+/// As [`read`], in every build: for a file whose format the SDK writes and
+/// a publisher signs, a zone pack or a published set, which is data a typed
+/// caller loads and not a request it could make from its fields. The rest
+/// of this module's readers of a type need the `documents` feature
+/// (`03-design/documents-switch.md`).
+///
+/// ```
+/// use teistro_core::strict::read_pack;
+///
+/// #[derive(Debug, serde::Serialize, serde::Deserialize)]
+/// struct Pack { version: u32 }
+///
+/// assert_eq!(read_pack::<Pack>(r#"{"version": 3}"#, "pack")?.version, 3);
+/// let refused = read_pack::<Pack>(r#"{"version": 3, "vers": 4}"#, "pack").unwrap_err();
+/// assert_eq!(refused.field(), Some("pack.vers"));
+/// # Ok::<(), teistro_core::error::Error>(())
+/// ```
+///
+/// # Errors
+///
+/// As [`read`], and never for the build.
+pub fn read_pack<T: Serialize + DeserializeOwned>(text: &str, root: &str) -> Result<T, Error> {
+    read_whole(&parse(text, root)?, root)
+}
+
 /// Parses JSON text into a value, refusing text that is not one JSON value
 /// and a key given twice in one object, by its path under `root`.
 ///
@@ -220,7 +245,15 @@ impl<'de> Visitor<'de> for Unique<'_> {
 ///
 /// As [`read`].
 pub fn read_value<T: Serialize + DeserializeOwned>(given: &Value, root: &str) -> Result<T, Error> {
-    let value: T = deserialize(given, root)?;
+    // The build's own constant, so a build that refuses here links no
+    // reader of `T`.
+    kept(root)?;
+    read_whole(given, root)
+}
+
+/// [`read_value`], whatever the build.
+fn read_whole<T: Serialize + DeserializeOwned>(given: &Value, root: &str) -> Result<T, Error> {
+    let value: T = read_type(given, root)?;
     let read = serde_json::to_value(&value).map_err(|err| not_json(root, &err))?;
     if let Some(path) = listed_record(given, &read, root) {
         // serde reads a struct from a list of its fields in order, so `[]`
@@ -331,6 +364,12 @@ fn unread(given: &Value, read: &Value, path: &str) -> Option<(String, bool)> {
 ///
 /// JSON that is not the type, named where it failed.
 pub fn deserialize<T: DeserializeOwned>(given: &Value, root: &str) -> Result<T, Error> {
+    kept(root)?;
+    read_type(given, root)
+}
+
+/// [`deserialize`], whatever the build.
+fn read_type<T: DeserializeOwned>(given: &Value, root: &str) -> Result<T, Error> {
     let track = Track::default();
     T::deserialize(Reader {
         value: given,
@@ -360,6 +399,29 @@ pub fn deserialize<T: DeserializeOwned>(given: &Value, root: &str) -> Result<T, 
 /// failed.
 pub fn deserialize_str<T: DeserializeOwned>(text: &str, root: &str) -> Result<T, Error> {
     deserialize(&parse(text, root)?, root)
+}
+
+/// Refuses to read a document in a build without the `documents` feature
+/// (`03-design/documents-switch.md`), under the field the caller reads.
+#[inline]
+fn kept(root: &str) -> Result<(), Error> {
+    if cfg!(feature = "documents") {
+        return Ok(());
+    }
+    Err(left_out(root))
+}
+
+#[cold]
+fn left_out(root: &str) -> Error {
+    let refused = Error::unsupported(
+        "this build reads no JSON document: build with the feature `documents`, or with `full`",
+    )
+    .with_hint("or make the request from its fields");
+    if root.is_empty() {
+        refused
+    } else {
+        refused.with_field(root.to_owned())
+    }
 }
 
 // Reading a type from a value, naming a failure by the value's path.

@@ -193,6 +193,29 @@ pub fn content_hashes<T: serde::Serialize>(items: &[T]) -> (Hash, Vec<Hash>) {
     (Hash(list.finalize().into()), each)
 }
 
+/// The hash an answer's provenance is stamped with: [`content_hash`] in a
+/// build with the `documents` feature, and [`Hash::NOT_MADE`] in one
+/// without, which then links no type's canonical writer for a hash its
+/// caller never asked for (`03-design/documents-switch.md`).
+///
+/// For a stamp alone. A hash that decides something, such as whether a pack
+/// is of this sky, is [`content_hash`]'s in every build.
+///
+/// ```
+/// use teistro_core::envelope::{content_hash, stamp};
+///
+/// let hash = stamp(&[1, 2, 3]);
+/// assert!(!hash.is_made() || hash == content_hash(&[1, 2, 3]));
+/// ```
+#[must_use]
+pub fn stamp<T: serde::Serialize + ?Sized>(value: &T) -> Hash {
+    if cfg!(feature = "documents") {
+        content_hash(value)
+    } else {
+        Hash::NOT_MADE
+    }
+}
+
 mod canonical;
 mod julian_day;
 
@@ -521,6 +544,30 @@ impl fmt::Display for Version {
 pub struct Hash([u8; 32]);
 
 impl Hash {
+    /// A hash that was not made: 32 zero bytes. A build without the
+    /// `documents` feature stamps an answer's provenance with it. Not the
+    /// hash of nothing, which is a real one.
+    ///
+    /// ```
+    /// use teistro_core::envelope::Hash;
+    ///
+    /// assert!(!Hash::NOT_MADE.is_made());
+    /// assert!(Hash::of(&[]).is_made());
+    /// ```
+    pub const NOT_MADE: Hash = Hash([0; 32]);
+
+    /// Whether it is a hash of something, and not [`Hash::NOT_MADE`].
+    ///
+    /// ```
+    /// use teistro_core::envelope::Hash;
+    ///
+    /// assert!(Hash::of(b"abc").is_made());
+    /// ```
+    #[must_use]
+    pub fn is_made(&self) -> bool {
+        *self != Hash::NOT_MADE
+    }
+
     /// The hash of some bytes.
     ///
     /// ```
@@ -1032,7 +1079,11 @@ impl serde::Serialize for Provenance {
         out.serialize_field("fallbacks_used", fallbacks_used)?;
         out.serialize_field("warnings", warnings)?;
         out.serialize_field("content_hash", content_hash)?;
-        out.serialize_field("answer_key", &self.answer_key())?;
+        #[cfg(feature = "documents")]
+        let answer_key = self.answer_key();
+        #[cfg(not(feature = "documents"))]
+        let answer_key = Hash::NOT_MADE;
+        out.serialize_field("answer_key", &answer_key)?;
         out.end()
     }
 }
@@ -1126,6 +1177,10 @@ impl Provenance {
     /// let (input, settings, version) = provenance.cache_key();
     /// assert_eq!((input, settings, version), (Hash::of(b"input"), Hash::of(b"settings"), 1));
     /// ```
+    ///
+    /// Only in a build with the `documents` feature: without it the hash of
+    /// what was asked is not made, and every answer would have one key.
+    #[cfg(feature = "documents")]
     #[must_use]
     pub fn cache_key(&self) -> (Hash, Hash, u32) {
         (
@@ -1164,6 +1219,10 @@ impl Provenance {
     /// flagged.provider.flags_used.push("SPEED".into());
     /// assert_eq!(provenance.answer_key(), flagged.answer_key());
     /// ```
+    ///
+    /// Only in a build with the `documents` feature, as
+    /// [`Provenance::cache_key`].
+    #[cfg(feature = "documents")]
     #[must_use]
     pub fn answer_key(&self) -> Hash {
         let ProviderStamp {
@@ -1312,7 +1371,7 @@ impl<T> Envelope<T> {
     where
         T: serde::Serialize,
     {
-        let content_hash = content_hash(&value);
+        let content_hash = stamp(&value);
         Envelope {
             value,
             provenance: Provenance {
@@ -1344,7 +1403,11 @@ impl<T> Envelope<T> {
         T: AsRef<[I]>,
         I: serde::Serialize,
     {
-        let (content_hash, each) = content_hashes(value.as_ref());
+        let (content_hash, each) = if cfg!(feature = "documents") {
+            content_hashes(value.as_ref())
+        } else {
+            (Hash::NOT_MADE, vec![Hash::NOT_MADE; value.as_ref().len()])
+        };
         let sealed = Envelope {
             value,
             provenance: Provenance {

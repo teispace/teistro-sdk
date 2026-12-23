@@ -29,7 +29,7 @@ use teistro_calendar::solar::SolarModel;
 use teistro_core::angle::declination_deg;
 use teistro_core::catalogue::{ChartKind, Graha, HouseSystem};
 use teistro_core::envelope::Version;
-use teistro_core::envelope::{Deviation, Envelope, Hash, Provenance, content_hash};
+use teistro_core::envelope::{Deviation, Envelope, Hash, Provenance, stamp};
 use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Place, Tt, Ut1, Utc};
@@ -1050,7 +1050,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
     /// frame, and which steps the SDK completed itself.
     fn provenance(&self, chart: &ChartFoundation) -> Provenance {
         self.stamp(
-            content_hash(&Input {
+            stamp(&Input {
                 jd_utc: chart.instant.get(),
                 latitude_deg: chart.place.latitude.get(),
                 longitude_deg: chart.place.longitude.get(),
@@ -1228,7 +1228,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
             || self.empty_provenance(place, kind),
             |first| self.provenance(first),
         );
-        provenance.input_hash = content_hash(&BatchInput {
+        provenance.input_hash = stamp(&BatchInput {
             jds_utc: instants.iter().map(|jd| jd.get()).collect(),
             latitude_deg: place.latitude.get(),
             longitude_deg: place.longitude.get(),
@@ -1287,7 +1287,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
             zodiacs.push(zodiac);
             zodiac_from = from;
         }
-        let input_hash = content_hash(&BatchInput {
+        let input_hash = stamp(&BatchInput {
             jds_utc: instants.iter().map(|jd| jd.get()).collect(),
             latitude_deg: place.latitude.get(),
             longitude_deg: place.longitude.get(),
@@ -1858,7 +1858,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
         kind: &'static str,
         frame: Frame,
     ) -> Envelope<T> {
-        let input_hash = content_hash(&BatchInput {
+        let input_hash = stamp(&BatchInput {
             jds_utc: vec![from.get(), to.get()],
             latitude_deg: place.latitude.get(),
             longitude_deg: place.longitude.get(),
@@ -1876,7 +1876,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Founder<'a, P> {
     fn empty_provenance(&self, place: &Place, kind: ChartKind) -> Provenance {
         self.resolved.provenance(
             Version::parse(env!("CARGO_PKG_VERSION")).unwrap_or(Version::new(0, 0, 0)),
-            content_hash(&BatchInput {
+            stamp(&BatchInput {
                 jds_utc: Vec::new(),
                 latitude_deg: place.latitude.get(),
                 longitude_deg: place.longitude.get(),

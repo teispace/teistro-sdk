@@ -17,7 +17,7 @@ use teistro_astro::sky::{Apparent, ApparentPositions};
 use teistro_astro::sky_view::{Atmosphere, Seen, SkyViewOptions, sky_view};
 use teistro_core::angle::{difference_deg, normalise_deg};
 use teistro_core::catalogue::Graha;
-use teistro_core::envelope::{Envelope, content_hash};
+use teistro_core::envelope::{Envelope, stamp};
 use teistro_core::error::Error;
 use teistro_core::math;
 use teistro_core::quantity::{JulianDay, Place, Ut1, Utc};
@@ -194,7 +194,7 @@ impl<P: EphemerisProvider + ?Sized> Almanac<'_, P> {
             })
             .collect::<Result<Vec<_>, Error>>()?;
         let provenance = self.provenance_at(
-            content_hash(&SkyStateInput {
+            stamp(&SkyStateInput {
                 jds_utc: instants.iter().map(|at| at.get()).collect(),
                 latitude_deg,
                 longitude_deg: place.longitude.get(),

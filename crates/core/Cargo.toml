@@ -16,6 +16,14 @@ categories = ["science", "date-and-time"]
 publish = false
 
 [features]
+default = ["documents"]
+# Reads a caller's JSON as a type (`strict`) and stamps an answer with the
+# hashes of what was asked and of itself (`envelope::stamp`). Off, both are
+# refused or not made and neither is linked for the SDK's types: what a
+# typed browser build leaves out (`docs/03-design/documents-switch.md`). A
+# crate of the SDK depends on this one without its defaults, so that the
+# consumer's own choice reaches it.
+documents = []
 # Derives `schemars::JsonSchema` on the types a chart document carries,
 # so `cargo xtask gen document-schema` can describe it
 # (`docs/03-design/document-schema.md`).
