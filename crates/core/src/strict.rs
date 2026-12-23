@@ -424,10 +424,24 @@ struct Track(RefCell<Option<String>>);
 
 impl Track {
     /// Records `step` as where the read failed, unless a deeper value
-    /// already has, and hands the failure on.
+    /// already has, and hands the failure on. Kept out of the generic
+    /// readers, which every type a build reads has copies of.
+    #[cold]
+    #[inline(never)]
     fn failed(&self, step: &Step<'_>, err: serde_json::Error) -> serde_json::Error {
         self.0.borrow_mut().get_or_insert_with(|| step.path());
         err
+    }
+}
+
+/// Refuses a container with values the type left unread, `left` of `total`,
+/// as `serde_json` refuses one.
+#[inline(never)]
+fn all_read(left: usize, total: usize, fewer: &'static str) -> Result<(), serde_json::Error> {
+    if left == 0 {
+        Ok(())
+    } else {
+        Err(serde::de::Error::invalid_length(total, &fewer))
     }
 }
 
@@ -453,14 +467,8 @@ impl<'de> Reader<'de, '_> {
             track: self.track,
         };
         let read = visitor.visit_seq(&mut access)?;
-        if access.iter.len() == 0 {
-            Ok(read)
-        } else {
-            Err(serde::de::Error::invalid_length(
-                items.len(),
-                &"fewer elements in array",
-            ))
-        }
+        all_read(access.iter.len(), items.len(), "fewer elements in array")?;
+        Ok(read)
     }
 
     /// An object, entry by entry, refused as `serde_json` refuses one
@@ -477,14 +485,8 @@ impl<'de> Reader<'de, '_> {
             track: self.track,
         };
         let read = visitor.visit_map(&mut access)?;
-        if access.iter.len() == 0 {
-            Ok(read)
-        } else {
-            Err(serde::de::Error::invalid_length(
-                entries.len(),
-                &"fewer elements in map",
-            ))
-        }
+        all_read(access.iter.len(), entries.len(), "fewer elements in map")?;
+        Ok(read)
     }
 }
 
@@ -667,6 +669,16 @@ struct Entries<'de, 'a> {
     track: &'a Track,
 }
 
+impl<'de> Entries<'de, '_> {
+    /// The entry whose key was read last, its value still to read.
+    #[inline(never)]
+    fn taken(&mut self) -> Result<(&'de str, &'de Value), serde_json::Error> {
+        self.value
+            .take()
+            .ok_or_else(|| serde::de::Error::custom("value is missing"))
+    }
+}
+
 impl<'de> MapAccess<'de> for Entries<'de, '_> {
     type Error = serde_json::Error;
 
@@ -689,9 +701,7 @@ impl<'de> MapAccess<'de> for Entries<'de, '_> {
         &mut self,
         seed: S,
     ) -> Result<S::Value, serde_json::Error> {
-        let Some((key, value)) = self.value.take() else {
-            return Err(serde::de::Error::custom("value is missing"));
-        };
+        let (key, value) = self.taken()?;
         let step = Step::Key(self.step, key);
         seed.deserialize(Reader {
             value,
