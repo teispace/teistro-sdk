@@ -6249,6 +6249,26 @@
       "prose": "Yamapañcaka",
       "iast": "Yamapañcaka",
       "about": "Tihāraḥ Dīpotsavaḥ, Kārtikakṛṣṇapakṣasya Śuklapakṣe Parivartanakāle Pañca Dināni Ācaryate. Tasya Dināni Kramaśaḥ Kākaṃ, Śvānaṃ, Gāṃ Dhanadevīṃ Lakṣmīṃ Ca, Vṛṣabham Ātmānaṃ Ca Sammānayanti, Bhrātṛtilake Ca Samāpyante Yadā Bhaginyaḥ Bhrātṝn Sammānayanti. Gṛhāṇi Śodhayitvā Dīpaiḥ Prakāśyante, Samūhāḥ Gṛhāt Gṛhaṃ Gatvā Deusī-bhailogītāni Gāyanti."
+    },
+    "SORHA_SHRADDHA": {
+      "name": "Ṣoḍaśaśrāddha",
+      "prose": "Ṣoḍaśaśrāddha",
+      "iast": "Ṣoḍaśa Śrāddha"
+    },
+    "DURGA_PUJA": {
+      "name": "Durgāpūjā",
+      "prose": "Durgāpūjā",
+      "iast": "Durgā Pūjā"
+    },
+    "NAVARATRI": {
+      "name": "Navarātra",
+      "prose": "Navarātra",
+      "iast": "Navarātra"
+    },
+    "DEEPAWALI": {
+      "name": "Dīpāvalī",
+      "prose": "Dīpāvalī",
+      "iast": "Dīpāvalī"
     }
   },
   "year_office": {
