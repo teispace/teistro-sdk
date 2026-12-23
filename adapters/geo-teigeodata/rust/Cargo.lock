@@ -492,13 +492,13 @@ dependencies = [
 
 [[package]]
 name = "teigeodata-core"
-version = "1.3.0"
-source = "git+https://github.com/teispace/teigeodata?tag=v1.3.0#b8b3e9afdb83ed6a149af2f977075975f9ec5cf5"
+version = "1.5.0"
+source = "git+https://github.com/teispace/teigeodata?tag=v1.5.0#56e5b19e929f53886114ee85b48ee3dd81345d49"
 
 [[package]]
 name = "teigeodata-engine"
-version = "1.3.0"
-source = "git+https://github.com/teispace/teigeodata?tag=v1.3.0#b8b3e9afdb83ed6a149af2f977075975f9ec5cf5"
+version = "1.5.0"
+source = "git+https://github.com/teispace/teigeodata?tag=v1.5.0#56e5b19e929f53886114ee85b48ee3dd81345d49"
 dependencies = [
  "arc-swap",
  "libm",
@@ -510,8 +510,8 @@ dependencies = [
 
 [[package]]
 name = "teigeodata-format"
-version = "1.3.0"
-source = "git+https://github.com/teispace/teigeodata?tag=v1.3.0#b8b3e9afdb83ed6a149af2f977075975f9ec5cf5"
+version = "1.5.0"
+source = "git+https://github.com/teispace/teigeodata?tag=v1.5.0#56e5b19e929f53886114ee85b48ee3dd81345d49"
 dependencies = [
  "blake3",
  "libm",
@@ -521,8 +521,8 @@ dependencies = [
 
 [[package]]
 name = "teigeodata-names"
-version = "1.3.0"
-source = "git+https://github.com/teispace/teigeodata?tag=v1.3.0#b8b3e9afdb83ed6a149af2f977075975f9ec5cf5"
+version = "1.5.0"
+source = "git+https://github.com/teispace/teigeodata?tag=v1.5.0#56e5b19e929f53886114ee85b48ee3dd81345d49"
 dependencies = [
  "libm",
  "unicode-normalization",

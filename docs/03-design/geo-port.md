@@ -311,8 +311,8 @@ replays it on a context with no provider: `HELD`.
 ## 10. The teigeodata adapter (SR-88)
 
 `adapters/geo-teigeodata/rust` (`teistro-geo-teigeodata`) is the first
-provider over a real engine: teigeodata at its tag `v1.3.0` (§13.1; it was
-`v0.3.1` until SR-142 and `v1.1.0` until SR-164), by git, in a
+provider over a real engine: teigeodata at its tag `v1.5.0` (§13.1; it was
+`v0.3.1` until SR-142, `v1.1.0` until SR-164 and `v1.3.0` until SR-185), by git, in a
 standalone crate with its own lock, outside the workspace like the
 ephemeris adapters (ADR-0019). It is public, since teigeodata is
 Apache-2.0. `TeigeodataGeo` opens pack files (`open`), packs in memory
@@ -325,7 +325,7 @@ that answers:
 | `zone_at` | `tz_at`, then the area's canonical name, which is its tzdb name (as `tgd` reads it); where no area outline holds the point, the zone of the settlement or locality it lies within (`mark_inside`, `tz_of`; C2218) |
 | `height_at` | `elevation_at`: metres above EGM2008, the DEM product's name as `source` (`NASADEM`), its north-south spacing as `resolutionM` |
 | `admin_at` | `admin_at`, coarse to fine, each unit's `admin_level`, `iso_code` (`NP`, `NP-P3`) and canonical name |
-| `source` | `teigeodata`, `1.3.0`, every pack as `address.component.release` joined by ` + ` (`np.places.2026.11.0 + world.baseline.2026.11.0`), and `tz_version()` as `tzdb`; `none` while the store has installed nothing (§13.2) |
+| `source` | `teigeodata`, `1.5.0`, every pack as `address.component.release` joined by ` + ` (`np.places.2026.11.0 + world.baseline.2026.11.0`), and `tz_version()` as `tzdb`; `none` while the store has installed nothing (§13.2) |
 | `at_sea` | a `world` layer installed, neither `tz_at` nor `admin_at` holding the point, and the nearest settlement, locality or unit lying inside a unit the packs hold (§5, C2216) |
 
 A point no pack covers answers `None` or an empty list. An engine error
@@ -634,9 +634,17 @@ taken at its word.
 
 ## 13. Over teigeodata's store, and on the web (SR-142)
 
-### 13.1 teigeodata 1.1.0, then 1.2.0 and 1.3.0
+### 13.1 teigeodata 1.1.0, then 1.2.0, 1.3.0 and 1.5.0
 
-SR-164 moves the adapter to `v1.3.0`, whose `Layer::licence` gives
+SR-185 moves the adapter to `v1.5.0` and its requirement from `=1.3.0` to
+`1.5`. rc.16's exact pin split a consumer on a later engine: its patch did
+not satisfy the requirement, cargo left it unused without an error, and the
+store filled one engine while the adapter read another. A range keeps
+cargo-deny's answer (a requirement, not a wildcard) and lets one patch serve
+all; a test refuses an exact pin. The packs verify reads stay as they were,
+which 1.5 reads.
+
+SR-164 moved the adapter to `v1.3.0`, whose `Layer::licence` gives
 `line`, by way of `v1.2.0`: the live signed catalog's entries
 name their files under a release folder, which readers before 1.2 refuse
 (teigeodata D-384), and a place's landmark class is 1.2's (D-381). The

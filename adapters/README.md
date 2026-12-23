@@ -27,7 +27,7 @@ coverage and content hashes for the directory it opens
 
 [`geo-teigeodata/rust`](geo-teigeodata/rust) makes a teigeodata engine a
 `GeoProvider` for the geo port (SR-88). It depends on teigeodata at tag
-`v0.1.0`, by git, and opens the packs a consumer supplies. teigeodata is
+`v1.5.0`, by git, and opens the packs a consumer supplies. teigeodata is
 Apache-2.0, so this adapter is public and its build keeps that licence. Its
 tests read the packs named by `TEISTRO_TEIGEODATA_PACKS`
 ([README](geo-teigeodata/README.md), `docs/03-design/geo-port.md` §10).

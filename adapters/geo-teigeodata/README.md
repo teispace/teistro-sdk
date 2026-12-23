@@ -22,14 +22,14 @@ TG-26 app pack) answers a point abroad with the world's levels 0 and 1, or
 none, and a listing there with fewer places (C2209).
 
 Every resolution carries the source `{name: "teigeodata", version:
-"1.3.0", dataVersion, tzdb}`. `dataVersion` names each pack the engine
+"1.5.0", dataVersion, tzdb}`. `dataVersion` names each pack the engine
 holds as `address.component.release`, highest precedence first, joined by
 ` + ` (`np.places.2026.11.0 + world.baseline.2026.11.0`), or `none` while
 the store has installed nothing. `tzdb` is the release the packs' zone
 rules state (`2026f`), or `null` without rules.
 
 The crate stands outside the SDK workspace (ADR-0019), with its own
-`Cargo.lock`, and depends on teigeodata by git at tag `v1.3.0`. teigeodata
+`Cargo.lock`, and depends on teigeodata by git at tag `v1.5.0`. teigeodata
 is Apache-2.0, so the adapter is public and nothing it links changes its
 licence. The packs carry their sources' own terms (`Layer::attribution`),
 which an application shows wherever it shows the data.
@@ -138,6 +138,21 @@ A pack a newer format writes is refused by an older reader (the 1.0 pack
 format of `data-2026.11.15` is refused by v0.3), so the tag in
 `Cargo.toml`, `ENGINE_VERSION` (a test holds it to the locked engine) and
 verify's `TEIGEODATA_DATA` move together.
+
+An application on a later 1.x patches the git source, and the adapter, the
+store and the application then share one engine:
+
+```toml
+[patch."https://github.com/teispace/teigeodata"]
+teigeodata-engine = "1.6"
+teigeodata-core = "1.6"
+teigeodata-format = "1.6"
+```
+
+The adapter asks for `1.5` or any later 1.x. A patch outside that range is
+left unused without an error and builds a second engine, so check that
+`cargo tree -d` lists no `teigeodata-engine` (SR-185). The source's
+`version` stays the one the adapter was built against.
 
 ## Tests and the gate
 

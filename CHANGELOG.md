@@ -10,6 +10,15 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
+## Unreleased
+
+- **The teigeodata adapter shares one engine with a consumer on a later 1.x
+  (SR-185, #581).** It moves to teigeodata v1.5.0 and asks for `1.5`, where
+  rc.16 asked for `=1.3.0`: a consumer's patch to another version was left
+  unused without an error, and the store then filled a different engine from
+  the one the adapter read. `GeoSource`'s `version` reads `1.5.0`.
+  **Numbers:** none.
+
 ## 1.0.0-rc.16
 
 The sixteenth release candidate of 1.0.0. It holds the consumer's W0 and W1,
