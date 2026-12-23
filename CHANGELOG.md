@@ -10,7 +10,13 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
-## Unreleased
+## 1.0.0-rc.17
+
+The seventeenth release candidate of 1.0.0, and a small one: rc.16 with the
+geo adapter's version requirement put right, for a consumer whose own
+teigeodata is later than the adapter's. Nothing else changes, and the
+calculation version stays 3. It is released on GitHub only; no package goes to
+a registry.
 
 - **The teigeodata adapter shares one engine with a consumer on a later 1.x
   (SR-185, #581).** It moves to teigeodata v1.5.0 and asks for `1.5`, where
