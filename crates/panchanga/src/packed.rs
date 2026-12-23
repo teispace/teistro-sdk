@@ -189,7 +189,7 @@ pub(crate) fn sealed(mut body: Vec<u8>) -> Vec<u8> {
 /// size, its format and the hash have been checked.
 pub(crate) fn opened<'a>(
     bytes: &'a [u8],
-    magic: &[u8; 8],
+    magic: [u8; 8],
     largest: usize,
     kind: &str,
 ) -> Result<(Reader<'a>, Hash), Error> {
@@ -200,7 +200,7 @@ pub(crate) fn opened<'a>(
         ))
         .with_field("pack"));
     }
-    if !bytes.starts_with(magic) {
+    if !bytes.starts_with(&magic) {
         return Err(refused(
             format!("these bytes are no {kind} this SDK reads"),
             "format",
@@ -221,6 +221,7 @@ pub(crate) fn opened<'a>(
 }
 
 #[cfg(test)]
+#[cfg_attr(coverage_nightly, coverage(off))]
 #[allow(clippy::unwrap_used, reason = "a test fails by panicking")]
 mod tests {
     use super::*;

@@ -1690,6 +1690,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
     ///
     /// The provider's, for an ayanamsha it defines.
     pub fn sky(&self) -> Result<Hash, Error> {
+        // lint: serialised-type-describes-itself (a hash's input, no document)
         #[derive(serde::Serialize)]
         struct Sky<'s> {
             calculation_version: u32,
@@ -1718,6 +1719,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
     /// (`03-design/sunrise-packs.md` §3).
     #[must_use]
     pub fn sunrise_sky(&self) -> Hash {
+        // lint: serialised-type-describes-itself (a hash's input, no document)
         #[derive(serde::Serialize)]
         struct Sky<'s> {
             calculation_version: u32,

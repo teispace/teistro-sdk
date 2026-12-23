@@ -35,6 +35,7 @@ mod bhava_bala;
 mod bihar;
 #[cfg(feature = "builtin-ephemeris")]
 mod cells;
+#[cfg(feature = "builtin-ephemeris")]
 mod change_pack;
 #[cfg(feature = "builtin-ephemeris")]
 mod changes;
@@ -241,6 +242,7 @@ mod signed_pack;
 mod sky_pose;
 #[cfg(feature = "builtin-ephemeris")]
 mod sky_view;
+#[cfg(feature = "builtin-ephemeris")]
 mod sunrise_pack;
 #[cfg(feature = "builtin-ephemeris")]
 mod synastry;
