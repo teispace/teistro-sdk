@@ -273,6 +273,11 @@ required-features = ["builtin-ephemeris", "chart", "muhurta"]
 
 
 [[bench]]
+name = "packs"
+harness = false
+required-features = ["builtin-ephemeris", "change-packs", "sunrise-packs"]
+
+[[bench]]
 name = "finders"
 harness = false
 required-features = ["builtin-ephemeris", "chart", "muhurta"]
