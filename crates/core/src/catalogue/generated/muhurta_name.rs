@@ -85,58 +85,58 @@ pub enum MuhurtaName {
     Vayu = 29,
 }
 
-/// The attributes of a `muhurta` member.
+/// The attributes of a `muhurta_name` member.
 ///
 /// ```
 /// use teistro_core::catalogue::*;
 ///
 /// assert_eq!(
 ///     MuhurtaName::Girisha.attributes(),
-///     &MuhurtaAttributes {
+///     &MuhurtaNameAttributes {
 ///         is_daytime: true,
 ///         number: 1,
 ///     }
 /// );
 /// ```
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub struct MuhurtaAttributes {
+pub struct MuhurtaNameAttributes {
     /// `is_daytime`.
     pub is_daytime: bool,
     /// `number`.
     pub number: u8,
 }
 
-static ATTRIBUTES: [MuhurtaAttributes; 30] = [
-    MuhurtaAttributes { is_daytime: true, number: 1, },
-    MuhurtaAttributes { is_daytime: true, number: 2, },
-    MuhurtaAttributes { is_daytime: true, number: 3, },
-    MuhurtaAttributes { is_daytime: true, number: 4, },
-    MuhurtaAttributes { is_daytime: true, number: 5, },
-    MuhurtaAttributes { is_daytime: true, number: 6, },
-    MuhurtaAttributes { is_daytime: true, number: 7, },
-    MuhurtaAttributes { is_daytime: true, number: 8, },
-    MuhurtaAttributes { is_daytime: true, number: 9, },
-    MuhurtaAttributes { is_daytime: true, number: 10, },
-    MuhurtaAttributes { is_daytime: true, number: 11, },
-    MuhurtaAttributes { is_daytime: true, number: 12, },
-    MuhurtaAttributes { is_daytime: true, number: 13, },
-    MuhurtaAttributes { is_daytime: true, number: 14, },
-    MuhurtaAttributes { is_daytime: true, number: 15, },
-    MuhurtaAttributes { is_daytime: false, number: 1, },
-    MuhurtaAttributes { is_daytime: false, number: 2, },
-    MuhurtaAttributes { is_daytime: false, number: 3, },
-    MuhurtaAttributes { is_daytime: false, number: 4, },
-    MuhurtaAttributes { is_daytime: false, number: 5, },
-    MuhurtaAttributes { is_daytime: false, number: 6, },
-    MuhurtaAttributes { is_daytime: false, number: 7, },
-    MuhurtaAttributes { is_daytime: false, number: 8, },
-    MuhurtaAttributes { is_daytime: false, number: 9, },
-    MuhurtaAttributes { is_daytime: false, number: 10, },
-    MuhurtaAttributes { is_daytime: false, number: 11, },
-    MuhurtaAttributes { is_daytime: false, number: 12, },
-    MuhurtaAttributes { is_daytime: false, number: 13, },
-    MuhurtaAttributes { is_daytime: false, number: 14, },
-    MuhurtaAttributes { is_daytime: false, number: 15, },
+static ATTRIBUTES: [MuhurtaNameAttributes; 30] = [
+    MuhurtaNameAttributes { is_daytime: true, number: 1, },
+    MuhurtaNameAttributes { is_daytime: true, number: 2, },
+    MuhurtaNameAttributes { is_daytime: true, number: 3, },
+    MuhurtaNameAttributes { is_daytime: true, number: 4, },
+    MuhurtaNameAttributes { is_daytime: true, number: 5, },
+    MuhurtaNameAttributes { is_daytime: true, number: 6, },
+    MuhurtaNameAttributes { is_daytime: true, number: 7, },
+    MuhurtaNameAttributes { is_daytime: true, number: 8, },
+    MuhurtaNameAttributes { is_daytime: true, number: 9, },
+    MuhurtaNameAttributes { is_daytime: true, number: 10, },
+    MuhurtaNameAttributes { is_daytime: true, number: 11, },
+    MuhurtaNameAttributes { is_daytime: true, number: 12, },
+    MuhurtaNameAttributes { is_daytime: true, number: 13, },
+    MuhurtaNameAttributes { is_daytime: true, number: 14, },
+    MuhurtaNameAttributes { is_daytime: true, number: 15, },
+    MuhurtaNameAttributes { is_daytime: false, number: 1, },
+    MuhurtaNameAttributes { is_daytime: false, number: 2, },
+    MuhurtaNameAttributes { is_daytime: false, number: 3, },
+    MuhurtaNameAttributes { is_daytime: false, number: 4, },
+    MuhurtaNameAttributes { is_daytime: false, number: 5, },
+    MuhurtaNameAttributes { is_daytime: false, number: 6, },
+    MuhurtaNameAttributes { is_daytime: false, number: 7, },
+    MuhurtaNameAttributes { is_daytime: false, number: 8, },
+    MuhurtaNameAttributes { is_daytime: false, number: 9, },
+    MuhurtaNameAttributes { is_daytime: false, number: 10, },
+    MuhurtaNameAttributes { is_daytime: false, number: 11, },
+    MuhurtaNameAttributes { is_daytime: false, number: 12, },
+    MuhurtaNameAttributes { is_daytime: false, number: 13, },
+    MuhurtaNameAttributes { is_daytime: false, number: 14, },
+    MuhurtaNameAttributes { is_daytime: false, number: 15, },
 ];
 
 const BY_KEY: [(&str, MuhurtaName); 30] = [
@@ -649,7 +649,7 @@ impl MuhurtaName {
     ///
     /// assert_eq!(
     ///     MuhurtaName::Girisha.attributes(),
-    ///     &MuhurtaAttributes {
+    ///     &MuhurtaNameAttributes {
     ///         is_daytime: true,
     ///         number: 1,
     ///     }
@@ -657,7 +657,7 @@ impl MuhurtaName {
     /// ```
     #[must_use]
     #[allow(clippy::indexing_slicing, reason = "the discriminants are dense from zero")]
-    pub fn attributes(self) -> &'static MuhurtaAttributes {
+    pub fn attributes(self) -> &'static MuhurtaNameAttributes {
         &ATTRIBUTES[self as usize]
     }
 }
