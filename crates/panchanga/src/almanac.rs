@@ -3780,7 +3780,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
             }
         }
         let mut days = Vec::new();
-        let mut stamp = None;
+        let mut first = None;
         for (from, to) in runs {
             let run = self.festival_days(
                 &self.calendar.date_of(from)?,
@@ -3788,10 +3788,10 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
                 place,
             )?;
             days.extend(run.value);
-            stamp.get_or_insert(run.provenance);
+            first.get_or_insert(run.provenance);
         }
         let mut provenance =
-            stamp.ok_or_else(|| Error::internal("an ashauch request named no instant"))?;
+            first.ok_or_else(|| Error::internal("an ashauch request named no instant"))?;
         provenance.input_hash = stamp(&AshauchInput {
             table,
             request,
@@ -3863,7 +3863,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
     ) -> Result<Envelope<HouseholdAnswer>, Error> {
         table.check()?;
         household.check()?;
-        let mut stamp = None;
+        let mut first = None;
         let mut observers = Vec::with_capacity(household.observers.len());
         for (index, observer) in household.observers.iter().enumerate() {
             let mut periods: Vec<Ashauch> = Vec::new();
@@ -3872,7 +3872,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
                 let found = self
                     .ashauch(table, &request, place)
                     .map_err(|why| why.under(&format!("observers[{index}]")))?;
-                stamp.get_or_insert(found.provenance);
+                first.get_or_insert(found.provenance);
                 periods.push(found.value);
             }
             let pure_at = periods
@@ -3887,7 +3887,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
             });
         }
         let mut provenance: Provenance =
-            stamp.ok_or_else(|| Error::internal("a checked household named no tie"))?;
+            first.ok_or_else(|| Error::internal("a checked household named no tie"))?;
         provenance.input_hash = stamp(&HouseholdInput {
             table,
             household,
