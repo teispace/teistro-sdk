@@ -145,6 +145,10 @@ name = "leaks"
 required-features = ["builtin-ephemeris"]
 
 [[test]]
+name = "packs"
+required-features = ["signed-packs", "builtin-ephemeris"]
+
+[[test]]
 name = "terrain"
 required-features = ["full", "builtin-ephemeris"]
 
