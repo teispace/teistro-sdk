@@ -12,7 +12,8 @@ the previous release, not by nobody having looked.
 
 ## Unreleased
 
-**Numbers: a followed holiday clause can keep more days (#583).** In a year
+**Numbers: a followed holiday clause can keep more days (#583), and
+`day_series` holds more (#586).** In a year
 without a notice that follows VS 2076's or 2077's, Bhai Tika and Nepal
 Sambat's new year are holidays on their own days when they part from
 Govardhan Puja, and Tamu Lhosar when it parts from the full moon. A year with
@@ -36,6 +37,17 @@ a notice, or one following VS 2078's or later, is unchanged.
   `lexicon` or `lookup` answer has `everyday`: गुरु a teacher, कन्या a girl,
   *Sun*. With no locale asked, a match's `via` now gives one form for each
   locale it may be read in, where a spelling two share was given once.
+- **A day has its godhuli (#586)**: half a ghati each side of sunset, or two
+  ghatis after it, under `panchanga.godhuli`, both from *Muhurta Ganapati*.
+  It is `godhuli` on the day and a `GODHULI` window of `day_series`.
+  Every settings hash moves, the settings gaining `panchanga.godhuli`.
+- **The thirty muhurtas have names (#586)**, a `muhurta` kind in every
+  locale, from *Muhurta Chintamani*. A `MUHURTA` and a `DURMUHURTA` window
+  carry theirs as `member`.
+- **Each hora has a nature (#586)**, by its lord: good under the Moon,
+  Mercury, Jupiter and Venus, bad under the Sun, Mars and Saturn
+  (*Kalaprakasika*).
+- **Nirriti is spelt निर्ऋति** in Hindi, Nepali and Sanskrit, not निऋति.
 
 ## 1.0.0-rc.18
 

@@ -42,6 +42,7 @@
       "amritKalam": "Pratyekanakṣatrasya amṛtakālaṃ cālayati",
       "lagnaTable": "Dinasya lagnasāraṇīm anyalagne nimeṣaiḥ cālayati",
       "durmuhurta": "Pratyekavāsarasya ke muhūrtāḥ durmuhūrtāḥ iti parivartayati",
+      "godhuli": "Sūryāstasamaye godhūleḥ avadhiṃ parivartayati",
       "punyaKala": "Pratyekasaṅkrānteḥ paritaḥ kati ghaṭyaḥ tasyāḥ puṇyakālaḥ iti parivartayati",
       "ritu": "Dinaṃ kasyām ṛtau patati iti māsaṃ yāvat parivartayati",
       "solarMonthStart": "Sauramāsasya tadṛtoḥ ca prathamadinam ekena dinena cālayati",
@@ -235,6 +236,7 @@
       "amritKalam": "Amṛtakālaḥ",
       "lagnaTable": "Lagnasāraṇī",
       "durmuhurta": "Durmuhūrtasāraṇī",
+      "godhuli": "Godhūleḥ avadhiḥ",
       "punyaKala": "Puṇyakālasāraṇī",
       "ritu": "Ṛtugaṇanā",
       "solarMonthStart": "Sauramāsārambhaḥ",
@@ -514,6 +516,11 @@
     "durmuhurtaTable": {
       "MUHURTA_CHINTAMANI": "Muhūrtacintāmaṇiḥ",
       "RAMAN": "Ramaṇaḥ"
+    },
+    "godhuliSpan": {
+      "HALF_GHATI": "Sūryāstāt pūrvaṃ paraṃ ca ardhaghaṭikā",
+      "TWO_GHATIS": "Sūryāstāt paraṃ ghaṭikādvayam",
+      "NONE": "Nāsti"
     },
     "panchakaName": {
       "WEEKDAY": "Vāsarānusāram",

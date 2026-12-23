@@ -25959,6 +25959,739 @@
           "unverified": []
         }
       ]
+    },
+    {
+      "kind": "muhurta",
+      "number": 178,
+      "version": 1,
+      "doc": "The thirty muhurtas of a day, fifteen of the daylight from sunrise and fifteen of the night from sunset, each named for the deity that presides over it (#586). *Muhurta Chintamani* lists them in order (Vivaha Prakarana vv. 50 and 51) and the durmuhurtas are named from the list (v. 52).",
+      "types": {},
+      "attributes": {
+        "is_daytime": "bool",
+        "number": "u8"
+      },
+      "members": [
+        {
+          "key": "GIRISHA",
+          "id": 0,
+          "doc": "The daylight's muhurta 1: Shiva as Girisha",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 1
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Rudra"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "SARPA",
+          "id": 1,
+          "doc": "The daylight's muhurta 2: the serpents (Bhujaga)",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 2
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Sarpa"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "MITRA",
+          "id": 2,
+          "doc": "The daylight's muhurta 3: Mitra",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 3
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Mitra"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "PITRU",
+          "id": 3,
+          "doc": "The daylight's muhurta 4: the fathers",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 4
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Pitri"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "VASU",
+          "id": 4,
+          "doc": "The daylight's muhurta 5: the Vasus",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 5
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Vasu"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "AMBU",
+          "id": 5,
+          "doc": "The daylight's muhurta 6: the waters",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 6
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Vara"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "VISHVEDEVA",
+          "id": 6,
+          "doc": "The daylight's muhurta 7: the Vishvedevas",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 7
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Vishvedeva"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "ABHIJIT",
+          "id": 7,
+          "doc": "The daylight's muhurta 8: Abhijit, about midday",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 8
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Vidhi"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "VIDHATA",
+          "id": 8,
+          "doc": "The daylight's muhurta 9: Brahma as Vidhata",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 9
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Brahma"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "INDRA",
+          "id": 9,
+          "doc": "The daylight's muhurta 10: Indra",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 10
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Indra"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "INDRAGNI",
+          "id": 10,
+          "doc": "The daylight's muhurta 11: Indra and Agni together",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 11
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Indragni"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "NIRRITI",
+          "id": 11,
+          "doc": "The daylight's muhurta 12: Nirriti, the rakshasa",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 12
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Daitya"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "VARUNA",
+          "id": 12,
+          "doc": "The daylight's muhurta 13: Varuna, lord of the waters",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 13
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Varuna"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "ARYAMAN",
+          "id": 13,
+          "doc": "The daylight's muhurta 14: Aryaman",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 14
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Aryaman"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "BHAGA",
+          "id": 14,
+          "doc": "The daylight's muhurta 15: Bhaga",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": true,
+            "number": 15
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 50 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Bhaga"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "SHIVA",
+          "id": 15,
+          "doc": "The night's muhurta 1: Shiva",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 1
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Ishvara"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "AJAPADA",
+          "id": 16,
+          "doc": "The night's muhurta 2: Ajapada, the lord of Purva Bhadrapada",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 2
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Ajapada"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "AHIRBUDHNYA",
+          "id": 17,
+          "doc": "The night's muhurta 3: Ahirbudhnya, the lord of Uttara Bhadrapada",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 3
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Ahirbudhnya"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "PUSHAN",
+          "id": 18,
+          "doc": "The night's muhurta 4: Pushan, the lord of Revati",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 4
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Pushya"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "ASHVIN",
+          "id": 19,
+          "doc": "The night's muhurta 5: the Ashvins, the lords of Ashwini",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 5
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Nasatya"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "YAMA",
+          "id": 20,
+          "doc": "The night's muhurta 6: Yama, the lord of Bharani",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 6
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Yama"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "AGNI",
+          "id": 21,
+          "doc": "The night's muhurta 7: Agni, the lord of Krittika",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 7
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Vahni"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "BRAHMA",
+          "id": 22,
+          "doc": "The night's muhurta 8: Brahma, the lord of Rohini",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 8
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Dhata"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "CHANDRA",
+          "id": 23,
+          "doc": "The night's muhurta 9: the Moon, the lord of Mrigashira",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 9
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Shashi"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "ADITI",
+          "id": 24,
+          "doc": "The night's muhurta 10: Aditi",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 10
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Aditya"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "BRIHASPATI",
+          "id": 25,
+          "doc": "The night's muhurta 11: Brihaspati (Jiva)",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 11
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Guru"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "VISHNU",
+          "id": 26,
+          "doc": "The night's muhurta 12: Vishnu",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 12
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Achyuta"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "ARKA",
+          "id": 27,
+          "doc": "The night's muhurta 13: the Sun (Arka)",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 13
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Arka"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "TVASHTA",
+          "id": 28,
+          "doc": "The night's muhurta 14: Tvashta",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 14
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Tvashta"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        },
+        {
+          "key": "VAYU",
+          "id": 29,
+          "doc": "The night's muhurta 15: Vayu (Marut)",
+          "glyph": null,
+          "aliases": [],
+          "deprecated": false,
+          "attributes": {
+            "is_daytime": false,
+            "number": 15
+          },
+          "sources": [
+            {
+              "text": "Muhurta Chintamani",
+              "ref": "Vivaha Prakarana v. 51 (1906 ed., p. 89, leaf n105)"
+            },
+            {
+              "text": "Brihat Samhita",
+              "ref": "ch. 99, Iyer 1884, Appendix 9: Vayu"
+            }
+          ],
+          "mark": "T",
+          "unverified": []
+        }
+      ]
     }
   ],
   "open_kinds": [

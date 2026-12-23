@@ -1324,6 +1324,10 @@ class FestivalKey(enum.StrEnum):
     MANVADI_PHALGUNA_AMAVASYA = "festival.MANVADI_PHALGUNA_AMAVASYA"
     DASHAIN = "festival.DASHAIN"
     TIHAR = "festival.TIHAR"
+    SORHA_SHRADDHA = "festival.SORHA_SHRADDHA"
+    DURGA_PUJA = "festival.DURGA_PUJA"
+    NAVARATRI = "festival.NAVARATRI"
+    DEEPAWALI = "festival.DEEPAWALI"
 
 
 class FestivalKindKey(enum.StrEnum):
@@ -1524,6 +1528,41 @@ class ModalityKey(enum.StrEnum):
     CHARA = "modality.CHARA"
     STHIRA = "modality.STHIRA"
     DWISWABHAVA = "modality.DWISWABHAVA"
+
+
+class MuhurtaKey(enum.StrEnum):
+    """A `muhurta` as a message names it: the full catalogue key."""
+
+    GIRISHA = "muhurta.GIRISHA"
+    SARPA = "muhurta.SARPA"
+    MITRA = "muhurta.MITRA"
+    PITRU = "muhurta.PITRU"
+    VASU = "muhurta.VASU"
+    AMBU = "muhurta.AMBU"
+    VISHVEDEVA = "muhurta.VISHVEDEVA"
+    ABHIJIT = "muhurta.ABHIJIT"
+    VIDHATA = "muhurta.VIDHATA"
+    INDRA = "muhurta.INDRA"
+    INDRAGNI = "muhurta.INDRAGNI"
+    NIRRITI = "muhurta.NIRRITI"
+    VARUNA = "muhurta.VARUNA"
+    ARYAMAN = "muhurta.ARYAMAN"
+    BHAGA = "muhurta.BHAGA"
+    SHIVA = "muhurta.SHIVA"
+    AJAPADA = "muhurta.AJAPADA"
+    AHIRBUDHNYA = "muhurta.AHIRBUDHNYA"
+    PUSHAN = "muhurta.PUSHAN"
+    ASHVIN = "muhurta.ASHVIN"
+    YAMA = "muhurta.YAMA"
+    AGNI = "muhurta.AGNI"
+    BRAHMA = "muhurta.BRAHMA"
+    CHANDRA = "muhurta.CHANDRA"
+    ADITI = "muhurta.ADITI"
+    BRIHASPATI = "muhurta.BRIHASPATI"
+    VISHNU = "muhurta.VISHNU"
+    ARKA = "muhurta.ARKA"
+    TVASHTA = "muhurta.TVASHTA"
+    VAYU = "muhurta.VAYU"
 
 
 class MuhurtaNatureKey(enum.StrEnum):
@@ -4804,6 +4843,11 @@ class MessagesSdkSettingsValue:
         return MessagesSdkSettingsValueGhatiReckoning(self._r)
 
     @property
+    def godhuli_span(self) -> MessagesSdkSettingsValueGodhuliSpan:
+        """The messages under `godhuliSpan`."""
+        return MessagesSdkSettingsValueGodhuliSpan(self._r)
+
+    @property
     def graha_arudha_exception(self) -> MessagesSdkSettingsValueGrahaArudhaException:
         """The messages under `grahaArudhaException`."""
         return MessagesSdkSettingsValueGrahaArudhaException(self._r)
@@ -6537,6 +6581,26 @@ class MessagesSdkSettingsValueGrahaArudhaException:
         return self._r.render("sdk.settings.value.grahaArudhaException.NONE")
 
 
+class MessagesSdkSettingsValueGodhuliSpan:
+    """The messages under `MessagesSdkSettingsValueGodhuliSpan`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    def half_ghati(self) -> str:
+        """`sdk.settings.value.godhuliSpan.HALF_GHATI`"""
+        return self._r.render("sdk.settings.value.godhuliSpan.HALF_GHATI")
+
+    def none(self) -> str:
+        """`sdk.settings.value.godhuliSpan.NONE`"""
+        return self._r.render("sdk.settings.value.godhuliSpan.NONE")
+
+    def two_ghatis(self) -> str:
+        """`sdk.settings.value.godhuliSpan.TWO_GHATIS`"""
+        return self._r.render("sdk.settings.value.godhuliSpan.TWO_GHATIS")
+
+
 class MessagesSdkSettingsValueGhatiReckoning:
     """The messages under `MessagesSdkSettingsValueGhatiReckoning`, each rendered by its own key."""
 
@@ -7779,6 +7843,10 @@ class MessagesSdkSettingsLabelPanchanga:
         """`sdk.settings.label.panchanga.eclipseVedha`"""
         return self._r.render("sdk.settings.label.panchanga.eclipseVedha")
 
+    def godhuli(self) -> str:
+        """`sdk.settings.label.panchanga.godhuli`"""
+        return self._r.render("sdk.settings.label.panchanga.godhuli")
+
     def lagna_table(self) -> str:
         """`sdk.settings.label.panchanga.lagnaTable`"""
         return self._r.render("sdk.settings.label.panchanga.lagnaTable")
@@ -8552,6 +8620,10 @@ class MessagesSdkSettingsEffectPanchanga:
     def eclipse_vedha(self) -> str:
         """`sdk.settings.effect.panchanga.eclipseVedha`"""
         return self._r.render("sdk.settings.effect.panchanga.eclipseVedha")
+
+    def godhuli(self) -> str:
+        """`sdk.settings.effect.panchanga.godhuli`"""
+        return self._r.render("sdk.settings.effect.panchanga.godhuli")
 
     def lagna_table(self) -> str:
         """`sdk.settings.effect.panchanga.lagnaTable`"""
@@ -10048,6 +10120,11 @@ class MessagesSdkEntity:
     def modality(self) -> MessagesSdkEntityModality:
         """The messages under `modality`."""
         return MessagesSdkEntityModality(self._r)
+
+    @property
+    def muhurta(self) -> MessagesSdkEntityMuhurta:
+        """The messages under `muhurta`."""
+        return MessagesSdkEntityMuhurta(self._r)
 
     @property
     def muhurta_nature(self) -> MessagesSdkEntityMuhurtaNature:
@@ -15683,6 +15760,164 @@ class MessagesSdkEntityMuhurtaNature:
         return self._r.entity("muhurta_nature.UGRA")
 
 
+class MessagesSdkEntityMuhurta:
+    """The messages under `MessagesSdkEntityMuhurta`, each rendered by its own key."""
+
+    def __init__(self, renderer: Renderer) -> None:
+        self._r = renderer
+
+
+    @property
+    def abhijit(self) -> EntityForms:
+        """The forms of `muhurta.ABHIJIT` in the current locale."""
+        return self._r.entity("muhurta.ABHIJIT")
+
+    @property
+    def aditi(self) -> EntityForms:
+        """The forms of `muhurta.ADITI` in the current locale."""
+        return self._r.entity("muhurta.ADITI")
+
+    @property
+    def agni(self) -> EntityForms:
+        """The forms of `muhurta.AGNI` in the current locale."""
+        return self._r.entity("muhurta.AGNI")
+
+    @property
+    def ahirbudhnya(self) -> EntityForms:
+        """The forms of `muhurta.AHIRBUDHNYA` in the current locale."""
+        return self._r.entity("muhurta.AHIRBUDHNYA")
+
+    @property
+    def ajapada(self) -> EntityForms:
+        """The forms of `muhurta.AJAPADA` in the current locale."""
+        return self._r.entity("muhurta.AJAPADA")
+
+    @property
+    def ambu(self) -> EntityForms:
+        """The forms of `muhurta.AMBU` in the current locale."""
+        return self._r.entity("muhurta.AMBU")
+
+    @property
+    def arka(self) -> EntityForms:
+        """The forms of `muhurta.ARKA` in the current locale."""
+        return self._r.entity("muhurta.ARKA")
+
+    @property
+    def aryaman(self) -> EntityForms:
+        """The forms of `muhurta.ARYAMAN` in the current locale."""
+        return self._r.entity("muhurta.ARYAMAN")
+
+    @property
+    def ashvin(self) -> EntityForms:
+        """The forms of `muhurta.ASHVIN` in the current locale."""
+        return self._r.entity("muhurta.ASHVIN")
+
+    @property
+    def bhaga(self) -> EntityForms:
+        """The forms of `muhurta.BHAGA` in the current locale."""
+        return self._r.entity("muhurta.BHAGA")
+
+    @property
+    def brahma(self) -> EntityForms:
+        """The forms of `muhurta.BRAHMA` in the current locale."""
+        return self._r.entity("muhurta.BRAHMA")
+
+    @property
+    def brihaspati(self) -> EntityForms:
+        """The forms of `muhurta.BRIHASPATI` in the current locale."""
+        return self._r.entity("muhurta.BRIHASPATI")
+
+    @property
+    def chandra(self) -> EntityForms:
+        """The forms of `muhurta.CHANDRA` in the current locale."""
+        return self._r.entity("muhurta.CHANDRA")
+
+    @property
+    def girisha(self) -> EntityForms:
+        """The forms of `muhurta.GIRISHA` in the current locale."""
+        return self._r.entity("muhurta.GIRISHA")
+
+    @property
+    def indra(self) -> EntityForms:
+        """The forms of `muhurta.INDRA` in the current locale."""
+        return self._r.entity("muhurta.INDRA")
+
+    @property
+    def indragni(self) -> EntityForms:
+        """The forms of `muhurta.INDRAGNI` in the current locale."""
+        return self._r.entity("muhurta.INDRAGNI")
+
+    @property
+    def mitra(self) -> EntityForms:
+        """The forms of `muhurta.MITRA` in the current locale."""
+        return self._r.entity("muhurta.MITRA")
+
+    @property
+    def nirriti(self) -> EntityForms:
+        """The forms of `muhurta.NIRRITI` in the current locale."""
+        return self._r.entity("muhurta.NIRRITI")
+
+    @property
+    def pitru(self) -> EntityForms:
+        """The forms of `muhurta.PITRU` in the current locale."""
+        return self._r.entity("muhurta.PITRU")
+
+    @property
+    def pushan(self) -> EntityForms:
+        """The forms of `muhurta.PUSHAN` in the current locale."""
+        return self._r.entity("muhurta.PUSHAN")
+
+    @property
+    def sarpa(self) -> EntityForms:
+        """The forms of `muhurta.SARPA` in the current locale."""
+        return self._r.entity("muhurta.SARPA")
+
+    @property
+    def shiva(self) -> EntityForms:
+        """The forms of `muhurta.SHIVA` in the current locale."""
+        return self._r.entity("muhurta.SHIVA")
+
+    @property
+    def tvashta(self) -> EntityForms:
+        """The forms of `muhurta.TVASHTA` in the current locale."""
+        return self._r.entity("muhurta.TVASHTA")
+
+    @property
+    def varuna(self) -> EntityForms:
+        """The forms of `muhurta.VARUNA` in the current locale."""
+        return self._r.entity("muhurta.VARUNA")
+
+    @property
+    def vasu(self) -> EntityForms:
+        """The forms of `muhurta.VASU` in the current locale."""
+        return self._r.entity("muhurta.VASU")
+
+    @property
+    def vayu(self) -> EntityForms:
+        """The forms of `muhurta.VAYU` in the current locale."""
+        return self._r.entity("muhurta.VAYU")
+
+    @property
+    def vidhata(self) -> EntityForms:
+        """The forms of `muhurta.VIDHATA` in the current locale."""
+        return self._r.entity("muhurta.VIDHATA")
+
+    @property
+    def vishnu(self) -> EntityForms:
+        """The forms of `muhurta.VISHNU` in the current locale."""
+        return self._r.entity("muhurta.VISHNU")
+
+    @property
+    def vishvedeva(self) -> EntityForms:
+        """The forms of `muhurta.VISHVEDEVA` in the current locale."""
+        return self._r.entity("muhurta.VISHVEDEVA")
+
+    @property
+    def yama(self) -> EntityForms:
+        """The forms of `muhurta.YAMA` in the current locale."""
+        return self._r.entity("muhurta.YAMA")
+
+
 class MessagesSdkEntityModality:
     """The messages under `MessagesSdkEntityModality`, each rendered by its own key."""
 
@@ -17139,6 +17374,11 @@ class MessagesSdkEntityFestival:
         return self._r.entity("festival.DEEPAMALIKA")
 
     @property
+    def deepawali(self) -> EntityForms:
+        """The forms of `festival.DEEPAWALI` in the current locale."""
+        return self._r.entity("festival.DEEPAWALI")
+
+    @property
     def democracy_day(self) -> EntityForms:
         """The forms of `festival.DEMOCRACY_DAY` in the current locale."""
         return self._r.entity("festival.DEMOCRACY_DAY")
@@ -17237,6 +17477,11 @@ class MessagesSdkEntityFestival:
     def durga_panchami(self) -> EntityForms:
         """The forms of `festival.DURGA_PANCHAMI` in the current locale."""
         return self._r.entity("festival.DURGA_PANCHAMI")
+
+    @property
+    def durga_puja(self) -> EntityForms:
+        """The forms of `festival.DURGA_PUJA` in the current locale."""
+        return self._r.entity("festival.DURGA_PUJA")
 
     @property
     def durga_shashthi(self) -> EntityForms:
@@ -18854,6 +19099,11 @@ class MessagesSdkEntityFestival:
         return self._r.entity("festival.NAVARATRA_ARAMBHA")
 
     @property
+    def navaratri(self) -> EntityForms:
+        """The forms of `festival.NAVARATRI` in the current locale."""
+        return self._r.entity("festival.NAVARATRI")
+
+    @property
     def naya_barsha(self) -> EntityForms:
         """The forms of `festival.NAYA_BARSHA` in the current locale."""
         return self._r.entity("festival.NAYA_BARSHA")
@@ -19527,6 +19777,11 @@ class MessagesSdkEntityFestival:
     def sonam_lhosar(self) -> EntityForms:
         """The forms of `festival.SONAM_LHOSAR` in the current locale."""
         return self._r.entity("festival.SONAM_LHOSAR")
+
+    @property
+    def sorha_shraddha(self) -> EntityForms:
+        """The forms of `festival.SORHA_SHRADDHA` in the current locale."""
+        return self._r.entity("festival.SORHA_SHRADDHA")
 
     @property
     def sorha_shraddha_arambha(self) -> EntityForms:

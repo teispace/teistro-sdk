@@ -11,6 +11,7 @@
 )]
 
 use teistro::catalogue::{BlackoutKind, Calendar};
+use teistro::period::muhurta_of;
 use teistro::quantity::{Altitude, JulianDay, Latitude, Longitude, Place, Utc};
 use teistro::{CalendarDate, Context, Ephemeris, MonthKind, Panchanga, Status, UtcOffset};
 
@@ -723,9 +724,16 @@ fn expected_windows(day: &Panchanga) -> Vec<Expected> {
             part.at,
         );
     }
-    for half in [&day.muhurtas.daylight, &day.muhurtas.night] {
+    let named =
+        |daytime, number| muhurta_of(daytime, number).map(|muhurta| muhurta.full_key().to_owned());
+    for (daytime, half) in [(true, &day.muhurtas.daylight), (false, &day.muhurtas.night)] {
         for (number, at) in (1_u8..).zip(half) {
-            put(WindowKind::Muhurta, None, Some(number), *at);
+            put(
+                WindowKind::Muhurta,
+                named(daytime, number),
+                Some(number),
+                *at,
+            );
         }
     }
     for kaala in &day.kaalas {
@@ -756,11 +764,12 @@ fn expected_windows(day: &Panchanga) -> Vec<Expected> {
     for durmuhurta in &day.durmuhurtas {
         put(
             WindowKind::Durmuhurta,
-            None,
+            named(durmuhurta.is_daytime, durmuhurta.number),
             Some(durmuhurta.number),
             durmuhurta.at,
         );
     }
+    put(WindowKind::Godhuli, None, None, day.godhuli.unwrap());
     for hora in &day.horas {
         put(
             WindowKind::Hora,
@@ -794,14 +803,15 @@ fn expected_windows(day: &Panchanga) -> Vec<Expected> {
 fn holds_natures_counts_and_halves(series: &teistro::DaySeries, day: &Panchanga) {
     use teistro::{VasaCount, WindowKind};
     for window in &series.windows {
-        // A choghadiya's and a kaala's nature is the catalogue's; no other
-        // window carries one.
+        // A choghadiya's and a kaala's nature is the catalogue's and a
+        // hora's its lord's; no other window carries one.
         let natured = matches!(
             window.kind,
             WindowKind::Choghadiya
                 | WindowKind::RahuKaala
                 | WindowKind::Yamaghanda
                 | WindowKind::GulikaKaala
+                | WindowKind::Hora
         );
         assert_eq!(window.nature.is_some(), natured, "{:?}", window.kind);
         // Only a vasa says how it is counted.
@@ -886,6 +896,7 @@ fn the_day_series_is_the_days_own_windows_in_order() {
         WindowKind::Abhijit,
         WindowKind::BrahmaMuhurta,
         WindowKind::Durmuhurta,
+        WindowKind::Godhuli,
         WindowKind::Hora,
         WindowKind::AgniVasa,
         WindowKind::ShivaVasa,
@@ -917,6 +928,8 @@ fn the_day_series_is_the_days_own_windows_in_order() {
     };
     assert_eq!(nature("kaala.RAHU_KAALA"), Some("BAD"));
     assert_eq!(nature("kaala.GULIKA_KAALA"), Some("NEUTRAL"));
+    assert_eq!(nature("graha.JUPITER"), Some("GOOD"));
+    assert_eq!(nature("graha.SATURN"), Some("BAD"));
 }
 
 /// One kind's parts of each day, read straight from the day's answer:

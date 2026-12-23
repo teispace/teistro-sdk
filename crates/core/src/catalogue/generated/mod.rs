@@ -99,6 +99,7 @@ mod saturn_spell;
 mod vela;
 mod nakshatra_symbol;
 mod rule_basis;
+mod muhurta;
 
 pub use kinds::Kind;
 pub use graha::*;
@@ -198,6 +199,7 @@ pub use saturn_spell::*;
 pub use vela::*;
 pub use nakshatra_symbol::*;
 pub use rule_basis::*;
+pub use muhurta::*;
 
 use crate::key::KeyId;
 
@@ -212,6 +214,7 @@ use crate::key::KeyId;
 /// assert_eq!(resolve(Kind::Rule, "SUN"), None);
 /// ```
 #[must_use]
+#[allow(clippy::too_many_lines, reason = "one arm for each kind")]
 pub fn resolve(kind: Kind, key: &str) -> Option<KeyId> {
     match kind {
         Kind::Graha => Graha::from_key(key).map(Graha::key_id),
@@ -311,6 +314,7 @@ pub fn resolve(kind: Kind, key: &str) -> Option<KeyId> {
         Kind::Vela => Vela::from_key(key).map(Vela::key_id),
         Kind::NakshatraSymbol => NakshatraSymbol::from_key(key).map(NakshatraSymbol::key_id),
         Kind::RuleBasis => RuleBasis::from_key(key).map(RuleBasis::key_id),
+        Kind::Muhurta => Muhurta::from_key(key).map(Muhurta::key_id),
         _ => None,
     }
 }
@@ -323,6 +327,7 @@ pub fn resolve(kind: Kind, key: &str) -> Option<KeyId> {
 /// assert_eq!(key_of(Graha::Sun.key_id()), Some("SUN"));
 /// ```
 #[must_use]
+#[allow(clippy::too_many_lines, reason = "one arm for each kind")]
 pub fn key_of(id: KeyId) -> Option<&'static str> {
     match id.kind()? {
         Kind::Graha => Graha::from_id(id.id()).map(Graha::key),
@@ -422,6 +427,7 @@ pub fn key_of(id: KeyId) -> Option<&'static str> {
         Kind::Vela => Vela::from_id(id.id()).map(Vela::key),
         Kind::NakshatraSymbol => NakshatraSymbol::from_id(id.id()).map(NakshatraSymbol::key),
         Kind::RuleBasis => RuleBasis::from_id(id.id()).map(RuleBasis::key),
+        Kind::Muhurta => Muhurta::from_id(id.id()).map(Muhurta::key),
         _ => None,
     }
 }

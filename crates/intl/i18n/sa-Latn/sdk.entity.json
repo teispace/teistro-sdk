@@ -212,8 +212,8 @@
       "iast": "Indra"
     },
     "NIRRITI": {
-      "name": "Niṛti",
-      "prose": "Niṛti",
+      "name": "Nirṛti",
+      "prose": "Nirṛti",
       "iast": "Nirṛti"
     },
     "APAS": {
@@ -10349,6 +10349,158 @@
       "name": "Kālarātriḥ",
       "prose": "Kālarātriḥ",
       "iast": "Kāla-rātri"
+    }
+  },
+  "muhurta": {
+    "GIRISHA": {
+      "name": "Giriśa",
+      "prose": "Giriśa",
+      "iast": "Giriśa"
+    },
+    "SARPA": {
+      "name": "Sarpa",
+      "prose": "Sarpa",
+      "iast": "Sarpa"
+    },
+    "MITRA": {
+      "name": "Mitra",
+      "prose": "Mitra",
+      "iast": "Mitra"
+    },
+    "PITRU": {
+      "name": "Pitṛ",
+      "prose": "Pitṛ",
+      "iast": "Pitṛ"
+    },
+    "VASU": {
+      "name": "Vasu",
+      "prose": "Vasu",
+      "iast": "Vasu"
+    },
+    "AMBU": {
+      "name": "Ambu",
+      "prose": "Ambu",
+      "iast": "Ambu"
+    },
+    "VISHVEDEVA": {
+      "name": "Viśvedeva",
+      "prose": "Viśvedeva",
+      "iast": "Viśvedeva"
+    },
+    "ABHIJIT": {
+      "name": "Abhijit",
+      "prose": "Abhijit",
+      "iast": "Abhijit"
+    },
+    "VIDHATA": {
+      "name": "Vidhātā",
+      "prose": "Vidhātā",
+      "iast": "Vidhātā"
+    },
+    "INDRA": {
+      "name": "Indra",
+      "prose": "Indra",
+      "iast": "Indra"
+    },
+    "INDRAGNI": {
+      "name": "Indrāgni",
+      "prose": "Indrāgni",
+      "iast": "Indrāgni"
+    },
+    "NIRRITI": {
+      "name": "Nirṛti",
+      "prose": "Nirṛti",
+      "iast": "Nirṛti"
+    },
+    "VARUNA": {
+      "name": "Varuṇa",
+      "prose": "Varuṇa",
+      "iast": "Varuṇa"
+    },
+    "ARYAMAN": {
+      "name": "Aryamā",
+      "prose": "Aryamā",
+      "iast": "Aryaman"
+    },
+    "BHAGA": {
+      "name": "Bhaga",
+      "prose": "Bhaga",
+      "iast": "Bhaga"
+    },
+    "SHIVA": {
+      "name": "Śiva",
+      "prose": "Śiva",
+      "iast": "Śiva"
+    },
+    "AJAPADA": {
+      "name": "Ajapāda",
+      "prose": "Ajapāda",
+      "iast": "Ajapāda"
+    },
+    "AHIRBUDHNYA": {
+      "name": "Ahirbudhnya",
+      "prose": "Ahirbudhnya",
+      "iast": "Ahirbudhnya"
+    },
+    "PUSHAN": {
+      "name": "Pūṣā",
+      "prose": "Pūṣā",
+      "iast": "Pūṣan"
+    },
+    "ASHVIN": {
+      "name": "Aśvinīkumāra",
+      "prose": "Aśvinīkumāra",
+      "iast": "Aśvinīkumāra"
+    },
+    "YAMA": {
+      "name": "Yama",
+      "prose": "Yama",
+      "iast": "Yama"
+    },
+    "AGNI": {
+      "name": "Agni",
+      "prose": "Agni",
+      "iast": "Agni"
+    },
+    "BRAHMA": {
+      "name": "Brahmā",
+      "prose": "Brahmā",
+      "iast": "Brahmā"
+    },
+    "CHANDRA": {
+      "name": "Candra",
+      "prose": "Candra",
+      "iast": "Candra"
+    },
+    "ADITI": {
+      "name": "Aditi",
+      "prose": "Aditi",
+      "iast": "Aditi"
+    },
+    "BRIHASPATI": {
+      "name": "Bṛhaspati",
+      "prose": "Bṛhaspati",
+      "iast": "Bṛhaspati"
+    },
+    "VISHNU": {
+      "name": "Viṣṇu",
+      "prose": "Viṣṇu",
+      "iast": "Viṣṇu"
+    },
+    "ARKA": {
+      "name": "Arka",
+      "prose": "Arka",
+      "iast": "Arka"
+    },
+    "TVASHTA": {
+      "name": "Tvaṣṭā",
+      "prose": "Tvaṣṭā",
+      "iast": "Tvaṣṭā"
+    },
+    "VAYU": {
+      "name": "Vāyu",
+      "prose": "Vāyu",
+      "iast": "Vāyu"
     }
   },
   "nakshatra_symbol": {

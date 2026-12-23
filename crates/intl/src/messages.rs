@@ -5480,6 +5480,10 @@ pub mod sdk {
         pub mod modality {
         }
 
+        /// The `muhurta` group.
+        pub mod muhurta {
+        }
+
         /// The `muhurta_nature` group.
         pub mod muhurta_nature {
         }
@@ -11197,6 +11201,31 @@ pub mod sdk {
                     }
                 }
 
+                /// The message `sdk.settings.effect.panchanga.godhuli`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::effect::panchanga::Godhuli;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Godhuli;
+                /// assert_eq!(Godhuli::KEY, "sdk.settings.effect.panchanga.godhuli");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Godhuli;
+
+                impl crate::TypedMessage for Godhuli {
+                    const KEY: &'static str = "sdk.settings.effect.panchanga.godhuli";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
                 /// The message `sdk.settings.effect.panchanga.lagnaTable`.
                 ///
                 /// ```
@@ -14593,6 +14622,31 @@ pub mod sdk {
 
                 impl crate::TypedMessage for EclipseVedha {
                     const KEY: &'static str = "sdk.settings.label.panchanga.eclipseVedha";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.label.panchanga.godhuli`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::label::panchanga::Godhuli;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = Godhuli;
+                /// assert_eq!(Godhuli::KEY, "sdk.settings.label.panchanga.godhuli");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct Godhuli;
+
+                impl crate::TypedMessage for Godhuli {
+                    const KEY: &'static str = "sdk.settings.label.panchanga.godhuli";
                     fn params(&self) -> crate::Params {
                         crate::Params::new()
                     }
@@ -19117,6 +19171,85 @@ pub mod sdk {
 
                 impl crate::TypedMessage for Proportional {
                     const KEY: &'static str = "sdk.settings.value.ghatiReckoning.PROPORTIONAL";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+            }
+
+            /// The `godhuliSpan` group.
+            pub mod godhuli_span {
+                /// The message `sdk.settings.value.godhuliSpan.HALF_GHATI`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::godhuli_span::HalfGhati;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = HalfGhati;
+                /// assert_eq!(HalfGhati::KEY, "sdk.settings.value.godhuliSpan.HALF_GHATI");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct HalfGhati;
+
+                impl crate::TypedMessage for HalfGhati {
+                    const KEY: &'static str = "sdk.settings.value.godhuliSpan.HALF_GHATI";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.value.godhuliSpan.NONE`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::godhuli_span::None;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = None;
+                /// assert_eq!(None::KEY, "sdk.settings.value.godhuliSpan.NONE");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct None;
+
+                impl crate::TypedMessage for None {
+                    const KEY: &'static str = "sdk.settings.value.godhuliSpan.NONE";
+                    fn params(&self) -> crate::Params {
+                        crate::Params::new()
+                    }
+                }
+
+                /// The message `sdk.settings.value.godhuliSpan.TWO_GHATIS`.
+                ///
+                /// ```
+                /// use teistro_intl::messages::sdk::settings::value::godhuli_span::TwoGhatis;
+                /// use teistro_intl::source::Tree;
+                /// use teistro_intl::{Intl, TypedMessage};
+                ///
+                /// let message = TwoGhatis;
+                /// assert_eq!(TwoGhatis::KEY, "sdk.settings.value.godhuliSpan.TWO_GHATIS");
+                /// let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
+                ///     .expect("plural rules for every locale");
+                /// let rendered = intl.render_typed(&message);
+                /// assert!(rendered.warnings.is_empty(), "{:?}", rendered.warnings);
+                /// assert!(!rendered.text.is_empty());
+                /// ```
+                #[derive(Clone, Debug, PartialEq)]
+                pub struct TwoGhatis;
+
+                impl crate::TypedMessage for TwoGhatis {
+                    const KEY: &'static str = "sdk.settings.value.godhuliSpan.TWO_GHATIS";
                     fn params(&self) -> crate::Params {
                         crate::Params::new()
                     }

@@ -657,11 +657,7 @@ evidence in the project that is not another implementation.
   Siddha tables to ship as the default, and whether the recording
   engine's are a published variant or its own. Needs a text, not a
   measurement.
-- **The thirty muhurta names**, which the catalogue wants. Muhurta
-  Chintamani's *Vivaha Prakarana* vv. 50–51 now state them in order
-  (§21.1); what is left is naming them in every shipped locale.
-- **Vijaya muhurta and Godhuli's span** (C400, C401), each waiting on a
-  text (§21); the amrita kalam is built (C399, C677).
+- **Vijaya muhurta** (C400), waiting on a text (§21); the amrita kalam is built (C399, C677).
 - **Whether `panchanga.centre` should default to the profile's frame in
   a profile that says nothing.** The default here is `GEOCENTRIC`
   unconditionally, which is what almanacs do; the alternative — follow
@@ -701,7 +697,8 @@ Venkateshwar Press edition with its Hindi (the Internet Archive's
 leaves n104, n105, n118, n127, n136), Raman's *Muhurtha* (1948, rank 2,
 cited and paraphrased only) and Kalaprakasika (Iyer 1917, public domain).
 Varjyam was already built (C165, `omen::varjyam`); of the other seven,
-five are built here and two wait on a source (C400, C401).
+five are built here, godhuli since (§21.7), and one waits on a source
+(C400).
 
 | period | what it reads | source | built as |
 |---|---|---|---|
@@ -709,7 +706,7 @@ five are built here and two wait on a source (C400, C401).
 | varjyam | each nakshatra's own span | MC *Vivaha* vishaghati verse and table; Raman ch. II p. 15 | `omens.varjyam`, `panchanga.varjyam`, already shipped (C165) |
 | amrita kalam | each nakshatra's own span | Raman's table (C677) | `omens.amrit_kalam`, `panchanga.amrit_kalam` (C399, C677; [`amrit-kalam-and-lagnas.md`](amrit-kalam-and-lagnas.md)) |
 | Vijaya muhurta | a muhurta of the daylight | none in hand | not built (C400) |
-| Godhuli | the Sun's phase at setting, by season | MC *Vivaha* vv. 97–98 (phases, no span) | not built (C401) |
+| Godhuli | the day's sunset | *Muhurta Ganapati*, *Vivaha* v. 253 | `Panchanga::godhuli`, `period::godhuli`, `panchanga.godhuli` (C401; §21.7) |
 | nakshatra shool | the nakshatra | MC *Yatra* v. 10 | `Panchanga::nakshatra_shool`, `omen::nakshatra_shool` (C402) |
 | chandra vasa | the Moon's sign | MC *Yatra* v. 34, the commentary's sign directions | `Panchanga::chandra_vasa`, `omen::chandra_vasa` (C403) |
 | chandrashtama | the Moon's sign | Kalaprakasika pp. 51, 167 | `Panchanga::chandrashtama`, `omen::chandrashtama_of` (C404) |
@@ -747,11 +744,7 @@ make 48-minute muhurtas, so a Sunday's fourteenth runs 13 × 48 = 624 to
 672 minutes after sunrise, 16:24 to 17:12; a Tuesday's night seventh,
 from an 18:00 sunset, runs 6 × 48 = 288 minutes on, 22:48 to 23:36.
 
-The thirty names this needs are the ones §7 and §20 waited on for the
-catalogue, and vv. 50–51 now give them in order. They stay out of the
-catalogue for the reason the state readings give (`state-readings.md`):
-a kind is a key space every shipped locale must name, and the Nepali
-names are not yet vetted.
+The thirty names this needs are the catalogue's `muhurta` kind (§21.7).
 
 ### 21.2 Chandrashtama, chandra vasa and the nakshatra shool
 
@@ -1017,3 +1010,51 @@ English and Nepali; each binding's test holds the week of 15 to 21 June
 2024 at Kathmandu to the four rows, and each parity runner prints the
 spans.
 
+### 21.7 Godhuli, the thirty names and each hora's nature (#586)
+
+**Godhuli.** *Muhurta Ganapati* (Ganapati Raval; Naval Kishore Press,
+1885, leaf 114, read off the page image) gives the time under its own
+heading, *atha godhuli-samayah*. Verse 253 has two spans, both about the
+moment the Sun is half set: half a ghati before it and half a ghati after,
+which the verse calls blessed and good for a wedding; and, *kecit*, "some
+say", two ghatis from the half disc on. `panchanga.godhuli` chooses:
+
+| value | span | whose |
+|---|---|---|
+| `HALF_GHATI`, the default | half a ghati each side of sunset | the text's own |
+| `TWO_GHATIS` | two ghatis after sunset | the reading it reports |
+| `NONE` | none | |
+
+Worked, by hand: a sunset at 18:00 gives 17:48 to 18:12, and 18:00 to
+18:48. The ghatis follow `day.ghati_reckoning`, twenty-four minutes each
+or a thirtieth of the half they lie in. Three things are the SDK's choice:
+
+- **The half setting is the day's own sunset**, under `day.sunrise`, as
+  every other window of the day is reckoned. A profile whose sunset is the
+  upper limb's stands later than the half disc by the time half the disc
+  takes to set, a little over a minute at Kathmandu.
+- **One span all the year.** Verse 254, like *Muhurta Chintamani* vv.
+  97–98, also asks for a phase of the setting by season: the half disc in
+  the hot months, a rayless disc in the cold, the disc wholly set in the
+  rains. Neither gives those phases a span or the rayless disc an
+  altitude, so they are not built.
+- **A day the Sun does not set on has none.**
+
+**The thirty names.** The catalogue's `muhurta` kind holds them in the
+order of *Muhurta Chintamani*, *Vivaha* vv. 50 and 51, each with whether it
+is the daylight's and its number there. The verse numbers the night's
+second to ninth by reference, as the lords of the eight stars from Purva
+Bhadrapada, and a test reads them back from `nakshatra`. Varahamihira's
+list (*Brihat Samhita* ch. 99, Iyer 1884, Appendix 9) gives the same
+deities in the same order under other names (Rudra for Girisha, Ishvara
+for Shiva), and Aditya where the verse has Aditi. Two deities preside
+twice, Shiva and Brahma; the verse's own words keep them apart, Girisha
+and Vidhata by day and Shiva and Brahma by night.
+
+**Each hora's nature.** *Kalaprakasika* (Iyer 1917, p. 178, "The Influence
+of the Hora Lords") says what each lord's hora brings: the Moon
+well-being, Mercury child-birth, Jupiter gain and Venus marriage; the Sun
+danger to life, Mars battle and Saturn fetters. So four are `GOOD` and
+three `BAD`, and none is neutral (C2455). It is the nature of the hora
+alone: what the hora suits, as an act of its lord's weekday, is another
+reading.

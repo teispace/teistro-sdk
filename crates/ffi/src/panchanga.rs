@@ -3365,9 +3365,9 @@ pub unsafe extern "C" fn ts_almanac_sky_state(
 /// `{kind, member?, number?, from, to, daytime, nature?, counted?}` in the
 /// order they begin, `kind` one of `CHOGHADIYA`, `MUHURTA`, `RAHU_KAALA`,
 /// `YAMAGHANDA`, `GULIKA_KAALA`, `ABHIJIT`, `BRAHMA_MUHURTA`,
-/// `DURMUHURTA`, `VARJYAM`, `AMRIT_KALAM`, `HORA`, `VARA_VELA`,
-/// `KAALA_VELA`, `KAALA_RATRI`, `AGNI_VASA`, `SHIVA_VASA`, `CHANDRA_VASA`,
-/// `RAHU_VASA` and `BHADRA_VASA`; `member` a catalogue full key, `nature`
+/// `DURMUHURTA`, `GODHULI`, `VARJYAM`, `AMRIT_KALAM`, `HORA`,
+/// `VARA_VELA`, `KAALA_VELA`, `KAALA_RATRI`, `AGNI_VASA`, `SHIVA_VASA`,
+/// `CHANDRA_VASA`, `RAHU_VASA` and `BHADRA_VASA`; `member` a catalogue full key, `nature`
 /// a `period_nature` key and `counted` how a vasa is counted.
 ///
 /// `request_json` is `{"date", "calendar"?, "latitudeDeg", "longitudeDeg",
