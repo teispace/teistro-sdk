@@ -187,6 +187,18 @@ class TheLibrary(WithLibrary):
         thread = dataclasses.replace(asan, sanitizer="thread")
         self.assertIn("a thread sanitizer build", refuse_build(thread, named=True) or "")
 
+    def test_a_library_of_another_build_is_not_loaded(self) -> None:
+        build = dataclasses.replace(self.teistro.build, sanitizer="", optimised=True)
+        self.assertIsNone(refuse_build(build, named=False))
+        newer = dataclasses.replace(build, abi=build.abi + 1)
+        self.assertIn(f"implements ABI {build.abi + 1}", refuse_build(newer, named=True) or "")
+        other = dataclasses.replace(build, sdk="0.0.1")
+        self.assertIn("the library is SDK 0.0.1", refuse_build(other, named=True) or "")
+        # An unoptimised build is refused where it was only found.
+        slow = dataclasses.replace(build, optimised=False)
+        self.assertIn("an unoptimised build", refuse_build(slow, named=False) or "")
+        self.assertIsNone(refuse_build(slow, named=True))
+
     def test_a_library_that_is_not_there_names_where_it_looked(self) -> None:
         with self.assertRaises(OSError):
             Teistro.open(path="/no/such/library.so")
