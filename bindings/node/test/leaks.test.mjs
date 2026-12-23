@@ -41,6 +41,8 @@ const CYCLES = 500;
 const RUNS = 3;
 /** The cycles a run may spend per new block, where blocks are counted. */
 const BLOCKS_PER = 4;
+/** How many times a run's cycles the run that settles a doubt has. */
+const LONGER = 16;
 
 /** koffi, from where the gate installed it, or `null`. */
 function koffi() {
@@ -137,9 +139,12 @@ async function settle() {
 /**
  * At least one of `RUNS` runs of `cycle` grows the bytes in use within
  * `BUDGET`, or, where blocks are counted, leaves fewer than one new block in
- * `BLOCKS_PER` cycles. A failure names every run's growth and one run's over
- * four times the cycles: a leak grows with the cycles, and what the
- * allocator keeps for itself does not.
+ * `BLOCKS_PER` cycles. Where they are, runs that all read high are settled
+ * by one of `LONGER` times the cycles under the same rule: a leak leaves its
+ * block every cycle however many there are, and what V8 keeps for itself
+ * stops growing. A macOS runner left 1,768 blocks after 500 disposed
+ * contexts and 1,647 after 2,000 (verify 51362196757); 8,000 leave 397 here,
+ * V8's pages and handles by `heap`. A failure names every run's growth.
  */
 async function givesBack(cycle) {
   const run = async (count) => {
@@ -161,11 +166,12 @@ async function givesBack(cycle) {
   const counts = grown.map((one) => one.blocks);
   const blocks = counts.includes(null) ? null : Math.min(...counts);
   if (blocks !== null && blocks * BLOCKS_PER < CYCLES) return;
-  const longer = await run(4 * CYCLES);
+  const longer = await run(LONGER * CYCLES);
+  if (longer.blocks !== null && longer.blocks * BLOCKS_PER < LONGER * CYCLES) return;
   const counted = (one) => (one.blocks === null ? `${one.bytes}` : `${one.bytes} (${one.blocks} blocks)`);
   assert.fail(
     `the bytes in use grew ${grown.map(counted).join(', ')} over ${RUNS} runs of ${CYCLES} cycles ` +
-      `(${Math.floor(least / CYCLES)} a cycle at least), and ${counted(longer)} over ${4 * CYCLES}; ` +
+      `(${Math.floor(least / CYCLES)} a cycle at least), and ${counted(longer)} over ${LONGER * CYCLES}; ` +
       `the budget is ${BUDGET}` +
       (blocks === null ? '' : `, or fewer than one new block in ${BLOCKS_PER} cycles`),
   );
