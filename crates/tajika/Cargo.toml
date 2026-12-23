@@ -18,11 +18,11 @@ publish = false
 schema = ["dep:schemars", "teistro-core/schema", "teistro-dasha/schema"]
 
 [dependencies]
-teistro-astro = { path = "../astro", version = "=1.0.0-rc.16" }
-teistro-core = { path = "../core", version = "=1.0.0-rc.16" }
-teistro-dasha = { path = "../dasha", version = "=1.0.0-rc.16" }
-teistro-port-ephemeris = { path = "../port-ephemeris", version = "=1.0.0-rc.16" }
-teistro-vargas = { path = "../vargas", version = "=1.0.0-rc.16" }
+teistro-astro = { path = "../astro", version = "=1.0.0-rc.17" }
+teistro-core = { path = "../core", version = "=1.0.0-rc.17" }
+teistro-dasha = { path = "../dasha", version = "=1.0.0-rc.17" }
+teistro-port-ephemeris = { path = "../port-ephemeris", version = "=1.0.0-rc.17" }
+teistro-vargas = { path = "../vargas", version = "=1.0.0-rc.17" }
 serde = { version = "1", features = ["derive"] }
 schemars = { version = "1.2", optional = true }
 
