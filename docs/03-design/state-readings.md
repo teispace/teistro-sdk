@@ -354,7 +354,7 @@ before — *every shipped rule carries a reading* — becomes one it can.
   languages. They are Rust enums and not catalogue kinds, so a reading has
   nothing to hang on. `auspicious-kaal` (5) is the same shape smaller:
   Abhijit and Brahma are computed as **fields** on `panchanga::Muhurtas`,
-  and Vijaya and Godhuli are not computed at all. `shadbala-strength` (28)
+  and Vijaya is not computed at all. `shadbala-strength` (28)
   is the shape plus a rule: the Shadbala is computed, the four bands are a
   threshold the corpus does not record, and inventing four would be making
   up a rule rather than migrating one.

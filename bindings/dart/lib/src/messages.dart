@@ -1385,7 +1385,11 @@ enum FestivalKey {
   manvadiPhalgunaPurnima('festival.MANVADI_PHALGUNA_PURNIMA'),
   manvadiPhalgunaAmavasya('festival.MANVADI_PHALGUNA_AMAVASYA'),
   dashain('festival.DASHAIN'),
-  tihar('festival.TIHAR');
+  tihar('festival.TIHAR'),
+  sorhaShraddha('festival.SORHA_SHRADDHA'),
+  durgaPuja('festival.DURGA_PUJA'),
+  navaratri('festival.NAVARATRI'),
+  deepawali('festival.DEEPAWALI');
 
   const FestivalKey(this.key);
 
@@ -1620,6 +1624,43 @@ enum ModalityKey {
   dwiswabhava('modality.DWISWABHAVA');
 
   const ModalityKey(this.key);
+
+  final String key;
+}
+
+enum MuhurtaKey {
+  girisha('muhurta.GIRISHA'),
+  sarpa('muhurta.SARPA'),
+  mitra('muhurta.MITRA'),
+  pitru('muhurta.PITRU'),
+  vasu('muhurta.VASU'),
+  ambu('muhurta.AMBU'),
+  vishvedeva('muhurta.VISHVEDEVA'),
+  abhijit('muhurta.ABHIJIT'),
+  vidhata('muhurta.VIDHATA'),
+  indra('muhurta.INDRA'),
+  indragni('muhurta.INDRAGNI'),
+  nirriti('muhurta.NIRRITI'),
+  varuna('muhurta.VARUNA'),
+  aryaman('muhurta.ARYAMAN'),
+  bhaga('muhurta.BHAGA'),
+  shiva('muhurta.SHIVA'),
+  ajapada('muhurta.AJAPADA'),
+  ahirbudhnya('muhurta.AHIRBUDHNYA'),
+  pushan('muhurta.PUSHAN'),
+  ashvin('muhurta.ASHVIN'),
+  yama('muhurta.YAMA'),
+  agni('muhurta.AGNI'),
+  brahma('muhurta.BRAHMA'),
+  chandra('muhurta.CHANDRA'),
+  aditi('muhurta.ADITI'),
+  brihaspati('muhurta.BRIHASPATI'),
+  vishnu('muhurta.VISHNU'),
+  arka('muhurta.ARKA'),
+  tvashta('muhurta.TVASHTA'),
+  vayu('muhurta.VAYU');
+
+  const MuhurtaKey(this.key);
 
   final String key;
 }
@@ -4374,6 +4415,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get dashamiShraddha => _r.entity('festival.DASHAMI_SHRADDHA');
   EntityForms get dattatreyaJayanti => _r.entity('festival.DATTATREYA_JAYANTI');
   EntityForms get deepamalika => _r.entity('festival.DEEPAMALIKA');
+  EntityForms get deepawali => _r.entity('festival.DEEPAWALI');
   EntityForms get democracyDay => _r.entity('festival.DEMOCRACY_DAY');
   EntityForms get deopatanDeshoddharPuja => _r.entity('festival.DEOPATAN_DESHODDHAR_PUJA');
   EntityForms get deopatanGangamaiRathJatra => _r.entity('festival.DEOPATAN_GANGAMAI_RATH_JATRA');
@@ -4394,6 +4436,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get duraMhaipruNakuma => _r.entity('festival.DURA_MHAIPRU_NAKUMA');
   EntityForms get durgaChaturthi => _r.entity('festival.DURGA_CHATURTHI');
   EntityForms get durgaPanchami => _r.entity('festival.DURGA_PANCHAMI');
+  EntityForms get durgaPuja => _r.entity('festival.DURGA_PUJA');
   EntityForms get durgaShashthi => _r.entity('festival.DURGA_SHASHTHI');
   EntityForms get durvaAshtami => _r.entity('festival.DURVA_ASHTAMI');
   EntityForms get dvaparaYugadi => _r.entity('festival.DVAPARA_YUGADI');
@@ -4717,6 +4760,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get nationalYogaDay => _r.entity('festival.NATIONAL_YOGA_DAY');
   EntityForms get navamiShraddha => _r.entity('festival.NAVAMI_SHRADDHA');
   EntityForms get navaratraArambha => _r.entity('festival.NAVARATRA_ARAMBHA');
+  EntityForms get navaratri => _r.entity('festival.NAVARATRI');
   EntityForms get nayaBarsha => _r.entity('festival.NAYA_BARSHA');
   EntityForms get nepaliArmyDay => _r.entity('festival.NEPALI_ARMY_DAY');
   EntityForms get nepalNursingDay => _r.entity('festival.NEPAL_NURSING_DAY');
@@ -4852,6 +4896,7 @@ final class MessagesSdkEntityFestival {
   EntityForms get socialServiceDay => _r.entity('festival.SOCIAL_SERVICE_DAY');
   EntityForms get somavatiAmavasya => _r.entity('festival.SOMAVATI_AMAVASYA');
   EntityForms get sonamLhosar => _r.entity('festival.SONAM_LHOSAR');
+  EntityForms get sorhaShraddha => _r.entity('festival.SORHA_SHRADDHA');
   EntityForms get sorhaShraddhaArambha => _r.entity('festival.SORHA_SHRADDHA_ARAMBHA');
   EntityForms get sorhaShraddhaSamapti => _r.entity('festival.SORHA_SHRADDHA_SAMAPTI');
   EntityForms get souramanaUgadi => _r.entity('festival.SOURAMANA_UGADI');
@@ -5248,6 +5293,43 @@ final class MessagesSdkEntityModality {
   EntityForms get chara => _r.entity('modality.CHARA');
   EntityForms get dwiswabhava => _r.entity('modality.DWISWABHAVA');
   EntityForms get sthira => _r.entity('modality.STHIRA');
+}
+
+final class MessagesSdkEntityMuhurta {
+  const MessagesSdkEntityMuhurta(this._r);
+
+  final Renderer _r;
+
+  EntityForms get abhijit => _r.entity('muhurta.ABHIJIT');
+  EntityForms get aditi => _r.entity('muhurta.ADITI');
+  EntityForms get agni => _r.entity('muhurta.AGNI');
+  EntityForms get ahirbudhnya => _r.entity('muhurta.AHIRBUDHNYA');
+  EntityForms get ajapada => _r.entity('muhurta.AJAPADA');
+  EntityForms get ambu => _r.entity('muhurta.AMBU');
+  EntityForms get arka => _r.entity('muhurta.ARKA');
+  EntityForms get aryaman => _r.entity('muhurta.ARYAMAN');
+  EntityForms get ashvin => _r.entity('muhurta.ASHVIN');
+  EntityForms get bhaga => _r.entity('muhurta.BHAGA');
+  EntityForms get brahma => _r.entity('muhurta.BRAHMA');
+  EntityForms get brihaspati => _r.entity('muhurta.BRIHASPATI');
+  EntityForms get chandra => _r.entity('muhurta.CHANDRA');
+  EntityForms get girisha => _r.entity('muhurta.GIRISHA');
+  EntityForms get indra => _r.entity('muhurta.INDRA');
+  EntityForms get indragni => _r.entity('muhurta.INDRAGNI');
+  EntityForms get mitra => _r.entity('muhurta.MITRA');
+  EntityForms get nirriti => _r.entity('muhurta.NIRRITI');
+  EntityForms get pitru => _r.entity('muhurta.PITRU');
+  EntityForms get pushan => _r.entity('muhurta.PUSHAN');
+  EntityForms get sarpa => _r.entity('muhurta.SARPA');
+  EntityForms get shiva => _r.entity('muhurta.SHIVA');
+  EntityForms get tvashta => _r.entity('muhurta.TVASHTA');
+  EntityForms get varuna => _r.entity('muhurta.VARUNA');
+  EntityForms get vasu => _r.entity('muhurta.VASU');
+  EntityForms get vayu => _r.entity('muhurta.VAYU');
+  EntityForms get vidhata => _r.entity('muhurta.VIDHATA');
+  EntityForms get vishnu => _r.entity('muhurta.VISHNU');
+  EntityForms get vishvedeva => _r.entity('muhurta.VISHVEDEVA');
+  EntityForms get yama => _r.entity('muhurta.YAMA');
 }
 
 final class MessagesSdkEntityMuhurtaNature {
@@ -6656,6 +6738,7 @@ final class MessagesSdkEntity {
   MessagesSdkEntityLunarEclipseKind get lunarEclipseKind => MessagesSdkEntityLunarEclipseKind(_r);
   MessagesSdkEntityMasa get masa => MessagesSdkEntityMasa(_r);
   MessagesSdkEntityModality get modality => MessagesSdkEntityModality(_r);
+  MessagesSdkEntityMuhurta get muhurta => MessagesSdkEntityMuhurta(_r);
   MessagesSdkEntityMuhurtaNature get muhurtaNature => MessagesSdkEntityMuhurtaNature(_r);
   MessagesSdkEntityMuhurtaRite get muhurtaRite => MessagesSdkEntityMuhurtaRite(_r);
   MessagesSdkEntityMuhurtaYoga get muhurtaYoga => MessagesSdkEntityMuhurtaYoga(_r);
@@ -7163,6 +7246,7 @@ final class MessagesSdkSettingsEffectPanchanga {
   String eclipseHorizon() => _r.render('sdk.settings.effect.panchanga.eclipseHorizon');
   String eclipseShadow() => _r.render('sdk.settings.effect.panchanga.eclipseShadow');
   String eclipseVedha() => _r.render('sdk.settings.effect.panchanga.eclipseVedha');
+  String godhuli() => _r.render('sdk.settings.effect.panchanga.godhuli');
   String lagnaTable() => _r.render('sdk.settings.effect.panchanga.lagnaTable');
   String moonEvents() => _r.render('sdk.settings.effect.panchanga.moonEvents');
   String muhurtaTables() => _r.render('sdk.settings.effect.panchanga.muhurtaTables');
@@ -7447,6 +7531,7 @@ final class MessagesSdkSettingsLabelPanchanga {
   String eclipseHorizon() => _r.render('sdk.settings.label.panchanga.eclipseHorizon');
   String eclipseShadow() => _r.render('sdk.settings.label.panchanga.eclipseShadow');
   String eclipseVedha() => _r.render('sdk.settings.label.panchanga.eclipseVedha');
+  String godhuli() => _r.render('sdk.settings.label.panchanga.godhuli');
   String lagnaTable() => _r.render('sdk.settings.label.panchanga.lagnaTable');
   String moonEvents() => _r.render('sdk.settings.label.panchanga.moonEvents');
   String muhurtaTables() => _r.render('sdk.settings.label.panchanga.muhurtaTables');
@@ -8034,6 +8119,16 @@ final class MessagesSdkSettingsValueGhatiReckoning {
 
   String civil() => _r.render('sdk.settings.value.ghatiReckoning.CIVIL');
   String proportional() => _r.render('sdk.settings.value.ghatiReckoning.PROPORTIONAL');
+}
+
+final class MessagesSdkSettingsValueGodhuliSpan {
+  const MessagesSdkSettingsValueGodhuliSpan(this._r);
+
+  final Renderer _r;
+
+  String halfGhati() => _r.render('sdk.settings.value.godhuliSpan.HALF_GHATI');
+  String none() => _r.render('sdk.settings.value.godhuliSpan.NONE');
+  String twoGhatis() => _r.render('sdk.settings.value.godhuliSpan.TWO_GHATIS');
 }
 
 final class MessagesSdkSettingsValueGrahaArudhaException {
@@ -8791,6 +8886,7 @@ final class MessagesSdkSettingsValue {
   MessagesSdkSettingsValueFirdariaNodes get firdariaNodes => MessagesSdkSettingsValueFirdariaNodes(_r);
   MessagesSdkSettingsValueFrameBias get frameBias => MessagesSdkSettingsValueFrameBias(_r);
   MessagesSdkSettingsValueGhatiReckoning get ghatiReckoning => MessagesSdkSettingsValueGhatiReckoning(_r);
+  MessagesSdkSettingsValueGodhuliSpan get godhuliSpan => MessagesSdkSettingsValueGodhuliSpan(_r);
   MessagesSdkSettingsValueGrahaArudhaException get grahaArudhaException => MessagesSdkSettingsValueGrahaArudhaException(_r);
   MessagesSdkSettingsValueGrahaDivision get grahaDivision => MessagesSdkSettingsValueGrahaDivision(_r);
   MessagesSdkSettingsValueHoraReckoning get horaReckoning => MessagesSdkSettingsValueHoraReckoning(_r);

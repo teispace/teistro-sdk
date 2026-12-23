@@ -291,6 +291,10 @@ pub use teistro_panchanga::omen;
 // the per-sign ghatis and rules that place it, so the window can be found
 // for an entry a consumer holds.
 pub use teistro_panchanga::punya;
+// The periods a day is divided into, with what names and judges each: the
+// thirty muhurtas' names, a hora's nature, and godhuli about a sunset a
+// consumer holds, answered without computing a day.
+pub use teistro_panchanga::period;
 // Which of its day's two sunrises a limb's member held, which is how a
 // patro marks vriddhi and kshaya, and the ghati-pala a day's instants
 // read as: both answered by every almanac day.

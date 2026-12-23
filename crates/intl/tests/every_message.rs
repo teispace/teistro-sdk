@@ -25,7 +25,7 @@ fn renders<M: TypedMessage>(intl: &Intl, message: &M, clean: bool) {
 
 #[test]
 #[rustfmt::skip]
-#[expect(clippy::too_many_lines, reason = "one line a message, 1003 messages")]
+#[expect(clippy::too_many_lines, reason = "one line a message, 1008 messages")]
 fn every_typed_message_renders_from_the_sdk_sources() {
     let intl = Intl::from_tree(&Tree::sdk().expect("the SDK's sources"))
         .expect("plural rules for every locale");
@@ -723,6 +723,7 @@ fn every_typed_message_renders_from_the_sdk_sources() {
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::panchanga::EclipseHorizon, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::panchanga::EclipseShadow, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::panchanga::EclipseVedha, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::effect::panchanga::Godhuli, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::panchanga::LagnaTable, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::panchanga::MoonEvents, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::effect::panchanga::MuhurtaTables, true);
@@ -856,6 +857,7 @@ fn every_typed_message_renders_from_the_sdk_sources() {
     renders(&intl, &teistro_intl::messages::sdk::settings::label::panchanga::EclipseHorizon, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::panchanga::EclipseShadow, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::panchanga::EclipseVedha, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::label::panchanga::Godhuli, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::panchanga::LagnaTable, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::panchanga::MoonEvents, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::label::panchanga::MuhurtaTables, true);
@@ -1028,6 +1030,9 @@ fn every_typed_message_renders_from_the_sdk_sources() {
     renders(&intl, &teistro_intl::messages::sdk::settings::value::frame_bias::None, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::ghati_reckoning::Civil, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::ghati_reckoning::Proportional, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::godhuli_span::HalfGhati, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::godhuli_span::None, true);
+    renders(&intl, &teistro_intl::messages::sdk::settings::value::godhuli_span::TwoGhatis, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::graha_arudha_exception::AsBhavas, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::graha_arudha_exception::None, true);
     renders(&intl, &teistro_intl::messages::sdk::settings::value::graha_division::Equal, true);

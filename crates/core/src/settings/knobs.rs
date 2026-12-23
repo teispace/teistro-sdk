@@ -428,6 +428,17 @@ knob!(
         Raman = "RAMAN" }
 );
 knob!(
+    /// How long godhuli lasts about sunset (`03-design/panchanga-day.md`
+    /// §21.7, crux C401).
+    ///
+    /// *Muhurta Ganapati* (*Vivaha*, v. 253) gives both spans about the
+    /// Sun's half setting: its own, and one it reports of others.
+    GodhuliSpan { /// Half a ghati before and half a ghati after, 24 minutes in all: *Muhurta Ganapati*'s own.
+        HalfGhati = "HALF_GHATI", /// Two ghatis after, 48 minutes: what *Muhurta Ganapati* says some hold.
+        TwoGhatis = "TWO_GHATIS", /// No godhuli.
+        None = "NONE" }
+);
+knob!(
     /// What the panchaka a day holds is named, a printed convention
     /// with no text behind it (`03-design/printed-conventions.md`, crux
     /// C821).

@@ -204,7 +204,7 @@ const VOCABULARIES: [Vocabulary; 10] = [
         "`panchanga::Muhurtas`' two named muhurtas",
         2,
         2,
-        "Vijaya, Godhuli and the Amrit kaal, which the SDK does not compute",
+        "Vijaya, which the SDK does not compute; godhuli and the amrita kalam are fields of the day, not muhurtas",
     ),
     vocabulary(
         "ayurdaya-balarishta",

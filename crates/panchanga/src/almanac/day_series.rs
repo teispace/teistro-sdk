@@ -1,6 +1,6 @@
 //! A day's full series from sunrise to sunrise in one answer (#556,
 //! SR-175): its choghadiya, muhurtas, kaalas, Abhijit and Brahma
-//! muhurta, durmuhurtas, varjyam and amrit kalam, horas, velas and vasas,
+//! muhurta, durmuhurtas, godhuli, varjyam and amrit kalam, horas, velas and vasas,
 //! each a window with its kind, its member, its start and end and its
 //! nature, in the order they begin.
 //!
@@ -18,6 +18,7 @@ use teistro_core::quantity::{JulianDay, Place, Utc};
 use teistro_port_ephemeris::EphemerisProvider;
 
 use super::{Almanac, Panchanga};
+use crate::period::{hora_nature, muhurta_of};
 use crate::span::Span;
 
 /// A day's windows from its sunrise to the next, in the order they begin.
@@ -46,10 +47,9 @@ pub struct DayWindow {
     /// What the window is.
     pub kind: WindowKind,
     /// The catalogue member it is, as a full key (`choghadiya.AMRIT`,
-    /// `graha.MOON` for a hora's lord, `nakshatra.ROHINI` for a varjyam's
+    /// `muhurta.ABHIJIT` for a muhurta and a durmuhurta, `graha.MOON` for a hora's lord, `nakshatra.ROHINI` for a varjyam's
     /// star, `direction.EAST` for a vasa's quarter). Absent where the
-    /// catalogue has no member for it: a muhurta, Abhijit, Brahma
-    /// muhurta and a durmuhurta.
+    /// kind says it all: Abhijit, Brahma muhurta and godhuli.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub member: Option<String>,
     /// Its number in its half, from one, where the day counts one: a
@@ -65,9 +65,9 @@ pub struct DayWindow {
     pub to: JulianDay<Utc>,
     /// Whether it begins in the daylight, between sunrise and sunset.
     pub daytime: bool,
-    /// Its nature where the catalogue gives one (`period_nature`): a
-    /// choghadiya's and a kaala's. Absent for the rest, whose members carry
-    /// none.
+    /// Its nature where a source gives one (`period_nature`): a
+    /// choghadiya's, a kaala's and a hora's, by its lord. Absent for the
+    /// rest, which are given none.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub nature: Option<PeriodNature>,
     /// How a vasa is counted; absent for every other kind.
@@ -105,6 +105,9 @@ pub enum WindowKind {
     BrahmaMuhurta,
     /// A durmuhurta, under `panchanga.durmuhurta`.
     Durmuhurta,
+    /// Godhuli, about sunset, under `panchanga.godhuli`; none under
+    /// `NONE`.
+    Godhuli,
     /// A varjyam, under `panchanga.varjyam`.
     Varjyam,
     /// An amrit kalam, under `panchanga.amrit_kalam`.
@@ -286,6 +289,7 @@ fn divisions(day: &Panchanga, windows: &mut Vec<DayWindow>) {
     for (daytime, half) in [(true, &day.muhurtas.daylight), (false, &day.muhurtas.night)] {
         for (number, at) in (1_u8..).zip(half) {
             windows.push(DayWindow {
+                member: muhurta_key(daytime, number),
                 number: Some(number),
                 ..window(WindowKind::Muhurta, *at, daytime)
             });
@@ -312,13 +316,19 @@ fn divisions(day: &Panchanga, windows: &mut Vec<DayWindow>) {
         windows.push(DayWindow {
             member: Some(hora.lord.full_key().to_owned()),
             number: Some(hora.number),
+            nature: hora_nature(hora.lord),
             ..window(WindowKind::Hora, at, hora.start.get() < sunset)
         });
     }
 }
 
-/// The named windows: Abhijit, Brahma muhurta, the durmuhurtas and the
-/// velas.
+/// The full key of a half's muhurta by its number.
+fn muhurta_key(daytime: bool, number: u8) -> Option<String> {
+    muhurta_of(daytime, number).map(|muhurta| muhurta.full_key().to_owned())
+}
+
+/// The named windows: Abhijit, Brahma muhurta, the durmuhurtas, godhuli
+/// and the velas.
 fn named(day: &Panchanga, windows: &mut Vec<DayWindow>) {
     if let Some(at) = day
         .muhurtas
@@ -332,9 +342,17 @@ fn named(day: &Panchanga, windows: &mut Vec<DayWindow>) {
     }
     for durmuhurta in &day.durmuhurtas {
         windows.push(DayWindow {
+            member: muhurta_key(durmuhurta.is_daytime, durmuhurta.number),
             number: Some(durmuhurta.number),
             ..window(WindowKind::Durmuhurta, durmuhurta.at, durmuhurta.is_daytime)
         });
+    }
+    if let Some(at) = day.godhuli {
+        windows.push(window(
+            WindowKind::Godhuli,
+            at,
+            at.from.get() < day.day.sunset.get(),
+        ));
     }
     for vela in &day.velas {
         let kind = match vela.vela {

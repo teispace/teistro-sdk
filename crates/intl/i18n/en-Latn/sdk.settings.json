@@ -42,6 +42,7 @@
       "amritKalam": "Moves each nakshatra's amrita kalam window",
       "lagnaTable": "Moves the day's lagna table to another ascendant, by minutes",
       "durmuhurta": "Changes which muhurtas of each weekday are durmuhurtas",
+      "godhuli": "Changes how long godhuli lasts about sunset",
       "punyaKala": "Changes how many ghatis around each sankranti are its punya kala",
       "ritu": "Changes which season a day falls in, by up to a month",
       "solarMonthStart": "Moves a solar month's first day, and its season's, by a day",
@@ -235,6 +236,7 @@
       "amritKalam": "Amrit kalam",
       "lagnaTable": "Lagna table",
       "durmuhurta": "Durmuhurta table",
+      "godhuli": "Godhuli's span",
       "punyaKala": "Punya kala table",
       "ritu": "Ritu reckoning",
       "solarMonthStart": "Start of the solar month",
@@ -514,6 +516,11 @@
     "durmuhurtaTable": {
       "MUHURTA_CHINTAMANI": "Muhurta Chintamani",
       "RAMAN": "Raman"
+    },
+    "godhuliSpan": {
+      "HALF_GHATI": "Half a ghati each side of sunset",
+      "TWO_GHATIS": "Two ghatis after sunset",
+      "NONE": "None"
     },
     "panchakaName": {
       "WEEKDAY": "By weekday",

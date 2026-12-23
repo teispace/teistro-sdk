@@ -18,11 +18,12 @@
 //! SDK already has.
 
 use serde::{Deserialize, Serialize};
-use teistro_core::catalogue::{Choghadiya, Gowri, Graha, Kaala, Vara, Vela};
+use teistro_core::catalogue::{Choghadiya, Gowri, Graha, Kaala, Muhurta, PeriodNature, Vara, Vela};
 use teistro_core::error::Error;
 use teistro_core::interval::Interval;
 use teistro_core::quantity::{JulianDay, Utc};
-use teistro_core::settings::DurmuhurtaTable;
+use teistro_core::settings::{DurmuhurtaTable, GodhuliSpan};
+use teistro_time::ghati::Reckoning;
 
 /// The eighths an inauspicious period may take.
 const EIGHTHS: u16 = 8;
@@ -494,6 +495,113 @@ pub fn muhurtas(
     }
 }
 
+/// The muhurta a half's number names, one to fifteen: the daylight's from
+/// sunrise or the night's from sunset (*Muhurta Chintamani*, *Vivaha
+/// Prakarana* vv. 50 and 51; `03-design/panchanga-day.md` §21.7).
+///
+/// ```
+/// use teistro_core::catalogue::Muhurta;
+/// use teistro_panchanga::period::muhurta_of;
+///
+/// assert_eq!(muhurta_of(true, 8), Some(Muhurta::Abhijit));
+/// assert_eq!(muhurta_of(false, 1), Some(Muhurta::Shiva));
+/// assert_eq!(muhurta_of(true, 16), None);
+/// ```
+#[must_use]
+pub fn muhurta_of(is_daytime: bool, number: u8) -> Option<Muhurta> {
+    Muhurta::ALL.iter().copied().find(|muhurta| {
+        let is = muhurta.attributes();
+        is.is_daytime == is_daytime && is.number == number
+    })
+}
+
+/// A hora's nature, by its lord: good under the Moon, Mercury, Jupiter and
+/// Venus, bad under the Sun, Mars and Saturn (*Kalaprakasika*, Iyer 1917,
+/// p. 178, "The Influence of the Hora Lords"; crux C2455). None for a
+/// graha that rules no hora.
+///
+/// ```
+/// use teistro_core::catalogue::{Graha, PeriodNature};
+/// use teistro_panchanga::period::hora_nature;
+///
+/// assert_eq!(hora_nature(Graha::Jupiter), Some(PeriodNature::Good));
+/// assert_eq!(hora_nature(Graha::Saturn), Some(PeriodNature::Bad));
+/// assert_eq!(hora_nature(Graha::Rahu), None);
+/// ```
+#[must_use]
+pub const fn hora_nature(lord: Graha) -> Option<PeriodNature> {
+    match lord {
+        // Well-being, child-birth, gain and marriage.
+        Graha::Moon | Graha::Mercury | Graha::Jupiter | Graha::Venus => Some(PeriodNature::Good),
+        // Danger to life, battle and fetters.
+        Graha::Sun | Graha::Mars | Graha::Saturn => Some(PeriodNature::Bad),
+        _ => None,
+    }
+}
+
+/// Godhuli, the dusk when the cattle come home, about the sunset between a
+/// daylight and its night: *Muhurta Ganapati* (*Vivaha*, v. 253) gives half
+/// a ghati each side of the Sun's half setting, and says some hold two
+/// ghatis after it (`03-design/panchanga-day.md` §21.7, crux C401).
+///
+/// The ghatis are twenty-four minutes, or under a proportional reckoning a
+/// thirtieth of the half they lie in. None under [`GodhuliSpan::None`], and
+/// where a half it reads has no arc.
+///
+/// ```
+/// use teistro_core::interval::Interval;
+/// use teistro_core::settings::GodhuliSpan;
+/// use teistro_panchanga::period::godhuli;
+/// use teistro_time::ghati::Reckoning;
+///
+/// // Sunset at 6 p.m. on day 100: 5:48 to 6:12 p.m.
+/// let (daylight, night) = (Interval::literal(100.25, 100.75), Interval::literal(100.75, 101.25));
+/// let at = godhuli(daylight, night, GodhuliSpan::HalfGhati, Reckoning::Civil)?.ok_or("a sunset")?;
+/// assert!((at.from.get() - (100.75 - 12.0 / 1440.0)).abs() < 1e-9);
+/// assert!((at.to.get() - (100.75 + 12.0 / 1440.0)).abs() < 1e-9);
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+///
+/// # Errors
+///
+/// [`Error`] `UNSUPPORTED` for a span this version does not know, naming
+/// the setting `panchanga.godhuli`.
+pub fn godhuli(
+    daylight: Interval,
+    night: Interval,
+    span: GodhuliSpan,
+    reckoning: Reckoning,
+) -> Result<Option<Interval>, Error> {
+    let (before, after) = match span {
+        GodhuliSpan::HalfGhati => (0.5, 0.5),
+        GodhuliSpan::TwoGhatis => (0.0, 2.0),
+        GodhuliSpan::None => return Ok(None),
+        other => {
+            return Err(Error::unsupported(format!(
+                "the panchanga does not know the godhuli span {other}; it knows {}",
+                GodhuliSpan::ALL
+                    .iter()
+                    .map(|known| known.key())
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ))
+            .with_field("panchanga.godhuli"));
+        }
+    };
+    let ghati = |half: Interval| match reckoning {
+        Reckoning::Civil => Some(1.0 / 60.0),
+        Reckoning::Proportional => (!half.is_empty()).then(|| half.days() / 30.0),
+    };
+    let sunset = daylight.to.get();
+    let (Some(day_ghati), Some(night_ghati)) = (ghati(daylight), ghati(night)) else {
+        return Ok(None);
+    };
+    Ok(Some(Interval {
+        from: JulianDay::try_new(sunset - before * day_ghati)?,
+        to: JulianDay::try_new(sunset + after * night_ghati)?,
+    }))
+}
+
 /// The choghadiya running at an instant, if one is.
 ///
 /// ```
@@ -766,12 +874,13 @@ mod tests {
 
     use super::{
         DAY_STEP, NIGHT_START, NIGHT_STEP, choghadiya, choghadiya_at, choghadiya_of, durmuhurtas,
-        is_inauspicious, kaalas, muhurtas, walk, walk_vara,
+        godhuli, is_inauspicious, kaalas, muhurta_of, muhurtas, walk, walk_vara,
     };
-    use teistro_core::catalogue::{Choghadiya, Graha, Kaala, Vara};
+    use teistro_core::catalogue::{Choghadiya, Deity, Graha, Kaala, Muhurta, Nakshatra, Vara};
     use teistro_core::interval::Interval;
     use teistro_core::quantity::{JulianDay, Utc};
-    use teistro_core::settings::DurmuhurtaTable;
+    use teistro_core::settings::{DurmuhurtaTable, GodhuliSpan};
+    use teistro_time::ghati::Reckoning;
 
     fn daylight() -> Interval {
         Interval::literal(100.0, 100.5)
@@ -1018,6 +1127,104 @@ mod tests {
         assert_eq!(found[1].at, day.night[6]);
         assert!(!found[1].is_daytime);
         assert!((found[1].at.from.get() - 100.7).abs() < 1e-12);
+    }
+
+    /// *Muhurta Ganapati*'s two spans, by hand: from a 6 p.m. sunset,
+    /// 5:48 to 6:12 and 6:00 to 6:48; a proportional ghati is a thirtieth
+    /// of its half, so a ten-hour day's half ghati is ten minutes.
+    #[test]
+    fn godhuli_is_the_verses_span_about_sunset() {
+        let minutes = |at: Interval, sunset: f64| {
+            [at.from, at.to].map(|end| ((end.get() - sunset) * 1440.0 * 1e4).round() / 1e4)
+        };
+        let (daylight, night) = (
+            Interval::literal(100.25, 100.75),
+            Interval::literal(100.75, 101.25),
+        );
+        let civil = |span| godhuli(daylight, night, span, Reckoning::Civil).unwrap();
+        assert_eq!(
+            minutes(civil(GodhuliSpan::HalfGhati).unwrap(), 100.75),
+            [-12.0, 12.0]
+        );
+        assert_eq!(
+            minutes(civil(GodhuliSpan::TwoGhatis).unwrap(), 100.75),
+            [0.0, 48.0]
+        );
+        assert_eq!(civil(GodhuliSpan::None), None);
+        // Ten hours of day and fourteen of night.
+        let sunset = 100.25 + 10.0 / 24.0;
+        let short = Interval::literal(100.25, sunset);
+        let long = Interval::literal(sunset, 101.25);
+        let share = |night| {
+            godhuli(
+                short,
+                night,
+                GodhuliSpan::HalfGhati,
+                Reckoning::Proportional,
+            )
+        };
+        assert_eq!(
+            minutes(share(long).unwrap().unwrap(), sunset),
+            [-10.0, 14.0]
+        );
+        // A night past the coverage divides into no ghatis.
+        assert_eq!(share(Interval::literal(sunset, sunset)).unwrap(), None);
+    }
+
+    /// The names against the verses that use them: v. 52 censures each
+    /// vara's muhurtas by name, and v. 51 gives the night's second to
+    /// ninth as the lords of the eight stars from Purva Bhadrapada.
+    #[test]
+    fn the_thirty_names_are_the_verses() {
+        assert_eq!(Muhurta::ALL.len(), 30);
+        for (is_daytime, half) in [(true, &Muhurta::ALL[..15]), (false, &Muhurta::ALL[15..])] {
+            for (number, muhurta) in (1_u8..).zip(half) {
+                assert_eq!(muhurta_of(is_daytime, number), Some(*muhurta));
+            }
+        }
+        let censured = |vara| {
+            let day = muhurtas(
+                Interval::literal(100.25, 100.75),
+                Interval::literal(100.75, 101.25),
+                None,
+                vara,
+            );
+            durmuhurtas(&day, vara, DurmuhurtaTable::MuhurtaChintamani)
+                .unwrap()
+                .iter()
+                .filter_map(|found| muhurta_of(found.is_daytime, found.number))
+                .collect::<Vec<_>>()
+        };
+        for (vara, names) in [
+            (Vara::Ravivara, &[Muhurta::Aryaman][..]),
+            (Vara::Somavara, &[Muhurta::Vidhata, Muhurta::Nirriti]),
+            (Vara::Mangalavara, &[Muhurta::Pitru, Muhurta::Agni]),
+            (Vara::Budhavara, &[Muhurta::Abhijit]),
+            (Vara::Guruvara, &[Muhurta::Ambu, Muhurta::Nirriti]),
+            (Vara::Shukravara, &[Muhurta::Pitru, Muhurta::Vidhata]),
+            (Vara::Shanivara, &[Muhurta::Girisha, Muhurta::Sarpa]),
+        ] {
+            assert_eq!(censured(vara), names, "{vara:?}");
+        }
+        // Each lord by what it is, for the catalogue spells a few apart.
+        let lords = (0..8).map(|step| {
+            let star = Nakshatra::ALL[(24 + step) % 27];
+            star.attributes().deity
+        });
+        let named = [
+            (Muhurta::Ajapada, Deity::AjaEkapada),
+            (Muhurta::Ahirbudhnya, Deity::Ahirbudhnya),
+            (Muhurta::Pushan, Deity::Pushan),
+            (Muhurta::Ashvin, Deity::AshwiniKumara),
+            (Muhurta::Yama, Deity::Yama),
+            (Muhurta::Agni, Deity::Agni),
+            (Muhurta::Brahma, Deity::Brahma),
+            (Muhurta::Chandra, Deity::Soma),
+        ];
+        for ((number, lord), (muhurta, deity)) in (2_u8..).zip(lords).zip(named) {
+            assert_eq!(muhurta_of(false, number), Some(muhurta));
+            assert_eq!(deity, lord, "the night's {number}");
+        }
     }
 
     #[test]

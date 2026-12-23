@@ -42,7 +42,7 @@ use teistro_port_ephemeris::{Body, EphemerisProvider, Frame, Horizon, HorizonEve
 use teistro_time::ghati::{self, GhatiPala};
 use teistro_time::hora::{self, Hora};
 use teistro_time::local_day::{
-    Carried, LocalDay, local_day, local_day_carrying, local_day_lit, local_midnight,
+    Carried, DayState, LocalDay, local_day, local_day_carrying, local_day_lit, local_midnight,
     within_coverage,
 };
 
@@ -138,6 +138,11 @@ pub struct Panchanga {
     /// The day's censured muhurtas under `panchanga.durmuhurta`, in the
     /// order they run (`03-design/panchanga-day.md` §21, crux C398).
     pub durmuhurtas: Vec<Durmuhurta>,
+    /// Godhuli, the dusk of the returning cows, about the day's sunset
+    /// under `panchanga.godhuli`: absent under `NONE`, and on a day the
+    /// Sun does not set.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub godhuli: Option<Interval>,
     /// The lunar month, under both conventions.
     pub month: LunarMonth,
     /// What the Moon did.
@@ -4466,6 +4471,15 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
         memo.day = Some((fixed, day.clone()));
         let muhurtas = period::muhurtas(daylight, night, previous_night, day.vara);
         let durmuhurtas = period::durmuhurtas(&muhurtas, day.vara, settings.panchanga.durmuhurta)?;
+        let godhuli = match day.state {
+            DayState::Normal => period::godhuli(
+                daylight,
+                night,
+                settings.panchanga.godhuli,
+                settings.day.ghati_reckoning.try_into()?,
+            )?,
+            DayState::Polar { .. } => None,
+        };
         let month = self.month(&longitudes, window, &limbs.tithi, (zodiac, frame), memo)?;
         // The Moon's own day reads geocentric longitudes, which are the
         // range's crossings' source unless the almanac is topocentric.
@@ -4501,6 +4515,7 @@ impl<'a, P: EphemerisProvider + ?Sized> Almanac<'a, P> {
                 horas,
                 muhurtas,
                 durmuhurtas,
+                godhuli,
                 month,
                 moon,
                 sun,

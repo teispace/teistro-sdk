@@ -16,13 +16,13 @@ use super::knobs::{
     Coordinates, CrescentCriterion, CrescentZone, DayBoundary, DayLordDay, DecennialDivision,
     DeltaT, DigKendras, Drekkana, Drik, DstGap, DstOverlap, DualLord, DurmuhurtaTable,
     EclipseShadow, EclipseVedha, EightKarakaOrder, Ekadhipatya, Equinox, FestivalObserver,
-    FirdariaNodes, FrameBias, GhatiReckoning, GrahaArudhaException, GrahaDivision, HoraReckoning,
-    IshtaKashta, KaalaLords, KalachakraAfterNinth, KalachakraBalance, KalachakraMembership,
-    KiratYeleEpoch, Kranti, LuminaryCheshta, LunarMonth, MaranaSaturn, MaranaVenus,
-    MoonBinduFromJupiter, MoonEvents, MoonPaksha, Naisargika, NaisargikaDivision, NakshatraScheme,
-    Nathonnatha, Node, NodeAspects, NodeCoLordship, NodeObstruction, NodeRulers, NodeVedha,
-    Nutation, OverridePolicy, PanchakaName, PanchakaStart, Planets, PolarDayPolicy, PolarPolicy,
-    Positions, PreDawnNight, Precession, PunyaKalaTable, PushkaraBhaga, RashiStart,
+    FirdariaNodes, FrameBias, GhatiReckoning, GodhuliSpan, GrahaArudhaException, GrahaDivision,
+    HoraReckoning, IshtaKashta, KaalaLords, KalachakraAfterNinth, KalachakraBalance,
+    KalachakraMembership, KiratYeleEpoch, Kranti, LuminaryCheshta, LunarMonth, MaranaSaturn,
+    MaranaVenus, MoonBinduFromJupiter, MoonEvents, MoonPaksha, Naisargika, NaisargikaDivision,
+    NakshatraScheme, Nathonnatha, Node, NodeAspects, NodeCoLordship, NodeObstruction, NodeRulers,
+    NodeVedha, Nutation, OverridePolicy, PanchakaName, PanchakaStart, Planets, PolarDayPolicy,
+    PolarPolicy, Positions, PreDawnNight, Precession, PunyaKalaTable, PushkaraBhaga, RashiStart,
     ReleasingSharedSign, RequiredRupas, RetrogradeRejection, RituReckoning, RulingCount,
     SamvatsaraCount, Saptavargaja, SayanadiGhatis, SayanadiNodes, SeedOverflow, SevenKarakaOrder,
     ShantaSign, ShivaVasaReading, Shodhana, SiderealTime, SolarMonthStart, StrongestGraha,
@@ -379,6 +379,13 @@ pub(crate) const ROOT_SOURCES: &[Citation] = &[
         Source::new(
             "Muhurta Chintamani",
             "Vivaha Prakarana vv. 50 to 52 (1906 ed., p. 89); crux C398",
+        ),
+    ),
+    Citation::new(
+        "panchanga.godhuli",
+        Source::new(
+            "Muhurta Ganapati",
+            "Vivaha v. 253 (1885 ed., leaf 114); crux C401",
         ),
     ),
     Citation::new(
@@ -1147,6 +1154,9 @@ fn root_panchanga() -> Panchanga {
         // Muhurta Chintamani's, the Sanskrit Raman's list departs from
         // (crux C398).
         durmuhurta: DurmuhurtaTable::MuhurtaChintamani,
+        // Muhurta Ganapati's own span, not the one it reports of others
+        // (crux C401).
+        godhuli: GodhuliSpan::HalfGhati,
         // The Dharmasindhu's, the rank-1 nibandha the solar month's
         // day is already placed by (crux C752).
         punya_kala: PunyaKalaTable::Dharmasindhu,

@@ -10431,6 +10431,158 @@
       "iast": "Kāla-rātri"
     }
   },
+  "muhurta": {
+    "GIRISHA": {
+      "name": "Girisha",
+      "prose": "Girisha",
+      "iast": "Giriśa"
+    },
+    "SARPA": {
+      "name": "Sarpa",
+      "prose": "Sarpa",
+      "iast": "Sarpa"
+    },
+    "MITRA": {
+      "name": "Mitra",
+      "prose": "Mitra",
+      "iast": "Mitra"
+    },
+    "PITRU": {
+      "name": "Pitru",
+      "prose": "Pitru",
+      "iast": "Pitṛ"
+    },
+    "VASU": {
+      "name": "Vasu",
+      "prose": "Vasu",
+      "iast": "Vasu"
+    },
+    "AMBU": {
+      "name": "Ambu",
+      "prose": "Ambu",
+      "iast": "Ambu"
+    },
+    "VISHVEDEVA": {
+      "name": "Vishwadeva",
+      "prose": "Vishwadeva",
+      "iast": "Viśvedeva"
+    },
+    "ABHIJIT": {
+      "name": "Abhijit",
+      "prose": "Abhijit",
+      "iast": "Abhijit"
+    },
+    "VIDHATA": {
+      "name": "Vidhata",
+      "prose": "Vidhata",
+      "iast": "Vidhātā"
+    },
+    "INDRA": {
+      "name": "Indra",
+      "prose": "Indra",
+      "iast": "Indra"
+    },
+    "INDRAGNI": {
+      "name": "Indragni",
+      "prose": "Indragni",
+      "iast": "Indrāgni"
+    },
+    "NIRRITI": {
+      "name": "Nirriti",
+      "prose": "Nirriti",
+      "iast": "Nirṛti"
+    },
+    "VARUNA": {
+      "name": "Varuna",
+      "prose": "Varuna",
+      "iast": "Varuṇa"
+    },
+    "ARYAMAN": {
+      "name": "Aryaman",
+      "prose": "Aryaman",
+      "iast": "Aryaman"
+    },
+    "BHAGA": {
+      "name": "Bhaga",
+      "prose": "Bhaga",
+      "iast": "Bhaga"
+    },
+    "SHIVA": {
+      "name": "Shiva",
+      "prose": "Shiva",
+      "iast": "Śiva"
+    },
+    "AJAPADA": {
+      "name": "Ajapada",
+      "prose": "Ajapada",
+      "iast": "Ajapāda"
+    },
+    "AHIRBUDHNYA": {
+      "name": "Ahirbudhnya",
+      "prose": "Ahirbudhnya",
+      "iast": "Ahirbudhnya"
+    },
+    "PUSHAN": {
+      "name": "Pusha",
+      "prose": "Pusha",
+      "iast": "Pūṣan"
+    },
+    "ASHVIN": {
+      "name": "Ashwini Kumars",
+      "prose": "Ashwini Kumars",
+      "iast": "Aśvinīkumāra"
+    },
+    "YAMA": {
+      "name": "Yama",
+      "prose": "Yama",
+      "iast": "Yama"
+    },
+    "AGNI": {
+      "name": "Agni",
+      "prose": "Agni",
+      "iast": "Agni"
+    },
+    "BRAHMA": {
+      "name": "Brahma",
+      "prose": "Brahma",
+      "iast": "Brahmā"
+    },
+    "CHANDRA": {
+      "name": "Chandra",
+      "prose": "Chandra",
+      "iast": "Candra"
+    },
+    "ADITI": {
+      "name": "Aditi",
+      "prose": "Aditi",
+      "iast": "Aditi"
+    },
+    "BRIHASPATI": {
+      "name": "Brihaspati",
+      "prose": "Brihaspati",
+      "iast": "Bṛhaspati"
+    },
+    "VISHNU": {
+      "name": "Vishnu",
+      "prose": "Vishnu",
+      "iast": "Viṣṇu"
+    },
+    "ARKA": {
+      "name": "Arka",
+      "prose": "Arka",
+      "iast": "Arka"
+    },
+    "TVASHTA": {
+      "name": "Tvashta",
+      "prose": "Tvashta",
+      "iast": "Tvaṣṭā"
+    },
+    "VAYU": {
+      "name": "Vayu",
+      "prose": "Vayu",
+      "iast": "Vāyu"
+    }
+  },
   "nakshatra_symbol": {
     "HORSE_HEAD": {
       "name": "Horse's head",

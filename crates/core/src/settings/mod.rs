@@ -54,13 +54,13 @@ pub use knobs::{
     Coordinates, CrescentCriterion, CrescentZone, DayBoundary, DayLordDay, DecennialDivision,
     DeltaT, DigKendras, Dip, Drekkana, Drik, DstGap, DstOverlap, DualLord, DurmuhurtaTable,
     EclipseShadow, EclipseVedha, EightKarakaOrder, Ekadhipatya, Equinox, FestivalObserver,
-    FirdariaNodes, FrameBias, GhatiReckoning, GrahaArudhaException, GrahaDivision, HoraReckoning,
-    IshtaKashta, KaalaLords, KalachakraAfterNinth, KalachakraBalance, KalachakraMembership,
-    KiratYeleEpoch, Kranti, LuminaryCheshta, LunarMonth, MaranaSaturn, MaranaVenus,
-    MoonBinduFromJupiter, MoonEvents, MoonPaksha, Naisargika, NaisargikaDivision, NakshatraScheme,
-    Nathonnatha, Node, NodeAspects, NodeCoLordship, NodeObstruction, NodeRulers, NodeVedha,
-    Nutation, OverridePolicy, PanchakaName, PanchakaStart, Planets, PolarDayPolicy, PolarPolicy,
-    Positions, PreDawnNight, Precession, PunyaKalaTable, PushkaraBhaga, RashiStart,
+    FirdariaNodes, FrameBias, GhatiReckoning, GodhuliSpan, GrahaArudhaException, GrahaDivision,
+    HoraReckoning, IshtaKashta, KaalaLords, KalachakraAfterNinth, KalachakraBalance,
+    KalachakraMembership, KiratYeleEpoch, Kranti, LuminaryCheshta, LunarMonth, MaranaSaturn,
+    MaranaVenus, MoonBinduFromJupiter, MoonEvents, MoonPaksha, Naisargika, NaisargikaDivision,
+    NakshatraScheme, Nathonnatha, Node, NodeAspects, NodeCoLordship, NodeObstruction, NodeRulers,
+    NodeVedha, Nutation, OverridePolicy, PanchakaName, PanchakaStart, Planets, PolarDayPolicy,
+    PolarPolicy, Positions, PreDawnNight, Precession, PunyaKalaTable, PushkaraBhaga, RashiStart,
     RefractionFormula, ReleasingSharedSign, RequiredRupas, RetrogradeRejection, RisingLatitude,
     RituReckoning, RulingCount, SamvatsaraCount, Saptavargaja, SayanadiGhatis, SayanadiNodes,
     SeedOverflow, SevenKarakaOrder, ShantaSign, ShivaVasaReading, Shodhana, SiderealTime,
@@ -1311,6 +1311,8 @@ group!(
         /// Which muhurtas of each weekday are censured, the durmuhurtas
         /// (crux C398).
         durmuhurta: DurmuhurtaTable => Rule, Advanced,
+        /// How long godhuli lasts about sunset (crux C401).
+        godhuli: GodhuliSpan => Rule, Advanced,
         /// How many ghatis around each sankranti are its punya kala
         /// (crux C752).
         punya_kala: PunyaKalaTable => Rule, Advanced,
@@ -3996,9 +3998,9 @@ mod tests {
     }
 
     /// The pinned hashes of the two profiles (T6).
-    const KETAKI_HASH: &str = "990d7c38a3f71f41e70ea0125a13fdfe289a091d8dc29092f3f1caed6fdbcc4b";
+    const KETAKI_HASH: &str = "9f281a74b0d81fbd02d74e870d39e3e8649d01a2d0204d59c4a59f9340599931";
     const TILAK_REVATI_HASH: &str =
-        "32803fd4c3d7590aafc332e9fd4154218aeff8cc9abd61556719ba5316a8c740";
+        "f298d0c05fabf28dc76ef3143d04fa06a957bb16e50b355960697aae85df313e";
 
     #[test]
     fn profiles_inherit_and_are_listed() {

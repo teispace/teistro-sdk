@@ -491,7 +491,7 @@ impl Catalogue {
         s.push_str("\nuse crate::key::KeyId;\n\n");
         s.push_str("/// Resolves a key inside a kind to its id, over every catalogued kind.\n");
         s.push_str(&self.resolver_example("resolve"));
-        s.push_str("#[must_use]\npub fn resolve(kind: Kind, key: &str) -> Option<KeyId> {\n    match kind {\n");
+        s.push_str("#[must_use]\n#[allow(clippy::too_many_lines, reason = \"one arm for each kind\")]\npub fn resolve(kind: Kind, key: &str) -> Option<KeyId> {\n    match kind {\n");
         for kind in &self.kinds {
             let _ = writeln!(
                 s,
@@ -502,7 +502,7 @@ impl Catalogue {
         s.push_str("        _ => None,\n    }\n}\n\n");
         s.push_str("/// The key of a catalogued id, over every catalogued kind.\n");
         s.push_str(&self.resolver_example("key_of"));
-        s.push_str("#[must_use]\npub fn key_of(id: KeyId) -> Option<&'static str> {\n    match id.kind()? {\n");
+        s.push_str("#[must_use]\n#[allow(clippy::too_many_lines, reason = \"one arm for each kind\")]\npub fn key_of(id: KeyId) -> Option<&'static str> {\n    match id.kind()? {\n");
         for kind in &self.kinds {
             let _ = writeln!(
                 s,
