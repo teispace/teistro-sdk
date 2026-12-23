@@ -398,6 +398,10 @@ pub use teistro_vargas::chart::{Axis, VargaChart};
 pub use teistro_geometry as geometry;
 pub use teistro_geometry::{Drawing, Layout, Layouts, Placed};
 pub use teistro_panchanga::change::{ChangeKind, ChangePoint, ChangePoints};
+// A sky's change points over a run of years, and what a context answers of
+// the one it reads (`03-design/change-packs.md`).
+pub use area::ChangePackInfo;
+pub use teistro_panchanga::ChangePack;
 // What a month grid prints of a date: `sdk.almanac().cells` answers with
 // these (`03-design/month-cells.md`).
 pub use teistro_panchanga::cell::{CellKind, DayCell, TithiEnd};

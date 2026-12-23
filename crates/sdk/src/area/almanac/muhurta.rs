@@ -136,9 +136,11 @@ impl AlmanacArea<'_> {
         let calendar = system_of(from.calendar)?;
         let zodiac_at = middle(calendar, offset, from, to)?;
         let model = drik_sun(self.context, provider);
+        let pack = self.context.change_pack();
         let almanac = Almanac::new(
             provider, resolved, &model, calendar, &offset, precession, delta_t,
-        );
+        )
+        .with_changes(pack.as_deref());
         let founder = Founder::new(
             provider, resolved, &model, calendar, &offset, precession, delta_t,
         );
