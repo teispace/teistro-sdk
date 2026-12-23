@@ -10,7 +10,10 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
-## Unreleased
+## 1.0.0-rc.19
+
+The nineteenth release candidate of 1.0.0, and the last one: 1.0.0 follows
+it.
 
 **Numbers: a followed holiday clause can keep more days (#583), and
 `day_series` holds more (#586).** In a year
