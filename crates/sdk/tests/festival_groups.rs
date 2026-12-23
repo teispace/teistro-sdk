@@ -156,6 +156,20 @@ fn dashain_spans_a_doubled_tithi_and_a_lost_one() {
     assert_eq!(dashain.days.iter().filter(|d| d.gap).count(), 14 - 6);
 }
 
+/// An answer gives a span by its group's key, so a shipped group with no
+/// name is a festival an app can place and not say.
+#[test]
+fn every_shipped_group_has_a_name() {
+    let sdk = Context::builder().build().unwrap();
+    let unnamed: Vec<String> = FestivalPack::ALL
+        .into_iter()
+        .flat_map(FestivalPack::groups)
+        .map(|group| group.key)
+        .filter(|key| sdk.intl().entity(&format!("festival.{key}")).is_err())
+        .collect();
+    assert!(unnamed.is_empty(), "{unnamed:?}");
+}
+
 #[test]
 fn a_request_regroups_by_key_and_a_filter_keeps_a_group_by_its_members() {
     // Dashain to the Tika alone, as the consumer's own grouping.

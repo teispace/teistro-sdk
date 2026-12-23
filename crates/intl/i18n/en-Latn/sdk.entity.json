@@ -6698,6 +6698,26 @@
       "name": "Tihar",
       "prose": "Tihar",
       "about": "Tihar, the festival of lights, is kept over five days as Kartik's dark half turns into its bright half. Its days honour in turn the crow, the dog, the cow and Lakshmi, the goddess of wealth, and the ox and the self, and they end with Bhai Tika, when sisters honour their brothers. Houses are cleaned and lit with lamps, and groups go from house to house singing deusi and bhailo."
+    },
+    "SORHA_SHRADDHA": {
+      "name": "Sorha Shraddha",
+      "prose": "Sorha Shraddha",
+      "iast": "Ṣoḍaśa Śrāddha"
+    },
+    "DURGA_PUJA": {
+      "name": "Durga Puja",
+      "prose": "Durga Puja",
+      "iast": "Durgā Pūjā"
+    },
+    "NAVARATRI": {
+      "name": "Navaratri",
+      "prose": "Navaratri",
+      "iast": "Navarātri"
+    },
+    "DEEPAWALI": {
+      "name": "Deepawali",
+      "prose": "Deepawali",
+      "iast": "Dīpāvalī"
     }
   },
   "agni_vasa": {
