@@ -418,9 +418,14 @@ pub fn earth_at_fitted(tt: JulianDay<Tt>) -> EarthAt {
 /// ```
 #[must_use]
 pub fn ecliptic_to_equatorial(p: Spherical, obliquity_deg: f64) -> Spherical {
+    ecliptic_to_equatorial_by(p, math::sin_cos(obliquity_deg * DEG2RAD))
+}
+
+/// [`ecliptic_to_equatorial`] with the obliquity's sine and cosine, for a
+/// caller that turns several places by one obliquity.
+pub(crate) fn ecliptic_to_equatorial_by(p: Spherical, (se, ce): (f64, f64)) -> Spherical {
     let (sl, cl) = math::sin_cos(p.lon_deg * DEG2RAD);
     let (sb, cb) = math::sin_cos(p.lat_deg * DEG2RAD);
-    let (se, ce) = math::sin_cos(obliquity_deg * DEG2RAD);
     let ra = math::atan2(sl * ce - (sb / cb) * se, cl);
     let dec = math::asin(sb * ce + cb * se * sl);
     Spherical {
@@ -441,9 +446,14 @@ pub fn ecliptic_to_equatorial(p: Spherical, obliquity_deg: f64) -> Spherical {
 /// ```
 #[must_use]
 pub fn equatorial_to_ecliptic(p: Spherical, obliquity_deg: f64) -> Spherical {
+    equatorial_to_ecliptic_by(p, math::sin_cos(obliquity_deg * DEG2RAD))
+}
+
+/// [`equatorial_to_ecliptic`] with the obliquity's sine and cosine, for a
+/// caller that turns several places by one obliquity.
+pub(crate) fn equatorial_to_ecliptic_by(p: Spherical, (se, ce): (f64, f64)) -> Spherical {
     let (sa, ca) = math::sin_cos(p.lon_deg * DEG2RAD);
     let (sd, cd) = math::sin_cos(p.lat_deg * DEG2RAD);
-    let (se, ce) = math::sin_cos(obliquity_deg * DEG2RAD);
     let lon = math::atan2(sa * ce + (sd / cd) * se, ca);
     let lat = math::asin(sd * ce - cd * se * sa);
     Spherical {

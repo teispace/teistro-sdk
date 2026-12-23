@@ -413,6 +413,22 @@ pub fn mean_obliquity_deg(model: PrecessionModel, tt: JulianDay<Tt>) -> f64 {
     mean_obliquity_rad(model, tt) * RAD2DEG
 }
 
+/// [`matrix`] and [`mean_obliquity_deg`] at one instant, to their bits.
+/// Vondrák's come of one reading of the grid, which the two calls would
+/// each make.
+pub(crate) fn matrix_and_obliquity_deg(
+    model: PrecessionModel,
+    tt: JulianDay<Tt>,
+) -> (Matrix3, f64) {
+    match model {
+        PrecessionModel::Vondrak2011 => {
+            let (matrix, obliquity) = vondrak(tt);
+            (matrix, obliquity * RAD2DEG)
+        }
+        _ => (matrix(model, tt), mean_obliquity_deg(model, tt)),
+    }
+}
+
 /// Rotates a mean equatorial vector of date into the ecliptic of the same
 /// date (about the x axis by the obliquity).
 ///
@@ -506,6 +522,29 @@ mod tests {
         PrecessionModel::Iau1976,
         PrecessionModel::Newcomb,
     ];
+
+    #[test]
+    fn a_matrix_and_its_obliquity_read_together_are_the_two_read_apart() {
+        for model in [
+            PrecessionModel::Vondrak2011,
+            PrecessionModel::Iau2006,
+            PrecessionModel::Iau1976,
+            PrecessionModel::Newcomb,
+        ] {
+            // On a node of the grid, between two, and either side of J2000.0.
+            for jd in [2_451_545.0, 2_460_310.25, 2_415_020.7] {
+                let at = JulianDay::<Tt>::literal(jd);
+                let (together, obliquity) = matrix_and_obliquity_deg(model, at);
+                let bits = |m: Matrix3| m.map(|row| row.map(f64::to_bits));
+                assert_eq!(bits(together), bits(matrix(model, at)), "{model:?} {jd}");
+                assert_eq!(
+                    obliquity.to_bits(),
+                    mean_obliquity_deg(model, at).to_bits(),
+                    "{model:?} {jd}"
+                );
+            }
+        }
+    }
 
     #[test]
     fn every_model_is_the_identity_at_j2000_and_orthogonal_elsewhere() {
