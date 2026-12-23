@@ -1,6 +1,6 @@
 # The `documents` switch: a typed build without the JSON reader and the hashes
 
-Status: `designed`, 2026-12-23
+Status: `implemented`, 2026-12-24
 ([#589](https://github.com/teispace/teistro-sdk/issues/589), SR-190).
 
 A Rust program that calls the typed API hands in values and reads values
