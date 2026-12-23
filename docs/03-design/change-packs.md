@@ -152,6 +152,28 @@ grid sized for one line in the circle, the tithis on one sized for sixty, and
 the two refine to different last bits. So the pack holds the new moons as a
 stream of their own, found as the month finds them, and the month reads its
 span from it. Its kind and margin are still reckoned on the calendar's own
-sky. Those and the sunrise are what remain. The measurement is taken before the bindings are
-written, and if sunrise is the rest of the budget the page says so and the
-target is met together with SR-121.
+sky.
+
+**Measured, and not yet met** (M2 Pro, 2026-12-23, `nepali-drik` at
+Kathmandu over the built-in sky, `cargo bench -p teistro --bench packs`, on a
+machine doing other work):
+
+| | Computed | Change pack | Both packs | Target |
+|---|---|---|---|---|
+| A day | 0.89 ms | 0.43 ms | 0.32 ms | 0.1 ms |
+| A 42-day grid | 11.6 ms | 7.7 ms | 6.7 ms | 2 ms |
+
+A sampled profile of what both packs leave, as shares of the time:
+
+| | A day | A grid |
+|---|---|---|
+| The Moon's rise and set | 37% | 56% |
+| The Sun's ingresses beside the month's new moons | 24% | small |
+| The answer's content hash | 16% | 32% |
+
+So neither pack reaches SR-119's target, and it stays open. The Moon's events
+are the largest part and no pack holds them: a search's last bits depend on
+the window it starts from, so they would be held a day and place at a time,
+and only for the windows the pack's own sunrises bound. What that adds to a
+place and year is to be measured first. The hash alone takes about the grid's
+whole budget, so the target needs it cheaper too.
