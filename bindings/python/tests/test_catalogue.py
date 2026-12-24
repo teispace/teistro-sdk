@@ -213,7 +213,10 @@ class TheCatalogue(unittest.TestCase):
             + 5 + 23 + 5
             # `NakshatraSymbol`'s twenty-two, with its UNKNOWN and its member
             # of `Kind` (#557).
-            + 24 + 5,
+            + 24 + 5
+            # `MuhurtaName`'s thirty, with its UNKNOWN and its member of
+            # `Kind` (#586).
+            + 32,
         )
 
     def test_every_member_is_an_int_with_a_key(self) -> None:
