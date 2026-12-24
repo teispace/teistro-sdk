@@ -163,7 +163,7 @@ export interface Shim {
   ): { readonly date: CalendarDate; readonly sunrise: number; readonly sunset: number; readonly nextSunrise: number };
   /** A civil time in a zone, resolved on the snapshot's context. */
   resolve(snapshot: StoredSnapshot, civil: CivilDateTime, zone: ZoneSpec): ZoneResolution;
-  /** Refused: the SDK has no geo port; give the zone on the birth record. */
+  /** Refused: a birth record stores its zone, which `ctx.geo.resolve` answers once. */
   zoneAt: Refused;
   /** The birth's ghati-pala under both reckonings, each a chart's timing by the reckoning's name. */
   ghatiPala(birth: BirthRecord, snapshot: StoredSnapshot): { readonly CIVIL: ChartTiming; readonly PROPORTIONAL: ChartTiming };

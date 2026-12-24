@@ -10,6 +10,18 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
+## Unreleased
+
+**Numbers: none.**
+
+- **The shim's `zoneAt` says where a zone comes from.** `@teistro/compat`
+  refused it saying the SDK had no geo port, which it has had since
+  `ctx.geo`. It still refuses, since a birth record stores its zone, and now
+  names the call that answers one: `ctx.geo.resolve`.
+- **The baseline migration guide is checked against rc.19.** The shim, the geo
+  port, the Stree-deergha count and two settings of `conformance-baseline`
+  were missing or said to be unbuilt.
+
 ## 1.0.0-rc.19
 
 The nineteenth release candidate of 1.0.0, and the last one: 1.0.0 follows

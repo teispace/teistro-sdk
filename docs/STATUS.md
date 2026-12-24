@@ -4,7 +4,26 @@ The living tracker. Read this first in any session; update it before ending
 one. It answers four questions: what is done, what is being done now, what
 comes next, and what happened in each session.
 
-## Read this first: rc.18 is released, rc.19 is the last candidate (2026-12-24)
+## Read this first: rc.19, the last candidate, is released (2026-12-24)
+
+**v1.0.0-rc.19 is tagged** (2026-12-24, `aa3c7e8db`,
+[#590](https://github.com/teispace/teistro-sdk/pull/590)) and its GitHub release carries 105 files.
+Verify run [51474526294](https://github.com/teispace/teistro-sdk/actions/runs/51474526294) holds its
+tree, all 36 jobs. #583, #584, #586 and #587 are closed with it. No candidate follows: a finding is
+fixed on `main` and goes into 1.0.0, and a larger request goes to milestone v1.1.
+
+**What is left before 1.0.0** ([#545](https://github.com/teispace/teistro-sdk/issues/545)):
+1. The outside reviews (astrologers, the consumer) are running; their findings come first.
+2. The Teimeris gate has not run against rc.18 or rc.19: Teimeris is pinned to rc.17. It needs the
+   maintainer's machine free. Its adapters must take `teistro-core` with `default-features = false`,
+   or #589's switch is undone.
+3. The baseline engine moves onto the SDK, by [`baseline-migration.md`](09-guidelines/baseline-migration.md),
+   checked again against rc.19.
+4. #589 stays open until the consumer measures the size it saves. #539 and #541 are short of their
+   targets; whether they wait for v1.1 is the maintainer's to say.
+5. A full verify on the release commit, then the tag. Registries only on the maintainer's approval.
+
+### rc.18 and what went into rc.19
 
 **v1.0.0-rc.18 is tagged** (2026-12-24, `d10f0a307`,
 [#585](https://github.com/teispace/teistro-sdk/pull/585)): the change pack
@@ -27,19 +46,15 @@ which have their own call, are left out. The most printed days still unnamed are
 days of rest from the plough, whose rule no source gives, then days whose keeper's date is not
 found (C1806 to C1810).
 
-**rc.19 is the last candidate** and is on `fix/group-names`
-([#590](https://github.com/teispace/teistro-sdk/pull/590)), on `main`. Everything code can close
-goes in it; 1.0.0 follows. In so far: #538's group names, #583, #584, #586, #587, #589 and more of #539.
+**In rc.19:** #538's group names, #583, #584, #586, #587, #589 and more of #539.
 - **#589, the `documents` switch** ([`documents-switch.md`](03-design/documents-switch.md)): a typed Rust
   build without the JSON readers and the stamped hashes. Held by `tests/left_out_documents.rs` and two
-  lints. Its size is to be measured in the consumer's package after the tag.
+  lints. Its size is to be measured in the consumer's package.
 - **#539's speed** beyond the packs: the last lunar month kept, the settings hashed once, sankrantis from
   two readings, the canonical form written with fewer moves. With both packs a day is 3.0 times faster than
   rc.18's and a month's grid 2.1 times (`change-packs.md` §6), still short of SR-119's target.
 - **Moved to milestone v1.1** by the maintainer (2026-12-23), begun as soon as 1.0.0 is pushed: #537, the
   rest of #538, #543 (Ketaki), #544 (Rajasthan) and #588 (the low-end Android recording).
-
-1.0.0 follows rc.19: [#545](https://github.com/teispace/teistro-sdk/issues/545)'s checklist.
 
 **What the last verify runs taught.**
 - A `flutter (android)` hang while installing the app is the emulator, and a macOS job cancelled

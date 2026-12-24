@@ -161,7 +161,7 @@ snapshot, translated as §4 says.
 | the ayanamsha at an instant | `ayanamsha` | `ctx.chart.found(...).ayanamsha` | compose |
 | the sunrise service | `sunrise` | `ctx.almanac.day(...)`, its sunrise and sunset | compose |
 | the timezone resolver: a civil time in a zone, LMT, DST rules | `resolve` | `ctx.time.resolve(civil, zone)` with `ianaZone`, `localMeanZone` | forward |
-| the timezone resolver: a zone from coordinates | `zoneAt` | none | refuse: no geo port (guide §10) |
+| the timezone resolver: a zone from coordinates | `zoneAt` | none | refuse: the record stores its zone, and `ctx.geo.resolve` answers one from the application's geo table before it is stored (guide §10) |
 | ghati-pala, both reckonings | `ghatiPala` | `chart.timing`, read from the natal context and from a second context with the other `day.ghati_reckoning` | compose |
 | the Bikram Sambat calendar: conversion, month lengths, leap tests | `bs` | `ctx.calendar.convert`, `dateOf`, `fixedOf`, `monthLength`, `isLeap` | forward |
 | the calendar service's era numbers | `eras` | `ctx.almanac.day(...)` with `calendars.eras` | compose |

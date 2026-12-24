@@ -42,7 +42,7 @@ Design §3.1.
 | the ayanamsha at an instant | `ayanamsha` | ctx.chart.found(...): its ayanamsha and offset | compose |
 | the sunrise service | `sunrise` | ctx.almanac.day(...): its sunrise, sunset and next sunrise | compose |
 | the timezone resolver: a civil time in a zone, LMT, DST rules | `resolve` | ctx.time.resolve(civil, zone) | forward |
-| the timezone resolver: a zone from coordinates | `zoneAt` | none: no geo port | refuse: Give the zone as an IANA name or local mean time on the birth record; the SDK has no geo port. ([why](../09-guidelines/baseline-migration.md#10-what-is-not-available-yet)) |
+| the timezone resolver: a zone from coordinates | `zoneAt` | none here: ctx.geo answers it once, before the record is stored | refuse: Resolve the place once with ctx.geo.resolve, on a context whose ctx.geo.load was given your geo table, and store its zone on the birth record; or give the IANA name or local mean time yourself. ([why](../09-guidelines/baseline-migration.md#10-what-is-not-available-yet)) |
 | ghati-pala, both reckonings | `ghatiPala` | chart.timing on the natal context and on one with the other day.ghati_reckoning | compose |
 | the Bikram Sambat calendar: conversion, month lengths, leap tests | `bs` | ctx.calendar: convert, dateOf, fixedOf, monthLength, isLeap | forward |
 | the calendar service's era numbers | `eras` | ctx.almanac.of(...) with years and nepalSambat | compose |

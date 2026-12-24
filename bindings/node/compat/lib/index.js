@@ -167,7 +167,7 @@ class Shim {
     return this.#on('resolve', snapshot, (natal) => natal.time.resolve(civil, zone));
   }
 
-  /** Refused: the SDK has no geo port (guide §10). */
+  /** Refused: a birth record stores its zone, which `ctx.geo.resolve` answers once (guide §10). */
   zoneAt() {
     return refuse('zoneAt');
   }

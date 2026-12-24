@@ -1,10 +1,10 @@
 # Moving from the baseline engine
 
-Status: `draft`, 2026-10-27. The Phase 9 migration guide
+Status: `draft`, 2026-10-27, checked again on 2026-12-24 against 1.0.0-rc.19. The Phase 9 migration guide
 ([`07-roadmap/00-roadmap.md`](../07-roadmap/00-roadmap.md), "Phase 9";
 the last line of
 [`01-research/baseline-engine/02-parity-requirements.md`](../01-research/baseline-engine/02-parity-requirements.md)).
-Every API name below was checked against the source on the date above.
+Every API name below was checked against the source when it was written.
 Every figure is a link to the generated page that gates it, never a
 copy, so this page cannot drift from it.
 
@@ -25,8 +25,9 @@ This page gives you five things:
 - what happens to charts you have already stored;
 - a plan for running both engines side by side and then switching.
 
-The SDK is not a drop-in replacement. No compatibility shim exists yet
-(§10). You change your calls, not only an import.
+The SDK is not a drop-in replacement: you change your calls, not only an
+import. The compatibility shim, `@teistro/compat`, lets a Node application
+make that change one call at a time over its stored records (§4, §10).
 
 ## 2. What is different in kind
 
@@ -81,9 +82,10 @@ The list is a chain, tried in order. `'BUILTIN'` is the SDK's own
 analytic ephemeris, which needs no files. Name it only if you accept it
 as the fallback.
 
-Nothing is published yet. The SDK's version is `0.0.0` and every package
-is marked unpublishable until a release is cut. Until then, build from
-source ([`site/content/docs/install.mdx`](../../site/content/docs/install.mdx),
+No package registry has the SDK yet. Every tag has a
+[GitHub release](https://github.com/teispace/teistro-sdk/releases) with the
+native libraries, the C archives, the jars and the locale bundles. For Node,
+build from source until the packages are published ([`site/content/docs/install.mdx`](../../site/content/docs/install.mdx),
 "From source").
 
 ## 4. The concept map
@@ -130,8 +132,10 @@ Its knobs, each with the crux or registry entry that measured it:
 | `frame.ayanamsha_basis` | `TRUE` | registry entry 16: the baseline applies the nutated ayanamsha |
 | `houses.chalit_system` | `VEHLOW` | registry entry 14: documented as Sripati, measured as Vehlow |
 | `day.sunrise` | `UPPER_LIMB_REFRACTION` | the baseline's `apparent-refraction` |
+| `day.moonrise` | `UPPER_LIMB_REFRACTION` | the baseline's moonrise is the upper limb with refraction whatever its sunrise ([`moonrise-convention.md`](../03-design/moonrise-convention.md) §5) |
 | `day.polar_day_policy` | `NEAREST_EVENT` | registry entry 3 |
 | `time.dst_gap`, `time.dst_overlap` | `ERROR`, `EARLIER` | the baseline throws in a gap and takes the earlier of a fold |
+| `provider.overrides` | `PREFER_NATIVE` | the engine's own operations where it has them |
 | `calendars.civil_calendar` | `BIKRAM_SAMBAT` | the baseline's civil calendar |
 | `panchanga.moon_events` | `CIVIL_DAY` | registry entry 18 |
 | `panchanga.panchaka_start` | `DHANISHTHA` | C158 |
@@ -420,8 +424,8 @@ the baseline's beside it
 
 ## 10. What is not available yet
 
-- **The compatibility shim is not released.** The roadmap lists it as a Phase 9 deliverable beside this
-  guide. The settings translation is built (`recordedSettings` in every
+- **The compatibility shim on a registry.** It is built and staged with every
+  release, and waits only for the packages to be published. The settings translation is built (`recordedSettings` in every
   binding, reading a stored ayanamsha as its number or the application's
   key), and so is the package,
   [`bindings/node/compat`](../../bindings/node/compat/README.md): every
@@ -430,7 +434,7 @@ the baseline's beside it
   function that takes the stored birth record and snapshot and answers
   the SDK's own result, or refuses at once, so the calls can be moved
   one at a time. Its map is generated (§4,
-  [`baseline-map.md`](baseline-map.md)). Not yet: the package's release.
+  [`baseline-map.md`](baseline-map.md)).
 - **Namakarana.** The phonetic matcher and the name validation map to
   `ctx.naming` in every binding (`sdk.naming()` in Rust): `syllables`
   gives a pada's, a star's or a sign's syllables, `read` reads names in
@@ -454,13 +458,16 @@ the baseline's beside it
   schema; Node, Python, Dart and Java decode the result blob and do not
   hand out the document's JSON
   ([`document-schema.md`](../03-design/document-schema.md) §8).
-- **A zone from coordinates.** The baseline infers the zone from the
-  place. The SDK's geo port is optional and not built; give an IANA zone
-  or local mean time
+- **A zone from coordinates without your own geo data.** The baseline infers
+  the zone from the place. The SDK ships no geo data and never infers one:
+  load a geo table with `ctx.geo.load`, ask `ctx.geo.resolve` for the place
+  once, and store the zone it answers with the birth
+  ([`03-design/geo-port.md`](../03-design/geo-port.md)). Without a table,
+  give an IANA zone or local mean time
   ([`03-design/time-and-timezone.md`](../03-design/time-and-timezone.md) §2).
+- **Gemstone safety.** The SDK has no such reading; keep your own.
 - **Byte-identical narrative text.** The composers say a chart through
   plans of message keys. Their text is not the baseline's composers'
   text, and no gate compares the two
   ([`interpret-composers.md`](../03-design/interpret-composers.md) §2).
-- **The baseline's koota tables, Stree-deergha count and Tajika year
-  lord** have no knob (§7).
+- **The baseline's koota tables and Tajika year lord** have no knob (§7).
