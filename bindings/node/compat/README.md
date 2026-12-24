@@ -21,8 +21,8 @@ read across its answer; and 5 refuse, typed `never`. Fifteen of them
 `muhurta`) are the calls the A/B against the baseline engine times, so
 each is held to "not slower than the baseline". Every answering row is
 held to the bit against the SDK call it stands for, over the baseline
-corpus. Nothing is published: the package is `private` until releases
-are cut, like every Teistro package.
+corpus. The package is versioned with the SDK and staged with every
+release; no registry has it yet, like every Teistro package.
 
 ## Using it
 

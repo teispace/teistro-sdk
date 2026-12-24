@@ -41,9 +41,9 @@
       "section": "3.1",
       "entry": "the timezone resolver: a zone from coordinates",
       "kind": "refuse",
-      "sdk": "none: no geo port",
+      "sdk": "none here: ctx.geo answers it once, before the record is stored",
       "guide": "docs/09-guidelines/baseline-migration.md#10-what-is-not-available-yet",
-      "instead": "Give the zone as an IANA name or local mean time on the birth record; the SDK has no geo port."
+      "instead": "Resolve the place once with ctx.geo.resolve, on a context whose ctx.geo.load was given your geo table, and store its zone on the birth record; or give the IANA name or local mean time yourself."
     },
     {
       "row": "ghatiPala",
