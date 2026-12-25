@@ -36,8 +36,9 @@ The checklist is [#545](https://github.com/teispace/teistro-sdk/issues/545). Don
    - branch from `main`; rename the changelog's "Unreleased" to 1.0.0 and give it a summary;
    - change the stage text in `README.md`, `site/content/docs/index.mdx` and this page;
    - `gh workflow run regen.yml --ref <branch> -f version=1.0.0`, and commit its patch;
-   - `gh workflow run verify.yml --ref <branch>` and `gh workflow run release.yml --ref <branch>` (a
-     rehearsal: it publishes nothing);
+   - `gh workflow run verify.yml --ref <branch>`. When it has finished, rehearse with
+     `gh workflow run release.yml --ref <branch>`, which publishes nothing. Not both at once: the
+     rehearsal runs verify itself, and GitHub cancels the first of the two;
    - merge, run `.github/actions/verified/verified.sh HEAD`, then push the signed `v1.0.0` tag.
 4. **Teimeris re-pinned** on the release commit and its gate run on a developer's machine
    ([`adapter-gate.md`](06-cicd/adapter-gate.md)). Its adapter can then take `teistro-core` with
@@ -82,8 +83,8 @@ A local build is heavy: `target/` can pass 50 GB. Run one at a time and clear it
 
 **Outside this repository.** The private repository `teispace/teistro-private` holds what must not be
 public or is not code: research notes and sources, the committee's private corpus, the maintainer's
-local scripts and working notes. Its README is the map and says where to download the large public
-data. Nothing here depends on it. The committee's print and the calendars measured against it are
+local scripts and working notes. Its README is the map, with the commands and checksums to fetch the
+large public data (JPL's DE440, DE406 and DE441, the Swiss Ephemeris files) when a task needs it. Nothing here depends on it. The committee's print and the calendars measured against it are
 never published or named; their agreement is published in aggregate only.
 
 ## What is built
