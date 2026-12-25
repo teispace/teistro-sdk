@@ -53,7 +53,7 @@ jobs:
         run: cargo fmt --all --check
       - name: Lint
         if: ${{ !cancelled() }}
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: cargo clippy --workspace --all-targets --keep-going -- -D warnings
       # The wasm binding's target, so it cannot rot between releases
       # (docs/03-design/wasm-binding.md §6). Every library is held, not a
       # list of the ones a binding uses today; `teistro-node` is the napi
@@ -62,7 +62,7 @@ jobs:
       # is a warning.
       - name: Lint for wasm32 (every library but the napi addon)
         if: ${{ !cancelled() }}
-        run: cargo clippy --workspace --lib --target wasm32-unknown-unknown --exclude teistro-node -- -D warnings
+        run: cargo clippy --workspace --lib --target wasm32-unknown-unknown --exclude teistro-node --keep-going -- -D warnings
 
   checks:
     name: checks

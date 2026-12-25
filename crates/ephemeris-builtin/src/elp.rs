@@ -1047,85 +1047,6 @@ pub fn to_rectangular_and_rate(sums: [f64; 3], rates: [f64; 3], jd: f64) -> ([f6
     (to_j2000(position, jd), to_j2000(rate, jd))
 }
 
-#[cfg(test)]
-#[cfg_attr(coverage_nightly, coverage(off))]
-mod tests {
-    #![allow(
-        clippy::unwrap_used,
-        clippy::expect_used,
-        clippy::indexing_slicing,
-        reason = "a test fails by panicking and indexes its own fixtures"
-    )]
-
-    use super::*;
-
-    #[test]
-    fn the_files_divide_into_the_three_groups_the_reader_switches_on() {
-        let mut counts = [0usize; 3];
-        for file in 1..=36u8 {
-            match Group::of(file).expect("every file of the theory") {
-                Group::Main => counts[0] += 1,
-                Group::Figure => counts[1] += 1,
-                Group::Planetary => counts[2] += 1,
-            }
-        }
-        assert_eq!(counts, [3, 21, 12], "3 main, 21 figure-class, 12 planetary");
-    }
-
-    #[test]
-    fn a_coordinate_cycles_with_the_file_number() {
-        // Every group starts on longitude, which is what makes the
-        // modulo work across all thirty-six.
-        for (file, expected) in [(1, 0), (2, 1), (3, 2), (4, 0), (22, 0), (34, 0), (36, 2)] {
-            assert_eq!(coordinate_of(file), expected, "ELP{file}");
-        }
-    }
-
-    #[test]
-    fn the_arguments_are_the_constants_at_the_epoch() {
-        let arguments = Arguments::at(J2000);
-        assert!((arguments.t[1]).abs() < 1e-15, "t is nothing at J2000");
-        assert!((arguments.t[0] - 1.0).abs() < 1e-15, "t^0 is one");
-        // Delaunay's D at J2000 is the Moon's mean longitude less the
-        // Earth's, plus half a turn.
-        let expected = (218.0 + 18.0 / 60.0 + 59.95571 / 3600.0) * DEG
-            - (100.0 + 27.0 / 60.0 + 59.22059 / 3600.0) * DEG
-            + std::f64::consts::PI;
-        assert!((arguments.del[0][0] - expected).abs() < 1e-12, "D at t^0");
-    }
-
-    /// The rotation must be the identity at the epoch it rotates to,
-    /// which is the one point where it can be checked without the series.
-    #[test]
-    fn the_rotation_is_the_identity_at_j2000() {
-        let sums = [0.0, 0.0, 1.0];
-        let out = to_rectangular(sums, J2000);
-        let arguments = Arguments::at(J2000);
-        let longitude = arguments.w1[0];
-        let expected = [
-            A0 / ATH * math::cos(longitude),
-            A0 / ATH * math::sin(longitude),
-            0.0,
-        ];
-        for (got, want) in out.iter().zip(expected) {
-            assert!((got - want).abs() < 1e-12, "{got} against {want}");
-        }
-    }
-
-    #[test]
-    fn the_time_powers_are_the_four_ranges_the_reader_scales() {
-        let scaled: Vec<u8> = (1..=36u8).filter(|f| time_power(*f) > 0).collect();
-        assert_eq!(
-            scaled,
-            vec![7, 8, 9, 13, 14, 15, 19, 20, 21, 25, 26, 27, 34, 35, 36]
-        );
-        assert!(
-            (34..=36).all(|f| time_power(f) == 2),
-            "only the solar-eccentricity files are quadratic"
-        );
-    }
-}
-
 /// Reading the published ELP2000-82B files.
 ///
 /// The generator's side, behind the `ingest` feature for the same reason
@@ -1377,5 +1298,84 @@ pub mod ingest {
             let mut theory = Theory::default();
             assert!(parse_file(37, "x\n", &mut theory).is_err());
         }
+    }
+}
+
+#[cfg(test)]
+#[cfg_attr(coverage_nightly, coverage(off))]
+mod tests {
+    #![allow(
+        clippy::unwrap_used,
+        clippy::expect_used,
+        clippy::indexing_slicing,
+        reason = "a test fails by panicking and indexes its own fixtures"
+    )]
+
+    use super::*;
+
+    #[test]
+    fn the_files_divide_into_the_three_groups_the_reader_switches_on() {
+        let mut counts = [0usize; 3];
+        for file in 1..=36u8 {
+            match Group::of(file).expect("every file of the theory") {
+                Group::Main => counts[0] += 1,
+                Group::Figure => counts[1] += 1,
+                Group::Planetary => counts[2] += 1,
+            }
+        }
+        assert_eq!(counts, [3, 21, 12], "3 main, 21 figure-class, 12 planetary");
+    }
+
+    #[test]
+    fn a_coordinate_cycles_with_the_file_number() {
+        // Every group starts on longitude, which is what makes the
+        // modulo work across all thirty-six.
+        for (file, expected) in [(1, 0), (2, 1), (3, 2), (4, 0), (22, 0), (34, 0), (36, 2)] {
+            assert_eq!(coordinate_of(file), expected, "ELP{file}");
+        }
+    }
+
+    #[test]
+    fn the_arguments_are_the_constants_at_the_epoch() {
+        let arguments = Arguments::at(J2000);
+        assert!((arguments.t[1]).abs() < 1e-15, "t is nothing at J2000");
+        assert!((arguments.t[0] - 1.0).abs() < 1e-15, "t^0 is one");
+        // Delaunay's D at J2000 is the Moon's mean longitude less the
+        // Earth's, plus half a turn.
+        let expected = (218.0 + 18.0 / 60.0 + 59.95571 / 3600.0) * DEG
+            - (100.0 + 27.0 / 60.0 + 59.22059 / 3600.0) * DEG
+            + std::f64::consts::PI;
+        assert!((arguments.del[0][0] - expected).abs() < 1e-12, "D at t^0");
+    }
+
+    /// The rotation must be the identity at the epoch it rotates to,
+    /// which is the one point where it can be checked without the series.
+    #[test]
+    fn the_rotation_is_the_identity_at_j2000() {
+        let sums = [0.0, 0.0, 1.0];
+        let out = to_rectangular(sums, J2000);
+        let arguments = Arguments::at(J2000);
+        let longitude = arguments.w1[0];
+        let expected = [
+            A0 / ATH * math::cos(longitude),
+            A0 / ATH * math::sin(longitude),
+            0.0,
+        ];
+        for (got, want) in out.iter().zip(expected) {
+            assert!((got - want).abs() < 1e-12, "{got} against {want}");
+        }
+    }
+
+    #[test]
+    fn the_time_powers_are_the_four_ranges_the_reader_scales() {
+        let scaled: Vec<u8> = (1..=36u8).filter(|f| time_power(*f) > 0).collect();
+        assert_eq!(
+            scaled,
+            vec![7, 8, 9, 13, 14, 15, 19, 20, 21, 25, 26, 27, 34, 35, 36]
+        );
+        assert!(
+            (34..=36).all(|f| time_power(f) == 2),
+            "only the solar-eccentricity files are quadratic"
+        );
     }
 }
