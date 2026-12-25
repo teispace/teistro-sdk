@@ -96,8 +96,8 @@ release the installers fetch from included, keeps the version's own.
 | `verify` | the whole verify matrix (`verify.yml`, called), every binding's gates on every platform, the wasm package and the ephemeris tiers; skipped when `gate`'s `verified.sh` names a run that already holds the tag's tree; `publish` waits for it |
 | `build` | a runner a platform, each `cargo xtask package <platform>` then `cargo xtask check-package`, each uploading its own artefacts and manifest |
 | `wasm` | one runner, `cargo xtask package wasm` then `cargo xtask check-wasm` (the Node suite through the package's own loader, headless Chrome, Cloudflare's workerd, Deno, Bun and Next.js's edge runtime each held to Node bit for bit, the package installed and run), uploading `@teistro/sdk-wasm` |
-| `stage` | downloads all six, `cargo xtask package stage` (which refuses a release missing the wasm package as it refuses one missing a platform), and publishes the checksum list into the run's summary |
-| `publish` | after `verify` and `stage`: the GitHub release with every archive, `checksums.txt`, the manifests and their build provenance; nothing leaves for a registry here |
+| `stage` | downloads all six, `cargo xtask package stage` (which refuses a release missing the wasm package as it refuses one missing a platform), packs the Node packages as npm tarballs, installs them into a throwaway project from the files alone and adds them to `checksums.txt`, and publishes the checksum list into the run's summary |
+| `publish` | after `verify` and `stage`: the GitHub release with every archive, the npm tarballs, `checksums.txt`, the manifests and their build provenance; nothing leaves for a registry here |
 | `registries` | only when the repository variable `PUBLISH_REGISTRIES` is `true`, after `publish`: every platform package and `@teistro/sdk-wasm` to npm, then the one that depends on the platform packages, then the agent server's platform packages and `@teistro/mcp`; then the Dart packages, PyPI and Maven Central; last, the agent server's MCP Registry entry, by the runner's OIDC token |
 
 Every job runs under `TEISTRO_STRICT`, so a gate that skips part of

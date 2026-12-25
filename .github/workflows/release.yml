@@ -351,6 +351,41 @@ jobs:
           java-version: "25"
       - name: Every platform, merged and staged
         run: cargo xtask package stage
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # The Node packages as npm packs them, for a consumer to install from
+      # the release while no registry has them: the packages `registries`
+      # publishes, less the agent server, whose archives are attached
+      # already. Installed here into a throwaway project from the files
+      # alone, so a release cannot attach tarballs that do not install.
+      - name: The npm tarballs, packed, listed and installed
+        run: |
+          set -eu
+          dist="$PWD/target/dist"
+          for package in "$dist"/npm/@teistro/sdk "$dist"/npm/@teistro/sdk-* "$dist"/npm/@teistro/compat; do
+            (cd "$package" && npm pack --silent --pack-destination "$dist")
+          done
+          (cd "$dist" && sha256sum ./*.tgz | sed 's|  \./|  |' >> checksums.txt && sha256sum --check --quiet checksums.txt)
+          version="${{ needs.gate.outputs.version }}"
+          project="$(mktemp -d)"
+          cd "$project"
+          npm init --yes > /dev/null
+          npm install --no-audit --no-fund \
+            "$dist/teistro-sdk-${version}.tgz" \
+            "$dist/teistro-sdk-linux-x64-${version}.tgz" \
+            "$dist/teistro-compat-${version}.tgz"
+          cat > run.mjs <<'EOF'
+          import { Body, Context, sdkVersion } from '@teistro/sdk';
+          import * as compat from '@teistro/compat';
+          const ctx = new Context({ profile: 'nepali-drik', ephemeris: 'BUILTIN' });
+          const sky = ctx.positions({ instants: [2451545.0], bodies: [Body.Sun] });
+          const { longitude } = sky.at(0, 0);
+          if (!Number.isFinite(longitude)) throw new Error(`the Sun is at ${longitude}`);
+          if (Object.keys(compat).length === 0) throw new Error('@teistro/compat exports nothing');
+          console.log(JSON.stringify(sdkVersion()), 'the Sun at', longitude);
+          EOF
+          node run.mjs
       # pub's own validation of both packages, nothing uploaded, so a
       # rehearsal finds what the publish job would be refused for.
       - uses: dart-lang/setup-dart@v1
@@ -408,6 +443,7 @@ jobs:
         with:
           subject-path: |
             dist/*.gz
+            dist/*.tgz
             dist/*.mcpb
             dist/*.cdx.json
             dist/checksums.txt
@@ -424,7 +460,7 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" \
             --title "Teistro ${{ needs.gate.outputs.version }}" \
             --notes-file notes.md \
-            dist/*.gz dist/*.mcpb dist/*.cdx.json dist/*.tbundle dist/checksums.txt dist/manifest.json \
+            dist/*.gz dist/*.tgz dist/*.mcpb dist/*.cdx.json dist/*.tbundle dist/checksums.txt dist/manifest.json \
             dist/maven/com/teispace/teistro/*/*.jar dist/maven/com/teispace/teistro/*/*.pom
 
   # The packages, after the GitHub release they point at. Gated on

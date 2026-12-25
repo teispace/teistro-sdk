@@ -21,6 +21,10 @@ the previous release, not by nobody having looked.
 - **The baseline migration guide is checked against rc.19.** The shim, the geo
   port, the Stree-deergha count and two settings of `conformance-baseline`
   were missing or said to be unbuilt.
+- **A GitHub release carries the Node packages.** `@teistro/sdk`, a package
+  per platform, `@teistro/sdk-wasm` and `@teistro/compat` are attached as npm
+  tarballs, listed in `checksums.txt` and attested, so a Node project can
+  install the SDK before any registry has it.
 
 ## 1.0.0-rc.19
 
