@@ -233,6 +233,25 @@ fn the_luminaries_ayana_and_cheshta_follow_each_reading() {
     assert!((ayana(Graha::Mercury, &north, Kranti::Ecliptic) - 30.0).abs() < 1e-12);
 }
 
+/// Thirty degrees past the new Moon she is a malefic, so her Paksha bala is
+/// 60 less a third of the elongation and the engine's Cheshta that third:
+/// a bright Moon gives one figure for both and cannot tell them apart.
+#[test]
+fn a_dark_moon_s_cheshta_is_her_paksha_under_the_text() {
+    let mut dark = chart();
+    dark.grahas[1].longitude = 30.0;
+    let cheshta = |luminary_cheshta| {
+        let rules = ShadbalaRules {
+            luminary_cheshta,
+            ..ShadbalaRules::BPHS
+        };
+        super::cheshta::of(Graha::Moon, &dark, &rules)
+    };
+    assert_eq!(cheshta(LuminaryCheshta::AyanaAndPaksha), 50.0);
+    assert_eq!(cheshta(LuminaryCheshta::AyanaAndElongation), 10.0);
+    assert_eq!(cheshta(LuminaryCheshta::None), 0.0);
+}
+
 #[test]
 fn the_hindu_table_gives_raman_s_krantis() {
     // Raman's Example 32: the Sun at sayana 202° 10′, 8.75° south, whose

@@ -2761,6 +2761,19 @@ mod tests {
 
     const ENGINE: Readings = Readings::RECORDING_ENGINE;
 
+    /// Rules given with an index are looked up through it, and rules given
+    /// after without one drop the index of the set they replace: either way
+    /// the answers are the same, so only the evaluator can say.
+    #[test]
+    fn an_index_goes_with_the_rules_it_was_given_with() {
+        let c = chart();
+        let rules = crate::shipped::nabhasas();
+        let index = RuleIndex::of(rules);
+        let indexed = Evaluator::new(&c, ENGINE).with_indexed_rules(rules, &index);
+        assert_eq!(indexed.index, Some(&index));
+        assert_eq!(indexed.with_rules(crate::shipped::gandantas()).index, None);
+    }
+
     #[test]
     fn a_waning_moon_and_a_mercury_among_malefics_are_malefics_by_company_only() {
         let mut c = chart();
