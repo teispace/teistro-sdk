@@ -19,7 +19,7 @@ refused on both sides is the same answer.
 
 ## Its size
 
-Over 53 births the sidecars come to 883 559 bytes and the documents they
-were cut from to 7 038 708: 0.13 of it, one sidecar between 15 773 and
-17 423 bytes. The sidecar is the document's foundation and panchanga
+Over 53 births the sidecars come to 882 923 bytes and the documents they
+were cut from to 7 038 072: 0.13 of it, one sidecar between 15 761 and
+17 411 bytes. The sidecar is the document's foundation and panchanga
 whole; the rest of the document is what no transit reads.

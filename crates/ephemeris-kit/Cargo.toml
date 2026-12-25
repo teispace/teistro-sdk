@@ -34,10 +34,10 @@ serde_json = "1"
 # alone; every other family, locale and text switch is the consumer's to
 # name, as cargo unifies features (SR-167, the `providers-leave-switches`
 # lint).
-teistro = { path = "../sdk", version = "=1.0.0-rc.19", default-features = false, features = ["chart"] }
-teistro-astro = { path = "../astro", version = "=1.0.0-rc.19" }
-teistro-core = { path = "../core", version = "=1.0.0-rc.19", default-features = false }
-teistro-port-ephemeris = { path = "../port-ephemeris", version = "=1.0.0-rc.19" }
+teistro = { path = "../sdk", version = "=1.0.0", default-features = false, features = ["chart"] }
+teistro-astro = { path = "../astro", version = "=1.0.0" }
+teistro-core = { path = "../core", version = "=1.0.0", default-features = false }
+teistro-port-ephemeris = { path = "../port-ephemeris", version = "=1.0.0" }
 
 [lints]
 workspace = true
