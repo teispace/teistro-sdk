@@ -566,8 +566,10 @@ jobs:
           host=$(rustc +nightly -vV | sed -n 's/^host: //p')
           for target in $(cargo +nightly fuzz list); do
             mkdir -p "found/$target"
+            # `mcp`'s longest legal request takes most of a minute here.
+            case "$target" in mcp) limit=120 ;; *) limit=30 ;; esac
             cargo +nightly fuzz run --target "$host" "$target" "found/$target" "corpus/$target" -- \
-              -max_total_time=60 -rss_limit_mb=4096 -timeout=30
+              -max_total_time=60 -rss_limit_mb=4096 -timeout="$limit"
           done
       - if: failure()
         uses: actions/upload-artifact@v4
