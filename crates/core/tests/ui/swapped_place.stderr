@@ -9,6 +9,8 @@ error[E0308]: arguments to this function are incorrect
 note: associated function defined here
  --> src/quantity.rs
   |
+  | impl Place {
+...
   |     pub const fn new(latitude: Latitude, longitude: Longitude, altitude: Altitude) -> Place {
   |                  ^^^
 help: swap these arguments

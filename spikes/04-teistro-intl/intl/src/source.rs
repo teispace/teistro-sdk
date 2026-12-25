@@ -353,11 +353,10 @@ pub fn is_key_segment(s: &str) -> bool {
     };
     if first.is_ascii_lowercase() {
         s.bytes().all(|b| b.is_ascii_alphanumeric())
-    } else if first.is_ascii_uppercase() {
-        s.bytes()
-            .all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || b == b'_')
     } else {
-        false
+        first.is_ascii_uppercase()
+            && s.bytes()
+                .all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || b == b'_')
     }
 }
 
