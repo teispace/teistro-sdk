@@ -158,10 +158,11 @@ jobs:
         with:
           python-version: "3.13"
       # `check-package` runs the Java consumer against the jar; Temurin has
-      # no JDK 25 for Windows on Arm, Microsoft's build does.
+      # no JDK 25 for Windows on Arm, Microsoft's build does, and the
+      # Linux arm64 image carries none (`verify.yml` says more).
       - uses: actions/setup-java@v4
         with:
-          distribution: ${{ matrix.platform == 'win32-arm64' && 'microsoft' || 'temurin' }}
+          distribution: ${{ contains(fromJSON('["win32-arm64", "linux-arm64"]'), matrix.platform) && 'microsoft' || 'temurin' }}
           java-version: "25"
       # A Linux row links against its glibc floor, not the runner's, and
       # `package` refuses a file that asks for more (`xtask/src/floor.rs`).
