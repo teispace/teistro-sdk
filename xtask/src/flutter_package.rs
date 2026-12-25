@@ -30,7 +30,7 @@
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::{Child, Command, ExitStatus, Stdio};
 use std::time::{Duration, Instant};
 
 use serde_json::{Map, Value, json};
@@ -247,79 +247,177 @@ pub(crate) fn check(root: &Path, args: &[String]) -> i32 {
 /// four iOS verify runs on 17 October failed so, and one hung five hours.
 const VM_SERVICE_UNREACHED: &str = "Connecting to the VM Service";
 
-/// How long one `flutter test` attempt may take. A passing iOS job takes
-/// 15 to 20 minutes whole, the test a few of them; an app that never
-/// reaches the VM service waits for ever, and on 18 October three of six
-/// verify runs were cancelled at the job's hour so, the retry never
-/// reached. Two attempts at this limit fit inside that hour.
-const ATTEMPT_LIMIT: Duration = Duration::from_secs(15 * 60);
+/// How long one `flutter test` attempt may take on a simulator. A passing
+/// iOS job takes 15 to 20 minutes whole, the test a few of them; an app
+/// that never reaches the VM service waits for ever, and on 18 October
+/// three of six verify runs were cancelled at the job's hour so, the retry
+/// never reached. Two attempts at this limit fit inside that hour.
+const SIMULATOR_LIMIT: Duration = Duration::from_secs(15 * 60);
 
-/// One `flutter test` run: whether it passed, and its output, or `None`
-/// when it outlasted [`ATTEMPT_LIMIT`] and was killed. Its output goes to
-/// files rather than pipes, so a run that writes more than a pipe holds
-/// cannot stall waiting for a reader.
-fn attempt(app: &Path, device: &str) -> io::Result<Option<(bool, String)>> {
-    let out = app.join("build/flutter-test.out");
-    let err = app.join("build/flutter-test.err");
-    fs::create_dir_all(app.join("build"))?;
-    let mut child = Command::new("flutter")
-        .args(["test", "integration_test", "-d", device])
-        .current_dir(app)
-        .stdout(Stdio::from(fs::File::create(&out)?))
-        .stderr(Stdio::from(fs::File::create(&err)?))
-        .spawn()?;
+/// The same on an emulator, where a passing attempt takes a minute and a
+/// half, the Gradle build most of it.
+const EMULATOR_LIMIT: Duration = Duration::from_secs(6 * 60);
+
+/// How long a restarted emulator may take to boot: it boots in under a
+/// minute with KVM.
+const EMULATOR_BOOT_LIMIT: Duration = Duration::from_secs(4 * 60);
+
+/// How long one `adb` command may take. A stuck device answers none.
+const ADB_LIMIT: Duration = Duration::from_secs(60);
+
+/// What `child` ended with, or `None` when it outlasted `limit` and was
+/// killed.
+fn within(child: &mut Child, limit: Duration) -> io::Result<Option<ExitStatus>> {
     let started = Instant::now();
-    let status = loop {
+    loop {
         if let Some(status) = child.try_wait()? {
-            break Some(status);
+            return Ok(Some(status));
         }
-        if started.elapsed() > ATTEMPT_LIMIT {
+        if started.elapsed() > limit {
             child.kill()?;
             child.wait()?;
-            break None;
+            return Ok(None);
         }
-        std::thread::sleep(Duration::from_secs(5));
-    };
-    let written = format!(
-        "{}{}",
-        fs::read_to_string(&out).unwrap_or_default(),
-        fs::read_to_string(&err).unwrap_or_default()
-    );
-    print!("{written}");
-    Ok(status.map(|status| (status.success(), written)))
+        std::thread::sleep(Duration::from_secs(1));
+    }
+}
+
+/// `command` run in the app for at most `limit`: whether it passed, or
+/// `None` when it was stopped, and what it wrote. Its output goes to files
+/// under `build/` named for `name` rather than pipes, so a run that writes
+/// more than a pipe holds cannot stall waiting for a reader.
+fn recorded(
+    command: &mut Command,
+    app: &Path,
+    name: &str,
+    limit: Duration,
+) -> io::Result<(Option<bool>, String)> {
+    let build = app.join("build");
+    fs::create_dir_all(&build)?;
+    let files = [
+        build.join(format!("{name}.out")),
+        build.join(format!("{name}.err")),
+    ];
+    let mut child = command
+        .current_dir(app)
+        .stdout(Stdio::from(fs::File::create(&files[0])?))
+        .stderr(Stdio::from(fs::File::create(&files[1])?))
+        .spawn()?;
+    let status = within(&mut child, limit)?;
+    let written = files
+        .iter()
+        .map(|file| {
+            fs::read(file)
+                .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
+                .unwrap_or_default()
+        })
+        .collect();
+    Ok((status.map(|status| status.success()), written))
 }
 
 /// The app's integration test (`facts.dart`'s four facts) on `device`,
 /// run a second time only when the first never reached the app's VM
-/// service, whether it said so or hung past [`ATTEMPT_LIMIT`]: any other
-/// failure, a fact among them, fails at once.
-fn integration_test(app: &Path, device: &str, on: &str) -> Result<(), ()> {
+/// service, whether it said so or hung past `limit`: any other failure, a
+/// fact among them, fails at once. `restart` puts the device right
+/// between the two, since a stuck one hangs the second as it did the
+/// first.
+fn integration_test(
+    app: &Path,
+    device: &str,
+    on: &str,
+    limit: Duration,
+    restart: impl Fn() -> Result<(), ()>,
+) -> Result<(), ()> {
     for attempt_at in 1..=2 {
-        let ran = attempt(app, device)
-            .map_err(|why| println!("FAIL  `flutter test` did not run: {why}"))?;
-        let unreached = match ran {
-            Some((true, _)) => {
+        let (passed, written) = recorded(
+            Command::new("flutter").args(["test", "integration_test", "-d", device]),
+            app,
+            "flutter-test",
+            limit,
+        )
+        .map_err(|why| println!("FAIL  `flutter test` did not run: {why}"))?;
+        print!("{written}");
+        let unreached = match passed {
+            Some(true) => {
                 println!("ok    the bundled library answers the four facts on {on}");
                 return Ok(());
             }
-            Some((false, written)) => written.contains(VM_SERVICE_UNREACHED),
+            Some(false) => written.contains(VM_SERVICE_UNREACHED),
             None => {
                 println!(
-                    "retry `flutter test` on {on} ran past {} minutes and was stopped",
-                    ATTEMPT_LIMIT.as_secs() / 60
+                    "\nretry `flutter test` on {on} ran past {} minutes and was stopped",
+                    limit.as_secs() / 60
                 );
                 true
             }
         };
         if attempt_at == 1 && unreached {
             println!(
-                "retry the app on {on} never opened its VM service to `flutter test`; once more"
+                "retry the app on {on} never opened its VM service to `flutter test`; \
+                 the device restarted, and once more"
             );
+            restart()?;
             continue;
         }
         break;
     }
     println!("FAIL  the integration test failed on {on} (`flutter`)");
+    Err(())
+}
+
+/// One `adb` command to the emulator `id`: what it wrote, or `None` when
+/// it failed or outlasted [`ADB_LIMIT`].
+fn adb(app: &Path, id: &str, args: &[&str]) -> Option<String> {
+    // The SDK's own `adb`, which is the one Flutter drives, where the SDK
+    // is named; its server refuses another version's client.
+    let program = std::env::var_os("ANDROID_HOME").map_or_else(
+        || PathBuf::from("adb"),
+        |sdk| PathBuf::from(sdk).join("platform-tools").join("adb"),
+    );
+    let ran = recorded(
+        Command::new(program).args(["-s", id]).args(args),
+        app,
+        "adb",
+        ADB_LIMIT,
+    );
+    match ran {
+        Ok((Some(true), written)) => Some(written),
+        _ => None,
+    }
+}
+
+/// The emulator `id` rebooted, once the end of its log is printed: an
+/// install that hangs says nothing on the host. Two of four runs on 25
+/// December hung so, on the same emulator the other two passed on, and
+/// each one's second attempt hung on the device the first had left stuck.
+fn restart_emulator(app: &Path, id: &str) -> Result<(), ()> {
+    let log = adb(app, id, &["logcat", "-d", "-t", "200"]);
+    println!(
+        "The end of the emulator's log:\n{}",
+        log.as_deref().unwrap_or("(the device did not answer)")
+    );
+    // `reboot` may outlast its answer; whether the device came back is
+    // what counts. Its flag is cleared first, so a boot that is over is
+    // not read as the new one.
+    let _ = adb(app, id, &["shell", "setprop", "sys.boot_completed", "0"]);
+    let _ = adb(app, id, &["reboot"]);
+    std::thread::sleep(Duration::from_secs(10));
+    let started = Instant::now();
+    while started.elapsed() < EMULATOR_BOOT_LIMIT {
+        let booted = adb(app, id, &["shell", "getprop", "sys.boot_completed"])
+            .is_some_and(|answer| answer.trim() == "1");
+        // The package service answers later than the boot's own flag, and
+        // an install needs it.
+        if booted && adb(app, id, &["shell", "pm", "path", "android"]).is_some() {
+            println!(
+                "The emulator {id} restarted in {} seconds",
+                started.elapsed().as_secs() + 10
+            );
+            return Ok(());
+        }
+        std::thread::sleep(Duration::from_secs(3));
+    }
+    println!("FAIL  the Android emulator {id} did not come back from a restart");
     Err(())
 }
 
@@ -336,27 +434,36 @@ fn on_simulator(app: &Path) -> Result<(), ()> {
         println!("FAIL  no iPhone simulator is available; add one in Xcode's Devices window");
         return Err(());
     };
-    if !booted {
+    // `bootstatus -b` boots a simulator that is off, and waits until it has
+    // finished: `simctl boot` returns while the device is still starting,
+    // and an app launched then may never reach `flutter test`.
+    let boot = || {
         step(
-            Command::new("xcrun").args(["simctl", "boot", &udid]),
+            Command::new("xcrun").args(["simctl", "bootstatus", &udid, "-b"]),
             "",
-            &format!("the simulator {name} did not boot"),
-        )?;
-    }
-    // `simctl boot` returns while the device is still starting, and an app
-    // launched then may never reach `flutter test`; `bootstatus -b` waits
-    // until the simulator has finished booting.
-    step(
-        Command::new("xcrun").args(["simctl", "bootstatus", &udid, "-b"]),
-        "",
-        &format!("the simulator {name} never finished booting"),
-    )?;
-    let outcome = integration_test(app, &udid, &format!("the {name} simulator"));
-    if !booted {
-        let _ = Command::new("xcrun")
-            .args(["simctl", "shutdown", &udid])
-            .status();
-    }
+            &format!("the simulator {name} never finished booting"),
+        )
+    };
+    // One the run did not boot is someone's, and is left as it was.
+    let shutdown = || {
+        if !booted {
+            let _ = Command::new("xcrun")
+                .args(["simctl", "shutdown", &udid])
+                .status();
+        }
+    };
+    boot()?;
+    let outcome = integration_test(
+        app,
+        &udid,
+        &format!("the {name} simulator"),
+        SIMULATOR_LIMIT,
+        || {
+            shutdown();
+            boot()
+        },
+    );
+    shutdown();
     outcome
 }
 
@@ -408,7 +515,13 @@ fn on_emulator(app: &Path) -> Result<(), ()> {
         println!("FAIL  no Android emulator is running; start one before this run");
         return Err(());
     };
-    integration_test(app, &id, &format!("the Android emulator {id}"))
+    integration_test(
+        app,
+        &id,
+        &format!("the Android emulator {id}"),
+        EMULATOR_LIMIT,
+        || restart_emulator(app, &id),
+    )
 }
 
 /// The Android app built for release, and the APK held to its rows.
