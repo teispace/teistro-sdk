@@ -10,9 +10,13 @@ someone may still be looking at. So each entry begins with **Numbers**, and
 "none" is an answer that has to be earned by the conformance run against
 the previous release, not by nobody having looked.
 
-## Unreleased
+## 1.0.0
 
-**Numbers: none.**
+The first stable release. It is the last candidate, 1.0.0-rc.19, with the
+changes below; what the SDK holds is in the entries of its candidates and on
+the [status page](docs/STATUS.md).
+
+**Numbers: none** against 1.0.0-rc.19.
 
 - **The shim's `zoneAt` says where a zone comes from.** `@teistro/compat`
   refused it saying the SDK had no geo port, which it has had since
