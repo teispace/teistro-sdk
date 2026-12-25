@@ -821,206 +821,6 @@ pub fn entity_entries(tree: &Tree, tag: &str) -> usize {
         })
 }
 
-#[cfg(test)]
-#[cfg_attr(coverage_nightly, coverage(off))]
-mod tests {
-    #![allow(
-        clippy::panic,
-        clippy::unwrap_used,
-        clippy::indexing_slicing,
-        reason = "tests fail by panicking"
-    )]
-
-    use super::*;
-    use crate::source::sdk_root;
-    use crate::validate::validate;
-
-    /// The repository, two levels above this crate: the exporter's
-    /// document and the catalogue's skeleton are the repository's files,
-    /// not this crate's (and these tests are not in its package's build).
-    fn repository() -> std::path::PathBuf {
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
-    }
-
-    fn dump() -> Dump {
-        let path = repository().join("fixtures/baseline/names.json");
-        read_dump(&path).unwrap_or_else(|e| panic!("{e}"))
-    }
-
-    #[test]
-    fn the_engines_keys_map_onto_the_catalogue() {
-        assert_eq!(catalogue_key("GRAHA", "SUN").as_deref(), Some("graha.SUN"));
-        assert_eq!(
-            catalogue_key("GRAHA", "LAGNA").as_deref(),
-            Some("point.LAGNA")
-        );
-        assert_eq!(
-            catalogue_key("PANCHANGA_YOGA", "VISHKAMBA").as_deref(),
-            Some("yoga.VISHKAMBHA")
-        );
-        assert_eq!(
-            catalogue_key("DEITY", "Ashwini Kumars").as_deref(),
-            Some("deity.ASHWINI_KUMARA")
-        );
-        assert_eq!(
-            catalogue_key("DEITY", "Aja Ekapada").as_deref(),
-            Some("deity.AJA_EKAPADA")
-        );
-        assert_eq!(
-            catalogue_key("PAKSHA", "shukla").as_deref(),
-            Some("paksha.SHUKLA")
-        );
-        assert_eq!(
-            catalogue_key("CHARA_KARAKA", "AmK").as_deref(),
-            Some("chara_karaka.AMATYAKARAKA")
-        );
-        assert_eq!(catalogue_key("VASHYA", "manav"), None);
-    }
-
-    #[test]
-    fn the_dump_plans_into_resolving_records_for_four_locales() {
-        let dump = dump();
-        let skeleton = read_skeleton(&repository().join("catalogue/entity-skeleton.json"));
-        assert!(skeleton.is_some());
-        let migration = plan(&dump, skeleton.as_ref());
-        assert!(every_record_resolves(&migration));
-        assert!(
-            migration.report.unknown_keys.is_empty(),
-            "{:?}",
-            migration.report.unknown_keys
-        );
-        assert_eq!(migration.records.len(), 4);
-        for (_, tag) in LOCALES {
-            let records = &migration.records[tag];
-            // Twenty mapped types, 274 entities each in every language.
-            assert!(records.len() >= 270, "{tag}: {}", records.len());
-            let sun = record(records, "graha.SUN").unwrap();
-            assert_ne!(sun.name(), "");
-            assert_eq!(sun.gender.as_deref(), Some("m"));
-            assert!(sun.glyph.is_some());
-            for key in [
-                "point.LAGNA",
-                "tithi.AMAVASYA",
-                "samvatsara.PRABHAVA",
-                "deity.PUSHAN",
-            ] {
-                assert!(record(records, key).is_some(), "{tag}: {key}");
-            }
-            // The engine's order is kept: the first tithi before the last.
-            let position = |key: &str| records.iter().position(|(k, _)| k == key).unwrap();
-            assert!(position("tithi.SHUKLA_PRATIPADA") < position("tithi.AMAVASYA"));
-            assert!(position("graha.SUN") < position("graha.MOON"));
-        }
-        let nepali = &migration.records["ne-Deva-NP"];
-        assert_eq!(record(nepali, "graha.SUN").unwrap().name(), "सूर्य");
-        // A Nepali record without its own transliteration carries the Sanskrit one.
-        assert!(
-            record(nepali, "samvatsara.PRABHAVA")
-                .unwrap()
-                .form("iast")
-                .is_some()
-        );
-        assert!(migration.report.mapped.len() >= 19);
-        assert!(migration.report.unmapped.contains_key("AVASTHA_DEEPTADI"));
-        assert!(migration.report.unmapped.contains_key("VASHYA"));
-        assert!(migration.report.markdown().contains("| AVASTHA_DEEPTADI |"));
-    }
-
-    #[test]
-    fn applying_into_a_fresh_root_gives_a_tree_that_validates() {
-        let dump = dump();
-        let mut migration = plan(&dump, None);
-        let root =
-            std::env::temp_dir().join(format!("teistro-intl-migrate-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&root);
-        // The base locale first, from the SDK's own metadata, so the tree has a base.
-        std::fs::create_dir_all(root.join(BASE_LOCALE)).unwrap();
-        std::fs::copy(
-            sdk_root().join(BASE_LOCALE).join(META_FILE),
-            root.join(BASE_LOCALE).join(META_FILE),
-        )
-        .unwrap();
-        let files = apply(&mut migration, &root, false).unwrap();
-        assert!(files.iter().any(|f| f.ends_with("hi-Deva-IN/_meta.json")));
-        assert!(files.iter().any(|f| f.ends_with("sa-Deva/sdk.entity.json")));
-        let tree = reload(&root).unwrap_or_else(|e| panic!("{e}"));
-        assert_eq!(tree.locales.len(), 4);
-        assert_eq!(
-            entity_entries(&tree, BASE_LOCALE),
-            migration.records[BASE_LOCALE].len()
-        );
-        let report = validate(&tree);
-        assert!(report.passed(), "{}", report.markdown());
-        // A second run keeps every record and writes none.
-        let mut again = plan(&dump, None);
-        apply(&mut again, &root, false).unwrap();
-        assert_eq!(again.report.written.values().sum::<usize>(), 0);
-        assert_eq!(
-            again.report.kept[BASE_LOCALE],
-            migration.records[BASE_LOCALE].len()
-        );
-        let _ = std::fs::remove_dir_all(&root);
-    }
-
-    /// The refusals a state key can meet, which only the doc examples took
-    /// before, and llvm counts no doc example.
-    #[test]
-    fn a_state_key_is_refused_by_name() {
-        let bhava = [GRAHA_BHAVA_KIND];
-        assert_eq!(
-            state_key("graha-bhava", &bhava, "SAT_IN_10").unwrap(),
-            "graha_bhava.SATURN_IN_10"
-        );
-        for (key, says) in [
-            ("SATURN10", "is not a graha and a house"),
-            ("PLUTO_IN_3", "no graha of the engine's nine"),
-            ("SUN_IN_X", "is not a house number"),
-            ("SUN_IN_13", "is not one of twelve"),
-            ("SUN_IN_0", "is not one of twelve"),
-        ] {
-            let refused = state_key("graha-bhava", &bhava, key).unwrap_err();
-            assert!(refused.contains(says), "{key}: {refused}");
-        }
-        // No candidate kind owns it, and the refusal names every kind tried.
-        let none = state_key("nakshatra-phala", &["nakshatra", "rashi"], "NOWHERE").unwrap_err();
-        assert!(none.contains("`nakshatra` or `rashi`"), "{none}");
-        // A graha in a house is the open kinds' grammar; outside it, nothing.
-        assert!(state_key("gochar", &["gochar_bhava"], "SATURN_IN_12").is_ok());
-        assert!(state_key("gochar", &["gochar_bhava"], "SATURN_IN_13").is_err());
-    }
-
-    #[test]
-    fn a_dump_that_is_not_the_exporters_is_refused_and_a_missing_skeleton_is_none() {
-        let root = std::env::temp_dir().join(format!("teistro-intl-dump-{}", std::process::id()));
-        std::fs::create_dir_all(&root).unwrap();
-        let missing = root.join("absent.json");
-        assert!(read_dump(&missing).err().unwrap().contains("absent.json"));
-        assert!(read_skeleton(&missing).is_none());
-        let garbled = root.join("garbled.json");
-        std::fs::write(&garbled, "not json").unwrap();
-        assert!(read_dump(&garbled).err().unwrap().contains("garbled.json"));
-        assert!(read_skeleton(&garbled).is_none());
-        let other = root.join("other.json");
-        std::fs::write(
-            &other,
-            r#"{"schema": "something/else/1", "tool": "t", "languages": [], "types": {}}"#,
-        )
-        .unwrap();
-        match read_dump(&other) {
-            Err(refused) => assert!(refused.contains("is not the names exporter's"), "{refused}"),
-            Ok(_) => panic!("another schema was read"),
-        }
-        let _ = std::fs::remove_dir_all(&root);
-    }
-
-    #[test]
-    fn a_prefix_capitalises_the_form_it_carries() {
-        assert_eq!(prefixed_form("", "career"), "career");
-        assert_eq!(prefixed_form("transit", "career"), "transitCareer");
-        assert_eq!(prefixed_form("transit", ""), "transit");
-    }
-}
-
 // ─── The rule readings ────────────────────────────────────────────────
 //
 // The same one-time import pointed at a different corpus: the baseline
@@ -1780,4 +1580,204 @@ pub fn read_states_dump(path: &Path) -> Result<StatesDump, String> {
         ));
     }
     Ok(dump)
+}
+
+#[cfg(test)]
+#[cfg_attr(coverage_nightly, coverage(off))]
+mod tests {
+    #![allow(
+        clippy::panic,
+        clippy::unwrap_used,
+        clippy::indexing_slicing,
+        reason = "tests fail by panicking"
+    )]
+
+    use super::*;
+    use crate::source::sdk_root;
+    use crate::validate::validate;
+
+    /// The repository, two levels above this crate: the exporter's
+    /// document and the catalogue's skeleton are the repository's files,
+    /// not this crate's (and these tests are not in its package's build).
+    fn repository() -> std::path::PathBuf {
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
+    }
+
+    fn dump() -> Dump {
+        let path = repository().join("fixtures/baseline/names.json");
+        read_dump(&path).unwrap_or_else(|e| panic!("{e}"))
+    }
+
+    #[test]
+    fn the_engines_keys_map_onto_the_catalogue() {
+        assert_eq!(catalogue_key("GRAHA", "SUN").as_deref(), Some("graha.SUN"));
+        assert_eq!(
+            catalogue_key("GRAHA", "LAGNA").as_deref(),
+            Some("point.LAGNA")
+        );
+        assert_eq!(
+            catalogue_key("PANCHANGA_YOGA", "VISHKAMBA").as_deref(),
+            Some("yoga.VISHKAMBHA")
+        );
+        assert_eq!(
+            catalogue_key("DEITY", "Ashwini Kumars").as_deref(),
+            Some("deity.ASHWINI_KUMARA")
+        );
+        assert_eq!(
+            catalogue_key("DEITY", "Aja Ekapada").as_deref(),
+            Some("deity.AJA_EKAPADA")
+        );
+        assert_eq!(
+            catalogue_key("PAKSHA", "shukla").as_deref(),
+            Some("paksha.SHUKLA")
+        );
+        assert_eq!(
+            catalogue_key("CHARA_KARAKA", "AmK").as_deref(),
+            Some("chara_karaka.AMATYAKARAKA")
+        );
+        assert_eq!(catalogue_key("VASHYA", "manav"), None);
+    }
+
+    #[test]
+    fn the_dump_plans_into_resolving_records_for_four_locales() {
+        let dump = dump();
+        let skeleton = read_skeleton(&repository().join("catalogue/entity-skeleton.json"));
+        assert!(skeleton.is_some());
+        let migration = plan(&dump, skeleton.as_ref());
+        assert!(every_record_resolves(&migration));
+        assert!(
+            migration.report.unknown_keys.is_empty(),
+            "{:?}",
+            migration.report.unknown_keys
+        );
+        assert_eq!(migration.records.len(), 4);
+        for (_, tag) in LOCALES {
+            let records = &migration.records[tag];
+            // Twenty mapped types, 274 entities each in every language.
+            assert!(records.len() >= 270, "{tag}: {}", records.len());
+            let sun = record(records, "graha.SUN").unwrap();
+            assert_ne!(sun.name(), "");
+            assert_eq!(sun.gender.as_deref(), Some("m"));
+            assert!(sun.glyph.is_some());
+            for key in [
+                "point.LAGNA",
+                "tithi.AMAVASYA",
+                "samvatsara.PRABHAVA",
+                "deity.PUSHAN",
+            ] {
+                assert!(record(records, key).is_some(), "{tag}: {key}");
+            }
+            // The engine's order is kept: the first tithi before the last.
+            let position = |key: &str| records.iter().position(|(k, _)| k == key).unwrap();
+            assert!(position("tithi.SHUKLA_PRATIPADA") < position("tithi.AMAVASYA"));
+            assert!(position("graha.SUN") < position("graha.MOON"));
+        }
+        let nepali = &migration.records["ne-Deva-NP"];
+        assert_eq!(record(nepali, "graha.SUN").unwrap().name(), "सूर्य");
+        // A Nepali record without its own transliteration carries the Sanskrit one.
+        assert!(
+            record(nepali, "samvatsara.PRABHAVA")
+                .unwrap()
+                .form("iast")
+                .is_some()
+        );
+        assert!(migration.report.mapped.len() >= 19);
+        assert!(migration.report.unmapped.contains_key("AVASTHA_DEEPTADI"));
+        assert!(migration.report.unmapped.contains_key("VASHYA"));
+        assert!(migration.report.markdown().contains("| AVASTHA_DEEPTADI |"));
+    }
+
+    #[test]
+    fn applying_into_a_fresh_root_gives_a_tree_that_validates() {
+        let dump = dump();
+        let mut migration = plan(&dump, None);
+        let root =
+            std::env::temp_dir().join(format!("teistro-intl-migrate-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        // The base locale first, from the SDK's own metadata, so the tree has a base.
+        std::fs::create_dir_all(root.join(BASE_LOCALE)).unwrap();
+        std::fs::copy(
+            sdk_root().join(BASE_LOCALE).join(META_FILE),
+            root.join(BASE_LOCALE).join(META_FILE),
+        )
+        .unwrap();
+        let files = apply(&mut migration, &root, false).unwrap();
+        assert!(files.iter().any(|f| f.ends_with("hi-Deva-IN/_meta.json")));
+        assert!(files.iter().any(|f| f.ends_with("sa-Deva/sdk.entity.json")));
+        let tree = reload(&root).unwrap_or_else(|e| panic!("{e}"));
+        assert_eq!(tree.locales.len(), 4);
+        assert_eq!(
+            entity_entries(&tree, BASE_LOCALE),
+            migration.records[BASE_LOCALE].len()
+        );
+        let report = validate(&tree);
+        assert!(report.passed(), "{}", report.markdown());
+        // A second run keeps every record and writes none.
+        let mut again = plan(&dump, None);
+        apply(&mut again, &root, false).unwrap();
+        assert_eq!(again.report.written.values().sum::<usize>(), 0);
+        assert_eq!(
+            again.report.kept[BASE_LOCALE],
+            migration.records[BASE_LOCALE].len()
+        );
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// The refusals a state key can meet, which only the doc examples took
+    /// before, and llvm counts no doc example.
+    #[test]
+    fn a_state_key_is_refused_by_name() {
+        let bhava = [GRAHA_BHAVA_KIND];
+        assert_eq!(
+            state_key("graha-bhava", &bhava, "SAT_IN_10").unwrap(),
+            "graha_bhava.SATURN_IN_10"
+        );
+        for (key, says) in [
+            ("SATURN10", "is not a graha and a house"),
+            ("PLUTO_IN_3", "no graha of the engine's nine"),
+            ("SUN_IN_X", "is not a house number"),
+            ("SUN_IN_13", "is not one of twelve"),
+            ("SUN_IN_0", "is not one of twelve"),
+        ] {
+            let refused = state_key("graha-bhava", &bhava, key).unwrap_err();
+            assert!(refused.contains(says), "{key}: {refused}");
+        }
+        // No candidate kind owns it, and the refusal names every kind tried.
+        let none = state_key("nakshatra-phala", &["nakshatra", "rashi"], "NOWHERE").unwrap_err();
+        assert!(none.contains("`nakshatra` or `rashi`"), "{none}");
+        // A graha in a house is the open kinds' grammar; outside it, nothing.
+        assert!(state_key("gochar", &["gochar_bhava"], "SATURN_IN_12").is_ok());
+        assert!(state_key("gochar", &["gochar_bhava"], "SATURN_IN_13").is_err());
+    }
+
+    #[test]
+    fn a_dump_that_is_not_the_exporters_is_refused_and_a_missing_skeleton_is_none() {
+        let root = std::env::temp_dir().join(format!("teistro-intl-dump-{}", std::process::id()));
+        std::fs::create_dir_all(&root).unwrap();
+        let missing = root.join("absent.json");
+        assert!(read_dump(&missing).err().unwrap().contains("absent.json"));
+        assert!(read_skeleton(&missing).is_none());
+        let garbled = root.join("garbled.json");
+        std::fs::write(&garbled, "not json").unwrap();
+        assert!(read_dump(&garbled).err().unwrap().contains("garbled.json"));
+        assert!(read_skeleton(&garbled).is_none());
+        let other = root.join("other.json");
+        std::fs::write(
+            &other,
+            r#"{"schema": "something/else/1", "tool": "t", "languages": [], "types": {}}"#,
+        )
+        .unwrap();
+        match read_dump(&other) {
+            Err(refused) => assert!(refused.contains("is not the names exporter's"), "{refused}"),
+            Ok(_) => panic!("another schema was read"),
+        }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_prefix_capitalises_the_form_it_carries() {
+        assert_eq!(prefixed_form("", "career"), "career");
+        assert_eq!(prefixed_form("transit", "career"), "transitCareer");
+        assert_eq!(prefixed_form("transit", ""), "transit");
+    }
 }
