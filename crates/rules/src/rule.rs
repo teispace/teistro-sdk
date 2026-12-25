@@ -1368,16 +1368,23 @@ impl RuleIndex {
     /// ```
     #[must_use]
     pub fn find<'r>(&self, rules: &'r [Rule], key: &str) -> Option<&'r Rule> {
-        let key_at = |at: usize| rules.get(at).map(|rule| rule.key.as_str());
-        if self.by_key.len() == rules.len() {
-            let first = self.by_key.partition_point(|at| key_at(*at) < Some(key));
-            if let Some(rule) = self.by_key.get(first).and_then(|at| rules.get(*at))
-                && rule.key == key
-            {
-                return Some(rule);
-            }
+        self.halved(rules, key)
+            .or_else(|| rules.iter().find(|rule| rule.key == key))
+    }
+
+    /// The rule the index itself leads to, without the read through the
+    /// slice that answers for a slice it was not made of. Apart from `find`
+    /// so a test can tell the two: they give one answer, at two costs.
+    fn halved<'r>(&self, rules: &'r [Rule], key: &str) -> Option<&'r Rule> {
+        if self.by_key.len() != rules.len() {
+            return None;
         }
-        rules.iter().find(|rule| rule.key == key)
+        let key_at = |at: usize| rules.get(at).map(|rule| rule.key.as_str());
+        let first = self.by_key.partition_point(|at| key_at(*at) < Some(key));
+        self.by_key
+            .get(first)
+            .and_then(|at| rules.get(*at))
+            .filter(|rule| rule.key == key)
     }
 }
 
@@ -1441,6 +1448,32 @@ mod tests {
                 serde_json::Value::from(status.key())
             );
         }
+    }
+
+    /// The index leads to every rule of its own set, to the first of a key
+    /// given twice, and to nothing in a set it was not made of; `find` hides
+    /// a broken index by reading the slice through, at the cost it is for.
+    #[test]
+    fn an_index_leads_to_every_rule_of_its_own_set() {
+        let named = |key: &str| {
+            rule(&format!(
+                r#"{{"key": "{key}", "category": "c", "source": {{"text": "t"}}}}"#
+            ))
+            .unwrap()
+        };
+        let rules = ["D", "B", "E", "A", "B", "C"].map(named);
+        let index = RuleIndex::of(&rules);
+        for (key, at) in [("A", 3), ("B", 1), ("C", 5), ("D", 0), ("E", 2)] {
+            let led = index.halved(&rules, key).unwrap();
+            assert!(std::ptr::eq(led, &raw const rules[at]), "{key}");
+        }
+        for absent in ["", "BB", "Z"] {
+            assert!(index.halved(&rules, absent).is_none(), "{absent}");
+            assert!(index.find(&rules, absent).is_none(), "{absent}");
+        }
+        let shorter = &rules[..5];
+        assert!(index.halved(shorter, "D").is_none());
+        assert!(index.find(shorter, "D").is_some());
     }
 
     fn rule(json: &str) -> Result<Rule, serde_json::Error> {
