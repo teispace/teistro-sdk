@@ -538,7 +538,7 @@ fn low_end(records: &[(String, Record)]) -> String {
                     .filter_map(|(request, setup)| {
                         let device = record.timing(setup, request)?;
                         let laptop = desktop.timing(setup, request)?;
-                        (laptop.median_ms > 0.0).then(|| device.median_ms / laptop.median_ms)
+                        (laptop.median_ms > 0.0).then_some(device.median_ms / laptop.median_ms)
                     })
                     .collect()
             })

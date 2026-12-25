@@ -29,7 +29,7 @@
 use serde_json::Value;
 use teistro::{ChartRequest, Context, Ephemeris, UtcOffset};
 use teistro_core::quantity::{JulianDay, Place, Utc};
-use teistro_core::settings::OverridePolicy;
+use teistro_core::settings::{OverridePolicy, SettingsPatch};
 use teistro_port_ephemeris::{
     Capabilities, EphemerisProvider, Frame, Overrides, PositionColumns, PositionRequest,
     ProviderError,
@@ -158,11 +158,15 @@ fn readings(
     policy: OverridePolicy,
     births: &[(JulianDay<Utc>, Place)],
 ) -> Result<Vec<Result<Value, String>>, String> {
-    let patch = serde_json::json!({ "provider": { "overrides": policy } });
+    // The policy as a value rather than as a document: an adapter takes the
+    // core without its defaults, so its own kit reads no JSON
+    // (`docs/03-design/documents-switch.md`).
+    let mut patch = SettingsPatch::default();
+    patch.provider.overrides = Some(policy);
     let sdk = Context::builder()
-        .settings_json(patch.to_string())
         .ephemeris([Ephemeris::Provider(provider)])
         .build()
+        .and_then(|opened| opened.with_patch(&patch, None))
         .map_err(|why| format!("the context: {why}"))?;
     Ok(births
         .iter()

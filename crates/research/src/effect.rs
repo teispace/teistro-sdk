@@ -307,7 +307,7 @@ impl Effect {
             && rest_present > 0
             && case_present < case_read
             && rest_present < rest_read)
-            .then(|| (a * (n0 - b)) / (b * (n1 - a)));
+            .then_some((a * (n0 - b)) / (b * (n1 - a)));
         let cohen_h =
             2.0 * math::asin(case.estimate.sqrt()) - 2.0 * math::asin(rest.estimate.sqrt());
         Some(Effect {

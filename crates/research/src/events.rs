@@ -648,7 +648,7 @@ fn diagonal_row(
         expected: Some(Expectation {
             observed: own,
             expected: share,
-            ratio: (share > 0.0).then(|| own / share),
+            ratio: (share > 0.0).then_some(own / share),
         }),
         under_alpha: assessed.under_alpha,
     }

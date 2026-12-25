@@ -25,6 +25,10 @@ the previous release, not by nobody having looked.
   per platform, `@teistro/sdk-wasm` and `@teistro/compat` are attached as npm
   tarballs, listed in `checksums.txt` and attested, so a Node project can
   install the SDK before any registry has it.
+- **A provider's kit runs in an adapter that leaves `documents` out.** The
+  `sdk-only` check gave its policy as JSON, which an adapter taking
+  `teistro-core` without its defaults, as the SDK's own do, cannot read, so
+  the kit failed whatever the provider answered. It gives a value now.
 
 ## 1.0.0-rc.19
 
