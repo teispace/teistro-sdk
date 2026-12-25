@@ -102,7 +102,7 @@ fn holds_together(source: &dyn Longitudes, body: Body, scheme: &Scheme, found: &
         let middle = f64::midpoint(pair[0], pair[1]);
         let held = sign_at(source, body, scheme, middle);
         let expected = if index == 0 {
-            found.first().map_or_else(|| held, |change| change.from)
+            found.first().map_or(held, |change| change.from)
         } else {
             found[index - 1].into
         };
