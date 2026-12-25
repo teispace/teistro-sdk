@@ -635,6 +635,9 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-llvm-cov
+      # One test is left out: it compares the stable compiler's messages
+      # word for word, and a pinned nightly words them as it did on its day.
+      # It runs none of the SDK's lines, and fast-check runs it on stable.
       - name: Every library crate's tests, measured, lines and branches
         run: >-
           cargo +nightly-2026-10-21 llvm-cov --branch --workspace --json --summary-only
@@ -643,6 +646,7 @@ jobs:
           --exclude teistro-node --exclude teistro-wasm
           --exclude teistro-spike-slice --exclude teistro-spike-a-ffi --exclude teistro-spike-a-gen
           --exclude teistro-spike-a-node --exclude teistro-spike-b-bridge --exclude teistro-spike-intl
+          -- --skip illegal_states_do_not_compile
       - uses: actions/upload-artifact@v4
         if: always()
         with:
