@@ -11,9 +11,8 @@ A page that names a numbered session means that version.
 
 ## Where it stands
 
-**v1.0.0-rc.19 is the last release candidate** (2026-12-24, `aa3c7e8db`). The next tag is
-**1.0.0**. A finding is fixed on `main` and goes into 1.0.0; a larger request goes to milestone v1.1.
-`main` holds rc.19 plus what `CHANGELOG.md` lists under "Unreleased", which moves no number.
+**1.0.0 is the first stable release.** It is v1.0.0-rc.19 (2026-12-24, `aa3c7e8db`) with what
+`CHANGELOG.md` lists under 1.0.0, which moves no number.
 
 The checklist is [#545](https://github.com/teispace/teistro-sdk/issues/545). Done on it:
 - **The baseline check** (2026-12-25): 889 files and 1,723,161 values exported again from the engine's

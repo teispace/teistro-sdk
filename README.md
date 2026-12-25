@@ -18,8 +18,7 @@ that anyone can add a language to without touching the core, and held to
 measured claims: every accuracy and performance number in the
 documentation is produced by a gate.
 
-The SDK is built and at its last release candidate before 1.0.0. Each tag
-has a [GitHub release](https://github.com/teispace/teistro-sdk/releases); no
+The SDK is at its first stable release, 1.0.0. Each tag has a [GitHub release](https://github.com/teispace/teistro-sdk/releases); no
 package registry has it yet. It is reached from Rust, C, Node, Dart, Python, Java and WebAssembly,
 and the documentation in `docs/` is organised as a map. Start at
 [`docs/README.md`](docs/README.md), and for installing,
@@ -39,10 +38,10 @@ and the documentation in `docs/` is organised as a map. Start at
 
 | | |
 |---|---|
-| stage | release candidates of 1.0.0, tagged and released on GitHub; no package registry has them yet |
+| stage | 1.0.0, tagged and released on GitHub; no package registry has it yet |
 | built | the astronomy layer and the built-in ephemeris; charts, vargas, houses, balas and dashas; the panchanga, the Bikram Sambat calendar, festivals and muhurta; rules for yogas and doshas; matching; Tajika annual charts and prashna; KP; the Hellenistic and Western techniques; rectification; numerology, rashifal, remedies and research over chart batches; gochar and Sade Sati; Jaimini; the Indian national, Bangladeshi, tabular Hijri and Tibetan calendars; the sankalpa's parts and the ashauch; an iCalendar feed and signed override packs; an MCP server; interpretation through Teistro Intl, composed text in English and Nepali and the classical readings in English, Nepali, Hindi and Sanskrit |
 | held by | generated pages a gate keeps true: [`ACCURACY.md`](docs/05-testing/ACCURACY.md), [`CONFORMANCE.md`](docs/05-testing/CONFORMANCE.md), [`SIZES.md`](docs/05-testing/SIZES.md), and one scenario compared value by value across every binding |
-| next | review by the maintainer, astrologers and researchers, then 1.0.0 ([#545](https://github.com/teispace/teistro-sdk/issues/545)) |
+| next | [v1.1](docs/STATUS.md#after-100-v11): more of Nepal's festivals, Ketaki, Rajasthan's holidays and the speed targets not yet met |
 
 ## Licence
 
