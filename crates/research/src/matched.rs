@@ -408,7 +408,7 @@ fn row(
         expected: Some(Expectation {
             observed: own,
             expected,
-            ratio: (expected > 0.0).then(|| own / expected),
+            ratio: (expected > 0.0).then_some(own / expected),
         }),
         under_alpha: assessed.under_alpha,
     }

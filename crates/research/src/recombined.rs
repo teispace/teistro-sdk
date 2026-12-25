@@ -301,7 +301,7 @@ pub fn replicated(
                 expected: own.map(|own| Expectation {
                     observed: own,
                     expected,
-                    ratio: (expected > 0.0).then(|| own / expected),
+                    ratio: (expected > 0.0).then_some(own / expected),
                 }),
                 under_alpha: assessed.under_alpha,
             }

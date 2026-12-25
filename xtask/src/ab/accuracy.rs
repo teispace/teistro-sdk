@@ -366,7 +366,7 @@ fn pooled<'a>(lines: impl Iterator<Item = &'a Tally>) -> Option<(f64, usize)> {
         clippy::cast_precision_loss,
         reason = "a count of facts is far below 2^52"
     )]
-    (compared > 0).then(|| (matches as f64 / compared as f64, compared))
+    (compared > 0).then_some((matches as f64 / compared as f64, compared))
 }
 
 impl Accuracy {
