@@ -1,6 +1,7 @@
 # Moving from the baseline engine
 
-Status: `draft`, 2026-10-27, checked again on 2026-12-24 against 1.0.0-rc.19. The Phase 9 migration guide
+Status: `draft`, 2026-10-27, checked again on 2026-12-24 against 1.0.0-rc.19;
+the golden vectors were exported again on 2026-12-25 and no calculated value moved. The Phase 9 migration guide
 ([`07-roadmap/00-roadmap.md`](../07-roadmap/00-roadmap.md), "Phase 9";
 the last line of
 [`01-research/baseline-engine/02-parity-requirements.md`](../01-research/baseline-engine/02-parity-requirements.md)).
